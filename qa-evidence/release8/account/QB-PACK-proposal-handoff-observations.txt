@@ -1,0 +1,288 @@
+CASE [1440, 'R8 published pack actual PDP', 'PASS', '']
+CASE [1440, 'G04 independent public selection full offered 8 packs before-quote', 'PASS', '']
+PACK_PICKER_OPTIONS ['Ghế băng Cella · Gỗ tối · 3.190.000\xa0₫', 'Ghế băng Cella · Gỗ tự nhiên · 3.190.000\xa0₫', 'Ghế băng Mộc · Gỗ tối · 3.190.000\xa0₫', 'Ghế băng Mộc · Gỗ tự nhiên · 3.190.000\xa0₫', 'Ghế băng Noma · Gỗ tối · 2.480.000\xa0₫', 'Ghế băng Noma · Gỗ tự nhiên · 2.480.000\xa0₫', 'QA Quote Pack Product · Red QA Quote · 120.000\xa0₫']
+CASE [1440, 'R8 quote picker includes published typed pack product', 'PASS', '']
+CASE [1440, 'R8 accepted quote captures explicit pack', 'FAIL', '']
+CASE [1440, 'G04 independent public selection full offered 8 packs accepted', 'PASS', '']
+CASE [1440, 'R8 quote handoff exact pack quantity', 'FAIL', '']
+CASE [1440, 'R8 accepted quote original price immutable', 'FAIL', '']
+CASE [1440, 'R8 cart current pack price', 'FAIL', '']
+pack-public-pdp http://127.0.0.1:5193/#/products/qa-quote-pack Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Khám phá / Ghế băng / QA Quote Pack Product
+QA Quote Pack Product
+
+Synthetic pack quote fixture
+
+120.000₫
+
+QA Quote Finish
+Red QA Quote
+Lựa chọn hiện tại
+
+Red QA Quote
+
+Mã sản phẩm: qa-r8-quote-red
+Giao hàng và nhận tại điểm
+Khu vực 
+Chọn tỉnh thành
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Phí và lịch được xác nhận lại khi thanh toán.
+Số lượng
+−
++
+
+Số lượng là số bộ: 1 bộ × Bộ 4 QA Quote. Khả năng giao hàng được xác nhận khi thanh toán.
+
+Thêm vào giỏ
+Lưu sản phẩm
+Hỗ trợ sau mua và đổi trả
+Thông tin sản phẩm
+Chi tiết sản phẩm
+
+Synthetic pack quote fixture
+
+Đặc điểm sản phẩm
+Đánh giá của khách hàng
+
+Chưa có đánh giá được hiển thị.
+
+Xem tất cả đánh giá
+CONTROLS [['INPUT', 'radio', '', 'Red QA Quote'], ['SELECT', 'select-one', 'Chọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành ', 'Khu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành k'], ['BUTTON', 'submit', '−', None], ['INPUT', 'number', '', 'Số lượng'], ['BUTTON', 'submit', '+', None], ['BUTTON', 'button', 'Thêm vào giỏ', None], ['BUTTON', 'button', 'Lưu sản phẩm', None]]
+CASE [1440, 'R8 published pack actual PDP', 'PASS', '']
+pack-proposal-line http://127.0.0.1:5193/#/admin/business/[synthetic-id] Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Business Solutions
+QA R8 Pack Studio
+
+Tư vấn, lập đề xuất và phát hành báo giá.
+
+QA R8 Pack Studio
+Đã gửi
+QA Pack quote
+
+QA Customer · In-app only
+
+Synthetic pack quote selection
+Không gian / sản phẩm: QA lounge
+Quy mô: 2
+
+500000
+Tư vấn
+Kênh
+Tin nhắn
+Trực tuyến
+Trực tiếp
+Ghi chú
+Kết quả
+Lưu buổi tư vấn
+Đề xuất sản phẩm
+Tóm tắt đề xuất
+Phiên bản đang bán
+Ghế băng Cella · Gỗ tối · 3.190.000 ₫
+Ghế băng Cella · Gỗ tự nhiên · 3.190.000 ₫
+Ghế băng Mộc · Gỗ tối · 3.190.000 ₫
+Ghế băng Mộc · Gỗ tự nhiên · 3.190.000 ₫
+Ghế băng Noma · Gỗ tối · 2.480.000 ₫
+Ghế băng Noma · Gỗ tự nhiên · 2.480.000 ₫
+QA Quote Pack Product · Red QA Quote · 120.000 ₫
+Số lượng
+Thêm vào đề xuất
+
+QA Quote Pack Product · Red QA Quote × 2 · 240.000 ₫ Bỏ
+
+Tổng dự kiến: 240.000 ₫
+
+Lưu đề xuất nháp
+Phát hành báo giá
+Phiên bản đề xuất
+Chọn đề xuất
+Hiệu lực đến
+Lưu báo giá nháp
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['SELECT', 'select-one', 'Tin nhắn\nTrực tuyến\nTrực tiếp', 'Kênh\nTin nhắn\nTrực tuyến\nTrực tiếp'], ['INPUT', 'text', '', 'Ghi chú'], ['INPUT', 'text', '', 'Kết quả'], ['BUTTON', 'button', 'Lưu buổi tư vấn', None], ['INPUT', 'text', '', 'Tóm tắt đề xuất'], ['SELECT', 'select-one', 'Ghế băng Cella · Gỗ tối · 3.190.000\xa0₫\nGhế băng Cel', 'Phiên bản đang bán\nGhế băng Cella · Gỗ tối · 3.190.000\xa0₫\nGhế'], ['INPUT', 'number', '', 'Số lượng'], ['BUTTON', 'button', 'Thêm vào đề xuất', None], ['BUTTON', 'submit', 'Bỏ', None], ['BUTTON', 'button', 'Lưu đề xuất nháp', None], ['SELECT', 'select-one', 'Chọn đề xuất', 'Phiên bản đề xuất\nChọn đề xuất'], ['INPUT', 'datetime-local', '', 'Hiệu lực đến'], ['BUTTON', 'button', 'Lưu báo giá nháp', None]]
+pack-quote-accepted http://127.0.0.1:5193/#/business/request/[synthetic-id] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Danh sách yêu cầu
+QA Pack quote
+Đã chấp nhận
+Doanh nghiệp
+QA R8 Pack Studio
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic pack quote selection
+Không gian / sản phẩm: QA lounge
+Quy mô: 2
+
+500000
+In-app only
+Phương án đã chia sẻ
+Phiên bản 1
+Đã chấp nhận
+
+QA Pack v1
+
+QA Quote Pack Product · Red QA Quote × 2
+26/12/2026
+Báo giá
+Đã chấp nhận
+QA Quote Pack Product · Red QA Quote × 2
+240.000₫
+Tổng báo giá
+240.000₫
+Hiệu lực đến 10:30:00 20/12/2027. Giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Tiếp tục mua từ báo giá
+CONTROLS [['BUTTON', 'button', 'Tiếp tục mua từ báo giá', None]]
+CASE [1440, 'R8 accepted quote captures explicit pack', 'FAIL', '']
+pack-stock-public-accepted http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+8
+Xem đơn
+Người mua & giao hàng
+Thanh toán
+Kiểm tra & đặt
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Tóm tắt đơn hàng
+8 sản phẩm
+QA Quote Pack Product
+Red QA Quote
+8 bộ × Bộ 4 QA Quote
+960.000 ₫
+Tạm tính
+960.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+960.000 ₫
+Sản phẩm
+QA Quote Pack Product
+Red QA Quote
+8 bộ × Bộ 4 QA Quote
+XóaLưu để mua sau
+−
+8
++
+960.000 ₫
+
+8 sản phẩm trong giỏ hàng
+
+Mã khuyến mãi
+Tiếp tục đặt hàng
+CONTROLS [['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', 'Lưu để mua sau', None], ['BUTTON', 'submit', '−', None], ['BUTTON', 'submit', '+', None], ['INPUT', 'text', '', ''], ['BUTTON', 'submit', '', None], ['BUTTON', 'button', 'Tiếp tục đặt hàng', None]]
+CASE [1440, 'G04 independent public selection full offered 8 packs accepted', 'PASS', '']
+pack-quote-cart http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+2
+Xem đơn
+Người mua & giao hàng
+Thanh toán
+Kiểm tra & đặt
+Mua cho: QA R8 Pack Studio· Từ báo giá: [synthetic-id]
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Tóm tắt đơn hàng
+2 sản phẩm
+QA Quote Pack Product× 2
+240.000 ₫
+Tạm tính
+240.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+240.000 ₫
+Sản phẩm
+QA Quote Pack Product
+Red QA Quote
+Xóa
+−
+2
++
+240.000 ₫
+
+2 sản phẩm trong giỏ hàng
+
+Mã khuyến mãi
+Tiếp tục đặt hàng
+CONTROLS [['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', '−', None], ['BUTTON', 'submit', '+', None], ['INPUT', 'text', '', ''], ['BUTTON', 'submit', '', None], ['BUTTON', 'button', 'Tiếp tục đặt hàng', None]]
+CASE [1440, 'R8 quote handoff exact pack quantity', 'FAIL', '']
+pack-accepted-after-price http://127.0.0.1:5193/#/business/request/[synthetic-id] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+2
+← Danh sách yêu cầu
+QA Pack quote
+Đã chấp nhận
+Doanh nghiệp
+QA R8 Pack Studio
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic pack quote selection
+Không gian / sản phẩm: QA lounge
+Quy mô: 2
+
+500000
+In-app only
+Phương án đã chia sẻ
+Phiên bản 1
+Đã chấp nhận
+
+QA Pack v1
+
+QA Quote Pack Product · Red QA Quote × 2
+26/12/2026
+Báo giá
+Đã chấp nhận
+QA Quote Pack Product · Red QA Quote × 2
+240.000₫
+Tổng báo giá
+240.000₫
+Hiệu lực đến 10:30:00 20/12/2027. Giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Tiếp tục mua từ báo giá
+CONTROLS [['BUTTON', 'button', 'Tiếp tục mua từ báo giá', None]]
+CASE [1440, 'R8 accepted quote original price immutable', 'FAIL', '']
