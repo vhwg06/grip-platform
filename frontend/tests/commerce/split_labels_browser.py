@@ -21,7 +21,7 @@ with sync_playwright() as p:
  assert staff.post("/api/v1/admin/session",data={"token":os.environ["ADMIN_TOKEN"]}).status==204
  for width in (390,1440):
   page=b.new_page(viewport={"width":width,"height":900});errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-  page.goto(url+"/#/orders");order=place(page);oid=order["id"]
+  page.goto(url+"/#/orders");expect(page.get_by_role("heading",name="Bạn chưa có đơn hàng")).to_be_visible();order=place(page);oid=order["id"]
   natural=next(x for x in order["items"] if x["variant_id"]=="natural");dark=next(x for x in order["items"] if x["variant_id"]=="dark")
   root=f"/api/v1/admin/orders/{oid}"
   first=staff.get(root+"/fulfillment").json()["groups"][0]
