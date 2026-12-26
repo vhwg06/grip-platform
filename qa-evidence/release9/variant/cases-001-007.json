@@ -1,0 +1,798 @@
+[
+  {
+    "id": "SC-GREEN-VARIANT-001",
+    "status": "PASS",
+    "detail": {
+      "initial_schema": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "vqa-color",
+            "definition_id": "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296",
+            "kind": "text",
+            "label": "VQA Color",
+            "role": "finish",
+            "values": [
+              {
+                "active": true,
+                "key": "t:black",
+                "label": "black",
+                "value": "black"
+              },
+              {
+                "active": true,
+                "key": "t:blue",
+                "label": "blue",
+                "value": "blue"
+              }
+            ]
+          },
+          {
+            "active": true,
+            "code": "vqa-length",
+            "definition_id": "a2273f7e-2d21-4773-b72b-4f85be76a002",
+            "kind": "number",
+            "label": "VQA Length",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "n:200000000",
+                "label": "200 mm",
+                "value": {
+                  "amount": 200,
+                  "unit": "mm"
+                }
+              },
+              {
+                "active": true,
+                "key": "n:300000000",
+                "label": "300 mm",
+                "value": {
+                  "amount": 300,
+                  "unit": "mm"
+                }
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      },
+      "initial_preview": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:200000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:300000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:200000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:300000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      },
+      "reorder": [
+        200,
+        {
+          "dimensions": [
+            {
+              "active": true,
+              "code": "vqa-length",
+              "definition_id": "a2273f7e-2d21-4773-b72b-4f85be76a002",
+              "kind": "number",
+              "label": "VQA Length",
+              "role": "size",
+              "values": [
+                {
+                  "active": true,
+                  "key": "n:300000000",
+                  "label": "300 mm",
+                  "value": {
+                    "amount": 300,
+                    "unit": "mm"
+                  }
+                },
+                {
+                  "active": true,
+                  "key": "n:200000000",
+                  "label": "200 mm",
+                  "value": {
+                    "amount": 200,
+                    "unit": "mm"
+                  }
+                }
+              ]
+            },
+            {
+              "active": true,
+              "code": "vqa-color",
+              "definition_id": "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296",
+              "kind": "text",
+              "label": "VQA Color",
+              "role": "finish",
+              "values": [
+                {
+                  "active": true,
+                  "key": "t:blue",
+                  "label": "blue",
+                  "value": "blue"
+                },
+                {
+                  "active": true,
+                  "key": "t:black",
+                  "label": "black",
+                  "value": "black"
+                }
+              ]
+            }
+          ],
+          "revision": 2
+        }
+      ],
+      "after_preview": {
+        "revision": 2,
+        "rows": [
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:300000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:300000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:200000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:200000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      },
+      "duplicate": [
+        422,
+        {
+          "error": "VARIANT_DIMENSION_DUPLICATED"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-002",
+    "status": "PASS",
+    "detail": {
+      "missing": [
+        422,
+        {
+          "error": "MISSING_DIMENSION_VALUE"
+        }
+      ],
+      "unexpected": [
+        422,
+        {
+          "error": "UNEXPECTED_DIMENSION_VALUE"
+        }
+      ],
+      "persisted": 0
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-003",
+    "status": "PASS",
+    "detail": {
+      "outside": [
+        422,
+        {
+          "error": "INVALID_DIMENSION_VALUE"
+        }
+      ],
+      "inactive": [
+        422,
+        {
+          "error": "ATTRIBUTE_OPTION_INACTIVE"
+        }
+      ],
+      "persisted": 0
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-004",
+    "status": "PASS",
+    "detail": {
+      "remove_dimension": [
+        409,
+        {
+          "error": "VARIANT_DIMENSION_LOCKED"
+        }
+      ],
+      "replace": [
+        409,
+        {
+          "error": "VARIANT_DIMENSION_LOCKED"
+        }
+      ],
+      "add": [
+        200,
+        {
+          "dimensions": [
+            {
+              "active": true,
+              "code": "vqa-color",
+              "definition_id": "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296",
+              "kind": "text",
+              "label": "VQA Color",
+              "role": "finish",
+              "values": [
+                {
+                  "active": true,
+                  "key": "t:black",
+                  "label": "black",
+                  "value": "black"
+                },
+                {
+                  "active": true,
+                  "key": "t:blue",
+                  "label": "blue",
+                  "value": "blue"
+                },
+                {
+                  "active": true,
+                  "key": "t:red",
+                  "label": "red",
+                  "value": "red"
+                }
+              ]
+            }
+          ],
+          "revision": 5
+        }
+      ],
+      "reorder": [
+        200,
+        {
+          "dimensions": [
+            {
+              "active": true,
+              "code": "vqa-color",
+              "definition_id": "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296",
+              "kind": "text",
+              "label": "VQA Color",
+              "role": "finish",
+              "values": [
+                {
+                  "active": true,
+                  "key": "t:red",
+                  "label": "red",
+                  "value": "red"
+                },
+                {
+                  "active": true,
+                  "key": "t:blue",
+                  "label": "blue",
+                  "value": "blue"
+                },
+                {
+                  "active": true,
+                  "key": "t:black",
+                  "label": "black",
+                  "value": "black"
+                }
+              ]
+            }
+          ],
+          "revision": 6
+        }
+      ],
+      "preview": {
+        "revision": 6,
+        "rows": [
+          {
+            "canonical": "vqa-color=t:red",
+            "selection": {
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "red"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue",
+            "selection": {
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black",
+            "selection": {
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+            },
+            "status": "existing",
+            "variant_id": "f2938f9e2462447fbc0380490465d55b"
+          }
+        ],
+        "total": 3,
+        "warning": null
+      },
+      "remove_used": [
+        409,
+        {
+          "error": "VARIANT_DIMENSION_LOCKED"
+        }
+      ],
+      "variant_before": {
+        "active": false,
+        "canonical": "vqa-color=t:black",
+        "label": "black",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+        },
+        "sku": "vqa-r9-004-black",
+        "stock": 0,
+        "variant_id": "f2938f9e2462447fbc0380490465d55b"
+      },
+      "after": [
+        {
+          "active": true,
+          "canonical": "vqa-color=t:black",
+          "label": "black",
+          "pack": "",
+          "price_vnd": 99000,
+          "selection": {
+            "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+          },
+          "sku": "vqa-r9-004-black",
+          "stock": 3,
+          "variant_id": "f2938f9e2462447fbc0380490465d55b"
+        }
+      ],
+      "schema": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "vqa-color",
+            "definition_id": "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296",
+            "kind": "text",
+            "label": "VQA Color",
+            "role": "finish",
+            "values": [
+              {
+                "active": true,
+                "key": "t:red",
+                "label": "red",
+                "value": "red"
+              },
+              {
+                "active": true,
+                "key": "t:blue",
+                "label": "blue",
+                "value": "blue"
+              },
+              {
+                "active": true,
+                "key": "t:black",
+                "label": "black",
+                "value": "black"
+              }
+            ]
+          }
+        ],
+        "revision": 6
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-005",
+    "status": "PASS",
+    "detail": {
+      "before": {
+        "active": false,
+        "canonical": "vqa-color=t:black handle",
+        "label": "black handle",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black handle"
+        },
+        "sku": "vqa-r9-005-first",
+        "stock": 0,
+        "variant_id": "5e1db6f0494e42ddb9896b7e7b28ca92"
+      },
+      "duplicate": [
+        409,
+        {
+          "error": "DUPLICATE_VARIANT_COMBINATION"
+        }
+      ],
+      "after": [
+        {
+          "active": false,
+          "canonical": "vqa-color=t:black handle",
+          "label": "black handle",
+          "pack": "",
+          "price_vnd": 0,
+          "selection": {
+            "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black handle"
+          },
+          "sku": "vqa-r9-005-first",
+          "stock": 0,
+          "variant_id": "5e1db6f0494e42ddb9896b7e7b28ca92"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-006",
+    "status": "PASS",
+    "detail": {
+      "before": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:200000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:200000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:300000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:300000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      },
+      "display_reorder": [
+        200,
+        {
+          "dimensions": [
+            {
+              "active": true,
+              "code": "vqa-color",
+              "definition_id": "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296",
+              "kind": "text",
+              "label": "VQA Color",
+              "role": "finish",
+              "values": [
+                {
+                  "active": true,
+                  "key": "t:blue",
+                  "label": "blue",
+                  "value": "blue"
+                },
+                {
+                  "active": true,
+                  "key": "t:black",
+                  "label": "black",
+                  "value": "black"
+                }
+              ]
+            },
+            {
+              "active": true,
+              "code": "vqa-length",
+              "definition_id": "a2273f7e-2d21-4773-b72b-4f85be76a002",
+              "kind": "number",
+              "label": "VQA Length",
+              "role": "size",
+              "values": [
+                {
+                  "active": true,
+                  "key": "n:300000000",
+                  "label": "300 mm",
+                  "value": {
+                    "amount": 300,
+                    "unit": "mm"
+                  }
+                },
+                {
+                  "active": true,
+                  "key": "n:200000000",
+                  "label": "200 mm",
+                  "value": {
+                    "amount": 200,
+                    "unit": "mm"
+                  }
+                }
+              ]
+            }
+          ],
+          "revision": 2
+        }
+      ],
+      "after": {
+        "revision": 2,
+        "rows": [
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:300000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:200000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:300000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:200000000",
+            "selection": {
+              "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      },
+      "first": {
+        "active": false,
+        "canonical": "vqa-color=t:black|vqa-length=n:200000000",
+        "label": "black · 200 mm",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+            "amount": 200,
+            "unit": "mm"
+          },
+          "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+        },
+        "sku": "vqa-r9-006-first",
+        "stock": 0,
+        "variant_id": "db47cae86e644a1286be991d6a68d810"
+      },
+      "equivalent": [
+        409,
+        {
+          "error": "DUPLICATE_VARIANT_COMBINATION"
+        }
+      ],
+      "client_canonical": [
+        422,
+        "Failed to deserialize the JSON body into the target type: canonical: unknown field `canonical`, expected one of `revision`, `selection`, `sku`, `label` at line 1 column 204"
+      ],
+      "persisted": [
+        {
+          "active": false,
+          "canonical": "vqa-color=t:black|vqa-length=n:200000000",
+          "label": "black · 200 mm",
+          "pack": "",
+          "price_vnd": 0,
+          "selection": {
+            "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+              "amount": 200,
+              "unit": "mm"
+            },
+            "f8c2bfdc-de30-4aa1-b66a-ad15b0be5296": "black"
+          },
+          "sku": "vqa-r9-006-first",
+          "stock": 0,
+          "variant_id": "db47cae86e644a1286be991d6a68d810"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-007",
+    "status": "PASS",
+    "detail": {
+      "before": {
+        "active": false,
+        "canonical": "vqa-length=n:300000000",
+        "label": "300 mm",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+            "amount": 300,
+            "unit": "mm"
+          }
+        },
+        "sku": "vqa-r9-007",
+        "stock": 0,
+        "variant_id": "65175ac76cfc493885fc0a2efab4007f"
+      },
+      "write": [
+        200,
+        {
+          "revision": 4,
+          "values": [
+            {
+              "definition_id": "4abef99c-963a-48d8-b4a0-79db93da2005",
+              "label": "VQA HandleLength",
+              "reference_name": null,
+              "value": {
+                "millimetres_scaled": 1200000000,
+                "scale": 1000000
+              }
+            }
+          ]
+        }
+      ],
+      "read": {
+        "revision": 4,
+        "values": [
+          {
+            "definition_id": "4abef99c-963a-48d8-b4a0-79db93da2005",
+            "label": "VQA HandleLength",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 1200000000,
+              "scale": 1000000
+            }
+          }
+        ]
+      },
+      "after": {
+        "active": false,
+        "canonical": "vqa-length=n:300000000",
+        "label": "300 mm",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "a2273f7e-2d21-4773-b72b-4f85be76a002": {
+            "amount": 300,
+            "unit": "mm"
+          }
+        },
+        "sku": "vqa-r9-007",
+        "stock": 0,
+        "variant_id": "65175ac76cfc493885fc0a2efab4007f"
+      },
+      "invalid_scope": [
+        422,
+        {
+          "error": "INVALID_VARIANT_TECHNICAL_VALUE"
+        }
+      ]
+    }
+  }
+]
