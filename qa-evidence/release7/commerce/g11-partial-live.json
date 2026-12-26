@@ -1,0 +1,102 @@
+[
+  {
+    "id": "390-G11-date",
+    "status": "PASS",
+    "details": {
+      "consent_checked": false,
+      "stayed_buyer": true,
+      "new_quotes": 0,
+      "body": "h vụ\nTạm tính\n12.760.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nLịch khả dụng\nChọn ngày\n2026-12-28\n2026-12-29\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nLắp đặt Ghế băng Mộc · Gỗ tối\nSố lượng lắp đặt · Ghế băng Mộc · Gỗ tối\n1\n2\n\nPhí lắp đặt dự kiến: 150.000 ₫\n\nLịch lắp đặt cùng ngày giao đã chọn: 2026-12-29\n\nTôi đồng ý phí và lịch lắp đặt đã chọn.\nVui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại trước khi tiếp tục.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+    }
+  },
+  {
+    "id": "390-G11-date-snapshot",
+    "status": "PASS",
+    "details": {
+      "original": "2026-12-28",
+      "changed": "2026-12-29",
+      "snapshot": {
+        "schedule_mode": "same_day_delivery",
+        "slot": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "390-G11-qty-fee",
+    "status": "PASS",
+    "details": {
+      "consent_checked": false,
+      "stayed_buyer": true,
+      "new_quotes": 0,
+      "body": "h vụ\nTạm tính\n12.760.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nLịch khả dụng\nChọn ngày\n2026-12-28\n2026-12-29\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nLắp đặt Ghế băng Mộc · Gỗ tối\nSố lượng lắp đặt · Ghế băng Mộc · Gỗ tối\n1\n2\n\nPhí lắp đặt dự kiến: 300.000 ₫\n\nLịch lắp đặt cùng ngày giao đã chọn: 2026-12-29\n\nTôi đồng ý phí và lịch lắp đặt đã chọn.\nVui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại trước khi tiếp tục.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+    }
+  },
+  {
+    "id": "390-G11-qty-snapshot",
+    "status": "PASS",
+    "details": {
+      "assembly_lines": [
+        {
+          "name": "Ghế băng Mộc",
+          "product_id": "moc",
+          "quantity": 2,
+          "sku": "MOC-DARK",
+          "total_vnd": 300000,
+          "unit_fee_vnd": 150000,
+          "variant_id": "dark",
+          "variant_label": "Gỗ tối"
+        }
+      ],
+      "fee": 300000
+    }
+  },
+  {
+    "id": "390-G11-line-fee",
+    "status": "PASS",
+    "details": {
+      "consent_checked": false,
+      "stayed_buyer": true,
+      "new_quotes": 0,
+      "body": "tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nLịch khả dụng\nChọn ngày\n2026-12-28\n2026-12-29\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nSố lượng lắp đặt · Ghế băng Mộc · Gỗ tự nhiên\n1\n2\nLắp đặt Ghế băng Mộc · Gỗ tối\nSố lượng lắp đặt · Ghế băng Mộc · Gỗ tối\n1\n2\n\nPhí lắp đặt dự kiến: 600.000 ₫\n\nLịch lắp đặt cùng ngày giao đã chọn: 2026-12-29\n\nTôi đồng ý phí và lịch lắp đặt đã chọn.\nVui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại trước khi tiếp tục.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+    }
+  },
+  {
+    "id": "390-G11-line-snapshot",
+    "status": "PASS",
+    "details": {
+      "assembly_lines": [
+        {
+          "name": "Ghế băng Mộc",
+          "product_id": "moc",
+          "quantity": 2,
+          "sku": "MOC-DARK",
+          "total_vnd": 300000,
+          "unit_fee_vnd": 150000,
+          "variant_id": "dark",
+          "variant_label": "Gỗ tối"
+        },
+        {
+          "name": "Ghế băng Mộc",
+          "product_id": "moc",
+          "quantity": 2,
+          "sku": "MOC-NATURAL",
+          "total_vnd": 300000,
+          "unit_fee_vnd": 150000,
+          "variant_id": "natural",
+          "variant_label": "Gỗ tự nhiên"
+        }
+      ],
+      "fee": 600000
+    }
+  },
+  {
+    "id": "1440-G11-date",
+    "status": "PASS",
+    "details": {
+      "consent_checked": false,
+      "stayed_buyer": true,
+      "new_quotes": 0,
+      "body": "h vụ\nTạm tính\n12.760.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nLịch khả dụng\nChọn ngày\n2026-12-28\n2026-12-29\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nLắp đặt Ghế băng Mộc · Gỗ tối\nSố lượng lắp đặt · Ghế băng Mộc · Gỗ tối\n1\n2\n\nPhí lắp đặt dự kiến: 150.000 ₫\n\nLịch lắp đặt cùng ngày giao đã chọn: 2026-12-29\n\nTôi đồng ý phí và lịch lắp đặt đã chọn.\nVui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại trước khi tiếp tục.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+    }
+  }
+]
