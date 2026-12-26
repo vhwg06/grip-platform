@@ -1,0 +1,60 @@
+{
+  "fixed_values": [
+    {
+      "definition_id": "83576ac8-636a-43ac-9417-f3da08faf5c2",
+      "label": "QA R8 Fixed Pack",
+      "reference_name": "Bộ 4 QA",
+      "value": "76aef3d4-f084-4282-8ef3-c3e102621705"
+    }
+  ],
+  "typed_dimensions": [
+    {
+      "definition_id": "f2518fe0-55c1-425f-be2f-bfbcec4c5d85",
+      "code": "qa_r8_finish",
+      "label": "QA R8 Finish",
+      "role": "finish",
+      "active": true,
+      "kind": "enum",
+      "values": [
+        {
+          "value": "ea9b3ca3-1860-4bd6-81f5-b505001dee1d",
+          "label": "Red",
+          "key": "e:red",
+          "active": true
+        }
+      ]
+    }
+  ],
+  "model": {
+    "id": "qa-r8-fixed",
+    "slug": "qa-r8-fixed",
+    "name": "QA R8 Fixed",
+    "description": "Sản phẩm tổng hợp QA",
+    "category": "Ghế băng",
+    "default_variant_id": "c076d021f31547c5b59cbdd08e252f0e",
+    "image": "/assets/storefront/21a9cbcb40e42432.webp",
+    "price_vnd": 120000,
+    "variant_count": 1,
+    "merchandising": null
+  },
+  "variants": [
+    {
+      "id": "c076d021f31547c5b59cbdd08e252f0e",
+      "sku": "qa-r8-fixed-red",
+      "label": "Red",
+      "price_vnd": 120000,
+      "finish": "Red",
+      "size": "",
+      "pack": "Bộ 4 QA",
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "typed_selection": {
+        "f2518fe0-55c1-425f-be2f-bfbcec4c5d85": "ea9b3ca3-1860-4bd6-81f5-b505001dee1d"
+      },
+      "technical": []
+    }
+  ],
+  "dimensions": [],
+  "gallery": [],
+  "information": [],
+  "related": []
+}
