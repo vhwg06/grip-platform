@@ -3,6 +3,7 @@
   import type {OrderService,ApiOrder,FulfillmentView,FulfillmentGroup} from './api';
   import {dateText,errText,statusLabel} from './order-view';
   import {refreshOrderDetail} from './order-refresh';
+  import {historicalAllocationLabel} from './purchase-labels';
   import Button from '../../lib/foundation/Button.svelte';
   let {api,order,orderId,onRefreshStart,onRefreshComplete}:{api:OrderService;order:ApiOrder;orderId:string;onRefreshStart:(id:string)=>void;onRefreshComplete:(order:ApiOrder)=>void}=$props();
   let view=$state<FulfillmentView|null>(null),error=$state(''),notice=$state(''),busy=$state(false),refreshRequired=$state(true),loading=$state(false),groupId=$state(''),slot=$state('');
@@ -49,7 +50,7 @@
   {#if !view.groups.length}<p>Đơn này chưa có thông tin giao nhận.</p>{/if}
   {#each view.groups as g,i(g.id)}
    <article class="panel stack"><div><small>Nhóm {i+1} · {g.method==='pickup'?'Nhận tại điểm':'Giao hàng'}</small><h3>{g.label}</h3><strong>{names[g.status]||g.status}</strong><p>Lịch hiện tại: {g.slot}</p></div>
-    <ul>{#each g.allocations as a}<li>{order.items.find(l=>l.line_id===a.line_id)?.name||'Sản phẩm đã mua'} × {a.quantity}</li>{/each}</ul>
+    <ul>{#each g.allocations as a}<li>{historicalAllocationLabel(order.items,a)}</li>{/each}</ul>
     <details><summary>Lịch sử nhóm</summary><ol>{#each g.events as ev}<li>{dateText(ev.created_at)} · {names[ev.event]||ev.event}{ev.slot?' · '+ev.slot:''}</li>{/each}</ol></details>
     {#if g.reschedule_blocked_reason==='ASSEMBLY_REPLAN_REQUIRED'}<p class="muted">Nhóm có lịch lắp đặt đã xác nhận. Liên hệ hỗ trợ để lập lại cả hai lịch.</p>{/if}
     {#if g.reschedule_slots.length&&!refreshRequired}
