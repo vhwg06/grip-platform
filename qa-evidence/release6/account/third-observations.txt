@@ -1,0 +1,154 @@
+G23-reject-confirm http://127.0.0.1:5193/#/admin/reviews Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Sản phẩm
+Kiểm duyệt đánh giá
+Về danh sách
+QA R6 delivery feedback
+
+moc · 1/5 · Chờ duyệt
+
+My shipment arrived late, this comment describes delivery rather than the actual product.
+
+Đã xác minh đơn mua hàng.
+
+Mở sản phẩm
+Mở hồ sơ khách hàng
+Mở đơn hàng
+Phê duyệt
+Từ chối
+
+Xác nhận thao tác kiểm duyệt này?
+
+Lý do
+Chọn lý do
+Nội dung rác
+Không liên quan
+Nội dung xúc phạm
+Thông tin riêng tư
+Xác nhận
+Hủy
+Lịch sử kiểm duyệt
+
+Chưa có lịch sử.
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Về danh sách', None], ['BUTTON', 'button', 'Phê duyệt', None], ['BUTTON', 'button', 'Từ chối', None], ['SELECT', 'select-one', 'Chọn lý do\nNội dung rác\nKhông liên quan\nNội dung x', 'Lý do\nChọn lý do\nNội dung rác\nKhông liên quan\nNội dung xúc p'], ['BUTTON', 'button', 'Xác nhận', None], ['BUTTON', 'button', 'Hủy', None]]
+G23-rejected-public http://127.0.0.1:5193/#/engagement/reviews?product=moc Đến nội dung chính
+GRIP
+← Sản phẩm
+Đánh giá sản phẩm
+Ghế băng Mộc
+Ghế băng gỗ tự nhiên.
+
+Chưa có đánh giá đã được duyệt cho sản phẩm này.
+
+Đăng nhập để kiểm tra quyền đánh giá
+CONTROLS [['BUTTON', 'button', '', None]]
+G23-rejected-audit http://127.0.0.1:5193/#/admin/reviews Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Sản phẩm
+Kiểm duyệt đánh giá
+Về danh sách
+QA R6 delivery feedback
+
+moc · 1/5 · Đã từ chối
+
+My shipment arrived late, this comment describes delivery rather than the actual product.
+
+Đã xác minh đơn mua hàng.
+
+Mở sản phẩm
+Mở hồ sơ khách hàng
+Mở đơn hàng
+Lịch sử kiểm duyệt
+
+reject · off_topic
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Về danh sách', None]]
+G04-unavailable-cart http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+3
+Xem đơn
+Người mua & giao hàng
+Thanh toán
+Kiểm tra & đặt
+Mua cho: QA R6 business· Từ báo giá: e6e2a27e-fa86-4b3e-810e-eb667129085a
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Tóm tắt đơn hàng
+3 sản phẩm
+Ghế băng Cella × 3
+Đang xác nhận…
+Tạm tính
+Đang xác nhận…
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+Đang xác nhận…
+Sản phẩm
+Ghế băng Cella
+Gỗ tối
+Xóa
+−
+3
++
+9.570.000 ₫
+
+Sản phẩm hiện không còn khả dụng.
+
+3 sản phẩm trong giỏ hàng
+
+Mã khuyến mãi
+Tiếp tục đặt hàng
+CONTROLS [['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', '−', None], ['BUTTON', 'submit', '+', None], ['INPUT', 'text', '', ''], ['BUTTON', 'submit', '', None], ['BUTTON', 'button', 'Tiếp tục đặt hàng', None]]
+CASE [390, 'MEM-I02/06 owner transfer', 'PASS', '']
+CASE [390, 'MEM-I03 removed account remains', 'PASS', '']
+CASE [390, 'MEM-I03 removed membership cannot initiate business', 'PASS', '']
+CASE [390, 'MEM-I07 inactive company blocked', 'PASS', '']
+CASE [390, 'ORD-ENG-004 not eligible pre-delivery', 'PASS', '']
+CASE [390, 'G23 one active review no second UI submission', 'PASS', '']
+CASE [390, 'ENG-REV-008 moderation pending hidden', 'PASS', '']
+CASE [390, 'G23 moderator cannot edit review text', 'PASS', '']
+CASE [390, 'G23 rejected review not public', 'PASS', '']
+CASE [390, 'G23 rejected audit exists', 'FAIL', '']
