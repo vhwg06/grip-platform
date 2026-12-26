@@ -1,0 +1,181 @@
+STAFF_QUOTE_proposal_draft_v1 HTTP 200 {"proposals": [{"version": 1, "status": "draft", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}], "quotations": []}
+STAFF_QUOTE_quote_draft_v1 HTTP 200 {"proposals": [{"version": 1, "status": "shared", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}], "quotations": [{"status": "draft", "total_vnd": 120000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}]}
+STAFF_QUOTE_quote_issued_v1 HTTP 200 {"proposals": [{"version": 1, "status": "shared", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}], "quotations": [{"status": "issued", "total_vnd": 120000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}]}
+QUOTE_API_V1_ISSUED HTTP 200 {"proposals": [{"version": 1, "status": "shared", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}], "quotations": [{"status": "issued", "total_vnd": 120000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}]}
+STAFF_QUOTE_proposal_draft_v2 HTTP 200 {"proposals": [{"version": 1, "status": "shared", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"version": 2, "status": "draft", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}], "quotations": [{"status": "superseded", "total_vnd": 120000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}]}
+STAFF_QUOTE_quote_draft_v2 HTTP 200 {"proposals": [{"version": 1, "status": "superseded", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"version": 2, "status": "shared", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}], "quotations": [{"status": "superseded", "total_vnd": 120000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"status": "draft", "total_vnd": 240000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}]}
+STAFF_QUOTE_quote_issued_v2 HTTP 200 {"proposals": [{"version": 1, "status": "superseded", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"version": 2, "status": "shared", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}], "quotations": [{"status": "superseded", "total_vnd": 120000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"status": "issued", "total_vnd": 240000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}]}
+QUOTE_API_V2_ISSUED HTTP 200 {"proposals": [{"version": 1, "status": "superseded", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"version": 2, "status": "shared", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}], "quotations": [{"status": "superseded", "total_vnd": 120000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"status": "issued", "total_vnd": 240000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}]}
+OBSERVED_ACCEPT_API HTTP 200 {"proposals": [{"version": 1, "status": "superseded", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"version": 2, "status": "accepted", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}], "quotations": [{"status": "superseded", "total_vnd": 120000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"status": "accepted", "total_vnd": 240000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}]}
+QUOTE_API_AFTER_CATALOG_CHANGE HTTP 200 {"proposals": [{"version": 1, "status": "superseded", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"version": 2, "status": "accepted", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}], "quotations": [{"status": "superseded", "total_vnd": 120000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}, {"status": "accepted", "total_vnd": 240000, "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-1]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}]}]}
+pack-proposal-line-v2 http://127.0.0.1:5193/#/admin/business/[synthetic-2] Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Business Solutions
+QA R9 Pack Studio
+
+Tư vấn, lập đề xuất và phát hành báo giá.
+
+QA R9 Pack Studio
+Đã yêu cầu điều chỉnh
+QA Pack quote
+
+QA Customer · In-app only
+
+Synthetic pack quote selection
+Không gian / sản phẩm: QA lounge
+Quy mô: 2
+
+500000
+
+Khách yêu cầu điều chỉnh: QA revise from one to two packs
+
+Tư vấn
+Kênh
+Tin nhắn
+Trực tuyến
+Trực tiếp
+Ghi chú
+Kết quả
+Lưu buổi tư vấn
+Đề xuất sản phẩm
+Tóm tắt đề xuất
+Phiên bản đang bán
+Ghế băng Cella · Gỗ tối · 3.190.000 ₫
+Ghế băng Cella · Gỗ tự nhiên · 3.190.000 ₫
+Ghế băng Mộc · Gỗ tối · 3.190.000 ₫
+Ghế băng Mộc · Gỗ tự nhiên · 3.190.000 ₫
+Ghế băng Noma · Gỗ tối · 2.480.000 ₫
+Ghế băng Noma · Gỗ tự nhiên · 2.480.000 ₫
+QA Quote Pack Product · Red QA Quote · Quy cách: Bộ 4 QA Quote · 120.000 ₫ / đơn vị bán
+Số lượng
+Thêm vào đề xuất
+
+QA Quote Pack Product · Red QA Quote · 2 đơn vị bán × Bộ 4 QA Quote · 240.000 ₫ Bỏ
+
+Tổng dự kiến: 240.000 ₫
+
+Lưu đề xuất nháp
+Phiên bản 1 · QA Pack v1 Đã chia sẻ
+
+QA Quote Pack Product · Red QA Quote · 1 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+
+Phát hành báo giá
+Phiên bản đề xuất
+Chọn đề xuất
+QA Pack v1
+Hiệu lực đến
+Lưu báo giá nháp
+
+Đã thay thế · 120.000 ₫
+
+QA Quote Pack Product · Red QA Quote · 1 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc) · 120.000 ₫
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['SELECT', 'select-one', 'Tin nhắn\nTrực tuyến\nTrực tiếp', 'Kênh\nTin nhắn\nTrực tuyến\nTrực tiếp'], ['INPUT', 'text', '', 'Ghi chú'], ['INPUT', 'text', '', 'Kết quả'], ['BUTTON', 'button', 'Lưu buổi tư vấn', None], ['INPUT', 'text', '', 'Tóm tắt đề xuất'], ['SELECT', 'select-one', 'Ghế băng Cella · Gỗ tối · 3.190.000\xa0₫\nGhế băng Cel', 'Phiên bản đang bán\nGhế băng Cella · Gỗ tối · 3.190.000\xa0₫\nGhế'], ['INPUT', 'number', '', 'Số lượng'], ['BUTTON', 'button', 'Thêm vào đề xuất', None], ['BUTTON', 'submit', 'Bỏ', None], ['BUTTON', 'button', 'Lưu đề xuất nháp', None], ['SELECT', 'select-one', 'Chọn đề xuất\nQA Pack v1', 'Phiên bản đề xuất\nChọn đề xuất\nQA Pack v1'], ['INPUT', 'datetime-local', '', 'Hiệu lực đến'], ['BUTTON', 'button', 'Lưu báo giá nháp', None]]
+pack-quote-v2-issued http://127.0.0.1:5193/#/business/request/[synthetic-2] Đến nội dung chính
+GRIP
+← Danh sách yêu cầu
+QA Pack quote
+Đã phát hành báo giá
+Doanh nghiệp
+QA R9 Pack Studio
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic pack quote selection
+Không gian / sản phẩm: QA lounge
+Quy mô: 2
+
+500000
+In-app only
+Phương án đã chia sẻ
+Phiên bản 2
+Đã chia sẻ
+
+QA Pack v2
+
+QA Quote Pack Product · Red QA Quote · 2 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+26/12/2026
+Phiên bản 1
+Đã thay thế
+
+QA Pack v1
+
+QA Quote Pack Product · Red QA Quote · 1 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+26/12/2026
+Lịch sử điều chỉnh
+
+QA revise from one to two packs
+
+Báo giá
+Có hiệu lực
+QA Quote Pack Product · Red QA Quote · 2 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+240.000₫
+Tổng báo giá
+240.000₫
+Hiệu lực đến 10:30:00 20/12/2027. Quy cách, giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Chấp nhận báo giá
+Từ chối báo giá
+Yêu cầu điều chỉnh
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Chấp nhận báo giá', None], ['BUTTON', 'button', 'Từ chối báo giá', None], ['BUTTON', 'button', 'Yêu cầu điều chỉnh', None]]
+pack-quote-accepted http://127.0.0.1:5193/#/business/request/[synthetic-2] Đến nội dung chính
+GRIP
+← Danh sách yêu cầu
+QA Pack quote
+Đã chấp nhận
+Doanh nghiệp
+QA R9 Pack Studio
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic pack quote selection
+Không gian / sản phẩm: QA lounge
+Quy mô: 2
+
+500000
+In-app only
+Phương án đã chia sẻ
+Phiên bản 2
+Đã chấp nhận
+
+QA Pack v2
+
+QA Quote Pack Product · Red QA Quote · 2 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+26/12/2026
+Phiên bản 1
+Đã thay thế
+
+QA Pack v1
+
+QA Quote Pack Product · Red QA Quote · 1 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+26/12/2026
+Lịch sử điều chỉnh
+
+QA revise from one to two packs
+
+Báo giá
+Đã chấp nhận
+QA Quote Pack Product · Red QA Quote · 2 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+240.000₫
+Tổng báo giá
+240.000₫
+Hiệu lực đến 10:30:00 20/12/2027. Quy cách, giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Tiếp tục mua từ báo giá
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Tiếp tục mua từ báo giá', None]]
