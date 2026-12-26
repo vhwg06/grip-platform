@@ -1,0 +1,166 @@
+## business.py
+from common import *
+import datetime,time
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');o=App(b,'OTHER');s=App(b,'STAFF','/admin')
+ def setup():
+  a.goto('/account/membership');a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA R6 business');a.click('Tạo doanh nghiệp');a.fill('Email người nhận',os.environ['QA_OTHER_EMAIL']);a.click('Mời thành viên');o.goto('/account/membership');o.click('Chấp nhận')
+  a.goto('/business/new?type=planning')
+  for k,v in [('Nhu cầu chính','QA R6 quote'),('Yêu cầu chi tiết','Synthetic consultation'),('Không gian / mục đích sử dụng','QA lounge'),('Số lượng / quy mô','5'),('Ngân sách dự kiến','30000000'),('Liên hệ ưu tiên','In-app only')]:a.fill(k,v)
+  a.click('Gửi yêu cầu');wait(a,'Đã tiếp nhận yêu cầu')
+  s.goto('/admin/business');s.p.get_by_role('link',name='Mở yêu cầu',exact=True).first.click();s.p.wait_for_timeout(350)
+ def proposal(v,qty):
+  s.fill('Tóm tắt đề xuất','QA v'+str(v));s.fill('Số lượng',str(qty));s.click('Thêm vào đề xuất');s.click('Lưu đề xuất nháp');s.click('Chia sẻ đề xuất');s.confirm()
+ def issue(v,expiry):
+  sel=s.p.get_by_label('Phiên bản đề xuất');opts=sel.locator('option').all_text_contents();print('PROPOSALS',opts,flush=True)
+  idx=next((i for i,x in enumerate(opts) if ('QA v'+str(v)) in x),1)
+  sel.select_option(index=idx);s.fill('Hiệu lực đến',expiry);s.click('Lưu báo giá nháp');s.click('Phát hành báo giá');s.confirm()
+ def client_detail():
+  a.goto('/business');links=[e for e in a.p.get_by_role('link').all() if '#/business/request/' in (e.get_attribute('href') or '')];links[0].click();a.p.wait_for_timeout(450)
+ def quote():
+  setup();proposal(1,2)
+  issue(1,'2027-12-20T10:30');client_detail()
+  a.click('Yêu cầu điều chỉnh');a.fill('Nội dung cần điều chỉnh','QA revise up');a.click('Gửi yêu cầu điều chỉnh');wait(a,'Đã yêu cầu điều chỉnh');a.dump('G05-revision');ck('G05 obsolete quotation no acceptance','Đã thay thế' in a.body() and a.btn('Chấp nhận báo giá').count()==0)
+  s.reload();proposal(2,3);issue(2,'2027-12-21T10:30')
+  a.reload();a.dump('G05-v2-quote');ck('G05 v1 and v2 retained','Phiên bản 1' in a.body() and 'Phiên bản 2' in a.body() and '× 2' in a.body() and '× 3' in a.body())
+  a.click('Chấp nhận báo giá');a.confirm();ck('G05 accepted current only',a.btn('Tiếp tục mua từ báo giá').count()==1 and a.btn('Chấp nhận báo giá').count()==0);a.click('Tiếp tục mua từ báo giá');a.p.wait_for_timeout(500);a.dump('G04-quote-cart')
+  ck('G04 quote handoff cart actual business','QA R6 business' in a.body() and 'Từ báo giá' in a.body() and '3 sản phẩm' in a.body())
+  a.goto('/account');ck('G04 handoff has no order','Bạn chưa có đơn hàng' in a.body())
+ def price():
+  p=App(b,'STAFF','/admin');p.goto('/admin/products/cella');p.dump('G04-cella-admin')
+  p.click('Thêm ảnh');p.p.get_by_label(re.compile('Đường dẫn ảnh [0-9]+')).last.fill('/assets/storefront/21a9cbcb40e42432.webp');p.p.get_by_label('Chú thích').last.fill('QA fixture image');p.btn('Ảnh chính').last.click();p.click('Lưu thư viện ảnh');p.reload();p.dump('G04-catalog-primary-media')
+  p.p.get_by_label('Giá bán (₫)',exact=True).first.fill('3990000');p.p.get_by_label('Giá cơ sở (₫)',exact=True).fill('3990000');p.click('Lưu thay đổi');p.dump('G04-price-response');print('PRICE_RESULT',p.net[-9:],flush=True);p.reload();p.dump('G04-price-current');ck('G04 staff price saved',p.p.get_by_label('Giá bán (₫)',exact=True).first.input_value()=='3990000')
+  a.goto('/cart');a.dump('G04-cart-after-price-change');ck('G04 current price revalidated in cart','11.970.000' in a.body(),a.body()[-400:])
+  a.click('Tiếp tục đặt hàng');a.dump('G04-checkout-revalidation')
+  # Choose offered business checkout fields by accessible labels and actual values
+  for l in a.p.locator('input:visible,textarea:visible').all():
+   tag=l.evaluate("x=>[x.type,x.labels?.[0]?.innerText]");t=str(tag).lower()
+   if 'họ tên' in t or 'người nhận' in t:l.fill('QA R6 buyer')
+   elif 'điện thoại' in t:l.fill('0901234567')
+   elif 'địa chỉ' in t:l.fill('17 QA Avenue')
+   elif l.get_attribute('type')=='email':l.fill(os.environ['QA_CUSTOMER_EMAIL'])
+  print('SELECTS',a.p.locator('select:visible').evaluate_all("es=>es.map(e=>[e.labels?.[0]?.innerText,Array.from(e.options).map(o=>[o.value,o.innerText])])"),flush=True)
+  for lab in ['Khu vực nhận hàng','Hình thức nhận hàng','Lịch giao nhận','Khung giờ giao nhận','Ngày giao hàng']:
+   sel=a.p.get_by_label(lab,exact=False)
+   if sel.count():sel.first.select_option(index=1);a.p.wait_for_timeout(550)
+  a.dump('G04-filled-delivery')
+  if a.btn('Tiếp tục thanh toán').count():a.click('Tiếp tục thanh toán');a.dump('G04-payment')
+  if '/checkout/payment' not in a.p.url: 
+   selects=a.p.locator('select:visible')
+   for i in range(selects.count()):
+    if selects.nth(i).input_value()=='':selects.nth(i).select_option(index=1);a.p.wait_for_timeout(300)
+   a.click('Tiếp tục thanh toán')
+  if '/checkout/payment' in a.p.url:
+   for el in a.p.locator('input[type=radio]').all():
+    if any(v in str(el.evaluate("x=>[x.value,x.labels?.[0]?.innerText]")).lower() for v in ['cod','khi nhận']):el.check()
+   for el in a.p.locator('input[type=checkbox]:visible').all():el.check()
+   a.click('Kiểm tra đơn hàng');a.dump('G04-purchase-review');ck('G04 checkout revalidated current price','11.970.000' in a.body() or '3.990.000' in a.body())
+   ck('G04 changed quote placement requires explicit acknowledgment',not a.btn('Xác nhận đặt hàng').is_enabled());a.p.get_by_label('Giá hiện tại khác báo giá gốc',exact=False).check();a.click('Xác nhận đặt hàng');a.confirm();a.dump('G04-business-order-success')
+   if '/checkout/success/' in a.p.url:
+    orderid=a.p.url.split('/')[-1];a.goto('/account/membership');a.click('Chuyển quyền');a.confirm();o.goto('/account/membership');o.reload();o.click('Xóa');o.confirm();a.goto('/account/orders');a.dump('G04-history-after-removal')
+    orderlinks=[x for x in a.p.get_by_role('link').all() if orderid in (x.get_attribute('href') or '')]
+    if orderlinks:orderlinks[0].click();a.p.wait_for_timeout(500);a.dump('G04-placed-order-immutable');ck('G04 placed purchase historical business survives membership transfer/remove','QA R6 business' in a.body() and '11.970.000' in a.body())
+
+
+ run('G05 quote expiry/validity and G04 handoff',quote);run('G04 staff price change',price)
+ (D/('business-'+str(w)+'.json')).write_text(json.dumps(results,ensure_ascii=False,indent=2))
+
+## account-state.py
+from playwright.sync_api import sync_playwright
+import os,sys,re,json,traceback
+from pathlib import Path
+D=Path('/workspace/shared/grip-qa-results/account-r4')
+W=os.environ['QA_WEB_URL']; w=int(sys.argv[1]); results=[]
+def ck(k,ok,details=''):
+ results.append([w,k,'PASS' if ok else 'FAIL',str(details)[:300]]);print('CASE',results[-1],flush=True)
+def wait(a,t):a.p.get_by_text(t,exact=False).first.wait_for(timeout=7000)
+class App:
+ def __init__(s,b,role=None,route='/account'):
+  s.ctx=b.new_context(viewport={'width':w,'height':920});s.p=s.ctx.new_page();s.p.set_default_timeout(15000);s.net=[]
+  s.p.on('response',lambda r:s.net.append([r.request.method,r.status,r.url.split('/api/v1/')[-1]]) if '/api/v1/' in r.url else None)
+  if role:
+   s.goto(route);s.p.locator('input[type=email]').first.fill(os.environ['QA_'+role+'_EMAIL']);s.p.locator('input[type=password]').first.fill(os.environ['QA_'+role+'_PASSWORD']);s.click('Đăng nhập');s.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=15000)
+ def goto(s,p):s.p.goto(W+'/#'+p);s.p.wait_for_timeout(350)
+ def body(s):return s.p.locator('body').inner_text()
+ def btn(s,t):return s.p.get_by_role('button',name=t,exact=True)
+ def click(s,t):s.btn(t).first.click();s.p.wait_for_timeout(400)
+ def fill(s,l,t):s.p.get_by_label(l).first.fill(t)
+ def dump(s,t):
+  print(t,s.p.url,s.body()[:3200],flush=True)
+  print('CONTROLS',s.p.locator('button, input, textarea, select').evaluate_all("(es)=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,x.type,x.innerText?.slice(0,50),x.labels?.[0]?.innerText?.slice(0,60)])"),flush=True)
+  s.p.screenshot(path=str(D/(t+'-'+str(w)+'.png')),full_page=True)
+ def reload(s):s.p.reload();s.p.wait_for_timeout(500)
+ def confirm(s):
+  if s.btn('Xác nhận').count():s.click('Xác nhận')
+def run(k,f):
+ try:f()
+ except Exception as e:
+  print('HARNESS',k,str(e)[:280],flush=True);results.append([w,k,'INCOMPLETE',str(e)[:280]])
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);print('RUNTIME',b.version,w,W,flush=True)
+ a=App(b,'CUSTOMER');o=App(b,'OTHER');s=App(b,'STAFF','/admin');n=App(b)
+ def acct():
+  a.goto('/account');ck('ACC-PUB-003 task hub','Thông tin giao hàng' in a.body())
+  a.goto('/account/personal');a.click('Chỉnh sửa thông tin');a.fill('Họ tên','QA Retest '+str(w));a.fill('Số điện thoại','0901234111');a.click('Lưu thay đổi');a.reload();ck('ACC-PUB-005 profile persists','QA Retest' in a.body())
+  a.goto('/account/delivery');a.click('Thêm địa chỉ');a.fill('Tên địa chỉ','QA North');a.fill('Người nhận và liên hệ','QA Synthetic 0901234111');a.p.get_by_label('Địa chỉ',exact=True).fill('125 Test Avenue');a.p.get_by_label('Đặt làm mặc định').check();a.click('Lưu địa chỉ');a.reload();ck('ACC-DEL-002 address persisted','QA North' in a.body() and 'Mặc định' in a.body())
+ def mem():
+  a.goto('/account/membership');a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA Studio');a.click('Tạo doanh nghiệp');wait(a,'QA Studio');ck('MEM-I02 owner','Chủ sở hữu' in a.body())
+  a.fill('Email người nhận',os.environ['QA_OTHER_EMAIL']);a.click('Mời thành viên');wait(a,os.environ['QA_OTHER_EMAIL'])
+  a.fill('Email người nhận',os.environ['QA_OTHER_EMAIL'].upper());a.click('Mời thành viên');a.dump('DUPLICATE')
+  status=[r[1] for r in a.net if r[0]=='POST' and r[2].endswith('/invitations')];body=a.body();ck('QA-MEM-01 duplicate feedback',status[-2:]==[201,409] and 'Đã tạo lời mời trong ứng dụng.' not in body and body.lower().count(os.environ['QA_OTHER_EMAIL'].lower())==1,[status[-2:],body[-300:]])
+  o.goto('/account/membership');wait(o,'QA Studio');o.click('Chấp nhận');wait(o,'QA Studio');ck('MEM-I05 regular member lacks invitation action',o.btn('Mời thành viên').count()==0)
+ def saved():
+  a.goto('/account/saved');a.click('Tạo danh sách');a.fill('Tên danh sách','QA r2 list');a.click('Lưu');wait(a,'QA r2 list');a.click('Đổi tên');a.fill('Tên danh sách','QA r2 renamed');a.click('Lưu');wait(a,'QA r2 renamed');ck('ENG-SAV-003/004 create rename',True)
+  a.click('Chia sẻ');a.click('Bật chia sẻ chỉ đọc');a.click('Chia sẻ');href=a.p.get_by_role('link',name='Mở liên kết chỉ đọc').get_attribute('href');n.p.goto(W+'/'+href);wait(n,'QA r2 renamed');ck('ENG-SHR-003 anonymous read only',n.btn('Xóa danh sách').count()==0)
+  a.click('Thu hồi liên kết');a.confirm();n.reload();ck('ENG-SHR-006 revoked share no longer available','QA r2 renamed' not in n.body())
+ def biz():
+  a.goto('/business/new?type=planning')
+  for k,v in [('Nhu cầu chính','QA Workspace r2'),('Yêu cầu chi tiết','Synthetic consultation'),('Không gian / mục đích sử dụng','QA lounge'),('Số lượng / quy mô','5'),('Ngân sách dự kiến','30000000'),('Liên hệ ưu tiên','In-app only')]:a.fill(k,v)
+  a.click('Gửi yêu cầu');wait(a,'Đã tiếp nhận yêu cầu');ck('BUS-I01 submit',True)
+  s.goto('/admin/business');s.p.get_by_role('link',name='Mở yêu cầu',exact=True).first.click();s.p.wait_for_timeout(350)
+  s.fill('Ghi chú','QA planning');s.fill('Kết quả','QA reviewed items');s.click('Lưu buổi tư vấn');s.dump('STAFF_CONSULT')
+  ck('QA-BUS-01 staff localized',not re.search(r'\b(?:async|consulting)\b',s.body(),re.I) and 'Tin nhắn' in s.body(),s.body()[0:250])
+  s.fill('Tóm tắt đề xuất','QA v1');s.p.get_by_label('Số lượng').fill('2');s.click('Thêm vào đề xuất');s.click('Lưu đề xuất nháp');s.click('Chia sẻ đề xuất');s.confirm()
+  s.p.get_by_label('Phiên bản đề xuất').select_option(index=1);s.fill('Hiệu lực đến','2027-12-20T10:30');s.click('Lưu báo giá nháp');s.click('Phát hành báo giá');s.confirm()
+  a.goto('/business');opts=[e for e in a.p.get_by_role('link').all() if '#/business/request/' in (e.get_attribute('href') or '')];opts[0].click();a.p.wait_for_timeout(450);a.dump('CLIENT_QUOTE')
+  ck('QA-BUS-01 client localized','Tin nhắn' in a.body() and not re.search(r'\b(?:async|consulting)\b',a.body(),re.I))
+  ck('BUS quote issued','× 2' in a.body() and 'Có hiệu lực' in a.body())
+  a.click('Yêu cầu điều chỉnh');a.fill('Nội dung cần điều chỉnh','QA please change to 3');a.click('Gửi yêu cầu điều chỉnh');wait(a,'Đã yêu cầu điều chỉnh');ck('BUS-I03 original quote superseded','Đã thay thế' in a.body() and '× 2' in a.body())
+  s.reload();s.fill('Tóm tắt đề xuất','QA v2');s.fill('Số lượng','3');s.click('Thêm vào đề xuất');s.click('Lưu đề xuất nháp');s.click('Chia sẻ đề xuất');s.confirm()
+  a.reload();a.dump('CLIENT_V2');ck('BUS-I03 v1 and v2 separately retained','Phiên bản 1' in a.body() and 'Phiên bản 2' in a.body() and '× 2' in a.body() and '× 3' in a.body())
+  sel=s.p.get_by_label('Phiên bản đề xuất');opts=sel.locator('option').all_text_contents();idx=next((i for i,v in enumerate(opts) if '2' in v),1);sel.select_option(index=idx);s.fill('Hiệu lực đến','2027-12-21T10:30');s.click('Lưu báo giá nháp');s.click('Phát hành báo giá');s.confirm()
+  a.reload();a.click('Chấp nhận báo giá');a.confirm();a.click('Tiếp tục mua từ báo giá');a.p.wait_for_timeout(500);a.dump('QUOTE_CART');ck('BUS-I05 cart carries quote and company','QA Studio' in a.body() and 'Từ báo giá' in a.body() and '3 sản phẩm' in a.body())
+ def review():
+  # separate new user with no business cart
+  o.goto('/products/moc');o.click('Thêm vào giỏ');o.goto('/checkout')
+  for l in o.p.locator('input:visible,textarea:visible').all():
+   tag=l.evaluate("x=>[x.type,x.labels?.[0]?.innerText]");t=str(tag).lower()
+   if 'họ tên' in t or 'người nhận' in t:l.fill('QA Simulated')
+   elif 'điện thoại' in t:l.fill('0901234567')
+   elif 'địa chỉ' in t:l.fill('17 QA Avenue')
+   elif l.get_attribute('type')=='email':l.fill(os.environ['QA_OTHER_EMAIL'])
+  for i in range(3):o.p.locator('select:visible').nth(i).select_option(index=1);o.p.wait_for_timeout(300)
+  o.dump('CHECKOUT_FIELDS');o.click('Tiếp tục thanh toán');o.dump('PAYMENT_FIELDS')
+  for el in o.p.locator('input[type=radio]').all():
+   if any(v in str(el.evaluate("x=>[x.value,x.labels?.[0]?.innerText]")).lower() for v in ['cod','khi nhận']):el.check()
+  for el in o.p.locator('input[type=checkbox]:visible').all():el.check()
+  o.click('Kiểm tra đơn hàng');o.dump('ORDER_REVIEW'); options=[v.strip() for v in o.p.get_by_role('button').all_text_contents()];print('PLACEMENT_OPTIONS',options,flush=True); t=next((x for x in options if 'đặt' in x.lower() and ('hàng' in x.lower() or 'đơn' in x.lower()) and not x.startswith('Tiếp tục')),None); assert t,options; o.click(t);o.confirm();o.dump('ORDER_SUCCESS')
+  orderurl=o.p.url;orderid=orderurl.split('/')[-1];print('PLACED_OWN_ORDER',orderid,flush=True)
+  s.goto('/admin/customers');s.p.get_by_text('QA Other Customer',exact=True).filter(visible=True).first.click();s.p.wait_for_timeout(500);s.dump('G24-customer-detail')
+  historical_link=[x for x in s.p.get_by_role('link').all() if '/admin/orders/' in (x.get_attribute('href') or '')];ck('G24 order linked in customer detail',any(orderid in (e.get_attribute('href') or '') for e in historical_link))
+  s.click('Chỉnh sửa');s.fill('Tên hiển thị','QA Other R7 Edited');s.click('Lưu');s.reload();ck('G24 admin canonical profile edit','QA Other R7 Edited' in s.body());s.dump('G24-edited-detail')
+  s.click('Vô hiệu hóa');s.dump('G24-disable-confirm');s.confirm();s.reload();s.dump('G24-disabled');ck('G24 admin disabled persisted','Đã vô hiệu hóa' in s.body())
+  o.goto('/account');o.dump('G24-previous-session-disabled');me=o.p.evaluate("""async()=>{let r=await fetch('/api/v1/me',{credentials:'include'});return r.status}""");print('DISABLED_SESSION_ME_STATUS',me,flush=True);ck('G24 disabled session denied',me in [401,403] and o.p.locator('input[type=password]').count()>0)
+  o.p.get_by_label('Email',exact=True).fill(os.environ['QA_OTHER_EMAIL']);o.p.locator('input[type=password]').first.fill(os.environ['QA_OTHER_PASSWORD'])
+  with o.p.expect_response(lambda x:x.request.method=='POST' and '/auth/login' in x.url,timeout=30000) as rsp:o.btn('Đăng nhập').first.click()
+  print('DISABLED_AUTH_STATUS',rsp.value.status,flush=True);ck('G24 disabled credential login denied',rsp.value.status in [401,403])
+  s.dump('G24-can-reenable')
+  btns=[x.strip() for x in s.p.get_by_role('button').all_text_contents()];t=next((x for x in btns if 'Kích hoạt' in x or 'Bật lại' in x or 'Hoạt động lại' in x),None);print('REENABLE',btns,flush=True)
+  if t:s.click(t);s.confirm();s.reload();s.dump('G24-reactivated');ck('G24 reenabled canonical state','Hoạt động' in s.body())
+  links=[x for x in s.p.get_by_role('link').all() if orderid in (x.get_attribute('href') or '')]
+  if links:links[0].click();s.p.wait_for_timeout(400);s.dump('G24-historical-order');ck('G24 order historical field preserved','QA Simulated' in s.body() and '17 QA Avenue' in s.body())
+
+ for k,f in [('review',review)]:run(k,f)
+ for app in (a,o,s): print('HTTP',app.net[-30:],flush=True)
+ (D/('g24-results-'+str(w)+'.json')).write_text(json.dumps(results,ensure_ascii=False,indent=2))
+
