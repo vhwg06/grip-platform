@@ -13,6 +13,7 @@ category=next(r["name"] for r in req(admin,"GET","/admin/references") if r["kind
 pid="readiness-"+uuid.uuid4().hex[:8];path="/admin/products/"+pid
 draft={"id":pid,"name":"QA draft readiness","category":category,"description":"","price_vnd":0,"stock":0,"status":"draft","variants":[]}
 p=req(admin,"POST","/admin/products",draft,201)
+slug=p["slug"];assert slug=="qa-draft-readiness" and slug!=pid
 ready=req(admin,"GET",path+"/readiness")
 codes={"MISSING_PRIMARY_MEDIA","NO_SALE_READY_VARIANT","DEFAULT_VARIANT_REQUIRED"}
 assert not ready["ready"] and ready["passed_count"]+len(ready["blockers"])==ready["total_count"] and {x["code"] for x in ready["blockers"]}==codes
@@ -23,7 +24,7 @@ rejected=req(admin,"PUT",path,{**draft,"status":"published","revision":p["revisi
 assert rejected["error"]=="PRODUCT_NOT_PUBLISHABLE" and {x["code"] for x in rejected["issues"]}==codes and rejected["readiness"]==ready
 saved=next(r for r in req(admin,"GET","/admin/products") if r["id"]==pid)
 assert saved["revision"]==p["revision"] and saved["status"]=="draft"
-req(anon,"GET","/catalog/products/"+pid,want=404)
+req(anon,"GET","/catalog/products/"+slug,want=404)
 # Gallery changes increment schema version by exactly one, but an unrelated stale writer still fails.
 schema=req(admin,"PUT",path+"/dimensions",{"revision":0,"dimensions":[]})
 pre=req(admin,"POST",path+"/combinations/preview",{})
@@ -47,6 +48,6 @@ ready=req(admin,"GET",path+"/readiness")
 assert ready["ready"] and ready["passed_count"]==ready["total_count"]
 saved=next(r for r in req(admin,"GET","/admin/products") if r["id"]==pid)
 published=req(admin,"PUT",path,{**draft,"revision":saved["revision"],"image":saved["image"],"default_variant_id":vid,"preserve_variants":True,"status":"published"})
-assert published["status"]=="published"
-assert req(anon,"GET","/catalog/products/"+pid)["model"]["id"]==pid
+assert published["status"]=="published" and published["slug"]==slug
+assert req(anon,"GET","/catalog/products/"+slug)["model"]["id"]==pid
 print("PASS derived readiness, 422 rollback + private draft, own gallery revision propagation and stale refusal; publish valid saved model")
