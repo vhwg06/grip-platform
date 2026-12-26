@@ -1,0 +1,56 @@
+[
+  {
+    "case": "390-SF01",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế sofa\nGhế sofa\n\nChọn ghế sofa phù hợp không gian sống và nhu cầu thư giãn.\n\nGhế băng\nGhế sofa\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n0 sản phẩm\n\nChưa có sản phẩm phù hợp\n\nThử chọn danh mục khác hoặc xóa bộ lọc để tiếp tục.\n\nXóa bộ lọc"
+  },
+  {
+    "case": "390-G06-save-return",
+    "status": "PASS",
+    "observed": {
+      "route": "http://127.0.0.1:5191/#/products/moc",
+      "quantity": "2",
+      "body": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tối\n\nMã sản phẩm: MOC-DARK\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nĐã lưu\nHỗ trợ sau mua và đổi trả\nĐã lưu lựa chọn.\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả "
+    }
+  },
+  {
+    "case": "390-G06-one-save",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nĐã lưu\n\nGiá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.\n\nTạo danh sách\nDanh sách của tôi\nĐã lưu · 1\nĐã lưu\n1 lựa chọn\nChia sẻ\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\nBiến thể: Gỗ tối\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+  },
+  {
+    "case": "390-G06-saved-revisit",
+    "status": "FAIL",
+    "observed": {
+      "route": "http://127.0.0.1:5191/#/products/moc",
+      "body": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tự nhiên\n\nMã sản phẩm: MOC-NATURAL\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGh"
+    }
+  },
+  {
+    "case": "1440-SF01",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế sofa\nGhế sofa\n\nChọn ghế sofa phù hợp không gian sống và nhu cầu thư giãn.\n\nGhế băng\nGhế sofa\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n0 sản phẩm\n\nBộ lọc\nXóa bộ lọc\nDanh mục\nChất liệu\nGiá\nChưa có sản phẩm phù hợp\n\nThử chọn danh mục khác hoặc xóa bộ lọc để tiếp tục.\n\nXóa bộ lọc"
+  },
+  {
+    "case": "1440-G06-save-return",
+    "status": "PASS",
+    "observed": {
+      "route": "http://127.0.0.1:5191/#/products/moc",
+      "quantity": "2",
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tối\n\nMã sản phẩm: MOC-DARK\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nĐã lưu\nHỗ trợ sau mua và đổi trả\nĐã lưu lựa chọn.\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có"
+    }
+  },
+  {
+    "case": "1440-G06-one-save",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nĐã lưu\n\nGiá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.\n\nTạo danh sách\nDanh sách của tôi\nĐã lưu · 1\nĐã lưu\n1 lựa chọn\nChia sẻ\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\nBiến thể: Gỗ tối\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+  },
+  {
+    "case": "1440-G06-saved-revisit",
+    "status": "FAIL",
+    "observed": {
+      "route": "http://127.0.0.1:5191/#/products/moc",
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tự nhiên\n\nMã sản phẩm: MOC-NATURAL\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThô"
+    }
+  }
+]
