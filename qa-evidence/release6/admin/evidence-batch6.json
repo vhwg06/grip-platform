@@ -1,0 +1,354 @@
+{
+  "release": "acf89a0fc854db565cd49e562d9ab06cfadf5f53",
+  "cases": [
+    {
+      "case": "SC-GREEN-MODEL-003",
+      "status": "PASS",
+      "expected": "both cross-scope commands reject exact code; current Fixed value preserved",
+      "actual": "[(422, {'error': 'ATTRIBUTE_SCOPE_CONFLICT'}), (422, {'error': 'ATTRIBUTE_SCOPE_CONFLICT'}), 'usiness Solutions\\nKhách hàng\\nDoanh nghiệp\\nĐánh giá\\nNội dung\\nQuyền truy cập\\n← Sản phẩm\\nQA Scope\\n\\nKhông gian làm việc sản phẩm\\n\\nBản nháp\\nThông tin cơ bản\\nTên sản phẩm\\nDanh mục\\nChọn danh mục\\nGhế băng\\nĐường dẫn\\nMô tả\\nNhãn trưng bày\\n\\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\\n\\nNhãn\\nKhông có nhãn\\nMới\\nNổi bật\\nBán chạy\\nLưu nhãn\\nNhóm và tổ hợp phiên bản\\n\\nSản phẩm có thể dùng một phiên bản tiêu chuẩn.\\n\\nThêm nhóm\\nXem trước tổ hợp\\nĐịnh nghĩa kỹ thuật\\n\\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\\n\\nMaterial Scope Lưu thuộc tính kỹ thuật\\nPhiên bản đã lưu\\n\\nChưa có phiên bản.\\n\\nẢnh chính\\nĐường dẫn ảnh nội bộ\\nThư viện ảnh sản phẩm\\n\\nChưa có thư viện ảnh riêng.\\n\\nThêm ảnh\\nLưu thư viện ảnh\\nThuộc tính cố định\\n\\nMaterial Scope: QA Scope Material\\n\\nĐịnh nghĩa thuộc tính\\nChọn thuộc tính\\nMaterial Scope\\nLưu thuộc tính\\nQuản lý danh mục\\nĐăng bán\\n\\nBản nháp\\n\\nLưu thay đổi\\nXem trước\\nĐiều kiện đăng bán\\nChưa sẵn sàng đăng bán\\n\\n5/8 điều kiện đạt · 3 mục cần xử lý\\n\\nCác mục cần hoàn thiện\\nẢnh chính\\n\\nThêm ảnh chính của sản phẩm.\\n\\nMISSING_PRIMARY_MEDIA\\nĐi đến mục cần sửa\\nPhiên bản sẵn sàng bán\\n\\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\\n\\nNO_SALE_READY_VARIANT\\nĐi đến mục cần sửa\\nPhiên bản mặc định\\n\\nChọn phiên bản mặc định đang sẵn sàng bán.\\n\\nDEFAULT_VARIANT_REQUIRED\\nĐi đến mục cần sửa\\n\\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\\n\\nKiểm tra lại\\nVòng đời\\n\\nĐăng bán chỉ khi đủ điều kiện.\\n\\nĐăng bán']"
+    },
+    {
+      "case": "SC-GREEN-MODEL-001-UI",
+      "status": "PARTIAL",
+      "expected": "form omitted slug expected generated name-derived unique public slug",
+      "actual": "[[{'revision': 1, 'default_variant_id': None, 'id': 'grip-handle-a', 'slug': 'grip-handle-a', 'name': 'Grip Handle A', 'category': 'Ghế băng', 'description': '', 'price_vnd': 0, 'stock': 0, 'status': 'draft', 'image': None, 'variants': []}], 'ch vụ thương mại\\n\\nGiá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\\n\\nGiá cơ sở (₫)\\nTồn kho tổng\\nĐăng bán\\n\\nBản nháp\\n\\nPhiên bản mặc định\\nChưa chọn\\n\\nLưu thay đổi để kiểm tra điều kiện đăng bán.\\n\\nLưu thay đổi\\nXem trước\\nĐiều kiện đăng bán\\nChưa sẵn sàng đăng bán\\n\\n5/8 điều kiện đạt · 3 mục cần xử lý\\n\\nCác mục cần hoàn thiện\\nẢnh chính\\n\\nThêm ảnh chính của sản phẩm.\\n\\nMISSING_PRIMARY_MEDIA\\nĐi đến mục cần sửa\\nPhiên bản sẵn sàng bán\\n\\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\\n\\nNO_SALE_READY_VARIANT\\nĐi đến mục cần sửa\\nPhiên bản mặc định\\n\\nChọn phiên bản mặc định đang sẵn sàng bán.\\n\\nDEFAULT_VARIANT_REQUIRED\\nĐi đến mục cần sửa\\n\\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\\n\\nKiểm tra lại\\nVòng đời\\n\\nĐăng bán chỉ khi đủ điều kiện.\\n\\nĐăng bán']"
+    },
+    {
+      "case": "SC-GREEN-MODEL-004",
+      "status": "PARTIAL",
+      "expected": "typed content including fixed Pack/measurements/warranty summary and no operational fields; observed description, fixed attributes available; no full warranty/measurement scenario",
+      "actual": "khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\n\nMô hình chưa cấu hình tổ hợp có kiểu dữ liệu.\n\nBắt đầu cấu hình phiên bản\nPhiên bản\n\n0 phiên bản\n\nThêm phiên bản\n\nChưa có phiên bản. Thêm phiên bản để thiết lập giá bán.\n\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\n\nChưa có thư viện ảnh riêng.\n\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nMaterial Scope\nQA Length\nĐộ dài\nĐơn vị\nmm\ncm\nLưu thuộc tính\nQuản lý danh mục\nThông tin từ dịch vụ thương mại\n\nGiá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n\nGiá cơ sở (₫)\nTồn kho tổng\nĐăng bán\n\nBản nháp\n\nPhiên bản mặc định\nChưa chọn\n\nLưu thay đổi để kiểm tra điều kiện đăng bán.\n\nLưu thay đổi\nXem trước\nĐiều kiện đăng bán\nChưa sẵn sàng đăng bán\n\n5/8 điều kiện đạt · 3 mục cần xử lý\n\nCác mục cần hoàn thiện\nẢnh chính\n\nThêm ảnh chính của sản phẩm.\n\nMISSING_PRIMARY_MEDIA\nĐi đến mục cần sửa\nPhiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa\nPhiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa\n\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n\nKiểm tra lại\nVòng đời\n\nĐăng bán chỉ khi đủ điều kiện.\n\nĐăng bán"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "material",
+        "code": "qa-r6-mat-scope",
+        "name": "QA Scope Material",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "6cba646f-f922-4fcd-aa55-793ce361bef0",
+        "kind": "material",
+        "code": "qa-r6-mat-scope",
+        "name": "QA Scope Material",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r6-material-scope",
+        "name": "Material Scope",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "target_kind": "material",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "61ff74b5-2585-4884-8172-56e50ec57496",
+        "kind": "definition",
+        "code": "qa-r6-material-scope",
+        "name": "Material Scope",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "material",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r6-scope",
+        "name": "QA Scope",
+        "slug": "qa-r6-scope",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r6-scope",
+        "slug": "qa-r6-scope",
+        "name": "QA Scope",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-scope/fixed-values/61ff74b5-2585-4884-8172-56e50ec57496",
+      "status": 200,
+      "payload": {
+        "value": "6cba646f-f922-4fcd-aa55-793ce361bef0",
+        "revision": 1
+      },
+      "response": {
+        "definition_id": "61ff74b5-2585-4884-8172-56e50ec57496",
+        "reference_id": "6cba646f-f922-4fcd-aa55-793ce361bef0",
+        "revision": 2,
+        "value": "6cba646f-f922-4fcd-aa55-793ce361bef0"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-scope/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": []
+      },
+      "response": {
+        "dimensions": [],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-scope/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "",
+            "selection": {},
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-scope/dimensions",
+      "status": 422,
+      "payload": {
+        "revision": 1,
+        "dimensions": [
+          {
+            "definition_id": "61ff74b5-2585-4884-8172-56e50ec57496",
+            "role": "finish",
+            "values": [
+              "6cba646f-f922-4fcd-aa55-793ce361bef0"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "error": "ATTRIBUTE_SCOPE_CONFLICT"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-scope/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "",
+            "selection": {},
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-scope/technical-definitions",
+      "status": 422,
+      "payload": {
+        "revision": 1,
+        "definition_ids": [
+          "61ff74b5-2585-4884-8172-56e50ec57496"
+        ]
+      },
+      "response": {
+        "error": "ATTRIBUTE_SCOPE_CONFLICT"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r6-content",
+        "name": "QA typed content",
+        "slug": "qa-r6-content",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r6-content",
+        "slug": "qa-r6-content",
+        "name": "QA typed content",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-length",
+        "name": "QA Length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0,
+        "unit_family": "length"
+      },
+      "response": {
+        "id": "39cb1a61-4c30-4277-a737-aab8e15217cf",
+        "kind": "definition",
+        "code": "qa-length",
+        "name": "QA Length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "unit_family": "length",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-content",
+      "status": 200,
+      "payload": {
+        "id": "qa-r6-content",
+        "name": "QA typed content",
+        "slug": "qa-r6-content",
+        "description": "QA typed catalog description",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "revision": 1,
+        "default_variant_id": null,
+        "image": null,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 2,
+        "default_variant_id": null,
+        "id": "qa-r6-content",
+        "slug": "qa-r6-content",
+        "name": "QA typed content",
+        "category": "Ghế băng",
+        "description": "QA typed catalog description",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    }
+  ]
+}
