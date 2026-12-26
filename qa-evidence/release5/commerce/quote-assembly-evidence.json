@@ -1,0 +1,596 @@
+[
+  {
+    "request": {
+      "items": [
+        {
+          "product_id": "moc",
+          "variant_id": "natural",
+          "quantity": 2
+        },
+        {
+          "product_id": "moc",
+          "variant_id": "dark",
+          "quantity": 1
+        }
+      ],
+      "zone": "HCM",
+      "option_id": "hcm-delivery",
+      "slot": "2026-12-28",
+      "assembly_lines": [
+        {
+          "product_id": "moc",
+          "variant_id": "natural",
+          "quantity": 1
+        }
+      ],
+      "assembly_consent": true,
+      "alternate_collector": null,
+      "coupon_code": null,
+      "business_id": null,
+      "handoff_id": null
+    },
+    "status": 200,
+    "snapshot": {
+      "assembly_consent": true,
+      "assembly_lines": [
+        {
+          "name": "Ghế băng Mộc",
+          "product_id": "moc",
+          "quantity": 1,
+          "sku": "MOC-NATURAL",
+          "total_vnd": 150000,
+          "unit_fee_vnd": 150000,
+          "variant_id": "natural",
+          "variant_label": "Gỗ tự nhiên"
+        }
+      ],
+      "assembly_service": {
+        "schedule_mode": "same_day_delivery",
+        "slot": "2026-12-28"
+      },
+      "assembly_vnd": 150000,
+      "business": null,
+      "commercial": {
+        "automatic_discount_vnd": 0,
+        "coupon": null,
+        "coupon_discount_vnd": 0,
+        "coupon_error": null,
+        "lines": [
+          {
+            "automatic": null,
+            "automatic_vnd": 0,
+            "base_unit_vnd": 3190000,
+            "coupon_vnd": 0,
+            "effective_unit_vnd": 3190000,
+            "product_id": "moc",
+            "quantity": 1,
+            "variant_id": "dark"
+          },
+          {
+            "automatic": null,
+            "automatic_vnd": 0,
+            "base_unit_vnd": 3190000,
+            "coupon_vnd": 0,
+            "effective_unit_vnd": 3190000,
+            "product_id": "moc",
+            "quantity": 2,
+            "variant_id": "natural"
+          }
+        ],
+        "regular_merchandise_vnd": 9570000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 80000,
+        "total_vnd": 9650000
+      },
+      "coupon_code": null,
+      "fulfillment": {
+        "alternate_collector": null,
+        "fee_vnd": 80000,
+        "id": "hcm-delivery",
+        "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+        "method": "delivery",
+        "slot": "2026-12-28",
+        "venue": null,
+        "zone": "HCM"
+      },
+      "handoff": null,
+      "lines": [
+        {
+          "product_id": "moc",
+          "quantity": 1,
+          "sku": "MOC-DARK",
+          "unit_price_vnd": 3190000,
+          "variant_id": "dark"
+        },
+        {
+          "product_id": "moc",
+          "quantity": 2,
+          "sku": "MOC-NATURAL",
+          "unit_price_vnd": 3190000,
+          "variant_id": "natural"
+        }
+      ],
+      "total_vnd": 9800000
+    }
+  },
+  {
+    "request": {
+      "items": [
+        {
+          "product_id": "moc",
+          "variant_id": "natural",
+          "quantity": 1
+        }
+      ],
+      "zone": "HN",
+      "option_id": "hn-pickup",
+      "slot": "2026-12-27",
+      "assembly_lines": [],
+      "assembly_consent": false,
+      "alternate_collector": "QA Alternate Desktop",
+      "coupon_code": null,
+      "business_id": null,
+      "handoff_id": null
+    },
+    "status": 200,
+    "snapshot": {
+      "assembly_consent": false,
+      "assembly_lines": [],
+      "assembly_service": null,
+      "assembly_vnd": 0,
+      "business": null,
+      "commercial": {
+        "automatic_discount_vnd": 0,
+        "coupon": null,
+        "coupon_discount_vnd": 0,
+        "coupon_error": null,
+        "lines": [
+          {
+            "automatic": null,
+            "automatic_vnd": 0,
+            "base_unit_vnd": 3190000,
+            "coupon_vnd": 0,
+            "effective_unit_vnd": 3190000,
+            "product_id": "moc",
+            "quantity": 1,
+            "variant_id": "natural"
+          }
+        ],
+        "regular_merchandise_vnd": 3190000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3190000
+      },
+      "coupon_code": null,
+      "fulfillment": {
+        "alternate_collector": "QA Alternate Desktop",
+        "fee_vnd": 0,
+        "id": "hn-pickup",
+        "label": "Nhận tại điểm GRIP mẫu · Hà Nội",
+        "method": "pickup",
+        "slot": "2026-12-27",
+        "venue": "Nhận tại điểm GRIP mẫu · Hà Nội",
+        "zone": "HN"
+      },
+      "handoff": null,
+      "lines": [
+        {
+          "product_id": "moc",
+          "quantity": 1,
+          "sku": "MOC-NATURAL",
+          "unit_price_vnd": 3190000,
+          "variant_id": "natural"
+        }
+      ],
+      "total_vnd": 3190000
+    }
+  },
+  {
+    "request": {
+      "items": [
+        {
+          "product_id": "moc",
+          "variant_id": "natural",
+          "quantity": 2
+        },
+        {
+          "product_id": "moc",
+          "variant_id": "dark",
+          "quantity": 1
+        }
+      ],
+      "zone": "HCM",
+      "option_id": "hcm-delivery",
+      "slot": "2026-12-28",
+      "assembly_lines": [
+        {
+          "product_id": "moc",
+          "variant_id": "dark",
+          "quantity": 1
+        }
+      ],
+      "assembly_consent": true,
+      "alternate_collector": null,
+      "coupon_code": "QAR2TEN",
+      "business_id": null,
+      "handoff_id": null
+    },
+    "status": 200,
+    "snapshot": {
+      "assembly_consent": true,
+      "assembly_lines": [
+        {
+          "name": "Ghế băng Mộc",
+          "product_id": "moc",
+          "quantity": 1,
+          "sku": "MOC-DARK",
+          "total_vnd": 150000,
+          "unit_fee_vnd": 150000,
+          "variant_id": "dark",
+          "variant_label": "Gỗ tối"
+        }
+      ],
+      "assembly_service": {
+        "schedule_mode": "same_day_delivery",
+        "slot": "2026-12-28"
+      },
+      "assembly_vnd": 150000,
+      "business": null,
+      "commercial": {
+        "automatic_discount_vnd": 0,
+        "coupon": {
+          "code": "QAR2TEN",
+          "effect": "percent",
+          "id": "307227cf-60b2-4af7-8317-2a665b3ed4bf",
+          "name": "QA R2 10% one use",
+          "valid_until": null,
+          "value": 10
+        },
+        "coupon_discount_vnd": 957000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "automatic": null,
+            "automatic_vnd": 0,
+            "base_unit_vnd": 3190000,
+            "coupon_vnd": 319000,
+            "effective_unit_vnd": 3190000,
+            "product_id": "moc",
+            "quantity": 1,
+            "variant_id": "dark"
+          },
+          {
+            "automatic": null,
+            "automatic_vnd": 0,
+            "base_unit_vnd": 3190000,
+            "coupon_vnd": 638000,
+            "effective_unit_vnd": 3190000,
+            "product_id": "moc",
+            "quantity": 2,
+            "variant_id": "natural"
+          }
+        ],
+        "regular_merchandise_vnd": 9570000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 80000,
+        "total_vnd": 8693000
+      },
+      "coupon_code": "QAR2TEN",
+      "fulfillment": {
+        "alternate_collector": null,
+        "fee_vnd": 80000,
+        "id": "hcm-delivery",
+        "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+        "method": "delivery",
+        "slot": "2026-12-28",
+        "venue": null,
+        "zone": "HCM"
+      },
+      "handoff": null,
+      "lines": [
+        {
+          "product_id": "moc",
+          "quantity": 1,
+          "sku": "MOC-DARK",
+          "unit_price_vnd": 3190000,
+          "variant_id": "dark"
+        },
+        {
+          "product_id": "moc",
+          "quantity": 2,
+          "sku": "MOC-NATURAL",
+          "unit_price_vnd": 3190000,
+          "variant_id": "natural"
+        }
+      ],
+      "total_vnd": 8843000
+    }
+  },
+  {
+    "request": {
+      "items": [
+        {
+          "product_id": "moc",
+          "variant_id": "natural",
+          "quantity": 2
+        },
+        {
+          "product_id": "moc",
+          "variant_id": "dark",
+          "quantity": 1
+        }
+      ],
+      "zone": "HCM",
+      "option_id": "hcm-delivery",
+      "slot": "2026-12-28",
+      "assembly_lines": [],
+      "assembly_consent": false,
+      "alternate_collector": null,
+      "coupon_code": null,
+      "business_id": null,
+      "handoff_id": null
+    },
+    "status": 200,
+    "snapshot": {
+      "assembly_consent": false,
+      "assembly_lines": [],
+      "assembly_service": null,
+      "assembly_vnd": 0,
+      "business": null,
+      "commercial": {
+        "automatic_discount_vnd": 0,
+        "coupon": null,
+        "coupon_discount_vnd": 0,
+        "coupon_error": null,
+        "lines": [
+          {
+            "automatic": null,
+            "automatic_vnd": 0,
+            "base_unit_vnd": 3190000,
+            "coupon_vnd": 0,
+            "effective_unit_vnd": 3190000,
+            "product_id": "moc",
+            "quantity": 1,
+            "variant_id": "dark"
+          },
+          {
+            "automatic": null,
+            "automatic_vnd": 0,
+            "base_unit_vnd": 3190000,
+            "coupon_vnd": 0,
+            "effective_unit_vnd": 3190000,
+            "product_id": "moc",
+            "quantity": 2,
+            "variant_id": "natural"
+          }
+        ],
+        "regular_merchandise_vnd": 9570000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 80000,
+        "total_vnd": 9650000
+      },
+      "coupon_code": null,
+      "fulfillment": {
+        "alternate_collector": null,
+        "fee_vnd": 80000,
+        "id": "hcm-delivery",
+        "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+        "method": "delivery",
+        "slot": "2026-12-28",
+        "venue": null,
+        "zone": "HCM"
+      },
+      "handoff": null,
+      "lines": [
+        {
+          "product_id": "moc",
+          "quantity": 1,
+          "sku": "MOC-DARK",
+          "unit_price_vnd": 3190000,
+          "variant_id": "dark"
+        },
+        {
+          "product_id": "moc",
+          "quantity": 2,
+          "sku": "MOC-NATURAL",
+          "unit_price_vnd": 3190000,
+          "variant_id": "natural"
+        }
+      ],
+      "total_vnd": 9650000
+    }
+  },
+  {
+    "request": {
+      "items": [
+        {
+          "product_id": "moc",
+          "variant_id": "natural",
+          "quantity": 1
+        }
+      ],
+      "zone": "HN",
+      "option_id": "hn-pickup",
+      "slot": "2026-12-27",
+      "assembly_lines": [],
+      "assembly_consent": false,
+      "alternate_collector": "QA Alternate Mobile",
+      "coupon_code": null,
+      "business_id": null,
+      "handoff_id": null
+    },
+    "status": 200,
+    "snapshot": {
+      "assembly_consent": false,
+      "assembly_lines": [],
+      "assembly_service": null,
+      "assembly_vnd": 0,
+      "business": null,
+      "commercial": {
+        "automatic_discount_vnd": 0,
+        "coupon": null,
+        "coupon_discount_vnd": 0,
+        "coupon_error": null,
+        "lines": [
+          {
+            "automatic": null,
+            "automatic_vnd": 0,
+            "base_unit_vnd": 3190000,
+            "coupon_vnd": 0,
+            "effective_unit_vnd": 3190000,
+            "product_id": "moc",
+            "quantity": 1,
+            "variant_id": "natural"
+          }
+        ],
+        "regular_merchandise_vnd": 3190000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3190000
+      },
+      "coupon_code": null,
+      "fulfillment": {
+        "alternate_collector": "QA Alternate Mobile",
+        "fee_vnd": 0,
+        "id": "hn-pickup",
+        "label": "Nhận tại điểm GRIP mẫu · Hà Nội",
+        "method": "pickup",
+        "slot": "2026-12-27",
+        "venue": "Nhận tại điểm GRIP mẫu · Hà Nội",
+        "zone": "HN"
+      },
+      "handoff": null,
+      "lines": [
+        {
+          "product_id": "moc",
+          "quantity": 1,
+          "sku": "MOC-NATURAL",
+          "unit_price_vnd": 3190000,
+          "variant_id": "natural"
+        }
+      ],
+      "total_vnd": 3190000
+    }
+  },
+  {
+    "request": {
+      "items": [
+        {
+          "product_id": "moc",
+          "variant_id": "natural",
+          "quantity": 1
+        },
+        {
+          "product_id": "moc",
+          "variant_id": "dark",
+          "quantity": 1
+        }
+      ],
+      "zone": "HCM",
+      "option_id": "hcm-delivery",
+      "slot": "2026-12-28",
+      "assembly_lines": [],
+      "assembly_consent": false,
+      "alternate_collector": null,
+      "coupon_code": "QAR2TEN",
+      "business_id": null,
+      "handoff_id": null
+    },
+    "status": 409,
+    "snapshot": null
+  },
+  {
+    "request": {
+      "items": [
+        {
+          "product_id": "moc",
+          "variant_id": "natural",
+          "quantity": 1
+        },
+        {
+          "product_id": "moc",
+          "variant_id": "dark",
+          "quantity": 1
+        }
+      ],
+      "zone": "HCM",
+      "option_id": "hcm-delivery",
+      "slot": "2026-12-28",
+      "assembly_lines": [],
+      "assembly_consent": false,
+      "alternate_collector": null,
+      "coupon_code": null,
+      "business_id": null,
+      "handoff_id": null
+    },
+    "status": 200,
+    "snapshot": {
+      "assembly_consent": false,
+      "assembly_lines": [],
+      "assembly_service": null,
+      "assembly_vnd": 0,
+      "business": null,
+      "commercial": {
+        "automatic_discount_vnd": 0,
+        "coupon": null,
+        "coupon_discount_vnd": 0,
+        "coupon_error": null,
+        "lines": [
+          {
+            "automatic": null,
+            "automatic_vnd": 0,
+            "base_unit_vnd": 3190000,
+            "coupon_vnd": 0,
+            "effective_unit_vnd": 3190000,
+            "product_id": "moc",
+            "quantity": 1,
+            "variant_id": "dark"
+          },
+          {
+            "automatic": null,
+            "automatic_vnd": 0,
+            "base_unit_vnd": 3190000,
+            "coupon_vnd": 0,
+            "effective_unit_vnd": 3190000,
+            "product_id": "moc",
+            "quantity": 1,
+            "variant_id": "natural"
+          }
+        ],
+        "regular_merchandise_vnd": 6380000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 80000,
+        "total_vnd": 6460000
+      },
+      "coupon_code": null,
+      "fulfillment": {
+        "alternate_collector": null,
+        "fee_vnd": 80000,
+        "id": "hcm-delivery",
+        "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+        "method": "delivery",
+        "slot": "2026-12-28",
+        "venue": null,
+        "zone": "HCM"
+      },
+      "handoff": null,
+      "lines": [
+        {
+          "product_id": "moc",
+          "quantity": 1,
+          "sku": "MOC-DARK",
+          "unit_price_vnd": 3190000,
+          "variant_id": "dark"
+        },
+        {
+          "product_id": "moc",
+          "quantity": 1,
+          "sku": "MOC-NATURAL",
+          "unit_price_vnd": 3190000,
+          "variant_id": "natural"
+        }
+      ],
+      "total_vnd": 6460000
+    }
+  }
+]

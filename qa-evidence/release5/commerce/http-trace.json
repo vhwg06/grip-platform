@@ -1,0 +1,1207 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/lists",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/products/moc/reviews",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/catalog/products/moc/resolve",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/catalog/products/moc/resolve",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/lists",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/products/moc/reviews",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/catalog/products/moc/resolve",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/checkout/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/payment-methods",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/checkout/payment-attempts",
+    "status": 201
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/checkout/payment-attempts",
+    "status": 201
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders",
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/products/moc/reviews",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/lists",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/catalog/products/moc/resolve",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/checkout/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/payment-methods",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders",
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/74445537-fcfa-4a53-9a01-baf46e98c0c3",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/74445537-fcfa-4a53-9a01-baf46e98c0c3/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/admin/session",
+    "status": 204
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/promotions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/products",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/products",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/promotions",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/admin/promotions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/promotions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/products",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/admin/promotions/307227cf-60b2-4af7-8317-2a665b3ed4bf/activate",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/promotions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/products",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/lists",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/products/moc/reviews",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/catalog/products/moc/resolve",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/catalog/products/moc/resolve",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/lists",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/products/moc/reviews",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/catalog/products/moc/resolve",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/checkout/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/payment-methods",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders",
+    "status": 409
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/checkout/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/payment-methods",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders",
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/lists",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/products/moc/reviews",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/catalog/products/moc/resolve",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/checkout/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/payment-methods",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders",
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/58005519-124e-40ba-94a8-7f484d50bf6e",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/58005519-124e-40ba-94a8-7f484d50bf6e/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders/58005519-124e-40ba-94a8-7f484d50bf6e/fulfillments/b07fe220-ae6b-49c1-8cfc-ddbd0075d318/reschedule",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders/58005519-124e-40ba-94a8-7f484d50bf6e/cancel",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/58005519-124e-40ba-94a8-7f484d50bf6e",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/58005519-124e-40ba-94a8-7f484d50bf6e/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders/lookup",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders/58005519-124e-40ba-94a8-7f484d50bf6e/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/session",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/admin/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/admin/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillments/639f3b01-2757-4e7d-bbda-fa90e0f36a43/transition",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/admin/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillments/639f3b01-2757-4e7d-bbda-fa90e0f36a43/transition",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/admin/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/returns",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/support-cases",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/returns",
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/returns",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/support-cases",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/returns",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/support-cases",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/support-cases",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/returns",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/support",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/returns",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/support-cases",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/returns",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/support-cases",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/orders/3a33f810-c1c9-4876-8438-ce1d61de4ed1/fulfillment",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders",
+    "status": 201
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/orders",
+    "status": 409
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/lists",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/products/moc/reviews",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/catalog/products/moc/resolve",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/lists",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/engagement/products/moc/reviews",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/catalog/products/moc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/catalog-prices",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/catalog/products/moc/resolve",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/checkout/quote",
+    "status": 409
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cart/eligibility",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/promotions/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/options",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/checkout/quote",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/checkout/payment-methods",
+    "status": 200
+  }
+]

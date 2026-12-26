@@ -1,0 +1,12 @@
+[
+  {
+    "status": 201,
+    "total_vnd": 2951000,
+    "error": null
+  },
+  {
+    "status": 409,
+    "total_vnd": null,
+    "error": "Mã ưu đãi không còn áp dụng. Vui lòng kiểm tra lại."
+  }
+]

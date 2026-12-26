@@ -1,0 +1,173 @@
+[
+  {
+    "id": "D-C23",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Direct checkout after add: 2 Natural+1 Dark, 9,570,000 correct"
+  },
+  {
+    "id": "D-C09",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Selected Natural qty1 of qty2, Dark unselected; quote exact Natural x1 at 150000, separate assembly_service same_day_delivery"
+  },
+  {
+    "id": "D-C10",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Payment and review correct 9,570,000+80,000+150,000=9,800,000"
+  },
+  {
+    "id": "D-SANDBOX",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Decline then approval achieved successful checkout, no real money; accepted assembly snapshot preserved"
+  },
+  {
+    "id": "IDEMP",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Exact retry 200, same order True"
+  },
+  {
+    "id": "D-C18",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Pickup without home address completed; review and detail display venue/alternate collector"
+  },
+  {
+    "id": "M-C23",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "390px active ten-percent coupon recomputed after add: 9570000 −957000=8613000"
+  },
+  {
+    "id": "M-C10",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "390px payment correct 8613000+80000+150000=8843000"
+  },
+  {
+    "id": "M-C09",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "390px selected Dark alone while Natural qty2 not selected; quote Dark qty1 fee150000"
+  },
+  {
+    "id": "STALE-1",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Coupon disabled after quote: placing returns 409"
+  },
+  {
+    "id": "STALE-2",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Remove stale coupon, re-enter checkout, final COD 9650000"
+  },
+  {
+    "id": "M-C18",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "390px pickup no address. Venue and alternate shown on review/detail; pickup still preparing, not ready."
+  },
+  {
+    "id": "TRACK",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Pickup reschedule to next day, cancel and customer guest tracking canceled with both history/date retained"
+  },
+  {
+    "id": "RET",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Real staff delivery → partial return 1/2 Natural accepted, remaining 1 displayed; 3 initially disabled"
+  },
+  {
+    "id": "WAR",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Synthetic warranty submitted separate stable reference and no reimbursement promise"
+  },
+  {
+    "id": "COUPON-RACE",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "[{'status': 201, 'total_vnd': 2951000, 'error': None}, {'status': 409, 'total_vnd': None, 'error': 'Mã ưu đãi không còn áp dụng. Vui lòng kiểm tra lại.'}]"
+  },
+  {
+    "id": "D-C23-EXHAUST",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Expired use count 1/1; cart explicitly rejects code; adding Dark then direct checkout shows correct 6380000 with no discount"
+  },
+  {
+    "id": "QUOTE-INVALID",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Exhausted 1-use coupon quote 409, user stays buyer form; after remove in cart recover via valid re-quote."
+  },
+  {
+    "id": "QUOTE-RECOVERY",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Removed invalid coupon through cart, new quote 200, review 6460000 correct"
+  }
+]
