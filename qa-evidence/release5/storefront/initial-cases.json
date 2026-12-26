@@ -1,0 +1,152 @@
+[
+  {
+    "case": "390-SF01-categories",
+    "status": "PASS",
+    "observed": "[['Ghế băng có thể chọn theo hoàn thiện, kích thước và quy cách.'], ['Chọn ghế sofa phù hợp không gian sống và nhu cầu thư giãn.'], ['Ghế băng có thể chọn theo hoàn thiện, kích thước và quy cách.']]"
+  },
+  {
+    "case": "390-no-overflow",
+    "status": "PASS",
+    "observed": "390"
+  },
+  {
+    "case": "390-dialog-focus",
+    "status": "PASS",
+    "observed": "<button class=\"close svelte-hfi0mg\" aria-label=\"Đóng bộ lọc\">Đóng</button>"
+  },
+  {
+    "case": "390-ESC-return-focus",
+    "status": "PASS",
+    "observed": ""
+  },
+  {
+    "case": "390-sort",
+    "status": "PASS",
+    "observed": "['http://127.0.0.1:5191/#/products/noma', 'http://127.0.0.1:5191/#/products/cella', 'http://127.0.0.1:5191/#/products/moc']"
+  },
+  {
+    "case": "390-search",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá / Tìm kiếm\nTìm kiếm\nTìm kiếm\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n1 sản phẩm\n\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 1 / 1"
+  },
+  {
+    "case": "390-finish-qty-cart",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nGiỏ hàng đang trống\n\nThêm sản phẩm để bắt đầu mua sắm.\n\nKhám phá sản phẩm"
+  },
+  {
+    "case": "390-guest-cart-refresh",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nGiỏ hàng đang trống\n\nThêm sản phẩm để bắt đầu mua sắm.\n\nKhám phá sản phẩm"
+  },
+  {
+    "case": "1440-SF01-categories",
+    "status": "PASS",
+    "observed": "[['Ghế băng có thể chọn theo hoàn thiện, kích thước và quy cách.'], ['Chọn ghế sofa phù hợp không gian sống và nhu cầu thư giãn.'], ['Ghế băng có thể chọn theo hoàn thiện, kích thước và quy cách.']]"
+  },
+  {
+    "case": "1440-no-overflow",
+    "status": "PASS",
+    "observed": "1440"
+  },
+  {
+    "case": "1440-sort",
+    "status": "PASS",
+    "observed": "['http://127.0.0.1:5191/#/products/noma', 'http://127.0.0.1:5191/#/products/cella', 'http://127.0.0.1:5191/#/products/moc']"
+  },
+  {
+    "case": "1440-search",
+    "status": "PASS",
+    "observed": "chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Tìm kiếm\nTìm kiếm\nTìm kiếm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n1 sản phẩm\n\nBộ lọc\nXóa bộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 1 / 1"
+  },
+  {
+    "case": "1440-finish-qty-cart",
+    "status": "PASS",
+    "observed": "\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nGhế băng Mộc × 2\n6.380.000 ₫\nTạm tính\n6.380.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n6.380.000 ₫\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "1440-guest-cart-refresh",
+    "status": "PASS",
+    "observed": "RIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nGhế băng Mộc × 2\n6.380.000 ₫\nTạm tính\n6.380.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n6.380.000 ₫\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "publish-typed",
+    "status": "PASS",
+    "observed": ""
+  },
+  {
+    "case": "390-pack-two-pdp",
+    "status": "PASS",
+    "observed": "Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 2 bộ × Bộ 4 chiếc. Khả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nMẫu độc lập QA\n\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "case": "390-pack-two-cart",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nGhế R5 QA\n120 cm · Bộ 4 chiếc\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "390-SF03-stale-oos-state",
+    "status": "PASS",
+    "observed": "{'text': 'Chí Minh\\nHà Nội\\nTỉnh thành khác\\nPhí và lịch được xác nhận lại khi thanh toán.\\nSố lượng\\n−\\n+\\n\\nSố lượng là số bộ: 2 bộ × Bộ 4 chiếc. Tạm hết hàng. Kiểm tra lại\\n\\nCần mua số lượng?\\nHết hàng\\nLưu sản phẩm\\nHỗ trợ sau mua và đổi trả\\nTạm hết hàng.\\nThông tin sản phẩm\\nChi tiết sản phẩm\\n\\nMẫu độc lập QA\\n\\nĐánh giá của khách hàng\\n\\nChưa có đánh giá được hiển thị.\\n\\nXem tất cả đánh giá', 'add_present': 0, 'add_enabled': False, 'quantity': '2'}"
+  },
+  {
+    "case": "390-stale-no-false-add",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nGiỏ hàng đang trống\n\nThêm sản phẩm để bắt đầu mua sắm.\n\nKhám phá sản phẩm"
+  },
+  {
+    "case": "390-SF02-oos-stepper",
+    "status": "PASS",
+    "observed": "{'spin_enabled': False, 'plus_enabled': False}"
+  },
+  {
+    "case": "390-restock-same-sku",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nGhế R5 QA\n120 cm · Bộ 4 chiếc\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "1440-pack-two-pdp",
+    "status": "PASS",
+    "observed": "điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 2 bộ × Bộ 4 chiếc. Khả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nMẫu độc lập QA\n\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "case": "1440-pack-two-cart",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nGhế R5 QA × 2\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nGhế R5 QA\n120 cm · Bộ 4 chiếc\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "1440-SF03-stale-oos-state",
+    "status": "PASS",
+    "observed": "{'text': 'điểm\\nKhu vực \\nChọn tỉnh thành\\nTP. Hồ Chí Minh\\nHà Nội\\nTỉnh thành khác\\nPhí và lịch được xác nhận lại khi thanh toán.\\nSố lượng\\n−\\n+\\n\\nSố lượng là số bộ: 2 bộ × Bộ 4 chiếc. Tạm hết hàng. Kiểm tra lại\\n\\nCần mua số lượng?\\nHết hàng\\nLưu sản phẩm\\nHỗ trợ sau mua và đổi trả\\nTạm hết hàng.\\nThông tin sản phẩm\\nChi tiết sản phẩm\\n\\nMẫu độc lập QA\\n\\nĐánh giá của khách hàng\\n\\nChưa có đánh giá được hiển thị.\\n\\nXem tất cả đánh giá', 'add_present': 0, 'add_enabled': False, 'quantity': '2'}"
+  },
+  {
+    "case": "1440-stale-no-false-add",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nGiỏ hàng đang trống\n\nThêm sản phẩm để bắt đầu mua sắm.\n\nKhám phá sản phẩm"
+  },
+  {
+    "case": "1440-SF02-oos-stepper",
+    "status": "PASS",
+    "observed": "{'spin_enabled': False, 'plus_enabled': False}"
+  },
+  {
+    "case": "1440-restock-same-sku",
+    "status": "PASS",
+    "observed": "GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nGhế R5 QA × 2\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nGhế R5 QA\n120 cm · Bộ 4 chiếc\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "guide-wrong-topic",
+    "status": "PASS",
+    "observed": ""
+  },
+  {
+    "case": "guide-topic",
+    "status": "PASS",
+    "observed": ""
+  },
+  {
+    "case": "guide-search-detail",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nÝ tưởng/Cẩm nang\n\nCẩm nang\n\nHướng dẫn GRIP QA\n\nHướng dẫn phòng mẫu\n\nPhòng bếp\n\nĐo khoảng trống trước khi mua ghế."
+  }
+]
