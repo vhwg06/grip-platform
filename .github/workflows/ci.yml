@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [acceptance.py, pickup_address_acceptance.py, business_drafts_acceptance.py, sandbox_payment_acceptance.py, staff_principals_acceptance.py, accountbiz-e2e.py, catalog_public_acceptance.py, catalog_dimensions_acceptance.py, catalog_refs_live.py, commerce_extra_acceptance.py, content_acceptance.py, promotions_live.py]
+        suite: [acceptance.py, pickup_address_acceptance.py, checkout_repair5.py, catalog_readiness_live.py, business_drafts_acceptance.py, sandbox_payment_acceptance.py, staff_principals_acceptance.py, accountbiz-e2e.py, catalog_public_acceptance.py, catalog_dimensions_acceptance.py, catalog_refs_live.py, commerce_extra_acceptance.py, content_acceptance.py, promotions_live.py]
     services:
       postgres:
         image: postgres:17-alpine

@@ -40,3 +40,18 @@ Initial verified task checkpoint examples (additional commits may follow):
 - Commerce `3027e2d8e8ed9b594bf43347ed386747ebd6f62f` and `536570b6894d827d1ee2d3b5d556cfcbce120447`: 6 Node tests, mock Chromium both widths and 22 commerce route/viewport A11Y checks. Real HTTP/browser regression tracked separately.
 
 Independent QA round 2 must use only actual running candidate UI and HTTP, authorized original SRS/Figma inputs, and synthetic credentials. Record pass/fail per defect, remaining reference blocks, and regression results; do not read implementation or developer tests.
+
+
+## Final integrated development evidence before independent QA round 2
+
+Final worker branch heads frozen for integration:
+
+- Storefront: `464cb073475bcb7222652d4540ef90cd602c8e17` — SF-01/02/03 actual API+browser at 390 and 1440; measured available catalog VIS-01 row geometry.
+- Foundation: `eaf8ecb74c47f2382f4246c4ad9738d11b6351d2` — 36 sampled mock-browser route/viewport accessibility checks; final live production bundle self-check at 390/1440 has one main landmark and real API responses.
+- Account/business: `ea093e658a22a6a8035a5db44ffba12ddc3a0ab5` — four real Chromium invitation and labels regressions across both widths, one pending invitation after normalized duplicate.
+- Admin: `961e4c0e75b6629291650e318c08174af721f7d5` — real readiness 422/rollback, private draft, valid publish, gallery own revision and external stale refusal, named staff session identity, receipt-code support search and browser regressions.
+- Commerce: `051ef4202b1dc7cfe25bb25918fa0e62723a5a3d` — real API plus actual Chromium at both widths; line-specific assembly, coupon reprice 638k→957k, fee-inclusive total 8.843M, pickup blank address/venue/collector. An additional hidden mobile payment cost-summary defect was found during developer regression, corrected and rerun successfully.
+
+Integrated developer checks: Rust **21/21 unit tests**; Svelte **0 errors/0 warnings**, frontend **26/26 unit tests**, live-mode production build successful. **15/15 fresh PG/Redis HTTP fixture runs** passed (14 suites plus sandbox-disabled run). This includes new pickup/address rollback, assembly quantities/fees/venue, derived readiness/media CAS; existing cross-domain acceptance suites. A stale cached baseline binary was detected by HTTP probes; a forced package-only rebuild produced the verified v2 executable. New API routes were then probed via actual HTTP before all regression runs. The portable runtime launcher was self-tested with production live static assets, named synthetic staff, 390/1440 Chromium, new real routes and no database/cache/bootstrap credentials in the QA child environment.
+
+These are developer verification results, not independent QA round 2 outcomes or 100% SRS/Figma acceptance. Independent QA must use the frozen runtime, spec-only bundle, independently authored scripts and report its exact pass/fail/blocked outcomes.
