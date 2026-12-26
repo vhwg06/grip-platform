@@ -1,0 +1,340 @@
+{
+  "build": "9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd",
+  "cases": [
+    {
+      "id": "AUTH-CUSTOMER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-OTHER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-STAFF",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "AUTH-SUPPORT",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "OPTIONS",
+      "srs": "C-I03/C-I04",
+      "result": "PASS",
+      "expected": "location-specific fees",
+      "actual": {
+        "delivery": 80000,
+        "pickup": 0
+      }
+    },
+    {
+      "id": "G07-AUTO",
+      "srs": "PRO-I01",
+      "result": "PASS",
+      "expected": "selected product automatic effective price distinct; unrelated regular unchanged",
+      "actual": {
+        "http": [
+          200,
+          200
+        ],
+        "totals": [
+          2951000,
+          2560000
+        ]
+      }
+    },
+    {
+      "id": "G07-STACK",
+      "srs": "Promotion §§5,8,10",
+      "result": "PASS",
+      "expected": "coupon on eligible post-auto subtotal, unrelated lines excluded",
+      "actual": {
+        "http": [
+          200,
+          409,
+          200
+        ],
+        "eligible": 2663900,
+        "mixed": 5143900
+      }
+    },
+    {
+      "id": "G07-MIN",
+      "srs": "Promotion §8",
+      "result": "PASS",
+      "expected": "one VND above eligible available subtotal rejects coupon",
+      "actual": {
+        "http": 409,
+        "error": "Mã ưu đãi không còn áp dụng. Vui lòng kiểm tra lại."
+      }
+    },
+    {
+      "id": "G07-NORMALIZE",
+      "srs": "Promotion §7",
+      "result": "PASS",
+      "expected": "trimmed case-insensitive coupon same result",
+      "actual": {
+        "http": 200,
+        "total": 2663900
+      }
+    },
+    {
+      "id": "G07-QAFUTURE",
+      "srs": "PRO-I04 / Promotion §§6,7",
+      "result": "PASS",
+      "expected": "non-effective window rejects quote",
+      "actual": {
+        "activate": 200,
+        "http": 409,
+        "error": "Mã ưu đãi không còn áp dụng. Vui lòng kiểm tra lại."
+      }
+    },
+    {
+      "id": "G07-QAEXPIRED",
+      "srs": "PRO-I04 / Promotion §§6,7",
+      "result": "PASS",
+      "expected": "non-effective window rejects quote",
+      "actual": {
+        "activate": 200,
+        "http": 409,
+        "error": "Mã ưu đãi không còn áp dụng. Vui lòng kiểm tra lại."
+      }
+    },
+    {
+      "id": "G08-FLOOR",
+      "srs": "PRO-I05",
+      "result": "PASS",
+      "expected": "discount cannot make payable merchandise negative",
+      "actual": {
+        "http": 200,
+        "total": 80000
+      }
+    },
+    {
+      "id": "G08-VALUE-EDIT",
+      "srs": "PRO-I07",
+      "result": "PASS",
+      "expected": "disable→edit→activate 20%, new quote changes, old historical full snapshot stays",
+      "actual": {
+        "disabled_http": 409,
+        "new_quote_http": 200,
+        "new_total": 2064000,
+        "old_total": 2312000,
+        "same_snapshot": true,
+        "operator_requests": [
+          {
+            "method": "POST",
+            "path": "/admin/promotions/5e991168-49a3-498b-9418-616e3cd4441d/deactivate",
+            "status": 200
+          },
+          {
+            "method": "PUT",
+            "path": "/admin/promotions/5e991168-49a3-498b-9418-616e3cd4441d",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/admin/promotions/5e991168-49a3-498b-9418-616e3cd4441d/activate",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "G07-category",
+      "srs": "Promotion SelectedCategories",
+      "result": "BLOCKED",
+      "reason": "Distinct eligible/ineligible category fixture not established"
+    },
+    {
+      "id": "G07-one-code-ui",
+      "srs": "PRO-I03",
+      "result": "BLOCKED",
+      "reason": "One-code replacement/removal actual UI not exercised in this direct API suite; prior scoped UI evidence remains separate"
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/options?zone=HCM",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/8031c27d-8d76-4b5e-8a56-a37516ab51c2/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/ea6395d7-c768-4376-81f0-1be3cbdb48a2/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/f0f2d161-f6e7-495c-adc4-25298c3fd733/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/ad782b10-dc88-4d97-95c0-238a03366815/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/871de29f-9cd0-4b0b-821e-9af7f6da24d3/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/2db8dce5-04cb-4a4a-97a5-6ada6c971860/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/5e991168-49a3-498b-9418-616e3cd4441d/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders/2280c5b0-d587-44d1-bfb1-2326bee04931",
+      "status": 200
+    }
+  ]
+}
