@@ -1,0 +1,118 @@
+G04-placed-order-before-change http://127.0.0.1:5193/#/orders/[synthetic-order-A] Đến nội dung chính
+GRIP
+← Đơn hàng của tôi
+CHI TIẾT ĐƠN HÀNG
+GR-EB1C6A9BC75F
+
+Ngày đặt: 26 thg 12, 2026
+
+Trạng thái đơn hàng
+Chờ xác nhận
+Nhóm giao nhận
+Nhóm 1 · Giao hàng
+Giao tiêu chuẩn · TP. Hồ Chí Minh
+Đang chuẩn bị
+
+Lịch hiện tại: 2026-12-28
+
+Ghế băng Cella × 3
+Lịch sử nhóm
+Đổi lịch giao nhận
+Lịch sử đơn hàng
+Tải lại thông tin
+Tải xác nhận đơn hàng (.json)
+Không phải hóa đơn thuế hoặc chứng từ thanh toán.
+Sản phẩm đã mua
+Ghế băng Cella
+Gỗ tối
+Số lượng: 3 · 3.990.000 ₫/sp
+SKU: CELLA-DARK
+11.970.000 ₫
+Thông tin giao hàng
+
+QA R6 buyer
+
+17 QA Avenue
+
+0901234567
+
+Tóm tắt đơn hàng
+Giá sản phẩm
+11.970.000 ₫
+Ưu đãi sản phẩm
+−0 ₫
+Giao nhận
+80.000 ₫
+Doanh nghiệp khi đặt
+QA R6 business
+Báo giá nguồn
+[synthetic-quote-A]
+Tổng đơn hàng
+12.050.000 ₫
+Thanh toán
+Khi nhận hàng
+Hỗ trợ sau mua
+Hủy đơn hàng
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Đổi lịch giao nhận', None], ['BUTTON', 'button', 'Tải lại thông tin', None], ['BUTTON', 'button', 'Tải xác nhận đơn hàng (.json)', None]]
+G04-placed-order-immutable http://127.0.0.1:5193/#/orders/[synthetic-order-A] Đến nội dung chính
+GRIP
+← Đơn hàng của tôi
+CHI TIẾT ĐƠN HÀNG
+GR-EB1C6A9BC75F
+
+Ngày đặt: 26 thg 12, 2026
+
+Trạng thái đơn hàng
+Chờ xác nhận
+Nhóm giao nhận
+Nhóm 1 · Giao hàng
+Giao tiêu chuẩn · TP. Hồ Chí Minh
+Đang chuẩn bị
+
+Lịch hiện tại: 2026-12-28
+
+Ghế băng Cella × 3
+Lịch sử nhóm
+Đổi lịch giao nhận
+Lịch sử đơn hàng
+Tải lại thông tin
+Tải xác nhận đơn hàng (.json)
+Không phải hóa đơn thuế hoặc chứng từ thanh toán.
+Sản phẩm đã mua
+Ghế băng Cella
+Gỗ tối
+Số lượng: 3 · 3.990.000 ₫/sp
+SKU: CELLA-DARK
+11.970.000 ₫
+Thông tin giao hàng
+
+QA R6 buyer
+
+17 QA Avenue
+
+0901234567
+
+Tóm tắt đơn hàng
+Giá sản phẩm
+11.970.000 ₫
+Ưu đãi sản phẩm
+−0 ₫
+Giao nhận
+80.000 ₫
+Doanh nghiệp khi đặt
+QA R6 business
+Báo giá nguồn
+[synthetic-quote-A]
+Tổng đơn hàng
+12.050.000 ₫
+Thanh toán
+Khi nhận hàng
+Hỗ trợ sau mua
+Hủy đơn hàng
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Đổi lịch giao nhận', None], ['BUTTON', 'button', 'Tải lại thông tin', None], ['BUTTON', 'button', 'Tải xác nhận đơn hàng (.json)', None]]
+CASE [390, 'G04 staff price saved', 'PASS', '']
+CASE [390, 'G04 current price revalidated in cart', 'PASS', 'g\nMua cho: QA R6 business· Từ báo giá: [synthetic-quote-A]\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n11.970.000\xa0₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n11.970.000\xa0₫\nSản phẩm\nGhế băng Cella\nGỗ tối\nXóa\n−\n3\n+\nĐơn g']
+CASE [390, 'G04 checkout revalidated current price', 'PASS', '']
+CASE [390, 'G04 changed quote placement requires explicit acknowledgment', 'PASS', '']
+CASE [390, 'G04 placed purchase historical business survives membership transfer/remove', 'PASS', '']
+ORDER_UI_NET [['GET', 200, 'saved'], ['GET', 200, 'membership/businesses'], ['GET', 200, 'orders'], ['GET', 200, 'me/profile'], ['GET', 200, 'engagement/lists'], ['GET', 200, 'me/addresses'], ['GET', 200, 'membership/businesses'], ['GET', 200, 'membership/businesses/[synthetic-business-A]'], ['POST', 204, 'membership/businesses/[synthetic-business-A]/transfer'], ['GET', 200, 'membership/businesses'], ['GET', 200, 'membership/invitations'], ['GET', 200, 'membership/businesses/[synthetic-business-A]'], ['GET', 200, 'orders/[synthetic-order-A]'], ['GET', 200, 'orders/[synthetic-order-A]'], ['GET', 200, 'orders/[synthetic-order-A]/fulfillment']]
