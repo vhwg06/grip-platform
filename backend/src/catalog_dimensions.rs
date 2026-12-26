@@ -148,6 +148,10 @@ async fn update_sellable(State(a):State<App>,Path((pid,vid)):Path<(String,String
  let bound:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_typed_ready WHERE (product_id,variant_id)=($1,$2))").bind(&pid).bind(&vid).fetch_one(&mut *tx).await?;if !bound{return Err(notfound())}
  sqlx::query("UPDATE sellable_variants SET price_vnd=$3,active=$4 WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).bind(req.price_vnd).bind(req.active).execute(&mut *tx).await?;
  sqlx::query("UPDATE inventory SET qty=$3 WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).bind(req.stock).execute(&mut *tx).await?;
+ if status=="published"{
+  let any_ready:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_typed_ready r JOIN sellable_variants v USING(product_id,variant_id) WHERE r.product_id=$1 AND v.active AND v.price_vnd>0)").bind(&pid).fetch_one(&mut *tx).await?;
+  if !any_ready{return Err(conflict("VARIANT_NOT_SALE_READY"))}
+ }
  if let Some(id)=&req.default_variant_id{let ready:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_typed_ready r JOIN sellable_variants v USING(product_id,variant_id) WHERE r.product_id=$1 AND r.variant_id=$2 AND v.active AND v.price_vnd>0)").bind(&pid).bind(id).fetch_one(&mut *tx).await?;
  if !ready{return Err(conflict("DEFAULT_VARIANT_NOT_SALE_READY"))}
  sqlx::query("UPDATE products SET default_variant_id=$2 WHERE id=$1").bind(&pid).bind(id).execute(&mut *tx).await?;}
@@ -220,6 +224,13 @@ async fn gallery_set(State(a):State<App>,Path(pid):Path<String>,Json(v):Json<Gal
  if v.media.len()>64||v.media.iter().map(|g|&g.id).collect::<BTreeSet<_>>().len()!=v.media.len()||v.media.iter().filter(|g|g.primary_image).count()>1{return Err(bad("INVALID_PRODUCT_MEDIA"))}
  if st=="published"&&!v.media.iter().any(|g|g.primary_image){return Err(conflict("MISSING_PRIMARY_MEDIA"))}
  for g in &v.media{if !crate::common::valid_id(&g.id)||!g.path.starts_with('/')||g.path.starts_with("//")||g.path.split('/').any(|p|p=="..")||g.path.contains(['\\','\0'])||g.path.len()>512||!text_in(&g.alt,0,350){return Err(bad("INVALID_PRODUCT_MEDIA"))}}
+ // Reserve ProductImage identity transactionally before replacing the gallery.
+ // Sort locking order to avoid deadlocks when two models request overlapping IDs.
+ for image_id in v.media.iter().map(|g|&g.id).collect::<BTreeSet<_>>(){
+  sqlx::query("INSERT INTO catalog_product_image_owner(media_id,product_id) VALUES($1,$2) ON CONFLICT(media_id) DO NOTHING").bind(image_id).bind(&pid).execute(&mut *tx).await?;
+  let owner:String=sqlx::query_scalar("SELECT product_id FROM catalog_product_image_owner WHERE media_id=$1").bind(image_id).fetch_one(&mut *tx).await?;
+  if owner!=pid{return Err(conflict("PRODUCT_IMAGE_ALREADY_OWNED"))}
+ }
  let existing=sqlx::query_scalar::<_,String>("SELECT media_id FROM catalog_product_media WHERE product_id=$1").bind(&pid).fetch_all(&mut *tx).await?;
  for id in existing{if !v.media.iter().any(|g|g.id==id){sqlx::query("DELETE FROM catalog_product_media WHERE product_id=$1 AND media_id=$2").bind(&pid).bind(id).execute(&mut *tx).await?;}}
  sqlx::query("UPDATE catalog_product_media SET position=position+1000,primary_image=false WHERE product_id=$1").bind(&pid).execute(&mut *tx).await?;

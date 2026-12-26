@@ -30,7 +30,6 @@ export function createAdminApi(base='/api/v1', run:typeof fetch=fetch){
         price_vnd:price,stock,...(id?{revision}:{}),preserve_variants:typed,default_variant_id:draft.defaultVariantId||undefined,...(image?{image}:{}),variants:typed?[]:draft.variants.map(v=>({id:v.id,label:v.label,sku:v.sku,price_vnd:v.price,stock:v.stock,finish:v.finish||'',size:v.size||'',pack:v.pack||''}))};
       return decode(await request<RemoteProduct>(id?'/admin/products/'+encodeURIComponent(id):'/admin/products',id?'PUT':'POST',body));
     },
-    async archive(id:string){await request('/admin/products/'+encodeURIComponent(id),'DELETE');},
     async orders(){return request<AdminOrder[]>('/admin/orders');},
     async setOrderStatus(id:string,status:string){return request<AdminOrder>('/admin/orders/'+encodeURIComponent(id),'PATCH',{status});}
   };
