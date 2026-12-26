@@ -1,0 +1,112 @@
+[
+  {
+    "id": "SC-GREEN-VARIANT-012",
+    "status": "PASS",
+    "detail": {
+      "first": [
+        200,
+        {
+          "images": [
+            {
+              "media_id": "04695d07-37dc-46bf-b54a-08a18e290e99",
+              "primary_image": true
+            },
+            {
+              "media_id": "7e19b1a8-427f-4888-a9d1-c8dbe70ecd89",
+              "primary_image": false
+            }
+          ],
+          "previous_schema_revision": 4,
+          "revision": 2,
+          "schema_revision": 5
+        }
+      ],
+      "second": [
+        200,
+        {
+          "images": [
+            {
+              "media_id": "7e19b1a8-427f-4888-a9d1-c8dbe70ecd89",
+              "primary_image": true
+            },
+            {
+              "media_id": "04695d07-37dc-46bf-b54a-08a18e290e99",
+              "primary_image": false
+            }
+          ],
+          "previous_schema_revision": 5,
+          "revision": 3,
+          "schema_revision": 6
+        }
+      ],
+      "reads": [
+        {
+          "images": [
+            {
+              "media_id": "04695d07-37dc-46bf-b54a-08a18e290e99",
+              "primary_image": true
+            },
+            {
+              "media_id": "7e19b1a8-427f-4888-a9d1-c8dbe70ecd89",
+              "primary_image": false
+            }
+          ],
+          "revision": 3
+        },
+        {
+          "images": [
+            {
+              "media_id": "7e19b1a8-427f-4888-a9d1-c8dbe70ecd89",
+              "primary_image": true
+            },
+            {
+              "media_id": "04695d07-37dc-46bf-b54a-08a18e290e99",
+              "primary_image": false
+            }
+          ],
+          "revision": 3
+        }
+      ],
+      "dual": [
+        422,
+        {
+          "error": "INVALID_VARIANT_MEDIA_ASSIGNMENT"
+        }
+      ],
+      "cross": [
+        422,
+        {
+          "error": "INVALID_VARIANT_MEDIA_ASSIGNMENT"
+        }
+      ],
+      "final": [
+        {
+          "images": [
+            {
+              "media_id": "04695d07-37dc-46bf-b54a-08a18e290e99",
+              "primary_image": true
+            },
+            {
+              "media_id": "7e19b1a8-427f-4888-a9d1-c8dbe70ecd89",
+              "primary_image": false
+            }
+          ],
+          "revision": 3
+        },
+        {
+          "images": [
+            {
+              "media_id": "7e19b1a8-427f-4888-a9d1-c8dbe70ecd89",
+              "primary_image": true
+            },
+            {
+              "media_id": "04695d07-37dc-46bf-b54a-08a18e290e99",
+              "primary_image": false
+            }
+          ],
+          "revision": 3
+        }
+      ]
+    }
+  }
+]
