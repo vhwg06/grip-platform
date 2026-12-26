@@ -51,7 +51,7 @@
     try{
       const d=structuredClone($state.snapshot(draft));
       if(nextStatus)d.status=nextStatus;
-      if(!d.name.trim())throw new Error('Nhập tên sản phẩm.');
+      if(!d.name.trim()&&(!live||draft.status!=='draft'||!d.slug.trim()))throw new Error('Nhập tên sản phẩm hoặc đường dẫn riêng cho bản nháp.');
       d.slug=slugify(d.slug||d.name); if(!d.slug)throw new Error('Kiểm tra đường dẫn sản phẩm.');
       const missing=missingForPublish(d);if(!live && d.status==='published'&&missing.length)throw new Error('Chưa thể đăng bán: cần '+missing.join(', ')+'.');
       const id=creating?undefined:editId;
@@ -82,7 +82,7 @@
     <div class="product-table" role="region" aria-label="Danh sách sản phẩm">
       <div class="table-labels" aria-hidden="true"><span>Sản phẩm</span><span>Danh mục</span><span>Phiên bản</span><span>Trạng thái</span><span></span></div>
       {#each filtered as p (p.id)}
-        <article class="product-row"><div><a class="row-name" href={'#/admin/products/'+encodeURIComponent(p.id)}>{p.name}</a><small>{p.slug}</small></div><span class="cell">{p.category||'Chưa phân loại'}</span>
+        <article class="product-row"><div><a class="row-name" href={'#/admin/products/'+encodeURIComponent(p.id)}>{p.name||'Bản nháp chưa có tên'}</a><small>{p.slug}</small></div><span class="cell">{p.category||'Chưa phân loại'}</span>
           <span class="cell">{p.variants.length} phiên bản</span><div><StatusBadge tone={p.status==='published'?'success':p.status==='draft'?'accent':'neutral'}>{statusLabel[p.status]}</StatusBadge>
           {#if p.status==='draft'}<small>{#if live}{#if readinessMap[p.id]}{readinessMap[p.id].ready?'Sẵn sàng đăng bán':'Chưa sẵn sàng'} · {readinessMap[p.id].passed_count}/{readinessMap[p.id].total_count} đạt{#if readinessMap[p.id].blockers.length} · {readinessMap[p.id].blockers.length} mục cần xử lý{/if}{:else}Chưa có kết quả kiểm tra{/if}{:else}{missingForPublish(p).length?'Chưa sẵn sàng':'Sẵn sàng đăng bán'}{/if}</small>{/if}</div>
           <a class="textlink open" href={'#/admin/products/'+encodeURIComponent(p.id)}>Mở sản phẩm<span aria-hidden="true"> →</span></a></article>
@@ -91,11 +91,11 @@
     <nav class="related" aria-label="Quản trị liên quan"><a href="#/admin/references">Danh mục & thuộc tính</a><a href="#/admin/promotions">Khuyến mãi</a><a href="#/admin/business">Giải pháp doanh nghiệp</a><a href="#/admin/orders">Đơn hàng</a><a href="#/admin/aftersales">Hậu mãi</a><a href="#/admin/reviews">Đánh giá</a><a href="#/admin/customers">Khách hàng</a><a href="#/admin/access">Quyền truy cập</a><a href="#/admin/content">Nội dung</a><a href="#/admin/checkout">Tra cứu checkout</a><a href="#/admin/membership">Hồ sơ doanh nghiệp</a></nav>
   {:else}
     <a class="back" href="#/admin/products">← Sản phẩm</a>
-    <div class="page-head"><div><h1>{creating?'Thêm sản phẩm':draft.name}</h1><p class="muted">{creating?'Tạo bản nháp, sau đó thêm phiên bản.':'Không gian làm việc sản phẩm'}</p></div><StatusBadge tone={draft.status==='published'?'success':'accent'}>{statusLabel[draft.status]}</StatusBadge></div>
+    <div class="page-head"><div><h1>{creating?'Thêm sản phẩm':draft.name||'Bản nháp chưa có tên'}</h1><p class="muted">{creating?'Tạo bản nháp, sau đó thêm phiên bản.':'Không gian làm việc sản phẩm'}</p></div><StatusBadge tone={draft.status==='published'?'success':'accent'}>{statusLabel[draft.status]}</StatusBadge></div>
     <form onsubmit={(e)=>{e.preventDefault();void save();}}>
       <div class="editor-grid"><div class="panels">
         <section id="product-overview" class="panel" tabindex="-1"><h2>Thông tin cơ bản</h2><div class="form-grid">
-          <Input label="Tên sản phẩm" required maxlength={160} bind:value={draft.name}/>{#if live}<label>Danh mục<select bind:value={draft.category}><option value="">Chọn danh mục</option>{#each categories.filter(c=>c.active||c.name===draft.category) as c}<option value={c.name}>{c.name}{c.active?'':' · ngừng dùng'}</option>{/each}</select></label>{:else}<Input label="Danh mục" bind:value={draft.category}/>{/if}
+          <Input label="Tên sản phẩm" required={!live||draft.status!=='draft'} maxlength={160} bind:value={draft.name}/>{#if live&&draft.status==='draft'}<p class="muted">Có thể lưu bản nháp chưa có tên nếu nhập đường dẫn riêng và chọn danh mục đang hoạt động.</p>{/if}{#if live}<label>Danh mục<select bind:value={draft.category}><option value="">Chọn danh mục</option>{#each categories.filter(c=>c.active||c.name===draft.category) as c}<option value={c.name}>{c.name}{c.active?'':' · ngừng dùng'}</option>{/each}</select></label>{:else}<Input label="Danh mục" bind:value={draft.category}/>{/if}
           <Input label="Đường dẫn" placeholder={slugify(draft.name)} readonly={!creating && draft.status!=='draft'} bind:value={draft.slug}/>
           <label class="span-two">Mô tả<textarea rows="3" bind:value={draft.description}></textarea></label>
         </div></section>
