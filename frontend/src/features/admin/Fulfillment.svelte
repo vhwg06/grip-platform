@@ -1,6 +1,6 @@
 <script lang="ts">
  import {untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';
- type Line={line_id?:string;name:string};type Group={id:string;label:string;method:string;slot:string;status:string;version:number;reschedule_slots?:string[];reschedule_blocked_reason?:string|null;allocations:{line_id:string;quantity:number}[];events:{event:string;slot:string;created_at:string}[]};
+ type Line={line_id?:string;name:string;variant_label?:string;sku?:string};type Group={id:string;label:string;method:string;slot:string;status:string;version:number;reschedule_slots?:string[];reschedule_blocked_reason?:string|null;allocations:{line_id:string;quantity:number}[];events:{event:string;slot:string;created_at:string}[]};
  type Data={groups:Group[];history:{status:string;created_at:string}[]};
  let {id,status,lines=[],readOnly=false,refresh}:{id:string;status:string;lines?:Line[];readOnly?:boolean;refresh?:()=>void}=$props();
  let d=$state<Data>({groups:[],history:[]}),loading=$state(false),busy=$state(false),err=$state(''),msg=$state(''),gid=$state(''),act=$state(''),slot=$state(''),qty=$state<Record<string,number>>({});
@@ -8,7 +8,9 @@
  let seq=0;
  async function load(key:string){const n=++seq;loading=true;err='';gid='';try{const v=await staff<Data>('orders/'+encodeURIComponent(key)+'/fulfillment');if(n===seq)d=v;}catch(e){if(n===seq)err=(e as Error).message;}finally{if(n===seq)loading=false;}}
  $effect(()=>{const key=id;untrack(()=>{void load(key);});});
- const lineName=(key:string)=>lines.find(x=>x.line_id===key)?.name||key;
+ // Resolve allocation identity against immutable purchase-time lines, never
+ // current Catalog labels or a ProductModel-only fallback.
+ const lineName=(key:string)=>{const line=lines.find(x=>x.line_id===key);return line?[line.name,line.variant_label,line.sku?'SKU '+line.sku:''].filter(Boolean).join(' · '):'Không tìm thấy dòng sản phẩm đã đặt';};
  function next(g:Group){if(!['pending','confirmed','shipping'].includes(status))return '';return g.status==='preparing'?(g.method==='pickup'?'ready':'in_transit'):['in_transit','ready'].includes(g.status)?'completed':'';}
  function choose(g:Group,a:string){gid=g.id;act=a;slot='';qty={};err='';msg='';}
  async function apply(g:Group){if(busy||gid!==g.id)return;const split=act==='split',reschedule=act==='reschedule';if(reschedule&&!g.reschedule_slots?.includes(slot)){err='Chọn lịch khả dụng.';return;}const items=g.allocations.filter(a=>qty[a.line_id]>0).map(a=>({line_id:a.line_id,quantity:qty[a.line_id]}));
