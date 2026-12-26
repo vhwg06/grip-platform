@@ -1,0 +1,669 @@
+{
+  "release": "c77dfa8019f375379ccb747024e72a135740a651",
+  "tree": "caabac7e3790442d0ba5cda558d1a6a2f7bc450a",
+  "cases": [
+    {
+      "id": "G09-SPLIT-01 desktop",
+      "status": "PASS",
+      "expected": "each group exact historical SKU, label, qty from checkout snapshot, no cross-sibling confusion",
+      "actual": "['Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nĐang chuẩn bị\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\\n\\nLịch sử nhóm\\nĐổi lịch giao nhận\\nĐang vận chuyển\\n', 'Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nĐang chuẩn bị\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\\n\\nLịch sử nhóm\\nĐổi lịch giao nhận\\nĐang vận chuyển\\nLịch sử đơn hàng']"
+    },
+    {
+      "id": "G09-SPLIT-01 mobile",
+      "status": "PASS",
+      "expected": "same source rows without overflow",
+      "actual": "['Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nĐang chuẩn bị\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\\n\\nLịch sử nhóm\\nĐổi lịch giao nhận\\nĐang vận chuyển\\n', 'Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nĐang chuẩn bị\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\\n\\nLịch sử nhóm\\nĐổi lịch giao nhận\\nĐang vận chuyển\\nLịch sử đơn hàng']"
+    },
+    {
+      "id": "G09-SPLIT-02 mixed fresh desktop",
+      "status": "PASS",
+      "expected": "one delivered one preparing, can_cancel false, no unwarranted action",
+      "actual": "{'groups': ['Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nHoàn thành\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\\n\\nLịch sử nhóm\\n', 'Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nĐang chuẩn bị\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\\n\\nLịch sử nhóm\\nĐổi lịch giao nhận\\nĐang vận chuyển\\nLịch sử đơn hàng'], 'order': 'confirmed', 'can_cancel': False}"
+    },
+    {
+      "id": "G09-SPLIT-02 mixed fresh mobile",
+      "status": "PASS",
+      "expected": "no invalid cancel, group rows same",
+      "actual": "['Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nHoàn thành\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\\n\\nLịch sử nhóm\\n', 'Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nĐang chuẩn bị\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\\n\\nLịch sử nhóm\\nĐổi lịch giao nhận\\nĐang vận chuyển\\nLịch sử đơn hàng']"
+    },
+    {
+      "id": "G09-SPLIT-02 stale confirm",
+      "status": "PASS",
+      "expected": "stale submit refused, actual reload state shown, no order mutation",
+      "actual": "[[{'method': 'PATCH', 'path': '/admin/orders/8e6c09cb-2114-430f-a78e-38cbd7a32edf', 'status': 409, 'payload': '{\"status\":\"cancelled\"}', 'response': {'error': 'Đã bắt đầu thực hiện đơn; không thể huỷ.'}}], True, ['Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nHoàn thành\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\\n\\nLịch sử nhóm\\n', 'Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nĐang chuẩn bị\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\\n\\nLịch sử nhóm\\nĐổi lịch giao nhận\\nĐang vận chuyển\\nLịch sử đơn hàng'], 'Đến nội dung chính\\nGRIP\\nSản phẩm\\nKhuyến mãi\\nBusiness Solutions\\nQA admin\\nQuản trị\\nPhiên quản trị\\nĐăng xuất\\nSản phẩm\\nDanh mục & thuộc tính\\nKhuyến mãi\\nĐơn hàng\\nCheckout\\nHậu mãi\\nBusiness Solutions\\nKhách hàng\\nDoanh nghiệp\\nĐánh giá\\nNội dung\\nQuyền truy cập\\n← Đơn hàng\\nGR-8E6C09CB2114\\n\\nTheo dõi và xử lý đơn hàng.\\n\\nĐã bắt đầu thực hiện đơn; không thể huỷ. Dữ liệu đơn hàng đã được tải lại. Thử lại\\n\\nChi tiết đơn hàng\\nĐã xác nhận\\nNgười mua\\n\\nQA Split Fixture · 0900000011\\n\\nSynthetic QA address\\n\\nThời gian: 19:59:18 26/12/2026\\n\\nGhế băng Mộc × 1 · 3.190.000\\xa0₫\\nGỗ tối · SKU MOC-DARK · 3.190.000\\xa0₫ / sản phẩm\\n\\nGhế băng Mộc × 1 · 3.190.000\\xa0₫\\nGỗ tự nhiên · SKU MOC-NATURAL · 3.190.000\\xa0₫ / sản phẩm\\n\\nGiao nhận đã chọn']"
+    },
+    {
+      "id": "G09-SPLIT-02 group history unchanged",
+      "status": "PASS",
+      "expected": "group state and history unchanged by denied stale cancellation",
+      "actual": "[['Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nHoàn thành\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\\n\\nLịch sử nhóm\\n', 'Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nĐang chuẩn bị\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\\n\\nLịch sử nhóm\\nĐổi lịch giao nhận\\nĐang vận chuyển\\nLịch sử đơn hàng'], ['Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nHoàn thành\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\\n\\nLịch sử nhóm\\n', 'Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\\nĐang chuẩn bị\\n\\nLịch hẹn: 2026-12-28\\n\\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\\n\\nLịch sử nhóm\\nĐổi lịch giao nhận\\nĐang vận chuyển\\nLịch sử đơn hàng'], True]"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "PATCH",
+      "path": "/admin/orders/8e6c09cb-2114-430f-a78e-38cbd7a32edf",
+      "status": 200,
+      "payload": "{\"status\":\"confirmed\"}",
+      "response": {
+        "can_cancel": true,
+        "can_return": false,
+        "checkout_snapshot": {
+          "assembly_consent": false,
+          "assembly_lines": [],
+          "assembly_service": null,
+          "assembly_vnd": 0,
+          "business": null,
+          "commercial": {
+            "automatic_discount_vnd": 0,
+            "coupon": null,
+            "coupon_discount_vnd": 0,
+            "coupon_error": null,
+            "lines": [
+              {
+                "automatic": null,
+                "automatic_vnd": 0,
+                "base_unit_vnd": 3190000,
+                "coupon_vnd": 0,
+                "effective_unit_vnd": 3190000,
+                "product_id": "moc",
+                "quantity": 1,
+                "variant_id": "dark"
+              },
+              {
+                "automatic": null,
+                "automatic_vnd": 0,
+                "base_unit_vnd": 3190000,
+                "coupon_vnd": 0,
+                "effective_unit_vnd": 3190000,
+                "product_id": "moc",
+                "quantity": 1,
+                "variant_id": "natural"
+              }
+            ],
+            "regular_merchandise_vnd": 6380000,
+            "shipping_discount_vnd": 0,
+            "shipping_vnd": 80000,
+            "total_vnd": 6460000
+          },
+          "coupon_code": null,
+          "fulfillment": {
+            "alternate_collector": null,
+            "fee_vnd": 80000,
+            "id": "hcm-delivery",
+            "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+            "method": "delivery",
+            "slot": "2026-12-28",
+            "venue": null,
+            "zone": "HCM"
+          },
+          "handoff": null,
+          "lines": [
+            {
+              "name": "Ghế băng Mộc",
+              "pack": "",
+              "product_id": "moc",
+              "quantity": 1,
+              "sku": "MOC-DARK",
+              "unit_price_vnd": 3190000,
+              "variant_id": "dark",
+              "variant_label": "Gỗ tối"
+            },
+            {
+              "name": "Ghế băng Mộc",
+              "pack": "",
+              "product_id": "moc",
+              "quantity": 1,
+              "sku": "MOC-NATURAL",
+              "unit_price_vnd": 3190000,
+              "variant_id": "natural",
+              "variant_label": "Gỗ tự nhiên"
+            }
+          ],
+          "payment": {
+            "attempt_id": null,
+            "method": "cod",
+            "status": "cash_on_delivery"
+          },
+          "total_vnd": 6460000
+        },
+        "id": "8e6c09cb-2114-430f-a78e-38cbd7a32edf",
+        "code": "GR-8E6C09CB2114",
+        "status": "confirmed",
+        "total_vnd": 6460000,
+        "items": [
+          {
+            "line_id": "e7b99c54-4217-40c8-bff4-438422185cdc",
+            "variant_id": "dark",
+            "sku": "MOC-DARK",
+            "variant_label": "Gỗ tối",
+            "finish": "Gỗ tối",
+            "size": "",
+            "pack": "",
+            "product_id": "moc",
+            "name": "Ghế băng Mộc",
+            "quantity": 1,
+            "unit_price_vnd": 3190000
+          },
+          {
+            "line_id": "d02ad98f-2dfa-4e0b-b933-53f8d9667d8d",
+            "variant_id": "natural",
+            "sku": "MOC-NATURAL",
+            "variant_label": "Gỗ tự nhiên",
+            "finish": "Gỗ tự nhiên",
+            "size": "",
+            "pack": "",
+            "product_id": "moc",
+            "name": "Ghế băng Mộc",
+            "quantity": 1,
+            "unit_price_vnd": 3190000
+          }
+        ],
+        "customer_name": "QA Split Fixture",
+        "phone": "0900000011",
+        "delivery_address": "Synthetic QA address",
+        "payment_method": "cod",
+        "note": "",
+        "created_at": "2026-12-26T12:59:18.066220Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/orders/8e6c09cb-2114-430f-a78e-38cbd7a32edf/fulfillments/2f9a096e-d11a-41e2-9aa2-a6aef39429e6/transition",
+      "status": 200,
+      "payload": "{\"version\":2,\"status\":\"in_transit\"}",
+      "response": {
+        "groups": [
+          {
+            "allocations": [
+              {
+                "line_id": "d02ad98f-2dfa-4e0b-b933-53f8d9667d8d",
+                "quantity": 1
+              }
+            ],
+            "events": [
+              {
+                "created_at": "2026-12-26T12:59:18.06622+00:00",
+                "event": "created",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:18.179634+00:00",
+                "event": "split",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:35.402688+00:00",
+                "event": "in_transit",
+                "slot": "2026-12-28"
+              }
+            ],
+            "id": "2f9a096e-d11a-41e2-9aa2-a6aef39429e6",
+            "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+            "method": "delivery",
+            "reschedule_blocked_reason": null,
+            "reschedule_slots": [],
+            "service_id": "hcm-delivery",
+            "slot": "2026-12-28",
+            "status": "in_transit",
+            "version": 3
+          },
+          {
+            "allocations": [
+              {
+                "line_id": "e7b99c54-4217-40c8-bff4-438422185cdc",
+                "quantity": 1
+              }
+            ],
+            "events": [
+              {
+                "created_at": "2026-12-26T12:59:18.179634+00:00",
+                "event": "created",
+                "slot": "2026-12-28"
+              }
+            ],
+            "id": "a33fee2a-dde3-40ee-bdab-7d877e9d6617",
+            "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+            "method": "delivery",
+            "reschedule_blocked_reason": null,
+            "reschedule_slots": [
+              "2026-12-29",
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01",
+              "2027-01-02",
+              "2027-01-03",
+              "2027-01-04"
+            ],
+            "service_id": "hcm-delivery",
+            "slot": "2026-12-28",
+            "status": "preparing",
+            "version": 1
+          }
+        ],
+        "history": [
+          {
+            "created_at": "2026-12-26T12:59:18.06622+00:00",
+            "status": "pending"
+          },
+          {
+            "created_at": "2026-12-26T12:59:33.877411+00:00",
+            "status": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/orders/8e6c09cb-2114-430f-a78e-38cbd7a32edf/fulfillments/2f9a096e-d11a-41e2-9aa2-a6aef39429e6/transition",
+      "status": 200,
+      "payload": "{\"version\":3,\"status\":\"completed\"}",
+      "response": {
+        "groups": [
+          {
+            "allocations": [
+              {
+                "line_id": "d02ad98f-2dfa-4e0b-b933-53f8d9667d8d",
+                "quantity": 1
+              }
+            ],
+            "events": [
+              {
+                "created_at": "2026-12-26T12:59:18.06622+00:00",
+                "event": "created",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:18.179634+00:00",
+                "event": "split",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:35.402688+00:00",
+                "event": "in_transit",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:36.905575+00:00",
+                "event": "completed",
+                "slot": "2026-12-28"
+              }
+            ],
+            "id": "2f9a096e-d11a-41e2-9aa2-a6aef39429e6",
+            "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+            "method": "delivery",
+            "reschedule_blocked_reason": null,
+            "reschedule_slots": [],
+            "service_id": "hcm-delivery",
+            "slot": "2026-12-28",
+            "status": "completed",
+            "version": 4
+          },
+          {
+            "allocations": [
+              {
+                "line_id": "e7b99c54-4217-40c8-bff4-438422185cdc",
+                "quantity": 1
+              }
+            ],
+            "events": [
+              {
+                "created_at": "2026-12-26T12:59:18.179634+00:00",
+                "event": "created",
+                "slot": "2026-12-28"
+              }
+            ],
+            "id": "a33fee2a-dde3-40ee-bdab-7d877e9d6617",
+            "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+            "method": "delivery",
+            "reschedule_blocked_reason": null,
+            "reschedule_slots": [
+              "2026-12-29",
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01",
+              "2027-01-02",
+              "2027-01-03",
+              "2027-01-04"
+            ],
+            "service_id": "hcm-delivery",
+            "slot": "2026-12-28",
+            "status": "preparing",
+            "version": 1
+          }
+        ],
+        "history": [
+          {
+            "created_at": "2026-12-26T12:59:18.06622+00:00",
+            "status": "pending"
+          },
+          {
+            "created_at": "2026-12-26T12:59:33.877411+00:00",
+            "status": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/orders/8e6c09cb-2114-430f-a78e-38cbd7a32edf",
+      "status": 409,
+      "payload": "{\"status\":\"cancelled\"}",
+      "response": {
+        "error": "Đã bắt đầu thực hiện đơn; không thể huỷ."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/orders",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "can_cancel": true,
+          "can_return": false,
+          "checkout_snapshot": {
+            "assembly_consent": false,
+            "assembly_lines": [],
+            "assembly_service": null,
+            "assembly_vnd": 0,
+            "business": null,
+            "commercial": {
+              "automatic_discount_vnd": 0,
+              "coupon": null,
+              "coupon_discount_vnd": 0,
+              "coupon_error": null,
+              "lines": [
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 3190000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 3190000,
+                  "product_id": "moc",
+                  "quantity": 1,
+                  "variant_id": "dark"
+                },
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 3190000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 3190000,
+                  "product_id": "moc",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                }
+              ],
+              "regular_merchandise_vnd": 6380000,
+              "shipping_discount_vnd": 0,
+              "shipping_vnd": 80000,
+              "total_vnd": 6460000
+            },
+            "coupon_code": null,
+            "fulfillment": {
+              "alternate_collector": null,
+              "fee_vnd": 80000,
+              "id": "hcm-delivery",
+              "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+              "method": "delivery",
+              "slot": "2026-12-28",
+              "venue": null,
+              "zone": "HCM"
+            },
+            "handoff": null,
+            "lines": [
+              {
+                "name": "Ghế băng Mộc",
+                "pack": "",
+                "product_id": "moc",
+                "quantity": 1,
+                "sku": "MOC-DARK",
+                "unit_price_vnd": 3190000,
+                "variant_id": "dark",
+                "variant_label": "Gỗ tối"
+              },
+              {
+                "name": "Ghế băng Mộc",
+                "pack": "",
+                "product_id": "moc",
+                "quantity": 1,
+                "sku": "MOC-NATURAL",
+                "unit_price_vnd": 3190000,
+                "variant_id": "natural",
+                "variant_label": "Gỗ tự nhiên"
+              }
+            ],
+            "payment": {
+              "attempt_id": null,
+              "method": "cod",
+              "status": "cash_on_delivery"
+            },
+            "total_vnd": 6460000
+          },
+          "id": "8e6c09cb-2114-430f-a78e-38cbd7a32edf",
+          "code": "GR-8E6C09CB2114",
+          "status": "pending",
+          "total_vnd": 6460000,
+          "items": [
+            {
+              "line_id": "e7b99c54-4217-40c8-bff4-438422185cdc",
+              "variant_id": "dark",
+              "sku": "MOC-DARK",
+              "variant_label": "Gỗ tối",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "product_id": "moc",
+              "name": "Ghế băng Mộc",
+              "quantity": 1,
+              "unit_price_vnd": 3190000
+            },
+            {
+              "line_id": "d02ad98f-2dfa-4e0b-b933-53f8d9667d8d",
+              "variant_id": "natural",
+              "sku": "MOC-NATURAL",
+              "variant_label": "Gỗ tự nhiên",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "product_id": "moc",
+              "name": "Ghế băng Mộc",
+              "quantity": 1,
+              "unit_price_vnd": 3190000
+            }
+          ],
+          "customer_name": "QA Split Fixture",
+          "phone": "0900000011",
+          "delivery_address": "Synthetic QA address",
+          "payment_method": "cod",
+          "note": "",
+          "created_at": "2026-12-26T12:59:18.066220Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/orders/8e6c09cb-2114-430f-a78e-38cbd7a32edf/fulfillment",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "groups": [
+          {
+            "allocations": [
+              {
+                "line_id": "d02ad98f-2dfa-4e0b-b933-53f8d9667d8d",
+                "quantity": 1
+              }
+            ],
+            "events": [
+              {
+                "created_at": "2026-12-26T12:59:18.06622+00:00",
+                "event": "created",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:18.179634+00:00",
+                "event": "split",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:35.402688+00:00",
+                "event": "in_transit",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:36.905575+00:00",
+                "event": "completed",
+                "slot": "2026-12-28"
+              }
+            ],
+            "id": "2f9a096e-d11a-41e2-9aa2-a6aef39429e6",
+            "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+            "method": "delivery",
+            "reschedule_blocked_reason": null,
+            "reschedule_slots": [],
+            "service_id": "hcm-delivery",
+            "slot": "2026-12-28",
+            "status": "completed",
+            "version": 4
+          },
+          {
+            "allocations": [
+              {
+                "line_id": "e7b99c54-4217-40c8-bff4-438422185cdc",
+                "quantity": 1
+              }
+            ],
+            "events": [
+              {
+                "created_at": "2026-12-26T12:59:18.179634+00:00",
+                "event": "created",
+                "slot": "2026-12-28"
+              }
+            ],
+            "id": "a33fee2a-dde3-40ee-bdab-7d877e9d6617",
+            "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+            "method": "delivery",
+            "reschedule_blocked_reason": null,
+            "reschedule_slots": [
+              "2026-12-29",
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01",
+              "2027-01-02",
+              "2027-01-03",
+              "2027-01-04"
+            ],
+            "service_id": "hcm-delivery",
+            "slot": "2026-12-28",
+            "status": "preparing",
+            "version": 1
+          }
+        ],
+        "history": [
+          {
+            "created_at": "2026-12-26T12:59:18.06622+00:00",
+            "status": "pending"
+          },
+          {
+            "created_at": "2026-12-26T12:59:33.877411+00:00",
+            "status": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/orders/8e6c09cb-2114-430f-a78e-38cbd7a32edf/fulfillment",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "groups": [
+          {
+            "allocations": [
+              {
+                "line_id": "d02ad98f-2dfa-4e0b-b933-53f8d9667d8d",
+                "quantity": 1
+              }
+            ],
+            "events": [
+              {
+                "created_at": "2026-12-26T12:59:18.06622+00:00",
+                "event": "created",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:18.179634+00:00",
+                "event": "split",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:35.402688+00:00",
+                "event": "in_transit",
+                "slot": "2026-12-28"
+              },
+              {
+                "created_at": "2026-12-26T12:59:36.905575+00:00",
+                "event": "completed",
+                "slot": "2026-12-28"
+              }
+            ],
+            "id": "2f9a096e-d11a-41e2-9aa2-a6aef39429e6",
+            "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+            "method": "delivery",
+            "reschedule_blocked_reason": null,
+            "reschedule_slots": [],
+            "service_id": "hcm-delivery",
+            "slot": "2026-12-28",
+            "status": "completed",
+            "version": 4
+          },
+          {
+            "allocations": [
+              {
+                "line_id": "e7b99c54-4217-40c8-bff4-438422185cdc",
+                "quantity": 1
+              }
+            ],
+            "events": [
+              {
+                "created_at": "2026-12-26T12:59:18.179634+00:00",
+                "event": "created",
+                "slot": "2026-12-28"
+              }
+            ],
+            "id": "a33fee2a-dde3-40ee-bdab-7d877e9d6617",
+            "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+            "method": "delivery",
+            "reschedule_blocked_reason": null,
+            "reschedule_slots": [
+              "2026-12-29",
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01",
+              "2027-01-02",
+              "2027-01-03",
+              "2027-01-04"
+            ],
+            "service_id": "hcm-delivery",
+            "slot": "2026-12-28",
+            "status": "preparing",
+            "version": 1
+          }
+        ],
+        "history": [
+          {
+            "created_at": "2026-12-26T12:59:18.06622+00:00",
+            "status": "pending"
+          },
+          {
+            "created_at": "2026-12-26T12:59:33.877411+00:00",
+            "status": "confirmed"
+          }
+        ]
+      }
+    }
+  ],
+  "canonical_fulfillment_before_after_equal": true
+}
