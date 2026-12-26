@@ -1,0 +1,1084 @@
+{
+  "candidate": "c77dfa8019f375379ccb747024e72a135740a651",
+  "customer": [
+    {
+      "w": 320,
+      "sw": 320,
+      "title": "Tài khoản của tôi · GRIP",
+      "h1": [
+        "Tài khoản của tôi"
+      ],
+      "sku": [],
+      "offscreen": [],
+      "role": "customer",
+      "state": "initial",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tài khoản\":\n    - link \"Đơn hàng\":\n      - /url: \"#/orders\"\n    - link \"Thông tin giao hàng\":\n      - /url: \"#/account/delivery\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Thông tin cá nhân\":\n      - /url: \"#/account/personal\"\n    - link \"Đăng nhập & bảo mật\":\n      - /url: \"#/account/security\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/account/membership\"\n    - button \"Đăng xuất\"\n  - article:\n    - heading \"Tài khoản của tôi\" [level=1]\n    - paragraph: Thông tin và hoạt động của bạn tại GRIP.\n    - heading \"Xin chào, QA Customer\" [level=2]\n    - heading \"Đơn hàng gần đây\" [level=3]\n    - strong: GR-BD3F7259FEC8\n    - text: 26/12/2026 · 6.460.000₫ · pending\n    - link \"Xem chi tiết\":\n      - /url: \"#/orders/bd3f7259-fec8-406e-84de-2d249304e052\"\n    - link \"Xem đơn hàng của tôi\":\n      - /url: \"#/orders\"\n    - heading \"Đã lưu\" [level=3]\n    - text: 0 lựa chọn trong danh sách\n    - link \"Mở danh sách\":\n      - /url: \"#/account/saved\"\n    - complementary:\n      - heading \"Thông tin giao hàng\" [level=3]\n      - paragraph: Chưa có địa chỉ hiển thị.\n      - link \"Quản lý địa chỉ\":\n        - /url: \"#/account/delivery\"\n      - heading \"Thông tin cá nhân\" [level=3]\n      - paragraph: QA Customer\n      - text: qa-customer@example.test\n      - link \"Quản lý\":\n        - /url: \"#/account/personal\"\n      - heading \"Doanh nghiệp\" [level=3]\n      - text: Chưa có doanh nghiệp đang hoạt động.\n      - link \"Quản lý doanh nghiệp\":\n        - /url: \"#/account/membership\"\n      - link \"Yêu cầu tư vấn và báo giá\":\n        - /url: \"#/business\"",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "title": "Tài khoản của tôi · GRIP",
+      "h1": [
+        "Tài khoản của tôi"
+      ],
+      "sku": [],
+      "offscreen": [],
+      "role": "customer",
+      "state": "initial",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tài khoản\":\n    - link \"Đơn hàng\":\n      - /url: \"#/orders\"\n    - link \"Thông tin giao hàng\":\n      - /url: \"#/account/delivery\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Thông tin cá nhân\":\n      - /url: \"#/account/personal\"\n    - link \"Đăng nhập & bảo mật\":\n      - /url: \"#/account/security\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/account/membership\"\n    - button \"Đăng xuất\"\n  - article:\n    - heading \"Tài khoản của tôi\" [level=1]\n    - paragraph: Thông tin và hoạt động của bạn tại GRIP.\n    - heading \"Xin chào, QA Customer\" [level=2]\n    - heading \"Đơn hàng gần đây\" [level=3]\n    - strong: GR-BD3F7259FEC8\n    - text: 26/12/2026 · 6.460.000₫ · pending\n    - link \"Xem chi tiết\":\n      - /url: \"#/orders/bd3f7259-fec8-406e-84de-2d249304e052\"\n    - link \"Xem đơn hàng của tôi\":\n      - /url: \"#/orders\"\n    - heading \"Đã lưu\" [level=3]\n    - text: 0 lựa chọn trong danh sách\n    - link \"Mở danh sách\":\n      - /url: \"#/account/saved\"\n    - complementary:\n      - heading \"Thông tin giao hàng\" [level=3]\n      - paragraph: Chưa có địa chỉ hiển thị.\n      - link \"Quản lý địa chỉ\":\n        - /url: \"#/account/delivery\"\n      - heading \"Thông tin cá nhân\" [level=3]\n      - paragraph: QA Customer\n      - text: qa-customer@example.test\n      - link \"Quản lý\":\n        - /url: \"#/account/personal\"\n      - heading \"Doanh nghiệp\" [level=3]\n      - text: Chưa có doanh nghiệp đang hoạt động.\n      - link \"Quản lý doanh nghiệp\":\n        - /url: \"#/account/membership\"\n      - link \"Yêu cầu tư vấn và báo giá\":\n        - /url: \"#/business\"",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 768,
+      "sw": 768,
+      "title": "Tài khoản của tôi · GRIP",
+      "h1": [
+        "Tài khoản của tôi"
+      ],
+      "sku": [],
+      "offscreen": [],
+      "role": "customer",
+      "state": "initial",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tài khoản\":\n    - link \"Đơn hàng\":\n      - /url: \"#/orders\"\n    - link \"Thông tin giao hàng\":\n      - /url: \"#/account/delivery\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Thông tin cá nhân\":\n      - /url: \"#/account/personal\"\n    - link \"Đăng nhập & bảo mật\":\n      - /url: \"#/account/security\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/account/membership\"\n    - button \"Đăng xuất\"\n  - article:\n    - heading \"Tài khoản của tôi\" [level=1]\n    - paragraph: Thông tin và hoạt động của bạn tại GRIP.\n    - heading \"Xin chào, QA Customer\" [level=2]\n    - heading \"Đơn hàng gần đây\" [level=3]\n    - strong: GR-BD3F7259FEC8\n    - text: 26/12/2026 · 6.460.000₫ · pending\n    - link \"Xem chi tiết\":\n      - /url: \"#/orders/bd3f7259-fec8-406e-84de-2d249304e052\"\n    - link \"Xem đơn hàng của tôi\":\n      - /url: \"#/orders\"\n    - heading \"Đã lưu\" [level=3]\n    - text: 0 lựa chọn trong danh sách\n    - link \"Mở danh sách\":\n      - /url: \"#/account/saved\"\n    - complementary:\n      - heading \"Thông tin giao hàng\" [level=3]\n      - paragraph: Chưa có địa chỉ hiển thị.\n      - link \"Quản lý địa chỉ\":\n        - /url: \"#/account/delivery\"\n      - heading \"Thông tin cá nhân\" [level=3]\n      - paragraph: QA Customer\n      - text: qa-customer@example.test\n      - link \"Quản lý\":\n        - /url: \"#/account/personal\"\n      - heading \"Doanh nghiệp\" [level=3]\n      - text: Chưa có doanh nghiệp đang hoạt động.\n      - link \"Quản lý doanh nghiệp\":\n        - /url: \"#/account/membership\"\n      - link \"Yêu cầu tư vấn và báo giá\":\n        - /url: \"#/business\"",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 1440,
+      "sw": 1440,
+      "title": "Tài khoản của tôi · GRIP",
+      "h1": [
+        "Tài khoản của tôi"
+      ],
+      "sku": [],
+      "offscreen": [],
+      "role": "customer",
+      "state": "initial",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - navigation \"Điều hướng chính\":\n    - link \"Khám phá\":\n      - /url: \"#/catalog\"\n    - link \"Bộ sưu tập\":\n      - /url: \"#/collections\"\n    - link \"Về GRIP\":\n      - /url: \"#/content\"\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Tài khoản\":\n      - /url: \"#/account\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n- main:\n  - navigation \"Tài khoản\":\n    - strong: Tài khoản của tôi\n    - link \"Tổng quan\":\n      - /url: \"#/account\"\n    - link \"Đơn hàng\":\n      - /url: \"#/orders\"\n    - link \"Thông tin giao hàng\":\n      - /url: \"#/account/delivery\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Thông tin cá nhân\":\n      - /url: \"#/account/personal\"\n    - link \"Đăng nhập & bảo mật\":\n      - /url: \"#/account/security\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/account/membership\"\n    - button \"Đăng xuất\"\n  - article:\n    - heading \"Tài khoản của tôi\" [level=1]\n    - paragraph: Thông tin và hoạt động của bạn tại GRIP.\n    - heading \"Xin chào, QA Customer\" [level=2]\n    - heading \"Đơn hàng gần đây\" [level=3]\n    - strong: GR-BD3F7259FEC8\n    - text: 26/12/2026 · 6.460.000₫ · pending\n    - link \"Xem chi tiết\":\n      - /url: \"#/orders/bd3f7259-fec8-406e-84de-2d249304e052\"\n    - link \"Xem đơn hàng của tôi\":\n      - /url: \"#/orders\"\n    - heading \"Đã lưu\" [level=3]\n    - text: 0 lựa chọn trong danh sách\n    - link \"Mở danh sách\":\n      - /url: \"#/account/saved\"\n    - complementary:\n      - heading \"Thông tin giao hàng\" [level=3]\n      - paragraph: Chưa có địa chỉ hiển thị.\n      - link \"Quản lý địa chỉ\":\n        - /url: \"#/account/delivery\"\n      - heading \"Thông tin cá nhân\" [level=3]\n      - paragraph: QA Customer\n      - text: qa-customer@example.test\n      - link \"Quản lý\":\n        - /url: \"#/account/personal\"\n      - heading \"Doanh nghiệp\" [level=3]\n      - text: Chưa có doanh nghiệp đang hoạt động.\n      - link \"Quản lý doanh nghiệp\":\n        - /url: \"#/account/membership\"\n      - link \"Yêu cầu tư vấn và báo giá\":\n        - /url: \"#/business\"",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 320,
+      "sw": 320,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1",
+          "box": [
+            102,
+            701.421875,
+            157.625,
+            72
+          ],
+          "scrollWidth": 158,
+          "clientWidth": 158,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1",
+          "box": [
+            102,
+            1102.84375,
+            157.625,
+            72
+          ],
+          "scrollWidth": 158,
+          "clientWidth": 158,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "SKU: MOC-DARK",
+          "box": [
+            60,
+            1804.765625,
+            93.234375,
+            39.96875
+          ],
+          "scrollWidth": 93,
+          "clientWidth": 93,
+          "color": "rgb(111, 103, 94)",
+          "font": "13.3333px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "SKU: MOC-NATURAL",
+          "box": [
+            60,
+            1998.6875,
+            93.234375,
+            39.96875
+          ],
+          "scrollWidth": 93,
+          "clientWidth": 93,
+          "color": "rgb(111, 103, 94)",
+          "font": "13.3333px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [],
+      "role": "customer",
+      "state": "mixed",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n    - button \"Mở menu\"\n- main:\n  - link \"← Đơn hàng của tôi\":\n    - /url: \"#/orders\"\n  - text: CHI TIẾT ĐƠN HÀNG\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: \"Ngày đặt: 26 thg 12, 2026\"\n  - heading \"Trạng thái đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - text: Nhóm 1 · Giao hàng\n    - heading \"Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - strong: Đã hoàn thành\n    - paragraph: \"Lịch hiện tại: 2026-12-28\"\n    - list:\n      - listitem: \"Ghế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1\"\n    - group: Lịch sử nhóm\n  - article:\n    - text: Nhóm 2 · Giao hàng\n    - heading \"Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - strong: Đang chuẩn bị\n    - paragraph: \"Lịch hiện tại: 2026-12-28\"\n    - list:\n      - listitem: \"Ghế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\"\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n  - group: Lịch sử đơn hàng\n  - button \"Tải lại thông tin\"\n  - button \"Tải xác nhận đơn hàng (.json)\"\n  - text: Không phải hóa đơn thuế hoặc chứng từ thanh toán.\n  - heading \"Sản phẩm đã mua\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: \"Gỗ tối Số lượng: 1 · 3.190.000 ₫/sp SKU: MOC-DARK\"\n      - strong: 3.190.000 ₫\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: \"Gỗ tự nhiên Số lượng: 1 · 3.190.000 ₫/sp SKU: MOC-NATURAL\"\n      - strong: 3.190.000 ₫\n  - heading \"Thông tin giao hàng\" [level=2]\n  - paragraph: QA Split Fixture\n  - paragraph: Synthetic QA address\n  - paragraph: \"0900000011\"\n  - complementary:\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - term: Giá sản phẩm\n    - definition: 6.380.000 ₫\n    - term: Ưu đãi sản phẩm\n    - definition: −0 ₫\n    - term: Giao nhận\n    - definition: 80.000 ₫\n    - term: Tổng đơn hàng\n    - definition: 6.460.000 ₫\n    - term: Thanh toán\n    - definition: Khi nhận hàng\n    - link \"Hỗ trợ sau mua\":\n      - /url: \"#/aftersales/new/bd3f7259-fec8-406e-84de-2d249304e052\"",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1",
+          "box": [
+            102,
+            701.421875,
+            226,
+            48
+          ],
+          "scrollWidth": 226,
+          "clientWidth": 226,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1",
+          "box": [
+            102,
+            1078.84375,
+            226,
+            48
+          ],
+          "scrollWidth": 226,
+          "clientWidth": 226,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "SKU: MOC-DARK",
+          "box": [
+            60,
+            1732.765625,
+            161.609375,
+            19.984375
+          ],
+          "scrollWidth": 162,
+          "clientWidth": 162,
+          "color": "rgb(111, 103, 94)",
+          "font": "13.3333px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "SKU: MOC-NATURAL",
+          "box": [
+            60,
+            1882.703125,
+            161.609375,
+            19.984375
+          ],
+          "scrollWidth": 162,
+          "clientWidth": 162,
+          "color": "rgb(111, 103, 94)",
+          "font": "13.3333px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [],
+      "role": "customer",
+      "state": "mixed",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n    - button \"Mở menu\"\n- main:\n  - link \"← Đơn hàng của tôi\":\n    - /url: \"#/orders\"\n  - text: CHI TIẾT ĐƠN HÀNG\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: \"Ngày đặt: 26 thg 12, 2026\"\n  - heading \"Trạng thái đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - text: Nhóm 1 · Giao hàng\n    - heading \"Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - strong: Đã hoàn thành\n    - paragraph: \"Lịch hiện tại: 2026-12-28\"\n    - list:\n      - listitem: \"Ghế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1\"\n    - group: Lịch sử nhóm\n  - article:\n    - text: Nhóm 2 · Giao hàng\n    - heading \"Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - strong: Đang chuẩn bị\n    - paragraph: \"Lịch hiện tại: 2026-12-28\"\n    - list:\n      - listitem: \"Ghế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\"\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n  - group: Lịch sử đơn hàng\n  - button \"Tải lại thông tin\"\n  - button \"Tải xác nhận đơn hàng (.json)\"\n  - text: Không phải hóa đơn thuế hoặc chứng từ thanh toán.\n  - heading \"Sản phẩm đã mua\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: \"Gỗ tối Số lượng: 1 · 3.190.000 ₫/sp SKU: MOC-DARK\"\n      - strong: 3.190.000 ₫\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: \"Gỗ tự nhiên Số lượng: 1 · 3.190.000 ₫/sp SKU: MOC-NATURAL\"\n      - strong: 3.190.000 ₫\n  - heading \"Thông tin giao hàng\" [level=2]\n  - paragraph: QA Split Fixture\n  - paragraph: Synthetic QA address\n  - paragraph: \"0900000011\"\n  - complementary:\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - term: Giá sản phẩm\n    - definition: 6.380.000 ₫\n    - term: Ưu đãi sản phẩm\n    - definition: −0 ₫\n    - term: Giao nhận\n    - definition: 80.000 ₫\n    - term: Tổng đơn hàng\n    - definition: 6.460.000 ₫\n    - term: Thanh toán\n    - definition: Khi nhận hàng\n    - link \"Hỗ trợ sau mua\":\n      - /url: \"#/aftersales/new/bd3f7259-fec8-406e-84de-2d249304e052\"",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 768,
+      "sw": 768,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1",
+          "box": [
+            112.171875,
+            655.421875,
+            311.65625,
+            48
+          ],
+          "scrollWidth": 312,
+          "clientWidth": 312,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1",
+          "box": [
+            112.171875,
+            1008.84375,
+            311.65625,
+            48
+          ],
+          "scrollWidth": 312,
+          "clientWidth": 312,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "SKU: MOC-DARK",
+          "box": [
+            70.171875,
+            1622.796875,
+            170.234375,
+            19.984375
+          ],
+          "scrollWidth": 170,
+          "clientWidth": 170,
+          "color": "rgb(111, 103, 94)",
+          "font": "13.3333px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "SKU: MOC-NATURAL",
+          "box": [
+            70.171875,
+            1752.75,
+            170.234375,
+            19.984375
+          ],
+          "scrollWidth": 170,
+          "clientWidth": 170,
+          "color": "rgb(111, 103, 94)",
+          "font": "13.3333px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [],
+      "role": "customer",
+      "state": "mixed",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n    - button \"Mở menu\"\n- main:\n  - link \"← Đơn hàng của tôi\":\n    - /url: \"#/orders\"\n  - text: CHI TIẾT ĐƠN HÀNG\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: \"Ngày đặt: 26 thg 12, 2026\"\n  - heading \"Trạng thái đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - text: Nhóm 1 · Giao hàng\n    - heading \"Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - strong: Đã hoàn thành\n    - paragraph: \"Lịch hiện tại: 2026-12-28\"\n    - list:\n      - listitem: \"Ghế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1\"\n    - group: Lịch sử nhóm\n  - article:\n    - text: Nhóm 2 · Giao hàng\n    - heading \"Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - strong: Đang chuẩn bị\n    - paragraph: \"Lịch hiện tại: 2026-12-28\"\n    - list:\n      - listitem: \"Ghế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\"\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n  - group: Lịch sử đơn hàng\n  - button \"Tải lại thông tin\"\n  - button \"Tải xác nhận đơn hàng (.json)\"\n  - text: Không phải hóa đơn thuế hoặc chứng từ thanh toán.\n  - heading \"Sản phẩm đã mua\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: \"Gỗ tối Số lượng: 1 · 3.190.000 ₫/sp SKU: MOC-DARK\"\n      - strong: 3.190.000 ₫\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: \"Gỗ tự nhiên Số lượng: 1 · 3.190.000 ₫/sp SKU: MOC-NATURAL\"\n      - strong: 3.190.000 ₫\n  - heading \"Thông tin giao hàng\" [level=2]\n  - paragraph: QA Split Fixture\n  - paragraph: Synthetic QA address\n  - paragraph: \"0900000011\"\n  - complementary:\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - term: Giá sản phẩm\n    - definition: 6.380.000 ₫\n    - term: Ưu đãi sản phẩm\n    - definition: −0 ₫\n    - term: Giao nhận\n    - definition: 80.000 ₫\n    - term: Tổng đơn hàng\n    - definition: 6.460.000 ₫\n    - term: Thanh toán\n    - definition: Khi nhận hàng\n    - link \"Hỗ trợ sau mua\":\n      - /url: \"#/aftersales/new/bd3f7259-fec8-406e-84de-2d249304e052\"",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 1440,
+      "sw": 1440,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1",
+          "box": [
+            154,
+            687.421875,
+            713.328125,
+            24
+          ],
+          "scrollWidth": 713,
+          "clientWidth": 713,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1",
+          "box": [
+            154,
+            1028.84375,
+            713.328125,
+            24
+          ],
+          "scrollWidth": 713,
+          "clientWidth": 713,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "SKU: MOC-DARK",
+          "box": [
+            106,
+            1636.796875,
+            170.234375,
+            19.984375
+          ],
+          "scrollWidth": 170,
+          "clientWidth": 170,
+          "color": "rgb(111, 103, 94)",
+          "font": "13.3333px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "SKU: MOC-NATURAL",
+          "box": [
+            106,
+            1766.75,
+            170.234375,
+            19.984375
+          ],
+          "scrollWidth": 170,
+          "clientWidth": 170,
+          "color": "rgb(111, 103, 94)",
+          "font": "13.3333px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [],
+      "role": "customer",
+      "state": "mixed",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - navigation \"Điều hướng chính\":\n    - link \"Khám phá\":\n      - /url: \"#/catalog\"\n    - link \"Bộ sưu tập\":\n      - /url: \"#/collections\"\n    - link \"Về GRIP\":\n      - /url: \"#/content\"\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Tài khoản\":\n      - /url: \"#/account\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n- main:\n  - link \"← Đơn hàng của tôi\":\n    - /url: \"#/orders\"\n  - text: CHI TIẾT ĐƠN HÀNG\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: \"Ngày đặt: 26 thg 12, 2026\"\n  - heading \"Trạng thái đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - text: Nhóm 1 · Giao hàng\n    - heading \"Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - strong: Đã hoàn thành\n    - paragraph: \"Lịch hiện tại: 2026-12-28\"\n    - list:\n      - listitem: \"Ghế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1\"\n    - group: Lịch sử nhóm\n  - article:\n    - text: Nhóm 2 · Giao hàng\n    - heading \"Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - strong: Đang chuẩn bị\n    - paragraph: \"Lịch hiện tại: 2026-12-28\"\n    - list:\n      - listitem: \"Ghế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\"\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n  - group: Lịch sử đơn hàng\n  - button \"Tải lại thông tin\"\n  - button \"Tải xác nhận đơn hàng (.json)\"\n  - text: Không phải hóa đơn thuế hoặc chứng từ thanh toán.\n  - heading \"Sản phẩm đã mua\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: \"Gỗ tối Số lượng: 1 · 3.190.000 ₫/sp SKU: MOC-DARK\"\n      - strong: 3.190.000 ₫\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: \"Gỗ tự nhiên Số lượng: 1 · 3.190.000 ₫/sp SKU: MOC-NATURAL\"\n      - strong: 3.190.000 ₫\n  - heading \"Thông tin giao hàng\" [level=2]\n  - paragraph: QA Split Fixture\n  - paragraph: Synthetic QA address\n  - paragraph: \"0900000011\"\n  - complementary:\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - term: Giá sản phẩm\n    - definition: 6.380.000 ₫\n    - term: Ưu đãi sản phẩm\n    - definition: −0 ₫\n    - term: Giao nhận\n    - definition: 80.000 ₫\n    - term: Tổng đơn hàng\n    - definition: 6.460.000 ₫\n    - term: Thanh toán\n    - definition: Khi nhận hàng\n    - link \"Hỗ trợ sau mua\":\n      - /url: \"#/aftersales/new/bd3f7259-fec8-406e-84de-2d249304e052\"",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    }
+  ],
+  "staff": [
+    {
+      "w": 320,
+      "sw": 320,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            37,
+            809,
+            246,
+            36
+          ],
+          "scrollWidth": 246,
+          "clientWidth": 246,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            37,
+            888,
+            246,
+            36
+          ],
+          "scrollWidth": 246,
+          "clientWidth": 246,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1",
+          "box": [
+            52,
+            1688,
+            216,
+            48
+          ],
+          "scrollWidth": 216,
+          "clientWidth": 216,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1",
+          "box": [
+            52,
+            2063,
+            216,
+            48
+          ],
+          "scrollWidth": 216,
+          "clientWidth": 216,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [
+        {
+          "text": "Business Solutions",
+          "left": 222,
+          "right": 328
+        }
+      ],
+      "role": "staff",
+      "state": "initial",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Chờ xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đã xác nhận\"\n    - button \"Hủy đơn hàng\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            37,
+            733,
+            316,
+            18
+          ],
+          "scrollWidth": 316,
+          "clientWidth": 316,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            37,
+            794,
+            316,
+            36
+          ],
+          "scrollWidth": 316,
+          "clientWidth": 316,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1",
+          "box": [
+            52,
+            1546,
+            286,
+            48
+          ],
+          "scrollWidth": 286,
+          "clientWidth": 286,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1",
+          "box": [
+            52,
+            1921,
+            286,
+            48
+          ],
+          "scrollWidth": 286,
+          "clientWidth": 286,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [],
+      "role": "staff",
+      "state": "initial",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Chờ xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đã xác nhận\"\n    - button \"Hủy đơn hàng\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 768,
+      "sw": 768,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            50.59375,
+            684,
+            422.8125,
+            18
+          ],
+          "scrollWidth": 423,
+          "clientWidth": 423,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            50.59375,
+            745,
+            422.8125,
+            18
+          ],
+          "scrollWidth": 423,
+          "clientWidth": 423,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1",
+          "box": [
+            65.59375,
+            1287,
+            636.8125,
+            24
+          ],
+          "scrollWidth": 637,
+          "clientWidth": 637,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1",
+          "box": [
+            65.59375,
+            1562,
+            636.8125,
+            24
+          ],
+          "scrollWidth": 637,
+          "clientWidth": 637,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [],
+      "role": "staff",
+      "state": "initial",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Chờ xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đã xác nhận\"\n    - button \"Hủy đơn hàng\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 1440,
+      "sw": 1440,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            72.984375,
+            646,
+            892.875,
+            18
+          ],
+          "scrollWidth": 893,
+          "clientWidth": 893,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            72.984375,
+            707,
+            892.875,
+            18
+          ],
+          "scrollWidth": 893,
+          "clientWidth": 893,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1",
+          "box": [
+            87.984375,
+            1249,
+            1264.03125,
+            24
+          ],
+          "scrollWidth": 1264,
+          "clientWidth": 1264,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1",
+          "box": [
+            87.984375,
+            1524,
+            1264.03125,
+            24
+          ],
+          "scrollWidth": 1264,
+          "clientWidth": 1264,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [],
+      "role": "staff",
+      "state": "initial",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Chờ xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đã xác nhận\"\n    - button \"Hủy đơn hàng\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 320,
+      "sw": 320,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            37,
+            881,
+            246,
+            36
+          ],
+          "scrollWidth": 246,
+          "clientWidth": 246,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            37,
+            960,
+            246,
+            36
+          ],
+          "scrollWidth": 246,
+          "clientWidth": 246,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1",
+          "box": [
+            52,
+            1760,
+            216,
+            48
+          ],
+          "scrollWidth": 216,
+          "clientWidth": 216,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1",
+          "box": [
+            52,
+            2043,
+            216,
+            48
+          ],
+          "scrollWidth": 216,
+          "clientWidth": 216,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [
+        {
+          "text": "Business Solutions",
+          "left": 222,
+          "right": 328
+        }
+      ],
+      "role": "staff",
+      "state": "mixed",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - status: Đã cập nhật trạng thái.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đang giao\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Hoàn thành\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            37,
+            805,
+            316,
+            18
+          ],
+          "scrollWidth": 316,
+          "clientWidth": 316,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            37,
+            866,
+            316,
+            36
+          ],
+          "scrollWidth": 316,
+          "clientWidth": 316,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1",
+          "box": [
+            52,
+            1618,
+            286,
+            48
+          ],
+          "scrollWidth": 286,
+          "clientWidth": 286,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1",
+          "box": [
+            52,
+            1901,
+            286,
+            48
+          ],
+          "scrollWidth": 286,
+          "clientWidth": 286,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [],
+      "role": "staff",
+      "state": "mixed",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - status: Đã cập nhật trạng thái.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đang giao\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Hoàn thành\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 768,
+      "sw": 768,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            50.59375,
+            756,
+            422.8125,
+            18
+          ],
+          "scrollWidth": 423,
+          "clientWidth": 423,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            50.59375,
+            817,
+            422.8125,
+            18
+          ],
+          "scrollWidth": 423,
+          "clientWidth": 423,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1",
+          "box": [
+            65.59375,
+            1359,
+            636.8125,
+            24
+          ],
+          "scrollWidth": 637,
+          "clientWidth": 637,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1",
+          "box": [
+            65.59375,
+            1594,
+            636.8125,
+            24
+          ],
+          "scrollWidth": 637,
+          "clientWidth": 637,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [],
+      "role": "staff",
+      "state": "mixed",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - status: Đã cập nhật trạng thái.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đang giao\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Hoàn thành\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    },
+    {
+      "w": 1440,
+      "sw": 1440,
+      "title": "GR-BD3F7259FEC8 · GRIP",
+      "h1": [
+        "GR-BD3F7259FEC8"
+      ],
+      "sku": [
+        {
+          "text": "Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            72.984375,
+            718,
+            892.875,
+            18
+          ],
+          "scrollWidth": 893,
+          "clientWidth": 893,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm",
+          "box": [
+            72.984375,
+            779,
+            892.875,
+            18
+          ],
+          "scrollWidth": 893,
+          "clientWidth": 893,
+          "color": "rgb(111, 103, 94)",
+          "font": "13px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1",
+          "box": [
+            87.984375,
+            1321,
+            1264.03125,
+            24
+          ],
+          "scrollWidth": 1264,
+          "clientWidth": 1264,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        },
+        {
+          "text": "Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1",
+          "box": [
+            87.984375,
+            1556,
+            1264.03125,
+            24
+          ],
+          "scrollWidth": 1264,
+          "clientWidth": 1264,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px",
+          "whiteSpace": "normal"
+        }
+      ],
+      "offscreen": [],
+      "role": "staff",
+      "state": "mixed",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - status: Đã cập nhật trạng thái.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đang giao\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Hoàn thành\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng",
+      "nameless": {
+        "button": 0,
+        "link": 0,
+        "textbox": 0,
+        "combobox": 0,
+        "checkbox": 0,
+        "radio": 0
+      }
+    }
+  ],
+  "actions": [
+    {
+      "button": "Đã xác nhận",
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - status: Đã cập nhật trạng thái.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đang giao\"\n    - button \"Hủy đơn hàng\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng"
+    },
+    {
+      "button": "Đang vận chuyển",
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - status: Đã cập nhật trạng thái.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đang giao\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang vận chuyển\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n    - button \"Hoàn thành\"\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng"
+    },
+    {
+      "button": "Hoàn thành",
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - status: Đã cập nhật trạng thái.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Đã xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đang giao\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Hoàn thành\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng"
+    }
+  ],
+  "exceptions": [],
+  "fixture": {
+    "order_id": "bd3f7259-fec8-406e-84de-2d249304e052",
+    "reference": "GR-BD3F7259FEC8"
+  },
+  "browser": "158.0.8127.0",
+  "customerInitial": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n    - button \"Mở menu\"\n- main:\n  - heading \"Đăng nhập\" [level=1]\n  - text: Email\n  - textbox \"Email\":\n    - /placeholder: Email của bạn\n  - text: Mật khẩu\n  - textbox \"Mật khẩu\":\n    [REDACTED]\n  - button \"Hiện mật khẩu\": Hiện\n  - button \"Đăng nhập\"",
+  "customerOrder": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tài khoản\":\n    - link \"Đơn hàng\":\n      - /url: \"#/orders\"\n    - link \"Thông tin giao hàng\":\n      - /url: \"#/account/delivery\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Thông tin cá nhân\":\n      - /url: \"#/account/personal\"\n    - link \"Đăng nhập & bảo mật\":\n      - /url: \"#/account/security\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/account/membership\"\n    - button \"Đăng xuất\"\n  - article:\n    - heading \"Tài khoản của tôi\" [level=1]\n    - paragraph: Thông tin và hoạt động của bạn tại GRIP.\n    - heading \"Xin chào, QA Customer\" [level=2]\n    - heading \"Đơn hàng gần đây\" [level=3]\n    - strong: GR-BD3F7259FEC8\n    - text: 26/12/2026 · 6.460.000₫ · pending\n    - link \"Xem chi tiết\":\n      - /url: \"#/orders/bd3f7259-fec8-406e-84de-2d249304e052\"\n    - link \"Xem đơn hàng của tôi\":\n      - /url: \"#/orders\"\n    - heading \"Đã lưu\" [level=3]\n    - text: 0 lựa chọn trong danh sách\n    - link \"Mở danh sách\":\n      - /url: \"#/account/saved\"\n    - complementary:\n      - heading \"Thông tin giao hàng\" [level=3]\n      - paragraph: Chưa có địa chỉ hiển thị.\n      - link \"Quản lý địa chỉ\":\n        - /url: \"#/account/delivery\"\n      - heading \"Thông tin cá nhân\" [level=3]\n      - paragraph: QA Customer\n      - text: qa-customer@example.test\n      - link \"Quản lý\":\n        - /url: \"#/account/personal\"\n      - heading \"Doanh nghiệp\" [level=3]\n      - text: Chưa có doanh nghiệp đang hoạt động.\n      - link \"Quản lý doanh nghiệp\":\n        - /url: \"#/account/membership\"\n      - link \"Yêu cầu tư vấn và báo giá\":\n        - /url: \"#/business\"",
+  "staffOrder": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Đơn hàng\":\n    - /url: \"#/admin/orders\"\n  - heading \"GR-BD3F7259FEC8\" [level=1]\n  - paragraph: Theo dõi và xử lý đơn hàng.\n  - heading \"Chi tiết đơn hàng\" [level=2]\n  - text: Chờ xác nhận\n  - heading \"Người mua\" [level=3]\n  - paragraph: QA Split Fixture · 0900000011\n  - paragraph: Synthetic QA address\n  - paragraph: \"Thời gian: 20:01:53 26/12/2026\"\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n  - paragraph: Ghế băng Mộc × 1 · 3.190.000 ₫ Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n  - heading \"Giao nhận đã chọn\" [level=3]\n  - paragraph: Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28\n  - heading \"Tổng hợp tại thời điểm đặt hàng\" [level=3]\n  - paragraph: \"Tiền sản phẩm: 6.380.000 ₫\"\n  - paragraph: \"Giao nhận: 80.000 ₫\"\n  - paragraph: \"Phương thức đã chọn: Thanh toán khi nhận\"\n  - paragraph:\n    - strong: \"Tổng thanh toán: 6.460.000 ₫\"\n  - complementary:\n    - heading \"Thao tác\" [level=2]\n    - button \"Đã xác nhận\"\n    - button \"Hủy đơn hàng\"\n  - heading \"Nhóm giao nhận\" [level=2]\n  - article:\n    - heading \"Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - article:\n    - heading \"Nhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\" [level=3]\n    - text: Đang chuẩn bị\n    - paragraph: \"Lịch hẹn: 2026-12-28\"\n    - paragraph: Ghế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n    - group: Lịch sử nhóm\n    - button \"Đổi lịch giao nhận\"\n    - button \"Đang vận chuyển\"\n  - group: Lịch sử đơn hàng",
+  "staffFinalControls": [
+    "Đăng xuất",
+    "Đang giao",
+    "Đổi lịch giao nhận",
+    "Đang vận chuyển"
+  ]
+}
