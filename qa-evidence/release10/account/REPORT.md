@@ -1,0 +1,14 @@
+# Release10 independent Account QA — PACK-DRIFT
+
+Frozen candidate 93c9d53cd81ba9113e43922ea4b4cefa4a54a074, tree 82feb93d1eec21ab432a307ce23f2dfabe876310 per release coordinator. Original SRS only, actual Chromium 390×920/1440×920 isolated supported UI and own HTTP calls; no app source, developer tests, DB/cache, launcher internals. Synthetic users and simulated COD, no real money/external messages.
+
+## Verified checkpoint
+- Independently created real typed Finish-only published product with fixed Pack Master stable ID, Pack4 = 4 chiếc/bộ, SKU qa-r10-quote-red, price120k and stock9, normal direct purchase qty1.
+- In each of two independent fixtures, old placed direct order Pack4 qty1 @120k and accepted B2B quote v1 one pack superseded then v2 two packs @120k =240k correct structured quote. Separate independent anonymous full offered remaining 8 pack cart available before and after quote accepted. No order created on mere acceptance.
+- Mobile label-only actual supported Master edit same reference ID changes name to QA Pack Four Renamed with qty4 unchanged, save+reload persisted. Fresh public PDP and supported public catalog GET exact typed variant pack_name renamed and structured pack_details name, qty4, selling bộ, base chiếc, same reference ID. This fixes R9 stale-name mismatch at public projection.
+- Desktop combined label+composition 4→6 edit on same Master persisted, fresh public typed GET variant and fixed reference clearly Bộ6, quantity6, same reference; prior Pack4 placed order API items/total exactly unchanged, original accepted B2B quote remains original Pack4, original price240k. Mobile old placed order also unchanged. Current handoff explicit re-purchase from quote triggered legitimate confirmation to replace existing cart; first harness omitted confirmation, so these first scopes incomplete beyond this point, not product failure.
+- Current saved UI displays product and variant Red but not Pack string; ENG-SAV-008 current Catalog state and UI product/variant expected, no automatic defect inference solely from text. Need own saved API/add-to-cart authoritative pack_details and actual checkout semantics. Corrected scripts queued accordingly.
+
+R10 PACK-DRIFT status at checkpoint: actual same-ID authoritative Catalog projection corrected both label-only and combined, old accepted/placed snapshots immutable. Continuing exact current handoff, explicit revalidation and strict real checkout/receipt, direct saved pack projection. No new product defect confirmed. R9 prior QB-PACK unchanged/price-only strict placement passed, not counted as R10 until actual re-test. Peer commerce independently complete direct label/qty/combined placements; their evidence separate. No SRS 100% claim; 207 scoped Figma screens still blocked missing original rasters.
+
+Evidence adjacent files are independent actual QA scripts/UI/HTTP excerpts with synthetic IDs redacted. No source accessed.
