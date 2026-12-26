@@ -1,0 +1,1398 @@
+[
+  {
+    "id": "SC-GREEN-PREVIEW-001",
+    "status": "PASS",
+    "observed": {
+      "draft": {
+        "category": "Ghế băng",
+        "default_variant_id": "aa99b813770b4a798aef7559b50debf1",
+        "description": "Sản phẩm tổng hợp QA",
+        "id": "grip-handle-a",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "merchandising": null,
+        "name": "GRIP Handle QA",
+        "price_vnd": 180000,
+        "slug": "grip-handle-a",
+        "status": "draft",
+        "variant_count": 2
+      },
+      "public_ids": [
+        "moc",
+        "noma",
+        "cella"
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-PREVIEW-002",
+    "status": "PASS",
+    "observed": "draft-preview.json"
+  },
+  {
+    "id": "SC-GREEN-PREVIEW-003",
+    "status": "PASS",
+    "observed": {
+      "finish": "Red",
+      "id": "aa99b813770b4a798aef7559b50debf1",
+      "image": "/assets/storefront/d17bb3947f042c85.webp",
+      "label": "Red · 200 mm",
+      "pack": "",
+      "price_vnd": 180000,
+      "size": "200 mm",
+      "sku": "qa-red200",
+      "technical": [
+        {
+          "definition_id": "c1431f2d-bd81-424b-bafc-c49bb9bbf80f",
+          "label": "QA Technical",
+          "reference_name": null,
+          "value": {
+            "millimetres_scaled": 250000000,
+            "scale": 1000000
+          }
+        }
+      ],
+      "typed_selection": {
+        "a042a6e9-f723-4a1b-b558-20e4d377ef82": {
+          "amount": 200,
+          "unit": "mm"
+        },
+        "f6ebef1e-4e25-4c15-b2fc-e6d29f780225": "cc3a7dde-7518-4f95-a746-46c43c348aa0"
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-PREVIEW-004",
+    "status": "PASS",
+    "observed": {
+      "before": {
+        "finish": "Red",
+        "id": "aa99b813770b4a798aef7559b50debf1",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "label": "Red · 200 mm",
+        "pack": "",
+        "price_vnd": 180000,
+        "size": "200 mm",
+        "sku": "qa-red200",
+        "technical": [
+          {
+            "definition_id": "c1431f2d-bd81-424b-bafc-c49bb9bbf80f",
+            "label": "QA Technical",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 250000000,
+              "scale": 1000000
+            }
+          }
+        ],
+        "typed_selection": {
+          "a042a6e9-f723-4a1b-b558-20e4d377ef82": {
+            "amount": 200,
+            "unit": "mm"
+          },
+          "f6ebef1e-4e25-4c15-b2fc-e6d29f780225": "cc3a7dde-7518-4f95-a746-46c43c348aa0"
+        }
+      },
+      "after": {
+        "finish": "Red",
+        "id": "aa99b813770b4a798aef7559b50debf1",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "label": "Red · 200 mm",
+        "pack": "",
+        "price_vnd": 180000,
+        "size": "200 mm",
+        "sku": "qa-red200",
+        "technical": [
+          {
+            "definition_id": "c1431f2d-bd81-424b-bafc-c49bb9bbf80f",
+            "label": "QA Technical",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 260000000,
+              "scale": 1000000
+            }
+          }
+        ],
+        "typed_selection": {
+          "a042a6e9-f723-4a1b-b558-20e4d377ef82": {
+            "amount": 200,
+            "unit": "mm"
+          },
+          "f6ebef1e-4e25-4c15-b2fc-e6d29f780225": "cc3a7dde-7518-4f95-a746-46c43c348aa0"
+        }
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-003",
+    "status": "PASS",
+    "observed": {
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / GRIP Handle QA\nGRIP Handle QA\n\nSản phẩm tổng hợp QA\n\n180.000₫\n\n2 lựa chọn\n\nQA Color\nBlue\nRed\nQA Size\n200 mm\n300 mm\nLựa chọn hiện tại\n\nRed · 200 mm\n\nMã sản phẩm: qa-red200\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản p",
+      "media": [
+        "/assets/storefront/d17bb3947f042c85.webp"
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-007",
+    "status": "PASS",
+    "observed": {
+      "blue": "/assets/storefront/21a9cbcb40e42432.webp",
+      "red": "/assets/storefront/d17bb3947f042c85.webp",
+      "model": "/assets/storefront/21a9cbcb40e42432.webp"
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-005",
+    "status": "PASS",
+    "observed": {
+      "variant": {
+        "id": "aa99b813770b4a798aef7559b50debf1",
+        "sku": "qa-red200",
+        "label": "Red · 200 mm",
+        "price_vnd": 180000,
+        "finish": "Red",
+        "size": "200 mm",
+        "pack": "",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "typed_selection": {
+          "a042a6e9-f723-4a1b-b558-20e4d377ef82": {
+            "amount": 200,
+            "unit": "mm"
+          },
+          "f6ebef1e-4e25-4c15-b2fc-e6d29f780225": "cc3a7dde-7518-4f95-a746-46c43c348aa0"
+        },
+        "technical": [
+          {
+            "definition_id": "c1431f2d-bd81-424b-bafc-c49bb9bbf80f",
+            "label": "QA Technical",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 260000000,
+              "scale": 1000000
+            }
+          }
+        ]
+      },
+      "compatible": [],
+      "typed_compatible": [
+        {
+          "definition_id": "f6ebef1e-4e25-4c15-b2fc-e6d29f780225",
+          "code": "qa_color",
+          "label": "QA Color",
+          "role": "finish",
+          "active": true,
+          "kind": "enum",
+          "values": [
+            {
+              "value": "cc3a7dde-7518-4f95-a746-46c43c348aa0",
+              "label": "Red",
+              "key": "e:red",
+              "active": true
+            }
+          ]
+        },
+        {
+          "definition_id": "a042a6e9-f723-4a1b-b558-20e4d377ef82",
+          "code": "qa_size",
+          "label": "QA Size",
+          "role": "size",
+          "active": true,
+          "kind": "number",
+          "values": [
+            {
+              "value": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "label": "200 mm",
+              "key": "n:200000000",
+              "active": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-006",
+    "status": "PASS",
+    "observed": {
+      "selected_red": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "f6ebef1e-4e25-4c15-b2fc-e6d29f780225",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "7c02276f-abfe-4eb2-ad14-7b661902ce2e",
+                "label": "Blue",
+                "key": "e:blue",
+                "active": true
+              },
+              {
+                "value": "cc3a7dde-7518-4f95-a746-46c43c348aa0",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "a042a6e9-f723-4a1b-b558-20e4d377ef82",
+            "code": "qa_size",
+            "label": "QA Size",
+            "role": "size",
+            "active": true,
+            "kind": "number",
+            "values": [
+              {
+                "value": {
+                  "amount": 200,
+                  "unit": "mm"
+                },
+                "label": "200 mm",
+                "key": "n:200000000",
+                "active": true
+              }
+            ]
+          }
+        ]
+      },
+      "selected_200": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "f6ebef1e-4e25-4c15-b2fc-e6d29f780225",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "cc3a7dde-7518-4f95-a746-46c43c348aa0",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "a042a6e9-f723-4a1b-b558-20e4d377ef82",
+            "code": "qa_size",
+            "label": "QA Size",
+            "role": "size",
+            "active": true,
+            "kind": "number",
+            "values": [
+              {
+                "value": {
+                  "amount": 200,
+                  "unit": "mm"
+                },
+                "label": "200 mm",
+                "key": "n:200000000",
+                "active": true
+              },
+              {
+                "value": {
+                  "amount": 300,
+                  "unit": "mm"
+                },
+                "label": "300 mm",
+                "key": "n:300000000",
+                "active": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "390-SF03-OOS",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / GRIP Handle QA\nGRIP Handle QA\n\nSản phẩm tổng hợp QA\n\n180.000₫\n\n2 lựa chọn\n\nQA Color\nBlue\nRed\nQA Size\n200 mm\n300 mm\nLựa chọn hiện tại\n\nRed · 200 mm\n\nMã sản phẩm: qa-red200\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nTạm hết hàng. Kiểm tra lại\n\nCần mua số lượng?\nHết hàng\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nTạm hết hàng.\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐặc điểm sản phẩm\nThông số kỹ thuật\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "390-SF02-stepper",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / GRIP Handle QA\nGRIP Handle QA\n\nSản phẩm tổng hợp QA\n\n180.000₫\n\n2 lựa chọn\n\nQA Color\nBlue\nRed\nQA Size\n200 mm\n300 mm\nLựa chọn hiện tại\n\nRed · 200 mm\n\nMã sản phẩm: qa-red200\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nTạm hết hàng. Kiểm tra lại\n\nHết hàng\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐặc điểm sản phẩm\nThông số kỹ thuật\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "1440-SF03-OOS",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / GRIP Handle QA\nGRIP Handle QA\n\nSản phẩm tổng hợp QA\n\n180.000₫\n\n2 lựa chọn\n\nQA Color\nBlue\nRed\nQA Size\n200 mm\n300 mm\nLựa chọn hiện tại\n\nRed · 200 mm\n\nMã sản phẩm: qa-red200\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nTạm hết hàng. Kiểm tra lại\n\nCần mua số lượng?\nHết hàng\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nTạm hết hàng.\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐặc điểm sản phẩm\nThông số kỹ thuật\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "1440-SF02-stepper",
+    "status": "PASS",
+    "observed": "nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / GRIP Handle QA\nGRIP Handle QA\n\nSản phẩm tổng hợp QA\n\n180.000₫\n\n2 lựa chọn\n\nQA Color\nBlue\nRed\nQA Size\n200 mm\n300 mm\nLựa chọn hiện tại\n\nRed · 200 mm\n\nMã sản phẩm: qa-red200\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nTạm hết hàng. Kiểm tra lại\n\nHết hàng\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐặc điểm sản phẩm\nThông số kỹ thuật\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-004",
+    "status": "PASS",
+    "observed": {
+      "exact": {
+        "variant": {
+          "id": "e145c3e1aa9349f087350f80d00cb884",
+          "sku": "qa-rm",
+          "label": "Red · M",
+          "price_vnd": 120000,
+          "finish": "Red",
+          "size": "M",
+          "pack": "",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "typed_selection": {
+            "9575097e-139c-49d6-a250-c36c0513b606": "aca0a3e1-cf6b-4a3d-9108-3c61b414b489",
+            "f6ebef1e-4e25-4c15-b2fc-e6d29f780225": "cc3a7dde-7518-4f95-a746-46c43c348aa0"
+          },
+          "technical": []
+        },
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "f6ebef1e-4e25-4c15-b2fc-e6d29f780225",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "cc3a7dde-7518-4f95-a746-46c43c348aa0",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "9575097e-139c-49d6-a250-c36c0513b606",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "aca0a3e1-cf6b-4a3d-9108-3c61b414b489",
+                "label": "M",
+                "key": "e:m",
+                "active": true
+              }
+            ]
+          }
+        ]
+      },
+      "missing": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "f6ebef1e-4e25-4c15-b2fc-e6d29f780225",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "cc3a7dde-7518-4f95-a746-46c43c348aa0",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "9575097e-139c-49d6-a250-c36c0513b606",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "aca0a3e1-cf6b-4a3d-9108-3c61b414b489",
+                "label": "M",
+                "key": "e:m",
+                "active": true
+              }
+            ]
+          }
+        ]
+      },
+      "partial": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "f6ebef1e-4e25-4c15-b2fc-e6d29f780225",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "cc3a7dde-7518-4f95-a746-46c43c348aa0",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "9575097e-139c-49d6-a250-c36c0513b606",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "aca0a3e1-cf6b-4a3d-9108-3c61b414b489",
+                "label": "M",
+                "key": "e:m",
+                "active": true
+              }
+            ]
+          }
+        ]
+      },
+      "unexpected": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "f6ebef1e-4e25-4c15-b2fc-e6d29f780225",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": []
+          },
+          {
+            "definition_id": "9575097e-139c-49d6-a250-c36c0513b606",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": []
+          }
+        ]
+      },
+      "inactive": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "f6ebef1e-4e25-4c15-b2fc-e6d29f780225",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "cc3a7dde-7518-4f95-a746-46c43c348aa0",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "9575097e-139c-49d6-a250-c36c0513b606",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": []
+          }
+        ]
+      },
+      "not_sale_ready": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "f6ebef1e-4e25-4c15-b2fc-e6d29f780225",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": []
+          },
+          {
+            "definition_id": "9575097e-139c-49d6-a250-c36c0513b606",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "aca0a3e1-cf6b-4a3d-9108-3c61b414b489",
+                "label": "M",
+                "key": "e:m",
+                "active": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-008",
+    "status": "PASS",
+    "observed": {
+      "items": [
+        {
+          "id": "qa-red-m",
+          "slug": "qa-red-m",
+          "name": "QA Red M",
+          "description": "Sản phẩm tổng hợp QA",
+          "category": "QA Handles",
+          "default_variant_id": "e145c3e1aa9349f087350f80d00cb884",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 120000,
+          "variant_count": 1,
+          "merchandising": null
+        }
+      ],
+      "total": 1,
+      "page": 1,
+      "limit": 1,
+      "has_more": false
+    }
+  },
+  {
+    "id": "BDD-harness-interrupted",
+    "status": "BLOCKED",
+    "observed": "Locator.fill: Timeout 3500ms exceeded.\nCall log:\n  - waiting for get_by_label(\"Giá cơ sở\")\n"
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-001",
+    "status": "PASS",
+    "observed": {
+      "statuses": {
+        "grip-handle-a": 200,
+        "qa-red-m": 404,
+        "qa-bdd-draft": 404
+      },
+      "ids": [
+        "moc",
+        "noma",
+        "cella",
+        "grip-handle-a"
+      ],
+      "variants": {
+        "moc": [
+          "MOC-NATURAL",
+          "MOC-DARK"
+        ],
+        "noma": [
+          "NOMA-NATURAL",
+          "NOMA-DARK"
+        ],
+        "cella": [
+          "CELLA-NATURAL",
+          "CELLA-DARK"
+        ],
+        "grip-handle-a": [
+          "qa-red200",
+          "qa-blue300"
+        ]
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-002",
+    "status": "PASS",
+    "observed": {
+      "statuses": {
+        "grip-handle-a": 200,
+        "qa-red-m": 404,
+        "qa-bdd-draft": 404
+      },
+      "public_projection": "public-detail.json"
+    }
+  },
+  {
+    "id": "SC-GREEN-MODEL-007",
+    "status": "PASS",
+    "observed": {
+      "actual_draft": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r9-nameless",
+        "slug": "qa-r9-nameless",
+        "name": "",
+        "category": "QA R9 Retire",
+        "description": "QA incomplete private fixture",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      },
+      "create_request": [
+        {
+          "url": "http://127.0.0.1:5191/api/v1/admin/products",
+          "method": "POST",
+          "data": {
+            "id": "qa-r9-nameless",
+            "name": "",
+            "slug": "qa-r9-nameless",
+            "description": "QA incomplete private fixture",
+            "category": "QA R9 Retire",
+            "status": "draft",
+            "price_vnd": 0,
+            "stock": 0,
+            "preserve_variants": false,
+            "variants": []
+          }
+        },
+        {
+          "url": "http://127.0.0.1:5191/api/v1/admin/products",
+          "method": "POST",
+          "data": {
+            "id": "qa-r9-media",
+            "name": "QA R9 Media",
+            "slug": "qa-r9-media",
+            "description": "Sản phẩm tổng hợp QA",
+            "category": "Ghế băng",
+            "status": "draft",
+            "price_vnd": 0,
+            "stock": 0,
+            "preserve_variants": false,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "variants": []
+          }
+        },
+        {
+          "url": "http://127.0.0.1:5191/api/v1/admin/products",
+          "method": "POST",
+          "data": {
+            "id": "qa-r9-media-other",
+            "name": "QA R9 Media Other",
+            "slug": "qa-r9-media-other",
+            "description": "Sản phẩm tổng hợp QA",
+            "category": "Ghế băng",
+            "status": "draft",
+            "price_vnd": 0,
+            "stock": 0,
+            "preserve_variants": false,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "variants": []
+          }
+        },
+        {
+          "url": "http://127.0.0.1:5191/api/v1/admin/products",
+          "method": "POST",
+          "data": {
+            "id": "qa-r8-fixed",
+            "name": "QA R8 Fixed",
+            "slug": "qa-r8-fixed",
+            "description": "Sản phẩm tổng hợp QA",
+            "category": "Ghế băng",
+            "status": "draft",
+            "price_vnd": 0,
+            "stock": 0,
+            "preserve_variants": false,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "variants": []
+          }
+        },
+        {
+          "url": "http://127.0.0.1:5191/api/v1/admin/products/qa-r8-fixed/combinations/preview",
+          "method": "POST",
+          "data": {}
+        },
+        {
+          "url": "http://127.0.0.1:5191/api/v1/admin/products/qa-r8-fixed/variants/create",
+          "method": "POST",
+          "data": {
+            "revision": 2,
+            "selection": {
+              "d12da82f-b5fe-4682-b804-7b4012fb3960": "26cb2f87-32f5-4a65-b48a-b4c81338e57d"
+            },
+            "sku": "qa-r8-fixed-red",
+            "label": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:5191/api/v1/admin/products",
+          "method": "POST",
+          "data": {
+            "id": "qa-r8-dimension",
+            "name": "QA R8 Dimension",
+            "slug": "qa-r8-dimension",
+            "description": "Sản phẩm tổng hợp QA",
+            "category": "Ghế băng",
+            "status": "draft",
+            "price_vnd": 0,
+            "stock": 0,
+            "preserve_variants": false,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "variants": []
+          }
+        },
+        {
+          "url": "http://127.0.0.1:5191/api/v1/admin/products/qa-r8-dimension/combinations/preview",
+          "method": "POST",
+          "data": {}
+        },
+        {
+          "url": "http://127.0.0.1:5191/api/v1/admin/products/qa-r8-dimension/variants/create",
+          "method": "POST",
+          "data": {
+            "revision": 3,
+            "selection": {
+              "724c8d33-cf43-4032-a99c-640019dc5887": "78ecdeb2-437d-47dc-bcca-34d589962c97",
+              "d12da82f-b5fe-4682-b804-7b4012fb3960": "26cb2f87-32f5-4a65-b48a-b4c81338e57d"
+            },
+            "sku": "qa-r8-dim-red",
+            "label": null
+          }
+        }
+      ],
+      "readiness": {
+        "ready": false,
+        "passed_count": 3,
+        "total_count": 8,
+        "blockers": [
+          {
+            "code": "MISSING_NAME",
+            "scope": "product_model",
+            "target_id": "qa-r9-nameless",
+            "section": "overview",
+            "field": "name",
+            "message": "Nhập tên sản phẩm."
+          },
+          {
+            "code": "INVALID_CATEGORY",
+            "scope": "product_model",
+            "target_id": "qa-r9-nameless",
+            "section": "overview",
+            "field": "category",
+            "message": "Chọn danh mục đang hoạt động."
+          },
+          {
+            "code": "MISSING_PRIMARY_MEDIA",
+            "scope": "product_model",
+            "target_id": "qa-r9-nameless",
+            "section": "media",
+            "field": "primary_image",
+            "message": "Thêm ảnh chính của sản phẩm."
+          },
+          {
+            "code": "NO_SALE_READY_VARIANT",
+            "scope": "product_model",
+            "target_id": "qa-r9-nameless",
+            "section": "variants",
+            "field": "variants",
+            "message": "Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ."
+          },
+          {
+            "code": "DEFAULT_VARIANT_REQUIRED",
+            "scope": "product_model",
+            "target_id": "qa-r9-nameless",
+            "section": "default-variant",
+            "field": "default_variant_id",
+            "message": "Chọn phiên bản mặc định đang sẵn sàng bán."
+          }
+        ],
+        "warnings": []
+      },
+      "readiness_repeat_same": true,
+      "issue_structure": true,
+      "publish_http": 422,
+      "publish_response": "{\"error\":\"PRODUCT_NOT_PUBLISHABLE\",\"issues\":[{\"code\":\"MISSING_NAME\",\"field\":\"name\",\"message\":\"Nhập tên sản phẩm.\",\"scope\":\"product_model\",\"section\":\"overview\",\"target_id\":\"qa-r9-nameless\"},{\"code\":\"INVALID_CATEGORY\",\"field\":\"category\",\"message\":\"Chọn danh mục đang hoạt động.\",\"scope\":\"product_model\",\"section\":\"overview\",\"target_id\":\"qa-r9-nameless\"},{\"code\":\"MISSING_PRIMARY_MEDIA\",\"field\":\"primary_image\",\"message\":\"Thêm ảnh chính của sản phẩm.\",\"scope\":\"product_model\",\"section\":\"media\",\"target_id\":\"qa-r9-nameless\"},{\"code\":\"NO_SALE_READY_VARIANT\",\"field\":\"variants\",\"message\":\"Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\",\"scope\":\"product_model\",\"section\":\"variants\",\"target_id\":\"qa-r9-nameless\"},{\"code\":\"DEFAULT_VARIANT_REQUIRED\",\"field\":\"default_variant_id\",\"message\":\"Chọn phiên bản mặc định đang sẵn sàng bán.\",\"scope\":\"product_model\",\"section\":\"default-variant\",\"target_id\":\"qa-r9-nameless\"}],\"readiness\":{\"blockers\":[{\"code\":\"MISSING_NAME\",\"field\":\"name\",\"message\":\"Nhập tên sản phẩm.\",\"scope\":\"product_model\",\"section\":\"overview\",\"target_id\":\"qa-r9-nameless\"},{\"code\":\"INVALID_CATEGORY\",\"field\":\"category\",\"message\":\"Chọn danh mục đang hoạt động.\",\"scope\":\"product_model\",\"section\":\"overview\",\"target_id\":\"qa-r9-nameless\"},{\"code\":\"MISSING_PRIMARY_MEDIA\",\"field\":\"primary_image\",\"message\":\"Thêm ảnh chính của sản phẩm.\",\"scope\":\"product_model\",\"section\":\"media\",\"target_id\":\"qa-r9-nameless\"},{\"code\":\"NO_SALE_READY_VARIANT\",\"field\":\"variants\",\"message\":\"Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\",\"scope\":\"product_model\",\"section\":\"variants\",\"target_id\":\"qa-r9-nameless\"},{\"code\":\"DEFAULT_VARIANT_REQUIRED\",\"field\":\"default_variant_id\",\"message\":\"Chọn phiên bản mặc định đang sẵn sàng bán.\",\"scope\":\"product_model\",\"section\":\"default-variant\",\"target_id\":\"qa-r9-nameless\"}],\"passed_count\":3,\"ready\":false,\"total_count\":8,\"warnings\":[]}}",
+      "revision_before_after": [
+        1,
+        1,
+        1
+      ],
+      "after": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r9-nameless",
+        "slug": "qa-r9-nameless",
+        "name": "",
+        "category": "QA R9 Retire",
+        "description": "QA incomplete private fixture",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      },
+      "public_status": 404,
+      "public_items": [
+        "moc",
+        "noma",
+        "cella",
+        "grip-handle-a"
+      ],
+      "public_ui_hidden": true,
+      "percentage_scope": "black-box repeat readiness and aggregate DTO/version unchanged; no direct persistence inspection"
+    }
+  },
+  {
+    "id": "SC-GREEN-MODEL-005",
+    "status": "PASS",
+    "observed": {
+      "initial": {
+        "media": [
+          {
+            "alt": "QA first",
+            "id": "fa249456-ed80-4134-b47f-2528021b69fc",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          },
+          {
+            "alt": "QA second",
+            "id": "8b202d70-30f3-494c-94f5-13151dbdb70d",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "primary_image": false
+          }
+        ],
+        "revision": 1
+      },
+      "reordered": {
+        "media": [
+          {
+            "alt": "QA second",
+            "id": "8b202d70-30f3-494c-94f5-13151dbdb70d",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "primary_image": false
+          },
+          {
+            "alt": "QA first",
+            "id": "fa249456-ed80-4134-b47f-2528021b69fc",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "revision": 2
+      },
+      "new_primary": {
+        "media": [
+          {
+            "alt": "QA second",
+            "id": "8b202d70-30f3-494c-94f5-13151dbdb70d",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "primary_image": true
+          },
+          {
+            "alt": "QA first",
+            "id": "fa249456-ed80-4134-b47f-2528021b69fc",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": false
+          }
+        ],
+        "revision": 3
+      },
+      "other_model_media": [
+        {
+          "alt": "QA other image",
+          "id": "91390ccc-5e1a-40b9-ada0-f3a905066793",
+          "path": "/assets/storefront/21a9cbcb40e42432.webp",
+          "primary_image": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "MODEL005-ownership-extra",
+    "status": "PASS",
+    "observed": {
+      "normal_save_status": 409,
+      "response": "{\"error\":\"PRODUCT_IMAGE_ALREADY_OWNED\"}",
+      "original": {
+        "media": [
+          {
+            "alt": "QA second",
+            "id": "8b202d70-30f3-494c-94f5-13151dbdb70d",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "primary_image": true
+          },
+          {
+            "alt": "QA first",
+            "id": "fa249456-ed80-4134-b47f-2528021b69fc",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": false
+          }
+        ],
+        "revision": 3
+      },
+      "other": {
+        "media": [
+          {
+            "alt": "QA other image",
+            "id": "91390ccc-5e1a-40b9-ada0-f3a905066793",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "revision": 1
+      },
+      "overlap": []
+    }
+  },
+  {
+    "id": "fixed-fixture",
+    "status": "PASS",
+    "observed": {
+      "model": {
+        "id": "qa-r8-fixed",
+        "slug": "qa-r8-fixed",
+        "name": "QA R8 Fixed",
+        "description": "Sản phẩm tổng hợp QA",
+        "category": "Ghế băng",
+        "default_variant_id": "5e60bfedd19a407083ddecfa6ffe15f8",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "price_vnd": 120000,
+        "variant_count": 1,
+        "merchandising": null
+      },
+      "variant": {
+        "id": "5e60bfedd19a407083ddecfa6ffe15f8",
+        "sku": "qa-r8-fixed-red",
+        "label": "Red",
+        "price_vnd": 120000,
+        "finish": "Red",
+        "size": "",
+        "pack": "Bộ 4 QA",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "typed_selection": {
+          "d12da82f-b5fe-4682-b804-7b4012fb3960": "26cb2f87-32f5-4a65-b48a-b4c81338e57d"
+        },
+        "technical": []
+      },
+      "fixed_values": [
+        {
+          "definition_id": "e6e53582-3ec7-4565-bf83-cd61b68257e2",
+          "label": "QA R8 Fixed Pack",
+          "reference_name": "Bộ 4 QA",
+          "value": "7a75852c-19dc-44c4-9af8-36f13a905699"
+        }
+      ]
+    }
+  },
+  {
+    "id": "390-fixed-PDP",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA R8 Fixed\nQA R8 Fixed\n\nSản phẩm tổng hợp QA\n\n120.000₫\n\nQA R8 Finish\nRed\nLựa chọn hiện tại\n\nRed\n\nMã sản phẩm: qa-r8-fixed-red\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 2 bộ × Bộ 4 QA. Khả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "390-fixed-SF06-cart",
+    "status": "FAIL",
+    "observed": {
+      "body": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng",
+      "pack_count": 1,
+      "observed_purchase_request": [
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "5e60bfedd19a407083ddecfa6ffe15f8",
+            "requested_qty": 2
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "5e60bfedd19a407083ddecfa6ffe15f8",
+            "requested_qty": 4
+          }
+        },
+        {
+          "url": "promotions/quote",
+          "method": "POST",
+          "body": {
+            "items": [
+              {
+                "product_id": "qa-r8-fixed",
+                "variant_id": "5e60bfedd19a407083ddecfa6ffe15f8",
+                "quantity": 2
+              }
+            ],
+            "coupon_code": null
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "5e60bfedd19a407083ddecfa6ffe15f8",
+            "requested_qty": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "390-fixed-cart-refresh",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "390-fixed-checkout-start",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\n2\nNgười mua & giao hàng\nThanh toán\nThông tin người mua & giao hàng\n\nĐiền thông tin liên hệ và địa chỉ giao hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+  },
+  {
+    "id": "1440-fixed-PDP",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / QA R8 Fixed\nQA R8 Fixed\n\nSản phẩm tổng hợp QA\n\n120.000₫\n\nQA R8 Finish\nRed\nLựa chọn hiện tại\n\nRed\n\nMã sản phẩm: qa-r8-fixed-red\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 2 bộ × Bộ 4 QA. Khả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "1440-fixed-SF06-cart",
+    "status": "FAIL",
+    "observed": {
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng",
+      "pack_count": 2,
+      "observed_purchase_request": [
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "5e60bfedd19a407083ddecfa6ffe15f8",
+            "requested_qty": 2
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "5e60bfedd19a407083ddecfa6ffe15f8",
+            "requested_qty": 4
+          }
+        },
+        {
+          "url": "promotions/quote",
+          "method": "POST",
+          "body": {
+            "items": [
+              {
+                "product_id": "qa-r8-fixed",
+                "variant_id": "5e60bfedd19a407083ddecfa6ffe15f8",
+                "quantity": 2
+              }
+            ],
+            "coupon_code": null
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "5e60bfedd19a407083ddecfa6ffe15f8",
+            "requested_qty": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "1440-fixed-cart-refresh",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "1440-fixed-checkout-start",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua & giao hàng\n\nĐiền thông tin liên hệ và địa chỉ giao hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+  },
+  {
+    "id": "dimension-fixture",
+    "status": "PASS",
+    "observed": {
+      "model": {
+        "id": "qa-r8-dimension",
+        "slug": "qa-r8-dimension",
+        "name": "QA R8 Dimension",
+        "description": "Sản phẩm tổng hợp QA",
+        "category": "Ghế băng",
+        "default_variant_id": "47ed9c5a544b43beb4467eca7450685a",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "price_vnd": 120000,
+        "variant_count": 1,
+        "merchandising": null
+      },
+      "variant": {
+        "id": "47ed9c5a544b43beb4467eca7450685a",
+        "sku": "qa-r8-dim-red",
+        "label": "Red · Bộ 4 QA Dimension",
+        "price_vnd": 120000,
+        "finish": "Red",
+        "size": "",
+        "pack": "Bộ 4 QA Dimension",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "typed_selection": {
+          "724c8d33-cf43-4032-a99c-640019dc5887": "78ecdeb2-437d-47dc-bcca-34d589962c97",
+          "d12da82f-b5fe-4682-b804-7b4012fb3960": "26cb2f87-32f5-4a65-b48a-b4c81338e57d"
+        },
+        "technical": []
+      },
+      "fixed_values": []
+    }
+  },
+  {
+    "id": "390-dimension-PDP",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA R8 Dimension\nQA R8 Dimension\n\nSản phẩm tổng hợp QA\n\n120.000₫\n\nQA R8 Finish\nRed\nQA R8 Pack Option\nBộ 4 QA Dimension\nLựa chọn hiện tại\n\nRed · Bộ 4 QA Dimension\n\nMã sản phẩm: qa-r8-dim-red\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 2 bộ × Bộ 4 QA Dimension. Khả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "390-dimension-SF06-cart",
+    "status": "FAIL",
+    "observed": {
+      "body": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng",
+      "pack_count": 1,
+      "observed_purchase_request": [
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "47ed9c5a544b43beb4467eca7450685a",
+            "requested_qty": 2
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "47ed9c5a544b43beb4467eca7450685a",
+            "requested_qty": 4
+          }
+        },
+        {
+          "url": "promotions/quote",
+          "method": "POST",
+          "body": {
+            "items": [
+              {
+                "product_id": "qa-r8-dimension",
+                "variant_id": "47ed9c5a544b43beb4467eca7450685a",
+                "quantity": 2
+              }
+            ],
+            "coupon_code": null
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "47ed9c5a544b43beb4467eca7450685a",
+            "requested_qty": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "390-dimension-cart-refresh",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "390-dimension-checkout-start",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\n2\nNgười mua & giao hàng\nThanh toán\nThông tin người mua & giao hàng\n\nĐiền thông tin liên hệ và địa chỉ giao hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+  },
+  {
+    "id": "1440-dimension-PDP",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / QA R8 Dimension\nQA R8 Dimension\n\nSản phẩm tổng hợp QA\n\n120.000₫\n\nQA R8 Finish\nRed\nQA R8 Pack Option\nBộ 4 QA Dimension\nLựa chọn hiện tại\n\nRed · Bộ 4 QA Dimension\n\nMã sản phẩm: qa-r8-dim-red\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 2 bộ × Bộ 4 QA Dimension. Khả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "1440-dimension-SF06-cart",
+    "status": "FAIL",
+    "observed": {
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng",
+      "pack_count": 2,
+      "observed_purchase_request": [
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "47ed9c5a544b43beb4467eca7450685a",
+            "requested_qty": 2
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "47ed9c5a544b43beb4467eca7450685a",
+            "requested_qty": 4
+          }
+        },
+        {
+          "url": "promotions/quote",
+          "method": "POST",
+          "body": {
+            "items": [
+              {
+                "product_id": "qa-r8-dimension",
+                "variant_id": "47ed9c5a544b43beb4467eca7450685a",
+                "quantity": 2
+              }
+            ],
+            "coupon_code": null
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "47ed9c5a544b43beb4467eca7450685a",
+            "requested_qty": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "1440-dimension-cart-refresh",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "1440-dimension-checkout-start",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua & giao hàng\n\nĐiền thông tin liên hệ và địa chỉ giao hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+  },
+  {
+    "id": "public-price-drift",
+    "status": "PASS",
+    "observed": {
+      "authoritative": {
+        "id": "5e60bfedd19a407083ddecfa6ffe15f8",
+        "sku": "qa-r8-fixed-red",
+        "label": "Red",
+        "price_vnd": 155000,
+        "finish": "Red",
+        "size": "",
+        "pack": "Bộ 4 QA",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "typed_selection": {
+          "d12da82f-b5fe-4682-b804-7b4012fb3960": "26cb2f87-32f5-4a65-b48a-b4c81338e57d"
+        },
+        "technical": []
+      },
+      "cart": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n310.000 ₫\nTạm tính\n310.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n310.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\nĐơn giá đã cập nhật: 155.000 ₫\n310.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+    }
+  },
+  {
+    "id": "public-stock-drift-observation",
+    "status": "OBSERVED",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n310.000 ₫\nTạm tính\n310.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n310.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\nĐơn giá đã cập nhật: 155.000 ₫\n310.000 ₫\n\nSố lượng vượt khả năng cung ứng.\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "public-restock-price-pack",
+    "status": "FAIL",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n310.000 ₫\nTạm tính\n310.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n310.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\nĐơn giá đã cập nhật: 155.000 ₫\n310.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "390-saved-direct-add",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n1\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n3.190.000 ₫\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n1\n+\n3.190.000 ₫\n\n1 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "390-saved-membership-retained",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n1\nĐã lưu\n\nGiá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.\n\nTạo danh sách\nDanh sách của tôi\nĐã lưu · 1\nĐã lưu\n1 lựa chọn\nChia sẻ\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\nBiến thể: Gỗ tối\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+  },
+  {
+    "id": "1440-saved-direct-add",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n1\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n1 sản phẩm\nGhế băng Mộc× 1\n3.190.000 ₫\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n3.190.000 ₫\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n1\n+\n3.190.000 ₫\n\n1 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "1440-saved-membership-retained",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n1\nĐã lưu\n\nGiá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.\n\nTạo danh sách\nDanh sách của tôi\nĐã lưu · 1\nĐã lưu\n1 lựa chọn\nChia sẻ\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\nBiến thể: Gỗ tối\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+  },
+  {
+    "id": "public-stock-drift-guard",
+    "status": "PASS",
+    "observed": {
+      "continue_enabled": false,
+      "cart": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nTạm tính\n310.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n310.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\n310.000 ₫\n\nSố lượng vượt khả năng cung ứng.\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+    }
+  },
+  {
+    "id": "MODEL-aggregate-identity-spot",
+    "status": "PASS",
+    "observed": {
+      "before": {
+        "revision": 4,
+        "default_variant_id": null,
+        "id": "qa-r9-media",
+        "slug": "qa-r9-media",
+        "name": "QA R9 Media",
+        "category": "Ghế băng",
+        "description": "Sản phẩm tổng hợp QA",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "variants": []
+      },
+      "after": {
+        "revision": 6,
+        "default_variant_id": null,
+        "id": "qa-r9-media",
+        "slug": "qa-r9-media-new",
+        "name": "QA R9 Media Renamed",
+        "category": "Ghế băng",
+        "description": "Sản phẩm tổng hợp QA",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "variants": []
+      },
+      "media_ids": [
+        "8b202d70-30f3-494c-94f5-13151dbdb70d",
+        "fa249456-ed80-4134-b47f-2528021b69fc"
+      ]
+    }
+  },
+  {
+    "id": "public-restock-price-pack-corrected",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 bộ\nTạm tính\n310.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n310.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\n310.000 ₫\n\n2 bộ trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  }
+]
