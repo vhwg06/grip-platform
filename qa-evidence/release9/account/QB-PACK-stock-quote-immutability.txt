@@ -1,0 +1,113 @@
+pack-stock-public-before-quote http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+8
+Xem đơn
+Người mua & giao hàng
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Tóm tắt đơn hàng
+8 bộ
+Tạm tính
+960.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+960.000 ₫
+Sản phẩm
+QA Quote Pack Product
+Red QA Quote
+8 bộ × Bộ 4 QA Quote
+XóaLưu để mua sau
+−
+8
++
+960.000 ₫
+
+8 bộ trong giỏ hàng
+
+Mã khuyến mãi
+Tiếp tục đặt hàng
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', 'Lưu để mua sau', None], ['BUTTON', 'submit', '−', None], ['BUTTON', 'submit', '+', None], ['INPUT', 'text', '', ''], ['BUTTON', 'submit', '', None], ['BUTTON', 'button', 'Tiếp tục đặt hàng', None]]
+CASE [390, 'G04 independent public selection full offered 8 packs before-quote', 'PASS', '']
+pack-stock-public-accepted http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+8
+Xem đơn
+Người mua & giao hàng
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Tóm tắt đơn hàng
+8 bộ
+Tạm tính
+960.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+960.000 ₫
+Sản phẩm
+QA Quote Pack Product
+Red QA Quote
+8 bộ × Bộ 4 QA Quote
+XóaLưu để mua sau
+−
+8
++
+960.000 ₫
+
+8 bộ trong giỏ hàng
+
+Mã khuyến mãi
+Tiếp tục đặt hàng
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', 'Lưu để mua sau', None], ['BUTTON', 'submit', '−', None], ['BUTTON', 'submit', '+', None], ['INPUT', 'text', '', ''], ['BUTTON', 'submit', '', None], ['BUTTON', 'button', 'Tiếp tục đặt hàng', None]]
+CASE [390, 'G04 independent public selection full offered 8 packs accepted', 'PASS', '']
+pack-accepted-after-price http://127.0.0.1:5193/#/business/request/[synthetic-id] Đến nội dung chính
+GRIP
+2
+← Danh sách yêu cầu
+QA Pack quote
+Đã chấp nhận
+Doanh nghiệp
+QA R9 Pack Studio
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic pack quote selection
+Không gian / sản phẩm: QA lounge
+Quy mô: 2
+
+500000
+In-app only
+Phương án đã chia sẻ
+Phiên bản 2
+Đã chấp nhận
+
+QA Pack v2
+
+QA Quote Pack Product · Red QA Quote · 2 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+26/12/2026
+Phiên bản 1
+Đã thay thế
+
+QA Pack v1
+
+QA Quote Pack Product · Red QA Quote · 1 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+26/12/2026
+Lịch sử điều chỉnh
+
+QA revise from one to two packs
+
+Báo giá
+Đã chấp nhận
+QA Quote Pack Product · Red QA Quote · 2 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+240.000₫
+Tổng báo giá
+240.000₫
+Hiệu lực đến 10:30:00 20/12/2027. Quy cách, giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Tiếp tục mua từ báo giá
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Tiếp tục mua từ báo giá', None]]
+QUOTE_API_AFTER_CATALOG_CHANGE [200, {"consultations": [], "handoff": {"accepted_by": "[synthetic-id]", "business_id": "[synthetic-id]", "created_at": "2026-12-26T13:31:53.484205+00:00", "id": "[synthetic-id]", "order_id": null, "proposal_id": "[synthetic-id]", "quotation_id": "[synthetic-id]", "request_id": "[synthetic-id]"}, "proposals": [{"created_at": "2026-12-26T13:31:34.815182+00:00", "id": "[synthetic-id]", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-id]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}], "request_id": "[synthetic-id]", "shared_at": "2026-12-26T13:31:36.481134+00:00", "status": "superseded", "summary": "QA Pack v1", "version": 1}, {"created_at": "2026-12-26T13:31:45.278348+00:00", "id": "[synthetic-id]", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-id]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}], "request_id": "[synthetic-id]", "shared_at": "2026-12-26T13:31:47.010074+00:00", "status": "accepted", "summary": "QA Pack v2", "version": 2}], "quotations": [{"business_id": "[synthetic-id]", "created_at": "2026-12-26T13:31:37.321875+00:00", "id": "[synthetic-id]", "issued_at": "2026-12-26T13:31:38.978761+00:00", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-id]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}], "proposal_id": "[synthetic-id]", "request_id": "[synthetic-id]", "status": "superseded", "total_vnd": 120000, "valid_until": "2027-12-20T03:30:00+00:00"}, {"business_id": "[synthetic-id]", "created_at": "2026-12-26T13:31:47.897692+00:00", "id": "[synthetic-id]", "issued_at": "2026-12-26T13:31:49.681388+00:00", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-id]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "604d0b10a8574358a6198a101a0fe468"}], "proposal_id": "[synthetic-id]", "request_id": "[synthetic-id]", "status": "accepted", "total_vnd": 240000, "valid_until": "2027-12-20T03:30:00+00:00"}], "request": {"budget_note": "500000", "business_id": "[synthetic-id]", "created_at": "2026-12-26T13:31:31.169325+00:00", "id": "[synthetic-id]", "owner_id": "[synthetic-id]", "preferred_contact": "In-app only", "request_type": "planning_help", "requirements": "Synthetic pack quote selection\nKhông gian / sản phẩm: QA lounge\nQuy mô: 2", "status": "accepted", "summary": "QA Pack quote", "updated_at": "2026-12-26T13:31:53.484205+00:00"}, "revisions": [{"created_at": "2026-12-26T13:31:41.824787+00:00", "id": "[synthetic-id]", "note": "QA revise from one to two packs", "proposal_id": "[synthetic-id]", "request_id": "[synthetic-id]"}]}]
+CASE [390, 'R9 accepted quote original price and Pack immutable', 'PASS', '']
