@@ -1,15 +1,21 @@
 <script lang="ts">
- import {pendingAdds,retryAdd,dismissAdd} from './pending-add';
+ import {onDestroy} from 'svelte';
+ import {pendingAdds,retryAdd,dismissAdd,detachedAddSuccesses,dismissDetachedSuccess,clearDetachedSuccesses} from './pending-add';
  import Button from '../../lib/foundation/Button.svelte';
- let detached=$derived($pendingAdds.filter(r=>!r.locallyPresented));
+ // Same row id is retained when its pending request becomes an actual success.
+ // Keeping one live region avoids duplicating status or announcing an inserted
+ // already-populated success region without a prior live status transition.
+ let detached=$derived([...$pendingAdds.filter(r=>!r.locallyPresented&&!$detachedAddSuccesses.some(done=>done.id===r.id)),...$detachedAddSuccesses]);
+ onDestroy(clearDetachedSuccesses);
 </script>
 {#if detached.length}
-<aside class="pending-add-notice" aria-label="Yêu cầu thêm sản phẩm chưa hoàn tất">
+<aside class="pending-add-notice" aria-label={detached.some(row=>row.phase!=='success')?'Yêu cầu thêm sản phẩm chưa hoàn tất':'Thông báo thêm sản phẩm'}>
  {#each detached as row (row.id)}
-  <div class={['entry',{failed:row.phase==='failed'}]} role={row.phase==='failed'?'alert':'status'}>
+  <div class={['entry',{failed:row.phase==='failed'}]} role={row.phase==='failed'?'alert':'status'} aria-atomic="true">
    <div class="details"><strong>{row.message}</strong><span>{row.name}{row.configuration?' · '+row.configuration:''} · Số lượng {row.quantity}</span></div>
    <div class="actions">
-    {#if row.phase==='failed'}<Button compact variant="secondary" onclick={()=>retryAdd(row.id)}>Thử lại</Button><Button compact variant="secondary" onclick={()=>dismissAdd(row.id)}>Bỏ yêu cầu</Button>{/if}
+    {#if row.phase==='failed'}<Button compact variant="secondary" onclick={()=>retryAdd(row.id)}>Thử lại</Button><Button compact variant="secondary" onclick={()=>dismissAdd(row.id)}>Bỏ yêu cầu</Button>
+    {:else if row.phase==='success'}<Button compact variant="secondary" onclick={()=>dismissDetachedSuccess(row.id)}>Đóng thông báo</Button>{/if}
     <a href="#/cart">Xem giỏ hàng</a>
    </div>
   </div>

@@ -3,11 +3,28 @@ on:
   push:
     branches-ignore:
       - 'qa/**'
+      - 'validation/**'
   pull_request:
 permissions:
   contents: read
+  actions: read
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
+      reused: ${{ steps.scope.outputs.reused }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: scope
+        name: Select scoped or exact-SHA full gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci-scope.sh
   frontend:
+    name: Frontend verification
+    needs: scope
+    if: needs.scope.outputs.reused != 'true'
     runs-on: ubuntu-latest
     defaults: {run: {working-directory: frontend}}
     steps:
@@ -18,17 +35,27 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npm run check --if-present
+      - run: npm run check
       - run: npm test
       - run: npm run build
         env: {VITE_API_BASE_URL: /api/v1, VITE_API_MODE: live}
-  api-integration:
+  api-quick:
+    name: Scoped Rust unit verification
+    needs: scope
+    if: needs.scope.outputs.full != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: [acceptance.py, pickup_address_acceptance.py, checkout_repair5.py, catalog_readiness_live.py, business_drafts_acceptance.py, sandbox_payment_acceptance.py, staff_principals_acceptance.py, accountbiz-e2e.py, catalog_public_acceptance.py, catalog_dimensions_acceptance.py, catalog_refs_live.py, commerce_extra_acceptance.py, content_acceptance.py, promotions_live.py]
+    timeout-minutes: 15
+    defaults: {run: {working-directory: backend}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable --no-self-update
+      - run: cargo +stable test --locked --all-targets
+  full-api:
+    name: Full API regression
+    needs: scope
+    if: needs.scope.outputs.full == 'true' && needs.scope.outputs.reused != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:17-alpine
@@ -45,23 +72,14 @@ jobs:
       PGPASSWORD: ephemeral_ci_only
       COOKIE_SECURE: 'false'
       BIND_ADDR: 127.0.0.1:18080
+      GRIP_CI_DISPOSABLE: 'yes'
     defaults: {run: {working-directory: backend}}
     steps:
       - uses: actions/checkout@v4
       - run: rustup update stable --no-self-update
       - run: cargo +stable test --locked --all-targets
       - run: cargo +stable build --locked --bins
-      - name: Real HTTP / Postgres / Redis integration
-        run: |
-          set -eu
-          export ADMIN_TOKEN="$(openssl rand -hex 32)"
-          export ADMIN_SUPPORT_TOKEN="$(openssl rand -hex 32)"
-          export GRIP_TEST_PASSWORD="$(openssl rand -hex 20)"
-          export GRIP_TEST_EMAIL="integration@example.test" GRIP_TEST_API="http://127.0.0.1:18080/api/v1"
-          if [ "${{ matrix.suite }}" = sandbox_payment_acceptance.py ]; then export GRIP_SANDBOX_TENDER=true; fi
-          printf '%s' "$GRIP_TEST_PASSWORD" | target/debug/grip-provision "$GRIP_TEST_EMAIL" "Test Account"
-          target/debug/grip-api > /tmp/grip-api.log 2>&1 &
-          pid=$!; trap 'kill "$pid" || true' EXIT
-          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:18080/readyz
-          export GRIP_PROVISION_BIN="$PWD/target/debug/grip-provision"
-          python3 tests/${{ matrix.suite }}
+      - name: Install fixture reset clients
+        run: sudo apt-get update -qq && sudo apt-get install -y postgresql-client redis-tools
+      - name: Real PostgreSQL/Redis HTTP suites, fresh fixture for each
+        run: bash ../scripts/ci-api-suites.sh

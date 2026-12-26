@@ -22,11 +22,13 @@
     return ()=>{current=false};
   });
   async function track(e:SubmitEvent){e.preventDefault();found=null;lookupResult='';if(api){if(busy)return;busy=true;try{found=await api.lookup(lookup.trim(),lookupPhone.trim())}catch(e){lookupResult=errText(e)}finally{busy=false}return;}const needle=lookup.trim().toLowerCase();const hit=rows.find(o=>(o.code||o.id).toLowerCase()===needle||o.id.toLowerCase()===needle);if(hit)navigate('/orders/'+encodeURIComponent(hit.id));else lookupResult='Không tìm thấy đơn phù hợp trong phiên này. Hãy kiểm tra mã đơn.';}
-  async function confirmCancel(){if(!selected||busy)return;busy=true;actionError='';try{
+  async function confirmCancel(){if(!selected||busy||!canCancel(selected))return;busy=true;actionError='';try{
     if(api)await api.cancel(selected.id);else cancelMockOrder(selected.id);cancelledRef=selected.id;
     const key=selected.id;nonce++;navigate('/orders/'+encodeURIComponent(key));
   }catch(e){actionError=errText(e);if(api){try{live=[await api.detail(selected.id)]}catch{refreshRequired=true;}}}finally{busy=false;}}
   const canCancel=(o:ApiOrder)=>o.can_cancel===true&&!refreshRequired;
+  function onRefreshStart(ref:string){if(id===ref)refreshRequired=true;}
+  function onRefreshComplete(fresh:ApiOrder){if(id===fresh.id){live=[fresh];refreshRequired=false;}}
   const historical=(l:ApiLine)=>snap?.commercial?.lines?.find(x=>x.product_id===l.product_id&&x.variant_id===l.variant_id);
   const purchasedAmount=(l:ApiLine)=>{const q=historical(l);return q?q.effective_unit_vnd*l.quantity-(q.coupon_vnd||0):l.unit_price_vnd*l.quantity;};
   const gotOrder=(s:string)=>['delivered','completed'].includes(s);
@@ -52,8 +54,8 @@
     <div class="page-title"><div class="eyebrow">CHI TIẾT ĐƠN HÀNG</div><h1>{selected.code||selected.id}</h1><p class="muted">Ngày đặt: {dateText(selected.created_at)}</p></div>
     <div class="detail-grid"><section class="stack">
       <div class="panel"><div class="block-title"><h2>Trạng thái đơn hàng</h2><StatusBadge tone={gotOrder(selected.status)?'success':'neutral'}>{statusLabel[selected.status]||selected.status}</StatusBadge></div>
-      {#if !api}<p class="muted">Đơn demo không có hành trình vận chuyển thực tế.</p>{/if}</div>
-      {#if api}<Fulfillment {api} order={selected}/>{/if}
+      {#if !api}<p class="muted">Đơn demo không có hành trình vận chuyển thực tế.</p>{:else if refreshRequired}<p class="muted" role="status">Đang xác nhận trạng thái đơn hàng mới nhất; thao tác tạm khóa.</p>{/if}</div>
+      {#if api}{#key selected.id}<Fulfillment {api} order={selected} orderId={selected.id} {onRefreshStart} {onRefreshComplete}/>{/key}{/if}
       <div class="panel"><h2>Sản phẩm đã mua</h2><ul class="lines">{#each selected.items as l}<li class="historyline"><span><strong>{l.name}</strong>{#if l.variant_label}<small>{l.variant_label}</small>{/if}<small>Số lượng: {l.quantity} · {money(l.unit_price_vnd)}/sp</small>{#if l.sku}<small>SKU: {l.sku}</small>{/if}{#if historical(l)?.automatic?.name}<small>{historical(l)?.automatic?.name}</small>{/if}</span><strong>{money(purchasedAmount(l))}</strong></li>{/each}</ul></div>
       {#if selected.checkout_snapshot?.fulfillment?.method==='pickup'}<div class="panel"><h2>Thông tin nhận tại điểm</h2><p>{selected.customer_name}</p><p>{selected.checkout_snapshot.fulfillment.venue||selected.checkout_snapshot.fulfillment.label}</p>{#if selected.checkout_snapshot.fulfillment.alternate_collector}<p>Người nhận thay: {selected.checkout_snapshot.fulfillment.alternate_collector}</p>{/if}{#if selected.phone}<p>{selected.phone}</p>{/if}</div>{:else if selected.delivery_address}<div class="panel"><h2>Thông tin giao hàng</h2><p>{selected.customer_name}</p><p>{selected.delivery_address}</p>{#if selected.phone}<p>{selected.phone}</p>{/if}</div>{/if}
     </section><aside class="panel"><h2>Tóm tắt đơn hàng</h2><dl class="rows">{#if snap?.commercial}<div><dt>Giá sản phẩm</dt><dd>{money(snap.commercial.regular_merchandise_vnd)}</dd></div><div><dt>Ưu đãi sản phẩm</dt><dd>−{money(snap.commercial.automatic_discount_vnd+snap.commercial.coupon_discount_vnd)}</dd></div>{#if snap.commercial.coupon}<div><dt>Mã đã áp dụng</dt><dd>{snap.commercial.coupon.code}</dd></div>{/if}<div><dt>Giao nhận</dt><dd>{money(snap.commercial.shipping_vnd-snap.commercial.shipping_discount_vnd)}</dd></div>{#if snap.assembly_vnd}<div><dt>Lắp ráp</dt><dd>{money(snap.assembly_vnd)}</dd></div>{#if snap.assembly_service}<div><dt>Lịch lắp đặt khi đặt</dt><dd>{snap.assembly_service.slot}</dd></div>{/if}{#each snap.assembly_lines||[] as l}<div><dt>{l.name} · {l.variant_label} × {l.quantity}</dt><dd>{money(l.total_vnd)}</dd></div>{/each}{/if}{#if snap.business}<div><dt>Doanh nghiệp khi đặt</dt><dd>{snap.business.business_name}</dd></div>{/if}{#if snap.handoff}<div><dt>Báo giá nguồn</dt><dd>{snap.handoff.quotation_ref}</dd></div>{/if}{/if}<div><dt>Tổng đơn hàng</dt><dd>{money(selected.total_vnd)}</dd></div><div><dt>Thanh toán</dt><dd>{selected.payment_method==='cod'?'Khi nhận hàng':selected.payment_method==='sandbox'?'Sandbox (không thu tiền)':(selected.payment_method||'Theo đơn')}</dd></div></dl>

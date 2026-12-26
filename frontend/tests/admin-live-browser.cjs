@@ -142,14 +142,23 @@ const assert = require('node:assert/strict');
     const transit=await page.request.post(transition,{data:{version:group.version,status:'in_transit'}});assert.equal(transit.status(),200);
     const nextGroup=(await transit.json()).groups.find(x=>x.id===group.id);
     assert.equal((await page.request.post(transition,{data:{version:nextGroup.version,status:'completed'}})).status(),200);
-    const caseResponse=await guest.request.post(apiBase+orderPath+'/support',{data:{line_id:order.items[0].line_id,quantity:1,intent:'damaged',description:'QA damaged item'}});
-    assert.ok([200,201].includes(caseResponse.status()));
-    await page.goto(base+'#/admin/aftersales');
-    await page.getByLabel('Tìm kiếm').fill(order.code.toLowerCase());
-    await page.locator('.queue-row').filter({hasText:order.code}).waitFor();
-    await page.locator('.queue-row').filter({hasText:order.code}).getByRole('link',{name:'Xem chi tiết'}).click();
-    await page.getByRole('heading',{name:new RegExp(order.code)}).waitFor();
-    await page.getByRole('link',{name:order.code,exact:true}).waitFor();
+    // Same SKU, quantity and description; distinct reported intent must remain visible.
+    const cases=[['part','Thiếu bộ phận sản phẩm'],['quality','Vấn đề chất lượng']];
+    for(const [intent] of cases){
+      const caseResponse=await guest.request.post(apiBase+orderPath+'/support',{data:{line_id:order.items[0].line_id,quantity:1,intent,description:'QA identical report'}});
+      assert.ok([200,201].includes(caseResponse.status()));
+    }
+    for(const [intent,label] of cases){
+      await page.goto(base+'#/admin/aftersales');
+      await page.getByLabel('Tìm kiếm').fill(order.code.toLowerCase());
+      const row=page.locator('.queue-row').filter({hasText:order.code}).filter({hasText:label});
+      await row.waitFor();
+      assert.equal(await row.count(),1);
+      await row.getByRole('link',{name:'Xem chi tiết'}).click();
+      await page.getByRole('heading',{name:new RegExp(order.code)}).waitFor();
+      await page.getByRole('link',{name:order.code,exact:true}).waitFor();
+      await page.getByText(new RegExp('Yêu cầu: '+label+' · 1 sản phẩm')).waitFor();
+    }
     await guest.close();
     await page.setViewportSize({width:390,height:844});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

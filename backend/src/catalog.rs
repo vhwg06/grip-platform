@@ -3,6 +3,7 @@ use axum::{Extension,Json,extract::{Path,Query,State},http::StatusCode};
 use redis::AsyncCommands;
 use serde::Deserialize;
 use std::collections::HashSet;
+use unicode_normalization::UnicodeNormalization;
 #[derive(Deserialize,Default)] pub struct Filter{q:Option<String>,category:Option<String>}
 pub async fn products(State(a):State<App>,Query(f):Query<Filter>)->Result<Json<Vec<serde_json::Value>>>{
  let mut r=a.cache.clone();let n:Option<u64>=r.get("grip:catalog:generation").await.unwrap_or(None);let key=format!("grip:catalog:all:{}",n.unwrap_or(0));
@@ -24,24 +25,50 @@ fn validate(p:&ProductInput)->Result<()>{
 }
 pub enum ProductWriteError{Common(crate::common::Error),NotPublishable(crate::catalog_refs::Readiness)}
 impl From<crate::common::Error> for ProductWriteError{fn from(e:crate::common::Error)->Self{Self::Common(e)}}
-impl From<sqlx::Error> for ProductWriteError{fn from(e:sqlx::Error)->Self{Self::Common(e.into())}}
+impl From<sqlx::Error> for ProductWriteError{fn from(e:sqlx::Error)->Self{
+ if e.as_database_error().is_some_and(|d|d.is_unique_violation()&&d.constraint()==Some("products_slug_key")){return Self::Common(conflict("PRODUCT_SLUG_ALREADY_EXISTS"))}
+ Self::Common(e.into())
+}}
 impl axum::response::IntoResponse for ProductWriteError{fn into_response(self)->axum::response::Response{
  match self{Self::Common(e)=>e.into_response(),Self::NotPublishable(r)=>(StatusCode::UNPROCESSABLE_ENTITY,Json(serde_json::json!({"error":"PRODUCT_NOT_PUBLISHABLE","issues":r.blockers,"readiness":r}))).into_response()}
 }}
+/// Match storefront's NFD normalization; Product ID is not its public slug.
+fn normalized_slug(value:&str)->String{
+ let mut out=String::new();let mut separator=false;
+ for c in value.nfd().flat_map(char::to_lowercase){
+  if ('\u{0300}'..='\u{036f}').contains(&c){continue}
+  let c=if c=='đ'{'d'}else{c};
+  if c.is_ascii_alphanumeric(){if separator&&!out.is_empty(){out.push('-')}out.push(c);separator=false;}else{separator=true;}
+ }
+ out.truncate(out.len().min(90));out.trim_end_matches('-').to_owned()
+}
+fn checked_slug(raw:&str)->Result<String>{let s=normalized_slug(raw);if !valid_id(&s){return Err(bad("INVALID_PRODUCT_SLUG"))}Ok(s)}
+async fn generated_slug(tx:&mut sqlx::Transaction<'_,sqlx::Postgres>,name:&str)->Result<String>{
+ let base=checked_slug(name)?;
+ sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1,42))").bind(&base).execute(&mut **tx).await?;
+ for n in 1..=10000{
+  let candidate=if n==1{base.clone()}else{let suffix=format!("-{n}");format!("{}{}",base[..base.len().min(90-suffix.len())].trim_end_matches('-'),suffix)};
+  let used:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM products WHERE slug=$1)").bind(&candidate).fetch_one(&mut **tx).await?;
+  if !used{return Ok(candidate)}
+ }
+ Err(conflict("PRODUCT_SLUG_ALREADY_EXISTS"))
+}
 async fn put_product(a:&App,p:ProductInput,create:bool)->std::result::Result<Json<Product>,ProductWriteError>{
- validate(&p)?;if create&&p.status!="draft"{return Err(bad("Sản phẩm mới phải là bản nháp.").into())}
- let slug=p.slug.as_ref().unwrap_or(&p.id);let mut tx=a.db.begin().await?;let mut publishing=false;
- if create{crate::catalog_refs::assign_category(&mut tx,&p.id,p.category.trim(),true).await?;sqlx::query("INSERT INTO products(id,slug,name,category,description,price_vnd,status,image) VALUES($1,$2,$3,$4,$5,$6,$7,$8)")
- .bind(&p.id).bind(slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(&p.status).bind(&p.image).execute(&mut *tx).await?;
- }else{let (prev,previous_default,old_slug,version):(String,Option<String>,String,i64)=sqlx::query_as("SELECT status,default_variant_id,slug,revision FROM products WHERE id=$1 FOR UPDATE").bind(&p.id).fetch_one(&mut *tx).await?;
- if prev=="archived" || !(prev==p.status||prev=="draft"&&p.status=="published"||prev=="published"&&p.status=="archived"){return Err(conflict("Chuyển trạng thái sản phẩm không hợp lệ.").into());}
+ validate(&p)?;if create&&p.status!="draft"{return Err(conflict("INVALID_PRODUCT_LIFECYCLE_TRANSITION").into())}
+ let mut tx=a.db.begin().await?;let mut publishing=false;
+ if create{let slug=if let Some(raw)=p.slug.as_deref(){checked_slug(raw)?}else{generated_slug(&mut tx,&p.name).await?};crate::catalog_refs::assign_category(&mut tx,&p.id,p.category.trim(),true).await?;sqlx::query("INSERT INTO products(id,slug,name,category,description,price_vnd,status,image) VALUES($1,$2,$3,$4,$5,$6,$7,$8)")
+ .bind(&p.id).bind(&slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(&p.status).bind(&p.image).execute(&mut *tx).await?;
+ }else{let (prev,previous_default,old_slug,version):(String,Option<String>,String,i64)=sqlx::query_as("SELECT status,default_variant_id,slug,revision FROM products WHERE id=$1 FOR UPDATE").bind(&p.id).fetch_optional(&mut *tx).await?.ok_or(Error(StatusCode::NOT_FOUND,"PRODUCT_MODEL_NOT_FOUND"))?;
+ if p.status=="archived"&&prev=="draft"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE").into())}
+ if prev=="archived" || !(prev==p.status||prev=="draft"&&p.status=="published"||prev=="published"&&p.status=="archived"){return Err(conflict("INVALID_PRODUCT_LIFECYCLE_TRANSITION").into());}
  if p.revision!=Some(version){return Err(conflict("STALE_PRODUCT_MODEL").into())}
- if prev!="draft"&&slug!=&old_slug{return Err(conflict("PRODUCT_SLUG_LOCKED").into())}
+ let slug=match p.slug.as_deref(){None=>old_slug.clone(),Some(raw) if raw==old_slug.as_str()=>old_slug.clone(),Some(raw)=>checked_slug(raw)?};
+ if prev!="draft"&&slug!=old_slug{return Err(conflict("PRODUCT_MODEL_NOT_DRAFT").into())}
  let typed:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_model_schema WHERE product_id=$1)").bind(&p.id).fetch_one(&mut *tx).await?;
  if typed&&!p.preserve_variants{return Err(conflict("TYPED_PRODUCT_REQUIRES_PRESERVE_VARIANTS").into())}
  if p.preserve_variants&&p.default_variant_id.as_ref().is_some_and(|d|Some(d)!=previous_default.as_ref()){return Err(conflict("DEFAULT_VARIANT_SET_VIA_VARIANT_API").into())}
  publishing=prev=="draft"&&p.status=="published";crate::catalog_refs::assign_category(&mut tx,&p.id,p.category.trim(),false).await?;let save_status=if publishing{"draft"}else{p.status.as_str()};
- sqlx::query("UPDATE products SET revision=revision+1,slug=$2,name=$3,category=$4,description=$5,price_vnd=$6,status=$7,image=$8,default_variant_id=coalesce($9,default_variant_id) WHERE id=$1").bind(&p.id).bind(slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(save_status).bind(&p.image).bind(p.default_variant_id.as_ref()).execute(&mut *tx).await?;}
+ sqlx::query("UPDATE products SET revision=revision+1,slug=$2,name=$3,category=$4,description=$5,price_vnd=$6,status=$7,image=$8,default_variant_id=coalesce($9,default_variant_id) WHERE id=$1").bind(&p.id).bind(&slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(save_status).bind(&p.image).bind(p.default_variant_id.as_ref()).execute(&mut *tx).await?;}
  // IDs and SKUs are historical identities; retire instead of deleting.
  if !p.preserve_variants {sqlx::query("UPDATE sellable_variants SET active=false WHERE product_id=$1").bind(&p.id).execute(&mut *tx).await?;
  for v in &p.variants{let sku=v.sku.clone().unwrap_or_else(||format!("{}-{}",p.id,v.id).to_ascii_uppercase());
@@ -54,16 +81,36 @@ async fn put_product(a:&App,p:ProductInput,create:bool)->std::result::Result<Jso
  if !readiness.ready{return Err(ProductWriteError::NotPublishable(readiness))}
  sqlx::query("UPDATE products SET status='published' WHERE id=$1").bind(&p.id).execute(&mut *tx).await?;
  }else if p.status=="published"{
+ let readiness=crate::catalog_refs::readiness_in(&mut tx,&p.id).await?;
+ if readiness.blockers.iter().any(|i| i.code=="MISSING_PRIMARY_MEDIA"){return Err(conflict("MISSING_PRIMARY_MEDIA").into())}
+ if readiness.blockers.iter().any(|i| i.code=="NO_SALE_READY_VARIANT"){return Err(conflict("VARIANT_NOT_SALE_READY").into())}
  let ready:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM products p JOIN catalog_public_ready_variants v ON (v.product_id,v.variant_id)=(p.id,p.default_variant_id) WHERE p.id=$1 AND length(trim(coalesce(p.image,'')))>0)").bind(&p.id).fetch_one(&mut *tx).await?;
  if !ready{return Err(bad("DEFAULT_VARIANT_NOT_SALE_READY").into())}}
  let out=sqlx::query_as::<_,Product>("SELECT * FROM catalog_projection WHERE id=$1").bind(&p.id).fetch_one(&mut *tx).await?; tx.commit().await?;increment_catalog(a).await;Ok(Json(out))
 }
 pub async fn create_product(State(a):State<App>,Json(p):Json<ProductInput>)->std::result::Result<(StatusCode,Json<Product>),ProductWriteError>{Ok((StatusCode::CREATED,put_product(&a,p,true).await?))}
 pub async fn update_product(State(a):State<App>,Path(id):Path<String>,Json(p):Json<ProductInput>)->std::result::Result<Json<Product>,ProductWriteError>{if id!=p.id{return Err(bad("ID thay đổi không hợp lệ.").into())}put_product(&a,p,false).await}
-pub async fn archive(State(a):State<App>,Path(id):Path<String>)->Result<StatusCode>{if sqlx::query("UPDATE products SET status='archived',revision=revision+1 WHERE id=$1 AND status='published'").bind(id).execute(&a.db).await?.rows_affected()==0{return Err(conflict("Chỉ có thể ngừng bán sản phẩm đang bán."))}increment_catalog(&a).await;Ok(StatusCode::NO_CONTENT)}
+/// DELETE denotes deletion, illegal in every ProductModel lifecycle.
+// Versioned PUT status=archived is the explicit discontinue command.
+pub async fn archive(State(a):State<App>,Path(id):Path<String>)->Result<StatusCode>{
+ let exists:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM products WHERE id=$1)").bind(id).fetch_one(&a.db).await?;
+ if !exists{return Err(Error(StatusCode::NOT_FOUND,"PRODUCT_MODEL_NOT_FOUND"))}
+ Err(conflict("INVALID_PRODUCT_LIFECYCLE_TRANSITION"))
+}
 pub async fn saved(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Vec<String>>>{Ok(Json(sqlx::query_scalar("SELECT product_id FROM saved_products WHERE owner_id=$1 ORDER BY product_id").bind(require_member(&s)?).fetch_all(&a.db).await?))}
 pub async fn save(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<String>)->Result<StatusCode>{
  let owner=require_member(&s)?;let _:String=sqlx::query_scalar("SELECT id FROM products WHERE id=$1 AND status='published'").bind(&id).fetch_one(&a.db).await?;
  sqlx::query("INSERT INTO saved_products VALUES($1,$2) ON CONFLICT DO NOTHING").bind(owner).bind(id).execute(&a.db).await?;Ok(StatusCode::NO_CONTENT)
 }
 pub async fn unsave(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<String>)->Result<StatusCode>{sqlx::query("DELETE FROM saved_products WHERE owner_id=$1 AND product_id=$2").bind(require_member(&s)?).bind(id).execute(&a.db).await?;Ok(StatusCode::NO_CONTENT)}
+
+#[cfg(test)]
+mod slug_tests{
+ use super::*;
+ #[test]fn normalize_vietnamese_name_and_separators(){
+  assert_eq!(normalized_slug("  Ghế Đôn — Mộc  "), "ghe-don-moc");
+  assert_eq!(normalized_slug("Grip_Handle A"), "grip-handle-a");
+  assert_eq!(normalized_slug("A  \n  B"), "a-b");
+  assert!(normalized_slug(&"a".repeat(160)).len()<=90);
+ }
+}

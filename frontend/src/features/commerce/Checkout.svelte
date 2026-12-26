@@ -8,7 +8,8 @@
   import { money } from './domain';
   import type { OrderService,ApiOrder,TenderMethod } from './api';
   import Delivery from './Delivery.svelte';
-  import {fulfillment,purchaseContext,couponCode,promoSnapshot,acceptedQuote,clearCheckout,tender,tenderAttempt} from './checkout-state';
+  import {currentAssemblyConsent,assemblyQuoteMatches} from './assembly-consent';
+  import {fulfillment,purchaseContext,couponCode,promoSnapshot,acceptedQuote,clearCheckout,tender,tenderAttempt,deliveryOptionsRevision} from './checkout-state';
   import {demoPricing,couponErrors} from './est';
   import Button from '../../lib/foundation/Button.svelte';
   import Input from '../../lib/foundation/Input.svelte';
@@ -63,8 +64,9 @@
   async function quoteFor(next:number){
     if(busy||!ensureResolvedAdds())return;message='';if(!api){go(next);return;}
     if(!$fulfillment.option_id||!$fulfillment.slot){message='Vui lòng chọn dịch vụ và lịch nhận hàng.';return;}
+    const f=get(fulfillment),lines=get(cartLines);if(f.assembly_lines.length&&!currentAssemblyConsent(f,lines)){message='Hãy xác nhận lại phí, ngày và sản phẩm lắp đặt hiện tại.';if(step!==1)go(1);return;}
     busy=true;const key=quoteKey();
-    try{const q=await api.quote(get(cartLines),get(fulfillment),get(couponCode),get(purchaseContext));if(key!==quoteKey()||get(pendingAdds).length)throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');acceptedQuote.set(q);repricedAccepted=false;if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){message=errText(e)}finally{busy=false;}
+    try{const q=await api.quote(lines,f,get(couponCode),get(purchaseContext));if(key!==quoteKey()||get(pendingAdds).length)throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');if(!assemblyQuoteMatches(f,lines,q.snapshot)){fulfillment.update(x=>({...x,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);acceptedQuote.set(null);message='Điều kiện lắp đặt đã thay đổi. Hãy xác nhận lại phí và lịch lắp đặt.';if(step!==1)go(1);return;}acceptedQuote.set(q);repricedAccepted=false;if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){message=errText(e)}finally{busy=false;}
   }
   async function review(){if(!ensureResolvedAdds())return;if(api&&(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now())){acceptedQuote.set(null);await quoteFor(2);return;}go(3);}
   async function buyerSubmit(e:SubmitEvent){e.preventDefault();if(!validBuyer){message='Vui lòng kiểm tra thông tin bắt buộc.';return;}await quoteFor(2);}
@@ -74,7 +76,7 @@
     busy=true;message='';const submitted=get(cartLines).map(l=>({...l}));
     try {
       let order:ApiOrder;
-      if(api){if(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now()){acceptedQuote.set(null);throw new Error('Báo giá đã hết hạn. Hãy kiểm tra lại.')}if($acceptedQuote.snapshot.handoff?.revalidation_required&&!repricedAccepted)throw new Error('Hãy xác nhận thay đổi so với báo giá gốc.');if($tender==='sandbox'){
+      if(api){if(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now()){acceptedQuote.set(null);throw new Error('Báo giá đã hết hạn. Hãy kiểm tra lại.')}if(!assemblyQuoteMatches(get(fulfillment),submitted,$acceptedQuote.snapshot)){acceptedQuote.set(null);fulfillment.update(f=>({...f,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);go(1);throw Error('Cần xác nhận lại điều kiện lắp đặt.')}if($acceptedQuote.snapshot.handoff?.revalidation_required&&!repricedAccepted)throw new Error('Hãy xác nhận thay đổi so với báo giá gốc.');if($tender==='sandbox'){
           const q=$acceptedQuote;
           let a=get(tenderAttempt);
           if(!a||a.quote_id!==q.id||a.status!=='authorized'){

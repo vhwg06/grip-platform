@@ -10,7 +10,7 @@
  let {area,id=''}:{area:'orders'|'checkout'|'aftersales';id?:string}=$props();
  let nextStep=$state('');let q=$state(''),filter=$state(''),choice=$state(''),remote=$state<Entry[]>([]),relatedOrder=$state<Entry|null>(null),error=$state(''),notice=$state(''),busy=$state(false),ready=$state(false),loading=$state(false);
  let ret=$derived(area==='aftersales'),title=$derived(ret?'Hậu mãi':area==='checkout'?'Đơn hàng · checkout':'Đơn hàng');
- const intents:Record<string,string>={damaged:'Hàng bị hư hỏng',missing:'Thiếu hàng',wrong:'Sai sản phẩm',warranty:'Bảo hành',other:'Yêu cầu khác'};
+ const intents:Record<string,string>={damaged:'Sản phẩm hư hỏng',missing:'Thiếu sản phẩm trong đơn',part:'Thiếu bộ phận sản phẩm',quality:'Vấn đề chất lượng',wrong:'Sai sản phẩm',warranty:'Trợ giúp bảo hành',other:'Yêu cầu khác'};
  const names:Record<string,string>={pending:'Chờ xác nhận',confirmed:'Đã xác nhận',processing:'Đang xử lý',shipping:'Đang giao',delivered:'Đã giao',cancelled:'Đã hủy',submitted:'Đã tiếp nhận',in_review:'Đang xem xét',requested:'Đã tiếp nhận',approved:'Đã duyệt',closed:'Đã đóng',rejected:'Đã từ chối',received:'Đã nhận'};
  let rows=$derived<Entry[]>(isLive?remote:ret?$afterSaleRequests.map(r=>({id:r.id,order_id:r.orderId,order_code:$orders.find(o=>o.id===r.orderId)?.id,status:r.status,reason:r.reason,created_at:r.createdAt})):
   $orders.map(o=>({id:o.id,status:o.status,total_vnd:o.total,created_at:o.createdAt,items:o.lines.map(l=>({name:l.name,quantity:l.quantity,unit_price_vnd:l.price}))})));

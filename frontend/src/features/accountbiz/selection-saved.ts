@@ -3,9 +3,11 @@ import {LIVE,api,ApiError} from './api';
 import {viewer,refreshViewer,localReturnPath} from './session';
 import {demoSelections,removeDemoSelection} from './cart-save';
 import {saveValue} from './storage';
+import {buildSaveIntent,parseSaveIntent,takeRestoredIntent,type ExactSaveIntent,type SaveContext} from './selection-intent';
 type Selection={productId:string;variantId:string};
 type DefaultList={id:string;selections:{product_id:string;variant_id:string}[]};
-const pendingKey='grip:v1:pending-exact-save';
+const pendingKey='grip:v1:pending-exact-save',restoredKey='grip:v1:restored-exact-save';
+let restoredInMemory:ExactSaveIntent|undefined;
 export const savedSelections=writable<Selection[]>([]);
 if(!LIVE)demoSelections.subscribe(items=>savedSelections.set(items));
 const selected=(p:string,v:string)=>get(savedSelections).some(s=>s.productId===p&&s.variantId===v);
@@ -15,9 +17,10 @@ export async function refreshSavedSelections(){
  try{const rows=await api<DefaultList[]>('/engagement/lists');savedSelections.set((rows.find(r=>r.id==='default')?.selections??[]).filter(s=>s.variant_id).map(s=>({productId:s.product_id,variantId:s.variant_id})))}
  catch(e){if(e instanceof ApiError&&e.status===401){savedSelections.set([]);return}throw e}
 }
-function remember(p:string,v:string){
- const back=localReturnPath(location.hash.slice(1));
- try{sessionStorage.setItem(pendingKey,JSON.stringify({p,v,back,at:Date.now()}))}catch{throw Error('Đăng nhập rồi thử lại để lưu lựa chọn này.')}
+function remember(p:string,v:string,context?:SaveContext){
+ const back=localReturnPath(location.hash.slice(1)),intent=buildSaveIntent(p,v,back,context);
+ restoredInMemory=undefined;
+ try{sessionStorage.removeItem(restoredKey);sessionStorage.setItem(pendingKey,JSON.stringify(intent))}catch{throw Error('Đăng nhập rồi thử lại để lưu lựa chọn này.')}
  location.hash='/account/sign-in?returnTo='+encodeURIComponent(back);
 }
 async function mutate(p:string,v:string,remove:boolean){
@@ -25,12 +28,27 @@ async function mutate(p:string,v:string,remove:boolean){
  else if(remove)removeDemoSelection(p,v);
  else demoSelections.update(items=>{const next=items.some(x=>x.productId===p&&x.variantId===v)?items:[...items,{productId:p,variantId:v}];saveValue('grip:v1:demo-saved-selections',next);return next});
 }
-export async function toggleSavedSelection(productId:string,variantId:string){
+export async function toggleSavedSelection(productId:string,variantId:string,context?:SaveContext){
  if(!productId||!variantId)throw Error('Vui lòng chọn đầy đủ biến thể.');
- try{if(!await refreshViewer()){remember(productId,variantId);return};await refreshSavedSelections();await mutate(productId,variantId,selected(productId,variantId));}
- catch(e){if(e instanceof ApiError&&e.status===401){remember(productId,variantId);return}throw e}
+ try{if(!await refreshViewer()){remember(productId,variantId,context);return};await refreshSavedSelections();await mutate(productId,variantId,selected(productId,variantId));}
+ catch(e){if(e instanceof ApiError&&e.status===401){remember(productId,variantId,context);return}throw e}
 }
-export async function resumeSavedSelection(back:string){try{const raw=sessionStorage.getItem(pendingKey);sessionStorage.removeItem(pendingKey);if(!raw)return;
- const item=JSON.parse(raw);if(item.back!==back||typeof item.p!=='string'||typeof item.v!=='string'||typeof item.at!=='number'||item.at>Date.now()||Date.now()-item.at>900000)return;
+export async function resumeSavedSelection(back:string){
+ let raw:string|null=null;
+ try{raw=sessionStorage.getItem(pendingKey);sessionStorage.removeItem(pendingKey);sessionStorage.removeItem(restoredKey)}catch{return}
+ restoredInMemory=undefined;
+ const item=parseSaveIntent(raw,back);
+ if(!item)return;
+ // Persist the exact reference once. Restoration only rehydrates the product UI;
+ // it never repeats a Save or changes cart/checkout.
  await mutate(item.p,item.v,false);
- }catch(e){if(e instanceof SyntaxError)return;throw e}}
+ restoredInMemory=item;
+ try{sessionStorage.setItem(restoredKey,JSON.stringify(item))}catch{/* same-SPA memory fallback */}
+}
+export function consumeRestoredSelection(productId:string,path=location.hash.slice(1)):SaveContext&{variantId:string}|undefined{
+ let raw:string|null=null;
+ try{raw=sessionStorage.getItem(restoredKey);sessionStorage.removeItem(restoredKey)}catch{/* same-SPA memory fallback */}
+ const item=raw??(restoredInMemory?JSON.stringify(restoredInMemory):null);
+ restoredInMemory=undefined;
+ return takeRestoredIntent(item,productId,localReturnPath(path));
+}

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import {fulfillment,purchaseContext,emptySelection} from './checkout-state';
+  import {fulfillment,purchaseContext,emptySelection,deliveryOptionsRevision} from './checkout-state';
+  import {assemblyConsentKey,currentAssemblyConsent} from './assembly-consent';
   import type {DeliveryOption} from './checkout-state';
   import type {OrderService} from './api';
   import {cartLines} from './cart';
@@ -12,6 +13,7 @@
   let business=$state<{id:string;name:string;status:string}[]>([]),addresses=$state<{id:string;label:string;contact:string;address:string;primary:boolean}[]>([]);
   let chosenAddress=$state(''),offeredAddress=$state(''),addressNotice=$state(''),addressLoading=$state(true);
   const option=$derived(options.find(o=>o.id===$fulfillment.option_id));
+  const selectedZone=$derived($fulfillment.zone);
   
   onMount(()=>{let active=true;void refreshViewer().then(async person=>{
     if(!person||!active)return;
@@ -20,14 +22,16 @@
     const preferred=xs.find(a=>a.primary);
     if(preferred&&!$draft.delivery_address.trim()&&!$draft.recipient.trim()){applyAddress(preferred.id);addressNotice='Đã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.'}
   }).catch(e=>{if(active)addressNotice='Không tải được sổ địa chỉ. Bạn vẫn có thể nhập thông tin nhận hàng.'}).finally(()=>{if(active)addressLoading=false});return()=>{active=false};});
-  $effect(()=>{const zone=$fulfillment.zone;void retry;if(!zone){options=[];return;}let current=true;pending=true;error='';api.options(zone).then(d=>{if(current)options=d.options}).catch(e=>{if(current){options=[];error=errText(e)}}).finally(()=>{if(current)pending=false});return()=>{current=false};});
-  function area(value:string){fulfillment.set({...emptySelection(),zone:value})}
-  function service(value:string){const selected=options.find(o=>o.id===value);fulfillment.update(f=>({...f,option_id:value,method:selected?.method||'',slot:'',assembly_lines:[],assembly_consent:false,alternate_collector:''}));}
+  $effect(()=>{const zone=selectedZone;void retry;void $deliveryOptionsRevision;if(!zone){options=[];return;}let current=true;pending=true;error='';api.options(zone).then(d=>{if(current)options=d.options}).catch(e=>{if(current){options=[];error=errText(e)}}).finally(()=>{if(current)pending=false});return()=>{current=false};});
+  function area(value:string){fulfillment.update(f=>({...emptySelection(),zone:value,assembly_lines:f.assembly_lines}));}
+  function service(value:string){const selected=options.find(o=>o.id===value);fulfillment.update(f=>({...f,option_id:value,method:selected?.method||'',slot:'',assembly_lines:selected?.assembly_vnd!=null?f.assembly_lines.filter(a=>selected.assembly_eligible_variants.some(v=>v.product_id===a.product_id&&v.variant_id===a.variant_id)):[],assembly_unit_fee_vnd:selected?.assembly_vnd??null,assembly_consent_key:null,alternate_collector:''}));}
   const eligible=$derived($cartLines.filter(l=>option?.assembly_eligible_variants?.some(x=>x.product_id===l.id&&x.variant_id===l.variantId)));
   const selectedQty=(l:CartLine)=>$fulfillment.assembly_lines.find(x=>x.product_id===l.id&&x.variant_id===l.variantId)?.quantity||0;
-  function setAssembly(l:CartLine,n:number){if(!l.variantId)return; const q=Math.max(0,Math.min(l.quantity,Math.trunc(n)||0));fulfillment.update(f=>({...f,assembly_lines:[...f.assembly_lines.filter(x=>x.product_id!==l.id||x.variant_id!==l.variantId),...(q?[{product_id:l.id,variant_id:l.variantId!,quantity:q}]:[])],assembly_consent:false}));}
+  function setAssembly(l:CartLine,n:number){if(!l.variantId)return; const q=Math.max(0,Math.min(l.quantity,Math.trunc(n)||0));fulfillment.update(f=>({...f,assembly_lines:[...f.assembly_lines.filter(x=>x.product_id!==l.id||x.variant_id!==l.variantId),...(q?[{product_id:l.id,variant_id:l.variantId!,quantity:q}]:[])],assembly_consent_key:null}));}
   $effect(()=>{if(!option)return;const allowed=eligible;const current=$fulfillment.assembly_lines;const next=current.flatMap(x=>{const l=allowed.find(l=>l.id===x.product_id&&l.variantId===x.variant_id);return l?[{...x,quantity:Math.min(l.quantity,x.quantity)}]:[]});
-     if(JSON.stringify(next)!==JSON.stringify(current))fulfillment.update(f=>({...f,assembly_lines:next,assembly_consent:false}));});
+     const fee=option.assembly_vnd??null;if(JSON.stringify(next)!==JSON.stringify(current)||$fulfillment.assembly_unit_fee_vnd!==fee)fulfillment.update(f=>({...f,assembly_lines:next,assembly_unit_fee_vnd:fee,assembly_consent_key:null}));});
+  const consentCurrent=$derived(currentAssemblyConsent($fulfillment,$cartLines));
+  function acknowledge(checked:boolean){fulfillment.update(f=>({...f,assembly_consent_key:checked?assemblyConsentKey(f,$cartLines):null}));}
   function applyAddress(value:string){const a=addresses.find(x=>x.id===value);if(a){draft.update(d=>({...d,delivery_address:a.address,recipient:a.contact}));chosenAddress=a.id;offeredAddress='';addressNotice='Đã sao chép thông tin. Sửa đơn này không thay đổi sổ địa chỉ.'}}
   function saved(value:string){if(!value){chosenAddress='';offeredAddress='';return}const a=addresses.find(x=>x.id===value);if(a&&(($draft.delivery_address.trim()&&$draft.delivery_address!==a.address)||($draft.recipient.trim()&&$draft.recipient!==a.contact)))offeredAddress=value;else applyAddress(value);}
   function cancelAddress(){offeredAddress='';}
@@ -48,5 +52,5 @@
  {#if option.assembly_vnd!=null&&eligible.length}<fieldset class="panel stack"><legend>Lắp đặt theo sản phẩm · {money(option.assembly_vnd)}/sp</legend>{#each eligible as l(l.key)}
    <label class="check"><input type="checkbox" checked={selectedQty(l)>0} onchange={e=>setAssembly(l,e.currentTarget.checked?l.quantity:0)}/>Lắp đặt {l.name} · {l.variant||l.variantId}</label>
    {#if selectedQty(l)>0}<label class="field">Số lượng lắp đặt · {l.name} · {l.variant||l.variantId}<select value={selectedQty(l)} onchange={e=>setAssembly(l,Number(e.currentTarget.value))}>{#each Array.from({length:l.quantity},(_,i)=>i+1) as n}<option value={n}>{n}</option>{/each}</select></label>{/if}
-  {/each}{#if $fulfillment.assembly_lines.length}<p>Phí lắp đặt dự kiến: {money($fulfillment.assembly_lines.reduce((n,l)=>n+l.quantity,0)*option.assembly_vnd)}</p><p>Lịch lắp đặt cùng ngày giao đã chọn: {$fulfillment.slot||'Chưa chọn ngày'}</p><label class="check"><input type="checkbox" required bind:checked={$fulfillment.assembly_consent}/>Tôi đồng ý phí và lịch lắp đặt đã chọn.</label>{/if}</fieldset>{/if}
+  {/each}{#if $fulfillment.assembly_lines.length}<p>Phí lắp đặt dự kiến: {money($fulfillment.assembly_lines.reduce((n,l)=>n+l.quantity,0)*option.assembly_vnd)}</p><p>Lịch lắp đặt cùng ngày giao đã chọn: {$fulfillment.slot||'Chưa chọn ngày'}</p><label class="check"><input type="checkbox" required checked={consentCurrent} disabled={pending||!assemblyConsentKey($fulfillment,$cartLines)} onchange={e=>acknowledge(e.currentTarget.checked)}/>Tôi đồng ý phí và lịch lắp đặt đã chọn.</label>{#if !consentCurrent}<small role="status">Vui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại trước khi tiếp tục.</small>{/if}{/if}</fieldset>{/if}
 {/if}

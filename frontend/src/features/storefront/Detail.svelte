@@ -1,15 +1,17 @@
 <script lang="ts">
-  import {onDestroy} from 'svelte';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';
+  import {onDestroy,onMount} from 'svelte';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';
   import {formatPrice, type CatalogProduct,type CatalogVariant,type Offer} from './catalog';
   import {curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding,detachAddOwner} from './pending-add';
-  import {savedSelections,refreshSavedSelections,toggleSavedSelection} from '../accountbiz/selection-saved';import Button from '../../lib/foundation/Button.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
+  import {savedSelections,refreshSavedSelections,toggleSavedSelection,consumeRestoredSelection} from '../accountbiz/selection-saved';import Button from '../../lib/foundation/Button.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
   let {product,items,live}:{product:CatalogProduct;items:CatalogProduct[];live:boolean}=$props();
   let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),saving=$state(false),attempting=$state(false);
   let priceOffer=$state<Offer|undefined>(),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
-  let photo=$state(''), addedVariant=$state('');let mounted=true;const addOwner=Symbol('PDP add');
+  let photo=$state(''), addedVariant=$state(''), preferredVariantId=$state<string|undefined>(), unavailableRestored=$state(false);let mounted=true;const addOwner=Symbol('PDP add');
   function technicalValue(v:unknown):string{if(typeof v==='boolean')return v?'Có':'Không';if(v&&typeof v==='object'&&'mm'in v)return String(v.mm)+' mm';if(v&&typeof v==='object'&&'millimetres_scaled'in v&&'scale'in v)return (Number(v.millimetres_scaled)/Number(v.scale)).toLocaleString('vi-VN')+' mm';return String(v??'')}
   let vs=$derived(product.variants??[]), def=$derived(vs.find(v=>v.id===product.defaultVariantId));
-  let used=$derived(allDimensions(product)), sel=$derived(vs.find(v=>used.every(d=>chosen[d.key]&&chosen[d.key]===chosenKey(v,d)))),
+  let used=$derived(allDimensions(product));
+  const matchesSelected=(v:CatalogVariant)=>used.every(d=>chosen[d.key]&&chosen[d.key]===chosenKey(v,d));
+  let sel=$derived(unavailableRestored?undefined:(vs.find(v=>v.id===preferredVariantId&&matchesSelected(v))??vs.find(matchesSelected))),
     selection=$derived(used.map(d=>chosenLabel(d,chosen[d.key])).filter(Boolean).join(' · ')), price=$derived(sel?.price_vnd??product.price);
   let adding=$derived(attempting||isAdding($pendingAdds,product.id,sel?.id));
   let total=$derived($cartLines.filter(l=>l.id===product.id && l.variantId===sel?.id).reduce((sum,l)=>sum+l.quantity,0));
@@ -19,10 +21,23 @@
   let blocked=$derived(!sel||stockBlocked||qty<1||qty>limit||!Number.isInteger(qty));
   let quantityDisabled=$derived(adding||!sel||stockBlocked);
   function retryAvailability(){status='';error=false;advisoryRetry++}
-  function defaults(){detachAddOwner(addOwner);chosen=Object.fromEntries(used.map(d=>[d.key,def?chosenKey(def,d):'']));qty=1;error=false;status=''}
-  $effect(()=>{const d=def;if(d)chosen=Object.fromEntries(used.map(group=>[group.key,chosenKey(d,group)]));});
+  function defaults(){detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=def?.id;chosen=Object.fromEntries(used.map(d=>[d.key,def?chosenKey(def,d):'']));qty=1;error=false;status=''}
+  // Storefront keys Detail by loaded ProductModel id. The authenticated Save return
+  // context is consumed once after that exact product and its current variants load.
+  // Never replay the Save request or silently select a different/default SKU.
+  onMount(()=>{
+   const restored=consumeRestoredSelection(product.id);
+   if(!restored){preferredVariantId=def?.id;if(def)chosen=Object.fromEntries(used.map(group=>[group.key,chosenKey(def!,group)]));return}
+   qty=restored.quantity??1;
+   const target=vs.find(v=>v.id===restored.variantId);
+   if(!target||used.some(group=>!chosenKey(target,group))){
+    unavailableRestored=true;chosen={};error=true;status='Lựa chọn đã lưu hiện không còn khả dụng. Hãy chọn cấu hình phù hợp khác.';return;
+   }
+   preferredVariantId=target.id;chosen=Object.fromEntries(used.map(group=>[group.key,chosenKey(target,group)]));
+   error=false;status='Đã lưu lựa chọn.';
+  });
   function choose(k:string,value:string){
-   detachAddOwner(addOwner);
+   detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=undefined;
    const next={...chosen,[k]:value};let prefix:Record<string,string>={};
    for(const d of used){const dk=d.key;if(!next[dk])continue;
     if(vs.some(v=>Object.entries(prefix).every(([a,b])=>{const grp=used.find(d=>d.key===a);return grp&&chosenKey(v,grp)===b})&&chosenKey(v,d)===next[dk]))prefix[dk]=next[dk];else next[dk]='';
@@ -45,7 +60,12 @@
    error=!result.ok;status=result.message;if(result.ok)addedVariant=label;
    attempting=false;
   }
-  async function save(){const selected=sel;if(!selected)return;saving=true;try{await toggleSavedSelection(product.id,selected.id);status=$savedSelections.some(s=>s.productId===product.id&&s.variantId===selected.id)?'Đã lưu lựa chọn.':'Đã bỏ lưu lựa chọn.';error=false}catch(e){error=true;status=e instanceof Error?e.message:'Không thể lưu sản phẩm.'}finally{saving=false}}
+  async function save(){
+   const selected=sel;if(!selected||saving)return;const before=location.hash,n=qty;saving=true;
+   try{await toggleSavedSelection(product.id,selected.id,{quantity:n});if(!mounted||location.hash!==before)return;
+    status=$savedSelections.some(s=>s.productId===product.id&&s.variantId===selected.id)?'Đã lưu lựa chọn.':'Đã bỏ lưu lựa chọn.';error=false
+   }catch(e){if(mounted){error=true;status=e instanceof Error?e.message:'Không thể lưu sản phẩm.'}}finally{if(mounted)saving=false}
+  }
   let alternatives=$state<CatalogProduct[]>([]);
   $effect(()=>{const id=product.id,slug=product.slug??id;if(!live){alternatives=items.filter(p=>p.id!==id&&p.category===product.category).slice(0,3).map(p=>({...p,reason:'Cùng danh mục với '+product.name+'.'}));return}
    alternatives=[];const ctl=new AbortController();curatedSuggestions(slug,ctl.signal).then(r=>{if(!ctl.signal.aborted)alternatives=r}).catch(()=>{});return()=>ctl.abort()});
