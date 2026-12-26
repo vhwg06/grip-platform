@@ -1,12 +1,30 @@
 import type {ApiLine} from './api';
-import type {CartLine} from './domain';
+import type {CartLine,PackDetails} from './domain';
 import type {QuoteLineSnapshot} from './checkout-state';
 export interface HistoricalAllocation {line_id:string;quantity:number}
 
 export function packName(pack?:string|null):string{return typeof pack==='string'?pack.trim():'';}
 /** Keep the actual sellable unit count. A fixed pack label is not a multiplier. */
-export function packQuantityLabel(quantity:number,pack?:string|null):string{
- const label=packName(pack);return label?quantity+' bộ × '+label:'';
+export function packUnit(pack?:string|null,details?:PackDetails|null):string{
+ return packName(pack)?(typeof details?.selling_unit==='string'&&details.selling_unit.trim()?details.selling_unit.trim():'bộ'):'sản phẩm';
+}
+export function packQuantityLabel(quantity:number,pack?:string|null,details?:PackDetails|null):string{
+ const label=packName(pack);return label?quantity+' '+packUnit(pack,details)+' × '+label:'';
+}
+export function cartUnitsLabel(lines:readonly Pick<CartLine,'quantity'|'pack'|'packDetails'>[]):string{
+ const counts=new Map<string,number>();
+ for(const line of lines){const unit=packUnit(line.pack,line.packDetails);counts.set(unit,(counts.get(unit)||0)+line.quantity);}
+ // Stable readable order; mixed packs and individual products are never multiplied.
+ return [...counts.entries()].map(([u,n])=>n+' '+u).join(' · ');
+}
+export function packCompositionLabel(pack?:string|null,details?:PackDetails|null):string{
+ return packName(pack)&&details&&Number.isInteger(details.quantity)&&details.quantity>0&&details.selling_unit&&details.base_unit?
+   '1 '+details.selling_unit+' gồm '+details.quantity+' '+details.base_unit:'';
+}
+export function describePack(pack:string|null|undefined,details?:PackDetails|null):string{
+ if(pack===null||pack===undefined)return 'Không có dữ liệu quy cách trong báo giá cũ';
+ const label=packName(pack);if(!label)return 'Không có quy cách đóng gói';
+ const composition=packCompositionLabel(pack,details);return composition?label+' · '+composition:label;
 }
 /** A Pack dimension may already be included in the configuration label.
  * Display the unique pack once, separately alongside its quantity. */
@@ -24,7 +42,7 @@ export function historicalAllocationLabel(items:readonly ApiLine[],allocation:Hi
  const choice=configurationWithoutPack(line.variant_label?.trim()||(line.variant_id?'Biến thể: '+line.variant_id:''),line.pack);
  const sku=line.sku?.trim();
  const parts=[line.name,choice,sku?'SKU: '+sku:''];
- const packed=packQuantityLabel(allocation.quantity,line.pack);
+ const packed=packQuantityLabel(allocation.quantity,line.pack,line.pack_details);
  return parts.filter(Boolean).join(' · ')+(packed?' · '+packed:' × '+allocation.quantity);
 }
 
@@ -34,9 +52,15 @@ export function quotePurchaseLine(cart:CartLine,lines:readonly QuoteLineSnapshot
  const found=lines.filter(l=>l.product_id===cart.id&&(!cart.variantId||l.variant_id===cart.variantId));
  return found.length===1?found[0]:undefined;
 }
-export function purchasePacksMatchQuote(cart:readonly CartLine[],lines:readonly QuoteLineSnapshot[]):boolean{
+function packDetailsEqual(a:PackDetails|null,b:PackDetails|null|undefined):boolean{
+ if(a===null)return b===null;
+ return !!b&&typeof a.reference_id==='string'&&a.reference_id===b.reference_id&&a.name===b.name&&
+   a.selling_unit===b.selling_unit&&a.base_unit===b.base_unit&&Number.isInteger(a.quantity)&&a.quantity>0&&a.quantity===b.quantity;
+}
+export function purchasePacksMatchQuote(cart:readonly CartLine[],lines:readonly QuoteLineSnapshot[],requireDetails=false):boolean{
  return cart.length===lines.length&&cart.every(l=>{
    const q=quotePurchaseLine(l,lines);
-   return !!q&&q.quantity===l.quantity&&packName(q.pack)===packName(l.pack);
+   return !!q&&q.quantity===l.quantity&&packName(q.pack)===packName(l.pack)&&
+     (!requireDetails||l.packDetails!==undefined)&&(l.packDetails===undefined||packDetailsEqual(l.packDetails,q.pack_details));
  });
 }

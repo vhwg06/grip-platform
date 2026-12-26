@@ -48,6 +48,7 @@ def new_quote(c,items,extra=None):
     o=option(c);return request(c,"POST","/checkout/quote",{"items":items,"zone":"HCM","option_id":o["id"],"slot":o["slots"][0],**(extra or {})})
 def checkout(c,items,extra=None):
     q=new_quote(c,items,extra);body={"items":items,"quote_id":q["id"],"customer_name":"QA Synthetic","phone":"0900000000","delivery_address":"QA test address","payment_method":"cod"};key=str(uuid.uuid4())
+    if q["snapshot"].get("handoff") and q["snapshot"]["handoff"]["revalidation_required"]: body["handoff_revalidation_accepted"]=True
     created=request(c,"POST","/orders",body,201,{"Idempotency-Key":key});again=request(c,"POST","/orders",body,200,{"Idempotency-Key":key});assert again["id"]==created["id"]
     request(c,"POST","/orders",{**body,"phone":"0900001111"},409,{"Idempotency-Key":key})
     return created

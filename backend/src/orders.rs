@@ -6,7 +6,8 @@ use serde_json::{json,Value};
 use std::collections::BTreeMap;
 use uuid::Uuid;
 #[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct RequestLine{product_id:String,variant_id:String,quantity:i32}
-#[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct NewOrder{items:Vec<RequestLine>,quote_id:Uuid,customer_name:String,phone:String,#[serde(default)]delivery_address:String,payment_method:String,payment_attempt_id:Option<Uuid>,#[serde(default)]note:String}
+#[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct NewOrder{items:Vec<RequestLine>,quote_id:Uuid,customer_name:String,phone:String,#[serde(default)]delivery_address:String,payment_method:String,payment_attempt_id:Option<Uuid>,#[serde(default,skip_serializing_if="is_false")]handoff_revalidation_accepted:bool,#[serde(default)]note:String}
+fn is_false(v:&bool)->bool{!*v}
 #[derive(Deserialize)]pub struct NewReturn{line_id:Option<Uuid>,product_id:Option<String>,quantity:i32,reason:String}
 #[derive(Deserialize)]pub struct Change{pub status:String}
 fn query_order()->&'static str{"SELECT o.*,(o.status IN ('pending','confirmed') AND NOT EXISTS(SELECT 1 FROM order_fulfillments f WHERE f.order_id=o.id AND f.status NOT IN ('preparing','cancelled'))) AS can_cancel,
@@ -31,9 +32,13 @@ pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderM
  if row.7<quantity{return Err(conflict("Cấu hình không còn đủ số lượng."));}
  sqlx::query("UPDATE inventory SET qty=qty-$3 WHERE product_id=$1 AND variant_id=$2").bind(&product_id).bind(&variant_id).bind(quantity).execute(&mut *tx).await?;
  sqlx::query("UPDATE products SET revision=revision+1 WHERE id=$1").bind(&product_id).execute(&mut *tx).await?;sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=$1").bind(&product_id).execute(&mut *tx).await?;
- snapshots.push(Line{line_id:Uuid::new_v4(),product_id,variant_id,quantity,name:row.0,sku:row.1,variant_label:row.2,finish:row.3,size:row.4,pack:row.5,unit_price_vnd:row.6});
+ let pack_details=crate::business::pack_details(&mut tx,&product_id,&variant_id,&row.5).await?;
+ snapshots.push(Line{pack_details,line_id:Uuid::new_v4(),product_id,variant_id,quantity,name:row.0,sku:row.1,variant_label:row.2,finish:row.3,size:row.4,pack:row.5,unit_price_vnd:row.6});
  }
  let settlement=crate::commerce_quote::consume(&mut tx,&a,&s,b.quote_id,&snapshots).await?;
+ let revalidation=settlement.snapshot.pointer("/handoff/revalidation_required").and_then(Value::as_bool).unwrap_or(false);
+ if revalidation&&!b.handoff_revalidation_accepted{return Err(conflict("Cần xác nhận điều kiện hiện tại khác báo giá đã chấp nhận."))}
+ if b.handoff_revalidation_accepted&&settlement.snapshot["handoff"].is_null(){return Err(bad("Xác nhận thay đổi chỉ áp dụng cho báo giá doanh nghiệp."))}
  // Fulfillment method is authoritative from the consumed, revalidated quote.
  // A missing delivery address must roll back all reservations, including the
  // quote and inventory. Pickup never persists an invented delivery address.
@@ -42,7 +47,7 @@ pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderM
  if settlement.promotion.coupon_error.is_some(){return Err(conflict("Ưu đãi cần được xác nhận lại."))}
  let total=settlement.snapshot.get("total_vnd").and_then(Value::as_i64).filter(|v|*v>=0).ok_or_else(||conflict("Báo giá không hợp lệ."))?;
  let payment_attempt=if b.payment_method=="sandbox"{let attempt=b.payment_attempt_id.ok_or_else(||conflict("Thiếu xác nhận thanh toán."))?; crate::sandbox_payment::verify(&mut tx,s.owner,b.quote_id,attempt,total).await?;Some(attempt)}else{None};
- let mut checkout_snapshot=settlement.snapshot.clone();checkout_snapshot["payment"]=json!({"method":b.payment_method,"status":if payment_attempt.is_some(){"sandbox_authorized"}else{"cash_on_delivery"},"attempt_id":payment_attempt});
+ let mut checkout_snapshot=settlement.snapshot.clone();if revalidation{checkout_snapshot["handoff"]["revalidation_accepted"]=json!(true);}checkout_snapshot["payment"]=json!({"method":b.payment_method,"status":if payment_attempt.is_some(){"sandbox_authorized"}else{"cash_on_delivery"},"attempt_id":payment_attempt});
  let handoff=settlement.snapshot.pointer("/handoff/handoff_id").and_then(Value::as_str).and_then(|x|Uuid::parse_str(x).ok());
  let id=Uuid::new_v4();let code=format!("GR-{}",&id.simple().to_string()[..12].to_ascii_uppercase()); 
  sqlx::query("INSERT INTO orders(id,code,owner_id,idempotency_key,status,total_vnd,items,customer_name,phone,delivery_address,payment_method,note,request_body,checkout_snapshot) VALUES($1,$2,$3,$4,'pending',$5,$6,$7,$8,$9,$10,$11,$12,$13)")

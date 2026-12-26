@@ -19,7 +19,7 @@ fn shopper_projection(p:Product)->serde_json::Value{
 pub async fn product(State(a):State<App>,Path(id):Path<String>)->Result<Json<serde_json::Value>>{Ok(Json(shopper_projection(sqlx::query_as("SELECT * FROM catalog_projection WHERE (id=$1 OR slug=$1) AND status='published' ORDER BY (id=$1) DESC LIMIT 1").bind(id).fetch_one(&a.db).await?)))}
 pub async fn staff_products(State(a):State<App>)->Result<Json<Vec<Product>>>{Ok(Json(sqlx::query_as("SELECT * FROM catalog_projection ORDER BY name,id").fetch_all(&a.db).await?))}
 fn validate(p:&ProductInput)->Result<()>{
- if !valid_id(&p.id)||!p.slug.as_ref().is_none_or(|s|valid_id(s))||!text_in(&p.name,1,160)||!text_in(&p.category,1,120)||!text_in(&p.description,0,5000)||!(0..=1_000_000_000_000).contains(&p.price_vnd)||!(0..=1000000).contains(&p.stock)||!matches!(p.status.as_str(),"draft"|"published"|"archived")||p.variants.len()>64{return Err(bad("Dữ liệu sản phẩm không hợp lệ."))}
+ if !valid_id(&p.id)||!p.slug.as_ref().is_none_or(|s|valid_id(s))||!text_in(&p.name,0,160)||!text_in(&p.category,1,120)||!text_in(&p.description,0,5000)||!(0..=1_000_000_000_000).contains(&p.price_vnd)||!(0..=1000000).contains(&p.stock)||!matches!(p.status.as_str(),"draft"|"published"|"archived")||p.variants.len()>64{return Err(bad("Dữ liệu sản phẩm không hợp lệ."))}
  if let Some(u)=&p.image{if !(u.starts_with('/')&&!u.starts_with("//")&&!u.contains('\\'))||u.len()>512{return Err(bad("Ảnh phải là đường dẫn nội bộ."))}}
  let mut seen=HashSet::new();for v in &p.variants{if !valid_id(&v.id)||!seen.insert(&v.id)||!text_in(&v.label,1,120)||!(0..=1000000).contains(&v.stock)||v.sku.as_ref().is_some_and(|x|!text_in(x,1,120))||v.price_vnd.is_some_and(|x|!(0..=1_000_000_000_000).contains(&x)){return Err(bad("Biến thể không hợp lệ."));}}Ok(())
 }
@@ -60,6 +60,7 @@ async fn put_product(a:&App,p:ProductInput,create:bool)->std::result::Result<Jso
  .bind(&p.id).bind(&slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(&p.status).bind(&p.image).execute(&mut *tx).await?;
  }else{let (prev,previous_default,old_slug,version):(String,Option<String>,String,i64)=sqlx::query_as("SELECT status,default_variant_id,slug,revision FROM products WHERE id=$1 FOR UPDATE").bind(&p.id).fetch_optional(&mut *tx).await?.ok_or(Error(StatusCode::NOT_FOUND,"PRODUCT_MODEL_NOT_FOUND"))?;
  if p.status=="archived"&&prev=="draft"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE").into())}
+ if prev!="draft"&&!text_in(&p.name,1,160){return Err(bad("MISSING_NAME").into())}
  if prev=="archived" || !(prev==p.status||prev=="draft"&&p.status=="published"||prev=="published"&&p.status=="archived"){return Err(conflict("INVALID_PRODUCT_LIFECYCLE_TRANSITION").into());}
  if p.revision!=Some(version){return Err(conflict("STALE_PRODUCT_MODEL").into())}
  let slug=match p.slug.as_deref(){None=>old_slug.clone(),Some(raw) if raw==old_slug.as_str()=>old_slug.clone(),Some(raw)=>checked_slug(raw)?};
@@ -80,6 +81,10 @@ async fn put_product(a:&App,p:ProductInput,create:bool)->std::result::Result<Jso
  let readiness=crate::catalog_refs::readiness_in(&mut tx,&p.id).await?;
  if !readiness.ready{return Err(ProductWriteError::NotPublishable(readiness))}
  sqlx::query("UPDATE products SET status='published' WHERE id=$1").bind(&p.id).execute(&mut *tx).await?;
+ }else if p.status=="draft"{
+ // A Draft may lack a Default, but an assigned Default must remain sale-ready.
+ let invalid:bool=sqlx::query_scalar("SELECT p.default_variant_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM catalog_public_ready_variants v WHERE (v.product_id,v.variant_id)=(p.id,p.default_variant_id)) FROM products p WHERE p.id=$1").bind(&p.id).fetch_one(&mut *tx).await?;
+ if invalid{return Err(conflict("DEFAULT_VARIANT_NOT_SALE_READY").into())}
  }else if p.status=="published"{
  let readiness=crate::catalog_refs::readiness_in(&mut tx,&p.id).await?;
  if readiness.blockers.iter().any(|i| i.code=="MISSING_PRIMARY_MEDIA"){return Err(conflict("MISSING_PRIMARY_MEDIA").into())}
