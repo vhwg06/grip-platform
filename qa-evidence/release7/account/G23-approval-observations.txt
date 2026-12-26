@@ -1,0 +1,74 @@
+G23-review-published http://127.0.0.1:5193/#/engagement/reviews?product=moc Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Sản phẩm
+Đánh giá sản phẩm
+Ghế băng Mộc
+Ghế băng gỗ tự nhiên.
+1.0 / 5 · 1 đánh giá
+1 / 5 · QA R7 verified
+Khách hàng GRIP · 26/12/2026 · Đã mua hàng
+
+The finish on this synthetic purchase was not satisfactory.
+
+Đăng nhập để kiểm tra quyền đánh giá
+CONTROLS []
+CASE [1440, 'G23 low rating approved', 'PASS', '']
+G23-moderation-audit http://127.0.0.1:5193/#/admin/reviews Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Sản phẩm
+Kiểm duyệt đánh giá
+Về danh sách
+QA R7 verified
+
+moc · 1/5 · Đã đăng
+
+The finish on this synthetic purchase was not satisfactory.
+
+Đã xác minh đơn mua hàng.
+
+Mở sản phẩm
+Mở hồ sơ khách hàng
+Mở đơn hàng
+Ẩn đánh giá
+Lịch sử kiểm duyệt
+
+Phê duyệt
+
+Mã người kiểm duyệt: [synthetic-actor-A]
+
+Thời gian: 19:12:47 26 thg 12, 2026 (giờ Việt Nam)
+
+Chờ duyệt → Đã đăng
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Về danh sách', None], ['BUTTON', 'button', 'Ẩn đánh giá', None]]
+CASE [1440, 'G23 localized approval action', 'PASS', '']
+CASE [1440, 'ORD-ENG-004 not eligible pre-delivery', 'PASS', '']
+CASE [1440, 'G23 one active review no second UI submission', 'PASS', '']
+CASE [1440, 'ENG-REV-008 moderation pending hidden', 'PASS', '']
+CASE [1440, 'G23 moderator cannot edit review text', 'PASS', '']
+CASE [1440, 'G23 low rating approved', 'PASS', '']
+CASE [1440, 'G23 localized approval action', 'PASS', '']
+AUDIT_API [200, [{"acted_at": "2026-12-26T12:12:47.319343+00:00", "action": "approve", "actor_id": "[synthetic-actor-A]", "new_state": "published", "prior_state": "pending", "reason": null}]]
+CASE [1440, 'ENG-MOD-005 hidden excluded', 'PASS', '']
