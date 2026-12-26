@@ -1,0 +1,131 @@
+G25-pending-invite http://127.0.0.1:5193/#/account/membership Đến nội dung chính
+GRIP
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Doanh nghiệp của tôi
+QA Three Member Studio
+Chủ sở hữu
+Mở yêu cầu và báo giá
+Đổi tên doanh nghiệp
+Thành viên
+QA Other Customer
+Chủ sở hữu
+QA Customer
+Quản trị viên
+Đổi vai trò
+Xóa
+Chuyển quyền
+Lời mời đang chờ
+
+qa-third@example.test · member
+
+Email người nhận
+Vai trò
+Thành viên
+Quản trị viên
+Mời thành viên
+Người nhận xem lời mời sau khi đăng nhập; không gửi email tự động.
+Ngừng hoạt động doanh nghiệp
+Tạo hồ sơ doanh nghiệp
+
+Đã tạo lời mời trong ứng dụng.
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Đổi tên doanh nghiệp', None], ['BUTTON', 'submit', 'Đổi vai trò', None], ['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', 'Chuyển quyền', None], ['INPUT', 'email', '', 'Email người nhận'], ['SELECT', 'select-one', 'Thành viên\nQuản trị viên', 'Vai trò\nThành viên\nQuản trị viên'], ['BUTTON', 'submit', 'Mời thành viên', None], ['BUTTON', 'submit', 'Ngừng hoạt động doanh nghiệp', None], ['BUTTON', 'button', 'Tạo hồ sơ doanh nghiệp', None]]
+G25-reinvite-recipient http://127.0.0.1:5193/#/account/membership Đến nội dung chính
+GRIP
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Doanh nghiệp của tôi
+Lời mời dành cho bạn
+
+QA Three Member Studio
+Thành viên · Hết hạn 2/1/2027
+
+Chấp nhận
+Từ chối
+
+Chưa có hồ sơ doanh nghiệp.
+
+Tạo hồ sơ doanh nghiệp
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'button', 'Chấp nhận', None], ['BUTTON', 'button', 'Từ chối', None], ['BUTTON', 'button', 'Tạo hồ sơ doanh nghiệp', None]]
+OWN_ROLE [200, []]
+CASE [390, 'G25 rejection creates no new membership', 'PASS', '']
+G25-inactive-business-denial http://127.0.0.1:5193/#/business Đến nội dung chính
+GRIP
+← Tài khoản của tôi
+Giải pháp doanh nghiệp
+
+Chọn doanh nghiệp đang hoạt động để gửi hoặc theo dõi yêu cầu.
+
+Quản lý doanh nghiệp
+CONTROLS [['BUTTON', 'button', '', None]]
+CASE [390, 'G25 inactive cannot start new business', 'PASS', '']
+G25-order-after-inactive http://127.0.0.1:5193/#/orders/[synthetic-id] Đến nội dung chính
+GRIP
+← Đơn hàng của tôi
+CHI TIẾT ĐƠN HÀNG
+GR-622962D260A7
+
+Ngày đặt: 26 thg 12, 2026
+
+Trạng thái đơn hàng
+Chờ xác nhận
+
+Đang xác nhận trạng thái đơn hàng mới nhất; thao tác tạm khóa.
+
+Nhóm giao nhận
+
+Đang tải thông tin giao nhận…
+
+Đang tải lại thông tin…
+Tải xác nhận đơn hàng (.json)
+Không phải hóa đơn thuế hoặc chứng từ thanh toán.
+Sản phẩm đã mua
+Ghế băng Cella
+Gỗ tối
+Số lượng: 1 · 3.190.000 ₫/sp
+SKU: CELLA-DARK
+3.190.000 ₫
+Thông tin giao hàng
+
+QA Member Buyer
+
+17 QA Avenue
+
+0901234567
+
+Tóm tắt đơn hàng
+Giá sản phẩm
+3.190.000 ₫
+Ưu đãi sản phẩm
+−0 ₫
+Giao nhận
+80.000 ₫
+Doanh nghiệp khi đặt
+QA Three Member Studio
+Báo giá nguồn
+[synthetic-id]
+Tổng đơn hàng
+3.270.000 ₫
+Thanh toán
+Khi nhận hàng
+Hỗ trợ sau mua
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Đổi lịch giao nhận', None], ['BUTTON', 'button', 'Tải lại thông tin', None], ['BUTTON', 'button', 'Tải xác nhận đơn hàng (.json)', None]]
+CASE [390, 'G25 inactive business historical order remains identical', 'PASS', '']
+CASE [390, 'G25 immutable order after removed actor', 'PASS', 'Full identical canonical rendered order']
+CASE [390, 'G25 rejection creates no new membership', 'PASS', '']
+CASE [390, 'G25 inactive cannot start new business', 'PASS', '']
+CASE [390, 'G25 inactive business historical order remains identical', 'PASS', '']
