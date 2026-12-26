@@ -1,0 +1,324 @@
+{
+  "build": "c77dfa8019f375379ccb747024e72a135740a651",
+  "cases": [
+    {
+      "id": "AUTH-CUSTOMER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-OTHER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-STAFF",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "AUTH-SUPPORT",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "OPTIONS",
+      "srs": "C-I03/C-I04",
+      "result": "PASS",
+      "expected": "location-specific fees",
+      "actual": {
+        "delivery": 80000,
+        "pickup": 0
+      }
+    },
+    {
+      "id": "R8-PACK-PUBLIC",
+      "srs": "Catalog pack-vs-qty / ORD-SNP-001",
+      "result": "PASS",
+      "expected": "fixed Pack master before generation projects actual Pack label onto public selected variant",
+      "actual": {
+        "product_title": null,
+        "sku": "gr-e6759e27a65649eebec60329a7326b68",
+        "variant_label": "Oak",
+        "pack": "QA R8 Box",
+        "pack_pieces": 4,
+        "unit_price": 125000
+      }
+    },
+    {
+      "id": "R8-QUOTE-PACK",
+      "srs": "ORD-SNP-001 / C-I04 / Catalog §4",
+      "result": "PASS",
+      "expected": "authoritative accepted quote preserves exact catalog title/selection/Pack/SKU, purchase quantity two packs not eight pieces",
+      "actual": {
+        "quote_line": {
+          "name": "QA R8 Pack Bench",
+          "pack": "QA R8 Box",
+          "product_id": "qa-r8-packbench",
+          "quantity": 2,
+          "sku": "gr-e6759e27a65649eebec60329a7326b68",
+          "unit_price_vnd": 125000,
+          "variant_id": "e6759e27a65649eebec60329a7326b68",
+          "variant_label": "Oak"
+        },
+        "total": 330000,
+        "expected": 330000
+      }
+    },
+    {
+      "id": "R8-CART-PACK",
+      "srs": "Catalog §4 / SF06",
+      "result": "PASS",
+      "expected": "actual cart shows authoritative fixed Pack label and commercial total for two purchase units",
+      "actual": {
+        "pack_visible": true,
+        "expected_subtotal_visible": true,
+        "body_excerpt": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nQA R8 Pack Bench\nOak\n2 bộ × QA R8 Box\n250.000 ₫\nTạm tính\n250.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n250.000 ₫\nSản phẩm\nQA R8 Pack Bench\nOak\n2 bộ × QA R8 Box\nXóaLưu để mua sau\n−\n2\n+\n250.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+      }
+    },
+    {
+      "id": "R8-ORDER-PACK",
+      "srs": "ORD-SNP-001/003",
+      "result": "PASS",
+      "expected": "actual order+own history reflect full accepted quote including unchanged Pack/title/variant and quantity",
+      "actual": {
+        "order_total": 330000,
+        "line": {
+          "name": "QA R8 Pack Bench",
+          "pack": "QA R8 Box",
+          "product_id": "qa-r8-packbench",
+          "quantity": 2,
+          "sku": "gr-e6759e27a65649eebec60329a7326b68",
+          "unit_price_vnd": 125000,
+          "variant_id": "e6759e27a65649eebec60329a7326b68",
+          "variant_label": "Oak"
+        },
+        "same_accepted_lines": true,
+        "same_commercial": true
+      }
+    },
+    {
+      "id": "Order:AS-02",
+      "srs": "ORD-SNP-002",
+      "result": "PASS",
+      "expected": "current title and price changed through supported operator, historical purchase snapshot unchanged",
+      "actual": {
+        "public_http": 200,
+        "new_title_present": true,
+        "old_total": 330000,
+        "same_snapshot": true
+      }
+    },
+    {
+      "id": "Order:AS-03",
+      "srs": "ORD-SNP-002",
+      "result": "PASS",
+      "expected": "archived product no public detail, original historical typed purchase survives",
+      "actual": {
+        "public_http": 404,
+        "order_http": 200,
+        "same_snapshot": true
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/options?zone=HCM",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-packbench/dimensions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-packbench/fixed-values/99013549-b396-4239-94f9-acd6a3782320",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r8-packbench/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-packbench/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r8-packbench/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-packbench/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-packbench/gallery",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-packbench/gallery",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-packbench/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-packbench/typed-variants/e6759e27a65649eebec60329a7326b68",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-packbench",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products/qa-r8-packbench",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/orders/728d06e4-8667-4c25-a547-6a59453b5e48",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-packbench/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-packbench/typed-variants/e6759e27a65649eebec60329a7326b68",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-packbench",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products/qa-r8-packbench",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders/728d06e4-8667-4c25-a547-6a59453b5e48",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-packbench",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products/qa-r8-packbench",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/orders/728d06e4-8667-4c25-a547-6a59453b5e48",
+      "status": 200
+    }
+  ]
+}
