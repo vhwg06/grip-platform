@@ -1,0 +1,144 @@
+{
+  "build": "e2a9f57625d0dd3e3de080b2c1dfab11b8b5e057",
+  "cases": [
+    {
+      "id": "AUTH-CUSTOMER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-OTHER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-STAFF",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "AUTH-SUPPORT",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "OPTIONS",
+      "srs": "C-I03/C-I04",
+      "result": "PASS",
+      "expected": "location-specific fees",
+      "actual": {
+        "delivery": 80000,
+        "pickup": 0
+      }
+    },
+    {
+      "id": "SRS-GAP-ORDER-AS05",
+      "srs": "Order AS-05 / ORD-PUB-ACC-003",
+      "result": "PASS",
+      "expected": "Each independently purchased actual order appears only in owner ordinary history",
+      "actual": {
+        "customer_count": 1,
+        "other_count": 1,
+        "distinct_owned_orders": true,
+        "own_history_separated": true
+      }
+    },
+    {
+      "id": "SRS-GAP-PRO-I07",
+      "srs": "PRO-I07",
+      "result": "PASS",
+      "expected": "Disabling coupon rejects a new purchase while prior discount and entire accepted price snapshot remain immutable",
+      "actual": {
+        "new_quote_status": 409,
+        "purchase_total_before": 2951000,
+        "purchase_total_after": 2951000,
+        "same_snapshot": true
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/options?zone=HCM",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/22a9e2b0-0378-44d9-a081-e308bbe89086/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    }
+  ]
+}
