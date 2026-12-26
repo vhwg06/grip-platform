@@ -1,0 +1,147 @@
+CASE [390, 'R8 published pack actual PDP', 'PASS', '']
+CASE [390, 'G04 independent public selection full offered 8 packs before-quote', 'PASS', '']
+CASE [390, 'R8 quote picker includes published typed pack product', 'PASS', '']
+CASE [390, 'R8 accepted quote captures explicit pack', 'FAIL', '']
+CASE [390, 'G04 independent public selection full offered 8 packs accepted', 'PASS', '']
+CASE [390, 'R8 quote handoff exact pack quantity', 'FAIL', '']
+CASE [390, 'R8 accepted quote original price immutable', 'FAIL', '']
+CASE [390, 'R8 cart current pack price', 'FAIL', '']
+HARNESS pack fixture or workflow Locator.click: Timeout 12000ms exceeded.
+pack-cart-current-price http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+2
+Xem đơn
+Người mua & giao hàng
+Mua cho: QA R8 Pack Studio· Từ báo giá: [synthetic-id]
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Tóm tắt đơn hàng
+2 sản phẩm
+Tạm tính
+300.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+300.000 ₫
+Sản phẩm
+QA Quote Pack Product
+Red QA Quote
+Xóa
+−
+2
++
+Đơn giá đã cập nhật: 150.000 ₫
+300.000 ₫
+
+2 sản phẩm trong giỏ hàng
+
+Mã khuyến mãi
+Tiếp tục đặt hàng
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', '−', None], ['BUTTON', 'submit', '+', None], ['INPUT', 'text', '', ''], ['BUTTON', 'submit', '', None], ['BUTTON', 'button', 'Tiếp tục đặt hàng', None]]
+CASE [390, 'R8 cart current pack price', 'FAIL', '']
+pack-checkout-filled http://127.0.0.1:5193/#/checkout Đến nội dung chính
+GRIP
+2
+Người mua & giao hàng
+Thanh toán
+Mua cho: QA R8 Pack Studio· Từ báo giá: [synthetic-id]
+Thông tin người mua & giao hàng
+
+Điền thông tin liên hệ và địa chỉ giao hàng.
+
+Tóm tắt đơn hàng
+2 sản phẩm
+Tạm tính
+300.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+300.000 ₫
+Thông tin người mua
+Họ tên
+Email (không bắt buộc)
+Số điện thoại
+Giao/nhận hàng
+
+Mua cho: QA R8 Pack Studio
+Từ báo giá: [synthetic-id]
+
+Khu vực nhận hàng
+Chọn khu vực
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Hình thức nhận hàng
+Chọn dịch vụ
+Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫
+Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫
+Lịch khả dụng
+Chọn ngày
+2026-12-28
+2026-12-29
+2026-12-30
+2026-12-31
+2027-01-01
+2027-01-02
+2027-01-03
+2027-01-04
+Người nhận (nếu khác người mua)
+Địa chỉ giao hàng
+Ghi chú (không bắt buộc)
+Tiếp tục thanh toán
+CONTROLS [['BUTTON', 'button', '', None], ['INPUT', 'text', '', 'Họ tên'], ['INPUT', 'email', '', 'Email (không bắt buộc)'], ['INPUT', 'tel', '', 'Số điện thoại'], ['SELECT', 'select-one', 'Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khá', 'Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh t'], ['SELECT', 'select-one', 'Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 8', 'Hình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Ch'], ['SELECT', 'select-one', 'Chọn ngày\n2026-12-28\n2026-12-29\n2026-12-30\n2026-12', 'Lịch khả dụng\nChọn ngày\n2026-12-28\n2026-12-29\n2026-12-30\n202'], ['INPUT', 'text', '', 'Người nhận (nếu khác người mua)'], ['INPUT', 'text', '', 'Địa chỉ giao hàng'], ['TEXTAREA', 'textarea', '', 'Ghi chú (không bắt buộc)'], ['BUTTON', 'submit', 'Tiếp tục thanh toán', None]]
+pack-payment-ui http://127.0.0.1:5193/#/checkout Đến nội dung chính
+GRIP
+2
+Người mua & giao hàng
+Thanh toán
+Mua cho: QA R8 Pack Studio· Từ báo giá: [synthetic-id]
+Thông tin người mua & giao hàng
+
+Điền thông tin liên hệ và địa chỉ giao hàng.
+
+Tóm tắt đơn hàng
+2 sản phẩm
+Tạm tính
+300.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+300.000 ₫
+Thông tin người mua
+Họ tên
+Email (không bắt buộc)
+Số điện thoại
+Giao/nhận hàng
+
+Mua cho: QA R8 Pack Studio
+Từ báo giá: [synthetic-id]
+
+Khu vực nhận hàng
+Chọn khu vực
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Hình thức nhận hàng
+Chọn dịch vụ
+Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫
+Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫
+Lịch khả dụng
+Chọn ngày
+2026-12-28
+2026-12-29
+2026-12-30
+2026-12-31
+2027-01-01
+2027-01-02
+2027-01-03
+2027-01-04
+Người nhận (nếu khác người mua)
+Địa chỉ giao hàng
+Ghi chú (không bắt buộc)
+Tiếp tục thanh toán
+
+Quy cách hoặc số lượng bán đã thay đổi. Vui lòng về giỏ hàng và chọn lại sản phẩm.
+CONTROLS [['BUTTON', 'button', '', None], ['INPUT', 'text', '', 'Họ tên'], ['INPUT', 'email', '', 'Email (không bắt buộc)'], ['INPUT', 'tel', '', 'Số điện thoại'], ['SELECT', 'select-one', 'Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khá', 'Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh t'], ['SELECT', 'select-one', 'Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 8', 'Hình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Ch'], ['SELECT', 'select-one', 'Chọn ngày\n2026-12-28\n2026-12-29\n2026-12-30\n2026-12', 'Lịch khả dụng\nChọn ngày\n2026-12-28\n2026-12-29\n2026-12-30\n202'], ['INPUT', 'text', '', 'Người nhận (nếu khác người mua)'], ['INPUT', 'text', '', 'Địa chỉ giao hàng'], ['TEXTAREA', 'textarea', '', 'Ghi chú (không bắt buộc)'], ['BUTTON', 'submit', 'Tiếp tục thanh toán', None]]
