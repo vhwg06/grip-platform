@@ -1,0 +1,70 @@
+{
+  "fixed_values": [],
+  "typed_dimensions": [
+    {
+      "definition_id": "f2518fe0-55c1-425f-be2f-bfbcec4c5d85",
+      "code": "qa_r8_finish",
+      "label": "QA R8 Finish",
+      "role": "finish",
+      "active": true,
+      "kind": "enum",
+      "values": [
+        {
+          "value": "ea9b3ca3-1860-4bd6-81f5-b505001dee1d",
+          "label": "Red",
+          "key": "e:red",
+          "active": true
+        }
+      ]
+    },
+    {
+      "definition_id": "3573498c-ab03-4d4c-b655-999a411a6e0d",
+      "code": "qa_r8_packopt",
+      "label": "QA R8 Pack Option",
+      "role": "pack",
+      "active": true,
+      "kind": "enum",
+      "values": [
+        {
+          "value": "e4fc489d-7a2d-4f3b-9c0a-14685651ad13",
+          "label": "Bộ 4 QA Dimension",
+          "key": "e:qa_r8_4",
+          "active": true
+        }
+      ]
+    }
+  ],
+  "model": {
+    "id": "qa-r8-dimension",
+    "slug": "qa-r8-dimension",
+    "name": "QA R8 Dimension",
+    "description": "Sản phẩm tổng hợp QA",
+    "category": "Ghế băng",
+    "default_variant_id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+    "image": "/assets/storefront/21a9cbcb40e42432.webp",
+    "price_vnd": 120000,
+    "variant_count": 1,
+    "merchandising": null
+  },
+  "variants": [
+    {
+      "id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+      "sku": "qa-r8-dim-red",
+      "label": "Red · Bộ 4 QA Dimension",
+      "price_vnd": 120000,
+      "finish": "Red",
+      "size": "",
+      "pack": "Bộ 4 QA Dimension",
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "typed_selection": {
+        "3573498c-ab03-4d4c-b655-999a411a6e0d": "e4fc489d-7a2d-4f3b-9c0a-14685651ad13",
+        "f2518fe0-55c1-425f-be2f-bfbcec4c5d85": "ea9b3ca3-1860-4bd6-81f5-b505001dee1d"
+      },
+      "technical": []
+    }
+  ],
+  "dimensions": [],
+  "gallery": [],
+  "information": [],
+  "related": []
+}
