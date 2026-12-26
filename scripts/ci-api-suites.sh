@@ -7,7 +7,7 @@ if [ "${GITHUB_ACTIONS:-}" != true ] || [ "${GRIP_CI_DISPOSABLE:-}" != yes ] ||
  echo 'Refusing to reset anything outside dedicated Actions test services.' >&2; exit 2
 fi
 export GRIP_TEST_API=http://127.0.0.1:18080/api/v1 GRIP_TEST_EMAIL=integration@example.test GRIP_PROVISION_BIN="$PWD/target/debug/grip-provision"
-suites=(acceptance.py pickup_address_acceptance.py checkout_repair5.py catalog_readiness_live.py catalog_model_semantics_live.py catalog_residual_acceptance.py business_drafts_acceptance.py business_pack_acceptance.py staff_principals_acceptance.py accountbiz-e2e.py catalog_public_acceptance.py catalog_dimensions_acceptance.py catalog_refs_live.py commerce_extra_acceptance.py content_acceptance.py promotions_live.py sandbox_payment_acceptance.py)
+suites=(acceptance.py pickup_address_acceptance.py checkout_repair5.py catalog_readiness_live.py catalog_model_semantics_live.py catalog_residual_acceptance.py catalog_pack_drift_acceptance.py business_drafts_acceptance.py business_pack_acceptance.py staff_principals_acceptance.py accountbiz-e2e.py catalog_public_acceptance.py catalog_dimensions_acceptance.py catalog_refs_live.py commerce_extra_acceptance.py content_acceptance.py promotions_live.py sandbox_payment_acceptance.py)
 one() (
  set -euo pipefail
  suite="$1"; tender="$2"

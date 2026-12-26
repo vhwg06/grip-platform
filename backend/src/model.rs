@@ -3,7 +3,7 @@ use serde::{Serialize,Deserialize};
 use sqlx::{FromRow,types::Json};
 use uuid::Uuid;
 #[derive(Clone,Debug,Serialize,Deserialize)]
-pub struct Variant { pub id:String,pub label:String,pub stock:i32,#[serde(default)] pub sku:Option<String>,#[serde(default)] pub finish:String,#[serde(default)] pub size:String,#[serde(default)] pub pack:String,#[serde(default)] pub price_vnd:Option<i64> }
+pub struct Variant { pub id:String,pub label:String,pub stock:i32,#[serde(default)] pub sku:Option<String>,#[serde(default)] pub finish:String,#[serde(default)] pub size:String,#[serde(default)] pub pack:String,#[serde(default)] pub pack_details:Option<serde_json::Value>,#[serde(default)] pub price_vnd:Option<i64> }
 #[derive(Clone,Debug,Serialize,Deserialize,FromRow)]
 pub struct Product {pub revision:i64,pub default_variant_id:Option<String>,pub id:String,pub slug:String,pub name:String,pub category:String,pub description:String,pub price_vnd:i64,pub stock:i32,pub status:String,pub image:Option<String>,pub variants:Json<Vec<Variant>>}
 #[derive(Deserialize)]

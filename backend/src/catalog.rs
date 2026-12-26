@@ -6,7 +6,7 @@ use std::collections::HashSet;
 use unicode_normalization::UnicodeNormalization;
 #[derive(Deserialize,Default)] pub struct Filter{q:Option<String>,category:Option<String>}
 pub async fn products(State(a):State<App>,Query(f):Query<Filter>)->Result<Json<Vec<serde_json::Value>>>{
- let mut r=a.cache.clone();let n:Option<u64>=r.get("grip:catalog:generation").await.unwrap_or(None);let key=format!("grip:catalog:all:{}",n.unwrap_or(0));
+ let mut r=a.cache.clone();let n:Option<u64>=r.get("grip:catalog:generation").await.unwrap_or(None);let key=format!("grip:catalog:all:pack-v2:{}",n.unwrap_or(0));
  let cached:Option<String>=r.get(&key).await.unwrap_or(None);
  let mut items=if let Some(v)=cached.and_then(|s|serde_json::from_str::<Vec<Product>>(&s).ok()){v}else{
  let v=sqlx::query_as::<_,Product>("SELECT * FROM catalog_projection WHERE status='published' ORDER BY CASE id WHEN 'moc' THEN 0 WHEN 'noma' THEN 1 WHEN 'cella' THEN 2 ELSE 3 END, id").fetch_all(&a.db).await?;
