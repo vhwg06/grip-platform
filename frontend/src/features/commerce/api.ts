@@ -9,7 +9,7 @@ export interface ApiOrder {
 }
 export interface ApiReturn {id:string;order_id:string;line_id?:string;product_id?:string;quantity?:number;reason:string;status:string;created_at:string}
 export type LookupOrder=Pick<ApiOrder,'code'|'status'|'created_at'|'total_vnd'> & {items:Pick<ApiLine,'name'|'quantity'|'variant_label'>[];fulfillment_groups?:Pick<FulfillmentGroup,'label'|'method'|'slot'|'status'>[]};
-export interface FulfillmentGroup{id:string;service_id:string;label:string;method:string;slot:string;status:string;version:number;allocations:{line_id:string;quantity:number}[];events:{event:string;slot:string;created_at:string}[];reschedule_slots:string[]}
+export interface FulfillmentGroup{id:string;service_id:string;label:string;method:string;slot:string;status:string;version:number;allocations:{line_id:string;quantity:number}[];events:{event:string;slot:string;created_at:string}[];reschedule_slots:string[];reschedule_blocked_reason?:string|null}
 export interface FulfillmentView{groups:FulfillmentGroup[];history:{status:string;created_at:string}[]}
 export interface ApiCase{id:string;order_id:string;line_id:string;quantity:number;intent:string;description:string;status:string;next_step?:string;created_at:string}
 export type TenderMethod='cod'|'sandbox';
@@ -58,7 +58,7 @@ export function makeOrderApi(baseUrl:string,fetcher:typeof fetch=fetch):OrderSer
     options:zone=>request('/checkout/options?zone='+encodeURIComponent(zone)),
     businesses:()=>request('/membership/businesses'),addresses:()=>request('/me/addresses'),
     price:(lines,coupon)=>request('/promotions/quote','POST',{items:items(lines),coupon_code:coupon||null}),
-    quote:(lines,f,coupon,source)=>request('/checkout/quote','POST',{items:items(lines),...f,alternate_collector:f.alternate_collector.trim()||null,coupon_code:coupon||null,business_id:source?.businessId||null,handoff_id:source?.handoffId||null}),
+    quote:(lines,f,coupon,source)=>request('/checkout/quote','POST',{items:items(lines),zone:f.zone,option_id:f.option_id,slot:f.slot,assembly_lines:f.assembly_lines,assembly_consent:f.assembly_consent,alternate_collector:f.alternate_collector.trim()||null,coupon_code:coupon||null,business_id:source?.businessId||null,handoff_id:source?.handoffId||null}),
     list:()=>request('/orders'),
     detail:(id)=>request('/orders/'+encodeURIComponent(id)),
     place:async(lines,fields,quoteId,method='cod',attemptId)=>{

@@ -11,7 +11,7 @@
 <article class="content-reading">
  <nav class="crumb" aria-label="Đường dẫn"><a href="#/content">Ý tưởng</a><span aria-hidden="true"> / </span>{kinds[doc.kind]}</nav>
  {#if preview}<p class="mode">Bản xem trước riêng tư · Chưa thay đổi trang công khai</p>{/if}
- <p class="eyebrow">{kinds[doc.kind]}</p><h1>{doc.title}</h1><p class="intro">{doc.summary}</p>
+ <p class="eyebrow">{kinds[doc.kind]}</p><h1 data-grip-title={preview?undefined:doc.seo_title||undefined}>{doc.title}</h1><p class="intro">{doc.summary}</p>
  {#if doc.tags.length}<div class="tags">{#each doc.tags as tag}<a href={'#/content?tag='+encodeURIComponent(tag)}>{tag}</a>{/each}</div>{/if}
  <div class="story">
  {#each doc.blocks as b}

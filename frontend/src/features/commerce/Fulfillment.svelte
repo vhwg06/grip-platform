@@ -21,6 +21,7 @@
    <article class="panel stack"><div><small>Nhóm {i+1} · {g.method==='pickup'?'Nhận tại điểm':'Giao hàng'}</small><h3>{g.label}</h3><strong>{names[g.status]||g.status}</strong><p>Lịch hiện tại: {g.slot}</p></div>
     <ul>{#each g.allocations as a}<li>{order.items.find(l=>l.line_id===a.line_id)?.name||'Sản phẩm đã mua'} × {a.quantity}</li>{/each}</ul>
     <details><summary>Lịch sử nhóm</summary><ol>{#each g.events as ev}<li>{dateText(ev.created_at)} · {names[ev.event]||ev.event}{ev.slot?' · '+ev.slot:''}</li>{/each}</ol></details>
+    {#if g.reschedule_blocked_reason==='ASSEMBLY_REPLAN_REQUIRED'}<p class="muted">Nhóm có lịch lắp đặt đã xác nhận. Liên hệ hỗ trợ để lập lại cả hai lịch.</p>{/if}
     {#if g.reschedule_slots.length&&!refreshRequired}
       {#if groupId===g.id}<form class="stack" onsubmit={(e)=>{e.preventDefault();reschedule(g)}}><label class="field">Lịch mới<select required bind:value={slot}><option value="">Chọn ngày</option>{#each g.reschedule_slots as day}<option value={day}>{day}</option>{/each}</select></label><small>Lịch hiện tại được giữ cho tới khi xác nhận thành công.</small><div class="actions"><Button type="submit" disabled={busy||!slot}>Xác nhận đổi lịch</Button><Button variant="secondary" disabled={busy} onclick={()=>{groupId='';slot=''}}>Giữ lịch cũ</Button></div></form>
       {:else}<Button variant="secondary" disabled={busy} onclick={()=>{groupId=g.id;slot='';notice=''}}>Đổi lịch giao nhận</Button>{/if}

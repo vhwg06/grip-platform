@@ -1,14 +1,17 @@
 import {get,writable} from 'svelte/store';
 import {cartLines,replaceCart} from './cart';
+import {draft} from './order-view';
 import type {TenderMethod,TenderAttempt} from './api';
 import type {ProductSelection} from './domain';
 export type BusinessSource={businessId:string;businessName?:string;handoffId?:string;quotationRef?:string};
-export interface FulfillmentInput {zone:string;option_id:string;slot:string;assembly:boolean;assembly_consent:boolean;alternate_collector:string}
-export interface DeliveryOption {id:string;label:string;method:'delivery'|'pickup';zone:string;fee_vnd:number;assembly_vnd:number|null;slots:string[]}
+export interface AssemblySelection {product_id:string;variant_id:string;quantity:number}
+export interface AssemblySnapshot extends AssemblySelection {sku:string;name:string;variant_label:string;unit_fee_vnd:number;total_vnd:number}
+export interface FulfillmentInput {zone:string;option_id:string;method:''|'delivery'|'pickup';slot:string;assembly_lines:AssemblySelection[];assembly_consent:boolean;alternate_collector:string}
+export interface DeliveryOption {id:string;label:string;method:'delivery'|'pickup';zone:string;fee_vnd:number;assembly_vnd:number|null;venue:string|null;assembly_eligible_variants:{product_id:string;variant_id:string}[];slots:string[]}
 export interface Pricing {regular_merchandise_vnd:number;automatic_discount_vnd:number;coupon_discount_vnd:number;shipping_vnd:number;shipping_discount_vnd:number;total_vnd:number;coupon_error?:string|null;coupon?:{name:string;code:string}|null;lines?:{product_id:string;variant_id?:string;quantity:number;base_unit_vnd:number;effective_unit_vnd:number;automatic_vnd?:number;coupon_vnd?:number;automatic?:{name:string}|null}[]}
-export interface QuoteSnapshot {total_vnd:number;lines:unknown[];commercial:Pricing;fulfillment:{id:string;zone:string;label:string;method:string;fee_vnd:number;slot:string;alternate_collector?:string};assembly_vnd:number;assembly_consent:boolean;business?:{business_name?:string}|null;handoff?:{quotation_ref?:string;revalidation_required?:boolean}|null}
+export interface QuoteSnapshot {total_vnd:number;lines:unknown[];commercial:Pricing;fulfillment:{id:string;zone:string;label:string;method:string;fee_vnd:number;slot:string;venue?:string|null;alternate_collector?:string|null};assembly_vnd:number;assembly_lines?:AssemblySnapshot[];assembly_service?:{schedule_mode:string;slot:string}|null;assembly_consent:boolean;business?:{business_name?:string}|null;handoff?:{quotation_ref?:string;revalidation_required?:boolean}|null}
 export interface Accepted {id:string;expires_at:string;snapshot:QuoteSnapshot}
-export const emptySelection=():FulfillmentInput=>({zone:'',option_id:'',slot:'',assembly:false,assembly_consent:false,alternate_collector:''});
+export const emptySelection=():FulfillmentInput=>({zone:'',option_id:'',method:'',slot:'',assembly_lines:[],assembly_consent:false,alternate_collector:''});
 export const fulfillment=writable(emptySelection());
 export const purchaseContext=writable<BusinessSource|null>(null);
 export const couponCode=writable('');
@@ -19,6 +22,9 @@ export const tenderAttempt=writable<TenderAttempt|null>(null);
 acceptedQuote.subscribe(()=>tenderAttempt.set(null));
 tender.subscribe(()=>tenderAttempt.set(null));
 for(const dep of [cartLines,fulfillment,purchaseContext,couponCode])dep.subscribe(()=>acceptedQuote.set(null));
+for(const dep of [cartLines,couponCode])dep.subscribe(()=>promoSnapshot.set(null));
+let addressKey=get(draft).delivery_address;
+draft.subscribe(d=>{if(d.delivery_address!==addressKey){addressKey=d.delivery_address;acceptedQuote.set(null);}});
 export function purchaseHandoff(ctx:BusinessSource,lines:ProductSelection[],replaceConfirmed=false){
  if(!ctx.handoffId||!ctx.businessId||!lines.length)throw Error('Chưa có báo giá được chấp nhận.');
  if(get(cartLines).length&&!replaceConfirmed)throw Error('Cần xác nhận thay giỏ hàng hiện tại bằng sản phẩm trong báo giá.');

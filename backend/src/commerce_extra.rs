@@ -39,11 +39,14 @@ async fn take_slot(tx:&mut Tx<'_>,service:&str,slot:NaiveDate)->Result<()>{
  if n!=1{return Err(conflict("Lịch đã đầy."))}Ok(())
 }
 async fn events(tx:&mut Tx<'_>,gid:Uuid)->Result<Vec<Value>>{Ok(sqlx::query_scalar("SELECT jsonb_build_object('event',event,'slot',slot,'created_at',created_at) FROM fulfillment_events WHERE group_id=$1 ORDER BY id").bind(gid).fetch_all(&mut **tx).await?)}
+async fn assembly_affected(tx:&mut Tx<'_>,oid:Uuid,gid:Uuid)->Result<bool>{
+ Ok(sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM orders o JOIN order_fulfillments f ON f.order_id=o.id CROSS JOIN LATERAL jsonb_array_elements(o.items) item CROSS JOIN LATERAL jsonb_array_elements(coalesce(o.checkout_snapshot->'assembly_lines','[]'::jsonb)) a CROSS JOIN LATERAL jsonb_array_elements(f.allocations) alloc WHERE o.id=$1 AND f.id=$2 AND item->>'line_id'=alloc->>'line_id' AND item->>'product_id'=a->>'product_id' AND item->>'variant_id'=a->>'variant_id')").bind(oid).bind(gid).fetch_one(&mut **tx).await?)
+}
 async fn describe(a:&App,oid:Uuid,owner:Option<Uuid>)->Result<Value>{
  let mut tx=a.db.begin().await?;let parent=access(&mut tx,oid,owner).await?;
  let gs=sqlx::query_as::<_,Group>(&format!("{GROUP} WHERE f.order_id=$1 ORDER BY f.created_at,f.id")).bind(oid).fetch_all(&mut *tx).await?;let mut out=vec![];
- for g in gs{let mut available=if g.status=="preparing"&&matches!(parent.as_str(),"pending"|"confirmed"){slots(&mut tx,&g.service_id).await?}else{vec![]};available.retain(|d|*d!=g.slot);
- let mut v=json!(&g);v["reschedule_slots"]=json!(available);v["events"]=json!(events(&mut tx,g.id).await?);out.push(v);}
+ for g in gs{let affected=assembly_affected(&mut tx,oid,g.id).await?;let mut available=if !affected&&g.status=="preparing"&&matches!(parent.as_str(),"pending"|"confirmed"){slots(&mut tx,&g.service_id).await?}else{vec![]};available.retain(|d|*d!=g.slot);
+ let mut v=json!(&g);v["reschedule_slots"]=json!(available);v["reschedule_blocked_reason"]=if affected{json!("ASSEMBLY_REPLAN_REQUIRED")}else{Value::Null};v["events"]=json!(events(&mut tx,g.id).await?);out.push(v);}
  let history:Vec<Value>=sqlx::query_scalar("SELECT jsonb_build_object('status',status,'created_at',created_at) FROM order_events WHERE order_id=$1 ORDER BY id").bind(oid).fetch_all(&mut *tx).await?;
  tx.commit().await?;Ok(json!({"groups":out,"history":history}))
 }
@@ -55,6 +58,7 @@ async fn reschedule_guarded(a:App,oid:Uuid,gid:Uuid,b:Schedule,owner:Option<Uuid
  let mut tx=a.db.begin().await?;let parent=access(&mut tx,oid,owner).await?;
  let g=sqlx::query_as::<_,Group>(&format!("{GROUP} WHERE f.id=$1 AND f.order_id=$2 FOR UPDATE OF f")).bind(gid).bind(oid).fetch_one(&mut *tx).await?;
  if g.version!=b.version||g.status!="preparing"||!matches!(parent.as_str(),"pending"|"confirmed")||b.slot==g.slot{return Err(conflict("Lịch giao nhận đã thay đổi hoặc không còn có thể đổi lịch."))}
+ if assembly_affected(&mut tx,oid,gid).await?{return Err(conflict("Nhóm này có lịch lắp đặt đã chấp nhận. Cần xác nhận lại lịch dịch vụ trước khi đổi ngày."))}
  take_slot(&mut tx,&g.service_id,b.slot).await?;sqlx::query("UPDATE fulfillment_slot_usage SET used=GREATEST(used-1,0) WHERE service_id=$1 AND slot=$2").bind(&g.service_id).bind(g.slot).execute(&mut *tx).await?;
  sqlx::query("UPDATE order_fulfillments SET slot=$2,version=version+1 WHERE id=$1").bind(gid).bind(b.slot).execute(&mut *tx).await?;
  sqlx::query("INSERT INTO fulfillment_events(group_id,event,slot) VALUES($1,'rescheduled',$2)").bind(gid).bind(b.slot).execute(&mut *tx).await?;
@@ -64,6 +68,7 @@ async fn split(State(a):State<App>,Path((oid,gid)):Path<(Uuid,Uuid)>,Json(b):Jso
  let mut tx=a.db.begin().await?;let p=access(&mut tx,oid,None).await?;
  let g=sqlx::query_as::<_,Group>(&format!("{GROUP} WHERE f.id=$1 AND f.order_id=$2 FOR UPDATE OF f")).bind(gid).bind(oid).fetch_one(&mut *tx).await?;
  if b.version!=g.version||!matches!(p.as_str(),"pending"|"confirmed")||g.status!="preparing"||b.items.is_empty(){return Err(conflict("Không thể tách nhóm ở trạng thái hiện tại."))}
+ if assembly_affected(&mut tx,oid,gid).await?{return Err(conflict("Nhóm này có lịch lắp đặt đã chấp nhận. Cần lập lại dịch vụ trước khi tách nhóm."))}
  let mut remain:BTreeMap<Uuid,i32>=g.allocations.iter().map(|x|(x.line_id,x.quantity)).collect();
  let mut seen=std::collections::BTreeSet::new();for l in &b.items{if l.quantity<=0||!seen.insert(l.line_id){return Err(bad("Số lượng tách không hợp lệ."))}let q=remain.get_mut(&l.line_id).ok_or_else(||bad("Dòng không thuộc nhóm."))?;if *q<l.quantity{return Err(bad("Số lượng vượt phân bổ."))}*q-=l.quantity;}
  let keep:Vec<Alloc>=remain.into_iter().filter(|(_,v)|*v>0).map(|(line_id,quantity)|Alloc{line_id,quantity}).collect();if keep.is_empty(){return Err(bad("Phải giữ ít nhất một sản phẩm trong nhóm gốc."))}

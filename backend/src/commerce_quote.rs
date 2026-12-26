@@ -13,14 +13,15 @@ use crate::{common::*,model::Line,promotions::{self,PricedLine,Quote}};
 #[derive(Deserialize,Serialize,Clone)]pub struct QuoteIn{
  pub items:Vec<Item>, pub zone:String,pub option_id:String,pub slot:NaiveDate,
  #[serde(default)] pub assembly:bool,#[serde(default)] pub assembly_consent:bool,
+ #[serde(default)] pub assembly_lines:Vec<Item>,
  pub alternate_collector:Option<String>,pub coupon_code:Option<String>,pub business_id:Option<Uuid>,pub handoff_id:Option<Uuid>,
 }
-#[derive(Serialize,FromRow,Clone)]struct Service{id:String,zone:String,label:String,method:String,fee_vnd:i64,capacity:i32,min_days:i32,max_days:i32,assembly_vnd:Option<i64>}
+#[derive(Serialize,FromRow,Clone)]struct Service{id:String,zone:String,label:String,method:String,fee_vnd:i64,capacity:i32,min_days:i32,max_days:i32,assembly_vnd:Option<i64>,venue:Option<String>}
 #[derive(Deserialize)]struct Area{zone:String}
 #[derive(FromRow)]struct Resolved{product_id:String,variant_id:String,sku:String,name:String,label:String,finish:String,size_label:String,pack:String,price_vnd:i64,qty:i32}
 pub struct Settlement{pub snapshot:Value,pub promotion:Quote}
 type Tx<'a> = Transaction<'a,Postgres>;
-fn service_sql()->&'static str{"SELECT id,zone,label,method,fee_vnd,capacity,min_days,max_days,assembly_vnd FROM fulfillment_services"}
+fn service_sql()->&'static str{"SELECT id,zone,label,method,fee_vnd,capacity,min_days,max_days,assembly_vnd,venue FROM fulfillment_services"}
 fn dates(s:&Service)->impl Iterator<Item=NaiveDate>{
  let today=Utc::now().date_naive();
  (s.min_days..=s.max_days.min(45)).map(move |d|today+Duration::days(d as i64))
@@ -28,9 +29,10 @@ fn dates(s:&Service)->impl Iterator<Item=NaiveDate>{
 async fn options(State(a):State<App>,Query(q):Query<Area>)->Result<Json<Value>>{
  if !valid_id(&q.zone){return Err(bad("Khu vực không hợp lệ."))}
  let services=sqlx::query_as::<_,Service>(&format!("{} WHERE zone=$1 AND active ORDER BY method,id",service_sql())).bind(&q.zone).fetch_all(&a.db).await?;
+ let eligible:Vec<(String,String)>=sqlx::query_as("SELECT v.product_id,v.variant_id FROM sellable_variants v JOIN products p ON p.id=v.product_id WHERE v.active AND v.assembly_eligible AND p.status='published' ORDER BY v.product_id,v.variant_id").fetch_all(&a.db).await?;
  let mut result=vec![];
  for service in services{let days:Vec<NaiveDate>=sqlx::query_scalar("SELECT slot FROM fulfillment_slot_usage WHERE service_id=$1 AND slot>=CURRENT_DATE AND used>=$2").bind(&service.id).bind(service.capacity).fetch_all(&a.db).await?;
-   let slots:Vec<_>=dates(&service).filter(|d|!days.contains(d)).collect();result.push(json!({"id":service.id,"label":service.label,"method":service.method,"zone":service.zone,"fee_vnd":service.fee_vnd,"assembly_vnd":service.assembly_vnd,"slots":slots}));}
+   let slots:Vec<_>=dates(&service).filter(|d|!days.contains(d)).collect();result.push(json!({"id":service.id,"label":service.label,"method":service.method,"zone":service.zone,"fee_vnd":service.fee_vnd,"assembly_vnd":service.assembly_vnd,"venue":service.venue,"assembly_eligible_variants":if service.assembly_vnd.is_some(){eligible.iter().map(|(p,v)|json!({"product_id":p,"variant_id":v})).collect::<Vec<_>>()}else{vec![]},"slots":slots}));}
  Ok(Json(json!({"options":result})))
 }
 async fn resolve(tx:&mut Tx<'_>,req:&QuoteIn)->Result<Vec<Line>>{
@@ -56,7 +58,24 @@ async fn calculate(tx:&mut Tx<'_>,s:&Session,req:&QuoteIn,lines:&[Line],consumin
  let service=sqlx::query_as::<_,Service>(&query).bind(&req.option_id).bind(&req.zone).fetch_optional(&mut **tx).await?.ok_or_else(||conflict("Dịch vụ không khả dụng tại khu vực này."))?;
  if !dates(&service).any(|d|d==req.slot){return Err(conflict("Lịch đã đổi. Hãy chọn lại."))}
  if req.alternate_collector.is_some()&&service.method!="pickup"{return Err(bad("Người nhận thay chỉ áp dụng cho nhận tại điểm."))}
- if req.assembly && (service.method!="delivery"||service.assembly_vnd.is_none()||!req.assembly_consent){return Err(bad("Dịch vụ lắp đặt chưa khả dụng hoặc chưa được xác nhận."))}
+ if req.assembly && req.assembly_lines.is_empty(){return Err(bad("Chọn dòng sản phẩm và số lượng cần lắp đặt."))}
+ let mut selected=BTreeSet::new();let mut assembly_lines=Vec::new();let mut assembly=0i64;
+ if !req.assembly_lines.is_empty() {
+   if service.method!="delivery"||service.assembly_vnd.is_none()||!req.assembly_consent{return Err(bad("Dịch vụ lắp đặt chưa khả dụng hoặc chưa được xác nhận."))}
+   if req.assembly_lines.len()>lines.len(){return Err(bad("Số dòng lắp đặt không hợp lệ."))}
+   let unit=service.assembly_vnd.unwrap_or(0);
+   for choice in &req.assembly_lines {
+     let variant=choice.variant_id.as_deref().ok_or_else(||bad("Chọn biến thể cụ thể để lắp đặt."))?;
+     let line=lines.iter().find(|l|l.product_id==choice.product_id&&l.variant_id==variant).ok_or_else(||bad("Dòng lắp đặt không thuộc giỏ hàng."))?;
+     if choice.quantity<1||choice.quantity>line.quantity||!selected.insert((line.product_id.clone(),line.variant_id.clone())){return Err(bad("Dòng hoặc số lượng lắp đặt không hợp lệ."))}
+     let eligible:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sellable_variants v JOIN products p ON p.id=v.product_id WHERE v.product_id=$1 AND v.variant_id=$2 AND v.active AND v.assembly_eligible AND p.status='published')").bind(&line.product_id).bind(&line.variant_id).fetch_one(&mut **tx).await?;
+     if !eligible{return Err(conflict("Biến thể này không hỗ trợ lắp đặt."))}
+     let fee=unit.checked_mul(i64::from(choice.quantity)).ok_or_else(||bad("Phí lắp đặt không hợp lệ."))?;
+     assembly=assembly.checked_add(fee).ok_or_else(||bad("Tổng phí lắp đặt không hợp lệ."))?;
+     assembly_lines.push(json!({"product_id":line.product_id,"variant_id":line.variant_id,"sku":line.sku,"name":line.name,"variant_label":line.variant_label,"quantity":choice.quantity,"unit_fee_vnd":unit,"total_vnd":fee}));
+   }
+   assembly_lines.sort_by_key(|l|(l["product_id"].as_str().unwrap_or_default().to_owned(),l["variant_id"].as_str().unwrap_or_default().to_owned()));
+ }
  let occupied:Option<i32>=sqlx::query_scalar("SELECT used FROM fulfillment_slot_usage WHERE service_id=$1 AND slot=$2").bind(&service.id).bind(req.slot).fetch_optional(&mut **tx).await?;
  if occupied.unwrap_or(0)>=service.capacity{return Err(conflict("Khung lịch đã đầy. Hãy chọn lại."))}
  let mut priced=Vec::new();
@@ -66,7 +85,7 @@ async fn calculate(tx:&mut Tx<'_>,s:&Session,req:&QuoteIn,lines:&[Line],consumin
  let promo=promotions::evaluate(tx,&priced,service.fee_vnd,req.coupon_code.as_deref(),consuming).await?;
  let pricing=serde_json::to_value(&promo).map_err(|_|bad("Không thể lập tổng tiền."))?;
  if !pricing.get("coupon_error").is_none_or(Value::is_null){return Err(conflict("Mã ưu đãi không còn áp dụng. Vui lòng kiểm tra lại."))}
- let assembly=if req.assembly{service.assembly_vnd.unwrap_or(0)}else{0};
+ 
  let total=pricing["total_vnd"].as_i64().and_then(|v|v.checked_add(assembly)).ok_or_else(||bad("Tổng tiền không hợp lệ."))?;
  let business=if let Some(b)=req.business_id{let owner=require_member(s)?;crate::membership::checkout_context(tx,owner,b).await?}else{Value::Null};
 
@@ -81,8 +100,8 @@ async fn calculate(tx:&mut Tx<'_>,s:&Session,req:&QuoteIn,lines:&[Line],consumin
    let mut p=h; p["revalidation_required"]=Value::Bool(repriced || p["quoted_total_vnd"].as_i64().is_some_and(|quoted|quoted!=total));p
  }else{Value::Null};
  let snapshot=json!({"total_vnd":total,"lines":line_projection(lines),"commercial":pricing,"coupon_code":req.coupon_code,
-    "fulfillment":{"id":service.id,"zone":service.zone,"label":service.label,"method":service.method,"fee_vnd":service.fee_vnd,"slot":req.slot,"alternate_collector":req.alternate_collector},
-    "assembly_vnd":assembly,"assembly_consent":req.assembly_consent,"business":business,"handoff":provenance});
+    "fulfillment":{"id":service.id,"zone":service.zone,"label":service.label,"method":service.method,"fee_vnd":service.fee_vnd,"slot":req.slot,"venue":service.venue,"alternate_collector":req.alternate_collector},
+    "assembly_vnd":assembly,"assembly_service":if assembly_lines.is_empty(){Value::Null}else{json!({"schedule_mode":"same_day_delivery","slot":req.slot})},"assembly_lines":assembly_lines,"assembly_consent":req.assembly_consent,"business":business,"handoff":provenance});
  Ok(Settlement{snapshot,promotion:promo})
 }
 async fn make_quote(State(a):State<App>,Extension(s):Extension<Session>,Json(req):Json<QuoteIn>)->Result<Json<Value>>{

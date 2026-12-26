@@ -1,15 +1,17 @@
 <script lang="ts">
-  let { active = '/admin/products', operator = 'Linh Nguyễn' }: { active?: string; operator?: string } = $props();
-  const links = [
-    { label: 'Sản phẩm', href: '/admin/products' }, { label: 'Khuyến mãi', href: '/admin/promotions' },
-    { label: 'Business Solutions', href: '/admin/business' },
-  ];
+  import {onMount,untrack} from 'svelte';import {isLive,apiBase} from '../api-config';
+  let {active='/admin/products'}:{active?:string}=$props();
+  let identity=$state<{display_name:string;role:string}|null>(null);let seq=0;
+  async function refresh(){const n=++seq;identity=null;if(!isLive)return;try{const r=await fetch(apiBase+'/admin/session',{credentials:'include',cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok)return;const s=await r.json();if(n===seq&&typeof s.display_name==='string'&&s.display_name.trim()&&['admin','support'].includes(s.role))identity={display_name:s.display_name,role:s.role};}catch{}}
+  onMount(()=>{const update=()=>{void refresh();};window.addEventListener('grip-staff-session-changed',update);return()=>{++seq;window.removeEventListener('grip-staff-session-changed',update);}});
+  $effect(()=>{const route=active;untrack(()=>{if(route.startsWith('/admin'))void refresh();});});
+  const links=[{label:'Sản phẩm',href:'/admin/products'},{label:'Khuyến mãi',href:'/admin/promotions'},{label:'Business Solutions',href:'/admin/business'}];
 </script>
 <header class="admin-bar" data-figma="742:1207">
   <div class="inside">
     <a class="brand" href="#/admin/products" aria-label="GRIP, quản trị sản phẩm">GRIP</a>
-    <nav aria-label="Quản trị">{#each links as link}<a href={'#' + link.href} aria-current={active.startsWith(link.href) ? 'page' : undefined}>{link.label}</a>{/each}</nav>
-    <span class="operator">{operator}</span>
+    <nav aria-label="Quản trị">{#each (identity?.role==='support'?[{label:'Khách hàng',href:'/admin/customers'}]:links) as link}<a href={'#' + link.href} aria-current={active.startsWith(link.href) ? 'page' : undefined}>{link.label}</a>{/each}</nav>
+    {#if identity}<span class="operator" aria-label="Người vận hành hiện tại"><b>{identity.display_name}</b><small>{identity.role==='admin'?'Quản trị':'Hỗ trợ'}</small></span>{/if}
   </div>
 </header>
 <style>
@@ -17,6 +19,6 @@
  .inside {max-width:1440px;height:63px;margin:auto;padding:0 clamp(20px,2.2vw,32px);display:flex;align-items:center;gap:clamp(24px,3.6vw,52px);}
  a {text-decoration:none;} .brand {font:600 18px/24px var(--font);} nav{display:flex;gap:clamp(18px,2.8vw,40px);align-items:center;}
  nav a{font:500 13px/18px var(--font);color:var(--accent);white-space:nowrap;}nav a:hover{text-decoration:underline;text-underline-offset:4px;}
- .operator{margin-left:auto;font:500 13px/18px var(--font);color:var(--muted);padding-right:min(6vw,88px);}
- @media(max-width:700px){.inside{gap:16px;padding:0 16px;height:auto;min-height:64px;}nav{gap:12px;overflow:auto;min-width:0;}nav a{font-size:12px;} .operator{display:none;}}
+ .operator b,.operator small{display:block}.operator small{font-size:11px}.operator{margin-left:auto;font:500 13px/18px var(--font);color:var(--muted);padding-right:min(6vw,88px);}
+ @media(max-width:700px){.inside{gap:16px;padding:0 16px;height:auto;min-height:64px;}nav{gap:12px;overflow:auto;min-width:0;}nav a{font-size:12px;} .operator{padding-right:0;min-width:64px;max-width:120px;overflow-wrap:anywhere;font-size:11px;}}
 </style>
