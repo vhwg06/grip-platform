@@ -1,0 +1,24 @@
+# Release7 independent black-box QA — Account, Engagement, Membership, Business
+
+Frozen candidate supplied by coordinator: 9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd, tree b594589b8fcf5cdf963da4f96fe6073fd6e233f4. Browser Chromium 158.0.8127.0 Linux, actual localhost QA runtime on allocated ports, 390×920 and 1440×920. Original SRS snapshot 924e743193d7d2b0eb4e9253d05fc4c4542243db only; no implementation code/developer tests/db/cache/runtime internals read. Synthetic roles and simulated COD, no real external transaction.
+
+## R6 defects CLOSED
+- G06 R6-ACC-01: both sizes guest Mộc Dark, quantity 2 → save → actual sign-in → same PDP checked Dark radio, MOC-DARK, quantity input 2, saved indicator/button and one exact Dark list record. Switching manually to Natural changes selection/unsaved button; switching back Dark shows saved. Separate guest exact Dark ×2 cart → sign-in from checkout → returns checkout; quantity and selected variant preserved after returning cart. Mobile checkout summary hides name but actual route and 2 units/VND6.38m visible, cart verified. Old mobile text locator incorrectly reported failure despite correct behavior.
+- G23 R6-ENG-01: real synthetic purchase confirmed, in transit, delivered; verified customer can write 1-star review, repeat authoring not offered, pending hidden, approved public original title/body/1.0/5, verified marker, hides remove aggregate. Staff cannot rewrite author text. Separate delivery-only policy rejection hidden from public. Historical staff audit UI now shows Phê duyệt or Từ chối· Không liên quan and correct prior→new state, actor UUID, event time. Actual observed supported HTTP history endpoint returned status 200 with actor_id and acted_at; displayed actor exactly matched historical record, displayed timestamp equals actual UTC+7 (approve UTC12:12:47 vs Vietnam19:12:47; reject UTC12:13:27 vs Vietnam19:13:27). No invented actor/time. Evidence observations redact matched synthetic actor UUID using the same label on both UI/API lines.
+
+## Remaining gap scenarios
+| ID | Outcome | Scope |
+|---|---|---|
+| G01 | Prior release6 PASS, R7 not retested in this lane | Commerce lane independently verified checkout copy B2→draft C2, customer edit/delete and admin profile edit, historic order unchanged. |
+| G04 | PARTIAL | Prior R6 accepted quote/cart no order, product withdrawal → explicit unavailable and checkout blocked. R7 valid-price plus historical business-member purchase workflow in progress at report checkpoint. |
+| G05 | Prior release6 scoped PASS | Natural expiration and obsolete/current version action gating established; new R7 quote path ongoing. |
+| G06 | PASS scoped | Original exact variant and quantity deferred-save bug fixed on both widths, same checkout/cart preserved. |
+| G21 | PARTIAL | R7 mobile source recipient shopping exact variant, independently saved, one source item; source removal and recipient copy survives; discontinued item stays listed unavailable/no add; confirmed named deletion persists. Attempted actual seed Mộc price edit returned HTTP 409 MISSING_PRIMARY_MEDIA. No changed-price state established; current-price projection remains unverified, not a defect conclusion. |
+| G22 | PASS scoped | Actual signed-in Mộc Dark ×2 → Lưu để mua sau → success, cart clears, exact Dark selection saved. Separate guest clicks same CTA → contextual login → cancel via cart; original item/variant/qty2 retained. Independent dynamic-current-price branch in G21 blocked, no frozen commercial terms inferred. |
+| G23 | PASS scoped | Two distinct fulfilled fixtures, low-rating approval, policy-qualified reject reason, public privacy/aggregate, truthful localized actor/time matched actual staff history response. |
+| G24 | PARTIAL | Actual synthetic COD placed, staff customer profile edit persisted, disable persisted and prior customer session /me→401/UI signed out, same valid login while disabled→401, re-enable persisted active. Staff customer detail did not display optional linked order projection (ACC-ADM-CUS-003 says may). Historical link and support-role differences not established in this run. |
+| G25 | Prior R6 PARTIAL | Owner transfer/removal/deactivation passed in two-person fixture; three simultaneous ordinary membership roles and invitation expiry/withdrawal or historical purchase after ownership change remain scope. |
+
+Visual: 207 scoped full-screen Figma comparisons still BLOCKED (canonical rasters absent; header crop and catalog raster are not full account screens). Functional observations do not establish exact visual parity. No unconditional SRS signoff, only explicitly observed behavior above.
+
+All actual evidence in adjacent observations text files; QA-authored harness in bundle. Local PNG evidence may be lost at VM reset, so preservation of actual text observations took priority. No secrets/real PII committed.
