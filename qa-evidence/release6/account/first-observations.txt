@@ -1,0 +1,152 @@
+G06-save-return http://127.0.0.1:5193/#/products/moc Đến nội dung chính
+GRIP
+Khám phá / Ghế băng / Ghế băng Mộc
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+
+2 lựa chọn
+
+Hoàn thiện
+Gỗ tự nhiên
+Gỗ tối
+Lựa chọn hiện tại
+
+Gỗ tự nhiên
+
+Mã sản phẩm: MOC-NATURAL
+Giao hàng và nhận tại điểm
+Khu vực 
+Chọn tỉnh thành
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Phí và lịch được xác nhận lại khi thanh toán.
+Số lượng
+−
++
+
+Khả năng giao hàng được xác nhận khi thanh toán.
+
+Thêm vào giỏ
+Lưu sản phẩm
+Hỗ trợ sau mua và đổi trả
+Thông tin sản phẩm
+Chi tiết sản phẩm
+
+Ghế băng gỗ tự nhiên.
+
+Chất liệu và hoàn thiện
+Sage · chân gỗ
+Đánh giá của khách hàng
+
+Chưa có đánh giá được hiển thị.
+
+Xem tất cả đánh giá
+Sản phẩm tương tự
+Ghế băng Noma
+Cùng chất liệu vải dệt để so sánh.
+2.480.000₫
+Ghế băng Cella
+Cùng chất liệu vải dệt để so sánh.
+3.190.000₫
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', '', None], ['INPUT', 'radio', '', 'Gỗ tự nhiên'], ['INPUT', 'radio', '', 'Gỗ tối'], ['SELECT', 'select-one', 'Chọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành ', 'Khu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành k'], ['BUTTON', 'submit', '−', None], ['INPUT', 'number', '', 'Số lượng'], ['BUTTON', 'submit', '+', None], ['BUTTON', 'button', 'Thêm vào giỏ', None], ['BUTTON', 'button', 'Lưu sản phẩm', None]]
+G06-saved-after http://127.0.0.1:5193/#/account/saved Đến nội dung chính
+GRIP
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 1
+Đã lưu
+1 lựa chọn
+Chia sẻ
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+Biến thể: Gỗ tối
+Xem chi tiết và lựa chọn
+Thêm vào giỏ hàng
+Xóa khỏi danh sách
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'button', 'Thêm vào giỏ hàng', None], ['BUTTON', 'submit', 'Xóa khỏi danh sách', None]]
+G05-initial-quote http://127.0.0.1:5193/#/business/request/[synthetic-id] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Danh sách yêu cầu
+QA R6 quote
+Đã phát hành báo giá
+Doanh nghiệp
+QA R6 business
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic consultation
+Không gian / sản phẩm: QA lounge
+Quy mô: 5
+
+30000000
+In-app only
+Phương án đã chia sẻ
+Phiên bản 1
+Đã chia sẻ
+
+QA v1
+
+Ghế băng Cella · Gỗ tối × 2
+26/12/2026
+Báo giá
+Có hiệu lực
+Ghế băng Cella · Gỗ tối × 2
+6.380.000₫
+Tổng báo giá
+6.380.000₫
+Hiệu lực đến 18:25:00 26/12/2026. Giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Chấp nhận báo giá
+Từ chối báo giá
+Yêu cầu điều chỉnh
+CONTROLS [['BUTTON', 'button', 'Chấp nhận báo giá', None], ['BUTTON', 'button', 'Từ chối báo giá', None], ['BUTTON', 'button', 'Yêu cầu điều chỉnh', None]]
+G05-expired http://127.0.0.1:5193/#/business/request/[synthetic-id] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Danh sách yêu cầu
+QA R6 quote
+Đã phát hành báo giá
+Doanh nghiệp
+QA R6 business
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic consultation
+Không gian / sản phẩm: QA lounge
+Quy mô: 5
+
+30000000
+In-app only
+Phương án đã chia sẻ
+Phiên bản 1
+Đã chia sẻ
+
+QA v1
+
+Ghế băng Cella · Gỗ tối × 2
+26/12/2026
+Báo giá
+Hết hiệu lực
+Ghế băng Cella · Gỗ tối × 2
+6.380.000₫
+Tổng báo giá
+6.380.000₫
+Hiệu lực đến 18:25:00 26/12/2026. Giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+CONTROLS []
