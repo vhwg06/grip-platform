@@ -1,0 +1,599 @@
+{
+  "release": "c77dfa8019f375379ccb747024e72a135740a651",
+  "cases": [
+    {
+      "case": "SC-GREEN-MODEL-004",
+      "status": "PARTIAL",
+      "expected": "description and typed fixed Pack/length, canonical incompatible/equivalent lengths and explicit warranty summary operation not established from normal supported UI/API, no inventory ownership conclusion",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nQA typed content\n\nKhông gian làm việc sản phẩm\n\nBản nháp\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nNhãn trưng bày\n\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\n\nMô hình chưa cấu hình tổ hợp có kiểu dữ liệu.\n\nBắt đầu cấu hình phiên bản\nPhiên bản\n\n0 phiên bản\n\nThêm phiên bản\n\nChưa có phiên bản. Thêm phiên bản để thiết lập giá bán.\n\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\n\nChưa có thư viện ảnh riêng.\n\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nQA Pack definition: QA Fixed Pack\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nQA Pack definition\nQA length\nĐộ dài\nĐơn vị\nmm\ncm\nLưu thuộc tính\nQuản lý danh mục\nThông tin từ dịch vụ thương mại\n\nGiá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n\nGiá cơ sở (₫)\nTồn kho tổng\nĐăng bán\n\nBản nháp\n\nPhiên bản mặc định\nChưa chọn\n\nLưu thay đổi để kiểm tra điều kiện đăng bán.\n\nLưu thay đổi\nXem trước\nĐiều kiện đăng bán\nChưa sẵn sàng đăng bán\n\n5/8 điều kiện đạt · 3 mục cần xử lý\n\nCác mục cần hoàn thiện\nẢnh chính\n\nThêm ảnh chính của sản phẩm.\n\nMISSING_PRIMARY_MEDIA\nĐi đến mục cần sửa\nPhiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa\nPhiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa\n\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n\nKiểm tra lại\nVòng đời\n\nĐăng bán chỉ khi đủ điều kiện.\n\nĐăng bán"
+    },
+    {
+      "case": "CMS media accessibility spot regression",
+      "status": "PASS",
+      "expected": "text invalid, generated PNG accepted, missing alt blocks, supplied alt preserved after publish",
+      "actual": "[True, True, True, [{'id': '2ce504e0-3574-4065-9d13-dd9b7380299b', 'slug': 'qa-r8-media', 'title': 'QA R8 media', 'summary': 'QA editorial example', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA text'}, {'kind': 'media', 'value': 'media:54b9f2f3-2e37-44d1-9693-ac90c3bfb5b1', 'alt': 'A navy QA headline'}], 'seo_title': '', 'seo_description': '', 'featured_rank': None}]]"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "slug": "qa-r8-content-exact",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r8-content-exact",
+        "slug": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-content-size",
+        "name": "QA length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0,
+        "unit_family": "length"
+      },
+      "response": {
+        "id": "50bd1f9f-5403-41e6-aea6-aa5b1a91224d",
+        "kind": "definition",
+        "code": "r8-content-size",
+        "name": "QA length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "unit_family": "length",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "pack",
+        "code": "r8-content-pack",
+        "name": "QA Fixed Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 2,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "c889c83b-71d8-47d3-b74b-eef57d5d4fa5",
+        "kind": "pack",
+        "code": "r8-content-pack",
+        "name": "QA Fixed Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 2,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-content-pack-def",
+        "name": "QA Pack definition",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "target_kind": "pack",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "8bb30447-3d6f-4408-bec9-6c577d78a906",
+        "kind": "definition",
+        "code": "r8-content-pack-def",
+        "name": "QA Pack definition",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "pack",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "cella",
+          "slug": "cella",
+          "name": "Ghế băng Cella",
+          "category": "Ghế băng",
+          "description": "Ghế băng Cella.",
+          "price_vnd": 3190000,
+          "stock": 10,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 5,
+              "sku": "CELLA-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 5,
+              "sku": "CELLA-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "moc",
+          "slug": "moc",
+          "name": "Ghế băng Mộc",
+          "category": "Ghế băng",
+          "description": "Ghế băng gỗ tự nhiên.",
+          "price_vnd": 3190000,
+          "stock": 20,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 8,
+              "sku": "MOC-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 12,
+              "sku": "MOC-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "noma",
+          "slug": "noma",
+          "name": "Ghế băng Noma",
+          "category": "Ghế băng",
+          "description": "Ghế băng cho không gian sống.",
+          "price_vnd": 2480000,
+          "stock": 16,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 8,
+              "sku": "NOMA-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 2480000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 8,
+              "sku": "NOMA-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 2480000
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "default_variant_id": null,
+          "id": "qa-r8-content-exact",
+          "slug": "qa-r8-content-exact",
+          "name": "QA typed content",
+          "category": "Ghế băng",
+          "description": "",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-content-exact",
+      "status": 200,
+      "payload": {
+        "id": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "slug": "qa-r8-content-exact",
+        "description": "QA catalog description",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "revision": 1,
+        "default_variant_id": null,
+        "image": null,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 2,
+        "default_variant_id": null,
+        "id": "qa-r8-content-exact",
+        "slug": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "category": "Ghế băng",
+        "description": "QA catalog description",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "cella",
+          "slug": "cella",
+          "name": "Ghế băng Cella",
+          "category": "Ghế băng",
+          "description": "Ghế băng Cella.",
+          "price_vnd": 3190000,
+          "stock": 10,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 5,
+              "sku": "CELLA-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 5,
+              "sku": "CELLA-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "moc",
+          "slug": "moc",
+          "name": "Ghế băng Mộc",
+          "category": "Ghế băng",
+          "description": "Ghế băng gỗ tự nhiên.",
+          "price_vnd": 3190000,
+          "stock": 20,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 8,
+              "sku": "MOC-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 12,
+              "sku": "MOC-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "noma",
+          "slug": "noma",
+          "name": "Ghế băng Noma",
+          "category": "Ghế băng",
+          "description": "Ghế băng cho không gian sống.",
+          "price_vnd": 2480000,
+          "stock": 16,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 8,
+              "sku": "NOMA-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 2480000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 8,
+              "sku": "NOMA-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 2480000
+            }
+          ]
+        },
+        {
+          "revision": 2,
+          "default_variant_id": null,
+          "id": "qa-r8-content-exact",
+          "slug": "qa-r8-content-exact",
+          "name": "QA typed content",
+          "category": "Ghế băng",
+          "description": "QA catalog description",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-content-exact/fixed-values/8bb30447-3d6f-4408-bec9-6c577d78a906",
+      "status": 200,
+      "payload": {
+        "value": "c889c83b-71d8-47d3-b74b-eef57d5d4fa5",
+        "revision": 2
+      },
+      "response": {
+        "definition_id": "8bb30447-3d6f-4408-bec9-6c577d78a906",
+        "reference_id": "c889c83b-71d8-47d3-b74b-eef57d5d4fa5",
+        "revision": 3,
+        "value": "c889c83b-71d8-47d3-b74b-eef57d5d4fa5"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/editorial-media",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "value": "media:54b9f2f3-2e37-44d1-9693-ac90c3bfb5b1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-r8-media\",\"title\":\"QA R8 media\",\"summary\":\"QA editorial example\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA text\"},{\"kind\":\"media\",\"value\":\"media:54b9f2f3-2e37-44d1-9693-ac90c3bfb5b1\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "2ce504e0-3574-4065-9d13-dd9b7380299b",
+        "slug": "qa-r8-media",
+        "title": "QA R8 media",
+        "summary": "QA editorial example",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA text"
+          },
+          {
+            "kind": "media",
+            "value": "media:54b9f2f3-2e37-44d1-9693-ac90c3bfb5b1"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-26T13:06:06.014709Z"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/2ce504e0-3574-4065-9d13-dd9b7380299b",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-r8-media\",\"title\":\"QA R8 media\",\"summary\":\"QA editorial example\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA text\"},{\"kind\":\"media\",\"value\":\"media:54b9f2f3-2e37-44d1-9693-ac90c3bfb5b1\",\"alt\":\"A navy QA headline\"}],\"seo_title\":\"\",\"seo_description\":\"\",\"revision\":1}",
+      "response": {
+        "id": "2ce504e0-3574-4065-9d13-dd9b7380299b",
+        "slug": "qa-r8-media",
+        "title": "QA R8 media",
+        "summary": "QA editorial example",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA text"
+          },
+          {
+            "kind": "media",
+            "value": "media:54b9f2f3-2e37-44d1-9693-ac90c3bfb5b1",
+            "alt": "A navy QA headline"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 2,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-26T13:06:06.855604Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content/2ce504e0-3574-4065-9d13-dd9b7380299b/publish",
+      "status": 200,
+      "payload": "{\"revision\":2}",
+      "response": {
+        "id": "2ce504e0-3574-4065-9d13-dd9b7380299b",
+        "slug": "qa-r8-media",
+        "title": "QA R8 media",
+        "summary": "QA editorial example",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA text"
+          },
+          {
+            "kind": "media",
+            "value": "media:54b9f2f3-2e37-44d1-9693-ac90c3bfb5b1",
+            "alt": "A navy QA headline"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "published",
+        "revision": 3,
+        "has_draft_changes": false,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-26T13:06:08.363882Z"
+      }
+    }
+  ]
+}
