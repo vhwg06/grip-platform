@@ -10,4 +10,4 @@ export const createRequest=(body:IntakeDto)=>api<RequestDto>(base,'POST',body);
 export const readRequest=(id:string)=>api<Detail>(base+'/'+encodeURIComponent(id));
 export const reviseRequest=(id:string,note:string)=>api<Detail>(base+'/'+encodeURIComponent(id)+'/revisions','POST',{note});
 export const decide=(id:string,quote:string,accept:boolean)=>api<Detail>(base+'/'+encodeURIComponent(id)+'/'+(accept?'accept':'decline'),'POST',{quotation_id:quote});
-export const displayStatus=(s:string)=>({submitted:'Đã gửi',proposal_shared:'Đã chia sẻ phương án',shared:'Đã chia sẻ',purchased:'Đã mua',consulting:'Đang tư vấn',draft:'Bản nháp',proposed:'Đã có đề xuất',quoted:'Đã phát hành báo giá',quotation_issued:'Đã phát hành báo giá',revision_requested:'Đã yêu cầu điều chỉnh',issued:'Có hiệu lực',expired:'Hết hiệu lực',accepted:'Đã chấp nhận',declined:'Đã từ chối',superseded:'Đã thay thế',closed:'Đã đóng',completed:'Hoàn tất'}[s]??s);
+export {displayStatus,displayChannel} from './business-labels';
