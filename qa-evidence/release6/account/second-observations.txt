@@ -1,0 +1,145 @@
+### guest3-1440.log
+CASE [1440, 'G06 guest exact cart before auth', 'PASS', '']
+CASE [1440, 'G06 returns intended checkout', 'PASS', '']
+CASE [1440, 'G06 exact cart retained', 'PASS', '']
+CASE [1440, 'G06 save returns same product', 'FAIL', '']
+CASE [1440, 'G06 deferred save exact selection and one item', 'PASS', '']
+### business2-390.log
+CASE [390, 'G05 obsolete quotation no acceptance', 'PASS', '']
+CASE [390, 'G05 v1 and v2 retained', 'PASS', '']
+CASE [390, 'G05 accepted current only', 'PASS', '']
+CASE [390, 'G04 quote handoff cart actual business', 'PASS', '']
+CASE [390, 'G04 handoff has no order', 'PASS', '']
+CASE [390, 'G04 staff price saved', 'FAIL', '']
+CASE [390, 'G04 current price revalidated in cart', 'FAIL', '\nGRIP\n3\nXem đơn\nNgười mua & giao hàng\nMua cho: QA R6 business· Từ báo giá: 3a258160-3a33-4916-9569-26df75b887d5\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n9.570.000\xa0₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n9.570.000\xa0₫\nSản phẩm\nGhế']
+### review-1440.log
+CASE [1440, 'ORD-ENG-004 not eligible pre-delivery', 'PASS', '']
+CASE [1440, 'G23 one active review no second UI submission', 'PASS', '']
+CASE [1440, 'ENG-REV-008 moderation pending hidden', 'PASS', '']
+CASE [1440, 'G23 moderator cannot edit review text', 'PASS', '']
+CASE [1440, 'G23 low rating approved', 'PASS', '']
+CASE [1440, 'G23 approval audit displayed', 'PASS', '']
+CASE [1440, 'ENG-MOD-005 hidden excluded', 'PASS', '']
+G06-save-return http://127.0.0.1:5193/#/products/moc Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Khám phá / Ghế băng / Ghế băng Mộc
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+
+2 lựa chọn
+
+Hoàn thiện
+Gỗ tự nhiên
+Gỗ tối
+Lựa chọn hiện tại
+
+Gỗ tự nhiên
+
+Mã sản phẩm: MOC-NATURAL
+Giao hàng và nhận tại điểm
+Khu vực 
+Chọn tỉnh thành
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Phí và lịch được xác nhận lại khi thanh toán.
+Số lượng
+−
++
+
+Khả năng giao hàng được xác nhận khi thanh toán.
+
+Thêm vào giỏ
+Lưu sản phẩm
+Hỗ trợ sau mua và đổi trả
+Thông tin sản phẩm
+Chi tiết sản phẩm
+
+Ghế băng gỗ tự nhiên.
+
+Chất liệu và hoàn thiện
+Sage · chân gỗ
+Đánh giá của khách hàng
+
+Chưa có đánh giá được hiển thị.
+
+Xem tất cả đánh giá
+Sản phẩm tương tự
+Ghế băng Noma
+Cùng chất liệu vải dệt để so sánh.
+2.480.000₫
+Ghế băng Cella
+Cùng chất liệu vải dệt để so sánh.
+3.190.000₫
+CONTROLS [['BUTTON', 'submit', '', None], ['INPUT', 'radio', '', 'Gỗ tự nhiên'], ['INPUT', 'radio', '', 'Gỗ tối'], ['SELECT', 'select-one', 'Chọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành ', 'Khu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành k'], ['BUTTON', 'submit', '−', None], ['INPUT', 'number', '', 'Số lượng'], ['BUTTON', 'submit', '+', None], ['BUTTON', 'button', 'Thêm vào giỏ', None], ['BUTTON', 'button', 'Lưu sản phẩm', None]]
+G05-v2-quote http://127.0.0.1:5193/#/business/request/bb756187-fe63-42ff-a8ef-044dee4ccce9 Đến nội dung chính
+GRIP
+← Danh sách yêu cầu
+QA R6 quote
+Đã phát hành báo giá
+Doanh nghiệp
+QA R6 business
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic consultation
+Không gian / sản phẩm: QA lounge
+Quy mô: 5
+
+30000000
+In-app only
+Phương án đã chia sẻ
+Phiên bản 2
+Đã chia sẻ
+
+QA v2
+
+Ghế băng Cella · Gỗ tối × 3
+26/12/2026
+Phiên bản 1
+Đã thay thế
+
+QA v1
+
+Ghế băng Cella · Gỗ tối × 2
+26/12/2026
+Lịch sử điều chỉnh
+
+QA revise up
+
+Báo giá
+Có hiệu lực
+Ghế băng Cella · Gỗ tối × 3
+9.570.000₫
+Tổng báo giá
+9.570.000₫
+Hiệu lực đến 10:30:00 21/12/2027. Giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Chấp nhận báo giá
+Từ chối báo giá
+Yêu cầu điều chỉnh
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Chấp nhận báo giá', None], ['BUTTON', 'button', 'Từ chối báo giá', None], ['BUTTON', 'button', 'Yêu cầu điều chỉnh', None]]
+G23-review-published http://127.0.0.1:5193/#/engagement/reviews?product=moc Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Sản phẩm
+Đánh giá sản phẩm
+Ghế băng Mộc
+Ghế băng gỗ tự nhiên.
+1.0 / 5 · 1 đánh giá
+1 / 5 · QA R6 verified
+Khách hàng GRIP · 26/12/2026 · Đã mua hàng
+
+The finish on this synthetic purchase was not satisfactory.
+
+Đăng nhập để kiểm tra quyền đánh giá
+CONTROLS []
