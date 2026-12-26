@@ -41,6 +41,8 @@ with sync_playwright() as p:
  product=req(guest,"GET","/catalog/products/"+slug)
  v=next(x for x in product["variants"] if x["id"]==variant)
  assert v["pack"]=="Bộ 4 QA",v
+ assert v["sku"]==sku.lower(),v
+ sku=v["sku"]
  assert all(d["role"]!="pack" for d in product["typed_dimensions"]),product["typed_dimensions"]
  guest.dispose()
  b=p.chromium.launch(executable_path=os.getenv("CHROMIUM") or None,headless=True,args=["--no-sandbox"])
@@ -72,7 +74,7 @@ with sync_playwright() as p:
    page.get_by_role("button",name="Tiếp tục thanh toán").click()
   assert quoted.value.ok
   q=quoted.value.json()["snapshot"];line=q["lines"][0]
-  assert line["variant_id"]==variant and line["sku"]==sku and line["pack"]=="Bộ 4 QA"
+  assert line["variant_id"]==variant and line["sku"]==sku and line["pack"]=="Bộ 4 QA",(line,variant,sku)
   assert line["quantity"]==2 and line["unit_price_vnd"]==120000
   assert q["commercial"]["regular_merchandise_vnd"]==240000 and q["total_vnd"]==320000
   expect(summary.get_by_text("2 bộ × Bộ 4 QA",exact=True)).to_be_visible()
