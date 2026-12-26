@@ -1,0 +1,534 @@
+{
+  "release": "f3d56fe12b33ee1894b72a0c5526f2099f9f7a05",
+  "cases": [
+    {
+      "id": "anonymous identity",
+      "status": "PASS",
+      "expected": "anonymous has no named operator",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nĐăng nhập quản trị\n\nPhiên này chỉ dành cho người vận hành.\n\nEmail quản trị\nMật khẩu quản trị\nDùng mã thiết lập quản trị\nĐăng nhập"
+    },
+    {
+      "id": "staff name",
+      "status": "PASS",
+      "expected": "real signed-in identity",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\nSản phẩm\n\nQuản lý sản phẩm, phiên bản và trạng thá"
+    },
+    {
+      "id": "support name / role",
+      "status": "PASS",
+      "expected": "correct role and forbidden catalog",
+      "actual": "Đến nội dung chính\nGRIP\nKhách hàng\nQA support\nHỗ trợ\nPhiên quản trị\nĐăng xuất\nKhách hàng\n← Sản phẩm\nKhách hàng\nTìm khách hàng\nTrạng thái\nTất cả\nHoạt động\nĐã vô hiệu hóa\nTìm kiếm\nQA Customer\nqa-customer@example.test\nHoạt động\nXem hồ sơ\nQA Other Customer\nqa-other@example.test\nHoạt động\nXem hồ sơ"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r9-bulk",
+        "name": "QA qa-r9-bulk",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r9-bulk"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r9-bulk",
+        "slug": "qa-r9-bulk",
+        "name": "QA qa-r9-bulk",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r9-bulk-size",
+        "name": "QA Size qa-r9-bulk",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "fc209c64-68f0-4f6c-8953-0d8a2790de04",
+        "kind": "definition",
+        "code": "qa-r9-bulk-size",
+        "name": "QA Size qa-r9-bulk",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r9-bulk-opt0",
+        "name": "QA option 0",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "fc209c64-68f0-4f6c-8953-0d8a2790de04",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "4f3a6d4f-afff-4cce-82ef-c34a8fe7b186",
+        "kind": "option",
+        "code": "qa-r9-bulk-opt0",
+        "name": "QA option 0",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "fc209c64-68f0-4f6c-8953-0d8a2790de04",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r9-bulk-opt1",
+        "name": "QA option 1",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "fc209c64-68f0-4f6c-8953-0d8a2790de04",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "d5ecfaf0-bfa7-48db-b07d-37b060e2e8df",
+        "kind": "option",
+        "code": "qa-r9-bulk-opt1",
+        "name": "QA option 1",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "fc209c64-68f0-4f6c-8953-0d8a2790de04",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r9-bulk-opt2",
+        "name": "QA option 2",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "fc209c64-68f0-4f6c-8953-0d8a2790de04",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "9deca4fe-aedb-4dea-a2f6-bb992393bdc5",
+        "kind": "option",
+        "code": "qa-r9-bulk-opt2",
+        "name": "QA option 2",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "fc209c64-68f0-4f6c-8953-0d8a2790de04",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r9-bulk/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "fc209c64-68f0-4f6c-8953-0d8a2790de04",
+            "role": "size",
+            "values": [
+              "4f3a6d4f-afff-4cce-82ef-c34a8fe7b186",
+              "d5ecfaf0-bfa7-48db-b07d-37b060e2e8df",
+              "9deca4fe-aedb-4dea-a2f6-bb992393bdc5"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r9-bulk-size",
+            "definition_id": "fc209c64-68f0-4f6c-8953-0d8a2790de04",
+            "kind": "enum",
+            "label": "QA Size qa-r9-bulk",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r9-bulk-opt0",
+                "label": "QA option 0",
+                "value": "4f3a6d4f-afff-4cce-82ef-c34a8fe7b186"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r9-bulk-opt1",
+                "label": "QA option 1",
+                "value": "d5ecfaf0-bfa7-48db-b07d-37b060e2e8df"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r9-bulk-opt2",
+                "label": "QA option 2",
+                "value": "9deca4fe-aedb-4dea-a2f6-bb992393bdc5"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r9-bulk/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "qa-r9-bulk-size=e:qa-r9-bulk-opt0",
+            "selection": {
+              "fc209c64-68f0-4f6c-8953-0d8a2790de04": "4f3a6d4f-afff-4cce-82ef-c34a8fe7b186"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r9-bulk-size=e:qa-r9-bulk-opt1",
+            "selection": {
+              "fc209c64-68f0-4f6c-8953-0d8a2790de04": "d5ecfaf0-bfa7-48db-b07d-37b060e2e8df"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r9-bulk-size=e:qa-r9-bulk-opt2",
+            "selection": {
+              "fc209c64-68f0-4f6c-8953-0d8a2790de04": "9deca4fe-aedb-4dea-a2f6-bb992393bdc5"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 3,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r9-bulk/combinations/generate",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "selected": [
+          {
+            "fc209c64-68f0-4f6c-8953-0d8a2790de04": "4f3a6d4f-afff-4cce-82ef-c34a8fe7b186"
+          },
+          {
+            "fc209c64-68f0-4f6c-8953-0d8a2790de04": "d5ecfaf0-bfa7-48db-b07d-37b060e2e8df"
+          },
+          {
+            "fc209c64-68f0-4f6c-8953-0d8a2790de04": "9deca4fe-aedb-4dea-a2f6-bb992393bdc5"
+          }
+        ]
+      },
+      "response": {
+        "results": [
+          {
+            "index": 0,
+            "status": "created",
+            "variant_id": "362171225c8945a09d731387badffade"
+          },
+          {
+            "index": 1,
+            "status": "created",
+            "variant_id": "3fe3766f582a4856a35d22fa2f2d8365"
+          },
+          {
+            "index": 2,
+            "status": "created",
+            "variant_id": "bc1bfadab90c42c6938bfa3fc2b49d35"
+          }
+        ],
+        "revision": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r9-bulk/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "9d60c707-0330-4f6d-b15e-8eb687b47fc5",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA Image 0",
+            "primary_image": true
+          },
+          {
+            "id": "754fcf62-8b5a-4e01-b3bc-56a725ff7c9e",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "alt": "QA Image 1",
+            "primary_image": false
+          },
+          {
+            "id": "938a61c0-e4bf-4575-83e1-31bba0304f93",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA Image 2",
+            "primary_image": false
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA Image 0",
+            "id": "9d60c707-0330-4f6d-b15e-8eb687b47fc5",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          },
+          {
+            "alt": "QA Image 1",
+            "id": "754fcf62-8b5a-4e01-b3bc-56a725ff7c9e",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "primary_image": false
+          },
+          {
+            "alt": "QA Image 2",
+            "id": "938a61c0-e4bf-4575-83e1-31bba0304f93",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": false
+          }
+        ],
+        "previous_schema_revision": 2,
+        "revision": 1,
+        "schema_revision": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r9-foreign",
+        "name": "QA foreign gallery",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r9-foreign"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r9-foreign",
+        "slug": "qa-r9-foreign",
+        "name": "QA foreign gallery",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r9-foreign/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "a3d15c2a-83ee-4d07-8259-dcc5e7c361be",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA synthetic",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA synthetic",
+            "id": "a3d15c2a-83ee-4d07-8259-dcc5e7c361be",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 0,
+        "revision": 1,
+        "schema_revision": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r9-bulk/typed-variants/bulk-media",
+      "status": 200,
+      "payload": "{\"revision\":1,\"items\":[{\"variant_id\":\"362171225c8945a09d731387badffade\",\"images\":[{\"media_id\":\"9d60c707-0330-4f6d-b15e-8eb687b47fc5\",\"primary_image\":true},{\"media_id\":\"754fcf62-8b5a-4e01-b3bc-56a725ff7c9e\",\"primary_image\":false}]},{\"variant_id\":\"3fe3766f582a4856a35d22fa2f2d8365\",\"images\":[{\"media_id\":\"754fcf62-8b5a-4e01-b3bc-56a725ff7c9e\",\"primary_image\":true},{\"media_id\":\"938a61c0-e4bf-4575-83e1-31bba0304f93\",\"primary_image\":false}]},{\"variant_id\":\"bc1bfadab90c42c6938bfa3fc2b49d35\",\"images\":[{\"media_id\":\"9d60c707-0330-4f6d-b15e-8eb687b47fc5\",\"primary_image\":true},{\"media_id\":\"938a61c0-e4bf-4575-83e1-31bba0304f93\",\"primary_image\":false}]}]}",
+      "response": {
+        "previous_schema_revision": 3,
+        "results": [
+          {
+            "images": [
+              {
+                "media_id": "9d60c707-0330-4f6d-b15e-8eb687b47fc5",
+                "primary_image": true
+              },
+              {
+                "media_id": "754fcf62-8b5a-4e01-b3bc-56a725ff7c9e",
+                "primary_image": false
+              }
+            ],
+            "index": 0,
+            "status": "updated",
+            "variant_id": "362171225c8945a09d731387badffade"
+          },
+          {
+            "images": [
+              {
+                "media_id": "754fcf62-8b5a-4e01-b3bc-56a725ff7c9e",
+                "primary_image": true
+              },
+              {
+                "media_id": "938a61c0-e4bf-4575-83e1-31bba0304f93",
+                "primary_image": false
+              }
+            ],
+            "index": 1,
+            "status": "updated",
+            "variant_id": "3fe3766f582a4856a35d22fa2f2d8365"
+          },
+          {
+            "images": [
+              {
+                "media_id": "9d60c707-0330-4f6d-b15e-8eb687b47fc5",
+                "primary_image": true
+              },
+              {
+                "media_id": "938a61c0-e4bf-4575-83e1-31bba0304f93",
+                "primary_image": false
+              }
+            ],
+            "index": 2,
+            "status": "updated",
+            "variant_id": "bc1bfadab90c42c6938bfa3fc2b49d35"
+          }
+        ],
+        "revision": 2,
+        "schema_revision": 4
+      }
+    }
+  ]
+}
