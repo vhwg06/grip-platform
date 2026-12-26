@@ -1,6 +1,8 @@
 name: GRIP verification
 on:
   push:
+    branches-ignore:
+      - 'qa/**'
   pull_request:
 permissions:
   contents: read

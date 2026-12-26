@@ -1,0 +1,5 @@
+# Product CI versus independent QA evidence branches
+
+Pushes to private `qa/**` branches archive independently authored reports, sanitized synthetic screenshot evidence, and test reproductions tied to an immutable candidate SHA. These branches do not modify or publish product source; running the entire frontend/Rust/PostgreSQL/Redis build on every evidence-only push needlessly repeats candidate checks. The workflow excludes only push events on `qa/**` branch names; product development branches (including `repair/**`), integration and main continue to trigger push verification. Pull-request verification is unchanged.
+
+Do not put product fixes on a QA evidence branch. Fixes use scoped private developer branches and full candidate CI; independent QA only tests an actual frozen UI and HTTP runtime, then records results separately. CI pass is not independent QA or visual acceptance. Evidence branches created before this change may already have queued product CI runs; this change never cancels or rewrites them.
