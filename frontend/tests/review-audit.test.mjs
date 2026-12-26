@@ -8,6 +8,7 @@ test('localized moderation action/reason/state covers actual server codes',()=>{
 });
 test('audit actor/time preserve actual historical record and never invent missing fields',()=>{
  assert.equal(moderationActor('operator-42'),'operator-42');assert.equal(moderationActor(null),'Không ghi nhận');
- const time=moderationTime('2026-12-26T10:00:00Z');assert.equal(time.iso,'2026-12-26T10:00:00.000Z');assert.match(time.label,/17:00:00/);
+ const time=moderationTime('2026-12-26T10:00:00Z');assert.equal(time.iso,'2026-12-26T10:00:00Z');assert.match(time.label,/17:00:00/);
+ const exact='2026-12-26T10:00:00.123456+00:00';assert.equal(moderationTime(exact).iso,exact);
  assert.equal(moderationTime(undefined),undefined);assert.equal(moderationTime('not-a-date'),undefined);
 });

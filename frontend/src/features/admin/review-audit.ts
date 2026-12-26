@@ -16,7 +16,8 @@ export const moderationReasonLabel=(value:ModerationEvent['reason'])=>value?labe
 export const moderationStateLabel=(value:ModerationEvent['new_state'])=>label(moderationStates,value,'Trạng thái chưa xác định');
 export function moderationActor(value:ModerationEvent['actor_id']):string{return typeof value==='string'&&value.trim()?value:'Không ghi nhận';}
 export function moderationTime(value:ModerationEvent['acted_at']):{iso:string;label:string}|undefined{
- if(typeof value!=='string'||!value.trim())return;
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/.test(value))return;
  const date=new Date(value);if(Number.isNaN(date.getTime()))return;
- return {iso:date.toISOString(),label:new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Ho_Chi_Minh'}).format(date)+' (giờ Việt Nam)'};
+ // PostgreSQL records microseconds; HTML time keeps the original validated timestamp.
+ return {iso:value,label:new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Ho_Chi_Minh'}).format(date)+' (giờ Việt Nam)'};
 }
