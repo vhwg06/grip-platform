@@ -1,0 +1,33 @@
+# Round3 developer repair and verification — ready for separate independent QA
+
+Frozen release6 reference `acf89a0fc854db565cd49e562d9ab06cfadf5f53`, tree `090a323201c83088f71a58be7a1baf2303d89b83`. This is developer verification of repairs, **not independent QA or complete SRS/Figma acceptance**. Hosted Actions validation attempt did not execute any recorded step; no artifact exists. The old VM was reset; exact runtime/spec source subset (299 tracked files) restored with SHA/mode checks, no caches/secrets, then rebuilt actual PostgreSQL17/Redis8/Rust/production-live Svelte and Chromium. Separate reviewed repair overlay never modified the frozen release6 source or rebuilt runtime.
+
+## Independently reported release6 defects and targeted developer disposition
+
+- Catalog MODEL-001 naming/omitted slug API normalization difference; MODEL-002/009/010/014/015 exact semantic conflict/lifecycle codes; MODEL-005 duplicated ProductImage entity identity across products. Admin repair: generated/stable normalized slugs and reserved identities, global media owner registry/migration retaining historic ownership, exact error precedence and lifecycle guard. Actual fresh HTTP semantic test passed; valid sale-ready/default and gallery/reference regressions preserved.
+- G12 staff Aftersales part/quality intents indistinguishable. Actual two same-line/quantity/reason synthetic cases with separate intent display in staff list/detail, human order code, mobile browser passed.
+- G06 / R6-ACC-01 guest Save sign-in lost returned PDP exact selected variant/quantity despite valid saved-list persistence. Actual 390/1440 browser restores exact selection and quantity, one save, ordinary revisit does not replay.
+- G23 / R6-ENG-01 moderation audit raw action/reason codes and actor/time not visible. Localized action/reason and authoritative actor/time displayed; preserve exact validated RFC3339 server timestamp including microseconds. Actual 390/1440 delivered-purchase review + moderation audit browser regression passed.
+- G11 assembly consent stale when delivery date/service/line terms changed. Actual mobile and desktop: changed date revokes, no stale quote accepted, returning to old date does not resurrect consent; explicit reconfirmation yields exact selected SKU/qty/fee historical snapshot.
+- R6-API-01 stale order header and cancellation controls after authoritative rejection. Combined detail/fulfillment refresh, no stale permission display while unresolved, explicit retry when projection fails, stable order ID lifecycle avoids repeated refresh loops. Actual 390/1440 normal stale rejection and partial refresh failure cases all passed.
+- SF04-A11Y-01 detached Add succeeds without visible success notice. Existing pending state transitions to actual success in the same live region even after leaving PDP; no duplicate cart or local notice. Actual 6 shell cases + 10 prior pending/navigation/retry cases passed; prior SF01–03 and available VIS-01 geometry rechecked.
+- G18 preliminary missed scheduled exposure was **not confirmed as a scheduler failure** in developer diagnosis. On rebuilt exact release6, 30 samples with actual Bangkok browser clock, UTC schedule request, fresh anonymous HTTP list/detail, staff state and reload UI showed both scheduled articles public during the window; paired removal occurs after, publish-only remains, canceled remains draft/hidden. Original repeated same-hash navigation never made fresh GET (1 request vs 31 with reload). No backend scheduling or speculative auto-refresh source patch. Independent QA must verify due window, cancellation and fresh list/detail. Separate diagnostic branch `repair/qa3-foundation` head `e6a364bb6343ddafec7ead90ea89b3d20ec6adb2`, source unchanged.
+
+## Actual developer verification
+
+- Rust: 22/22 unit tests. Forced package rebuild and fresh PG/Redis semantic slug route probe confirmed the new exact executable and migration, not stale cache.
+- Frontend: Svelte-check 0 errors/0 warnings, 36/36 unit tests, production live build pass. Scoped Node ESM import correction, actual timestamp precision correction and order-view refresh lifecycle correction included and retested.
+- HTTP: 16 fixture cases pass across fresh PostgreSQL/Redis services (15 suites plus sandbox-disabled run). Initial two older developer tests assumed omitted slug=private product ID and direct fixture media insert without new ownership record; corrected only fixture setup/canonical returned slug, retained assertions, both affected suites reran successfully (also typed dimensions). New catalog model semantic suite passed throughout. No backend change after the verified API binary build.
+- Actual browser: Storefront round3 shell/navigation 16/16, prior SF01–03 and VIS-01 geometry both widths; account G06/G23 four cases (390/1440); commerce G11 two and stale-order-refresh four actual cases; admin gallery/lifecycle/publication and distinct aftersales intent actual Chromium. These are scoped developer results only, not the next independent QA gate.
+- CI workflow: scope logic tested for repair, integration, exact prior full SHA reuse, quick-only denial of reuse, metadata lookup fail-safe full and PR full; YAML and non-CI fixture reset guard passed. Actual hosted run 51943730092 failed before any recorded scope step (logs unavailable); not claimed as hosted CI pass. Full local developer tests above are the real verification.
+
+## Durable checkpoints
+
+- Storefront `461f0c518fe4afbbe47b3fe1c817e324b5d85877`
+- Account/business `7fdd7d153b0828fdb5144ed4b04c515697b19a38`
+- Commerce `667fe1623be4931067cc83c4b45ef1de99f77b3d`
+- Admin `4d234a1a743fd966d9dc854171b21c8e8f911304`
+- Scoped CI workflow `1247cf7e1f634211b8e4ff01096b5f99f842a98f`
+- Hosted attempt failure record `qa/release6-hosted-attempt` / `46cd4643400769800429b9a9e1d5beae3ff7779b`
+
+QA round6 original textual reports remain in their dedicated private evidence branches; some screenshots and VM logs were lost. Do not invent or treat missing binary evidence as verified. Canonical spec and seven Gherkin files (62 scenarios) remain preserved. Gap inventory for prior release has 465 overlapping anchors, 80 pass/361 untested/4 blocked/19 conditional/1 ambiguous and 61 unmatched exact Catalog BDD scenarios; these counts are not unique SRS requirements or a coverage denominator. 516 full target rasters absent; one compared full screen was not exact, and separate two header component comparisons do not equal full-screen passes. Real payment/carrier/provider and complete SRS/Figma certification remain open. Independent next-round QA must test the exact frozen release7 candidate using actual browser+HTTP only, not developer source/tests.
