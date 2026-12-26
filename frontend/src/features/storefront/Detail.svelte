@@ -1,16 +1,17 @@
 <script lang="ts">
   import {onDestroy} from 'svelte';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';
   import {formatPrice, type CatalogProduct,type CatalogVariant,type Offer} from './catalog';
-  import {curatedSuggestions,checkConfiguration,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {addToCart,cartLines} from '../commerce/cart';
+  import {curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding} from './pending-add';
   import {savedSelections,refreshSavedSelections,toggleSavedSelection} from '../accountbiz/selection-saved';import Button from '../../lib/foundation/Button.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
   let {product,items,live}:{product:CatalogProduct;items:CatalogProduct[];live:boolean}=$props();
-  let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),saving=$state(false),adding=$state(false);
+  let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),saving=$state(false),attempting=$state(false);
   let priceOffer=$state<Offer|undefined>(),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
-  let photo=$state(''), token:AbortController|undefined, addedVariant=$state('');
+  let photo=$state(''), addedVariant=$state('');let mounted=true;
   function technicalValue(v:unknown):string{if(typeof v==='boolean')return v?'Có':'Không';if(v&&typeof v==='object'&&'mm'in v)return String(v.mm)+' mm';if(v&&typeof v==='object'&&'millimetres_scaled'in v&&'scale'in v)return (Number(v.millimetres_scaled)/Number(v.scale)).toLocaleString('vi-VN')+' mm';return String(v??'')}
   let vs=$derived(product.variants??[]), def=$derived(vs.find(v=>v.id===product.defaultVariantId));
   let used=$derived(allDimensions(product)), sel=$derived(vs.find(v=>used.every(d=>chosen[d.key]&&chosen[d.key]===chosenKey(v,d)))),
     selection=$derived(used.map(d=>chosenLabel(d,chosen[d.key])).filter(Boolean).join(' · ')), price=$derived(sel?.price_vnd??product.price);
+  let adding=$derived(attempting||isAdding($pendingAdds,product.id,sel?.id));
   let total=$derived($cartLines.filter(l=>l.id===product.id && l.variantId===sel?.id).reduce((sum,l)=>sum+l.quantity,0));
   let limit=$derived(Math.max(0,99-total)), incomplete=$derived(used.some(d=>!chosen[d.key]));
   let advisory=$state<Advisory|undefined>(),checking=$state(false),checkError=$state(false),advisoryRetry=$state(0),advisoryVariant:string|undefined;
@@ -32,23 +33,16 @@
   $effect(()=>{const v=sel;priceOffer=undefined;if(!live||!v)return;const ctl=new AbortController();
     fetchOffers([{product_id:product.id,variant_id:v.id}],ctl.signal).then(m=>{if(!ctl.signal.aborted)priceOffer=m.get(product.id+'|'+v.id)}).catch(()=>{});return()=>ctl.abort();});
   $effect(()=>{const id=product.id;review=undefined;reviewError=false;if(!live)return;const ctl=new AbortController();reviews(id,ctl.signal).then(r=>{if(!ctl.signal.aborted)review=r}).catch(()=>{if(!ctl.signal.aborted)reviewError=true});return()=>ctl.abort();});
-  onDestroy(()=>token?.abort());$effect(()=>{if(live)void refreshSavedSelections().catch(()=>{})});let isSaved=$derived(!!sel&&$savedSelections.some(s=>s.productId===product.id&&s.variantId===sel?.id));
+  onDestroy(()=>{mounted=false});$effect(()=>{if(live)void refreshSavedSelections().catch(()=>{})});let isSaved=$derived(!!sel&&$savedSelections.some(s=>s.productId===product.id&&s.variantId===sel?.id));
   async function add(){
    if(adding||blocked||!sel||checking||checkError||advisory?.eligible===false)return;
-   const selected=sel,config={...chosen},n=qty,oldPrice=price;
-   const ctl=new AbortController();token=ctl;adding=true;status='Đang thêm sản phẩm…';error=false;
-   try{
-    if(live){
-      const payload=payloadFor(used,config), confirmed=await checkConfiguration(product.slug??product.id,payload,ctl.signal);
-      const eligibility=await cartEligibility(product.id,selected.id,total+n,ctl.signal);if(ctl.signal.aborted)return;advisory=eligibility;advisoryVariant=selected.id;if(!eligibility.eligible)throw Error(advisoryMessage(eligibility.reason));
-      if(!confirmed||confirmed.id!==selected.id){advisory={eligible:false,reason:'unavailable'};throw Error(advisoryMessage('unavailable'))}
-      if(confirmed.price_vnd!==oldPrice)throw Error('Lựa chọn hoặc giá đã thay đổi. Hãy tải lại sản phẩm trước khi tiếp tục.');
-    }
-    if(ctl.signal.aborted)return;
-    addToCart({id:product.id,name:product.name,price:oldPrice,image:selected.image||product.image,variant:selection||selected.label,variantId:selected.id,configuration:selection,pack:selected.pack||undefined,quantity:n});
-    addedVariant=selection;status='Đã thêm vào giỏ hàng.';
-   }catch(e){if(!ctl.signal.aborted){error=true;status=e instanceof Error?e.message:'Không thể thêm vào giỏ.'}}
-   finally{if(!ctl.signal.aborted)adding=false}
+   const selected=sel,config={...chosen},n=qty,oldPrice=price,label=selection;
+   attempting=true;status='Đang thêm sản phẩm…';error=false;
+   const result=await beginAdd({productId:product.id,slug:product.slug??product.id,variantId:selected.id,name:product.name,price:oldPrice,quantity:n,configuration:label,variant:label||selected.label,pack:selected.pack||undefined,image:selected.image||product.image,live,dimensions:payloadFor(used,config)});
+   if(!mounted)return;
+   if(result.advisory){advisory=result.advisory;advisoryVariant=selected.id}
+   error=!result.ok;status=result.message;if(result.ok)addedVariant=label;
+   attempting=false;
   }
   async function save(){const selected=sel;if(!selected)return;saving=true;try{await toggleSavedSelection(product.id,selected.id);status=$savedSelections.some(s=>s.productId===product.id&&s.variantId===selected.id)?'Đã lưu lựa chọn.':'Đã bỏ lưu lựa chọn.';error=false}catch(e){error=true;status=e instanceof Error?e.message:'Không thể lưu sản phẩm.'}finally{saving=false}}
   let alternatives=$state<CatalogProduct[]>([]);

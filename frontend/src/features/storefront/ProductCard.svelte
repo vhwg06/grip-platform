@@ -1,20 +1,18 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte'; import {get} from 'svelte/store';import {cartLines,addToCart} from '../commerce/cart';import {getCatalogDetail,checkConfiguration,cartEligibility,advisoryMessage,type Advisory} from './repository';import {isLive} from '../../lib/api-config';
+  import { onDestroy } from 'svelte';import {cartLines} from '../commerce/cart';import {cartEligibility,advisoryMessage,type Advisory} from './repository';import {beginAdd,pendingAdds,isAdding} from './pending-add';import {isLive} from '../../lib/api-config';
   import { formatPrice, type CatalogProduct } from './catalog';
   let { product }: { product: CatalogProduct } = $props();
-  let direct=$derived((product.variantCount??product.variants?.length)===1),pending=$state(false),notice=$state(''),ok=$state(false),advice=$state<Advisory|undefined>();let token:AbortController|undefined;
+  let direct=$derived((product.variantCount??product.variants?.length)===1),attempting=$state(false),notice=$state(''),ok=$state(false),advice=$state<Advisory|undefined>();let mounted=true;
+  let pending=$derived(attempting||isAdding($pendingAdds,product.id,product.defaultVariantId));
   $effect(()=>{const id=product.id,v=product.defaultVariantId,n=$cartLines.filter(x=>x.id===id&&x.variantId===v).reduce((sum,x)=>sum+x.quantity,0)+1;advice=undefined;if(!direct||!isLive||!v)return;const ctl=new AbortController();cartEligibility(id,v,n,ctl.signal).then(r=>{if(!ctl.signal.aborted)advice=r}).catch(()=>{});return()=>ctl.abort()});
-  onDestroy(()=>token?.abort());
-  async function add(){if(!direct||pending||advice?.eligible===false)return;pending=true;notice='';ok=false;const ctl=new AbortController();token=ctl;
-   try{const p=isLive?await getCatalogDetail(product.slug??product.id,ctl.signal):product;const v=p?.variants?.find(x=>x.id===p.defaultVariantId);
-    if(!p||!v||p.variants?.length!==1)throw Error('Cấu hình đã thay đổi. Hãy xem chi tiết sản phẩm.');
-    if(isLive){const dims=v.typed_selection??Object.fromEntries(Object.entries({finish:v.finish,size:v.size,pack:v.pack}).filter(([,value])=>value));const resolved=await checkConfiguration(p.slug??p.id,dims,ctl.signal);
-      if(!resolved||resolved.id!==v.id||resolved.price_vnd!==product.price)throw Error('Thông tin sản phẩm đã thay đổi. Hãy xem chi tiết.');}
-    const n=get(cartLines).filter(l=>l.id===p.id&&l.variantId===v.id).reduce((t,l)=>t+l.quantity,0)+1;
-    const a=await cartEligibility(p.id,v.id,n,ctl.signal);if(!a.eligible)throw Error(advisoryMessage(a.reason));if(ctl.signal.aborted)return;
-    const label=v.typed_selection?v.label:[v.finish,v.size,v.pack].filter(Boolean).join(' · ');
-    addToCart({id:p.id,variantId:v.id,name:p.name,price:v.price_vnd,variant:label||v.label,configuration:label,pack:v.pack||undefined,image:v.image||p.image,quantity:1});ok=true;notice='Đã thêm vào giỏ hàng.';
-   }catch(e){if(!ctl.signal.aborted)notice=e instanceof Error?e.message:'Chưa thêm được vào giỏ.'}finally{if(!ctl.signal.aborted)pending=false}}
+  onDestroy(()=>{mounted=false});
+  async function add(){
+   const id=product.defaultVariantId;if(!direct||!id||pending||advice?.eligible===false)return;
+   attempting=true;notice='';ok=false;
+   const result=await beginAdd({productId:product.id,slug:product.slug??product.id,variantId:id,name:product.name,price:product.price,quantity:1,configuration:'',image:product.image,live:isLive,requireSingle:true});
+   if(!mounted)return;
+   ok=result.ok;notice=result.message;if(result.advisory)advice=result.advisory;attempting=false;
+  }
 </script>
 <article class="catalog-card">
   <a class="photo" href={'#/products/'+encodeURIComponent(product.slug??product.id)} aria-label={'Xem '+product.name}>{#if product.image}<img src={product.image} alt={product.name} loading="lazy" />{:else}<span class="no-photo">Chưa có ảnh</span>{/if}</a>
