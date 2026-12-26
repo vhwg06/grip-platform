@@ -33,7 +33,7 @@
   const orderLink=(o:ApiOrder)=>'#/orders/'+encodeURIComponent(o.id);
 
 </script>
-<main class={['gr-commerce',(tracking||cancel||(!id&&!pending&&!rows.length)) && 'narrow']}>
+<div class={['gr-commerce',(tracking||cancel||(!id&&!pending&&!rows.length)) && 'narrow']}>
   {#if id||tracking}<a class="back" href="#/orders">← Đơn hàng của tôi</a>{/if}
   {#if pending}<section class="empty" role="status"><h1>Đang tải đơn hàng…</h1></section>
   {:else if loadError}<section class="empty">{#if id&&cancelledRef===id}<h1>Yêu cầu hủy đã thành công</h1><p>Đơn đã được xác nhận hủy, nhưng chưa tải lại được chi tiết mới nhất.</p>{:else}<h1>Chưa tải được đơn hàng</h1>{/if}<p class="error" role="alert">{loadError}</p><Button onclick={()=>nonce++}>Thử lại</Button></section>
@@ -66,4 +66,4 @@
     {:else}<h2>Danh sách đơn hàng</h2><ul class="order-list">{#each paged as o(o.id)}<li><div><small>Đơn hàng · {dateText(o.created_at)}</small><strong>{o.code||o.id}</strong><p>{o.items.map(l=>l.name).join(' · ')}</p></div><div><small>Trạng thái</small><StatusBadge tone={gotOrder(o.status)?'success':'neutral'}>{statusLabel[o.status]||o.status}</StatusBadge></div><div><small>Tổng cộng</small><strong>{money(o.total_vnd)}</strong></div><a href={orderLink(o)}>Xem đơn →</a></li>{/each}</ul>{#if paged.length<rows.length}<Button variant="secondary" onclick={()=>visibleCount+=10}>Xem thêm đơn hàng</Button>{/if}{/if}
     <a href="#/aftersales">Yêu cầu sau mua</a>
   {/if}
-</main>
+</div>

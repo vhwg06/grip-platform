@@ -32,7 +32,7 @@
     }catch(e){failure=errText(e);if(api){try{liveOrders=[await api.detail(order.id)];liveCases=await api.returns();supportCases=await api.cases()}catch{refreshRequired=true;}}}finally{busy=false;}
   }
 </script>
-<main class="gr-commerce narrow">
+<div class="gr-commerce narrow">
   <a class="back" href={order?'#/orders/'+encodeURIComponent(order.id):'#/orders'}>← {order?'Quay về đơn hàng':'Đơn hàng của tôi'}</a>
   {#if pending}<h1>Đang tải yêu cầu…</h1>
   {:else if error}<h1>Chưa tải được thông tin</h1>{#if caseId}<p>Mã yêu cầu: {caseId}</p>{/if}<p class="error" role="alert">{error}</p><Button onclick={()=>nonce++}>Thử lại</Button>
@@ -71,4 +71,4 @@
     {#if !cases.length}<div class="empty"><h2>Chưa có yêu cầu</h2><p>Mở một đơn hàng để xem hỗ trợ và điều kiện trả sản phẩm.</p><a class="call" href="#/orders">Xem đơn hàng</a></div>
     {:else}<ul class="case-list">{#each cases as c(c.id)}<li><a href={'#/aftersales/'+encodeURIComponent(c.id)}>{c.id}</a><span>{statusLabel[c.status]||c.status}</span><small>{dateText(c.created_at)}</small></li>{/each}</ul>{/if}
   {/if}
-</main>
+</div>

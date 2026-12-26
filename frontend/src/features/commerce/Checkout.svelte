@@ -89,16 +89,16 @@
 </script>
 
 {#if step===4}
-<main class="gr-commerce narrow" data-figma-node="864:5500">
-  {#if receiptBusy}<p role="status">Đang kiểm tra đơn hàng…</p>{:else if receipt}
+<div class="gr-commerce narrow" data-figma-node="864:5500">
+  {#if receiptBusy}<h1 role="status">Đang kiểm tra đơn hàng…</h1>{:else if receipt}
     <div class="eyebrow">GRIP / {api?'ĐƠN HÀNG':'ĐƠN DEMO'}</div>
     <h1>Đã đặt hàng thành công</h1><p class="muted">Mã đơn giúp bạn xem lại chi tiết và theo dõi trạng thái.</p>
     <div class="panel"><dl class="rows"><div><dt>Mã đơn hàng</dt><dd>{receipt.code||receipt.id}</dd></div><div><dt>Tổng đơn hàng</dt><dd>{money(receipt.total_vnd)}</dd></div></dl></div>
     <a class="call" href={'#/orders/'+encodeURIComponent(receipt.id)}>Xem chi tiết đơn hàng</a>
   {:else}<h1>Không tìm thấy xác nhận</h1><p>{receiptError||'Không có đơn hàng tương ứng với phiên này.'}</p><a href="#/orders">Về đơn hàng của tôi</a>{/if}
-</main>
+</div>
 {:else}
-<main class="gr-commerce" data-figma-node={['864:4553','864:4868','864:5014','864:5240'][step]}>
+<div class="gr-commerce" data-figma-node={['864:4553','864:4868','864:5014','864:5240'][step]}>
   <nav class="progress" aria-label="Tiến trình đặt hàng">
     {#each steps as s,i}{#if i<step}<a href={'#'+hrefs[i]}>{s}</a>{:else}<span aria-current={i===step?'step':undefined}>{s}</span>{/if}{/each}
   </nav>
@@ -165,5 +165,5 @@
     {#if message}<p class="error" role="alert">{message}</p>{/if}
     </section>
   </div>
-</main>
+</div>
 {/if}
