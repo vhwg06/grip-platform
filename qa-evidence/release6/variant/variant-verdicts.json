@@ -1,0 +1,650 @@
+[
+  {
+    "id": "SC-GREEN-VARIANT-002",
+    "status": "PASS",
+    "detail": {
+      "missing": [
+        200,
+        {
+          "results": [
+            {
+              "error": "MISSING_DIMENSION_VALUE",
+              "index": 0,
+              "status": "failed"
+            }
+          ],
+          "revision": 1,
+          "warning": null
+        }
+      ],
+      "unexpected": [
+        200,
+        {
+          "results": [
+            {
+              "error": "UNEXPECTED_DIMENSION_VALUE",
+              "index": 0,
+              "status": "failed"
+            }
+          ],
+          "revision": 1,
+          "warning": null
+        }
+      ],
+      "persisted": 0
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-003",
+    "status": "PASS",
+    "detail": {
+      "outside": [
+        200,
+        {
+          "results": [
+            {
+              "error": "INVALID_DIMENSION_VALUE",
+              "index": 0,
+              "status": "failed"
+            }
+          ],
+          "revision": 1,
+          "warning": null
+        }
+      ],
+      "inactive": [
+        200,
+        {
+          "results": [
+            {
+              "error": "ATTRIBUTE_OPTION_INACTIVE",
+              "index": 0,
+              "status": "failed"
+            }
+          ],
+          "revision": 1,
+          "warning": null
+        }
+      ],
+      "persisted": 0
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-005",
+    "status": "PARTIAL",
+    "detail": {
+      "before": {
+        "active": false,
+        "canonical": "vqa-color=t:black handle",
+        "label": "black handle",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "45452b11-6f9b-4856-8745-bf24270450cc": "black handle"
+        },
+        "sku": "gr-0370586d481d4330a748c9fdfd86fb33",
+        "stock": 0,
+        "variant_id": "0370586d481d4330a748c9fdfd86fb33"
+      },
+      "response": [
+        200,
+        {
+          "results": [
+            {
+              "index": 0,
+              "status": "existing",
+              "variant_id": "0370586d481d4330a748c9fdfd86fb33"
+            }
+          ],
+          "revision": 2,
+          "warning": null
+        }
+      ],
+      "after": [
+        {
+          "active": false,
+          "canonical": "vqa-color=t:black handle",
+          "label": "black handle",
+          "pack": "",
+          "price_vnd": 0,
+          "selection": {
+            "45452b11-6f9b-4856-8745-bf24270450cc": "black handle"
+          },
+          "sku": "gr-0370586d481d4330a748c9fdfd86fb33",
+          "stock": 0,
+          "variant_id": "0370586d481d4330a748c9fdfd86fb33"
+        }
+      ],
+      "limit": "Generation is defined to treat existing as idempotent; distinct create command not observed."
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-006",
+    "status": "PARTIAL",
+    "detail": {
+      "before": {
+        "active": false,
+        "canonical": "vqa-length=n:200000000",
+        "label": "200 mm",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "6f7274eb-b575-4eff-93f2-2468eff7c908": {
+            "amount": 200,
+            "unit": "mm"
+          }
+        },
+        "sku": "gr-b044920e6e2347988083125de4120330",
+        "stock": 0,
+        "variant_id": "b044920e6e2347988083125de4120330"
+      },
+      "response": [
+        200,
+        {
+          "results": [
+            {
+              "index": 0,
+              "status": "existing",
+              "variant_id": "b044920e6e2347988083125de4120330"
+            }
+          ],
+          "revision": 2,
+          "warning": null
+        }
+      ],
+      "after": [
+        {
+          "active": false,
+          "canonical": "vqa-length=n:200000000",
+          "label": "200 mm",
+          "pack": "",
+          "price_vnd": 0,
+          "selection": {
+            "6f7274eb-b575-4eff-93f2-2468eff7c908": {
+              "amount": 200,
+              "unit": "mm"
+            }
+          },
+          "sku": "gr-b044920e6e2347988083125de4120330",
+          "stock": 0,
+          "variant_id": "b044920e6e2347988083125de4120330"
+        }
+      ],
+      "limit": "Generation idempotency observed instead of distinct create; reorder and authoritative client identity not observed."
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-007",
+    "status": "PASS",
+    "detail": {
+      "before": {
+        "active": false,
+        "canonical": "vqa-length=n:300000000",
+        "label": "300 mm",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "6f7274eb-b575-4eff-93f2-2468eff7c908": {
+            "amount": 300,
+            "unit": "mm"
+          }
+        },
+        "sku": "gr-5efa19e6df5149daa98fd0194dfe4642",
+        "stock": 0,
+        "variant_id": "5efa19e6df5149daa98fd0194dfe4642"
+      },
+      "write": [
+        200,
+        {
+          "revision": 4,
+          "values": [
+            {
+              "definition_id": "f0259da9-ac5f-48b4-96d6-46cebd5605f7",
+              "label": "VQA HandleLength",
+              "reference_name": null,
+              "value": {
+                "millimetres_scaled": 1200000000,
+                "scale": 1000000
+              }
+            }
+          ]
+        }
+      ],
+      "read": {
+        "revision": 4,
+        "values": [
+          {
+            "definition_id": "f0259da9-ac5f-48b4-96d6-46cebd5605f7",
+            "label": "VQA HandleLength",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 1200000000,
+              "scale": 1000000
+            }
+          }
+        ]
+      },
+      "after": {
+        "active": false,
+        "canonical": "vqa-length=n:300000000",
+        "label": "300 mm",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "6f7274eb-b575-4eff-93f2-2468eff7c908": {
+            "amount": 300,
+            "unit": "mm"
+          }
+        },
+        "sku": "gr-5efa19e6df5149daa98fd0194dfe4642",
+        "stock": 0,
+        "variant_id": "5efa19e6df5149daa98fd0194dfe4642"
+      },
+      "invalid_scope": [
+        422,
+        {
+          "error": "INVALID_VARIANT_TECHNICAL_VALUE"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-008",
+    "status": "BLOCKED",
+    "detail": {
+      "write": [
+        422,
+        "Failed to deserialize the JSON body into the target type: sku: unknown field `sku`, expected one of `revision`, `price_vnd`, `active`, `stock`, `default_variant_id` at line 1 column 21"
+      ],
+      "read": {
+        "active": false,
+        "canonical": "vqa-color=t:black",
+        "label": "black",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "45452b11-6f9b-4856-8745-bf24270450cc": "black"
+        },
+        "sku": "gr-44b5e0a5543e4051b8362a6f8fddb22d",
+        "stock": 0,
+        "variant_id": "44b5e0a5543e4051b8362a6f8fddb22d"
+      },
+      "duplicate": [
+        422,
+        "Failed to deserialize the JSON body into the target type: sku: unknown field `sku`, expected one of `revision`, `price_vnd`, `active`, `stock`, `default_variant_id` at line 1 column 21"
+      ],
+      "other": {
+        "active": false,
+        "canonical": "vqa-color=t:red",
+        "label": "red",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "45452b11-6f9b-4856-8745-bf24270450cc": "red"
+        },
+        "sku": "gr-d88a44c8d90547e6ac6fd0cf4f5b083e",
+        "stock": 0,
+        "variant_id": "d88a44c8d90547e6ac6fd0cf4f5b083e"
+      },
+      "limit": "No SKU editing control on observed UI; SKU field not verified as supported update contract."
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-011",
+    "status": "PARTIAL",
+    "detail": {
+      "fixed": [
+        200,
+        {
+          "definition_id": "89272a49-b491-4ef5-b1ad-3813d7d8cf62",
+          "reference_id": "f3a81692-8a9d-4876-afd1-9059b582222a",
+          "revision": 3,
+          "value": "f3a81692-8a9d-4876-afd1-9059b582222a"
+        }
+      ],
+      "fixed_variant": {
+        "active": false,
+        "canonical": "vqa-color=t:black",
+        "label": "black",
+        "pack": "VQA Pack",
+        "price_vnd": 0,
+        "selection": {
+          "45452b11-6f9b-4856-8745-bf24270450cc": "black"
+        },
+        "sku": "gr-43d0971d30e041bc9f13a29f62b1514b",
+        "stock": 0,
+        "variant_id": "43d0971d30e041bc9f13a29f62b1514b"
+      },
+      "dim_variant": {
+        "active": false,
+        "canonical": "vqa-packdef=r:f3a81692-8a9d-4876-afd1-9059b582222a",
+        "label": "VQA Pack",
+        "pack": "VQA Pack",
+        "price_vnd": 0,
+        "selection": {
+          "89272a49-b491-4ef5-b1ad-3813d7d8cf62": "f3a81692-8a9d-4876-afd1-9059b582222a"
+        },
+        "sku": "gr-97ab52c8018a4965a9718c6f630e6477",
+        "stock": 0,
+        "variant_id": "97ab52c8018a4965a9718c6f630e6477"
+      },
+      "after_rename": {
+        "active": false,
+        "canonical": "vqa-packdef=r:f3a81692-8a9d-4876-afd1-9059b582222a",
+        "label": "VQA Pack",
+        "pack": "VQA Pack",
+        "price_vnd": 0,
+        "selection": {
+          "89272a49-b491-4ef5-b1ad-3813d7d8cf62": "f3a81692-8a9d-4876-afd1-9059b582222a"
+        },
+        "sku": "gr-97ab52c8018a4965a9718c6f630e6477",
+        "stock": 0,
+        "variant_id": "97ab52c8018a4965a9718c6f630e6477"
+      },
+      "preview": {
+        "revision": 2,
+        "rows": [
+          {
+            "canonical": "vqa-packdef=r:f3a81692-8a9d-4876-afd1-9059b582222a",
+            "selection": {
+              "89272a49-b491-4ef5-b1ad-3813d7d8cf62": "f3a81692-8a9d-4876-afd1-9059b582222a"
+            },
+            "status": "existing",
+            "variant_id": "97ab52c8018a4965a9718c6f630e6477"
+          }
+        ],
+        "total": 1,
+        "warning": null
+      },
+      "limit": "Inactive/wrong kind validation and exact effective fixed Pack inheritance not proven."
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-012",
+    "status": "PARTIAL",
+    "detail": {
+      "images": [
+        {
+          "alt": "VQA one",
+          "id": "0ba3c75c-eb29-44fa-9ad2-fef1bfd3161c",
+          "path": "/assets/storefront/21a9cbcb40e42432.webp",
+          "primary_image": true
+        },
+        {
+          "alt": "VQA two",
+          "id": "be7adec0-7d2d-4f90-904d-49eb8b445539",
+          "path": "/assets/storefront/d17bb3947f042c85.webp",
+          "primary_image": false
+        }
+      ],
+      "variants": [
+        {
+          "active": false,
+          "canonical": "vqa-color=t:black",
+          "label": "black",
+          "pack": "",
+          "price_vnd": 0,
+          "selection": {
+            "45452b11-6f9b-4856-8745-bf24270450cc": "black"
+          },
+          "sku": "gr-656dc668607a4139bd4aa670e71714d4",
+          "stock": 0,
+          "variant_id": "656dc668607a4139bd4aa670e71714d4"
+        },
+        {
+          "active": false,
+          "canonical": "vqa-color=t:red",
+          "label": "red",
+          "pack": "",
+          "price_vnd": 0,
+          "selection": {
+            "45452b11-6f9b-4856-8745-bf24270450cc": "red"
+          },
+          "sku": "gr-7a33bc4d44734f6ab168bff94c06c2b7",
+          "stock": 0,
+          "variant_id": "7a33bc4d44734f6ab168bff94c06c2b7"
+        }
+      ],
+      "limit": "Actual variant media controls observed; independent ordering and cross-product rejection pending."
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-013",
+    "status": "PARTIAL",
+    "detail": {
+      "before": [
+        {
+          "active": true,
+          "canonical": "vqa-size=e:vqa-l",
+          "label": "L",
+          "pack": "",
+          "price_vnd": 99000,
+          "selection": {
+            "d65c6ddd-62ab-441d-9dac-d85d4304f71a": "e1c22273-644c-49b0-b3ce-8c9536d51525"
+          },
+          "sku": "gr-dda35374c5a54ad7837a70038db1a072",
+          "stock": 3,
+          "variant_id": "dda35374c5a54ad7837a70038db1a072"
+        },
+        {
+          "active": true,
+          "canonical": "vqa-size=e:vqa-m",
+          "label": "M",
+          "pack": "",
+          "price_vnd": 99000,
+          "selection": {
+            "d65c6ddd-62ab-441d-9dac-d85d4304f71a": "ca62fd0d-fc23-4d64-b179-f2ec50962788"
+          },
+          "sku": "gr-13bc434a8fa54c15b9703aa06c9f783c",
+          "stock": 3,
+          "variant_id": "13bc434a8fa54c15b9703aa06c9f783c"
+        }
+      ],
+      "public_before": {
+        "fixed_values": [
+          {
+            "definition_id": "89272a49-b491-4ef5-b1ad-3813d7d8cf62",
+            "label": "VQA Pack Definition",
+            "reference_name": "VQA Pack Renamed",
+            "value": "f3a81692-8a9d-4876-afd1-9059b582222a"
+          }
+        ],
+        "typed_dimensions": [
+          {
+            "definition_id": "d65c6ddd-62ab-441d-9dac-d85d4304f71a",
+            "code": "vqa-size",
+            "label": "VQA Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "ca62fd0d-fc23-4d64-b179-f2ec50962788",
+                "label": "M",
+                "key": "e:vqa-m",
+                "active": true
+              },
+              {
+                "value": "e1c22273-644c-49b0-b3ce-8c9536d51525",
+                "label": "L",
+                "key": "e:vqa-l",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "vqa-013",
+          "slug": "vqa-013",
+          "name": "vqa-013",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "dda35374c5a54ad7837a70038db1a072",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 99000,
+          "variant_count": 2,
+          "merchandising": null
+        },
+        "variants": [
+          {
+            "id": "dda35374c5a54ad7837a70038db1a072",
+            "sku": "gr-dda35374c5a54ad7837a70038db1a072",
+            "label": "L",
+            "price_vnd": 99000,
+            "finish": "",
+            "size": "L",
+            "pack": "",
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "d65c6ddd-62ab-441d-9dac-d85d4304f71a": "e1c22273-644c-49b0-b3ce-8c9536d51525"
+            },
+            "technical": []
+          },
+          {
+            "id": "13bc434a8fa54c15b9703aa06c9f783c",
+            "sku": "gr-13bc434a8fa54c15b9703aa06c9f783c",
+            "label": "M",
+            "price_vnd": 99000,
+            "finish": "",
+            "size": "M",
+            "pack": "",
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "d65c6ddd-62ab-441d-9dac-d85d4304f71a": "ca62fd0d-fc23-4d64-b179-f2ec50962788"
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "36a44781-d257-4690-8d2b-f0cffa4d61ed",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          },
+          {
+            "id": "9e7296f8-47e7-46c5-a210-191730f89b43",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "alt": "VQA two",
+            "primary_image": false
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "off": [
+        200,
+        {
+          "active": false,
+          "price_vnd": 99000,
+          "revision": 8,
+          "stock": 3,
+          "variant_id": "13bc434a8fa54c15b9703aa06c9f783c"
+        }
+      ],
+      "after": [
+        {
+          "active": true,
+          "canonical": "vqa-size=e:vqa-l",
+          "label": "L",
+          "pack": "",
+          "price_vnd": 99000,
+          "selection": {
+            "d65c6ddd-62ab-441d-9dac-d85d4304f71a": "e1c22273-644c-49b0-b3ce-8c9536d51525"
+          },
+          "sku": "gr-dda35374c5a54ad7837a70038db1a072",
+          "stock": 3,
+          "variant_id": "dda35374c5a54ad7837a70038db1a072"
+        },
+        {
+          "active": false,
+          "canonical": "vqa-size=e:vqa-m",
+          "label": "M",
+          "pack": "",
+          "price_vnd": 99000,
+          "selection": {
+            "d65c6ddd-62ab-441d-9dac-d85d4304f71a": "ca62fd0d-fc23-4d64-b179-f2ec50962788"
+          },
+          "sku": "gr-13bc434a8fa54c15b9703aa06c9f783c",
+          "stock": 3,
+          "variant_id": "13bc434a8fa54c15b9703aa06c9f783c"
+        }
+      ],
+      "public_after": {
+        "fixed_values": [
+          {
+            "definition_id": "89272a49-b491-4ef5-b1ad-3813d7d8cf62",
+            "label": "VQA Pack Definition",
+            "reference_name": "VQA Pack Renamed",
+            "value": "f3a81692-8a9d-4876-afd1-9059b582222a"
+          }
+        ],
+        "typed_dimensions": [
+          {
+            "definition_id": "d65c6ddd-62ab-441d-9dac-d85d4304f71a",
+            "code": "vqa-size",
+            "label": "VQA Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "e1c22273-644c-49b0-b3ce-8c9536d51525",
+                "label": "L",
+                "key": "e:vqa-l",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "vqa-013",
+          "slug": "vqa-013",
+          "name": "vqa-013",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "dda35374c5a54ad7837a70038db1a072",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 99000,
+          "variant_count": 1,
+          "merchandising": null
+        },
+        "variants": [
+          {
+            "id": "dda35374c5a54ad7837a70038db1a072",
+            "sku": "gr-dda35374c5a54ad7837a70038db1a072",
+            "label": "L",
+            "price_vnd": 99000,
+            "finish": "",
+            "size": "L",
+            "pack": "",
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "d65c6ddd-62ab-441d-9dac-d85d4304f71a": "e1c22273-644c-49b0-b3ce-8c9536d51525"
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "36a44781-d257-4690-8d2b-f0cffa4d61ed",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          },
+          {
+            "id": "9e7296f8-47e7-46c5-a210-191730f89b43",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "alt": "VQA two",
+            "primary_image": false
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "limit": "Exact public resolution, history and inactive SKU reserve not established."
+    }
+  }
+]
