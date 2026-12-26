@@ -40,7 +40,7 @@
  function toggleProduct(n:number,key:string){const ids=draft.blocks[n].value.split(',').filter(Boolean);draft.blocks[n].value=(ids.includes(key)?ids.filter(i=>i!==key):[...ids,key]).join(',');}
  const unsaved=$derived(!creating&&!!source&&JSON.stringify(documentOf(draft))!==JSON.stringify(documentOf(source)));
 </script>
-<main class="cms">
+<div class="cms">
  {#if waiting}<p role="status">Đang tải kho nội dung…</p>
  {:else if unauthorized}<h1>Quản trị nội dung</h1><p role="alert">{error}</p><a href="#/admin/products">Đăng nhập quản trị</a> <Button variant="secondary" onclick={load}>Kiểm tra lại</Button>
  {:else}
@@ -121,7 +121,7 @@
   </div>
  {:else}<h1>Không tìm thấy bản ghi</h1><a href="#/admin/content">Về kho nội dung</a>{/if}
  {/if}
-</main>
+</div>
 <style>
  .cms{max-width:1440px;margin:auto;padding:32px clamp(16px,3.5vw,50px) 80px}.cms h1{font:var(--page-heading);margin:4px 0 8px}.cms h2{font:var(--section-heading);margin:0 0 20px}.cms h3{font-size:16px;margin:0 0 8px}
  .titlebar,.inline,.block-head{display:flex;gap:16px;justify-content:space-between;align-items:center}.titlebar{margin:16px 0 32px}.kicker,.demo,small{font:var(--label);color:var(--muted)}.kicker{color:var(--accent);margin:0}.muted{color:var(--muted)}.demo{margin:0 0 16px}.primary{background:var(--accent);color:var(--surface);padding:12px 18px;text-decoration:none;border-radius:8px;white-space:nowrap}

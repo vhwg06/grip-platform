@@ -21,14 +21,14 @@
   .catch(e=>{if(!ac.signal.aborted)error=e instanceof Error?e.message:'Không tải được nội dung.';}).finally(()=>{if(!ac.signal.aborted)busy=false;});
   return()=>ac.abort();});
 </script>
-<svelte:head><title>{doc?.seo_title||doc?.title||(isAdmin?'Quản trị nội dung':'Ý tưởng và cẩm nang')} · GRIP</title>{#if !isAdmin}<meta name="description" content={doc?.seo_description||doc?.summary||'Khám phá ý tưởng và cẩm nang nội thất GRIP.'} />{/if}</svelte:head>
+<svelte:head>{#if !isAdmin}<meta name="description" content={doc?.seo_description||doc?.summary||'Khám phá ý tưởng và cẩm nang nội thất GRIP.'} />{/if}</svelte:head>
 {#if isAdmin}<ContentAdmin {path} />
-{:else if busy}<main class="hub"><p role="status">Đang tải nội dung…</p></main>
-{:else if error}<main class="hub"><h1>Chưa tải được nội dung</h1><p role="alert">{error}</p><button onclick={()=>refresh++}>Thử lại</button></main>
+{:else if busy}<div class="hub"><p role="status">Đang tải nội dung…</p></div>
+{:else if error}<div class="hub"><h1>Chưa tải được nội dung</h1><p role="alert">{error}</p><button onclick={()=>refresh++}>Thử lại</button></div>
 {:else if slug}
- {#if doc}<main><Reading {doc} {items} {products}/></main>{:else}<main class="hub"><h1>Nội dung không khả dụng</h1><a href="#/content">Trở lại Ý tưởng</a></main>{/if}
+ {#if doc}<div><Reading {doc} {items} {products}/></div>{:else}<div class="hub"><h1>Nội dung không khả dụng</h1><a href="#/content">Trở lại Ý tưởng</a></div>{/if}
 {:else}
- <main class="hub">
+ <div class="hub">
  <h1>Ý tưởng và cẩm nang</h1>
  {#if !tag&&!q&&!kind&&featured[0]}<article class="lead"><div class="label">Nội dung nổi bật · {kinds[featured[0].kind]}</div><h2>{featured[0].title}</h2><p>{featured[0].summary}</p><a href={'#/content/'+featured[0].slug}>Đọc {kinds[featured[0].kind].toLowerCase()} →</a></article>{/if}
  <section class="discover" aria-label="Khám phá theo chủ đề"><h2>Khám phá theo phòng và chủ đề</h2><div class="tags">{#each tags as t}<button aria-pressed={tag===t} onclick={()=>filter('tag',tag===t?'':t)}>{t}</button>{/each}</div></section>
@@ -39,7 +39,7 @@
  {#if q||tag||kind}<p class="results" aria-live="polite">{filtered.length} kết quả {tag?'· '+tag:''} <a href="#/content">Xóa bộ lọc</a></p>{/if}
  {#if filtered.length}<div class="cards">{#each filtered as item}<article><div class="label">{kinds[item.kind as Kind]}</div><h3><a href={'#/content/'+item.slug}>{item.title}</a></h3><p>{item.summary}</p><small>{item.tags.join(' · ')}</small></article>{/each}</div>
  {:else}<p class="empty">Chưa có nội dung phù hợp. Thử một phòng hoặc chủ đề khác.</p>{/if}
- </main>
+ </div>
 {/if}
 <style>
  .hub{max-width:1440px;margin:auto;padding:40px clamp(20px,4.5vw,64px) 80px}.hub h1{font:var(--page-heading);margin:0 0 28px}.label{font:var(--label);letter-spacing:.2px;color:var(--accent)}
