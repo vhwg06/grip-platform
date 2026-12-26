@@ -1,0 +1,174 @@
+{
+  "build": "9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd",
+  "cases": [
+    {
+      "id": "AUTH-CUSTOMER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-OTHER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-STAFF",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "AUTH-SUPPORT",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "G07-one-code-ui",
+      "srs": "PRO-I03",
+      "result": "PASS",
+      "expected": "normal cart coupon first 10% then 20% replacement; one discount not stacked",
+      "actual": {
+        "first_price": true,
+        "second_price": true,
+        "second_only": true,
+        "requests": [
+          {
+            "http": 200,
+            "request": {
+              "items": [
+                {
+                  "product_id": "moc",
+                  "variant_id": "natural",
+                  "quantity": 1
+                }
+              ],
+              "coupon_code": "QAFIRST"
+            },
+            "response": {
+              "automatic_discount_vnd": 0,
+              "coupon": {
+                "code": "QAFIRST",
+                "effect": "percent",
+                "id": "c7b1fb6d-1cae-4d9e-988c-6a09c3d1cebb",
+                "name": "QAFIRST",
+                "valid_until": null,
+                "value": 10
+              },
+              "coupon_discount_vnd": 319000,
+              "coupon_error": null,
+              "lines": [
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 3190000,
+                  "coupon_vnd": 319000,
+                  "effective_unit_vnd": 3190000,
+                  "product_id": "moc",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                }
+              ],
+              "regular_merchandise_vnd": 3190000,
+              "shipping_discount_vnd": 0,
+              "shipping_pending": true,
+              "shipping_vnd": 0,
+              "total_vnd": 2871000
+            }
+          },
+          {
+            "http": 200,
+            "request": {
+              "items": [
+                {
+                  "product_id": "moc",
+                  "variant_id": "natural",
+                  "quantity": 1
+                }
+              ],
+              "coupon_code": "QASECOND"
+            },
+            "response": {
+              "automatic_discount_vnd": 0,
+              "coupon": {
+                "code": "QASECOND",
+                "effect": "percent",
+                "id": "646372ec-c15d-41ec-85d6-2d312b1af795",
+                "name": "QASECOND",
+                "valid_until": null,
+                "value": 20
+              },
+              "coupon_discount_vnd": 638000,
+              "coupon_error": null,
+              "lines": [
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 3190000,
+                  "coupon_vnd": 638000,
+                  "effective_unit_vnd": 3190000,
+                  "product_id": "moc",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                }
+              ],
+              "regular_merchandise_vnd": 3190000,
+              "shipping_discount_vnd": 0,
+              "shipping_pending": true,
+              "shipping_vnd": 0,
+              "total_vnd": 2552000
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/c7b1fb6d-1cae-4d9e-988c-6a09c3d1cebb/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/646372ec-c15d-41ec-85d6-2d312b1af795/activate",
+      "status": 200
+    }
+  ]
+}
