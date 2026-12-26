@@ -1,5 +1,5 @@
 """Regression for release-4 checkout failures; synthetic local live backend only."""
-import os
+import os,uuid
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 url=os.environ["GRIP_URL"]
@@ -16,15 +16,27 @@ def buyer(page,zone,service):
  page.get_by_label("Hình thức nhận hàng").select_option(service)
  page.get_by_label("Lịch khả dụng").select_option(index=1)
 with sync_playwright() as p:
+ staff=p.request.new_context(base_url=url)
+ assert staff.post('/api/v1/admin/session',data={"token":os.environ["ADMIN_TOKEN"]}).status==204
+ code='QA'+uuid.uuid4().hex[:8].upper()
+ resp=staff.post('/api/v1/admin/promotions',data={"name":"QA cart refresh","kind":"coupon","code":code,"effect":"percent","value":10,"apply_to":"all"})
+ assert resp.ok,resp.status
+ assert staff.post('/api/v1/admin/promotions/'+resp.json()['id']+'/activate').ok
+ staff.dispose()
  browser=p.chromium.launch(executable_path=os.getenv("CHROMIUM","/usr/bin/chromium"),headless=True,args=["--no-sandbox"])
  for width in (1440,390):
   page=browser.new_page(viewport={"width":width,"height":900});errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
   page.goto(url+"/#/cart");add(page,"natural");add(page,"dark")
   amount(page,"6.380.000")
+  page.get_by_text('Mã khuyến mãi',exact=True).first.click()
+  page.get_by_placeholder('Nhập mã khuyến mãi').fill(code)
+  page.get_by_role('button',name='Áp dụng').click()
+  amount(page,"638.000")
   add(page,"natural")
   page.goto(url+"/#/checkout")
   amount(page,"9.570.000")
-  assert not summary(page).get_by_text("6.380.000",exact=False).count() or summary(page).get_by_text("6.380.000",exact=False).count()==1 # two Natural units also line total
+  amount(page,"957.000")
+  expect(summary(page).locator('dl').get_by_text("638.000",exact=False)).to_have_count(0)
   expect(summary(page).get_by_text("3 sản phẩm")).to_be_visible()
   page.screenshot(path=dir/f"stale-requote-{width}.png",full_page=True)
   buyer(page,"HCM","hcm-delivery")
@@ -34,13 +46,13 @@ with sync_playwright() as p:
   page.get_by_role("checkbox",name="Tôi đồng ý phí và lịch lắp đặt đã chọn.").check()
   page.screenshot(path=dir/f"assembly-line-{width}.png",full_page=True)
   page.get_by_role("button",name="Tiếp tục thanh toán").click()
-  amount(page,"9.800.000")
+  amount(page,"8.843.000")
   amount(page,"80.000");amount(page,"150.000")
   assert not summary(page).get_by_text("Tính sau khi chọn dịch vụ").count()
   page.screenshot(path=dir/f"payment-fees-{width}.png",full_page=True)
   page.get_by_role("checkbox").check()
   page.get_by_role("button",name="Kiểm tra đơn hàng").click()
-  amount(page,"9.800.000")
+  amount(page,"8.843.000")
   expect(page.get_by_text("Lắp đặt theo sản phẩm",exact=True)).to_be_visible()
   page.get_by_role("button",name="Xác nhận đặt hàng").click()
   expect(page.get_by_role("heading",name="Đã đặt hàng thành công")).to_be_visible()
