@@ -1,0 +1,257 @@
+{
+  "build": "9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd",
+  "cases": [
+    {
+      "id": "BULK-003-mixed",
+      "srs": "SC-GREEN-BULK-003",
+      "result": "PASS",
+      "expected": "default guard per-item semantic; other item inactivates without rollback",
+      "actual": {
+        "results": [
+          {
+            "status": 409,
+            "error": "DEFAULT_VARIANT_NOT_SALE_READY"
+          },
+          {
+            "status": 200,
+            "error": null
+          }
+        ],
+        "inactive_after": 1
+      }
+    },
+    {
+      "id": "BULK-003-last",
+      "srs": "SC-GREEN-BULK-003",
+      "result": "PASS",
+      "expected": "last sale-ready variant fails semantic VARIANT_NOT_SALE_READY, remaining active unchanged",
+      "actual": {
+        "http": 409,
+        "error": "VARIANT_NOT_SALE_READY",
+        "active_remaining": 1
+      }
+    },
+    {
+      "id": "HARNESS",
+      "result": "HARNESS_ERROR",
+      "detail": "Locator.select_option: Timeout 7000ms exceeded.\nCall log:\n  - waiting for locator(\"select\").filter(has=locator(\"option\").filter(has_text=\"QA Box\"))\n    - locator resolved to <select>…</select>\n  - attempting select option action\n    2 × waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n    - waiting 20ms\n    2 × waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n      - waiting 100ms\n    12 × waiting for element to be visible and enabled\n       - did not find some options\n     - retrying select option action\n       - waiting 500ms\n"
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/dimensions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-bulk/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-bulk/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/gallery",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/gallery",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/cc39e18c0128499882c9a70a366320ca",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/a4dab1bab3974f16afee09b43bbc4453",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/5c02bb8635b943d29f1ea7f388d39362",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-other/dimensions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-other/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-other/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-other/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-other/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-other/gallery",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-other/gallery",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-other/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-other/typed-variants/315b3b9f6edf407d98373ea4079d15a3",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-other",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/5c02bb8635b943d29f1ea7f388d39362",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/cc39e18c0128499882c9a70a366320ca",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    }
+  ]
+}
