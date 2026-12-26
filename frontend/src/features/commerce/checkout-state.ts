@@ -1,7 +1,7 @@
 import {get,writable} from 'svelte/store';
 import {cartLines,replaceCart} from './cart';
 import {draft} from './order-view';
-import {clearStaleAssemblyConsent} from './assembly-consent';
+import {clearStaleAssemblyConsent} from './assembly-consent.ts';
 import type {TenderMethod,TenderAttempt} from './api';
 import type {ProductSelection} from './domain';
 export type BusinessSource={businessId:string;businessName?:string;handoffId?:string;quotationRef?:string};

@@ -1,5 +1,5 @@
 import type { CartLine } from './domain';
-import {currentAssemblyConsent} from './assembly-consent';
+import {currentAssemblyConsent} from './assembly-consent.ts';
 import type {Accepted,DeliveryOption,FulfillmentInput,BusinessSource,Pricing,QuoteSnapshot} from './checkout-state';
 
 export interface CheckoutFields {customer_name:string;phone:string;delivery_address:string;note:string}
