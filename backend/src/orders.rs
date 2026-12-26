@@ -1,3 +1,4 @@
+mod fulfillment_address;
 use crate::{common::*,model::*};
 use axum::{Extension,Json,extract::{Path,State},http::{HeaderMap,StatusCode}};
 use serde::{Deserialize,Serialize};
@@ -5,14 +6,14 @@ use serde_json::{json,Value};
 use std::collections::BTreeMap;
 use uuid::Uuid;
 #[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct RequestLine{product_id:String,variant_id:String,quantity:i32}
-#[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct NewOrder{items:Vec<RequestLine>,quote_id:Uuid,customer_name:String,phone:String,delivery_address:String,payment_method:String,payment_attempt_id:Option<Uuid>,#[serde(default)]note:String}
+#[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct NewOrder{items:Vec<RequestLine>,quote_id:Uuid,customer_name:String,phone:String,#[serde(default)]delivery_address:String,payment_method:String,payment_attempt_id:Option<Uuid>,#[serde(default)]note:String}
 #[derive(Deserialize)]pub struct NewReturn{line_id:Option<Uuid>,product_id:Option<String>,quantity:i32,reason:String}
 #[derive(Deserialize)]pub struct Change{pub status:String}
 fn query_order()->&'static str{"SELECT o.*,(o.status IN ('pending','confirmed') AND NOT EXISTS(SELECT 1 FROM order_fulfillments f WHERE f.order_id=o.id AND f.status NOT IN ('preparing','cancelled'))) AS can_cancel,
 (o.status='delivered' AND EXISTS(SELECT 1 FROM jsonb_array_elements(o.items) x WHERE (x->>'quantity')::int >
  (SELECT coalesce(sum(r.quantity),0) FROM return_requests r WHERE r.order_id=o.id AND r.line_id=(x->>'line_id')::uuid AND r.status<>'rejected'))) AS can_return FROM orders o"}
 fn prepare(b:&NewOrder)->Result<BTreeMap<(String,String),i32>>{
- if !text_in(&b.customer_name,1,120)||!text_in(&b.phone,6,32)||!text_in(&b.delivery_address,1,550)||!text_in(&b.note,0,1000)||!matches!(b.payment_method.as_str(),"cod"|"sandbox") || (b.payment_method=="cod"&&b.payment_attempt_id.is_some())||b.items.is_empty()||b.items.len()>100{return Err(bad("Kiểm tra thông tin giao hàng, thanh toán và giỏ hàng."))}
+ if !text_in(&b.customer_name,1,120)||!text_in(&b.phone,6,32)||!text_in(&b.delivery_address,0,550)||!text_in(&b.note,0,1000)||!matches!(b.payment_method.as_str(),"cod"|"sandbox") || (b.payment_method=="cod"&&b.payment_attempt_id.is_some())||b.items.is_empty()||b.items.len()>100{return Err(bad("Kiểm tra thông tin giao hàng, thanh toán và giỏ hàng."))}
  let mut m=BTreeMap::new();for x in &b.items{if !valid_id(&x.product_id)||!valid_id(&x.variant_id)||!(1..=99).contains(&x.quantity){return Err(bad("Biến thể/số lượng không hợp lệ."));}
  if m.insert((x.product_id.clone(),x.variant_id.clone()),x.quantity).is_some(){return Err(bad("Trùng cấu hình trong giỏ."));}}Ok(m)
 }
@@ -33,6 +34,11 @@ pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderM
  snapshots.push(Line{line_id:Uuid::new_v4(),product_id,variant_id,quantity,name:row.0,sku:row.1,variant_label:row.2,finish:row.3,size:row.4,pack:row.5,unit_price_vnd:row.6});
  }
  let settlement=crate::commerce_quote::consume(&mut tx,&a,&s,b.quote_id,&snapshots).await?;
+ // Fulfillment method is authoritative from the consumed, revalidated quote.
+ // A missing delivery address must roll back all reservations, including the
+ // quote and inventory. Pickup never persists an invented delivery address.
+ let delivery_address=fulfillment_address::accepted_address(settlement.snapshot.pointer("/fulfillment/method").and_then(Value::as_str),&b.delivery_address)
+  .map_err(|e|match e{fulfillment_address::AddressError::MissingDelivery=>bad("Cần địa chỉ giao hàng."),fulfillment_address::AddressError::InvalidMethod=>conflict("Phương thức giao nhận không hợp lệ.")})?;
  if settlement.promotion.coupon_error.is_some(){return Err(conflict("Ưu đãi cần được xác nhận lại."))}
  let total=settlement.snapshot.get("total_vnd").and_then(Value::as_i64).filter(|v|*v>=0).ok_or_else(||conflict("Báo giá không hợp lệ."))?;
  let payment_attempt=if b.payment_method=="sandbox"{let attempt=b.payment_attempt_id.ok_or_else(||conflict("Thiếu xác nhận thanh toán."))?; crate::sandbox_payment::verify(&mut tx,s.owner,b.quote_id,attempt,total).await?;Some(attempt)}else{None};
@@ -40,7 +46,7 @@ pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderM
  let handoff=settlement.snapshot.pointer("/handoff/handoff_id").and_then(Value::as_str).and_then(|x|Uuid::parse_str(x).ok());
  let id=Uuid::new_v4();let code=format!("GR-{}",&id.simple().to_string()[..12].to_ascii_uppercase()); 
  sqlx::query("INSERT INTO orders(id,code,owner_id,idempotency_key,status,total_vnd,items,customer_name,phone,delivery_address,payment_method,note,request_body,checkout_snapshot) VALUES($1,$2,$3,$4,'pending',$5,$6,$7,$8,$9,$10,$11,$12,$13)")
- .bind(id).bind(code).bind(s.owner).bind(key).bind(total).bind(sqlx::types::Json(&snapshots)).bind(b.customer_name.trim()).bind(b.phone.trim()).bind(b.delivery_address.trim()).bind(b.payment_method).bind(b.note.trim()).bind(body).bind(checkout_snapshot).execute(&mut *tx).await?;
+ .bind(id).bind(code).bind(s.owner).bind(key).bind(total).bind(sqlx::types::Json(&snapshots)).bind(b.customer_name.trim()).bind(b.phone.trim()).bind(delivery_address).bind(b.payment_method).bind(b.note.trim()).bind(body).bind(checkout_snapshot).execute(&mut *tx).await?;
  if let Some(attempt)=payment_attempt{crate::sandbox_payment::consume(&mut tx,attempt,id).await?;}crate::promotions::record_order(&mut tx,id,&settlement.promotion).await?;if let Some(h)=handoff{crate::business::mark_placed(&mut tx,h,id).await?;}
  sqlx::query("INSERT INTO order_events(order_id,status,actor) VALUES($1,'pending','customer')").bind(id).execute(&mut *tx).await?;
  let o=sqlx::query_as::<_,Order>(&format!("{} WHERE o.id=$1",query_order())).bind(id).fetch_one(&mut *tx).await?;tx.commit().await?;increment_catalog(&a).await;Ok((StatusCode::CREATED,Json(o)))
