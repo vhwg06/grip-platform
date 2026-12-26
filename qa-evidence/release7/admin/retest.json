@@ -1,0 +1,1149 @@
+{
+  "release": "9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd",
+  "tree": "b594589b8fcf5cdf963da4f96fe6073fd6e233f4",
+  "cases": [
+    {
+      "id": "anonymous identity",
+      "status": "PASS",
+      "expected": "anonymous has no named operator",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nĐăng nhập quản trị\n\nPhiên này chỉ dành cho người vận hành.\n\nEmail quản trị\nMật khẩu quản trị\nDùng mã thiết lập quản trị\nĐăng nhập"
+    },
+    {
+      "id": "staff name",
+      "status": "PASS",
+      "expected": "real signed-in identity",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\nSản phẩm\n\nQuản lý sản phẩm, phiên bản và trạng thá"
+    },
+    {
+      "id": "support name / role",
+      "status": "PASS",
+      "expected": "correct role and forbidden catalog",
+      "actual": "Đến nội dung chính\nGRIP\nKhách hàng\nQA support\nHỗ trợ\nPhiên quản trị\nĐăng xuất\nKhách hàng\n← Sản phẩm\nKhách hàng\nTìm khách hàng\nTrạng thái\nTất cả\nHoạt động\nĐã vô hiệu hóa\nTìm kiếm\nQA Customer\nqa-customer@example.test\nHoạt động\nXem hồ sơ\nQA Other Customer\nqa-other@example.test\nHoạt động\nXem hồ sơ"
+    },
+    {
+      "id": "MODEL-001",
+      "status": "PARTIAL",
+      "expected": "API omitted slug name-normalized; full aggregate ownership not separately checked",
+      "actual": "(201, {'revision': 1, 'default_variant_id': None, 'id': 'qa-r7-id', 'slug': 'grip-handle-a', 'name': 'Grip Handle A', 'category': 'Ghế băng', 'description': '', 'price_vnd': 0, 'stock': 0, 'status': 'draft', 'image': None, 'variants': []})"
+    },
+    {
+      "id": "MODEL-002",
+      "status": "PASS",
+      "expected": "explicit draft slug edit, rename preserves, duplicate exact error",
+      "actual": "[(200, {'revision': 2, 'default_variant_id': None, 'id': 'qa-r7-slug', 'slug': 'qa-r7-premium', 'name': 'QA slug', 'category': 'Ghế băng', 'description': '', 'price_vnd': 0, 'stock': 0, 'status': 'draft', 'image': None, 'variants': []}), (200, {'revision': 3, 'default_variant_id': None, 'id': 'qa-r7-slug', 'slug': 'qa-r7-premium', 'name': 'QA rename', 'category': 'Ghế băng', 'description': '', 'price_vnd': 0, 'stock': 0, 'status': 'draft', 'image': None, 'variants': []}), (409, {'error': 'PRODUCT_SLUG_ALREADY_EXISTS'})]"
+    },
+    {
+      "id": "MODEL-015",
+      "status": "PASS",
+      "expected": "Draft archive denied exact PRODUCT_MODEL_NOT_ACTIVE",
+      "actual": "(409, {'error': 'PRODUCT_MODEL_NOT_ACTIVE'})"
+    },
+    {
+      "id": "MODEL-013",
+      "status": "PARTIAL",
+      "expected": "both draft and absent exact codes, existing retained; other states still need test",
+      "actual": "[(409, {'error': 'INVALID_PRODUCT_LIFECYCLE_TRANSITION'}), (404, {'error': 'PRODUCT_MODEL_NOT_FOUND'})]"
+    },
+    {
+      "id": "readiness regression",
+      "status": "PASS",
+      "expected": "structured publish blockers, draft remains private",
+      "actual": "(422, {'error': 'PRODUCT_NOT_PUBLISHABLE', 'issues': [{'code': 'MISSING_PRIMARY_MEDIA', 'field': 'primary_image', 'message': 'Thêm ảnh chính của sản phẩm.', 'scope': 'product_model', 'section': 'media', 'target_id': 'qa-r7-slug'}, {'code': 'NO_SALE_READY_VARIANT', 'field': 'variants', 'message': 'Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.', 'scope': 'product_model', 'section': 'variants', 'target_id': 'qa-r7-slug'}, {'code': 'DEFAULT_VARIANT_REQUIRED', 'field': 'default_variant_id', 'message': 'Chọn phiên bản mặc định đang sẵn sàng bán.', 'scope': 'product_model', 'section': 'default-variant', 'target_id': 'qa-r7-slug'}], 'readiness': {'blockers': [{'code': 'MISSING_PRIMARY_MEDIA', 'field': 'primary_image', 'message': 'Thêm ảnh chính của sản phẩm.', 'scope': 'product_model', 'section': 'media', 'target_id': 'qa-r7-slug'}, {'code': 'NO_SALE_READY_VARIANT', 'field': 'variants', 'message': 'Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.', 'scope': 'product_model', 'section': 'variants', 'target_id': 'qa-r7-slug'}, {'code': 'DEFAULT_VARIANT_REQUIRED', 'field': 'default_variant_id', 'message': 'Chọn phiên bản mặc định đang sẵn sàng bán.', 'scope': 'product_model', 'section': 'default-variant', 'target_id': 'qa-r7-slug'}], 'passed_count': 5, 'ready': False, 'total_count': 8, 'warnings': []}})"
+    },
+    {
+      "id": "readiness mobile UI",
+      "status": "PASS",
+      "expected": "mobile blockers displayed",
+      "actual": "h sản phẩm\n\nChưa có thư viện ảnh riêng.\n\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nLưu thuộc tính\nQuản lý danh mục\nThông tin từ dịch vụ thương mại\n\nGiá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n\nGiá cơ sở (₫)\nTồn kho tổng\nĐăng bán\n\nBản nháp\n\nPhiên bản mặc định\nChưa chọn\n\nLưu thay đổi để kiểm tra điều kiện đăng bán.\n\nLưu thay đổi\nXem trước\nĐiều kiện đăng bán\nChưa sẵn sàng đăng bán\n\n5/8 điều kiện đạt · 3 mục cần xử lý\n\nCác mục cần hoàn thiện\nẢnh chính\n\nThêm ảnh chính của sản phẩm.\n\nMISSING_PRIMARY_MEDIA\nĐi đến mục cần sửa\nPhiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa\nPhiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa\n\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n\nKiểm tra lại\nVòng đời\n\nĐăng bán chỉ khi đủ điều kiện.\n\nĐăng bán"
+    },
+    {
+      "id": "MODEL-005",
+      "status": "PASS",
+      "expected": "ordering+one primary replacement, one distinct ProductImage entity owner, reusable asset path",
+      "actual": "[(200, {'media': [{'alt': 'QA synthetic', 'id': '846d0b24-753b-4cac-8587-d581e31005ff', 'path': '/assets/storefront/21a9cbcb40e42432.webp', 'primary_image': True}, {'alt': 'QA synthetic', 'id': 'd2cd91b2-4fe2-4c55-af3b-fa5f951546fe', 'path': '/assets/storefront/d17bb3947f042c85.webp', 'primary_image': False}], 'previous_schema_revision': 0, 'revision': 1, 'schema_revision': 0}), (200, {'media': [{'alt': 'QA synthetic', 'id': 'd2cd91b2-4fe2-4c55-af3b-fa5f951546fe', 'path': '/assets/storefront/d17bb3947f042c85.webp', 'primary_image': True}, {'alt': 'QA synthetic', 'id': '846d0b24-753b-4cac-8587-d581e31005ff', 'path': '/assets/storefront/21a9cbcb40e42432.webp', 'primary_image': False}], 'previous_schema_revision': 0, 'revision': 2, 'schema_revision': 0}), (409, {'error': 'PRODUCT_IMAGE_ALREADY_OWNED'}), {'media': [{'alt': 'QA synthetic', 'id': 'd2cd91b2-4fe2-4c55-af3b-fa5f951546fe', 'path': '/assets/storefront/d17bb3947f042c85.webp', 'primary_image': True}, {'alt': 'QA synthetic', 'id': '846d0b24-753b-4cac-8587-d581e31005ff', 'path': '/assets/storefront/21a9cbcb40e42432.webp', 'primary_image': False}], 'revision': 2}, {'media': [], 'revision': 0}, (200, {'media': [{'alt': 'QA synthetic', 'id': '0946d92c-c27c-4582-aa48-19b6a96b78b3', 'path': '/assets/storefront/21a9cbcb40e42432.webp', 'primary_image': True}], 'previous_schema_revision': 0, 'revision': 1, 'schema_revision': 0})]"
+    },
+    {
+      "id": "same-tab revision regression",
+      "status": "PASS",
+      "expected": "same-tab gallery→SKU accepted without stale",
+      "actual": "{'revision': 5, 'default_variant_id': '3d40c5c2c9cc4841bd604f996d6be028', 'id': 'qa-r7-active', 'slug': 'qa-r7-active', 'name': 'QA active', 'category': 'Ghế băng', 'description': '', 'price_vnd': 125000, 'stock': 3, 'status': 'draft', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': '3d40c5c2c9cc4841bd604f996d6be028', 'label': 'QA Small', 'stock': 3, 'sku': 'gr-3d40c5c2c9cc4841bd604f996d6be028', 'finish': '', 'size': 'QA Small', 'pack': '', 'price_vnd': 125000}]}"
+    },
+    {
+      "id": "MODEL-012",
+      "status": "PASS",
+      "expected": "stale publish denied no mutation",
+      "actual": "(409, {'error': 'STALE_PRODUCT_MODEL'})"
+    },
+    {
+      "id": "MODEL-008",
+      "status": "PASS",
+      "expected": "full fixture fixed value/typed primary/default and fresh activation after stale denied",
+      "actual": "[(200, {'revision': 8, 'default_variant_id': '3d40c5c2c9cc4841bd604f996d6be028', 'id': 'qa-r7-active', 'slug': 'qa-r7-active', 'name': 'QA active', 'category': 'Ghế băng', 'description': 'QA first writer', 'price_vnd': 125000, 'stock': 3, 'status': 'published', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': '3d40c5c2c9cc4841bd604f996d6be028', 'label': 'QA Small', 'stock': 3, 'sku': 'gr-3d40c5c2c9cc4841bd604f996d6be028', 'finish': '', 'size': 'QA Small', 'pack': '', 'price_vnd': 125000}]}), True]"
+    },
+    {
+      "id": "MODEL-014",
+      "status": "PASS",
+      "expected": "published slug immutable exact error",
+      "actual": "(409, {'error': 'PRODUCT_MODEL_NOT_DRAFT'})"
+    },
+    {
+      "id": "MODEL-010",
+      "status": "PASS",
+      "expected": "last sale-ready deactivation denied exact VARIANT_NOT_SALE_READY",
+      "actual": "(409, {'error': 'VARIANT_NOT_SALE_READY'})"
+    },
+    {
+      "id": "MODEL-009",
+      "status": "PASS",
+      "expected": "explicit terminal transition, public list/detail absent, republish and duplicate semantic errors",
+      "actual": "[{'revision': 9, 'default_variant_id': '3d40c5c2c9cc4841bd604f996d6be028', 'id': 'qa-r7-active', 'slug': 'qa-r7-active', 'name': 'QA active', 'category': 'Ghế băng', 'description': 'QA first writer', 'price_vnd': 125000, 'stock': 3, 'status': 'archived', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': '3d40c5c2c9cc4841bd604f996d6be028', 'label': 'QA Small', 'stock': 3, 'sku': 'gr-3d40c5c2c9cc4841bd604f996d6be028', 'finish': '', 'size': 'QA Small', 'pack': '', 'price_vnd': 125000}]}, (409, {'error': 'INVALID_PRODUCT_LIFECYCLE_TRANSITION'}), (409, {'error': 'PRODUCT_SLUG_ALREADY_EXISTS'}), 'Đến nội dung chính\\nGRIP\\nKhông tìm thấy sản phẩm.\\nThử lạiTrở về danh mục']"
+    },
+    {
+      "id": "MODEL-013 archived subcase",
+      "status": "PASS",
+      "expected": "archived cannot be removed",
+      "actual": "(409, {'error': 'INVALID_PRODUCT_LIFECYCLE_TRANSITION'})"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r7-id",
+        "name": "Grip Handle A",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r7-id",
+        "slug": "grip-handle-a",
+        "name": "Grip Handle A",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r7-slug",
+        "name": "QA slug",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-slug"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r7-slug",
+        "slug": "qa-r7-slug",
+        "name": "QA slug",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-slug",
+      "status": 200,
+      "payload": {
+        "id": "qa-r7-slug",
+        "name": "QA slug",
+        "slug": "qa-r7-premium",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "revision": 1,
+        "default_variant_id": null,
+        "image": null,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 2,
+        "default_variant_id": null,
+        "id": "qa-r7-slug",
+        "slug": "qa-r7-premium",
+        "name": "QA slug",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-slug",
+      "status": 200,
+      "payload": {
+        "id": "qa-r7-slug",
+        "name": "QA rename",
+        "slug": "qa-r7-premium",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "revision": 2,
+        "default_variant_id": null,
+        "image": null,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 3,
+        "default_variant_id": null,
+        "id": "qa-r7-slug",
+        "slug": "qa-r7-premium",
+        "name": "QA rename",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 409,
+      "payload": {
+        "id": "qa-r7-dup",
+        "name": "QA duplicate",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-premium"
+      },
+      "response": {
+        "error": "PRODUCT_SLUG_ALREADY_EXISTS"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-slug",
+      "status": 409,
+      "payload": {
+        "id": "qa-r7-slug",
+        "name": "QA rename",
+        "slug": "qa-r7-premium",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "archived",
+        "price_vnd": 0,
+        "stock": 0,
+        "revision": 3,
+        "default_variant_id": null,
+        "image": null,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "error": "PRODUCT_MODEL_NOT_ACTIVE"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/products/qa-r7-slug",
+      "status": 409,
+      "payload": null,
+      "response": {
+        "error": "INVALID_PRODUCT_LIFECYCLE_TRANSITION"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/products/qa-r7-missing",
+      "status": 404,
+      "payload": null,
+      "response": {
+        "error": "PRODUCT_MODEL_NOT_FOUND"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-slug",
+      "status": 422,
+      "payload": {
+        "id": "qa-r7-slug",
+        "name": "QA rename",
+        "slug": "qa-r7-premium",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "published",
+        "price_vnd": 0,
+        "stock": 0,
+        "revision": 3,
+        "default_variant_id": null,
+        "image": null,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "error": "PRODUCT_NOT_PUBLISHABLE",
+        "issues": [
+          {
+            "code": "MISSING_PRIMARY_MEDIA",
+            "field": "primary_image",
+            "message": "Thêm ảnh chính của sản phẩm.",
+            "scope": "product_model",
+            "section": "media",
+            "target_id": "qa-r7-slug"
+          },
+          {
+            "code": "NO_SALE_READY_VARIANT",
+            "field": "variants",
+            "message": "Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.",
+            "scope": "product_model",
+            "section": "variants",
+            "target_id": "qa-r7-slug"
+          },
+          {
+            "code": "DEFAULT_VARIANT_REQUIRED",
+            "field": "default_variant_id",
+            "message": "Chọn phiên bản mặc định đang sẵn sàng bán.",
+            "scope": "product_model",
+            "section": "default-variant",
+            "target_id": "qa-r7-slug"
+          }
+        ],
+        "readiness": {
+          "blockers": [
+            {
+              "code": "MISSING_PRIMARY_MEDIA",
+              "field": "primary_image",
+              "message": "Thêm ảnh chính của sản phẩm.",
+              "scope": "product_model",
+              "section": "media",
+              "target_id": "qa-r7-slug"
+            },
+            {
+              "code": "NO_SALE_READY_VARIANT",
+              "field": "variants",
+              "message": "Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.",
+              "scope": "product_model",
+              "section": "variants",
+              "target_id": "qa-r7-slug"
+            },
+            {
+              "code": "DEFAULT_VARIANT_REQUIRED",
+              "field": "default_variant_id",
+              "message": "Chọn phiên bản mặc định đang sẵn sàng bán.",
+              "scope": "product_model",
+              "section": "default-variant",
+              "target_id": "qa-r7-slug"
+            }
+          ],
+          "passed_count": 5,
+          "ready": false,
+          "total_count": 8,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r7-media-a",
+        "name": "QA media a",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-media-a"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r7-media-a",
+        "slug": "qa-r7-media-a",
+        "name": "QA media a",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r7-media-b",
+        "name": "QA media b",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-media-b"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r7-media-b",
+        "slug": "qa-r7-media-b",
+        "name": "QA media b",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-media-a/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "846d0b24-753b-4cac-8587-d581e31005ff",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA synthetic",
+            "primary_image": true
+          },
+          {
+            "id": "d2cd91b2-4fe2-4c55-af3b-fa5f951546fe",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "alt": "QA synthetic",
+            "primary_image": false
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA synthetic",
+            "id": "846d0b24-753b-4cac-8587-d581e31005ff",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          },
+          {
+            "alt": "QA synthetic",
+            "id": "d2cd91b2-4fe2-4c55-af3b-fa5f951546fe",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "primary_image": false
+          }
+        ],
+        "previous_schema_revision": 0,
+        "revision": 1,
+        "schema_revision": 0
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-media-a/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "media": [
+          {
+            "id": "d2cd91b2-4fe2-4c55-af3b-fa5f951546fe",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "alt": "QA synthetic",
+            "primary_image": true
+          },
+          {
+            "id": "846d0b24-753b-4cac-8587-d581e31005ff",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA synthetic",
+            "primary_image": false
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA synthetic",
+            "id": "d2cd91b2-4fe2-4c55-af3b-fa5f951546fe",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "primary_image": true
+          },
+          {
+            "alt": "QA synthetic",
+            "id": "846d0b24-753b-4cac-8587-d581e31005ff",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": false
+          }
+        ],
+        "previous_schema_revision": 0,
+        "revision": 2,
+        "schema_revision": 0
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-media-b/gallery",
+      "status": 409,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "846d0b24-753b-4cac-8587-d581e31005ff",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA synthetic",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "error": "PRODUCT_IMAGE_ALREADY_OWNED"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-media-a/gallery",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "media": [
+          {
+            "alt": "QA synthetic",
+            "id": "d2cd91b2-4fe2-4c55-af3b-fa5f951546fe",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "primary_image": true
+          },
+          {
+            "alt": "QA synthetic",
+            "id": "846d0b24-753b-4cac-8587-d581e31005ff",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": false
+          }
+        ],
+        "revision": 2
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-media-b/gallery",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "media": [],
+        "revision": 0
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-media-b/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "0946d92c-c27c-4582-aa48-19b6a96b78b3",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA synthetic",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA synthetic",
+            "id": "0946d92c-c27c-4582-aa48-19b6a96b78b3",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 0,
+        "revision": 1,
+        "schema_revision": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r7-active",
+        "name": "QA active",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-active"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r7-active",
+        "slug": "qa-r7-active",
+        "name": "QA active",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r7-size",
+        "name": "QA Size",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "24a83dd9-a3db-453a-80a9-78f61d4b6e41",
+        "kind": "definition",
+        "code": "qa-r7-size",
+        "name": "QA Size",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-small",
+        "name": "QA Small",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "24a83dd9-a3db-453a-80a9-78f61d4b6e41",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "d760afd6-fe44-4338-91d7-0a3404f81d3d",
+        "kind": "option",
+        "code": "qa-r7-small",
+        "name": "QA Small",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "24a83dd9-a3db-453a-80a9-78f61d4b6e41",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "24a83dd9-a3db-453a-80a9-78f61d4b6e41",
+            "role": "size",
+            "values": [
+              "d760afd6-fe44-4338-91d7-0a3404f81d3d"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r7-size",
+            "definition_id": "24a83dd9-a3db-453a-80a9-78f61d4b6e41",
+            "kind": "enum",
+            "label": "QA Size",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r7-small",
+                "label": "QA Small",
+                "value": "d760afd6-fe44-4338-91d7-0a3404f81d3d"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-active/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "qa-r7-size=e:qa-r7-small",
+            "selection": {
+              "24a83dd9-a3db-453a-80a9-78f61d4b6e41": "d760afd6-fe44-4338-91d7-0a3404f81d3d"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-active/combinations/generate",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "selected": [
+          {
+            "24a83dd9-a3db-453a-80a9-78f61d4b6e41": "d760afd6-fe44-4338-91d7-0a3404f81d3d"
+          }
+        ]
+      },
+      "response": {
+        "results": [
+          {
+            "index": 0,
+            "status": "created",
+            "variant_id": "3d40c5c2c9cc4841bd604f996d6be028"
+          }
+        ],
+        "revision": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active/gallery",
+      "status": 200,
+      "payload": "{\"revision\":0,\"media\":[{\"id\":\"c78dc733-1a0f-4ebe-9b42-feff0136dd9b\",\"path\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"alt\":\"QA photo\",\"primary_image\":true}]}",
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "c78dc733-1a0f-4ebe-9b42-feff0136dd9b",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 2,
+        "revision": 1,
+        "schema_revision": 3
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active/typed-variants/3d40c5c2c9cc4841bd604f996d6be028",
+      "status": 200,
+      "payload": "{\"revision\":3,\"price_vnd\":125000,\"stock\":3,\"active\":true,\"default_variant_id\":\"3d40c5c2c9cc4841bd604f996d6be028\"}",
+      "response": {
+        "active": true,
+        "price_vnd": 125000,
+        "revision": 4,
+        "stock": 3,
+        "variant_id": "3d40c5c2c9cc4841bd604f996d6be028"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active",
+      "status": 200,
+      "payload": {
+        "id": "qa-r7-active",
+        "name": "QA active",
+        "slug": "qa-r7-active",
+        "description": "QA first writer",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 125000,
+        "stock": 3,
+        "revision": 5,
+        "default_variant_id": "3d40c5c2c9cc4841bd604f996d6be028",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "revision": 6,
+        "default_variant_id": "3d40c5c2c9cc4841bd604f996d6be028",
+        "id": "qa-r7-active",
+        "slug": "qa-r7-active",
+        "name": "QA active",
+        "category": "Ghế băng",
+        "description": "QA first writer",
+        "price_vnd": 125000,
+        "stock": 3,
+        "status": "draft",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "3d40c5c2c9cc4841bd604f996d6be028",
+            "label": "QA Small",
+            "stock": 3,
+            "sku": "gr-3d40c5c2c9cc4841bd604f996d6be028",
+            "finish": "",
+            "size": "QA Small",
+            "pack": "",
+            "price_vnd": 125000
+          }
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active",
+      "status": 409,
+      "payload": {
+        "id": "qa-r7-active",
+        "name": "QA active",
+        "slug": "qa-r7-active",
+        "description": "QA first writer",
+        "category": "Ghế băng",
+        "status": "published",
+        "price_vnd": 125000,
+        "stock": 3,
+        "revision": 5,
+        "default_variant_id": "3d40c5c2c9cc4841bd604f996d6be028",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "error": "STALE_PRODUCT_MODEL"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r7-fixed",
+        "name": "QA fixed text",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "text",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "c303388c-1014-4ecc-8b7b-b81f3883e62f",
+        "kind": "definition",
+        "code": "qa-r7-fixed",
+        "name": "QA fixed text",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "text",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active/fixed-values/c303388c-1014-4ecc-8b7b-b81f3883e62f",
+      "status": 200,
+      "payload": {
+        "value": "QA fixed content",
+        "revision": 6
+      },
+      "response": {
+        "definition_id": "c303388c-1014-4ecc-8b7b-b81f3883e62f",
+        "reference_id": null,
+        "revision": 7,
+        "value": "QA fixed content"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active",
+      "status": 200,
+      "payload": {
+        "id": "qa-r7-active",
+        "name": "QA active",
+        "slug": "qa-r7-active",
+        "description": "QA first writer",
+        "category": "Ghế băng",
+        "status": "published",
+        "price_vnd": 125000,
+        "stock": 3,
+        "revision": 7,
+        "default_variant_id": "3d40c5c2c9cc4841bd604f996d6be028",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "revision": 8,
+        "default_variant_id": "3d40c5c2c9cc4841bd604f996d6be028",
+        "id": "qa-r7-active",
+        "slug": "qa-r7-active",
+        "name": "QA active",
+        "category": "Ghế băng",
+        "description": "QA first writer",
+        "price_vnd": 125000,
+        "stock": 3,
+        "status": "published",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "3d40c5c2c9cc4841bd604f996d6be028",
+            "label": "QA Small",
+            "stock": 3,
+            "sku": "gr-3d40c5c2c9cc4841bd604f996d6be028",
+            "finish": "",
+            "size": "QA Small",
+            "pack": "",
+            "price_vnd": 125000
+          }
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active",
+      "status": 409,
+      "payload": {
+        "id": "qa-r7-active",
+        "name": "QA active",
+        "slug": "qa-r7-bad-public",
+        "description": "QA first writer",
+        "category": "Ghế băng",
+        "status": "published",
+        "price_vnd": 125000,
+        "stock": 3,
+        "revision": 8,
+        "default_variant_id": "3d40c5c2c9cc4841bd604f996d6be028",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "error": "PRODUCT_MODEL_NOT_DRAFT"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-active/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 5,
+        "rows": [
+          {
+            "canonical": "qa-r7-size=e:qa-r7-small",
+            "selection": {
+              "24a83dd9-a3db-453a-80a9-78f61d4b6e41": "d760afd6-fe44-4338-91d7-0a3404f81d3d"
+            },
+            "status": "existing",
+            "variant_id": "3d40c5c2c9cc4841bd604f996d6be028"
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active/typed-variants/3d40c5c2c9cc4841bd604f996d6be028",
+      "status": 409,
+      "payload": {
+        "revision": 5,
+        "price_vnd": 125000,
+        "stock": 3,
+        "active": false
+      },
+      "response": {
+        "error": "VARIANT_NOT_SALE_READY"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active",
+      "status": 200,
+      "payload": "{\"id\":\"qa-r7-active\",\"name\":\"QA active\",\"slug\":\"qa-r7-active\",\"description\":\"QA first writer\",\"category\":\"Ghế băng\",\"status\":\"archived\",\"price_vnd\":125000,\"stock\":3,\"revision\":8,\"preserve_variants\":true,\"default_variant_id\":\"3d40c5c2c9cc4841bd604f996d6be028\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[]}",
+      "response": {
+        "revision": 9,
+        "default_variant_id": "3d40c5c2c9cc4841bd604f996d6be028",
+        "id": "qa-r7-active",
+        "slug": "qa-r7-active",
+        "name": "QA active",
+        "category": "Ghế băng",
+        "description": "QA first writer",
+        "price_vnd": 125000,
+        "stock": 3,
+        "status": "archived",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "3d40c5c2c9cc4841bd604f996d6be028",
+            "label": "QA Small",
+            "stock": 3,
+            "sku": "gr-3d40c5c2c9cc4841bd604f996d6be028",
+            "finish": "",
+            "size": "QA Small",
+            "pack": "",
+            "price_vnd": 125000
+          }
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-active",
+      "status": 409,
+      "payload": {
+        "id": "qa-r7-active",
+        "name": "QA active",
+        "slug": "qa-r7-active",
+        "description": "QA first writer",
+        "category": "Ghế băng",
+        "status": "published",
+        "price_vnd": 125000,
+        "stock": 3,
+        "revision": 9,
+        "default_variant_id": "3d40c5c2c9cc4841bd604f996d6be028",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "error": "INVALID_PRODUCT_LIFECYCLE_TRANSITION"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 409,
+      "payload": {
+        "id": "qa-r7-retired-dup",
+        "name": "QA duplicate archived slug",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-active"
+      },
+      "response": {
+        "error": "PRODUCT_SLUG_ALREADY_EXISTS"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/products/qa-r7-active",
+      "status": 409,
+      "payload": null,
+      "response": {
+        "error": "INVALID_PRODUCT_LIFECYCLE_TRANSITION"
+      }
+    }
+  ]
+}
