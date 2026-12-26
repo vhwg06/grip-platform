@@ -22,3 +22,12 @@ test('checkout snapshots prices and items, does not accept an empty cart',()=>{
   assert.ok(canCancel(o));assert.ok(!canRequestAfterSale(o));
   assert.ok(!canCancel({...o,status:'shipping'}));assert.ok(canRequestAfterSale({...o,status:'delivered'}));
 });
+
+test('known null Pack and old ordinary cart share identity; changed typed Pack never merges silently',()=>{
+ const old=addLine([],bench);
+ const next=addLine(old,{...bench,packDetails:null});
+ assert.equal(next.length,1);assert.equal(next[0].quantity,2);
+ const d={reference_id:'r',name:'Pack',selling_unit:'bộ',base_unit:'chiếc',quantity:4};
+ const typed=addLine([],{...bench,pack:'Pack',packDetails:d});
+ assert.equal(addLine(typed,{...bench,pack:'Pack',packDetails:{...d,quantity:5}}).length,2);
+});

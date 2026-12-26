@@ -1,5 +1,5 @@
 import type {ApiLine} from './api';
-import type {CartLine,PackDetails} from './domain';
+import type {CartLine,PackDetails,ProductSelection} from './domain';
 import type {QuoteLineSnapshot} from './checkout-state';
 export interface HistoricalAllocation {line_id:string;quantity:number}
 
@@ -61,6 +61,21 @@ export function purchasePacksMatchQuote(cart:readonly CartLine[],lines:readonly 
  return cart.length===lines.length&&cart.every(l=>{
    const q=quotePurchaseLine(l,lines);
    return !!q&&q.quantity===l.quantity&&packName(q.pack)===packName(l.pack)&&
-     (!requireDetails||l.packDetails!==undefined)&&(l.packDetails===undefined||packDetailsEqual(l.packDetails,q.pack_details));
+     (!requireDetails||l.packDetails!==undefined)&&
+     (l.packDetails==null?q.pack_details==null:packDetailsEqual(l.packDetails,q.pack_details));
  });
+}
+
+// Explicit direct-cart refresh only: exact one-to-one SKU and quantity, never
+// substitute a different variant or silently merge multiple stale selections.
+export function refreshPackSelections(cart:readonly CartLine[],lines:readonly QuoteLineSnapshot[]):ProductSelection[]|null{
+ if(cart.length!==lines.length||new Set(cart.map(l=>JSON.stringify([l.id,l.variantId]))).size!==cart.length)return null;
+ const result:ProductSelection[]=[];
+ for(const l of cart){
+  const q=quotePurchaseLine(l,lines);
+  if(!q||!l.variantId||q.variant_id!==l.variantId||q.quantity!==l.quantity)return null;
+  if(purchasePacksMatchQuote([l],[q])){result.push(l);continue;}
+  result.push({...l,name:q.name,variant:q.variant_label,configuration:q.variant_label,pack:q.pack||undefined,packDetails:q.pack_details??null,price:q.unit_price_vnd});
+ }
+ return result;
 }

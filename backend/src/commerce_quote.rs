@@ -18,7 +18,7 @@ use crate::{common::*,model::Line,promotions::{self,PricedLine,Quote}};
 }
 #[derive(Serialize,FromRow,Clone)]struct Service{id:String,zone:String,label:String,method:String,fee_vnd:i64,capacity:i32,min_days:i32,max_days:i32,assembly_vnd:Option<i64>,venue:Option<String>}
 #[derive(Deserialize)]struct Area{zone:String}
-#[derive(FromRow)]struct Resolved{product_id:String,variant_id:String,sku:String,name:String,label:String,finish:String,size_label:String,pack:String,price_vnd:i64,qty:i32}
+#[derive(FromRow)]struct Resolved{product_id:String,variant_id:String,sku:String,name:String,finish:String,size_label:String,price_vnd:i64,qty:i32}
 pub struct Settlement{pub snapshot:Value,pub promotion:Quote}
 type Tx<'a> = Transaction<'a,Postgres>;
 fn service_sql()->&'static str{"SELECT id,zone,label,method,fee_vnd,capacity,min_days,max_days,assembly_vnd,venue FROM fulfillment_services"}
@@ -40,13 +40,13 @@ async fn resolve(tx:&mut Tx<'_>,req:&QuoteIn)->Result<Vec<Line>>{
  let mut seen=BTreeSet::new();let mut lines=Vec::new();
  for i in &req.items {
   if !valid_id(&i.product_id)||i.variant_id.as_ref().is_some_and(|x|!valid_id(x))||!(1..=99).contains(&i.quantity){return Err(bad("Dòng sản phẩm không hợp lệ."))}
-  let vals=sqlx::query_as::<_,Resolved>("SELECT p.id AS product_id,v.variant_id,v.sku,p.name,v.label,v.finish,v.size_label,v.pack,v.price_vnd,i.qty FROM products p JOIN sellable_variants v ON v.product_id=p.id AND v.active JOIN inventory i ON i.product_id=p.id AND i.variant_id=v.variant_id WHERE p.id=$1 AND p.status='published' AND ($2::text IS NULL OR v.variant_id=$2) LIMIT 2")
+  let vals=sqlx::query_as::<_,Resolved>("SELECT p.id AS product_id,v.variant_id,v.sku,p.name,v.finish,v.size_label,v.price_vnd,i.qty FROM products p JOIN sellable_variants v ON v.product_id=p.id AND v.active JOIN inventory i ON i.product_id=p.id AND i.variant_id=v.variant_id WHERE p.id=$1 AND p.status='published' AND ($2::text IS NULL OR v.variant_id=$2) LIMIT 2 FOR SHARE OF p,v")
     .bind(&i.product_id).bind(&i.variant_id).fetch_all(&mut **tx).await?;
   if vals.len()!=1{return Err(conflict("Hãy chọn lại biến thể hiện có của sản phẩm."))}
   let v=&vals[0];if v.qty<i.quantity{return Err(conflict("Số lượng có thể mua đã thay đổi."))}
   if !seen.insert((v.product_id.clone(),v.variant_id.clone())){return Err(bad("Dòng sản phẩm trùng lặp."))}
-  let pack_details=crate::business::pack_details(tx,&v.product_id,&v.variant_id,&v.pack).await?;
-  lines.push(Line{pack_details,line_id:Uuid::new_v4(),product_id:v.product_id.clone(),variant_id:v.variant_id.clone(),sku:v.sku.clone(),name:v.name.clone(),variant_label:v.label.clone(),finish:v.finish.clone(),size:v.size_label.clone(),pack:v.pack.clone(),quantity:i.quantity,unit_price_vnd:v.price_vnd});
+  let (pack,pack_details,variant_label)=crate::business::current_pack(tx,&v.product_id,&v.variant_id).await?;
+  lines.push(Line{pack_details,line_id:Uuid::new_v4(),product_id:v.product_id.clone(),variant_id:v.variant_id.clone(),sku:v.sku.clone(),name:v.name.clone(),variant_label,finish:v.finish.clone(),size:v.size_label.clone(),pack,quantity:i.quantity,unit_price_vnd:v.price_vnd});
  } Ok(lines)
 }
 fn line_projection(lines:&[Line])->Vec<Value>{

@@ -1,20 +1,22 @@
 import {derived,get,writable} from 'svelte/store';
 import {addToCart,cartLines} from '../commerce/cart';
-import {MAX_QUANTITY,type ProductSelection} from '../commerce/domain';
+import {MAX_QUANTITY,type ProductSelection,type PackDetails} from '../commerce/domain';
 import {advisoryMessage,cartEligibility,checkConfiguration,getCatalogDetail,type Advisory} from './repository';
+import type {CatalogVariant} from './catalog';
 
 /** An explicit click owns this immutable exact selection. The SPA may navigate
  * while validation is underway; only the intent manager writes the cart. */
 export interface AddIntent {
  productId:string; variantId:string; slug:string; name:string; price:number; quantity:number;
- configuration:string; variant?:string; image?:string; pack?:string;
+ configuration:string; variant?:string; image?:string; pack?:string; packDetails?:PackDetails|null;
+ snapshot?:Pick<CatalogVariant,'sku'|'label'|'finish'|'size'>;
  live:boolean; dimensions?:Record<string,unknown>; requireSingle?:boolean;
 }
 export interface PendingAdd {
  id:string; name:string; variantId:string; configuration:string; quantity:number; slug:string;
  phase:'pending'|'failed'; message:string; locallyPresented:boolean;
 }
-export type AddResult = {ok:true;message:string;advisory?:Advisory}|{ok:false;message:string;advisory?:Advisory};
+export type AddResult = {ok:true;message:string;advisory?:Advisory}|{ok:false;message:string;advisory?:Advisory;requiresReload?:boolean};
 const rows=writable<PendingAdd[]>([]);
 export const pendingAdds=derived(rows,r=>r);
 export const hasPendingAdds=derived(rows,r=>r.some(x=>x.phase==='pending'));
@@ -59,24 +61,34 @@ export function detachAddOwner(owner:symbol){
 }
 export function dismissAdd(id:string){if(!running.has(id)&&get(rows).some(r=>r.id===id&&r.phase==='failed'))remove(id);}
 
+function samePack(a:PackDetails|null|undefined,b:PackDetails|null|undefined){
+ if(!a||!b)return !a&&!b;
+ return a.reference_id===b.reference_id&&a.name===b.name&&a.selling_unit===b.selling_unit&&a.base_unit===b.base_unit&&a.quantity===b.quantity;
+}
 async function perform(id:string,i:AddIntent):Promise<AddResult>{
  const ctl=new AbortController();const timeout=setTimeout(()=>ctl.abort(),15000);
- let advice:Advisory|undefined,shown=i;
+ let advice:Advisory|undefined,shown=i,requiresReload=false;
  try{
   if(!i.productId||!i.variantId||!Number.isInteger(i.quantity)||i.quantity<1||i.quantity>MAX_QUANTITY||!Number.isSafeInteger(i.price)||i.price<0)throw Error('Lựa chọn hoặc số lượng không hợp lệ.');
   let dimensions=i.dimensions;
-  let line:ProductSelection={id:i.productId,variantId:i.variantId,name:i.name,price:i.price,quantity:i.quantity,variant:i.variant||i.configuration,configuration:i.configuration,pack:i.pack,image:i.image};
+  let line:ProductSelection={id:i.productId,variantId:i.variantId,name:i.name,price:i.price,quantity:i.quantity,variant:i.variant||i.configuration,configuration:i.configuration,pack:i.pack,packDetails:i.packDetails,image:i.image};
+  let expected=i.snapshot;
   if(i.requireSingle){
    const p=await getCatalogDetail(i.slug,ctl.signal),v=p?.variants?.find(x=>x.id===p.defaultVariantId);
    if(!p||p.id!==i.productId||!v||v.id!==i.variantId||p.variants?.length!==1||v.price_vnd!==i.price)throw Error('Cấu hình đã thay đổi. Hãy xem chi tiết sản phẩm.');
    dimensions=v.typed_selection??Object.fromEntries(Object.entries({finish:v.finish,size:v.size,pack:v.pack}).filter(([,value])=>value));
    const label=v.typed_selection?v.label:[v.finish,v.size,v.pack].filter(Boolean).join(' · ');
-   line={...line,name:p.name,variant:label||v.label,configuration:label,pack:v.pack||undefined,image:v.image||p.image};shown={...i,configuration:label};replace(record(id,shown,'pending','Đang thêm vào giỏ…'));
+   line={...line,name:p.name,variant:label||v.label,configuration:label,pack:v.pack||undefined,packDetails:v.pack_details??null,image:v.image||p.image};expected=v;shown={...i,configuration:label};replace(record(id,shown,'pending','Đang thêm vào giỏ…'));
   }
   if(i.live){
    const confirmed=await checkConfiguration(i.slug,dimensions??{},ctl.signal);
    if(!confirmed||confirmed.id!==i.variantId){advice={eligible:false,reason:'unavailable'};throw Error(advisoryMessage(advice.reason))}
-   if(confirmed.price_vnd!==i.price)throw Error('Lựa chọn hoặc giá đã thay đổi. Hãy tải lại sản phẩm trước khi tiếp tục.');
+   if(confirmed.price_vnd!==i.price|| (confirmed.pack||'')!==(line.pack||'') || !samePack(confirmed.pack_details,line.packDetails) ||
+      (expected&&(confirmed.sku!==expected.sku||confirmed.label!==expected.label||confirmed.finish!==expected.finish||confirmed.size!==expected.size))){
+    requiresReload=true;
+    throw Error('Lựa chọn, quy cách hoặc giá đã thay đổi. Hãy tải lại thông tin sản phẩm và xác nhận lại trước khi thêm.');
+   }
+   line={...line,pack:confirmed.pack||undefined,packDetails:confirmed.pack_details??null};
   }
   const previous=countFor(i),requested=previous+i.quantity;
   if(requested>MAX_QUANTITY){advice={eligible:false,reason:'quantity_limit'};throw Error(advisoryMessage(advice.reason))}
@@ -94,7 +106,7 @@ async function perform(id:string,i:AddIntent):Promise<AddResult>{
   return {ok:true,message:'Đã thêm vào giỏ hàng.',advisory:advice};
  }catch(e){
   const message=ctl.signal.aborted?'Hết thời gian kiểm tra. Hãy thử lại.':e instanceof TypeError?'Không thể kết nối. Hãy thử lại.':e instanceof Error?e.message:'Không thể thêm vào giỏ.';
-  replace(record(id,shown,'failed',message));return {ok:false,message,advisory:advice};
+  replace(record(id,shown,'failed',message));return {ok:false,message,advisory:advice,requiresReload};
  }finally{clearTimeout(timeout);running.delete(id);}
 }
 function start(id:string,i:AddIntent,owner?:symbol):Promise<AddResult>{
@@ -108,7 +120,7 @@ function start(id:string,i:AddIntent,owner?:symbol):Promise<AddResult>{
 export function beginAdd(raw:AddIntent,owner?:symbol):Promise<AddResult>{
  const id=idOf(raw.productId,raw.variantId),existing=running.get(id);if(existing)return existing;
  // Source fields are JSON values; detach from component props/runic proxies.
- const intent={...raw,dimensions:raw.dimensions?JSON.parse(JSON.stringify(raw.dimensions)) as Record<string,unknown>:undefined};
+ const intent={...raw,packDetails:raw.packDetails?JSON.parse(JSON.stringify(raw.packDetails)) as PackDetails:raw.packDetails,snapshot:raw.snapshot?{...raw.snapshot}:undefined,dimensions:raw.dimensions?JSON.parse(JSON.stringify(raw.dimensions)) as Record<string,unknown>:undefined};
  return start(id,intent,owner);
 }
 export function retryAdd(id:string):Promise<AddResult|undefined>{

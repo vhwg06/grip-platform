@@ -94,7 +94,7 @@ async fn insert_variant(tx:&mut Tx<'_>,pid:&str,sku:Option<&str>,name:Option<&st
  if !text_in(&label,1,120){return Err(bad("INVALID_DIMENSION_VALUE"))}
  let role=|k:&str|opts.iter().find(|(d,_)|d.role==k).map(|(_,o)|o.label.as_str()).unwrap_or("");
  // If Pack is fixed by typed reference rather than a configured group, the sale unit inherits it.
- let fixed_pack:Option<String>=if role("pack").is_empty(){sqlx::query_scalar("SELECT r.name FROM catalog_fixed_values f JOIN catalog_refs d ON d.id=f.definition_id JOIN catalog_refs r ON r.id=f.reference_id WHERE f.product_id=$1 AND d.value_kind='master_reference' AND d.target_kind='pack' AND r.kind='pack' AND r.active ORDER BY d.position LIMIT 1").bind(pid).fetch_optional(&mut **tx).await?}else{None};
+ let fixed_pack:Option<String>=if role("pack").is_empty(){sqlx::query_scalar("SELECT r.name FROM catalog_fixed_values f JOIN catalog_refs d ON d.id=f.definition_id JOIN catalog_refs r ON r.id=f.reference_id WHERE f.product_id=$1 AND d.value_kind='master_reference' AND d.target_kind='pack' AND r.kind='pack' AND r.active ORDER BY d.position,d.id LIMIT 1").bind(pid).fetch_optional(&mut **tx).await?}else{None};
  let pack=fixed_pack.as_deref().unwrap_or_else(||role("pack"));
  let exists:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sellable_variants WHERE lower(trim(sku))=$1)").bind(&sku).fetch_one(&mut **tx).await?;
  if exists{return Err(conflict("SKU_ALREADY_EXISTS"))}
@@ -138,8 +138,8 @@ pub fn compatible_option(dim:&Dim,a:&Value,b:&Value)->bool{find_opt(dim,a).zip(f
 
 async fn tuple_list(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;let _=model_lock(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;let tuples=public_tuples(&mut tx,&pid).await?;
- let variants=sqlx::query_as::<_,(String,String,String,i64,bool,i32,String,String)>("SELECT sv.variant_id,sv.sku,sv.label,sv.price_vnd,sv.active,coalesce(i.qty,0),t.canonical,sv.pack FROM catalog_variant_tuples t JOIN sellable_variants sv USING(product_id,variant_id) LEFT JOIN inventory i USING(product_id,variant_id) WHERE t.product_id=$1 ORDER BY t.canonical").bind(&pid).fetch_all(&mut *tx).await?;
- let rows=variants.into_iter().map(|(id,sku,label,price,active,qty,k,pack)|json!({"variant_id":id,"sku":sku,"label":label,"price_vnd":price,"active":active,"stock":qty,"canonical":k,"pack":pack,"selection":tuples.get(&id)})).collect::<Vec<_>>();tx.commit().await?;Ok(Json(json!({"revision":r,"variants":rows})))
+ let variants=sqlx::query_as::<_,(String,String,String,i64,bool,i32,String,String,Option<Value>)>("SELECT sv.variant_id,sv.sku,sv.label,sv.price_vnd,sv.active,coalesce(i.qty,0),t.canonical,sv.pack,sv.pack_details FROM catalog_variant_tuples t JOIN catalog_current_variants sv USING(product_id,variant_id) LEFT JOIN inventory i USING(product_id,variant_id) WHERE t.product_id=$1 ORDER BY t.canonical").bind(&pid).fetch_all(&mut *tx).await?;
+ let rows=variants.into_iter().map(|(id,sku,label,price,active,qty,k,pack,pack_details)|json!({"pack_details":pack_details,"variant_id":id,"sku":sku,"label":label,"price_vnd":price,"active":active,"stock":qty,"canonical":k,"pack":pack,"selection":tuples.get(&id)})).collect::<Vec<_>>();tx.commit().await?;Ok(Json(json!({"revision":r,"variants":rows})))
 }
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Selling{revision:i64,price_vnd:i64,active:bool,stock:i32,default_variant_id:Option<String>}
 async fn update_sellable(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json(req):Json<Selling>)->Result<Json<Value>>{

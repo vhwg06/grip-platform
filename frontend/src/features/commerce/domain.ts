@@ -26,7 +26,7 @@ export interface AfterSale {
 export const MAX_QUANTITY = 99;
 export const normalizeQuantity = (n: number) =>
   Math.min(MAX_QUANTITY, Math.max(1, Number.isFinite(n) ? Math.floor(n) : 1));
-export const lineKey = (id: string, variant = '', configuration='', pack='', details?:PackDetails|null) => JSON.stringify(details===undefined?[id,variant,configuration,pack]:[id,variant,configuration,pack,details&&[details.reference_id,details.name,details.selling_unit,details.base_unit,details.quantity]]);
+export const lineKey = (id: string, variant = '', configuration='', pack='', details?:PackDetails|null) => JSON.stringify(details==null?[id,variant,configuration,pack]:[id,variant,configuration,pack,details&&[details.reference_id,details.name,details.selling_unit,details.base_unit,details.quantity]]);
 export const sumLines = (lines: readonly CartLine[]) => lines.reduce((sum, l) => sum + l.quantity * l.price, 0);
 export function money(value: number): string {
   return new Intl.NumberFormat('vi-VN', {style:'currency',currency:'VND',maximumFractionDigits:0}).format(value);
@@ -37,8 +37,8 @@ export function addLine(lines: readonly CartLine[], p: ProductSelection): CartLi
   }
   const key = lineKey(p.id, p.variantId ?? p.variant, p.configuration, p.pack,p.packDetails);
   const qty = normalizeQuantity(p.quantity ?? 1);
-  const exists = lines.some(l => l.key === key);
-  return exists ? lines.map(l => l.key === key ? {...l, price:p.price, quantity:normalizeQuantity(l.quantity + qty)} : l)
+  const existing = lines.find(l => l.key === key || lineKey(l.id,l.variantId??l.variant,l.configuration,l.pack,l.packDetails)===key);
+  return existing ? lines.map(l => l.key === existing.key ? {...l, ...(p.packDetails===undefined?{}:{packDetails:p.packDetails}),price:p.price, quantity:normalizeQuantity(l.quantity + qty)} : l)
     : [...lines, {key, id:p.id, name:p.name, price:p.price, quantity:qty, variant:p.variant ?? '', variantId:p.variantId, configuration:p.configuration, pack:p.pack, ...(p.packDetails===undefined?{}:{packDetails:p.packDetails}), ...(p.image ? {image:p.image} : {})}];
 }
 export function changeQuantity(lines: readonly CartLine[], key: string, qty: number): CartLine[] {

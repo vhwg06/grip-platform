@@ -32,8 +32,8 @@ pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderM
  if row.7<quantity{return Err(conflict("Cấu hình không còn đủ số lượng."));}
  sqlx::query("UPDATE inventory SET qty=qty-$3 WHERE product_id=$1 AND variant_id=$2").bind(&product_id).bind(&variant_id).bind(quantity).execute(&mut *tx).await?;
  sqlx::query("UPDATE products SET revision=revision+1 WHERE id=$1").bind(&product_id).execute(&mut *tx).await?;sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=$1").bind(&product_id).execute(&mut *tx).await?;
- let pack_details=crate::business::pack_details(&mut tx,&product_id,&variant_id,&row.5).await?;
- snapshots.push(Line{pack_details,line_id:Uuid::new_v4(),product_id,variant_id,quantity,name:row.0,sku:row.1,variant_label:row.2,finish:row.3,size:row.4,pack:row.5,unit_price_vnd:row.6});
+ let (pack,pack_details,variant_label)=crate::business::current_pack(&mut tx,&product_id,&variant_id).await?;
+ snapshots.push(Line{pack_details,line_id:Uuid::new_v4(),product_id,variant_id,quantity,name:row.0,sku:row.1,variant_label,finish:row.3,size:row.4,pack,unit_price_vnd:row.6});
  }
  let settlement=crate::commerce_quote::consume(&mut tx,&a,&s,b.quote_id,&snapshots).await?;
  let revalidation=settlement.snapshot.pointer("/handoff/revalidation_required").and_then(Value::as_bool).unwrap_or(false);

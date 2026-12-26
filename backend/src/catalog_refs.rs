@@ -20,8 +20,14 @@ fn validate(v:&Input)->Result<()>{
  if v.swatch.as_ref().is_some_and(|s|!matches!(v.kind.as_str(),"finish"|"option")||!s.starts_with('/')||s.starts_with("//")||s.contains('\\')||s.len()>512){return Err(bad("INVALID_SWATCH"))}Ok(())
 }
 async fn save(a:App,id:Option<Uuid>,v:Input)->Result<Json<Ref>>{validate(&v)?;let mut tx=a.db.begin().await?;
- // Serialize hierarchy changes, including simultaneous opposite reparent commands.
- sqlx::query("LOCK TABLE catalog_refs IN SHARE ROW EXCLUSIVE MODE").execute(&mut *tx).await?;
+ // Pack changes have no hierarchy. Lock affected product rows first (same order as
+ // SKU/fixed-reference commands and purchase validation). Do not rewrite variant text.
+ let affected:Vec<String>=if v.kind=="pack" {if let Some(id)=id{
+  sqlx::query_scalar("SELECT p.id FROM products p WHERE EXISTS(SELECT 1 FROM catalog_current_variants cv WHERE cv.product_id=p.id AND cv.pack_reference_id=$1) ORDER BY p.id FOR UPDATE OF p").bind(id).fetch_all(&mut *tx).await?
+ }else{vec![]}}else{
+  // Serialize hierarchy changes, including simultaneous opposite reparent commands.
+  sqlx::query("LOCK TABLE catalog_refs IN SHARE ROW EXCLUSIVE MODE").execute(&mut *tx).await?;vec![]
+ };
  let old=if let Some(id)=id{Some(sqlx::query_as::<_,Ref>("SELECT * FROM catalog_refs WHERE id=$1").bind(id).fetch_one(&mut *tx).await?)}else{None};
  if let Some(o)=&old{
  if Some(o.revision)!=v.revision{return Err(conflict("STALE_REFERENCE"))}
@@ -37,7 +43,10 @@ async fn save(a:App,id:Option<Uuid>,v:Input)->Result<Json<Ref>>{validate(&v)?;le
  }
  let r=sqlx::query_as::<_,Ref>("INSERT INTO catalog_refs(id,kind,code,name,description,position,active,parent_id,value_kind,unit,target_kind,swatch,selling_unit,quantity,base_unit) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) ON CONFLICT(id) DO UPDATE SET code=excluded.code,name=excluded.name,description=excluded.description,position=excluded.position,active=excluded.active,parent_id=excluded.parent_id,value_kind=excluded.value_kind,unit=excluded.unit,target_kind=excluded.target_kind,swatch=excluded.swatch,selling_unit=excluded.selling_unit,quantity=excluded.quantity,base_unit=excluded.base_unit,revision=catalog_refs.revision+1 RETURNING *")
  .bind(key).bind(&v.kind).bind(v.code).bind(v.name.trim()).bind(v.description.trim()).bind(v.position).bind(v.active.unwrap_or(true)).bind(v.parent_id).bind(v.value_kind).bind(v.unit).bind(v.target_kind).bind(v.swatch).bind(v.selling_unit).bind(v.quantity).bind(v.base_unit).fetch_one(&mut *tx).await?;
- if r.kind=="pack"&&old.as_ref().is_some_and(|o|o.name!=r.name){sqlx::query("UPDATE sellable_variants v SET pack=$2 FROM catalog_variant_pack_refs a WHERE (v.product_id,v.variant_id)=(a.product_id,a.variant_id) AND a.pack_id=$1").bind(key).bind(&r.name).execute(&mut *tx).await?;}
+ if r.kind=="pack"&&!affected.is_empty(){
+  sqlx::query("UPDATE products SET revision=revision+1 WHERE id=ANY($1)").bind(&affected).execute(&mut *tx).await?;
+  sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=ANY($1)").bind(&affected).execute(&mut *tx).await?;
+ }
  if r.kind=="category"&&old.as_ref().is_some_and(|o|o.name!=r.name){sqlx::query("UPDATE products p SET category=$2 FROM catalog_ref_categories c WHERE p.id=c.product_id AND c.category_id=$1").bind(key).bind(&r.name).execute(&mut *tx).await?;}
  tx.commit().await?;if r.kind=="category"||r.kind=="pack"{use redis::AsyncCommands;let mut c=a.cache.clone();let _:redis::RedisResult<u64>=c.incr("grip:catalog:generation",1).await;}Ok(Json(r))
 }
@@ -75,7 +84,7 @@ async fn fixed_set(State(a):State<App>,Path((pid,did)):Path<(String,Uuid)>,Json(
  sqlx::query("UPDATE catalog_refs SET ever_used=true WHERE id=$1 OR id=$2").bind(did).bind(target).execute(&mut *tx).await?;
  sqlx::query("INSERT INTO catalog_fixed_values(product_id,definition_id,value,reference_id) VALUES($1,$2,$3,$4) ON CONFLICT(product_id,definition_id) DO UPDATE SET value=excluded.value,reference_id=excluded.reference_id").bind(&pid).bind(did).bind(&normalized).bind(target).execute(&mut *tx).await?;
  let rev:i64=sqlx::query_scalar("UPDATE products SET revision=revision+1 WHERE id=$1 RETURNING revision").bind(&pid).fetch_one(&mut *tx).await?;sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=$1").bind(&pid).execute(&mut *tx).await?;
- tx.commit().await?;Ok(Json(json!({"definition_id":did,"value":normalized,"reference_id":target,"revision":rev})))
+ tx.commit().await?;crate::common::increment_catalog(&a).await;Ok(Json(json!({"definition_id":did,"value":normalized,"reference_id":target,"revision":rev})))
 }
 #[derive(Deserialize)]struct PackInput{revision:i64,pack_id:Uuid}
 async fn pack_set(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json(v):Json<PackInput>)->Result<Json<Value>>{
