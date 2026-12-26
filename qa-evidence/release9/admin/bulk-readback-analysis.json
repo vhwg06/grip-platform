@@ -1,0 +1,73 @@
+{
+  "release": "f3d56fe12b33ee1894b72a0c5526f2099f9f7a05",
+  "expected": {
+    "6cb1f230752a49298fe09bc4f82d431a": [
+      {
+        "media_id": "8a57e187-e990-4a3d-8c51-fbad70e75932",
+        "primary_image": true
+      },
+      {
+        "media_id": "d395741f-8258-40dd-8470-83b536339740",
+        "primary_image": false
+      }
+    ],
+    "375602c93b8b4875a04d27c871d91dfb": [
+      {
+        "media_id": "8a57e187-e990-4a3d-8c51-fbad70e75932",
+        "primary_image": true
+      },
+      {
+        "media_id": "c9d5a1a8-3555-4857-b65d-205ad108d044",
+        "primary_image": false
+      }
+    ],
+    "b33cb99f36ab4fd8b2e26c3b7e2979d8": [
+      {
+        "media_id": "c9d5a1a8-3555-4857-b65d-205ad108d044",
+        "primary_image": true
+      },
+      {
+        "media_id": "d395741f-8258-40dd-8470-83b536339740",
+        "primary_image": false
+      }
+    ]
+  },
+  "actual": {
+    "6cb1f230752a49298fe09bc4f82d431a": [
+      {
+        "media_id": "8a57e187-e990-4a3d-8c51-fbad70e75932",
+        "primary_image": true
+      },
+      {
+        "media_id": "d395741f-8258-40dd-8470-83b536339740",
+        "primary_image": false
+      }
+    ],
+    "375602c93b8b4875a04d27c871d91dfb": [
+      {
+        "media_id": "8a57e187-e990-4a3d-8c51-fbad70e75932",
+        "primary_image": true
+      },
+      {
+        "media_id": "c9d5a1a8-3555-4857-b65d-205ad108d044",
+        "primary_image": false
+      }
+    ],
+    "b33cb99f36ab4fd8b2e26c3b7e2979d8": [
+      {
+        "media_id": "c9d5a1a8-3555-4857-b65d-205ad108d044",
+        "primary_image": true
+      },
+      {
+        "media_id": "d395741f-8258-40dd-8470-83b536339740",
+        "primary_image": false
+      }
+    ]
+  },
+  "equal": true,
+  "stale_status": 409,
+  "stale_response": {
+    "error": "STALE_PRODUCT_MODEL"
+  },
+  "evidence_source": "bulk-verify.json actual browser HTTP GET detail gallery; variant identity from endpoint path"
+}
