@@ -1,0 +1,340 @@
+[
+  {
+    "id": "fixed-fixture",
+    "status": "PASS",
+    "observed": {
+      "model": {
+        "id": "qa-r8-fixed",
+        "slug": "qa-r8-fixed",
+        "name": "QA R8 Fixed",
+        "description": "Sản phẩm tổng hợp QA",
+        "category": "Ghế băng",
+        "default_variant_id": "c076d021f31547c5b59cbdd08e252f0e",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "price_vnd": 120000,
+        "variant_count": 1,
+        "merchandising": null
+      },
+      "variant": {
+        "id": "c076d021f31547c5b59cbdd08e252f0e",
+        "sku": "qa-r8-fixed-red",
+        "label": "Red",
+        "price_vnd": 120000,
+        "finish": "Red",
+        "size": "",
+        "pack": "Bộ 4 QA",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "typed_selection": {
+          "f2518fe0-55c1-425f-be2f-bfbcec4c5d85": "ea9b3ca3-1860-4bd6-81f5-b505001dee1d"
+        },
+        "technical": []
+      },
+      "fixed_values": [
+        {
+          "definition_id": "83576ac8-636a-43ac-9417-f3da08faf5c2",
+          "label": "QA R8 Fixed Pack",
+          "reference_name": "Bộ 4 QA",
+          "value": "76aef3d4-f084-4282-8ef3-c3e102621705"
+        }
+      ]
+    }
+  },
+  {
+    "id": "390-fixed-PDP",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA R8 Fixed\nQA R8 Fixed\n\nSản phẩm tổng hợp QA\n\n120.000₫\n\nQA R8 Finish\nRed\nLựa chọn hiện tại\n\nRed\n\nMã sản phẩm: qa-r8-fixed-red\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 2 bộ × Bộ 4 QA. Khả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "390-fixed-SF06-cart",
+    "status": "PASS",
+    "observed": {
+      "body": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng",
+      "pack_count": 1,
+      "observed_purchase_request": [
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "c076d021f31547c5b59cbdd08e252f0e",
+            "requested_qty": 2
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "c076d021f31547c5b59cbdd08e252f0e",
+            "requested_qty": 4
+          }
+        },
+        {
+          "url": "promotions/quote",
+          "method": "POST",
+          "body": {
+            "items": [
+              {
+                "product_id": "qa-r8-fixed",
+                "variant_id": "c076d021f31547c5b59cbdd08e252f0e",
+                "quantity": 2
+              }
+            ],
+            "coupon_code": null
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "c076d021f31547c5b59cbdd08e252f0e",
+            "requested_qty": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "390-fixed-cart-refresh",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "390-fixed-checkout-start",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n2\nNgười mua & giao hàng\nThanh toán\nThông tin người mua & giao hàng\n\nĐiền thông tin liên hệ và địa chỉ giao hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+  },
+  {
+    "id": "1440-fixed-PDP",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / QA R8 Fixed\nQA R8 Fixed\n\nSản phẩm tổng hợp QA\n\n120.000₫\n\nQA R8 Finish\nRed\nLựa chọn hiện tại\n\nRed\n\nMã sản phẩm: qa-r8-fixed-red\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 2 bộ × Bộ 4 QA. Khả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "1440-fixed-SF06-cart",
+    "status": "FAIL",
+    "observed": {
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng",
+      "pack_count": 2,
+      "observed_purchase_request": [
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "c076d021f31547c5b59cbdd08e252f0e",
+            "requested_qty": 2
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "c076d021f31547c5b59cbdd08e252f0e",
+            "requested_qty": 4
+          }
+        },
+        {
+          "url": "promotions/quote",
+          "method": "POST",
+          "body": {
+            "items": [
+              {
+                "product_id": "qa-r8-fixed",
+                "variant_id": "c076d021f31547c5b59cbdd08e252f0e",
+                "quantity": 2
+              }
+            ],
+            "coupon_code": null
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-fixed",
+            "variant_id": "c076d021f31547c5b59cbdd08e252f0e",
+            "requested_qty": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "1440-fixed-cart-refresh",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "1440-fixed-checkout-start",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua & giao hàng\n\nĐiền thông tin liên hệ và địa chỉ giao hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nQA R8 Fixed\nRed\n2 bộ × Bộ 4 QA\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+  },
+  {
+    "id": "dimension-fixture",
+    "status": "PASS",
+    "observed": {
+      "model": {
+        "id": "qa-r8-dimension",
+        "slug": "qa-r8-dimension",
+        "name": "QA R8 Dimension",
+        "description": "Sản phẩm tổng hợp QA",
+        "category": "Ghế băng",
+        "default_variant_id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "price_vnd": 120000,
+        "variant_count": 1,
+        "merchandising": null
+      },
+      "variant": {
+        "id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+        "sku": "qa-r8-dim-red",
+        "label": "Red · Bộ 4 QA Dimension",
+        "price_vnd": 120000,
+        "finish": "Red",
+        "size": "",
+        "pack": "Bộ 4 QA Dimension",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "typed_selection": {
+          "3573498c-ab03-4d4c-b655-999a411a6e0d": "e4fc489d-7a2d-4f3b-9c0a-14685651ad13",
+          "f2518fe0-55c1-425f-be2f-bfbcec4c5d85": "ea9b3ca3-1860-4bd6-81f5-b505001dee1d"
+        },
+        "technical": []
+      },
+      "fixed_values": []
+    }
+  },
+  {
+    "id": "390-dimension-PDP",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA R8 Dimension\nQA R8 Dimension\n\nSản phẩm tổng hợp QA\n\n120.000₫\n\nQA R8 Finish\nRed\nQA R8 Pack Option\nBộ 4 QA Dimension\nLựa chọn hiện tại\n\nRed · Bộ 4 QA Dimension\n\nMã sản phẩm: qa-r8-dim-red\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 2 bộ × Bộ 4 QA Dimension. Khả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "390-dimension-SF06-cart",
+    "status": "PASS",
+    "observed": {
+      "body": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng",
+      "pack_count": 1,
+      "observed_purchase_request": [
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+            "requested_qty": 2
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+            "requested_qty": 4
+          }
+        },
+        {
+          "url": "promotions/quote",
+          "method": "POST",
+          "body": {
+            "items": [
+              {
+                "product_id": "qa-r8-dimension",
+                "variant_id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+                "quantity": 2
+              }
+            ],
+            "coupon_code": null
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+            "requested_qty": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "390-dimension-cart-refresh",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "390-dimension-checkout-start",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n2\nNgười mua & giao hàng\nThanh toán\nThông tin người mua & giao hàng\n\nĐiền thông tin liên hệ và địa chỉ giao hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+  },
+  {
+    "id": "1440-dimension-PDP",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / QA R8 Dimension\nQA R8 Dimension\n\nSản phẩm tổng hợp QA\n\n120.000₫\n\nQA R8 Finish\nRed\nQA R8 Pack Option\nBộ 4 QA Dimension\nLựa chọn hiện tại\n\nRed · Bộ 4 QA Dimension\n\nMã sản phẩm: qa-r8-dim-red\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 2 bộ × Bộ 4 QA Dimension. Khả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp QA\n\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+  },
+  {
+    "id": "1440-dimension-SF06-cart",
+    "status": "FAIL",
+    "observed": {
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng",
+      "pack_count": 2,
+      "observed_purchase_request": [
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+            "requested_qty": 2
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+            "requested_qty": 4
+          }
+        },
+        {
+          "url": "promotions/quote",
+          "method": "POST",
+          "body": {
+            "items": [
+              {
+                "product_id": "qa-r8-dimension",
+                "variant_id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+                "quantity": 2
+              }
+            ],
+            "coupon_code": null
+          }
+        },
+        {
+          "url": "cart/eligibility",
+          "method": "POST",
+          "body": {
+            "product_id": "qa-r8-dimension",
+            "variant_id": "5c4558d8c56a4aab94e4560bb57ca4f7",
+            "requested_qty": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "1440-dimension-cart-refresh",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nSản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\nXóaLưu để mua sau\n−\n2\n+\n240.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "id": "1440-dimension-checkout-start",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua & giao hàng\n\nĐiền thông tin liên hệ và địa chỉ giao hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nQA R8 Dimension\nRed\n2 bộ × Bộ 4 QA Dimension\n240.000 ₫\nTạm tính\n240.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n240.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao/nhận hàng\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nGhi chú (không bắt buộc)\nTiếp tục thanh toán"
+  }
+]
