@@ -1,0 +1,576 @@
+{
+  "release": "9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd",
+  "cases": [
+    {
+      "id": "anonymous identity",
+      "status": "PASS",
+      "expected": "anonymous has no named operator",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nĐăng nhập quản trị\n\nPhiên này chỉ dành cho người vận hành.\n\nEmail quản trị\nMật khẩu quản trị\nDùng mã thiết lập quản trị\nĐăng nhập"
+    },
+    {
+      "id": "staff name",
+      "status": "PASS",
+      "expected": "real signed-in identity",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\nSản phẩm\n\nQuản lý sản phẩm, phiên bản và trạng thá"
+    },
+    {
+      "id": "support name / role",
+      "status": "PASS",
+      "expected": "correct role and forbidden catalog",
+      "actual": "Đến nội dung chính\nGRIP\nKhách hàng\nQA support\nHỗ trợ\nPhiên quản trị\nĐăng xuất\nKhách hàng\n← Sản phẩm\nKhách hàng\nTìm khách hàng\nTrạng thái\nTất cả\nHoạt động\nĐã vô hiệu hóa\nTìm kiếm\nQA Customer\nqa-customer@example.test\nHoạt động\nXem hồ sơ\nQA Other Customer\nqa-other@example.test\nHoạt động\nXem hồ sơ"
+    },
+    {
+      "id": "VARIANT-008",
+      "status": "PASS",
+      "expected": "manual create assigns lowercase trimmed canonical SKU, reserves globally; API whitespace normalizes too",
+      "actual": "[{'method': 'POST', 'path': '/admin/products/qa-r7-skus-final/variants/create', 'status': 200, 'payload': '{\"revision\":1,\"selection\":{\"1fcd5316-d7cf-43cf-b269-4a5912a9bd74\":\"9d49d548-ee61-470d-a527-341193353e94\"},\"sku\":\"ABC-001\",\"label\":null}', 'response': {'revision': 2, 'status': 'created', 'variant_id': '46b34e8a65ac424a9788d412487976a5'}}, {'method': 'POST', 'path': '/admin/products/qa-r7-skus-other/variants/create', 'status': 409, 'payload': '{\"revision\":1,\"selection\":{\"6042e9dc-8b16-4492-b1a5-f1a5f60dd96a\":\"382e54ab-35cf-425f-af35-6fdfa403b2da\"},\"sku\":\"ABC-001\",\"label\":null}', 'response': {'error': 'SKU_ALREADY_EXISTS'}}, (200, {'revision': 2, 'status': 'created', 'variant_id': 'ce122a583403441e817061e01fba07bc'}), 'nal\\nQA M · QA L\\nThêm giá trị\\nBỏ nhóm\\nThêm nhóm\\nXem trước tổ hợp\\nĐịnh nghĩa kỹ thuật\\n\\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\\n\\nQA Size qa-r7-skus-final Lưu thuộc tính kỹ thuật\\nPhiên bản đã lưu\\nQA M\\n\\nSKU: abc-001\\n\\nChưa kích hoạt\\n\\n0\\xa0₫\\n\\nChọn phiên bảnChỉnh sửa phiên bản\\nThuộc tính kỹ thuật & ảnh\\nẢnh chính\\nĐường dẫn ảnh nội bộ\\nThư viện ảnh sản phẩm\\n\\nChưa có thư viện ảnh riêng.\\n\\nThêm ảnh\\nLưu thư viện ảnh\\nThuộc tính cố định\\n\\nChưa thiết lập thuộc tính.\\n\\nĐịnh nghĩa thuộc tính\\nChọn thuộc tính\\nQA Size qa-r7-skus-final\\nLưu thuộc tính\\nQuản lý danh mục\\nĐăng bán\\n\\nBản nháp\\n\\nLưu thay đổi\\nXem trước\\nĐiều kiện đăng bán\\nChưa sẵn sàng đăng bán\\n\\n5/8 điều kiện đạt · 3 mục cần xử lý\\n\\nCác mục cần hoàn thiện\\nẢnh chính\\n\\nThêm ảnh chính của sản phẩm.\\n\\nMISSING_PRIMARY_MEDIA\\nĐi đến mục cần sửa\\nPhiên bản sẵn sàng bán\\n\\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\\n\\nNO_SALE_READY_VARIANT\\nĐi đến mục cần sửa\\nPhiên bản mặc định\\n\\nChọn phiên bản mặc định đang sẵn sàng bán.\\n\\nDEFAULT_VARIANT_REQUIRED\\nĐi đến mục cần sửa\\n\\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\\n\\nKiểm tra lại\\nVòng đời\\n\\nĐăng bán chỉ khi đủ điều kiện.\\n\\nĐăng bán', ' trước tổ hợp\\nĐịnh nghĩa kỹ thuật\\n\\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\\n\\nQA Size qa-r7-skus-final\\nQA Size qa-r7-skus-other Lưu thuộc tính kỹ thuật\\nPhiên bản đã lưu\\nQA M\\n\\nSKU: xyz-002\\n\\nChưa kích hoạt\\n\\n0\\xa0₫\\n\\nChọn phiên bảnChỉnh sửa phiên bản\\nThuộc tính kỹ thuật & ảnh\\nẢnh chính\\nĐường dẫn ảnh nội bộ\\nThư viện ảnh sản phẩm\\n\\nChưa có thư viện ảnh riêng.\\n\\nThêm ảnh\\nLưu thư viện ảnh\\nThuộc tính cố định\\n\\nChưa thiết lập thuộc tính.\\n\\nĐịnh nghĩa thuộc tính\\nChọn thuộc tính\\nQA Size qa-r7-skus-final\\nQA Size qa-r7-skus-other\\nLưu thuộc tính\\nQuản lý danh mục\\nĐăng bán\\n\\nBản nháp\\n\\nLưu thay đổi\\nXem trước\\nĐiều kiện đăng bán\\nChưa sẵn sàng đăng bán\\n\\n5/8 điều kiện đạt · 3 mục cần xử lý\\n\\nCác mục cần hoàn thiện\\nẢnh chính\\n\\nThêm ảnh chính của sản phẩm.\\n\\nMISSING_PRIMARY_MEDIA\\nĐi đến mục cần sửa\\nPhiên bản sẵn sàng bán\\n\\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\\n\\nNO_SALE_READY_VARIANT\\nĐi đến mục cần sửa\\nPhiên bản mặc định\\n\\nChọn phiên bản mặc định đang sẵn sàng bán.\\n\\nDEFAULT_VARIANT_REQUIRED\\nĐi đến mục cần sửa\\n\\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\\n\\nKiểm tra lại\\nVòng đời\\n\\nĐăng bán chỉ khi đủ điều kiện.\\n\\nĐăng bán']"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r7-skus-final",
+        "name": "QA qa-r7-skus-final",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-skus-final"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r7-skus-final",
+        "slug": "qa-r7-skus-final",
+        "name": "QA qa-r7-skus-final",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r7-skus-final-size",
+        "name": "QA Size qa-r7-skus-final",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "1fcd5316-d7cf-43cf-b269-4a5912a9bd74",
+        "kind": "definition",
+        "code": "qa-r7-skus-final-size",
+        "name": "QA Size qa-r7-skus-final",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-skus-final-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "1fcd5316-d7cf-43cf-b269-4a5912a9bd74",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "9d49d548-ee61-470d-a527-341193353e94",
+        "kind": "option",
+        "code": "qa-r7-skus-final-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "1fcd5316-d7cf-43cf-b269-4a5912a9bd74",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-skus-final-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "1fcd5316-d7cf-43cf-b269-4a5912a9bd74",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "6ff7e0f4-193e-41c5-a4ad-3bac6ddb0960",
+        "kind": "option",
+        "code": "qa-r7-skus-final-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "1fcd5316-d7cf-43cf-b269-4a5912a9bd74",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-skus-final/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "1fcd5316-d7cf-43cf-b269-4a5912a9bd74",
+            "role": "size",
+            "values": [
+              "9d49d548-ee61-470d-a527-341193353e94",
+              "6ff7e0f4-193e-41c5-a4ad-3bac6ddb0960"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r7-skus-final-size",
+            "definition_id": "1fcd5316-d7cf-43cf-b269-4a5912a9bd74",
+            "kind": "enum",
+            "label": "QA Size qa-r7-skus-final",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r7-skus-final-m",
+                "label": "QA M",
+                "value": "9d49d548-ee61-470d-a527-341193353e94"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r7-skus-final-l",
+                "label": "QA L",
+                "value": "6ff7e0f4-193e-41c5-a4ad-3bac6ddb0960"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-skus-final/combinations/preview",
+      "status": 200,
+      "payload": "{}",
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "qa-r7-skus-final-size=e:qa-r7-skus-final-m",
+            "selection": {
+              "1fcd5316-d7cf-43cf-b269-4a5912a9bd74": "9d49d548-ee61-470d-a527-341193353e94"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-skus-final-size=e:qa-r7-skus-final-l",
+            "selection": {
+              "1fcd5316-d7cf-43cf-b269-4a5912a9bd74": "6ff7e0f4-193e-41c5-a4ad-3bac6ddb0960"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-skus-final/variants/create",
+      "status": 200,
+      "payload": "{\"revision\":1,\"selection\":{\"1fcd5316-d7cf-43cf-b269-4a5912a9bd74\":\"9d49d548-ee61-470d-a527-341193353e94\"},\"sku\":\"ABC-001\",\"label\":null}",
+      "response": {
+        "revision": 2,
+        "status": "created",
+        "variant_id": "46b34e8a65ac424a9788d412487976a5"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r7-skus-other",
+        "name": "QA qa-r7-skus-other",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-skus-other"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r7-skus-other",
+        "slug": "qa-r7-skus-other",
+        "name": "QA qa-r7-skus-other",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r7-skus-other-size",
+        "name": "QA Size qa-r7-skus-other",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a",
+        "kind": "definition",
+        "code": "qa-r7-skus-other-size",
+        "name": "QA Size qa-r7-skus-other",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-skus-other-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "382e54ab-35cf-425f-af35-6fdfa403b2da",
+        "kind": "option",
+        "code": "qa-r7-skus-other-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-skus-other-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "7183b549-675a-4fd2-ab03-e838dba2c66e",
+        "kind": "option",
+        "code": "qa-r7-skus-other-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-skus-other/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a",
+            "role": "size",
+            "values": [
+              "382e54ab-35cf-425f-af35-6fdfa403b2da",
+              "7183b549-675a-4fd2-ab03-e838dba2c66e"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r7-skus-other-size",
+            "definition_id": "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a",
+            "kind": "enum",
+            "label": "QA Size qa-r7-skus-other",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r7-skus-other-m",
+                "label": "QA M",
+                "value": "382e54ab-35cf-425f-af35-6fdfa403b2da"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r7-skus-other-l",
+                "label": "QA L",
+                "value": "7183b549-675a-4fd2-ab03-e838dba2c66e"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-skus-other/combinations/preview",
+      "status": 200,
+      "payload": "{}",
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "qa-r7-skus-other-size=e:qa-r7-skus-other-m",
+            "selection": {
+              "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a": "382e54ab-35cf-425f-af35-6fdfa403b2da"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-skus-other-size=e:qa-r7-skus-other-l",
+            "selection": {
+              "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a": "7183b549-675a-4fd2-ab03-e838dba2c66e"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-skus-other/variants/create",
+      "status": 409,
+      "payload": "{\"revision\":1,\"selection\":{\"6042e9dc-8b16-4492-b1a5-f1a5f60dd96a\":\"382e54ab-35cf-425f-af35-6fdfa403b2da\"},\"sku\":\"ABC-001\",\"label\":null}",
+      "response": {
+        "error": "SKU_ALREADY_EXISTS"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-skus-other/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "qa-r7-skus-other-size=e:qa-r7-skus-other-m",
+            "selection": {
+              "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a": "382e54ab-35cf-425f-af35-6fdfa403b2da"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-skus-other-size=e:qa-r7-skus-other-l",
+            "selection": {
+              "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a": "7183b549-675a-4fd2-ab03-e838dba2c66e"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-skus-other/variants/create",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "selection": {
+          "6042e9dc-8b16-4492-b1a5-f1a5f60dd96a": "382e54ab-35cf-425f-af35-6fdfa403b2da"
+        },
+        "sku": " XYZ-002 ",
+        "label": null
+      },
+      "response": {
+        "revision": 2,
+        "status": "created",
+        "variant_id": "ce122a583403441e817061e01fba07bc"
+      }
+    }
+  ]
+}
