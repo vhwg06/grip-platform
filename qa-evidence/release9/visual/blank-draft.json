@@ -1,0 +1,714 @@
+{
+  "candidate": "f3d56fe12b33ee1894b72a0c5526f2099f9f7a05",
+  "samples": [
+    {
+      "w": 390,
+      "sw": 390,
+      "title": "Quản trị · Sản phẩm · Chi tiết · GRIP",
+      "h1": [],
+      "warnings": [
+        {
+          "text": "Đang tải sản phẩm…",
+          "role": "status",
+          "rect": [
+            20,
+            294,
+            350,
+            24
+          ],
+          "clientWidth": 350,
+          "scrollWidth": 350,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        }
+      ],
+      "state": "create",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Sản phẩm\":\n    - /url: \"#/admin/products\"\n  - heading \"Thêm sản phẩm\" [level=1]\n  - paragraph: Tạo bản nháp, sau đó thêm phiên bản.\n  - text: Bản nháp\n  - heading \"Thông tin cơ bản\" [level=2]\n  - text: Tên sản phẩm\n  - textbox \"Tên sản phẩm\"\n  - paragraph: Có thể lưu bản nháp chưa có tên nếu nhập đường dẫn riêng và chọn danh mục đang hoạt động.\n  - text: Danh mục\n  - combobox \"Danh mục\":\n    - option \"Chọn danh mục\" [selected]\n    - option \"Ghế băng\"\n  - text: Đường dẫn\n  - textbox \"Đường dẫn\":\n    - /placeholder: \"\"\n  - text: Mô tả\n  - textbox \"Mô tả\"\n  - heading \"Ảnh chính\" [level=2]\n  - text: Đường dẫn ảnh nội bộ\n  - textbox \"Đường dẫn ảnh nội bộ\"\n  - heading \"Thông tin từ dịch vụ thương mại\" [level=2]\n  - paragraph: Giá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n  - text: Giá cơ sở (₫)\n  - spinbutton \"Giá cơ sở (₫)\": \"0\"\n  - text: Tồn kho tổng\n  - spinbutton \"Tồn kho tổng\": \"0\"\n  - complementary:\n    - heading \"Đăng bán\" [level=2]\n    - paragraph: Bản nháp\n    - button \"Tạo bản nháp\""
+    },
+    {
+      "w": 768,
+      "sw": 768,
+      "title": "Thêm sản phẩm · GRIP",
+      "h1": [
+        "Thêm sản phẩm"
+      ],
+      "warnings": [
+        {
+          "text": "Bản nháp",
+          "role": null,
+          "rect": [
+            547.40625,
+            460,
+            170,
+            24
+          ],
+          "clientWidth": 170,
+          "scrollWidth": 170,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        }
+      ],
+      "state": "create",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Sản phẩm\":\n    - /url: \"#/admin/products\"\n  - heading \"Thêm sản phẩm\" [level=1]\n  - paragraph: Tạo bản nháp, sau đó thêm phiên bản.\n  - text: Bản nháp\n  - heading \"Thông tin cơ bản\" [level=2]\n  - text: Tên sản phẩm\n  - textbox \"Tên sản phẩm\"\n  - paragraph: Có thể lưu bản nháp chưa có tên nếu nhập đường dẫn riêng và chọn danh mục đang hoạt động.\n  - text: Danh mục\n  - combobox \"Danh mục\":\n    - option \"Chọn danh mục\" [selected]\n    - option \"Ghế băng\"\n  - text: Đường dẫn\n  - textbox \"Đường dẫn\":\n    - /placeholder: \"\"\n  - text: Mô tả\n  - textbox \"Mô tả\"\n  - heading \"Ảnh chính\" [level=2]\n  - text: Đường dẫn ảnh nội bộ\n  - textbox \"Đường dẫn ảnh nội bộ\"\n  - heading \"Thông tin từ dịch vụ thương mại\" [level=2]\n  - paragraph: Giá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n  - text: Giá cơ sở (₫)\n  - spinbutton \"Giá cơ sở (₫)\": \"0\"\n  - text: Tồn kho tổng\n  - spinbutton \"Tồn kho tổng\": \"0\"\n  - complementary:\n    - heading \"Đăng bán\" [level=2]\n    - paragraph: Bản nháp\n    - button \"Tạo bản nháp\""
+    },
+    {
+      "w": 1440,
+      "sw": 1440,
+      "title": "Thêm sản phẩm · GRIP",
+      "h1": [
+        "Thêm sản phẩm"
+      ],
+      "warnings": [
+        {
+          "text": "Bản nháp",
+          "role": null,
+          "rect": [
+            1039.859375,
+            422,
+            327.15625,
+            24
+          ],
+          "clientWidth": 327,
+          "scrollWidth": 327,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        }
+      ],
+      "state": "create",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Sản phẩm\":\n    - /url: \"#/admin/products\"\n  - heading \"Thêm sản phẩm\" [level=1]\n  - paragraph: Tạo bản nháp, sau đó thêm phiên bản.\n  - text: Bản nháp\n  - heading \"Thông tin cơ bản\" [level=2]\n  - text: Tên sản phẩm\n  - textbox \"Tên sản phẩm\"\n  - paragraph: Có thể lưu bản nháp chưa có tên nếu nhập đường dẫn riêng và chọn danh mục đang hoạt động.\n  - text: Danh mục\n  - combobox \"Danh mục\":\n    - option \"Chọn danh mục\" [selected]\n    - option \"Ghế băng\"\n  - text: Đường dẫn\n  - textbox \"Đường dẫn\":\n    - /placeholder: \"\"\n  - text: Mô tả\n  - textbox \"Mô tả\"\n  - heading \"Ảnh chính\" [level=2]\n  - text: Đường dẫn ảnh nội bộ\n  - textbox \"Đường dẫn ảnh nội bộ\"\n  - heading \"Thông tin từ dịch vụ thương mại\" [level=2]\n  - paragraph: Giá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n  - text: Giá cơ sở (₫)\n  - spinbutton \"Giá cơ sở (₫)\": \"0\"\n  - text: Tồn kho tổng\n  - spinbutton \"Tồn kho tổng\": \"0\"\n  - complementary:\n    - heading \"Đăng bán\" [level=2]\n    - paragraph: Bản nháp\n    - button \"Tạo bản nháp\""
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "title": "Bản nháp chưa có tên · GRIP",
+      "h1": [
+        "Bản nháp chưa có tên"
+      ],
+      "warnings": [
+        {
+          "text": "Đã lưu .",
+          "role": "status",
+          "rect": [
+            20,
+            294,
+            350,
+            56
+          ],
+          "clientWidth": 350,
+          "scrollWidth": 350,
+          "color": "rgb(47, 107, 80)",
+          "font": "16px"
+        },
+        {
+          "text": "Bản nháp",
+          "role": null,
+          "rect": [
+            37,
+            2898,
+            316,
+            24
+          ],
+          "clientWidth": 316,
+          "scrollWidth": 316,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Lưu thay đổi để kiểm tra điều kiện đăng bán.",
+          "role": null,
+          "rect": [
+            37,
+            3019,
+            316,
+            48
+          ],
+          "clientWidth": 316,
+          "scrollWidth": 316,
+          "color": "rgb(111, 103, 94)",
+          "font": "16px"
+        },
+        {
+          "text": "4/8 điều kiện đạt · 4 mục cần xử lý",
+          "role": null,
+          "rect": [
+            37,
+            3260,
+            316,
+            24
+          ],
+          "clientWidth": 316,
+          "scrollWidth": 316,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Tên sản phẩm\n\nNhập tên sản phẩm.\n\nMISSING_NAME\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            37,
+            3340,
+            316,
+            134
+          ],
+          "clientWidth": 314,
+          "scrollWidth": 314,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Nhập tên sản phẩm.",
+          "role": null,
+          "rect": [
+            52,
+            3385,
+            286,
+            24
+          ],
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Ảnh chính\n\nThêm ảnh chính của sản phẩm.\n\nMISSING_PRIMARY_MEDIA\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            37,
+            3486,
+            316,
+            134
+          ],
+          "clientWidth": 314,
+          "scrollWidth": 314,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Thêm ảnh chính của sản phẩm.",
+          "role": null,
+          "rect": [
+            52,
+            3531,
+            286,
+            24
+          ],
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Phiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            37,
+            3632,
+            316,
+            158
+          ],
+          "clientWidth": 314,
+          "scrollWidth": 314,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.",
+          "role": null,
+          "rect": [
+            52,
+            3677,
+            286,
+            48
+          ],
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Phiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            37,
+            3802,
+            316,
+            158
+          ],
+          "clientWidth": 314,
+          "scrollWidth": 314,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Chọn phiên bản mặc định đang sẵn sàng bán.",
+          "role": null,
+          "rect": [
+            52,
+            3847,
+            286,
+            48
+          ],
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Kết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.",
+          "role": null,
+          "rect": [
+            37,
+            3972,
+            316,
+            48
+          ],
+          "clientWidth": 316,
+          "scrollWidth": 316,
+          "color": "rgb(111, 103, 94)",
+          "font": "16px"
+        },
+        {
+          "text": "Đăng bán chỉ khi đủ điều kiện.",
+          "role": null,
+          "rect": [
+            37,
+            4172,
+            316,
+            24
+          ],
+          "clientWidth": 316,
+          "scrollWidth": 316,
+          "color": "rgb(111, 103, 94)",
+          "font": "16px"
+        }
+      ],
+      "state": "created",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - status: Đã lưu .\n  - link \"← Sản phẩm\":\n    - /url: \"#/admin/products\"\n  - heading \"Bản nháp chưa có tên\" [level=1]\n  - paragraph: Không gian làm việc sản phẩm\n  - text: Bản nháp\n  - heading \"Thông tin cơ bản\" [level=2]\n  - text: Tên sản phẩm\n  - textbox \"Tên sản phẩm\"\n  - paragraph: Có thể lưu bản nháp chưa có tên nếu nhập đường dẫn riêng và chọn danh mục đang hoạt động.\n  - text: Danh mục\n  - combobox \"Danh mục\":\n    - option \"Chọn danh mục\"\n    - option \"Ghế băng\" [selected]\n  - text: Đường dẫn\n  - textbox \"Đường dẫn\":\n    - /placeholder: \"\"\n    - text: qa-r9-blank-visual\n  - text: Mô tả\n  - textbox \"Mô tả\"\n  - heading \"Nhãn trưng bày\" [level=3]\n  - paragraph: Không phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n  - text: Nhãn\n  - combobox \"Nhãn\":\n    - option \"Không có nhãn\" [selected]\n    - option \"Mới\"\n    - option \"Nổi bật\"\n    - option \"Bán chạy\"\n  - button \"Lưu nhãn\"\n  - heading \"Nhóm và tổ hợp phiên bản\" [level=2]\n  - paragraph: Mô hình chưa cấu hình tổ hợp có kiểu dữ liệu.\n  - button \"Bắt đầu cấu hình phiên bản\"\n  - heading \"Phiên bản\" [level=2]\n  - paragraph: 0 phiên bản\n  - button \"Thêm phiên bản\"\n  - paragraph: Chưa có phiên bản. Thêm phiên bản để thiết lập giá bán.\n  - heading \"Ảnh chính\" [level=2]\n  - text: Đường dẫn ảnh nội bộ\n  - textbox \"Đường dẫn ảnh nội bộ\"\n  - heading \"Thư viện ảnh sản phẩm\" [level=3]\n  - paragraph: Chưa có thư viện ảnh riêng.\n  - button \"Thêm ảnh\"\n  - button \"Lưu thư viện ảnh\"\n  - heading \"Thuộc tính cố định\" [level=2]\n  - paragraph: Chưa thiết lập thuộc tính.\n  - text: Định nghĩa thuộc tính\n  - combobox \"Định nghĩa thuộc tính\":\n    - option \"Chọn thuộc tính\" [selected]\n  - button \"Lưu thuộc tính\" [disabled]\n  - link \"Quản lý danh mục\":\n    - /url: \"#/admin/references\"\n  - heading \"Thông tin từ dịch vụ thương mại\" [level=2]\n  - paragraph: Giá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n  - text: Giá cơ sở (₫)\n  - spinbutton \"Giá cơ sở (₫)\": \"0\"\n  - text: Tồn kho tổng\n  - spinbutton \"Tồn kho tổng\": \"0\"\n  - complementary:\n    - heading \"Đăng bán\" [level=2]\n    - paragraph: Bản nháp\n    - text: Phiên bản mặc định\n    - combobox \"Phiên bản mặc định\":\n      - option \"Chưa chọn\" [selected]\n    - paragraph: Lưu thay đổi để kiểm tra điều kiện đăng bán.\n    - button \"Lưu thay đổi\"\n    - button \"Xem trước\"\n    - region \"Điều kiện đăng bán\":\n      - heading \"Điều kiện đăng bán\" [level=2]\n      - text: Chưa sẵn sàng đăng bán\n      - paragraph:\n        - strong: 4/8 điều kiện đạt\n        - text: · 4 mục cần xử lý\n      - heading \"Các mục cần hoàn thiện\" [level=3]\n      - list:\n        - listitem:\n          - strong: Tên sản phẩm\n          - paragraph: Nhập tên sản phẩm.\n          - text: MISSING_NAME\n          - button \"Sửa Tên sản phẩm\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Ảnh chính\n          - paragraph: Thêm ảnh chính của sản phẩm.\n          - text: MISSING_PRIMARY_MEDIA\n          - button \"Sửa Ảnh chính\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Phiên bản sẵn sàng bán\n          - paragraph: Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n          - text: NO_SALE_READY_VARIANT\n          - button \"Sửa Phiên bản sẵn sàng bán\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Phiên bản mặc định\n          - paragraph: Chọn phiên bản mặc định đang sẵn sàng bán.\n          - text: DEFAULT_VARIANT_REQUIRED\n          - button \"Sửa Phiên bản mặc định\": Đi đến mục cần sửa\n      - paragraph: Kết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n      - button \"Kiểm tra lại\"\n    - heading \"Vòng đời\" [level=2]\n    - paragraph: Đăng bán chỉ khi đủ điều kiện.\n    - button \"Đăng bán\" [disabled]"
+    },
+    {
+      "w": 768,
+      "sw": 768,
+      "title": "Bản nháp chưa có tên · GRIP",
+      "h1": [
+        "Bản nháp chưa có tên"
+      ],
+      "warnings": [
+        {
+          "text": "Đã lưu .",
+          "role": "status",
+          "rect": [
+            25.59375,
+            237,
+            716.8125,
+            56
+          ],
+          "clientWidth": 717,
+          "scrollWidth": 717,
+          "color": "rgb(47, 107, 80)",
+          "font": "16px"
+        },
+        {
+          "text": "Bản nháp",
+          "role": null,
+          "rect": [
+            547.40625,
+            540,
+            170,
+            24
+          ],
+          "clientWidth": 170,
+          "scrollWidth": 170,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Lưu thay đổi để kiểm tra điều kiện đăng bán.",
+          "role": null,
+          "rect": [
+            547.40625,
+            661,
+            170,
+            48
+          ],
+          "clientWidth": 170,
+          "scrollWidth": 170,
+          "color": "rgb(111, 103, 94)",
+          "font": "16px"
+        },
+        {
+          "text": "4/8 điều kiện đạt · 4 mục cần xử lý",
+          "role": null,
+          "rect": [
+            547.40625,
+            1008,
+            170,
+            48
+          ],
+          "clientWidth": 170,
+          "scrollWidth": 170,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Tên sản phẩm\n\nNhập tên sản phẩm.\n\nMISSING_NAME\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            547.40625,
+            1136,
+            170,
+            158
+          ],
+          "clientWidth": 168,
+          "scrollWidth": 168,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Nhập tên sản phẩm.",
+          "role": null,
+          "rect": [
+            562.40625,
+            1181,
+            140,
+            48
+          ],
+          "clientWidth": 140,
+          "scrollWidth": 140,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Ảnh chính\n\nThêm ảnh chính của sản phẩm.\n\nMISSING_PRIMARY_MEDIA\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            547.40625,
+            1306,
+            170,
+            176
+          ],
+          "clientWidth": 168,
+          "scrollWidth": 168,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Thêm ảnh chính của sản phẩm.",
+          "role": null,
+          "rect": [
+            562.40625,
+            1351,
+            140,
+            48
+          ],
+          "clientWidth": 140,
+          "scrollWidth": 140,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Phiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            547.40625,
+            1494,
+            170,
+            248
+          ],
+          "clientWidth": 168,
+          "scrollWidth": 168,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.",
+          "role": null,
+          "rect": [
+            562.40625,
+            1563,
+            140,
+            96
+          ],
+          "clientWidth": 140,
+          "scrollWidth": 140,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Phiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            547.40625,
+            1754,
+            170,
+            224
+          ],
+          "clientWidth": 168,
+          "scrollWidth": 168,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Chọn phiên bản mặc định đang sẵn sàng bán.",
+          "role": null,
+          "rect": [
+            562.40625,
+            1823,
+            140,
+            72
+          ],
+          "clientWidth": 140,
+          "scrollWidth": 140,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Kết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.",
+          "role": null,
+          "rect": [
+            547.40625,
+            1990,
+            170,
+            96
+          ],
+          "clientWidth": 170,
+          "scrollWidth": 170,
+          "color": "rgb(111, 103, 94)",
+          "font": "16px"
+        },
+        {
+          "text": "Đăng bán chỉ khi đủ điều kiện.",
+          "role": null,
+          "rect": [
+            547.40625,
+            2254,
+            170,
+            48
+          ],
+          "clientWidth": 170,
+          "scrollWidth": 170,
+          "color": "rgb(111, 103, 94)",
+          "font": "16px"
+        }
+      ],
+      "state": "created",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - status: Đã lưu .\n  - link \"← Sản phẩm\":\n    - /url: \"#/admin/products\"\n  - heading \"Bản nháp chưa có tên\" [level=1]\n  - paragraph: Không gian làm việc sản phẩm\n  - text: Bản nháp\n  - heading \"Thông tin cơ bản\" [level=2]\n  - text: Tên sản phẩm\n  - textbox \"Tên sản phẩm\"\n  - paragraph: Có thể lưu bản nháp chưa có tên nếu nhập đường dẫn riêng và chọn danh mục đang hoạt động.\n  - text: Danh mục\n  - combobox \"Danh mục\":\n    - option \"Chọn danh mục\"\n    - option \"Ghế băng\" [selected]\n  - text: Đường dẫn\n  - textbox \"Đường dẫn\":\n    - /placeholder: \"\"\n    - text: qa-r9-blank-visual\n  - text: Mô tả\n  - textbox \"Mô tả\"\n  - heading \"Nhãn trưng bày\" [level=3]\n  - paragraph: Không phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n  - text: Nhãn\n  - combobox \"Nhãn\":\n    - option \"Không có nhãn\" [selected]\n    - option \"Mới\"\n    - option \"Nổi bật\"\n    - option \"Bán chạy\"\n  - button \"Lưu nhãn\"\n  - heading \"Nhóm và tổ hợp phiên bản\" [level=2]\n  - paragraph: Mô hình chưa cấu hình tổ hợp có kiểu dữ liệu.\n  - button \"Bắt đầu cấu hình phiên bản\"\n  - heading \"Phiên bản\" [level=2]\n  - paragraph: 0 phiên bản\n  - button \"Thêm phiên bản\"\n  - paragraph: Chưa có phiên bản. Thêm phiên bản để thiết lập giá bán.\n  - heading \"Ảnh chính\" [level=2]\n  - text: Đường dẫn ảnh nội bộ\n  - textbox \"Đường dẫn ảnh nội bộ\"\n  - heading \"Thư viện ảnh sản phẩm\" [level=3]\n  - paragraph: Chưa có thư viện ảnh riêng.\n  - button \"Thêm ảnh\"\n  - button \"Lưu thư viện ảnh\"\n  - heading \"Thuộc tính cố định\" [level=2]\n  - paragraph: Chưa thiết lập thuộc tính.\n  - text: Định nghĩa thuộc tính\n  - combobox \"Định nghĩa thuộc tính\":\n    - option \"Chọn thuộc tính\" [selected]\n  - button \"Lưu thuộc tính\" [disabled]\n  - link \"Quản lý danh mục\":\n    - /url: \"#/admin/references\"\n  - heading \"Thông tin từ dịch vụ thương mại\" [level=2]\n  - paragraph: Giá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n  - text: Giá cơ sở (₫)\n  - spinbutton \"Giá cơ sở (₫)\": \"0\"\n  - text: Tồn kho tổng\n  - spinbutton \"Tồn kho tổng\": \"0\"\n  - complementary:\n    - heading \"Đăng bán\" [level=2]\n    - paragraph: Bản nháp\n    - text: Phiên bản mặc định\n    - combobox \"Phiên bản mặc định\":\n      - option \"Chưa chọn\" [selected]\n    - paragraph: Lưu thay đổi để kiểm tra điều kiện đăng bán.\n    - button \"Lưu thay đổi\"\n    - button \"Xem trước\"\n    - region \"Điều kiện đăng bán\":\n      - heading \"Điều kiện đăng bán\" [level=2]\n      - text: Chưa sẵn sàng đăng bán\n      - paragraph:\n        - strong: 4/8 điều kiện đạt\n        - text: · 4 mục cần xử lý\n      - heading \"Các mục cần hoàn thiện\" [level=3]\n      - list:\n        - listitem:\n          - strong: Tên sản phẩm\n          - paragraph: Nhập tên sản phẩm.\n          - text: MISSING_NAME\n          - button \"Sửa Tên sản phẩm\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Ảnh chính\n          - paragraph: Thêm ảnh chính của sản phẩm.\n          - text: MISSING_PRIMARY_MEDIA\n          - button \"Sửa Ảnh chính\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Phiên bản sẵn sàng bán\n          - paragraph: Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n          - text: NO_SALE_READY_VARIANT\n          - button \"Sửa Phiên bản sẵn sàng bán\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Phiên bản mặc định\n          - paragraph: Chọn phiên bản mặc định đang sẵn sàng bán.\n          - text: DEFAULT_VARIANT_REQUIRED\n          - button \"Sửa Phiên bản mặc định\": Đi đến mục cần sửa\n      - paragraph: Kết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n      - button \"Kiểm tra lại\"\n    - heading \"Vòng đời\" [level=2]\n    - paragraph: Đăng bán chỉ khi đủ điều kiện.\n    - button \"Đăng bán\" [disabled]"
+    },
+    {
+      "w": 1440,
+      "sw": 1440,
+      "title": "Bản nháp chưa có tên · GRIP",
+      "h1": [
+        "Bản nháp chưa có tên"
+      ],
+      "warnings": [
+        {
+          "text": "Đã lưu .",
+          "role": "status",
+          "rect": [
+            47.984375,
+            199,
+            1344.03125,
+            56
+          ],
+          "clientWidth": 1344,
+          "scrollWidth": 1344,
+          "color": "rgb(47, 107, 80)",
+          "font": "16px"
+        },
+        {
+          "text": "Bản nháp",
+          "role": null,
+          "rect": [
+            1039.859375,
+            502,
+            327.15625,
+            24
+          ],
+          "clientWidth": 327,
+          "scrollWidth": 327,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Lưu thay đổi để kiểm tra điều kiện đăng bán.",
+          "role": null,
+          "rect": [
+            1039.859375,
+            623,
+            327.15625,
+            24
+          ],
+          "clientWidth": 327,
+          "scrollWidth": 327,
+          "color": "rgb(111, 103, 94)",
+          "font": "16px"
+        },
+        {
+          "text": "4/8 điều kiện đạt · 4 mục cần xử lý",
+          "role": null,
+          "rect": [
+            1039.859375,
+            856,
+            327.15625,
+            24
+          ],
+          "clientWidth": 327,
+          "scrollWidth": 327,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Tên sản phẩm\n\nNhập tên sản phẩm.\n\nMISSING_NAME\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            1039.859375,
+            936,
+            327.15625,
+            134
+          ],
+          "clientWidth": 325,
+          "scrollWidth": 325,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Nhập tên sản phẩm.",
+          "role": null,
+          "rect": [
+            1054.859375,
+            981,
+            297.15625,
+            24
+          ],
+          "clientWidth": 297,
+          "scrollWidth": 297,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Ảnh chính\n\nThêm ảnh chính của sản phẩm.\n\nMISSING_PRIMARY_MEDIA\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            1039.859375,
+            1082,
+            327.15625,
+            134
+          ],
+          "clientWidth": 325,
+          "scrollWidth": 325,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Thêm ảnh chính của sản phẩm.",
+          "role": null,
+          "rect": [
+            1054.859375,
+            1127,
+            297.15625,
+            24
+          ],
+          "clientWidth": 297,
+          "scrollWidth": 297,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Phiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            1039.859375,
+            1228,
+            327.15625,
+            158
+          ],
+          "clientWidth": 325,
+          "scrollWidth": 325,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.",
+          "role": null,
+          "rect": [
+            1054.859375,
+            1273,
+            297.15625,
+            48
+          ],
+          "clientWidth": 297,
+          "scrollWidth": 297,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Phiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa",
+          "role": null,
+          "rect": [
+            1039.859375,
+            1398,
+            327.15625,
+            158
+          ],
+          "clientWidth": 325,
+          "scrollWidth": 325,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Chọn phiên bản mặc định đang sẵn sàng bán.",
+          "role": null,
+          "rect": [
+            1054.859375,
+            1443,
+            297.15625,
+            48
+          ],
+          "clientWidth": 297,
+          "scrollWidth": 297,
+          "color": "rgb(36, 33, 29)",
+          "font": "16px"
+        },
+        {
+          "text": "Kết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.",
+          "role": null,
+          "rect": [
+            1039.859375,
+            1568,
+            327.15625,
+            48
+          ],
+          "clientWidth": 327,
+          "scrollWidth": 327,
+          "color": "rgb(111, 103, 94)",
+          "font": "16px"
+        },
+        {
+          "text": "Đăng bán chỉ khi đủ điều kiện.",
+          "role": null,
+          "rect": [
+            1039.859375,
+            1784,
+            327.15625,
+            24
+          ],
+          "clientWidth": 327,
+          "scrollWidth": 327,
+          "color": "rgb(111, 103, 94)",
+          "font": "16px"
+        }
+      ],
+      "state": "created",
+      "main": 1,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - status: Đã lưu .\n  - link \"← Sản phẩm\":\n    - /url: \"#/admin/products\"\n  - heading \"Bản nháp chưa có tên\" [level=1]\n  - paragraph: Không gian làm việc sản phẩm\n  - text: Bản nháp\n  - heading \"Thông tin cơ bản\" [level=2]\n  - text: Tên sản phẩm\n  - textbox \"Tên sản phẩm\"\n  - paragraph: Có thể lưu bản nháp chưa có tên nếu nhập đường dẫn riêng và chọn danh mục đang hoạt động.\n  - text: Danh mục\n  - combobox \"Danh mục\":\n    - option \"Chọn danh mục\"\n    - option \"Ghế băng\" [selected]\n  - text: Đường dẫn\n  - textbox \"Đường dẫn\":\n    - /placeholder: \"\"\n    - text: qa-r9-blank-visual\n  - text: Mô tả\n  - textbox \"Mô tả\"\n  - heading \"Nhãn trưng bày\" [level=3]\n  - paragraph: Không phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n  - text: Nhãn\n  - combobox \"Nhãn\":\n    - option \"Không có nhãn\" [selected]\n    - option \"Mới\"\n    - option \"Nổi bật\"\n    - option \"Bán chạy\"\n  - button \"Lưu nhãn\"\n  - heading \"Nhóm và tổ hợp phiên bản\" [level=2]\n  - paragraph: Mô hình chưa cấu hình tổ hợp có kiểu dữ liệu.\n  - button \"Bắt đầu cấu hình phiên bản\"\n  - heading \"Phiên bản\" [level=2]\n  - paragraph: 0 phiên bản\n  - button \"Thêm phiên bản\"\n  - paragraph: Chưa có phiên bản. Thêm phiên bản để thiết lập giá bán.\n  - heading \"Ảnh chính\" [level=2]\n  - text: Đường dẫn ảnh nội bộ\n  - textbox \"Đường dẫn ảnh nội bộ\"\n  - heading \"Thư viện ảnh sản phẩm\" [level=3]\n  - paragraph: Chưa có thư viện ảnh riêng.\n  - button \"Thêm ảnh\"\n  - button \"Lưu thư viện ảnh\"\n  - heading \"Thuộc tính cố định\" [level=2]\n  - paragraph: Chưa thiết lập thuộc tính.\n  - text: Định nghĩa thuộc tính\n  - combobox \"Định nghĩa thuộc tính\":\n    - option \"Chọn thuộc tính\" [selected]\n  - button \"Lưu thuộc tính\" [disabled]\n  - link \"Quản lý danh mục\":\n    - /url: \"#/admin/references\"\n  - heading \"Thông tin từ dịch vụ thương mại\" [level=2]\n  - paragraph: Giá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n  - text: Giá cơ sở (₫)\n  - spinbutton \"Giá cơ sở (₫)\": \"0\"\n  - text: Tồn kho tổng\n  - spinbutton \"Tồn kho tổng\": \"0\"\n  - complementary:\n    - heading \"Đăng bán\" [level=2]\n    - paragraph: Bản nháp\n    - text: Phiên bản mặc định\n    - combobox \"Phiên bản mặc định\":\n      - option \"Chưa chọn\" [selected]\n    - paragraph: Lưu thay đổi để kiểm tra điều kiện đăng bán.\n    - button \"Lưu thay đổi\"\n    - button \"Xem trước\"\n    - region \"Điều kiện đăng bán\":\n      - heading \"Điều kiện đăng bán\" [level=2]\n      - text: Chưa sẵn sàng đăng bán\n      - paragraph:\n        - strong: 4/8 điều kiện đạt\n        - text: · 4 mục cần xử lý\n      - heading \"Các mục cần hoàn thiện\" [level=3]\n      - list:\n        - listitem:\n          - strong: Tên sản phẩm\n          - paragraph: Nhập tên sản phẩm.\n          - text: MISSING_NAME\n          - button \"Sửa Tên sản phẩm\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Ảnh chính\n          - paragraph: Thêm ảnh chính của sản phẩm.\n          - text: MISSING_PRIMARY_MEDIA\n          - button \"Sửa Ảnh chính\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Phiên bản sẵn sàng bán\n          - paragraph: Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n          - text: NO_SALE_READY_VARIANT\n          - button \"Sửa Phiên bản sẵn sàng bán\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Phiên bản mặc định\n          - paragraph: Chọn phiên bản mặc định đang sẵn sàng bán.\n          - text: DEFAULT_VARIANT_REQUIRED\n          - button \"Sửa Phiên bản mặc định\": Đi đến mục cần sửa\n      - paragraph: Kết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n      - button \"Kiểm tra lại\"\n    - heading \"Vòng đời\" [level=2]\n    - paragraph: Đăng bán chỉ khi đủ điều kiện.\n    - button \"Đăng bán\" [disabled]"
+    }
+  ],
+  "draft": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - status: Đã lưu .\n  - link \"← Sản phẩm\":\n    - /url: \"#/admin/products\"\n  - heading \"Bản nháp chưa có tên\" [level=1]\n  - paragraph: Không gian làm việc sản phẩm\n  - text: Bản nháp\n  - heading \"Thông tin cơ bản\" [level=2]\n  - text: Tên sản phẩm\n  - textbox \"Tên sản phẩm\"\n  - paragraph: Có thể lưu bản nháp chưa có tên nếu nhập đường dẫn riêng và chọn danh mục đang hoạt động.\n  - text: Danh mục\n  - combobox \"Danh mục\":\n    - option \"Chọn danh mục\"\n    - option \"Ghế băng\" [selected]\n  - text: Đường dẫn\n  - textbox \"Đường dẫn\":\n    - /placeholder: \"\"\n    - text: qa-r9-blank-visual\n  - text: Mô tả\n  - textbox \"Mô tả\"\n  - heading \"Nhãn trưng bày\" [level=3]\n  - paragraph: Không phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n  - text: Nhãn\n  - combobox \"Nhãn\":\n    - option \"Không có nhãn\" [selected]\n    - option \"Mới\"\n    - option \"Nổi bật\"\n    - option \"Bán chạy\"\n  - button \"Lưu nhãn\"\n  - heading \"Nhóm và tổ hợp phiên bản\" [level=2]\n  - paragraph: Mô hình chưa cấu hình tổ hợp có kiểu dữ liệu.\n  - button \"Bắt đầu cấu hình phiên bản\"\n  - heading \"Phiên bản\" [level=2]\n  - paragraph: 0 phiên bản\n  - button \"Thêm phiên bản\"\n  - paragraph: Chưa có phiên bản. Thêm phiên bản để thiết lập giá bán.\n  - heading \"Ảnh chính\" [level=2]\n  - text: Đường dẫn ảnh nội bộ\n  - textbox \"Đường dẫn ảnh nội bộ\"\n  - heading \"Thư viện ảnh sản phẩm\" [level=3]\n  - paragraph: Chưa có thư viện ảnh riêng.\n  - button \"Thêm ảnh\"\n  - button \"Lưu thư viện ảnh\"\n  - heading \"Thuộc tính cố định\" [level=2]\n  - paragraph: Chưa thiết lập thuộc tính.\n  - text: Định nghĩa thuộc tính\n  - combobox \"Định nghĩa thuộc tính\":\n    - option \"Chọn thuộc tính\" [selected]\n  - button \"Lưu thuộc tính\" [disabled]\n  - link \"Quản lý danh mục\":\n    - /url: \"#/admin/references\"\n  - heading \"Thông tin từ dịch vụ thương mại\" [level=2]\n  - paragraph: Giá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n  - text: Giá cơ sở (₫)\n  - spinbutton \"Giá cơ sở (₫)\": \"0\"\n  - text: Tồn kho tổng\n  - spinbutton \"Tồn kho tổng\": \"0\"\n  - complementary:\n    - heading \"Đăng bán\" [level=2]\n    - paragraph: Bản nháp\n    - text: Phiên bản mặc định\n    - combobox \"Phiên bản mặc định\":\n      - option \"Chưa chọn\" [selected]\n    - paragraph: Lưu thay đổi để kiểm tra điều kiện đăng bán.\n    - button \"Lưu thay đổi\"\n    - button \"Xem trước\"\n    - region \"Điều kiện đăng bán\":\n      - heading \"Điều kiện đăng bán\" [level=2]\n      - text: Chưa sẵn sàng đăng bán\n      - paragraph:\n        - strong: 4/8 điều kiện đạt\n        - text: · 4 mục cần xử lý\n      - heading \"Các mục cần hoàn thiện\" [level=3]\n      - list:\n        - listitem:\n          - strong: Tên sản phẩm\n          - paragraph: Nhập tên sản phẩm.\n          - text: MISSING_NAME\n          - button \"Sửa Tên sản phẩm\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Ảnh chính\n          - paragraph: Thêm ảnh chính của sản phẩm.\n          - text: MISSING_PRIMARY_MEDIA\n          - button \"Sửa Ảnh chính\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Phiên bản sẵn sàng bán\n          - paragraph: Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n          - text: NO_SALE_READY_VARIANT\n          - button \"Sửa Phiên bản sẵn sàng bán\": Đi đến mục cần sửa\n        - listitem:\n          - strong: Phiên bản mặc định\n          - paragraph: Chọn phiên bản mặc định đang sẵn sàng bán.\n          - text: DEFAULT_VARIANT_REQUIRED\n          - button \"Sửa Phiên bản mặc định\": Đi đến mục cần sửa\n      - paragraph: Kết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n      - button \"Kiểm tra lại\"\n    - heading \"Vòng đời\" [level=2]\n    - paragraph: Đăng bán chỉ khi đủ điều kiện.\n    - button \"Đăng bán\" [disabled]",
+  "draftRoute": "/admin/products/qa-r9-blank-visual",
+  "references": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Sản phẩm\":\n    - /url: \"#/admin/products\"\n  - heading \"Danh mục & thuộc tính\" [level=1]\n  - paragraph: Quản lý dữ liệu dùng chung cho danh mục sản phẩm.\n  - link \"Thêm bản ghi\":\n    - /url: \"#/admin/references/new\"\n  - button \"Danh mục\"\n  - button \"Định nghĩa thuộc tính\"\n  - button \"Giá trị lựa chọn\"\n  - button \"Vật liệu\"\n  - button \"Hoàn thiện\"\n  - button \"Quy cách bán\"\n  - text: Tìm trong danh mục\n  - searchbox \"Tìm trong danh mục\"\n  - text: Trạng thái\n  - combobox \"Trạng thái\":\n    - option \"Tất cả\" [selected]\n    - option \"Đang dùng\"\n    - option \"Ngừng dùng\"\n  - article:\n    - link \"Ghế băng\":\n      - /url: \"#/admin/references/65b10aae-3cc6-08fb-33e8-76ece9d2bc0d\"\n    - text: category-6ea86e777a9c9540 Đang dùng\n    - link \"Chỉnh sửa\":\n      - /url: \"#/admin/references/65b10aae-3cc6-08fb-33e8-76ece9d2bc0d\""
+}
