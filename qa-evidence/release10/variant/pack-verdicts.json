@@ -1,0 +1,791 @@
+[
+  {
+    "id": "R10-PACK-RENAME-CURRENT",
+    "status": "PASS",
+    "detail": {
+      "before": [
+        {
+          "kind": "fixed",
+          "admin": {
+            "active": true,
+            "canonical": "vqa-pack-color=t:black",
+            "label": "black",
+            "pack": "Pack QA Box",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box",
+              "quantity": 4,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "price_vnd": 125000,
+            "selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "sku": "r10-pack-fixed",
+            "stock": 8,
+            "variant_id": "226ed8ab361b49889e35afbbe54cbc4f"
+          },
+          "public": {
+            "id": "226ed8ab361b49889e35afbbe54cbc4f",
+            "sku": "r10-pack-fixed",
+            "label": "black",
+            "price_vnd": 125000,
+            "finish": "black",
+            "size": "",
+            "pack": "Pack QA Box",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box",
+              "quantity": 4,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "technical": []
+          },
+          "resolve": {
+            "id": "226ed8ab361b49889e35afbbe54cbc4f",
+            "sku": "r10-pack-fixed",
+            "label": "black",
+            "price_vnd": 125000,
+            "finish": "black",
+            "size": "",
+            "pack": "Pack QA Box",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box",
+              "quantity": 4,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "technical": []
+          },
+          "fixed": [
+            {
+              "definition_id": "d523d675-7f9b-4384-ad3f-d4fdcc53dd69",
+              "label": "Pack QA Definition",
+              "reference_name": "Pack QA Box",
+              "value": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10"
+            }
+          ],
+          "dimensions": [
+            {
+              "definition_id": "130d0d91-e69c-477a-9438-1047f037b0c2",
+              "code": "vqa-pack-color",
+              "label": "Pack QA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "dimension",
+          "admin": {
+            "active": true,
+            "canonical": "vqa-pack-definition=r:550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+            "label": "Pack QA Box",
+            "pack": "Pack QA Box",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box",
+              "quantity": 4,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "price_vnd": 125000,
+            "selection": {
+              "d523d675-7f9b-4384-ad3f-d4fdcc53dd69": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10"
+            },
+            "sku": "r10-pack-dimension",
+            "stock": 8,
+            "variant_id": "3e51419652e74546ad6f1db8cf1b7c42"
+          },
+          "public": {
+            "id": "3e51419652e74546ad6f1db8cf1b7c42",
+            "sku": "r10-pack-dimension",
+            "label": "Pack QA Box",
+            "price_vnd": 125000,
+            "finish": "",
+            "size": "",
+            "pack": "Pack QA Box",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box",
+              "quantity": 4,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "d523d675-7f9b-4384-ad3f-d4fdcc53dd69": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10"
+            },
+            "technical": []
+          },
+          "resolve": {
+            "id": "3e51419652e74546ad6f1db8cf1b7c42",
+            "sku": "r10-pack-dimension",
+            "label": "Pack QA Box",
+            "price_vnd": 125000,
+            "finish": "",
+            "size": "",
+            "pack": "Pack QA Box",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box",
+              "quantity": 4,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "d523d675-7f9b-4384-ad3f-d4fdcc53dd69": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10"
+            },
+            "technical": []
+          },
+          "fixed": [],
+          "dimensions": [
+            {
+              "definition_id": "d523d675-7f9b-4384-ad3f-d4fdcc53dd69",
+              "code": "vqa-pack-definition",
+              "label": "Pack QA Definition",
+              "role": "pack",
+              "active": true,
+              "kind": "master_reference",
+              "values": [
+                {
+                  "value": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+                  "label": "Pack QA Box",
+                  "key": "r:550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explicit",
+          "admin": {
+            "active": true,
+            "canonical": "vqa-pack-color=t:black",
+            "label": "black",
+            "pack": "Pack QA Box",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box",
+              "quantity": 4,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "price_vnd": 125000,
+            "selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "sku": "r10-pack-explicit",
+            "stock": 8,
+            "variant_id": "ae3617db9ada4c43a66180f6e41b6a3c"
+          },
+          "public": {
+            "id": "ae3617db9ada4c43a66180f6e41b6a3c",
+            "sku": "r10-pack-explicit",
+            "label": "black",
+            "price_vnd": 125000,
+            "finish": "black",
+            "size": "",
+            "pack": "Pack QA Box",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box",
+              "quantity": 4,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "technical": []
+          },
+          "resolve": {
+            "id": "ae3617db9ada4c43a66180f6e41b6a3c",
+            "sku": "r10-pack-explicit",
+            "label": "black",
+            "price_vnd": 125000,
+            "finish": "black",
+            "size": "",
+            "pack": "Pack QA Box",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box",
+              "quantity": 4,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "technical": []
+          },
+          "fixed": [],
+          "dimensions": [
+            {
+              "definition_id": "130d0d91-e69c-477a-9438-1047f037b0c2",
+              "code": "vqa-pack-color",
+              "label": "Pack QA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "rename": {
+        "id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+        "kind": "pack",
+        "code": "vqa-pack-projection",
+        "name": "Pack QA Box Renamed",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 6,
+        "base_unit": "piece",
+        "ever_used": true,
+        "revision": 2
+      },
+      "after": [
+        {
+          "kind": "fixed",
+          "admin": {
+            "active": true,
+            "canonical": "vqa-pack-color=t:black",
+            "label": "black",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "price_vnd": 125000,
+            "selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "sku": "r10-pack-fixed",
+            "stock": 6,
+            "variant_id": "226ed8ab361b49889e35afbbe54cbc4f"
+          },
+          "public": {
+            "id": "226ed8ab361b49889e35afbbe54cbc4f",
+            "sku": "r10-pack-fixed",
+            "label": "black",
+            "price_vnd": 125000,
+            "finish": "black",
+            "size": "",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "technical": []
+          },
+          "resolve": {
+            "id": "226ed8ab361b49889e35afbbe54cbc4f",
+            "sku": "r10-pack-fixed",
+            "label": "black",
+            "price_vnd": 125000,
+            "finish": "black",
+            "size": "",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "technical": []
+          },
+          "fixed": [
+            {
+              "definition_id": "d523d675-7f9b-4384-ad3f-d4fdcc53dd69",
+              "label": "Pack QA Definition",
+              "reference_name": "Pack QA Box Renamed",
+              "value": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10"
+            }
+          ],
+          "dimensions": [
+            {
+              "definition_id": "130d0d91-e69c-477a-9438-1047f037b0c2",
+              "code": "vqa-pack-color",
+              "label": "Pack QA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "dimension",
+          "admin": {
+            "active": true,
+            "canonical": "vqa-pack-definition=r:550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+            "label": "Pack QA Box Renamed",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "price_vnd": 125000,
+            "selection": {
+              "d523d675-7f9b-4384-ad3f-d4fdcc53dd69": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10"
+            },
+            "sku": "r10-pack-dimension",
+            "stock": 8,
+            "variant_id": "3e51419652e74546ad6f1db8cf1b7c42"
+          },
+          "public": {
+            "id": "3e51419652e74546ad6f1db8cf1b7c42",
+            "sku": "r10-pack-dimension",
+            "label": "Pack QA Box Renamed",
+            "price_vnd": 125000,
+            "finish": "",
+            "size": "",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "d523d675-7f9b-4384-ad3f-d4fdcc53dd69": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10"
+            },
+            "technical": []
+          },
+          "resolve": {
+            "id": "3e51419652e74546ad6f1db8cf1b7c42",
+            "sku": "r10-pack-dimension",
+            "label": "Pack QA Box Renamed",
+            "price_vnd": 125000,
+            "finish": "",
+            "size": "",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "d523d675-7f9b-4384-ad3f-d4fdcc53dd69": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10"
+            },
+            "technical": []
+          },
+          "fixed": [],
+          "dimensions": [
+            {
+              "definition_id": "d523d675-7f9b-4384-ad3f-d4fdcc53dd69",
+              "code": "vqa-pack-definition",
+              "label": "Pack QA Definition",
+              "role": "pack",
+              "active": true,
+              "kind": "master_reference",
+              "values": [
+                {
+                  "value": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+                  "label": "Pack QA Box Renamed",
+                  "key": "r:550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explicit",
+          "admin": {
+            "active": true,
+            "canonical": "vqa-pack-color=t:black",
+            "label": "black",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "price_vnd": 125000,
+            "selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "sku": "r10-pack-explicit",
+            "stock": 8,
+            "variant_id": "ae3617db9ada4c43a66180f6e41b6a3c"
+          },
+          "public": {
+            "id": "ae3617db9ada4c43a66180f6e41b6a3c",
+            "sku": "r10-pack-explicit",
+            "label": "black",
+            "price_vnd": 125000,
+            "finish": "black",
+            "size": "",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "technical": []
+          },
+          "resolve": {
+            "id": "ae3617db9ada4c43a66180f6e41b6a3c",
+            "sku": "r10-pack-explicit",
+            "label": "black",
+            "price_vnd": 125000,
+            "finish": "black",
+            "size": "",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "technical": []
+          },
+          "fixed": [],
+          "dimensions": [
+            {
+              "definition_id": "130d0d91-e69c-477a-9438-1047f037b0c2",
+              "code": "vqa-pack-color",
+              "label": "Pack QA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "master": {
+        "id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+        "kind": "pack",
+        "code": "vqa-pack-projection",
+        "name": "Pack QA Box Renamed",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 6,
+        "base_unit": "piece",
+        "ever_used": true,
+        "revision": 2
+      },
+      "prior_order_line": [
+        {
+          "line_id": "ec5dc2d4-b300-4356-bcc9-89be9ef8b7f7",
+          "variant_id": "226ed8ab361b49889e35afbbe54cbc4f",
+          "sku": "r10-pack-fixed",
+          "variant_label": "black",
+          "finish": "black",
+          "size": "",
+          "pack": "Pack QA Box",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "Pack QA Box",
+            "quantity": 4,
+            "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+            "selling_unit": "box"
+          },
+          "product_id": "r10-pack-fixed",
+          "name": "r10-pack-fixed",
+          "quantity": 2,
+          "unit_price_vnd": 125000
+        }
+      ],
+      "new_order_line": [
+        {
+          "line_id": "56f387f9-f32e-4063-99e4-ac559210935d",
+          "variant_id": "226ed8ab361b49889e35afbbe54cbc4f",
+          "sku": "r10-pack-fixed",
+          "variant_label": "black",
+          "finish": "black",
+          "size": "",
+          "pack": "Pack QA Box Renamed",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "Pack QA Box Renamed",
+            "quantity": 6,
+            "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+            "selling_unit": "box"
+          },
+          "product_id": "r10-pack-fixed",
+          "name": "r10-pack-fixed",
+          "quantity": 2,
+          "unit_price_vnd": 125000
+        }
+      ],
+      "prior_order_after_rename": [
+        {
+          "line_id": "ec5dc2d4-b300-4356-bcc9-89be9ef8b7f7",
+          "variant_id": "226ed8ab361b49889e35afbbe54cbc4f",
+          "sku": "r10-pack-fixed",
+          "variant_label": "black",
+          "finish": "black",
+          "size": "",
+          "pack": "Pack QA Box",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "Pack QA Box",
+            "quantity": 4,
+            "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+            "selling_unit": "box"
+          },
+          "product_id": "r10-pack-fixed",
+          "name": "r10-pack-fixed",
+          "quantity": 2,
+          "unit_price_vnd": 125000
+        }
+      ],
+      "history_unchanged": true,
+      "identity_unchanged": true
+    }
+  },
+  {
+    "id": "R10-PACK-INACTIVE-HISTORY",
+    "status": "PASS",
+    "detail": {
+      "deactivate": {
+        "id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+        "kind": "pack",
+        "code": "vqa-pack-projection",
+        "name": "Pack QA Box Renamed",
+        "description": "",
+        "position": 0,
+        "active": false,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 6,
+        "base_unit": "piece",
+        "ever_used": true,
+        "revision": 3
+      },
+      "refs_after": [
+        {
+          "kind": "fixed",
+          "variant": {
+            "active": true,
+            "canonical": "vqa-pack-color=t:black",
+            "label": "black",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "price_vnd": 125000,
+            "selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "sku": "r10-pack-fixed",
+            "stock": 4,
+            "variant_id": "226ed8ab361b49889e35afbbe54cbc4f"
+          }
+        },
+        {
+          "kind": "dimension",
+          "variant": {
+            "active": true,
+            "canonical": "vqa-pack-definition=r:550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+            "label": "Pack QA Box Renamed",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "price_vnd": 125000,
+            "selection": {
+              "d523d675-7f9b-4384-ad3f-d4fdcc53dd69": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10"
+            },
+            "sku": "r10-pack-dimension",
+            "stock": 8,
+            "variant_id": "3e51419652e74546ad6f1db8cf1b7c42"
+          }
+        },
+        {
+          "kind": "explicit",
+          "variant": {
+            "active": true,
+            "canonical": "vqa-pack-color=t:black",
+            "label": "black",
+            "pack": "Pack QA Box Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Pack QA Box Renamed",
+              "quantity": 6,
+              "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+              "selling_unit": "box"
+            },
+            "price_vnd": 125000,
+            "selection": {
+              "130d0d91-e69c-477a-9438-1047f037b0c2": "black"
+            },
+            "sku": "r10-pack-explicit",
+            "stock": 8,
+            "variant_id": "ae3617db9ada4c43a66180f6e41b6a3c"
+          }
+        }
+      ],
+      "denied_fixed": [
+        422,
+        {
+          "error": "MASTER_INACTIVE"
+        }
+      ],
+      "denied_explicit": [
+        422,
+        {
+          "error": "MASTER_INACTIVE"
+        }
+      ],
+      "prior_history": [
+        {
+          "line_id": "ec5dc2d4-b300-4356-bcc9-89be9ef8b7f7",
+          "variant_id": "226ed8ab361b49889e35afbbe54cbc4f",
+          "sku": "r10-pack-fixed",
+          "variant_label": "black",
+          "finish": "black",
+          "size": "",
+          "pack": "Pack QA Box",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "Pack QA Box",
+            "quantity": 4,
+            "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+            "selling_unit": "box"
+          },
+          "product_id": "r10-pack-fixed",
+          "name": "r10-pack-fixed",
+          "quantity": 2,
+          "unit_price_vnd": 125000
+        }
+      ],
+      "new_history": [
+        {
+          "line_id": "56f387f9-f32e-4063-99e4-ac559210935d",
+          "variant_id": "226ed8ab361b49889e35afbbe54cbc4f",
+          "sku": "r10-pack-fixed",
+          "variant_label": "black",
+          "finish": "black",
+          "size": "",
+          "pack": "Pack QA Box Renamed",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "Pack QA Box Renamed",
+            "quantity": 6,
+            "reference_id": "550e9cb4-0324-4ffc-a1ea-7dba52b43d10",
+            "selling_unit": "box"
+          },
+          "product_id": "r10-pack-fixed",
+          "name": "r10-pack-fixed",
+          "quantity": 2,
+          "unit_price_vnd": 125000
+        }
+      ]
+    }
+  }
+]
