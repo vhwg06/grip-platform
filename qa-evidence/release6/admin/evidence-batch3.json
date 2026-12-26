@@ -1,0 +1,1251 @@
+{
+  "release": "acf89a0fc854db565cd49e562d9ab06cfadf5f53",
+  "cases": [
+    {
+      "case": "SC-GREEN-MODEL-016",
+      "status": "BLOCKED",
+      "expected": "draft explicit default zero price precondition",
+      "actual": "setting zero default rejected (409, {'error': 'DEFAULT_VARIANT_NOT_SALE_READY'})"
+    },
+    {
+      "case": "SC-GREEN-VARIANT-010",
+      "status": "PASS",
+      "expected": "cannot disable default until replacement, then old allowed",
+      "actual": "[(409, {'error': 'DEFAULT_VARIANT_NOT_SALE_READY'}), (200, {'active': True, 'price_vnd': 150000, 'revision': 6, 'stock': 2, 'variant_id': '3473e7450da04cfa9bbb73d522ede593'}), (200, {'active': False, 'price_vnd': 120000, 'revision': 7, 'stock': 2, 'variant_id': '15ea878f830f4e6684e4404551cc94c2'}), {'revision': 9, 'default_variant_id': '3473e7450da04cfa9bbb73d522ede593', 'id': 'qa-r6-life', 'slug': 'qa-r6-life', 'name': 'QA qa-r6-life', 'category': 'Ghế băng', 'description': '', 'price_vnd': 150000, 'stock': 2, 'status': 'published', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': '3473e7450da04cfa9bbb73d522ede593', 'label': 'QA L', 'stock': 2, 'sku': 'gr-3473e7450da04cfa9bbb73d522ede593', 'finish': '', 'size': 'QA L', 'pack': '', 'price_vnd': 150000}]}]"
+    },
+    {
+      "case": "SC-GREEN-MODEL-009",
+      "status": "FAIL",
+      "expected": "explicit terminal lifecycle, no detail/public/list, reserve slug",
+      "actual": "[{'revision': 10, 'default_variant_id': '3473e7450da04cfa9bbb73d522ede593', 'id': 'qa-r6-life', 'slug': 'qa-r6-life', 'name': 'QA qa-r6-life', 'category': 'Ghế băng', 'description': '', 'price_vnd': 150000, 'stock': 2, 'status': 'archived', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': '3473e7450da04cfa9bbb73d522ede593', 'label': 'QA L', 'stock': 2, 'sku': 'gr-3473e7450da04cfa9bbb73d522ede593', 'finish': '', 'size': 'QA L', 'pack': '', 'price_vnd': 150000}]}, (409, {'error': 'Chuyển trạng thái sản phẩm không hợp lệ.'}), (409, {'error': 'Bản ghi đã tồn tại.'}), 'Đến nội dung chính\\nGRIP\\nKhám phá\\nBộ sưu tập\\nVề GRIP\\nTìm kiếm\\nKhông tìm thấy sản phẩm.\\nThử lạiTrở về danh mục']"
+    },
+    {
+      "case": "SC-GREEN-MASTER-006",
+      "status": "PARTIAL",
+      "expected": "new inactive/missing denied, historical reads and hard delete semantic code",
+      "actual": "[(200, {'id': '3f4ba82b-2925-44cd-bb79-b1cd140a981d', 'kind': 'option', 'code': 'qa-r6-manu-m', 'name': 'QA M updated', 'description': '', 'position': 3, 'active': False, 'parent_id': 'b336f3b7-9958-40f5-bfe1-78e4b35d4ce5', 'value_kind': None, 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': True, 'revision': 3}), (200, {'revision': 3, 'rows': [{'canonical': 'qa-r6-manu-size=e:qa-r6-manu-m', 'selection': {'b336f3b7-9958-40f5-bfe1-78e4b35d4ce5': '3f4ba82b-2925-44cd-bb79-b1cd140a981d'}, 'status': 'existing', 'variant_id': 'd88928dc81854a3bbfeb958db70a0799'}, {'canonical': 'qa-r6-manu-size=e:qa-r6-manu-l', 'selection': {'b336f3b7-9958-40f5-bfe1-78e4b35d4ce5': 'ab643399-8e48-4d7b-b69d-9451e2fcb6ad'}, 'status': 'existing', 'variant_id': 'a0d1f390ecce4a508a85d2d606e2f40d'}], 'total': 2, 'warning': None}), (409, {'error': 'ATTRIBUTE_OPTION_IN_USE'})]"
+    },
+    {
+      "case": "ACC-ADM-CUS-004 operator edit persistence",
+      "status": "PASS",
+      "expected": "permitted operator name change persists on reload",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Khách hàng\nQA Customer Edited\nThông tin tài khoản\n\nqa-customer@example.test · Hoạt động\n\nChưa có số điện thoại.\n\nChỉnh sửa\nVô hiệu hóa\nĐịa chỉ giao hàng đã lưu\n\nChưa có địa chỉ."
+    },
+    {
+      "case": "ACC-ADM-CUS-005",
+      "status": "PARTIAL",
+      "expected": "current state valid actions/explained consequences/refresh, customer session consequences not yet checked",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Khách hàng\nQA Customer Edited\nThông tin tài khoản\n\nqa-customer@example.test · Hoạt động\n\nChưa có số điện thoại.\n\nChỉnh sửa\nVô hiệu hóa\nĐịa chỉ giao hàng đã lưu\n\nChưa có địa chỉ."
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r6-life-size",
+        "name": "QA Size qa-r6-life",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "a7230643-f7a6-4074-b351-420fec717ab7",
+        "kind": "definition",
+        "code": "qa-r6-life-size",
+        "name": "QA Size qa-r6-life",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r6-life-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "a7230643-f7a6-4074-b351-420fec717ab7",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4",
+        "kind": "option",
+        "code": "qa-r6-life-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "a7230643-f7a6-4074-b351-420fec717ab7",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r6-life-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "a7230643-f7a6-4074-b351-420fec717ab7",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "ffa06340-0595-4bb4-bdcd-5480d7b54759",
+        "kind": "option",
+        "code": "qa-r6-life-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "a7230643-f7a6-4074-b351-420fec717ab7",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r6-life",
+        "name": "QA qa-r6-life",
+        "slug": "qa-r6-life",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r6-life",
+        "slug": "qa-r6-life",
+        "name": "QA qa-r6-life",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "a7230643-f7a6-4074-b351-420fec717ab7",
+            "role": "size",
+            "values": [
+              "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4",
+              "ffa06340-0595-4bb4-bdcd-5480d7b54759"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r6-life-size",
+            "definition_id": "a7230643-f7a6-4074-b351-420fec717ab7",
+            "kind": "enum",
+            "label": "QA Size qa-r6-life",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r6-life-m",
+                "label": "QA M",
+                "value": "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r6-life-l",
+                "label": "QA L",
+                "value": "ffa06340-0595-4bb4-bdcd-5480d7b54759"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-life/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-m",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-l",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "ffa06340-0595-4bb4-bdcd-5480d7b54759"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-life/combinations/generate",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "selected": [
+          {
+            "a7230643-f7a6-4074-b351-420fec717ab7": "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4"
+          },
+          {
+            "a7230643-f7a6-4074-b351-420fec717ab7": "ffa06340-0595-4bb4-bdcd-5480d7b54759"
+          }
+        ]
+      },
+      "response": {
+        "results": [
+          {
+            "index": 0,
+            "status": "created",
+            "variant_id": "15ea878f830f4e6684e4404551cc94c2"
+          },
+          {
+            "index": 1,
+            "status": "created",
+            "variant_id": "3473e7450da04cfa9bbb73d522ede593"
+          }
+        ],
+        "revision": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "ea7dbedf-e76b-400b-b400-cac080ac49c8",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA photo",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "ea7dbedf-e76b-400b-b400-cac080ac49c8",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 2,
+        "revision": 1,
+        "schema_revision": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-life/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-m",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4"
+            },
+            "status": "existing",
+            "variant_id": "15ea878f830f4e6684e4404551cc94c2"
+          },
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-l",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "ffa06340-0595-4bb4-bdcd-5480d7b54759"
+            },
+            "status": "existing",
+            "variant_id": "3473e7450da04cfa9bbb73d522ede593"
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life/typed-variants/15ea878f830f4e6684e4404551cc94c2",
+      "status": 409,
+      "payload": {
+        "revision": 3,
+        "price_vnd": 0,
+        "stock": 1,
+        "active": true,
+        "default_variant_id": "15ea878f830f4e6684e4404551cc94c2"
+      },
+      "response": {
+        "error": "DEFAULT_VARIANT_NOT_SALE_READY"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-life/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-m",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4"
+            },
+            "status": "existing",
+            "variant_id": "15ea878f830f4e6684e4404551cc94c2"
+          },
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-l",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "ffa06340-0595-4bb4-bdcd-5480d7b54759"
+            },
+            "status": "existing",
+            "variant_id": "3473e7450da04cfa9bbb73d522ede593"
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life/typed-variants/15ea878f830f4e6684e4404551cc94c2",
+      "status": 200,
+      "payload": {
+        "revision": 3,
+        "price_vnd": 120000,
+        "stock": 2,
+        "active": true,
+        "default_variant_id": "15ea878f830f4e6684e4404551cc94c2"
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 120000,
+        "revision": 4,
+        "stock": 2,
+        "variant_id": "15ea878f830f4e6684e4404551cc94c2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-life/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 4,
+        "rows": [
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-m",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4"
+            },
+            "status": "existing",
+            "variant_id": "15ea878f830f4e6684e4404551cc94c2"
+          },
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-l",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "ffa06340-0595-4bb4-bdcd-5480d7b54759"
+            },
+            "status": "existing",
+            "variant_id": "3473e7450da04cfa9bbb73d522ede593"
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life/typed-variants/3473e7450da04cfa9bbb73d522ede593",
+      "status": 200,
+      "payload": {
+        "revision": 4,
+        "price_vnd": 150000,
+        "stock": 2,
+        "active": true
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 150000,
+        "revision": 5,
+        "stock": 2,
+        "variant_id": "3473e7450da04cfa9bbb73d522ede593"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life",
+      "status": 200,
+      "payload": {
+        "id": "qa-r6-life",
+        "name": "QA qa-r6-life",
+        "slug": "qa-r6-life",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "published",
+        "price_vnd": 120000,
+        "stock": 4,
+        "revision": 6,
+        "default_variant_id": "15ea878f830f4e6684e4404551cc94c2",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "revision": 7,
+        "default_variant_id": "15ea878f830f4e6684e4404551cc94c2",
+        "id": "qa-r6-life",
+        "slug": "qa-r6-life",
+        "name": "QA qa-r6-life",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 120000,
+        "stock": 4,
+        "status": "published",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "15ea878f830f4e6684e4404551cc94c2",
+            "label": "QA M",
+            "stock": 2,
+            "sku": "gr-15ea878f830f4e6684e4404551cc94c2",
+            "finish": "",
+            "size": "QA M",
+            "pack": "",
+            "price_vnd": 120000
+          },
+          {
+            "id": "3473e7450da04cfa9bbb73d522ede593",
+            "label": "QA L",
+            "stock": 2,
+            "sku": "gr-3473e7450da04cfa9bbb73d522ede593",
+            "finish": "",
+            "size": "QA L",
+            "pack": "",
+            "price_vnd": 150000
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-life/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 5,
+        "rows": [
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-m",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4"
+            },
+            "status": "existing",
+            "variant_id": "15ea878f830f4e6684e4404551cc94c2"
+          },
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-l",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "ffa06340-0595-4bb4-bdcd-5480d7b54759"
+            },
+            "status": "existing",
+            "variant_id": "3473e7450da04cfa9bbb73d522ede593"
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life/typed-variants/15ea878f830f4e6684e4404551cc94c2",
+      "status": 409,
+      "payload": {
+        "revision": 5,
+        "price_vnd": 120000,
+        "stock": 2,
+        "active": false
+      },
+      "response": {
+        "error": "DEFAULT_VARIANT_NOT_SALE_READY"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-life/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 5,
+        "rows": [
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-m",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4"
+            },
+            "status": "existing",
+            "variant_id": "15ea878f830f4e6684e4404551cc94c2"
+          },
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-l",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "ffa06340-0595-4bb4-bdcd-5480d7b54759"
+            },
+            "status": "existing",
+            "variant_id": "3473e7450da04cfa9bbb73d522ede593"
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life/typed-variants/3473e7450da04cfa9bbb73d522ede593",
+      "status": 200,
+      "payload": {
+        "revision": 5,
+        "price_vnd": 150000,
+        "stock": 2,
+        "active": true,
+        "default_variant_id": "3473e7450da04cfa9bbb73d522ede593"
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 150000,
+        "revision": 6,
+        "stock": 2,
+        "variant_id": "3473e7450da04cfa9bbb73d522ede593"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-life/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 6,
+        "rows": [
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-m",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "f2a9c74c-aea0-41da-a2a4-f01a1297bbc4"
+            },
+            "status": "existing",
+            "variant_id": "15ea878f830f4e6684e4404551cc94c2"
+          },
+          {
+            "canonical": "qa-r6-life-size=e:qa-r6-life-l",
+            "selection": {
+              "a7230643-f7a6-4074-b351-420fec717ab7": "ffa06340-0595-4bb4-bdcd-5480d7b54759"
+            },
+            "status": "existing",
+            "variant_id": "3473e7450da04cfa9bbb73d522ede593"
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life/typed-variants/15ea878f830f4e6684e4404551cc94c2",
+      "status": 200,
+      "payload": {
+        "revision": 6,
+        "price_vnd": 120000,
+        "stock": 2,
+        "active": false
+      },
+      "response": {
+        "active": false,
+        "price_vnd": 120000,
+        "revision": 7,
+        "stock": 2,
+        "variant_id": "15ea878f830f4e6684e4404551cc94c2"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life",
+      "status": 409,
+      "payload": {
+        "id": "qa-r6-life",
+        "name": "QA qa-r6-life",
+        "slug": "qa-r6-life",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "published",
+        "price_vnd": 150000,
+        "stock": 2,
+        "revision": 10,
+        "default_variant_id": "3473e7450da04cfa9bbb73d522ede593",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "error": "Chuyển trạng thái sản phẩm không hợp lệ."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 409,
+      "payload": {
+        "id": "qa-r6-other",
+        "name": "QA other",
+        "slug": "qa-r6-life",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "variants": []
+      },
+      "response": {
+        "error": "Bản ghi đã tồn tại."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r6-manu-size",
+        "name": "QA Size qa-r6-manu",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+        "kind": "definition",
+        "code": "qa-r6-manu-size",
+        "name": "QA Size qa-r6-manu",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r6-manu-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "3f4ba82b-2925-44cd-bb79-b1cd140a981d",
+        "kind": "option",
+        "code": "qa-r6-manu-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r6-manu-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "ab643399-8e48-4d7b-b69d-9451e2fcb6ad",
+        "kind": "option",
+        "code": "qa-r6-manu-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r6-manu",
+        "name": "QA qa-r6-manu",
+        "slug": "qa-r6-manu",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r6-manu",
+        "slug": "qa-r6-manu",
+        "name": "QA qa-r6-manu",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-manu/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+            "role": "size",
+            "values": [
+              "3f4ba82b-2925-44cd-bb79-b1cd140a981d",
+              "ab643399-8e48-4d7b-b69d-9451e2fcb6ad"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r6-manu-size",
+            "definition_id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+            "kind": "enum",
+            "label": "QA Size qa-r6-manu",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r6-manu-m",
+                "label": "QA M",
+                "value": "3f4ba82b-2925-44cd-bb79-b1cd140a981d"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r6-manu-l",
+                "label": "QA L",
+                "value": "ab643399-8e48-4d7b-b69d-9451e2fcb6ad"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-manu/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "qa-r6-manu-size=e:qa-r6-manu-m",
+            "selection": {
+              "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5": "3f4ba82b-2925-44cd-bb79-b1cd140a981d"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r6-manu-size=e:qa-r6-manu-l",
+            "selection": {
+              "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5": "ab643399-8e48-4d7b-b69d-9451e2fcb6ad"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-manu/combinations/generate",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "selected": [
+          {
+            "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5": "3f4ba82b-2925-44cd-bb79-b1cd140a981d"
+          },
+          {
+            "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5": "ab643399-8e48-4d7b-b69d-9451e2fcb6ad"
+          }
+        ]
+      },
+      "response": {
+        "results": [
+          {
+            "index": 0,
+            "status": "created",
+            "variant_id": "d88928dc81854a3bbfeb958db70a0799"
+          },
+          {
+            "index": 1,
+            "status": "created",
+            "variant_id": "a0d1f390ecce4a508a85d2d606e2f40d"
+          }
+        ],
+        "revision": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-manu/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "fe096388-8200-473d-bb5c-7c52d361363e",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA photo",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "fe096388-8200-473d-bb5c-7c52d361363e",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 2,
+        "revision": 1,
+        "schema_revision": 3
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/3f4ba82b-2925-44cd-bb79-b1cd140a981d",
+      "status": 200,
+      "payload": {
+        "id": "3f4ba82b-2925-44cd-bb79-b1cd140a981d",
+        "kind": "option",
+        "code": "qa-r6-manu-m",
+        "name": "QA M updated",
+        "description": "",
+        "position": 3,
+        "active": true,
+        "parent_id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      },
+      "response": {
+        "id": "3f4ba82b-2925-44cd-bb79-b1cd140a981d",
+        "kind": "option",
+        "code": "qa-r6-manu-m",
+        "name": "QA M updated",
+        "description": "",
+        "position": 3,
+        "active": true,
+        "parent_id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/3f4ba82b-2925-44cd-bb79-b1cd140a981d",
+      "status": 200,
+      "payload": {
+        "id": "3f4ba82b-2925-44cd-bb79-b1cd140a981d",
+        "kind": "option",
+        "code": "qa-r6-manu-m",
+        "name": "QA M updated",
+        "description": "",
+        "position": 3,
+        "active": false,
+        "parent_id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      },
+      "response": {
+        "id": "3f4ba82b-2925-44cd-bb79-b1cd140a981d",
+        "kind": "option",
+        "code": "qa-r6-manu-m",
+        "name": "QA M updated",
+        "description": "",
+        "position": 3,
+        "active": false,
+        "parent_id": "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-manu/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "qa-r6-manu-size=e:qa-r6-manu-m",
+            "selection": {
+              "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5": "3f4ba82b-2925-44cd-bb79-b1cd140a981d"
+            },
+            "status": "existing",
+            "variant_id": "d88928dc81854a3bbfeb958db70a0799"
+          },
+          {
+            "canonical": "qa-r6-manu-size=e:qa-r6-manu-l",
+            "selection": {
+              "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5": "ab643399-8e48-4d7b-b69d-9451e2fcb6ad"
+            },
+            "status": "existing",
+            "variant_id": "a0d1f390ecce4a508a85d2d606e2f40d"
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/references/3f4ba82b-2925-44cd-bb79-b1cd140a981d",
+      "status": 409,
+      "payload": null,
+      "response": {
+        "error": "ATTRIBUTE_OPTION_IN_USE"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-life",
+      "status": 200,
+      "payload": "{\"id\":\"qa-r6-life\",\"name\":\"QA qa-r6-life\",\"slug\":\"qa-r6-life\",\"description\":\"\",\"category\":\"Ghế băng\",\"status\":\"archived\",\"price_vnd\":150000,\"stock\":2,\"revision\":9,\"preserve_variants\":true,\"default_variant_id\":\"3473e7450da04cfa9bbb73d522ede593\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[]}",
+      "response": {
+        "revision": 10,
+        "default_variant_id": "3473e7450da04cfa9bbb73d522ede593",
+        "id": "qa-r6-life",
+        "slug": "qa-r6-life",
+        "name": "QA qa-r6-life",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 150000,
+        "stock": 2,
+        "status": "archived",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "3473e7450da04cfa9bbb73d522ede593",
+            "label": "QA L",
+            "stock": 2,
+            "sku": "gr-3473e7450da04cfa9bbb73d522ede593",
+            "finish": "",
+            "size": "QA L",
+            "pack": "",
+            "price_vnd": 150000
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r6-manu/combinations/preview",
+      "status": 200,
+      "payload": "{}",
+      "response": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "qa-r6-manu-size=e:qa-r6-manu-m",
+            "selection": {
+              "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5": "3f4ba82b-2925-44cd-bb79-b1cd140a981d"
+            },
+            "status": "existing",
+            "variant_id": "d88928dc81854a3bbfeb958db70a0799"
+          },
+          {
+            "canonical": "qa-r6-manu-size=e:qa-r6-manu-l",
+            "selection": {
+              "b336f3b7-9958-40f5-bfe1-78e4b35d4ce5": "ab643399-8e48-4d7b-b69d-9451e2fcb6ad"
+            },
+            "status": "existing",
+            "variant_id": "a0d1f390ecce4a508a85d2d606e2f40d"
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-manu/technical-definitions",
+      "status": 422,
+      "payload": "{\"revision\":3,\"definition_ids\":[\"b336f3b7-9958-40f5-bfe1-78e4b35d4ce5\"]}",
+      "response": {
+        "error": "ATTRIBUTE_SCOPE_CONFLICT"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/accounts/8090d1f1-4e42-4e40-9da2-e8263fda3c38",
+      "status": 200,
+      "payload": "{\"display_name\":\"QA Customer Edited\",\"phone\":\"\"}",
+      "response": {
+        "addresses": [],
+        "display_name": "QA Customer Edited",
+        "email": "qa-customer@example.test",
+        "id": "8090d1f1-4e42-4e40-9da2-e8263fda3c38",
+        "phone": "",
+        "status": "active"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/accounts/8090d1f1-4e42-4e40-9da2-e8263fda3c38/status",
+      "status": 200,
+      "payload": "{\"status\":\"disabled\"}",
+      "response": {
+        "addresses": [],
+        "display_name": "QA Customer Edited",
+        "email": "qa-customer@example.test",
+        "id": "8090d1f1-4e42-4e40-9da2-e8263fda3c38",
+        "phone": "",
+        "status": "disabled"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/accounts/8090d1f1-4e42-4e40-9da2-e8263fda3c38/status",
+      "status": 200,
+      "payload": "{\"status\":\"active\"}",
+      "response": {
+        "addresses": [],
+        "display_name": "QA Customer Edited",
+        "email": "qa-customer@example.test",
+        "id": "8090d1f1-4e42-4e40-9da2-e8263fda3c38",
+        "phone": "",
+        "status": "active"
+      }
+    }
+  ]
+}
