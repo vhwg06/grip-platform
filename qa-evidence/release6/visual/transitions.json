@@ -1,0 +1,869 @@
+{
+  "transitions": [
+    {
+      "width": 390,
+      "dest": "catalog",
+      "events": [
+        {
+          "ms": 670.8999999999069,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": ""
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 1167.2000000001863,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BUTTON",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 1180.5,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 1261.6000000000931,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tự nhiên · Số lượng 1\nXem giỏ hàng"
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "0 sản phẩm"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "A",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 1264.2000000001863,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tự nhiên · Số lượng 1\nXem giỏ hàng"
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "0 sản phẩm"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 1320.7999999998137,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "0 sản phẩm"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 1418.5,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "3 sản phẩm"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 390
+        }
+      ],
+      "cart": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng, 1 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"1\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": \"Xem đơn Tiếp theo: Người mua & giao hàng\"\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 1 sản phẩm\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n  - paragraph: 1 sản phẩm trong giỏ hàng\n  - group: Mã khuyến mãi\n  - button \"Tiếp tục đặt hàng\""
+    },
+    {
+      "width": 390,
+      "dest": "cart",
+      "events": [
+        {
+          "ms": 520.8999999999069,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": ""
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 614.7999999998137,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BUTTON",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 617.8999999999069,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 726.2999999998137,
+          "route": "#/cart",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "A",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 758.1000000000931,
+          "route": "#/cart",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 771,
+          "route": "#/cart",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 390
+        },
+        {
+          "ms": 812.5,
+          "route": "#/cart",
+          "notices": [],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 390
+        }
+      ],
+      "cart": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng, 1 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"1\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": \"Xem đơn Tiếp theo: Người mua & giao hàng\"\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 1 sản phẩm\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n  - paragraph: 1 sản phẩm trong giỏ hàng\n  - group: Mã khuyến mãi\n  - button \"Tiếp tục đặt hàng\""
+    },
+    {
+      "width": 768,
+      "dest": "catalog",
+      "events": [
+        {
+          "ms": 654.5,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": ""
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 1093.5,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BUTTON",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 1102.2999999998137,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 1225.5,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tự nhiên · Số lượng 1\nXem giỏ hàng"
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "0 sản phẩm"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "A",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 1230.3999999999069,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tự nhiên · Số lượng 1\nXem giỏ hàng"
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "0 sản phẩm"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 1255,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "0 sản phẩm"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 1413,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "3 sản phẩm"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 768
+        }
+      ],
+      "cart": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng, 1 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"1\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 1 sản phẩm Ghế băng Mộc × 1\n    - strong: 3.190.000 ₫\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n  - paragraph: 1 sản phẩm trong giỏ hàng\n  - group: Mã khuyến mãi\n  - button \"Tiếp tục đặt hàng\""
+    },
+    {
+      "width": 768,
+      "dest": "cart",
+      "events": [
+        {
+          "ms": 525.7000000001863,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": ""
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 632.7000000001863,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BUTTON",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 649.7000000001863,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 762.7000000001863,
+          "route": "#/cart",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "A",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 787.8999999999069,
+          "route": "#/cart",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 796.6000000000931,
+          "route": "#/cart",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 768
+        },
+        {
+          "ms": 828.3000000002794,
+          "route": "#/cart",
+          "notices": [],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 768
+        }
+      ],
+      "cart": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng, 1 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"1\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 1 sản phẩm Ghế băng Mộc × 1\n    - strong: 3.190.000 ₫\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n  - paragraph: 1 sản phẩm trong giỏ hàng\n  - group: Mã khuyến mãi\n  - button \"Tiếp tục đặt hàng\""
+    },
+    {
+      "width": 1440,
+      "dest": "catalog",
+      "events": [
+        {
+          "ms": 677,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": ""
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 840.6999999997206,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BUTTON",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 859.3999999999069,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 928.2999999998137,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tự nhiên · Số lượng 1\nXem giỏ hàng"
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "0 sản phẩm"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "A",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 940.2999999998137,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tự nhiên · Số lượng 1\nXem giỏ hàng"
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "0 sản phẩm"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 1048.6999999997206,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "0 sản phẩm"
+            },
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 1096,
+          "route": "#/catalog",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "3 sản phẩm"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 1440
+        }
+      ],
+      "cart": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - navigation \"Điều hướng chính\":\n    - link \"Khám phá\":\n      - /url: \"#/catalog\"\n    - link \"Bộ sưu tập\":\n      - /url: \"#/collections\"\n    - link \"Về GRIP\":\n      - /url: \"#/content\"\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Tài khoản\":\n      - /url: \"#/account\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Giỏ hàng, 1 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"1\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 1 sản phẩm Ghế băng Mộc × 1\n    - strong: 3.190.000 ₫\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n  - paragraph: 1 sản phẩm trong giỏ hàng\n  - group: Mã khuyến mãi\n  - button \"Tiếp tục đặt hàng\""
+    },
+    {
+      "width": 1440,
+      "dest": "cart",
+      "events": [
+        {
+          "ms": 595.2000000001863,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": ""
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 888.2000000001863,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BUTTON",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 897.3999999999069,
+          "route": "#/products/moc",
+          "notices": [
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Khả năng giao hàng được xác nhận khi thanh toán."
+            },
+            {
+              "role": null,
+              "live": "polite",
+              "text": "Đang thêm sản phẩm…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "BODY",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 1081.5,
+          "route": "#/cart",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "A",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 1093.2000000001863,
+          "route": "#/cart",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 1135.3999999999069,
+          "route": "#/cart",
+          "notices": [
+            {
+              "role": "status",
+              "live": null,
+              "text": "Đang tải…"
+            }
+          ],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 1440
+        },
+        {
+          "ms": 1206.7000000001863,
+          "route": "#/cart",
+          "notices": [],
+          "cart": [
+            "Giỏ hàng, 1 sản phẩm"
+          ],
+          "focus": "MAIN",
+          "scrollWidth": 1440
+        }
+      ],
+      "cart": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - navigation \"Điều hướng chính\":\n    - link \"Khám phá\":\n      - /url: \"#/catalog\"\n    - link \"Bộ sưu tập\":\n      - /url: \"#/collections\"\n    - link \"Về GRIP\":\n      - /url: \"#/content\"\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Tài khoản\":\n      - /url: \"#/account\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Giỏ hàng, 1 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"1\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 1 sản phẩm Ghế băng Mộc × 1\n    - strong: 3.190.000 ₫\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 3.190.000 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n  - paragraph: 1 sản phẩm trong giỏ hàng\n  - group: Mã khuyến mãi\n  - button \"Tiếp tục đặt hàng\""
+    }
+  ],
+  "cms": {
+    "staff": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - heading \"Sản phẩm\" [level=1]\n  - paragraph: Quản lý sản phẩm, phiên bản và trạng thái đăng bán.\n  - link \"Thêm sản phẩm\":\n    - /url: \"#/admin/products/new\"\n  - text: Tìm sản phẩm\n  - searchbox \"Tìm sản phẩm\"\n  - text: Lọc trạng thái\n  - combobox \"Lọc trạng thái\":\n    - option \"Tất cả trạng thái\" [selected]\n    - option \"Bản nháp\"\n    - option \"Đang bán\"\n    - option \"Ngừng kinh doanh\"\n  - text: 3 sản phẩm\n  - region \"Danh sách sản phẩm\":\n    - article:\n      - link \"Ghế băng Cella\":\n        - /url: \"#/admin/products/cella\"\n      - text: cella Ghế băng 2 phiên bản Đang bán\n      - link \"Mở sản phẩm\":\n        - /url: \"#/admin/products/cella\"\n    - article:\n      - link \"Ghế băng Mộc\":\n        - /url: \"#/admin/products/moc\"\n      - text: moc Ghế băng 2 phiên bản Đang bán\n      - link \"Mở sản phẩm\":\n        - /url: \"#/admin/products/moc\"\n    - article:\n      - link \"Ghế băng Noma\":\n        - /url: \"#/admin/products/noma\"\n      - text: noma Ghế băng 2 phiên bản Đang bán\n      - link \"Mở sản phẩm\":\n        - /url: \"#/admin/products/noma\"\n  - navigation \"Quản trị liên quan\":\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Giải pháp doanh nghiệp\":\n      - /url: \"#/admin/business\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Tra cứu checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hồ sơ doanh nghiệp\":\n      - /url: \"#/admin/membership\"",
+    "error": "Locator.click: Timeout 6000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"link\", name=re.compile(r\"Nội dung|Content\", re.IGNORECASE)).first\n    - locator resolved to <a href=\"#grip-main\" class=\"skip svelte-1n46o8q\">Đến nội dung chính</a>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - element is outside of the viewport\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - element is outside of the viewport\n    - retrying click action\n      - waiting 100ms\n    10 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - element is outside of the viewport\n     - retrying click action\n       - waiting 500ms\n"
+  }
+}

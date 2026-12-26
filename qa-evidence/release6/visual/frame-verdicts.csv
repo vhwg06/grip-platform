@@ -1,0 +1,518 @@
+module,node_id,frame,verdict,reason
+Catalog Admin,742:1206,Product list / Loaded / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,743:1257,Product workspace / Draft ready / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,744:1386,Product workspace / Draft ready / Mobile 390,BLOCKED,No original screenshot
+Catalog Admin,744:1460,Product workspace / Draft without options / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,744:1504,Publish readiness / Blocked / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,744:1545,Product workspace / Preview open / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,757:2139,Product lifecycle / Active / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,757:2162,Product lifecycle / Discontinued / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,790:39,Product workspace / Preview resolved / Than 3 chỗ / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,790:90,Product list / Loaded / Mobile 390,BLOCKED,No original screenshot
+Catalog Admin,790:92,Product workspace / Draft without options / Mobile 390,BLOCKED,No original screenshot
+Catalog Admin,790:93,Publish readiness / Blocked / Mobile 390,BLOCKED,No original screenshot
+Catalog Admin,790:94,Product workspace / Preview open / Mobile 390,BLOCKED,No original screenshot
+Catalog Admin,790:95,Product lifecycle / Active / Mobile 390,BLOCKED,No original screenshot
+Catalog Admin,790:96,Product lifecycle / Discontinued / Mobile 390,BLOCKED,No original screenshot
+Catalog Admin,792:349,Product workspace / Preview resolved / Than 3 chỗ / Mobile 390,BLOCKED,No original screenshot
+Catalog Admin,815:953,Product workspace / Preview unavailable / Than 2 chỗ / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,815:1000,Product workspace / Preview unavailable / Than 2 chỗ / Mobile 390,BLOCKED,No original screenshot
+Catalog Admin,756:2008,Catalog references / Loaded / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,790:91,Catalog references / Loaded / Mobile 390,BLOCKED,No original screenshot
+Catalog Admin,1057:1327,Promotions / Destination / Loaded / Desktop 1440,BLOCKED,No original screenshot
+Catalog Admin,1057:1328,Promotions / Destination / Loaded / Mobile 390,BLOCKED,No original screenshot
+Account,838:1443,Sign in / Invalid credentials / Mobile 390,BLOCKED,No original screenshot
+Account,838:1444,Account Overview / Signed in / Desktop 1440,BLOCKED,No original screenshot
+Account,838:1445,Account Overview / Signed in / Mobile 390,BLOCKED,No original screenshot
+Account,838:1446,Saved Delivery Information / List / Desktop 1440,BLOCKED,No original screenshot
+Account,838:1447,Saved Delivery Information / Empty / Desktop 720,BLOCKED,No original screenshot
+Account,838:1448,Saved Delivery Information / Add / Desktop 720,BLOCKED,No original screenshot
+Account,838:1449,Saved Delivery Information / Edit / Desktop 720,BLOCKED,No original screenshot
+Account,838:1450,Saved Delivery Information / Delete confirmation / Desktop 720,BLOCKED,No original screenshot
+Account,838:1451,Personal Information / Read first / Desktop 720,BLOCKED,No original screenshot
+Account,838:1452,Personal Information / Edit / Desktop 720,BLOCKED,No original screenshot
+Account,838:1453,Login & Security / Default / Desktop 720,BLOCKED,No original screenshot
+Account,840:2074,Sign in / Submitting / Mobile 390,BLOCKED,No original screenshot
+Account,840:2091,Saved Delivery Information / List / Mobile 390,BLOCKED,No original screenshot
+Account,840:2111,Saved Delivery Information / Add / Mobile 390,BLOCKED,No original screenshot
+Account,840:2129,Saved Delivery Information / Edit / Mobile 390,BLOCKED,No original screenshot
+Account,840:2147,Saved Delivery Information / Delete confirmation / Mobile 390,BLOCKED,No original screenshot
+Account,840:2156,Personal Information / Read first / Mobile 390,BLOCKED,No original screenshot
+Account,840:2177,Personal Information / Edit / Mobile 390,BLOCKED,No original screenshot
+Account,840:2195,Login & Security / Default / Mobile 390,BLOCKED,No original screenshot
+Account,840:2228,Saved Delivery Information / Saving / Mobile 390,BLOCKED,No original screenshot
+Account,840:2246,Personal Information / Saving / Mobile 390,BLOCKED,No original screenshot
+Account,843:2361,Account Overview / No orders / Desktop 720,BLOCKED,No original screenshot
+Account,843:2362,Account Overview / Loading / Desktop 720,BLOCKED,No original screenshot
+Account,843:2363,Account Overview / Error / Desktop 720,BLOCKED,No original screenshot
+Account,843:2364,Saved Delivery Information / Invalid form / Mobile 390,BLOCKED,No original screenshot
+Account,843:2365,Saved Delivery Information / Save error / Mobile 390,BLOCKED,No original screenshot
+Account,843:2366,Personal Information / Invalid form / Mobile 390,BLOCKED,No original screenshot
+Account,843:2367,Personal Information / Save error / Mobile 390,BLOCKED,No original screenshot
+Account,845:2541,Saved Delivery Information / Empty / Mobile 390,BLOCKED,No original screenshot
+Account,845:2723,Account Overview / No orders / Mobile 390,BLOCKED,No original screenshot
+Account,845:2724,Account Overview / Loading / Mobile 390,BLOCKED,No original screenshot
+Account,845:2725,Account Overview / Error / Mobile 390,BLOCKED,No original screenshot
+Account,861:3447,Sign in / Invalid credentials / Desktop 1440,BLOCKED,No original screenshot
+Account,861:3474,Sign in / Submitting / Desktop 1440,BLOCKED,No original screenshot
+Account,861:3501,Saved Delivery Information / Saving / Desktop 720,BLOCKED,No original screenshot
+Account,861:3516,Saved Delivery Information / Invalid form / Desktop 720,BLOCKED,No original screenshot
+Account,861:3531,Saved Delivery Information / Save error / Desktop 720,BLOCKED,No original screenshot
+Account,861:3546,Personal Information / Saving / Desktop 720,BLOCKED,No original screenshot
+Account,861:3560,Personal Information / Invalid form / Desktop 720,BLOCKED,No original screenshot
+Account,861:3574,Personal Information / Save error / Desktop 720,BLOCKED,No original screenshot
+Account,1079:20886,Business Membership / Overview / Owner / Desktop 1440,BLOCKED,No original screenshot
+Account,1079:20941,Business Membership / Overview / Owner / Mobile 390,BLOCKED,No original screenshot
+Account,1079:20992,Business Membership / Overview / Member read-only / Mobile 390,BLOCKED,No original screenshot
+Account,1079:21009,Business Membership / Invitation received / Mobile 390,BLOCKED,No original screenshot
+Account,1079:21026,Business Membership / Transfer ownership / Confirmation / Desktop 720,BLOCKED,No original screenshot
+Account,1079:21039,Business Membership / Remove member / Confirmation / Mobile 390,BLOCKED,No original screenshot
+Account,1080:21183,Business Membership / Change member role / Confirmation / Mobile 390,BLOCKED,No original screenshot
+Account,1080:21184,Business Membership / Change member role / Confirmation / Desktop 720,BLOCKED,No original screenshot
+Account,840:2057,Sign in / Default / Mobile 390,BLOCKED,No original screenshot
+Account,838:1814,Customer list / Default / Desktop 1440,BLOCKED,No original screenshot
+Account,838:1815,Customer list / No results / Desktop 720,BLOCKED,No original screenshot
+Account,838:1816,Customer list / Error / Desktop 720,BLOCKED,No original screenshot
+Account,838:1817,Customer detail / Overview / Desktop 1440,BLOCKED,No original screenshot
+Account,838:1818,Customer detail / Overview / Mobile 390,BLOCKED,No original screenshot
+Account,838:1819,Customer detail / Edit account info / Desktop 720,BLOCKED,No original screenshot
+Account,838:1820,Customer detail / Disable confirmation / Desktop 720,BLOCKED,No original screenshot
+Account,838:1821,Customer detail / Mutation error / Desktop 720,BLOCKED,No original screenshot
+Account,838:1822,Customer list / Default / Mobile 390,BLOCKED,No original screenshot
+Account,841:2271,Customer detail / Saving / Desktop 720,BLOCKED,No original screenshot
+Account,841:2285,Customer detail / Disabling / Desktop 720,BLOCKED,No original screenshot
+Account,841:2298,Customer detail / Saving / Mobile 390,BLOCKED,No original screenshot
+Account,841:2311,Customer detail / Disabling / Mobile 390,BLOCKED,No original screenshot
+Account,843:2368,Customer list / Searching / Desktop 720,BLOCKED,No original screenshot
+Account,845:2542,Customer list / No results / Mobile 390,BLOCKED,No original screenshot
+Account,845:2543,Customer list / Error / Mobile 390,BLOCKED,No original screenshot
+Account,845:2544,Customer list / Searching / Mobile 390,BLOCKED,No original screenshot
+Account,849:2813,Customer detail / Edit account info / Mobile 390,BLOCKED,No original screenshot
+Account,849:2834,Customer detail / Disable confirmation / Mobile 390,BLOCKED,No original screenshot
+Account,849:2843,Customer detail / Mutation error / Mobile 390,BLOCKED,No original screenshot
+Account,856:2931,Customer detail / Edit saved delivery / Desktop 720,BLOCKED,No original screenshot
+Account,856:2948,Customer detail / Edit saved delivery / Mobile 390,BLOCKED,No original screenshot
+Account,1079:21063,Business list / Default / Desktop 1440,BLOCKED,No original screenshot
+Account,1079:21093,Business list / Default / Mobile 390,BLOCKED,No original screenshot
+Account,1079:21114,Business detail / Overview / Desktop 1440,BLOCKED,No original screenshot
+Account,1079:21147,Business detail / Overview / Mobile 390,BLOCKED,No original screenshot
+Account,838:1990,Admin Access List / Default / Desktop 1440,BLOCKED,No original screenshot
+Account,838:1991,Admin Access Detail / Overview / Desktop 720,BLOCKED,No original screenshot
+Account,838:1992,Admin Access / Last privileged admin blocked / Desktop 720,BLOCKED,No original screenshot
+Account,838:1993,Admin Access List / Default / Mobile 390,BLOCKED,No original screenshot
+Account,841:2323,Admin Access / Changing role / Processing / Desktop 720,BLOCKED,No original screenshot
+Account,845:2545,Admin Access Detail / Overview / Mobile 390,BLOCKED,No original screenshot
+Account,845:2546,Admin Access / Change role / Confirmation / Desktop 720,BLOCKED,No original screenshot
+Account,845:2547,Admin Access / Remove access / Confirmation / Desktop 720,BLOCKED,No original screenshot
+Account,845:2548,Admin Access / Changing role / Processing / Mobile 390,BLOCKED,No original screenshot
+Account,845:2549,Admin Access / Last privileged admin blocked / Mobile 390,BLOCKED,No original screenshot
+Account,845:2550,Admin Access / Change role / Confirmation / Mobile 390,BLOCKED,No original screenshot
+Account,845:2551,Admin Access / Remove access / Confirmation / Mobile 390,BLOCKED,No original screenshot
+Account,838:1454,My Orders / Projection / Desktop 1440,BLOCKED,No original screenshot
+Account,840:2210,My Orders / Projection / Mobile 390,BLOCKED,No original screenshot
+Account,1079:20978,Business Membership / Multiple businesses / Context chooser / Desktop 720,BLOCKED,No original screenshot
+Account,1109:1004,Business Membership / Multiple businesses / Context chooser / Mobile 390,BLOCKED,No original screenshot
+Account,838:1442,Sign in / Default / Desktop 1440,BLOCKED,No original screenshot
+Content,864:3790,Content / Ideas Hub / Default / Desktop 1440,BLOCKED,No original screenshot
+Content,864:3830,Content / Ideas Hub / Default / Mobile 390,BLOCKED,No original screenshot
+Content,864:3853,Content / Ideas Hub / Empty / Desktop 720,BLOCKED,No original screenshot
+Content,864:3861,Content / Ideas Hub / Empty / Mobile 390,BLOCKED,No original screenshot
+Content,864:3868,Content / Taxonomy result / Room or topic / Desktop 1440,BLOCKED,No original screenshot
+Content,864:3887,Content / Taxonomy result / Room or topic / Mobile 390,BLOCKED,No original screenshot
+Content,864:3904,Content / Idea Article / Standard / Desktop 1440,BLOCKED,No original screenshot
+Content,864:3929,Content / Idea Article / Standard / Mobile 390,BLOCKED,No original screenshot
+Content,864:3949,Content / Idea Article / With product references / Desktop 1440,BLOCKED,No original screenshot
+Content,864:3986,Content / Idea Article / With product references / Mobile 390,BLOCKED,No original screenshot
+Content,864:4012,Content / Idea Article / Product reference degraded / Desktop 1440,BLOCKED,No original screenshot
+Content,864:4032,Content / Idea Article / Product reference degraded / Mobile 390,BLOCKED,No original screenshot
+Content,864:4047,Content / Guide / Standard / Desktop 1440,BLOCKED,No original screenshot
+Content,864:4073,Content / Guide / Standard / Mobile 390,BLOCKED,No original screenshot
+Content,864:4098,Content / Editorial Landing / Standard / Desktop 1440,BLOCKED,No original screenshot
+Content,864:4144,Content / Editorial Landing / Standard / Mobile 390,BLOCKED,No original screenshot
+Content,864:4253,Content Admin / Content inventory / Default / Desktop 1440,BLOCKED,No original screenshot
+Content,864:4315,Content Admin / Content inventory / Default / Mobile 390,BLOCKED,No original screenshot
+Content,864:4345,Content Admin / Content inventory / Filtered / Desktop 720,BLOCKED,No original screenshot
+Content,864:4359,Content Admin / Content inventory / Empty / Desktop 720,BLOCKED,No original screenshot
+Content,864:4368,Content Admin / Content inventory / Search no result / Mobile 390,BLOCKED,No original screenshot
+Content,864:4376,Content Admin / Featured Content / Ordered placement / Desktop 1440,BLOCKED,No original screenshot
+Content,864:4413,Content Admin / Featured Content / Ordered placement / Mobile 390,BLOCKED,No original screenshot
+Content,864:4174,Content Admin / Featured Content / Published not featured / Desktop 720,BLOCKED,No original screenshot
+Content,864:4183,Content Admin / Featured Content / Published not featured / Mobile 390,BLOCKED,No original screenshot
+Content,876:7550,Content Admin / Content inventory / Unpublished / Desktop 720,BLOCKED,No original screenshot
+Content,876:7571,Content Admin / Content inventory / Archived / Desktop 720,BLOCKED,No original screenshot
+Content,876:7592,Content Admin / Content inventory / Unpublished / Mobile 390,BLOCKED,No original screenshot
+Content,876:7611,Content Admin / Content inventory / Archived / Mobile 390,BLOCKED,No original screenshot
+Content,864:6118,Content Admin / Idea Article Editor / Draft / Desktop 1440,BLOCKED,No original screenshot
+Content,864:6119,Content Admin / Idea Article Editor / Draft / Mobile 390,BLOCKED,No original screenshot
+Content,864:6120,Content Admin / Guide Editor / Draft / Desktop 1440,BLOCKED,No original screenshot
+Content,864:6121,Content Admin / Guide Editor / Draft / Mobile 390,BLOCKED,No original screenshot
+Content,864:6122,Content Admin / Editorial Landing Editor / Draft / Desktop 1440,BLOCKED,No original screenshot
+Content,864:6123,Content Admin / Editorial Landing Editor / Draft / Mobile 390,BLOCKED,No original screenshot
+Content,864:6124,Content Admin / Published + draft changes / Desktop 720,BLOCKED,No original screenshot
+Content,864:6125,Content Admin / Validation errors / Desktop 720,BLOCKED,No original screenshot
+Content,864:6126,Content Admin / Catalog reference picker / Product and category / Desktop 720,BLOCKED,No original screenshot
+Content,864:6127,Content Admin / Invalid Catalog reference warning / Desktop 720,BLOCKED,No original screenshot
+Content,864:7077,Content Admin / Published / No changes / Desktop 720,BLOCKED,No original screenshot
+Content,876:7502,Content Admin / Create content / Type selection / Desktop 720,BLOCKED,No original screenshot
+Content,876:7526,Content Admin / Create content / Type selection / Mobile 390,BLOCKED,No original screenshot
+Content,879:8013,Content Admin / Remove block / Confirmation / Desktop 720,BLOCKED,No original screenshot
+Content,879:8014,Content Admin / Remove block / Confirmation / Mobile 390,BLOCKED,No original screenshot
+Content,882:8452,Content Admin / Draft save failure / Desktop 720,BLOCKED,No original screenshot
+Content,882:8468,Content Admin / Draft save failure / Mobile 390,BLOCKED,No original screenshot
+Content,882:8516,Content Admin / Draft save loading / Desktop 720,BLOCKED,No original screenshot
+Content,882:8529,Content Admin / Draft save loading / Mobile 390,BLOCKED,No original screenshot
+Content,864:6713,Content Admin / Preview / Draft / Desktop 1440,BLOCKED,No original screenshot
+Content,864:6714,Content Admin / Preview / Draft / Mobile 390,BLOCKED,No original screenshot
+Content,864:6715,Content Admin / Publish now / Ready / Desktop 720,BLOCKED,No original screenshot
+Content,864:6716,Content Admin / Schedule publish / Form / Desktop 720,BLOCKED,No original screenshot
+Content,864:6717,Content Admin / Schedule unpublish / Form / Desktop 720,BLOCKED,No original screenshot
+Content,864:6718,Content Admin / Scheduled / Publish pending / Desktop 720,BLOCKED,No original screenshot
+Content,864:6719,Content Admin / Scheduled action failure / Desktop 720,BLOCKED,No original screenshot
+Content,864:6720,Content Admin / Archive confirmation / Desktop 720,BLOCKED,No original screenshot
+Content,864:6721,Content Admin / Unpublish now / Confirmation / Desktop 720,BLOCKED,No original screenshot
+Content,864:6722,Content Admin / Cancel schedule / Confirmation / Desktop 720,BLOCKED,No original screenshot
+Content,882:8484,Content Admin / Publish failure / Desktop 720,BLOCKED,No original screenshot
+Content,882:8500,Content Admin / Publish failure / Mobile 390,BLOCKED,No original screenshot
+Content,882:8542,Content Admin / Publish loading / Desktop 720,BLOCKED,No original screenshot
+Content,882:8555,Content Admin / Publish loading / Mobile 390,BLOCKED,No original screenshot
+Content,882:8568,Content Admin / Schedule conflict / Invalid action order / Desktop 720,BLOCKED,No original screenshot
+Content,882:8589,Content Admin / Schedule conflict / Invalid action order / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,864:4561,Public catalog / Browse / Loaded / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,864:4562,Public catalog / Browse / Loaded / Mobile 390,FAIL_EXACT_MATCH,See results.json
+Catalog Public,864:4563,Public catalog / Product detail / Default Variant / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,864:4564,Public catalog / Product detail / Default Variant / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,864:4565,Public catalog / Product detail / Selection resolved / Automatic discount / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,864:4566,Public catalog / Product detail / Selection resolved / Automatic discount / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,867:7203,Public catalog / Product detail / Selection unavailable / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,867:7284,Public catalog / Product detail / Selection unavailable / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,924:112,Public catalog / Browse / Filter applied / Group expanded / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,924:243,Public catalog / Browse / Filter open / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,952:1600,Public catalog / Browse / Product tile / Direct add / Success / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,952:1733,Public catalog / Browse / Product tile / Direct add / Success / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,952:1803,Public catalog / Browse / Product tile / Requires options / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,952:1936,Public catalog / Browse / Product tile / Requires options / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,952:2006,Public catalog / Browse / Product tile / Pending / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,952:2139,Public catalog / Browse / Product tile / Pending / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,952:2209,Public catalog / Browse / Product tile / Error / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,952:2342,Public catalog / Browse / Product tile / Error / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,954:2902,Public catalog / Product detail / Missing Selection / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,954:3043,Public catalog / Product detail / Missing Selection / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,954:3168,Public catalog / Product detail / Out of Stock / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,954:3311,Public catalog / Product detail / Out of Stock / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,954:3438,Public catalog / Product detail / Purchase Limit / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,954:3581,Public catalog / Product detail / Purchase Limit / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,954:3708,Public catalog / Browse / Product tile / Unavailable / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,954:3863,Public catalog / Browse / Product tile / Unavailable / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,957:3969,Public catalog / Browse / Product tile / Direct add / Default / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,957:4127,Public catalog / Browse / Product tile / Direct add / Default / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,957:4216,Public catalog / Browse / Product tile / Direct add / Hover / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,957:4374,Public catalog / Browse / Product tile / Direct add / Hover / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,957:4463,Public catalog / Browse / Product tile / Direct add / Focus / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,957:4621,Public catalog / Browse / Product tile / Direct add / Focus / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,961:4742,Public catalog / Browse / Merchandising coverage / Authoritative Flash Sale / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,961:4897,Public catalog / Browse / Merchandising coverage / Authoritative Flash Sale / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,1057:1069,Public catalog / Browse / Promotions / Automatic discount / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,1057:1232,Public catalog / Browse / Promotions / Automatic discount / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,952:874,Public catalog / Product detail / Add to cart / Pending / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,952:1003,Public catalog / Product detail / Add to cart / Pending / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,952:1116,Public catalog / Product detail / Add to cart / Success / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,952:1245,Public catalog / Product detail / Add to cart / Success / Mobile 390,BLOCKED,No original screenshot
+Catalog Public,952:1358,Public catalog / Product detail / Add to cart / Error / Desktop 1440,BLOCKED,No original screenshot
+Catalog Public,952:1487,Public catalog / Product detail / Add to cart / Error / Mobile 390,BLOCKED,No original screenshot
+Checkout,864:5079,Checkout / Payment / Failure / Desktop 1440,BLOCKED,No original screenshot
+Checkout,864:5080,Checkout / Payment / Failure / Mobile 390,BLOCKED,No original screenshot
+Checkout,878:7644,Checkout / Manage Shopping Bag / Revalidation conflict / Desktop 1440,BLOCKED,No original screenshot
+Checkout,878:7711,Checkout / Manage Shopping Bag / Revalidation conflict / Mobile 390,BLOCKED,No original screenshot
+Checkout,878:7784,Checkout / Buyer & Delivery / Invalid / Desktop 1440,BLOCKED,No original screenshot
+Checkout,878:7832,Checkout / Buyer & Delivery / Invalid / Mobile 390,BLOCKED,No original screenshot
+Checkout,1031:445,Checkout / Manage Shopping Bag / Coupon applied / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1031:516,Checkout / Manage Shopping Bag / Coupon applied / Mobile 390,BLOCKED,No original screenshot
+Checkout,1031:571,Checkout / Manage Shopping Bag / Coupon invalid / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1031:642,Checkout / Manage Shopping Bag / Coupon invalid / Mobile 390,BLOCKED,No original screenshot
+Checkout,1059:1725,Checkout / Manage Shopping Bag / Coupon not started / Mobile 390,BLOCKED,No original screenshot
+Checkout,1059:1781,Checkout / Manage Shopping Bag / Coupon not started / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1059:1852,Checkout / Manage Shopping Bag / Coupon expired / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1059:1923,Checkout / Manage Shopping Bag / Coupon expired / Mobile 390,BLOCKED,No original screenshot
+Checkout,1059:1979,Checkout / Manage Shopping Bag / Coupon minimum not met / Mobile 390,BLOCKED,No original screenshot
+Checkout,1059:2035,Checkout / Manage Shopping Bag / Coupon minimum not met / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1060:2138,Checkout / Manage Shopping Bag / Coupon not applicable / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1060:2212,Checkout / Manage Shopping Bag / Coupon not applicable / Mobile 390,BLOCKED,No original screenshot
+Checkout,1060:2271,Checkout / Manage Shopping Bag / Coupon usage limit reached / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1060:2345,Checkout / Manage Shopping Bag / Coupon usage limit reached / Mobile 390,BLOCKED,No original screenshot
+Checkout,1078:20781,Checkout / Buyer & Delivery / Business context unavailable / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1078:20826,Checkout / Buyer & Delivery / Business context unavailable / Mobile 390,BLOCKED,No original screenshot
+Checkout,864:5732,Checkout Admin / Order list / Default / Desktop 1440,BLOCKED,No original screenshot
+Checkout,864:5733,Checkout Admin / Order list / Default / Mobile 390,BLOCKED,No original screenshot
+Checkout,864:5856,Checkout Admin / Order list / No results / Desktop 720,BLOCKED,No original screenshot
+Checkout,864:5857,Checkout Admin / Order list / No results / Mobile 390,BLOCKED,No original screenshot
+Checkout,864:6029,Checkout Admin / Order detail / Read only / Desktop 1440,BLOCKED,No original screenshot
+Checkout,864:6030,Checkout Admin / Order detail / Read only / Mobile 390,BLOCKED,No original screenshot
+Checkout,864:4868,Checkout / Buyer & Delivery / Default / Desktop 1440,BLOCKED,No original screenshot
+Checkout,864:4872,Checkout / Buyer & Delivery / Default / Mobile 390,BLOCKED,No original screenshot
+Checkout,1087:21261,Checkout / Manage Shopping Bag / PurchaseHandoff accepted / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1087:21335,Checkout / Manage Shopping Bag / PurchaseHandoff accepted / Mobile 390,BLOCKED,No original screenshot
+Checkout,1087:21391,Checkout / Manage Shopping Bag / PurchaseHandoff revalidation required / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1087:21462,Checkout / Manage Shopping Bag / PurchaseHandoff revalidation required / Mobile 390,BLOCKED,No original screenshot
+Checkout,864:4553,Checkout / Manage Shopping Bag / Loaded / Desktop 1440,BLOCKED,No original screenshot
+Checkout,864:4554,Checkout / Manage Shopping Bag / Loaded / Mobile 390,BLOCKED,No original screenshot
+Checkout,864:5014,Checkout / Payment / Default / Desktop 1440,BLOCKED,No original screenshot
+Checkout,864:5015,Checkout / Payment / Default / Mobile 390,BLOCKED,No original screenshot
+Checkout,1077:20543,Checkout / Buyer & Delivery / Business context selected / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1077:20591,Checkout / Buyer & Delivery / Business context selected / Mobile 390,BLOCKED,No original screenshot
+Checkout,1077:20637,Checkout / Review & Place Order / Business context selected / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1077:20692,Checkout / Review & Place Order / Business context selected / Mobile 390,BLOCKED,No original screenshot
+Checkout,1077:20749,Checkout / Order placed / Business context snapshot / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1077:20762,Checkout / Order placed / Business context snapshot / Mobile 390,BLOCKED,No original screenshot
+Checkout,1102:274,Checkout / Payment / Business context selected / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1102:307,Checkout / Payment / Business context selected / Mobile 390,BLOCKED,No original screenshot
+Checkout,864:5240,Checkout / Review & Place Order / Ready / Desktop 1440,BLOCKED,No original screenshot
+Checkout,864:5241,Checkout / Review & Place Order / Ready / Mobile 390,BLOCKED,No original screenshot
+Checkout,864:5500,Checkout / Order placed / Success / Desktop 1440,BLOCKED,No original screenshot
+Checkout,864:5503,Checkout / Order placed / Success / Mobile 390,BLOCKED,No original screenshot
+Checkout,1113:1239,Checkout / Payment / Business context selected / Terms accepted / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1113:1274,Checkout / Payment / Business context selected / Terms accepted / Mobile 390,BLOCKED,No original screenshot
+Checkout,1030:233,Checkout / Manage Shopping Bag / Coupon entry / Desktop 1440,BLOCKED,No original screenshot
+Checkout,1030:304,Checkout / Manage Shopping Bag / Coupon entry / Mobile 390,BLOCKED,No original screenshot
+Order,967:5025,My Orders / Empty / Desktop 720,BLOCKED,No original screenshot
+Order,967:5026,My Orders / Empty / Mobile 390,BLOCKED,No original screenshot
+Order,967:5027,Track Order / Lookup / Desktop 720,BLOCKED,No original screenshot
+Order,967:5028,Track Order / Lookup / Mobile 390,BLOCKED,No original screenshot
+Order,967:5029,Track Order / Safe failure / Desktop 720,BLOCKED,No original screenshot
+Order,967:5030,Track Order / Safe failure / Mobile 390,BLOCKED,No original screenshot
+Order,967:5031,My Orders / Loading / Desktop 720,BLOCKED,No original screenshot
+Order,967:5032,My Orders / Loading / Mobile 390,BLOCKED,No original screenshot
+Order,967:5033,My Orders / Incremental loading / Desktop 720,BLOCKED,No original screenshot
+Order,967:5034,My Orders / Incremental loading / Mobile 390,BLOCKED,No original screenshot
+Order,968:6877,My Orders / Failure / Desktop 720,BLOCKED,No original screenshot
+Order,968:6878,My Orders / Failure / Mobile 390,BLOCKED,No original screenshot
+Order,968:5275,Order Detail / Active single fulfillment / Desktop 1440,BLOCKED,No original screenshot
+Order,967:5023,My Orders / Loaded / Desktop 1440,BLOCKED,No original screenshot
+Order,968:5917,Orders / Active queue / Mobile 390,BLOCKED,No original screenshot
+Order,968:5276,Order Detail / Active single fulfillment / Mobile 390,BLOCKED,No original screenshot
+Order,967:5024,My Orders / Loaded / Mobile 390,BLOCKED,No original screenshot
+Order,968:5277,Order Detail / Active split fulfillment / Desktop 1440,BLOCKED,No original screenshot
+Order,968:5278,Order Detail / Active split fulfillment / Mobile 390,BLOCKED,No original screenshot
+Order,968:5279,Order Detail / In transit / Desktop 1440,BLOCKED,No original screenshot
+Order,968:5280,Order Detail / In transit / Mobile 390,BLOCKED,No original screenshot
+Order,968:5281,Order Detail / Completed / Desktop 1440,BLOCKED,No original screenshot
+Order,968:5282,Order Detail / Completed / Mobile 390,BLOCKED,No original screenshot
+Order,968:5283,Order Detail / Canceled / Desktop 1440,BLOCKED,No original screenshot
+Order,968:5284,Order Detail / Canceled / Mobile 390,BLOCKED,No original screenshot
+Order,968:5289,Reschedule fulfillment / Result / Desktop 720,BLOCKED,No original screenshot
+Order,968:5290,Reschedule fulfillment / Result / Mobile 390,BLOCKED,No original screenshot
+Order,968:5291,Order action / Stale failure / Desktop 720,BLOCKED,No original screenshot
+Order,968:5292,Order action / Stale failure / Mobile 390,BLOCKED,No original screenshot
+Order,970:6974,Order Detail / Loading / Desktop 720,BLOCKED,No original screenshot
+Order,970:6975,Order Detail / Loading / Mobile 390,BLOCKED,No original screenshot
+Order,970:7004,Order Detail / Unavailable / Desktop 720,BLOCKED,No original screenshot
+Order,970:7005,Order Detail / Unavailable / Mobile 390,BLOCKED,No original screenshot
+Order,970:7034,Order Detail / Document unavailable / Desktop 720,BLOCKED,No original screenshot
+Order,970:7035,Order Detail / Document unavailable / Mobile 390,BLOCKED,No original screenshot
+Order,970:7074,Order Detail / Eligibility loading / Desktop 720,BLOCKED,No original screenshot
+Order,970:7075,Order Detail / Eligibility loading / Mobile 390,BLOCKED,No original screenshot
+Order,973:7131,Order action / Mutation failure / Desktop 720,BLOCKED,No original screenshot
+Order,973:7132,Order action / Mutation failure / Mobile 390,BLOCKED,No original screenshot
+Order,973:7133,Order action / Refresh failed after success / Desktop 720,BLOCKED,No original screenshot
+Order,973:7134,Order action / Refresh failed after success / Mobile 390,BLOCKED,No original screenshot
+Order,968:5916,Orders / Active queue / Desktop 1440,BLOCKED,No original screenshot
+Order,968:5918,Orders / All / Desktop 1440,BLOCKED,No original screenshot
+Order,968:5919,Orders / All / Mobile 390,BLOCKED,No original screenshot
+Order,968:5920,Orders / Loading / Desktop 720,BLOCKED,No original screenshot
+Order,968:5921,Orders / Loading / Mobile 390,BLOCKED,No original screenshot
+Order,968:5922,Orders / No results / Desktop 720,BLOCKED,No original screenshot
+Order,968:5923,Orders / No results / Mobile 390,BLOCKED,No original screenshot
+Order,968:5924,Order Detail / Active single fulfillment / Admin Desktop 1440,BLOCKED,No original screenshot
+Order,968:5925,Order Detail / Active single fulfillment / Admin Mobile 390,BLOCKED,No original screenshot
+Order,968:5926,Order Detail / Split fulfillment / Admin Desktop 1440,BLOCKED,No original screenshot
+Order,968:5927,Order Detail / Split fulfillment / Admin Mobile 390,BLOCKED,No original screenshot
+Order,968:5928,Order Detail / Completed / Admin Desktop 1440,BLOCKED,No original screenshot
+Order,968:5929,Order Detail / Completed / Admin Mobile 390,BLOCKED,No original screenshot
+Order,968:5930,Order Detail / Canceled / Admin Desktop 1440,BLOCKED,No original screenshot
+Order,968:5931,Order Detail / Canceled / Admin Mobile 390,BLOCKED,No original screenshot
+Order,968:5934,Cancel order / Stale failure / Admin Desktop 720,BLOCKED,No original screenshot
+Order,968:5935,Cancel order / Stale failure / Admin Mobile 390,BLOCKED,No original screenshot
+Order,968:5938,Reschedule fulfillment / Result / Admin Desktop 720,BLOCKED,No original screenshot
+Order,968:5939,Reschedule fulfillment / Result / Admin Mobile 390,BLOCKED,No original screenshot
+Order,968:5940,Order Detail / Unavailable / Admin Desktop 720,BLOCKED,No original screenshot
+Order,968:5941,Order Detail / Unavailable / Admin Mobile 390,BLOCKED,No original screenshot
+Order,970:6906,Orders / Empty / No orders exist / Desktop 720,BLOCKED,No original screenshot
+Order,970:6923,Orders / Empty / No orders exist / Mobile 390,BLOCKED,No original screenshot
+Order,970:6939,Orders / Error / Load error / Desktop 720,BLOCKED,No original screenshot
+Order,970:6957,Orders / Error / Load error / Mobile 390,BLOCKED,No original screenshot
+Order,973:7209,Order action / Mutation failure / Admin Desktop 720,BLOCKED,No original screenshot
+Order,973:7210,Order action / Mutation failure / Admin Mobile 390,BLOCKED,No original screenshot
+Order,973:7211,Order action / Refresh failed after success / Admin Desktop 720,BLOCKED,No original screenshot
+Order,973:7212,Order action / Refresh failed after success / Admin Mobile 390,BLOCKED,No original screenshot
+Order,968:5285,Cancel order / Confirmation / Desktop 720,BLOCKED,No original screenshot
+Order,968:5286,Cancel order / Confirmation / Mobile 390,BLOCKED,No original screenshot
+Order,968:5287,Reschedule fulfillment / Selection / Desktop 720,BLOCKED,No original screenshot
+Order,968:5288,Reschedule fulfillment / Selection / Mobile 390,BLOCKED,No original screenshot
+Order,968:5932,Cancel order / Confirmation / Admin Desktop 720,BLOCKED,No original screenshot
+Order,968:5933,Cancel order / Confirmation / Admin Mobile 390,BLOCKED,No original screenshot
+Order,968:5936,Reschedule fulfillment / Selection / Admin Desktop 720,BLOCKED,No original screenshot
+Order,968:5937,Reschedule fulfillment / Selection / Admin Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7879,Admin case search / Results / Desktop 1440,BLOCKED,No original screenshot
+Aftersales,978:7880,Admin case search / Results / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7881,Admin case search / No results / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:7882,Admin case search / No results / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7977,Admin case detail / Supported actions / Desktop 1440,BLOCKED,No original screenshot
+Aftersales,978:8029,Admin case detail / Supported actions / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:8073,Admin case detail / Evidence unavailable / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:8098,Admin case detail / Evidence unavailable / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:8120,Admin case detail / Action failure / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:8147,Admin case detail / Action failure / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:8171,Admin case detail / Refresh pending / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:8197,Admin case detail / Refresh pending / Mobile 390,BLOCKED,No original screenshot
+Aftersales,983:8350,Admin case detail / Missing-order fulfillment context / Desktop 720,BLOCKED,No original screenshot
+Aftersales,983:8351,Admin case detail / Missing-order fulfillment context / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7331,Order detail / Aftersales intent entry / Desktop 1440,BLOCKED,No original screenshot
+Aftersales,978:7332,Order detail / Aftersales intent entry / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7405,Return item / Prepared request and next step / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:7406,Return item / Prepared request and next step / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7517,Missing order item / Split delivery context / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:7518,Missing order item / Split delivery context / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7789,Existing case / Backend-safe status / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:7790,Existing case / Backend-safe status / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7403,Return item / Select eligible item and quantity / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:7404,Return item / Select eligible item and quantity / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7519,Damaged item / Customer Service route / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:7520,Damaged item / Customer Service route / Mobile 390,BLOCKED,No original screenshot
+Aftersales,993:9043,Missing order item / No active delivery / Customer Service route / Desktop 720,BLOCKED,No original screenshot
+Aftersales,993:9081,Missing order item / No active delivery / Customer Service route / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7629,Missing product part / Support route without parts contract / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:7630,Missing product part / Support route without parts contract / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7677,Quality problem / Evidence not required / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:7678,Quality problem / Evidence not required / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7679,Warranty help / Coverage review / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:7680,Warranty help / Coverage review / Mobile 390,BLOCKED,No original screenshot
+Aftersales,987:8528,Return item / Stale eligibility / Desktop 720,BLOCKED,No original screenshot
+Aftersales,987:8572,Return item / Stale eligibility / Mobile 390,BLOCKED,No original screenshot
+Aftersales,987:8613,Return item / Ineligible / Desktop 720,BLOCKED,No original screenshot
+Aftersales,987:8657,Return item / Ineligible / Mobile 390,BLOCKED,No original screenshot
+Aftersales,987:8698,Return item / Submission failure / Desktop 720,BLOCKED,No original screenshot
+Aftersales,987:8742,Return item / Submission failure / Mobile 390,BLOCKED,No original screenshot
+Aftersales,995:9170,Return item / Reason required / Desktop 720,BLOCKED,No original screenshot
+Aftersales,995:9214,Return item / Reason required / Mobile 390,BLOCKED,No original screenshot
+Aftersales,987:8783,Damaged item / Stale support eligibility / Desktop 720,BLOCKED,No original screenshot
+Aftersales,987:8821,Damaged item / Stale support eligibility / Mobile 390,BLOCKED,No original screenshot
+Aftersales,987:8856,Damaged item / Ineligible support route / Desktop 720,BLOCKED,No original screenshot
+Aftersales,987:8894,Damaged item / Ineligible support route / Mobile 390,BLOCKED,No original screenshot
+Aftersales,987:8929,Damaged item / Support submission failure / Desktop 720,BLOCKED,No original screenshot
+Aftersales,987:8967,Damaged item / Support submission failure / Mobile 390,BLOCKED,No original screenshot
+Aftersales,978:7791,Existing case / Load failure with reference preserved / Desktop 720,BLOCKED,No original screenshot
+Aftersales,978:7792,Existing case / Load failure with reference preserved / Mobile 390,BLOCKED,No original screenshot
+Engagement,1002:9606,Save for later / Success,BLOCKED,No original screenshot
+Engagement,1002:9609,Save for later / Failure,BLOCKED,No original screenshot
+Engagement,1002:9618,Save for later / Success,BLOCKED,No original screenshot
+Engagement,1002:9621,Save for later / Failure,BLOCKED,No original screenshot
+Engagement,1001:9462,Saved Lists / Named list detail / Current catalog state / Desktop 1440,BLOCKED,No original screenshot
+Engagement,1001:9463,Saved Lists / Named list detail / Current catalog state / Mobile 390,BLOCKED,No original screenshot
+Engagement,1001:9464,Shared list / Recipient read-only / Desktop 1440,BLOCKED,No original screenshot
+Engagement,1001:9465,Shared list / Recipient read-only / Mobile 390,BLOCKED,No original screenshot
+Engagement,1001:9466,Share settings / Private by default / Desktop 720,BLOCKED,No original screenshot
+Engagement,1001:9467,Share settings / Enabled read-only / Desktop 720,BLOCKED,No original screenshot
+Engagement,1001:9468,Share settings / Private by default / Mobile 390,BLOCKED,No original screenshot
+Engagement,1001:9469,Share settings / Enabled read-only / Mobile 390,BLOCKED,No original screenshot
+Engagement,1001:9470,Saved list / Unavailable item and current price / Desktop 720,BLOCKED,No original screenshot
+Engagement,1001:9471,Saved list / Unavailable item and current price / Mobile 390,BLOCKED,No original screenshot
+Engagement,1004:10478,Saved Lists / Empty default list / Desktop,BLOCKED,No original screenshot
+Engagement,1004:10486,Saved Lists / Empty default list / Mobile,BLOCKED,No original screenshot
+Engagement,1004:10499,Rename list,BLOCKED,No original screenshot
+Engagement,1004:10506,Delete confirmation,BLOCKED,No original screenshot
+Engagement,1004:10519,Rename list,BLOCKED,No original screenshot
+Engagement,1004:10526,Delete confirmation,BLOCKED,No original screenshot
+Engagement,1004:10560,Saved Lists / Create named list / Desktop 720,BLOCKED,No original screenshot
+Engagement,1004:10572,Saved Lists / Create named list / Mobile 390,BLOCKED,No original screenshot
+Engagement,1012:11169,Shared list / Revoked link / Desktop 720,BLOCKED,No original screenshot
+Engagement,1012:11170,Shared list / Revoked link / Mobile 390,BLOCKED,No original screenshot
+Engagement,1013:11188,Saved Lists / Empty named list / Desktop 720,BLOCKED,No original screenshot
+Engagement,1013:11196,Saved Lists / Empty named list / Mobile 390,BLOCKED,No original screenshot
+Engagement,1015:11321,Shared list / Unavailable / Desktop 720,BLOCKED,No original screenshot
+Engagement,1015:11322,Shared list / Unavailable / Mobile 390,BLOCKED,No original screenshot
+Engagement,1002:9844,Catalog Product Detail / No published reviews / Desktop 720,BLOCKED,No original screenshot
+Engagement,1002:9845,Catalog Product Detail / No published reviews / Mobile 390,BLOCKED,No original screenshot
+Engagement,1002:9846,Engagement / Write review / Default / Desktop 720,BLOCKED,No original screenshot
+Engagement,1002:9847,Engagement / Write review / Default / Mobile 390,BLOCKED,No original screenshot
+Engagement,1002:9848,Engagement / Write review / Validation error / Desktop 720,BLOCKED,No original screenshot
+Engagement,1002:9849,Engagement / Write review / Validation error / Mobile 390,BLOCKED,No original screenshot
+Engagement,1002:9850,Engagement / Write review / Submitting / Desktop 720,BLOCKED,No original screenshot
+Engagement,1002:9851,Engagement / Write review / Submitting / Mobile 390,BLOCKED,No original screenshot
+Engagement,1002:9852,Engagement / Write review / Pending confirmation / Desktop 720,BLOCKED,No original screenshot
+Engagement,1002:9853,Engagement / Write review / Pending confirmation / Mobile 390,BLOCKED,No original screenshot
+Engagement,1002:9854,Engagement / Write review / Eligibility unavailable / Desktop 720,BLOCKED,No original screenshot
+Engagement,1002:9855,Engagement / Write review / Eligibility unavailable / Mobile 390,BLOCKED,No original screenshot
+Engagement,1002:9856,Catalog Product Detail / Full reviews / Desktop 1440,BLOCKED,No original screenshot
+Engagement,1002:9857,Catalog Product Detail / Full reviews / Mobile 390,BLOCKED,No original screenshot
+Engagement,1011:11129,Engagement / Write review / Submission failed / Desktop 720,BLOCKED,No original screenshot
+Engagement,1011:11149,Engagement / Write review / Submission failed / Mobile 390,BLOCKED,No original screenshot
+Engagement,1003:10114,Engagement Admin / Reviews / Pending queue / Desktop 1440,BLOCKED,No original screenshot
+Engagement,1003:10115,Engagement Admin / Reviews / Pending queue / Mobile 390,BLOCKED,No original screenshot
+Engagement,1003:10116,Engagement Admin / Reviews / Pending empty / Desktop 720,BLOCKED,No original screenshot
+Engagement,1003:10117,Engagement Admin / Reviews / Pending empty / Mobile 390,BLOCKED,No original screenshot
+Engagement,1003:10118,Engagement Admin / Review detail / Pending / Desktop 720,BLOCKED,No original screenshot
+Engagement,1003:10119,Engagement Admin / Review detail / Pending / Mobile 390,BLOCKED,No original screenshot
+Engagement,1003:10120,Engagement Admin / Reject reason / Desktop 720,BLOCKED,No original screenshot
+Engagement,1003:10121,Engagement Admin / Reject reason / Mobile 390,BLOCKED,No original screenshot
+Engagement,1003:10122,Engagement Admin / Review detail / Published / Desktop 720,BLOCKED,No original screenshot
+Engagement,1003:10123,Engagement Admin / Review detail / Published / Mobile 390,BLOCKED,No original screenshot
+Engagement,1003:10124,Engagement Admin / Hide confirmation / Desktop 720,BLOCKED,No original screenshot
+Engagement,1003:10125,Engagement Admin / Hide confirmation / Mobile 390,BLOCKED,No original screenshot
+Engagement,1003:10126,Engagement Admin / Reviews / Published filter / Desktop 720,BLOCKED,No original screenshot
+Engagement,1003:10127,Engagement Admin / Reviews / Rejected filter / Desktop 720,BLOCKED,No original screenshot
+Engagement,1003:10128,Engagement Admin / Reviews / Hidden filter / Desktop 720,BLOCKED,No original screenshot
+Engagement,1003:10129,Engagement Admin / Reviews / Lifecycle audit / Desktop 720,BLOCKED,No original screenshot
+Engagement,1008:10932,Engagement Admin / Reviews / Published filter / Mobile 390,BLOCKED,No original screenshot
+Engagement,1008:10949,Engagement Admin / Reviews / Rejected filter / Mobile 390,BLOCKED,No original screenshot
+Engagement,1008:10967,Engagement Admin / Reviews / Hidden filter / Mobile 390,BLOCKED,No original screenshot
+Engagement,1016:11331,Engagement Admin / Moderation action failed / Desktop 720,BLOCKED,No original screenshot
+Engagement,1016:11332,Engagement Admin / Moderation action failed / Mobile 390,BLOCKED,No original screenshot
+Engagement,1005:10589,Save / Signed out / Desktop,BLOCKED,No original screenshot
+Engagement,1005:10596,Save / Return after auth / Desktop,BLOCKED,No original screenshot
+Engagement,1015:11293,Save / Failure / Desktop,BLOCKED,No original screenshot
+Engagement,1005:10603,Save / Signed out / Mobile,BLOCKED,No original screenshot
+Engagement,1005:10609,Save / Return after auth / Mobile,BLOCKED,No original screenshot
+Engagement,1015:11294,Save / Failure / Mobile,BLOCKED,No original screenshot
+Engagement,1005:10615,Product Detail Save / Signed out / Desktop,BLOCKED,No original screenshot
+Engagement,1005:10622,Product Detail Save / Return after auth / Desktop,BLOCKED,No original screenshot
+Engagement,1015:11295,Product Detail Save / Failure / Desktop,BLOCKED,No original screenshot
+Engagement,1005:10629,Product Detail Save / Signed out / Mobile,BLOCKED,No original screenshot
+Engagement,1005:10635,Product Detail Save / Return after auth / Mobile,BLOCKED,No original screenshot
+Engagement,1015:11296,Product Detail Save / Failure / Mobile,BLOCKED,No original screenshot
+Engagement,1001:9456,Saved Lists / Hub / Default / Desktop 1440,BLOCKED,No original screenshot
+Engagement,1001:9457,Saved Lists / Hub / Default / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1100:4,Business Solutions / Request list / Default / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1100:5,Business Solutions / Request list / Default / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1100:6,Business Solutions / Request detail / Active / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1100:7,Business Solutions / Request detail / Active / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1101:192,Business Solutions / Request entry / Product context / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1101:193,Business Solutions / Request entry / Product context / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1101:194,Business Solutions / Request entry / Guide context / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1101:195,Business Solutions / Request entry / Guide context / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1105:423,Business Solutions / Request intake / Default / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1105:431,Business Solutions / Request intake / Default / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1105:475,Business Solutions / Request intake / PlanningHelp / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1105:510,Business Solutions / Request intake / PlanningHelp / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1105:542,Business Solutions / Request intake / OrderAssistance / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1105:577,Business Solutions / Request intake / OrderAssistance / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1105:609,Business Solutions / Request confirmation / Submitted / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1105:625,Business Solutions / Request confirmation / Submitted / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1106:674,Business Solutions Admin / Request queue / Loaded / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1106:682,Business Solutions Admin / Request queue / Loaded / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1106:712,Business Solutions Admin / Proposal builder / Draft / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1106:720,Business Solutions Admin / Proposal builder / Draft / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1106:795,Business Solutions Admin / Proposal builder / Draft saved / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1106:815,Business Solutions Admin / Proposal builder / Draft saved / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1126:1586,Business Solutions Admin / Proposal builder / Catalog selection unavailable or unpublished / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1126:1633,Business Solutions Admin / Proposal builder / Catalog selection unavailable or unpublished / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1143:2,Business Solutions Admin / Request queue / Waiting for customer / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1143:25,Business Solutions Admin / Request queue / Completed / Desktop 1440,BLOCKED,No original screenshot
+Business Solutions,1143:48,Business Solutions Admin / Request queue / Waiting for customer / Mobile 390,BLOCKED,No original screenshot
+Business Solutions,1143:68,Business Solutions Admin / Request queue / Completed / Mobile 390,BLOCKED,No original screenshot
+Unsectioned,1166:881,Business Solutions Admin / Quotation issued / Desktop 1440,BLOCKED,No original screenshot
+Unsectioned,1167:920,Business Solutions / Request detail / Revision requested / Desktop 1440,BLOCKED,No original screenshot
+Unsectioned,1167:974,Business Solutions / Request detail / Revision requested / Mobile 390,BLOCKED,No original screenshot
+Unsectioned,1167:1021,Business Solutions / Request detail / Quotation declined / Desktop 1440,BLOCKED,No original screenshot
+Unsectioned,1167:1075,Business Solutions / Request detail / Quotation declined / Mobile 390,BLOCKED,No original screenshot
+Unsectioned,1167:1128,Business Solutions / Request detail / Revision submitted / Desktop 1440,BLOCKED,No original screenshot
+Unsectioned,1167:1185,Business Solutions / Request detail / Revision submitted / Mobile 390,BLOCKED,No original screenshot
+Unsectioned,1167:1248,Business Solutions Admin / Quotation issued / Mobile 390,BLOCKED,No original screenshot
