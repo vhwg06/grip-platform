@@ -1,0 +1,139 @@
+{
+  "detail": {
+    "fixed_values": [],
+    "typed_dimensions": [
+      {
+        "definition_id": "e568afe6-f5ea-4922-91c1-949d5f49d5c4",
+        "code": "qa_r10_finish",
+        "label": "QA Finish R10",
+        "role": "finish",
+        "active": true,
+        "kind": "enum",
+        "values": [
+          {
+            "value": "38277f39-f451-44eb-8f7c-246d719b6f17",
+            "label": "Red",
+            "key": "e:red",
+            "active": true
+          }
+        ]
+      },
+      {
+        "definition_id": "59c6da11-9598-4e54-9283-adaccbd9262b",
+        "code": "qa_r10_dimension_pack",
+        "label": "QA Dimension Pack R10",
+        "role": "pack",
+        "active": true,
+        "kind": "master_reference",
+        "values": [
+          {
+            "value": "726e0baa-270f-407d-8819-eed62c2bbbd3",
+            "label": "QA Hộp 4",
+            "key": "r:726e0baa-270f-407d-8819-eed62c2bbbd3",
+            "active": true
+          }
+        ]
+      }
+    ],
+    "model": {
+      "id": "qa-r10-dimension",
+      "slug": "qa-r10-dimension",
+      "name": "QA R10 Dimension",
+      "description": "Sản phẩm tổng hợp QA",
+      "category": "Ghế băng",
+      "default_variant_id": "f5893f9f601a4579be1af7ea954c2195",
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "price_vnd": 120000,
+      "variant_count": 1,
+      "merchandising": null
+    },
+    "variants": [
+      {
+        "id": "f5893f9f601a4579be1af7ea954c2195",
+        "sku": "qa-r10-dim-red",
+        "label": "Red · QA Hộp 4",
+        "price_vnd": 120000,
+        "finish": "Red",
+        "size": "",
+        "pack": "QA Hộp 4",
+        "pack_details": {
+          "base_unit": "chiếc",
+          "name": "QA Hộp 4",
+          "quantity": 6,
+          "reference_id": "726e0baa-270f-407d-8819-eed62c2bbbd3",
+          "selling_unit": "bộ"
+        },
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "typed_selection": {
+          "59c6da11-9598-4e54-9283-adaccbd9262b": "726e0baa-270f-407d-8819-eed62c2bbbd3",
+          "e568afe6-f5ea-4922-91c1-949d5f49d5c4": "38277f39-f451-44eb-8f7c-246d719b6f17"
+        },
+        "technical": []
+      }
+    ],
+    "dimensions": [],
+    "gallery": [],
+    "information": [],
+    "related": []
+  },
+  "resolve": {
+    "variant": {
+      "id": "f5893f9f601a4579be1af7ea954c2195",
+      "sku": "qa-r10-dim-red",
+      "label": "Red · QA Hộp 4",
+      "price_vnd": 120000,
+      "finish": "Red",
+      "size": "",
+      "pack": "QA Hộp 4",
+      "pack_details": {
+        "base_unit": "chiếc",
+        "name": "QA Hộp 4",
+        "quantity": 6,
+        "reference_id": "726e0baa-270f-407d-8819-eed62c2bbbd3",
+        "selling_unit": "bộ"
+      },
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "typed_selection": {
+        "59c6da11-9598-4e54-9283-adaccbd9262b": "726e0baa-270f-407d-8819-eed62c2bbbd3",
+        "e568afe6-f5ea-4922-91c1-949d5f49d5c4": "38277f39-f451-44eb-8f7c-246d719b6f17"
+      },
+      "technical": []
+    },
+    "compatible": [],
+    "typed_compatible": [
+      {
+        "definition_id": "e568afe6-f5ea-4922-91c1-949d5f49d5c4",
+        "code": "qa_r10_finish",
+        "label": "QA Finish R10",
+        "role": "finish",
+        "active": true,
+        "kind": "enum",
+        "values": [
+          {
+            "value": "38277f39-f451-44eb-8f7c-246d719b6f17",
+            "label": "Red",
+            "key": "e:red",
+            "active": true
+          }
+        ]
+      },
+      {
+        "definition_id": "59c6da11-9598-4e54-9283-adaccbd9262b",
+        "code": "qa_r10_dimension_pack",
+        "label": "QA Dimension Pack R10",
+        "role": "pack",
+        "active": true,
+        "kind": "master_reference",
+        "values": [
+          {
+            "value": "726e0baa-270f-407d-8819-eed62c2bbbd3",
+            "label": "QA Hộp 4",
+            "key": "r:726e0baa-270f-407d-8819-eed62c2bbbd3",
+            "active": true
+          }
+        ]
+      }
+    ]
+  },
+  "http": 200
+}
