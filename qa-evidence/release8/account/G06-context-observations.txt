@@ -1,0 +1,188 @@
+WIDTH 390
+CASE [390, 'G06 guest exact cart before auth', 'PASS', '']
+CASE [390, 'G06 returns intended checkout', 'PASS', '']
+CASE [390, 'G06 exact cart retained', 'PASS', '']
+CURRENT_QTY 2 DARK_SELECTED True
+CASE [390, 'G06 exact restored quantity', 'PASS', '']
+CASE [390, 'G06 current Dark marked saved', 'PASS', '']
+CASE [390, 'G06 save returns same product', 'PASS', '']
+CASE [390, 'G06 manual variant switching unaffected', 'PASS', '']
+CASE [390, 'G06 selecting saved variant again shows saved', 'PASS', '']
+CASE [390, 'G06 deferred save exact selection and one item', 'PASS', '']
+G06-save-return http://127.0.0.1:5193/#/products/moc Đến nội dung chính
+GRIP
+Khám phá / Ghế băng / Ghế băng Mộc
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+
+2 lựa chọn
+
+Hoàn thiện
+Gỗ tự nhiên
+Gỗ tối
+Lựa chọn hiện tại
+
+Gỗ tối
+
+Mã sản phẩm: MOC-DARK
+Giao hàng và nhận tại điểm
+Khu vực 
+Chọn tỉnh thành
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Phí và lịch được xác nhận lại khi thanh toán.
+Số lượng
+−
++
+
+Khả năng giao hàng được xác nhận khi thanh toán.
+
+Cần mua số lượng?
+Thêm vào giỏ
+Đã lưu
+Hỗ trợ sau mua và đổi trả
+Đã lưu lựa chọn.
+Thông tin sản phẩm
+Chi tiết sản phẩm
+
+Ghế băng gỗ tự nhiên.
+
+Chất liệu và hoàn thiện
+Sage · chân gỗ
+Đánh giá của khách hàng
+
+Chưa có đánh giá được hiển thị.
+
+Xem tất cả đánh giá
+Sản phẩm tương tự
+Ghế băng Noma
+Cùng chất liệu vải dệt để so sánh.
+2.480.000₫
+Ghế băng Cella
+Cùng chất liệu vải dệt để so sánh.
+3.190.000₫
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', '', None], ['INPUT', 'radio', '', 'Gỗ tự nhiên'], ['INPUT', 'radio', '', 'Gỗ tối'], ['SELECT', 'select-one', 'Chọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành ', 'Khu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành k'], ['BUTTON', 'submit', '−', None], ['INPUT', 'number', '', 'Số lượng'], ['BUTTON', 'submit', '+', None], ['BUTTON', 'button', 'Thêm vào giỏ', None], ['BUTTON', 'button', 'Đã lưu', None]]
+G06-saved-after http://127.0.0.1:5193/#/account/saved Đến nội dung chính
+GRIP
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 1
+Đã lưu
+1 lựa chọn
+Chia sẻ
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+Biến thể: Gỗ tối
+Xem chi tiết và lựa chọn
+Thêm vào giỏ hàng
+Xóa khỏi danh sách
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'button', 'Thêm vào giỏ hàng', None], ['BUTTON', 'submit', 'Xóa khỏi danh sách', None]]
+WIDTH 1440
+CASE [1440, 'G06 guest exact cart before auth', 'PASS', '']
+CASE [1440, 'G06 returns intended checkout', 'PASS', '']
+CASE [1440, 'G06 exact cart retained', 'PASS', '']
+CURRENT_QTY 2 DARK_SELECTED True
+CASE [1440, 'G06 exact restored quantity', 'PASS', '']
+CASE [1440, 'G06 current Dark marked saved', 'PASS', '']
+CASE [1440, 'G06 save returns same product', 'PASS', '']
+CASE [1440, 'G06 manual variant switching unaffected', 'PASS', '']
+CASE [1440, 'G06 selecting saved variant again shows saved', 'PASS', '']
+CASE [1440, 'G06 deferred save exact selection and one item', 'PASS', '']
+G06-save-return http://127.0.0.1:5193/#/products/moc Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Khám phá / Ghế băng / Ghế băng Mộc
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+
+2 lựa chọn
+
+Hoàn thiện
+Gỗ tự nhiên
+Gỗ tối
+Lựa chọn hiện tại
+
+Gỗ tối
+
+Mã sản phẩm: MOC-DARK
+Giao hàng và nhận tại điểm
+Khu vực 
+Chọn tỉnh thành
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Phí và lịch được xác nhận lại khi thanh toán.
+Số lượng
+−
++
+
+Khả năng giao hàng được xác nhận khi thanh toán.
+
+Cần mua số lượng?
+Thêm vào giỏ
+Đã lưu
+Hỗ trợ sau mua và đổi trả
+Đã lưu lựa chọn.
+Thông tin sản phẩm
+Chi tiết sản phẩm
+
+Ghế băng gỗ tự nhiên.
+
+Chất liệu và hoàn thiện
+Sage · chân gỗ
+Đánh giá của khách hàng
+
+Chưa có đánh giá được hiển thị.
+
+Xem tất cả đánh giá
+Sản phẩm tương tự
+Ghế băng Noma
+Cùng chất liệu vải dệt để so sánh.
+2.480.000₫
+Ghế băng Cella
+Cùng chất liệu vải dệt để so sánh.
+3.190.000₫
+CONTROLS [['BUTTON', 'submit', '', None], ['INPUT', 'radio', '', 'Gỗ tự nhiên'], ['INPUT', 'radio', '', 'Gỗ tối'], ['SELECT', 'select-one', 'Chọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành ', 'Khu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành k'], ['BUTTON', 'submit', '−', None], ['INPUT', 'number', '', 'Số lượng'], ['BUTTON', 'submit', '+', None], ['BUTTON', 'button', 'Thêm vào giỏ', None], ['BUTTON', 'button', 'Đã lưu', None]]
+G06-saved-after http://127.0.0.1:5193/#/account/saved Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 1
+Đã lưu
+1 lựa chọn
+Chia sẻ
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+Biến thể: Gỗ tối
+Xem chi tiết và lựa chọn
+Thêm vào giỏ hàng
+Xóa khỏi danh sách
+CONTROLS [['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'button', 'Thêm vào giỏ hàng', None], ['BUTTON', 'submit', 'Xóa khỏi danh sách', None]]
