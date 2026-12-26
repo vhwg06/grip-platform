@@ -1,0 +1,68 @@
+[
+  [
+    1440,
+    "G21 same selection only one",
+    "PASS",
+    ""
+  ],
+  [
+    1440,
+    "G21 recipient can shop exact variant",
+    "PASS",
+    ""
+  ],
+  [
+    1440,
+    "G21 recipient independently saves item",
+    "PASS",
+    ""
+  ],
+  [
+    1440,
+    "G21 source unchanged by recipient",
+    "PASS",
+    ""
+  ],
+  [
+    1440,
+    "G21 owner remove source item",
+    "PASS",
+    ""
+  ],
+  [
+    1440,
+    "G21 recipient saved independent after remove",
+    "PASS",
+    ""
+  ],
+  [
+    1440,
+    "G22 save from cart",
+    "INCOMPLETE",
+    "Locator.click: Timeout 12000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Lưu để mua sau\", exact=True).first\n"
+  ],
+  [
+    1440,
+    "G21 current catalog updated",
+    "FAIL",
+    ""
+  ],
+  [
+    1440,
+    "G21 saved list current price",
+    "FAIL",
+    ""
+  ],
+  [
+    1440,
+    "G21 discontinued no cart add",
+    "PASS",
+    ""
+  ],
+  [
+    1440,
+    "G21 price change discovery",
+    "INCOMPLETE",
+    "Page.reload: net::ERR_EMPTY_RESPONSE\nCall log:\n  - waiting for navigation until \"load\"\n"
+  ]
+]
