@@ -1,0 +1,123 @@
+OWN_BUSINESS_API [200, [{'id': '[synthetic-business]', 'name': 'QA Three Member Studio', 'status': 'active', 'role': 'owner'}]]
+OWN_BUSINESS_API [200, [{'id': '[synthetic-business]', 'name': 'QA Three Member Studio', 'status': 'active', 'role': 'admin'}]]
+OWN_BUSINESS_API [200, [{'id': '[synthetic-business]', 'name': 'QA Three Member Studio', 'status': 'active', 'role': 'member'}]]
+CASE [1440, 'G25 owner can transfer and invite', 'PASS', '']
+CASE [1440, 'G25 admin cannot transfer owner', 'PASS', '']
+CASE [1440, 'G25 member cannot manage', 'PASS', '']
+G25-owner-initial http://127.0.0.1:5193/#/account/membership Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Doanh nghiệp của tôi
+QA Three Member Studio
+Chủ sở hữu
+Mở yêu cầu và báo giá
+Đổi tên doanh nghiệp
+Thành viên
+QA Customer
+Chủ sở hữu
+QA Other Customer
+Quản trị viên
+Đổi vai trò
+Xóa
+Chuyển quyền
+QA Third Customer
+Thành viên
+Đổi vai trò
+Xóa
+Chuyển quyền
+Lời mời đang chờ
+
+Chưa có lời mời.
+
+Email người nhận
+Vai trò
+Thành viên
+Quản trị viên
+Mời thành viên
+Người nhận xem lời mời sau khi đăng nhập; không gửi email tự động.
+Ngừng hoạt động doanh nghiệp
+Tạo hồ sơ doanh nghiệp
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Đổi tên doanh nghiệp', None], ['BUTTON', 'submit', 'Đổi vai trò', None], ['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', 'Chuyển quyền', None], ['BUTTON', 'submit', 'Đổi vai trò', None], ['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', 'Chuyển quyền', None], ['INPUT', 'email', '', 'Email người nhận'], ['SELECT', 'select-one', 'Thành viên\nQuản trị viên', 'Vai trò\nThành viên\nQuản trị viên'], ['BUTTON', 'submit', 'Mời thành viên', None], ['BUTTON', 'submit', 'Ngừng hoạt động doanh nghiệp', None], ['BUTTON', 'button', 'Tạo hồ sơ doanh nghiệp', None]]
+G25-admin-initial http://127.0.0.1:5193/#/account/membership Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Doanh nghiệp của tôi
+QA Three Member Studio
+Quản trị viên
+Mở yêu cầu và báo giá
+Đổi tên doanh nghiệp
+Thành viên
+QA Customer
+Chủ sở hữu
+QA Other Customer
+Quản trị viên
+Đổi vai trò
+Xóa
+QA Third Customer
+Thành viên
+Đổi vai trò
+Xóa
+Lời mời đang chờ
+
+Chưa có lời mời.
+
+Email người nhận
+Vai trò
+Thành viên
+Quản trị viên
+Mời thành viên
+Người nhận xem lời mời sau khi đăng nhập; không gửi email tự động.
+Tạo hồ sơ doanh nghiệp
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Đổi tên doanh nghiệp', None], ['BUTTON', 'submit', 'Đổi vai trò', None], ['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', 'Đổi vai trò', None], ['BUTTON', 'submit', 'Xóa', None], ['INPUT', 'email', '', 'Email người nhận'], ['SELECT', 'select-one', 'Thành viên\nQuản trị viên', 'Vai trò\nThành viên\nQuản trị viên'], ['BUTTON', 'submit', 'Mời thành viên', None], ['BUTTON', 'button', 'Tạo hồ sơ doanh nghiệp', None]]
+G25-member-initial http://127.0.0.1:5193/#/account/membership Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Doanh nghiệp của tôi
+QA Three Member Studio
+Thành viên
+Mở yêu cầu và báo giá
+Thành viên
+QA Customer
+Chủ sở hữu
+QA Other Customer
+Quản trị viên
+QA Third Customer
+Thành viên
+Tạo hồ sơ doanh nghiệp
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'button', 'Tạo hồ sơ doanh nghiệp', None]]
