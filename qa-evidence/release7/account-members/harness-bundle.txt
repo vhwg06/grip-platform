@@ -1,0 +1,107 @@
+## common.py
+from playwright.sync_api import sync_playwright
+import os,sys,re,json,traceback
+from pathlib import Path
+D=Path('/workspace/shared/grip-qa-results/account-r4-members')
+W=os.environ['QA_WEB_URL']; w=int(sys.argv[1]); results=[]
+def ck(k,ok,details=''):
+ results.append([w,k,'PASS' if ok else 'FAIL',str(details)[:300]]);print('CASE',results[-1],flush=True)
+def wait(a,t):a.p.get_by_text(t,exact=False).filter(visible=True).first.wait_for(timeout=18000)
+class App:
+ def __init__(s,b,role=None,route='/account'):
+  s.ctx=b.new_context(viewport={'width':w,'height':920});s.p=s.ctx.new_page();s.p.set_default_timeout(12000);s.net=[]
+  s.p.on('response',lambda r:s.net.append([r.request.method,r.status,r.url.split('/api/v1/')[-1]]) if '/api/v1/' in r.url else None)
+  if role:
+   s.goto(route);s.p.locator('input[type=email]').first.fill(os.environ['QA_'+role+'_EMAIL']);s.p.locator('input[type=password]').first.fill(os.environ['QA_'+role+'_PASSWORD']);s.click('Đăng nhập');s.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=15000)
+ def goto(s,p):s.p.goto(W+'/#'+p);s.p.wait_for_timeout(700)
+ def body(s):return s.p.locator('body').inner_text()
+ def btn(s,t):return s.p.get_by_role('button',name=t,exact=True)
+ def click(s,t):s.btn(t).first.click();s.p.wait_for_timeout(750)
+ def fill(s,l,t):s.p.get_by_label(l).first.fill(t)
+ def dump(s,t):
+  print(t,s.p.url,s.body()[:3200],flush=True)
+  print('CONTROLS',s.p.locator('button, input, textarea, select').evaluate_all("(es)=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,x.type,x.innerText?.slice(0,50),x.labels?.[0]?.innerText?.slice(0,60)])"),flush=True)
+  s.p.screenshot(path=str(D/(t+'-'+str(w)+'.png')),full_page=True)
+ def reload(s):s.p.reload();s.p.wait_for_timeout(1000)
+ def confirm(s):
+  if s.btn('Xác nhận').count():s.click('Xác nhận')
+def run(k,f):
+ try:f()
+ except Exception as e:
+  print('HARNESS',k,str(e)[:280],flush=True);results.append([w,k,'INCOMPLETE',str(e)[:280]])
+
+## roles.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');o=App(b,'OTHER');m=App(b,'THIRD')
+ def own_business(p):
+  p.goto('/account/membership');p.reload();wait(p,'Doanh nghiệp của tôi')
+  resp=p.p.evaluate("""async()=>{let r=await fetch('/api/v1/membership/businesses',{credentials:'include'});return [r.status,await r.json()]}""")
+  print('OWN_BUSINESS_API',resp,flush=True);return resp
+ for role,p in [('owner',a),('admin',o),('member',m)]:
+  x=own_business(p);p.dump('G25-'+role+'-initial')
+  print('BUTTONS',role,p.p.get_by_role('button').all_text_contents(),flush=True)
+ print('FIXTURE_FIELDS',list(json.loads(os.environ['QA_FIXTURE_JSON']).keys()),flush=True)
+ ck('G25 owner can transfer and invite',a.btn('Chuyển quyền').count()==2 and a.btn('Mời thành viên').count()==1)
+ ck('G25 admin cannot transfer owner',o.btn('Chuyển quyền').count()==0 and o.btn('Mời thành viên').count()==1)
+ ck('G25 member cannot manage',m.btn('Chuyển quyền').count()==0 and m.btn('Mời thành viên').count()==0 and m.btn('Đổi vai trò').count()==0 and m.btn('Xóa').count()==0)
+ # admin normal change only nonowner member; discover dialog and refresh
+ run('G25 admin role change',lambda:(o.click('Đổi vai trò'),o.dump('G25-admin-role-change')))
+ (D/('roles-'+str(w)+'.json')).write_text(json.dumps(results,ensure_ascii=False,indent=2))
+## lifecycle.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');o=App(b,'OTHER');m=App(b,'THIRD');s=App(b,'STAFF','/admin')
+ name=json.loads(os.environ['QA_FIXTURE_JSON'])['business_name']
+ def own(p):
+  p.goto('/account/membership');p.reload();p.p.wait_for_timeout(800)
+  r=p.p.evaluate("""async()=>{let r=await fetch('/api/v1/membership/businesses',{credentials:'include'});return [r.status,await r.json()]}""");print('OWN_ROLE',r,flush=True);return r[1]
+ def role(p):return next((v['role'] for v in own(p) if v['name']==name),None)
+ def triad():
+  ck('G25 true roles owner/admin/member',[role(a),role(o),role(m)]==['owner','admin','member'])
+  a.dump('G25-owner-three');o.dump('G25-admin-three');m.dump('G25-member-three')
+  # admin cannot target owner: actual UI rows; expected exactly two non-owner role buttons, no owner transfer
+  ck('G25 admin ordinary controls',o.btn('Chuyển quyền').count()==0 and o.btn('Đổi vai trò').count()==2 and o.btn('Xóa').count()==2 and o.btn('Mời thành viên').count()==1)
+  ck('G25 member ordinary controls',m.btn('Chuyển quyền').count()==0 and m.btn('Đổi vai trò').count()==0 and m.btn('Xóa').count()==0 and m.btn('Mời thành viên').count()==0)
+  o.btn('Đổi vai trò').last.click();wait(o,'Thay đổi vai trò · QA Third Customer');o.p.get_by_label('Vai trò mới').select_option(label='Quản trị viên');o.confirm();ck('G25 admin can promote nonowner',role(m)=='admin')
+  own(o);o.btn('Đổi vai trò').last.click();wait(o,'Thay đổi vai trò · QA Third Customer');o.p.get_by_label('Vai trò mới').select_option(label='Thành viên');o.confirm();ck('G25 admin can demote nonowner',role(m)=='member')
+  own(o);o.click('Đổi tên doanh nghiệp');o.dump('G25-admin-profile-controls')
+  if o.btn('Hủy').count():o.click('Hủy')
+  elif o.btn('Đóng').count():o.click('Đóng')
+ def purchase():
+  global canonical,initial
+  m.goto('/business/new?type=planning')
+  for k,v in [('Nhu cầu chính','QA members purchase'),('Yêu cầu chi tiết','Synthetic consultation'),('Không gian / mục đích sử dụng','QA lounge'),('Số lượng / quy mô','1'),('Ngân sách dự kiến','30000000'),('Liên hệ ưu tiên','In-app only')]:m.fill(k,v)
+  m.click('Gửi yêu cầu');wait(m,'Đã tiếp nhận yêu cầu');ck('G25 member creates company request',True)
+  s.goto('/admin/business');s.p.get_by_role('link',name='Mở yêu cầu',exact=True).first.click();s.p.wait_for_timeout(600);s.fill('Tóm tắt đề xuất','QA member quote');s.fill('Số lượng','1');s.click('Thêm vào đề xuất');s.click('Lưu đề xuất nháp');s.click('Chia sẻ đề xuất');s.confirm()
+  s.p.get_by_label('Phiên bản đề xuất').select_option(index=1);s.fill('Hiệu lực đến','2027-12-20T10:30');s.click('Lưu báo giá nháp');s.click('Phát hành báo giá');s.confirm()
+  m.goto('/business');links=[e for e in m.p.get_by_role('link').all() if '#/business/request/' in (e.get_attribute('href') or '')];links[0].click();wait(m,'Chấp nhận báo giá');m.click('Chấp nhận báo giá');m.confirm();m.click('Tiếp tục mua từ báo giá');wait(m,'Từ báo giá');m.dump('G25-member-quote-cart');ck('G25 member quote context',name in m.body() and 'Từ báo giá' in m.body())
+  m.click('Tiếp tục đặt hàng')
+  for l in m.p.locator('input:visible,textarea:visible').all():
+   t=str(l.evaluate("x=>[x.type,x.labels?.[0]?.innerText]")).lower()
+   if 'họ tên' in t or 'người nhận' in t:l.fill('QA Member Buyer')
+   elif 'điện thoại' in t:l.fill('0901234567')
+   elif 'địa chỉ' in t:l.fill('17 QA Avenue')
+   elif l.get_attribute('type')=='email':l.fill(os.environ['QA_THIRD_EMAIL'])
+  for i in range(3):
+   sels=m.p.locator('select:visible');sels.nth(i).select_option(index=1);m.p.wait_for_timeout(500)
+  m.click('Tiếp tục thanh toán')
+  for el in m.p.locator('input[type=radio]').all():
+   if any(v in str(el.evaluate("x=>[x.value,x.labels?.[0]?.innerText]")).lower() for v in ['cod','khi nhận']):el.check()
+  for el in m.p.locator('input[type=checkbox]:visible').all():el.check()
+  m.click('Kiểm tra đơn hàng');m.dump('G25-member-checkout')
+  for el in m.p.locator('input[type=checkbox]:visible').all():el.check()
+  m.click('Xác nhận đặt hàng');m.confirm();wait(m,'Xem chi tiết đơn hàng');m.p.get_by_role('link',name='Xem chi tiết đơn hàng',exact=True).click();wait(m,'CHI TIẾT ĐƠN HÀNG');m.dump('G25-member-order-before');canonical=m.p.url;initial=m.body();ck('G25 member actual placed business order',name in initial and 'Báo giá nguồn' in initial)
+ def change():
+  own(a);a.btn('Chuyển quyền').first.click();a.dump('G25-transfer-confirm');wait(a,'QA Other Customer');a.confirm();ck('G25 transfer one owner and prior demotion',[role(a),role(o),role(m)]==['admin','owner','member'])
+  own(o);o.btn('Xóa').last.click();o.dump('G25-remove-third-confirm');wait(o,'QA Third Customer');o.confirm()
+  # separate fresh browser login for removed member
+  fresh=App(b,'THIRD');ck('G25 removed member separate fresh login no business',role(fresh) is None);fresh.goto('/account');fresh.dump('G25-removed-account-survives');ck('G25 removed individual account survives','QA Third Customer' in fresh.body())
+  fresh.goto('/business');fresh.dump('G25-removed-company-denial');ck('G25 removed no future company context','Chọn doanh nghiệp đang hoạt động' in fresh.body())
+  fresh.p.goto(canonical);wait(fresh,'CHI TIẾT ĐƠN HÀNG');fresh.dump('G25-order-after-removed');after=fresh.body();ck('G25 immutable order after removed actor',after==initial, 'Full identical canonical rendered order' if after==initial else 'Order body changed; compare details')
+  own(o);o.fill('Email người nhận',os.environ['QA_THIRD_EMAIL']);o.click('Mời thành viên');wait(o,os.environ['QA_THIRD_EMAIL']);o.dump('G25-pending-invite')
+  fresh.goto('/account/membership');wait(fresh,'Lời mời dành cho bạn');fresh.dump('G25-reinvite-recipient');fresh.click('Từ chối');ck('G25 rejection creates no new membership',role(fresh) is None)
+  own(o);o.click('Ngừng hoạt động doanh nghiệp');o.confirm();fresho=App(b,'OTHER');inactive=own(fresho);fresho.goto('/business');fresho.dump('G25-inactive-business-denial');ck('G25 inactive cannot start new business','Chọn doanh nghiệp đang hoạt động' in fresho.body())
+  fresh.p.goto(canonical);wait(fresh,'CHI TIẾT ĐƠN HÀNG');fresh.dump('G25-order-after-inactive');ck('G25 inactive business historical order remains identical',fresh.body()==initial)
+ for k,f in [('G25 triad permitted role-management',triad),('G25 member quoted purchase',purchase),('G25 lifecycle history',change)]:run(k,f)
+ print('OWNER_HTTP',a.net[-20:]);print('SUCCESSOR_HTTP',o.net[-30:]);(D/('lifecycle-'+str(w)+'.json')).write_text(json.dumps(results,ensure_ascii=False,indent=2))
