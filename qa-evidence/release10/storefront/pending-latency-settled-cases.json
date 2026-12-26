@@ -1,0 +1,514 @@
+[
+  {
+    "case": "390-latency-settled-logo-0-announce",
+    "status": "PASS",
+    "observed": {
+      "pending": 1,
+      "click_ms": 621,
+      "route": "http://127.0.0.1:5191/#/catalog",
+      "live": [
+        {
+          "role": "status",
+          "live": null,
+          "text": "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+          "visible": true
+        },
+        {
+          "role": null,
+          "live": "polite",
+          "text": "6 sản phẩm",
+          "visible": true
+        }
+      ],
+      "history": [
+        [
+          [
+            null,
+            "polite",
+            "Khả năng giao hàng được xác nhận khi thanh toán."
+          ],
+          [
+            null,
+            "polite",
+            "Đang thêm sản phẩm…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng"
+          ],
+          [
+            null,
+            "polite",
+            "0 sản phẩm"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải sản phẩm…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng"
+          ],
+          [
+            null,
+            "polite",
+            "0 sản phẩm"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải sản phẩm…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng"
+          ],
+          [
+            null,
+            "polite",
+            "6 sản phẩm"
+          ]
+        ]
+      ],
+      "visible_success_count": 1
+    }
+  },
+  {
+    "case": "390-latency-settled-logo-0-cart",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nTạm tính\nĐang xác nhận…\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\nĐang xác nhận…\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "390-latency-settled-logo-0-checkout-notice",
+    "status": "PASS",
+    "observed": {
+      "route": "http://127.0.0.1:5191/#/checkout",
+      "live": []
+    }
+  },
+  {
+    "case": "390-latency-settled-content-0-announce",
+    "status": "PASS",
+    "observed": {
+      "pending": 1,
+      "click_ms": 194,
+      "route": "http://127.0.0.1:5191/#/content",
+      "live": [
+        {
+          "role": "status",
+          "live": null,
+          "text": "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+          "visible": true
+        }
+      ],
+      "history": [
+        [
+          [
+            null,
+            "polite",
+            "Khả năng giao hàng được xác nhận khi thanh toán."
+          ],
+          [
+            null,
+            "polite",
+            "Đang thêm sản phẩm…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải nội dung…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải nội dung…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng"
+          ]
+        ]
+      ],
+      "visible_success_count": 1
+    }
+  },
+  {
+    "case": "390-latency-settled-content-0-cart",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nTạm tính\nĐang xác nhận…\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\nĐang xác nhận…\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "390-latency-settled-content-0-checkout-notice",
+    "status": "PASS",
+    "observed": {
+      "route": "http://127.0.0.1:5191/#/checkout",
+      "live": []
+    }
+  },
+  {
+    "case": "390-latency-settled-account-0-announce",
+    "status": "PASS",
+    "observed": {
+      "pending": 1,
+      "click_ms": 375,
+      "route": "http://127.0.0.1:5191/#/account",
+      "live": [
+        {
+          "role": "status",
+          "live": null,
+          "text": "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+          "visible": true
+        }
+      ],
+      "history": [
+        [
+          [
+            null,
+            "polite",
+            "Khả năng giao hàng được xác nhận khi thanh toán."
+          ],
+          [
+            null,
+            "polite",
+            "Đang thêm sản phẩm…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng"
+          ]
+        ]
+      ],
+      "visible_success_count": 1
+    }
+  },
+  {
+    "case": "390-latency-settled-account-0-cart",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nTạm tính\nĐang xác nhận…\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\nĐang xác nhận…\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "390-latency-settled-account-0-checkout-notice",
+    "status": "PASS",
+    "observed": {
+      "route": "http://127.0.0.1:5191/#/checkout",
+      "live": []
+    }
+  },
+  {
+    "case": "1440-latency-settled-logo-0-announce",
+    "status": "PASS",
+    "observed": {
+      "pending": 1,
+      "click_ms": 297,
+      "route": "http://127.0.0.1:5191/#/catalog",
+      "live": [
+        {
+          "role": "status",
+          "live": null,
+          "text": "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+          "visible": true
+        },
+        {
+          "role": null,
+          "live": "polite",
+          "text": "6 sản phẩm",
+          "visible": true
+        }
+      ],
+      "history": [
+        [
+          [
+            null,
+            "polite",
+            "Khả năng giao hàng được xác nhận khi thanh toán."
+          ],
+          [
+            null,
+            "polite",
+            "Đang thêm sản phẩm…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng"
+          ],
+          [
+            null,
+            "polite",
+            "0 sản phẩm"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải sản phẩm…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng"
+          ],
+          [
+            null,
+            "polite",
+            "0 sản phẩm"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải sản phẩm…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng"
+          ],
+          [
+            null,
+            "polite",
+            "6 sản phẩm"
+          ]
+        ]
+      ],
+      "visible_success_count": 1
+    }
+  },
+  {
+    "case": "1440-latency-settled-logo-0-cart",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nGhế băng Mộc× 2\nĐang xác nhận…\nTạm tính\nĐang xác nhận…\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\nĐang xác nhận…\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "1440-latency-settled-logo-0-checkout-notice",
+    "status": "PASS",
+    "observed": {
+      "route": "http://127.0.0.1:5191/#/checkout",
+      "live": []
+    }
+  },
+  {
+    "case": "1440-latency-settled-content-0-announce",
+    "status": "PASS",
+    "observed": {
+      "pending": 1,
+      "click_ms": 255,
+      "route": "http://127.0.0.1:5191/#/content",
+      "live": [
+        {
+          "role": "status",
+          "live": null,
+          "text": "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+          "visible": true
+        }
+      ],
+      "history": [
+        [
+          [
+            null,
+            "polite",
+            "Khả năng giao hàng được xác nhận khi thanh toán."
+          ],
+          [
+            null,
+            "polite",
+            "Đang thêm sản phẩm…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải nội dung…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải nội dung…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng"
+          ]
+        ]
+      ],
+      "visible_success_count": 1
+    }
+  },
+  {
+    "case": "1440-latency-settled-content-0-cart",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nGhế băng Mộc× 2\nĐang xác nhận…\nTạm tính\nĐang xác nhận…\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\nĐang xác nhận…\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "1440-latency-settled-content-0-checkout-notice",
+    "status": "PASS",
+    "observed": {
+      "route": "http://127.0.0.1:5191/#/checkout",
+      "live": []
+    }
+  },
+  {
+    "case": "1440-latency-settled-account-0-announce",
+    "status": "PASS",
+    "observed": {
+      "pending": 1,
+      "click_ms": 102,
+      "route": "http://127.0.0.1:5191/#/account",
+      "live": [
+        {
+          "role": "status",
+          "live": null,
+          "text": "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+          "visible": true
+        }
+      ],
+      "history": [
+        [
+          [
+            null,
+            "polite",
+            "Khả năng giao hàng được xác nhận khi thanh toán."
+          ],
+          [
+            null,
+            "polite",
+            "Đang thêm sản phẩm…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng"
+          ],
+          [
+            "status",
+            null,
+            "Đang tải…"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng"
+          ]
+        ],
+        [
+          [
+            "status",
+            null,
+            "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng"
+          ]
+        ]
+      ],
+      "visible_success_count": 1
+    }
+  },
+  {
+    "case": "1440-latency-settled-account-0-cart",
+    "status": "PASS",
+    "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nGhế băng Mộc× 2\nĐang xác nhận…\nTạm tính\nĐang xác nhận…\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\nĐang xác nhận…\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+  },
+  {
+    "case": "1440-latency-settled-account-0-checkout-notice",
+    "status": "PASS",
+    "observed": {
+      "route": "http://127.0.0.1:5191/#/checkout",
+      "live": []
+    }
+  }
+]
