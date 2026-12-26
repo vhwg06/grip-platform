@@ -1,0 +1,290 @@
+{
+  "build": "c77dfa8019f375379ccb747024e72a135740a651",
+  "cases": [
+    {
+      "id": "MODEL004-canonical",
+      "srs": "SC-GREEN-MODEL-004",
+      "result": "PASS",
+      "expected": "200mm and 20cm normal saves store same canonical length",
+      "actual": {
+        "first": {
+          "active": true,
+          "definition_id": "4854e83f-6f5a-462a-9272-3fbb27ea13c3",
+          "label": "QA R8 Length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        },
+        "second": {
+          "active": true,
+          "definition_id": "4854e83f-6f5a-462a-9272-3fbb27ea13c3",
+          "label": "QA R8 Length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "MODEL004-invalid-values",
+      "srs": "SC-GREEN-MODEL-004",
+      "result": "PASS",
+      "expected": "incompatible length unit and missing Pack ref semantic reject without altering persisted content",
+      "actual": {
+        "http": [
+          422,
+          422
+        ],
+        "errors": [
+          "INVALID_LENGTH_UNIT",
+          "INVALID_REFERENCE_ID"
+        ],
+        "unchanged": true
+      }
+    },
+    {
+      "id": "MODEL004-preview",
+      "srs": "SC-GREEN-MODEL-004",
+      "result": "PASS",
+      "expected": "draft current Catalog preview exposes saved description/length/Pack/warranty but no inventory/warehouse/order/warranty-claim objects",
+      "actual": {
+        "description": true,
+        "warranty": true,
+        "pack": true,
+        "forbidden_keys_present": [],
+        "length_record": {
+          "active": true,
+          "definition_id": "4854e83f-6f5a-462a-9272-3fbb27ea13c3",
+          "label": "QA R8 Length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "MODEL004-public-semantics",
+      "srs": "SC-GREEN-MODEL-004",
+      "result": "PASS",
+      "expected": "public typed fixed measurement/warranty/Pack projected on same aggregate, Pack does not become selection dimension",
+      "actual": {
+        "pack": "Bộ 4 QA R8",
+        "typed_selection": {
+          "0fa81a9f-d9f7-49eb-9b55-e76ef9d582fd": "b79cef63-3dc9-46f4-9f6b-e6616f061365"
+        },
+        "length_visible": true,
+        "warranty_visible": true,
+        "pack_visible": true,
+        "body_excerpt": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / QA R8 Model 004\nQA R8 Model 004\n\nQA R8 content updated\n\n125.000₫\n\nR8Model004Color\nOak\nLựa chọn hiện tại\n\nOak\n\nMã sản phẩm: gr-a7eff786f2d94cd0848edcceb0caf484\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 1 bộ × Bộ 4 QA R8. Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nQA R8 content updated\n\nĐặc điểm sản phẩm\n\nQA R8 Length: 200 mm\n\nQA R8 Pack: Bộ 4 QA R8\n\nQA R8 Warranty: Bảo hành 12 tháng QA R8\n\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004/fixed-values/4854e83f-6f5a-462a-9272-3fbb27ea13c3",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-model004/fixed-values",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004/fixed-values/4854e83f-6f5a-462a-9272-3fbb27ea13c3",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-model004/fixed-values",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004/fixed-values/4f531cfd-9cf0-4f59-b92a-9c55955fde6a",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004/fixed-values/3d2d0750-d102-41b2-99c7-7f5daa7a2bfd",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-model004/fixed-values",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004/fixed-values/4854e83f-6f5a-462a-9272-3fbb27ea13c3",
+      "status": 422
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004/fixed-values/3d2d0750-d102-41b2-99c7-7f5daa7a2bfd",
+      "status": 422
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-model004/fixed-values",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-model004/storefront-preview",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-model004/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004/dimensions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r8-model004/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-model004/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r8-model004/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-model004/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-model004/gallery",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004/gallery",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r8-model004/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004/typed-variants/a7eff786f2d94cd0848edcceb0caf484",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-model004",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products/qa-r8-model004",
+      "status": 200
+    }
+  ]
+}
