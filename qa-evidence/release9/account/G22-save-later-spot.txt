@@ -1,0 +1,93 @@
+CASE [1440, 'G22 success removed cart line', 'PASS', '']
+CASE [1440, 'G22 saved exact selected variant', 'PASS', '']
+CASE [1440, 'G22 guest auth canceled cart untouched', 'PASS', '']
+G22-owner-save http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Xem đơn
+Người mua & giao hàng
+Thanh toán
+Kiểm tra & đặt
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Đã lưu lựa chọn để mua sau. Đã lưu
+
+Giỏ hàng đang trống
+
+Thêm sản phẩm để bắt đầu mua sắm.
+
+Khám phá sản phẩm
+CONTROLS []
+CASE [1440, 'G22 success removed cart line', 'PASS', '']
+G22-owner-saved http://127.0.0.1:5193/#/account/saved Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 1
+Đã lưu
+1 lựa chọn
+Chia sẻ
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+Biến thể: Gỗ tối
+Xem chi tiết và lựa chọn
+Thêm vào giỏ hàng
+Xóa khỏi danh sách
+CONTROLS [['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'button', 'Thêm vào giỏ hàng', None], ['BUTTON', 'submit', 'Xóa khỏi danh sách', None]]
+CASE [1440, 'G22 saved exact selected variant', 'PASS', '']
+G22-guest-cancel http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+2
+Xem đơn
+Người mua & giao hàng
+Thanh toán
+Kiểm tra & đặt
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Tóm tắt đơn hàng
+2 sản phẩm
+Ghế băng Mộc× 2
+6.380.000 ₫
+Tạm tính
+6.380.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+6.380.000 ₫
+Sản phẩm
+Ghế băng Mộc
+Gỗ tối
+XóaLưu để mua sau
+−
+2
++
+6.380.000 ₫
+
+2 sản phẩm trong giỏ hàng
+
+Mã khuyến mãi
+Tiếp tục đặt hàng
+CONTROLS [['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', 'Lưu để mua sau', None], ['BUTTON', 'submit', '−', None], ['BUTTON', 'submit', '+', None], ['INPUT', 'text', '', ''], ['BUTTON', 'submit', '', None], ['BUTTON', 'button', 'Tiếp tục đặt hàng', None]]
+CASE [1440, 'G22 guest auth canceled cart untouched', 'PASS', '']
