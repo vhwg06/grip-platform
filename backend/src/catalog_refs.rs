@@ -139,3 +139,14 @@ pub async fn readiness_in(tx:&mut Tx<'_>,pid:&str)->Result<Readiness>{
 }
 async fn readiness_one(State(a):State<App>,Path(id):Path<String>)->Result<Json<Readiness>>{let mut tx=a.db.begin().await?;let result=readiness_in(&mut tx,&id).await?;tx.commit().await?;Ok(Json(result))}
 async fn readiness_list(State(a):State<App>)->Result<Json<std::collections::BTreeMap<String,Readiness>>>{let facts=sqlx::query_as::<_,ReadinessFacts>(&format!("{READINESS_SQL} WHERE p.status='draft'")).fetch_all(&a.db).await?;Ok(Json(facts.into_iter().map(|f|(f.id.clone(),from_facts(f))).collect()))}
+
+#[cfg(test)]
+mod defensive_readiness_tests {
+ use super::*;
+ #[test]
+ fn existing_invalid_default_is_a_structured_publication_blocker() {
+  let r=from_facts(ReadinessFacts{id:"draft-existing".into(),name_ok:true,category_ok:true,primary_ok:true,default_id:Some("zero-price".into()),default_ready:false,sale_ready:true,dimensions_ok:true,scope_ok:true,fixed_ok:true,option_counts:vec![]});
+  assert!(!r.ready); assert_eq!(r.blockers.len(),1); let issue=&r.blockers[0];
+  assert_eq!(issue.code,"DEFAULT_VARIANT_NOT_SALE_READY"); assert_eq!(issue.scope,"variant"); assert_eq!(issue.target_id,"zero-price"); assert_eq!(issue.field,"default_variant_id");
+ }
+}

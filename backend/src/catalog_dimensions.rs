@@ -15,7 +15,7 @@ pub fn staff()->Router<App>{Router::new().route("/admin/products/{id}/dimensions
  .route("/admin/products/{id}/technical-definitions",get(technical_defs).put(set_technical_defs))
  .route("/admin/products/{id}/typed-variants/{vid}/technical",get(technical_get).put(technical_set))
  .route("/admin/products/{id}/merchandising",get(merch_get).put(merch_put)).route("/admin/products/{id}/storefront-preview",get(crate::catalog_public::preview)).route("/admin/products/{id}/gallery",get(gallery_get).put(gallery_set))
- .route("/admin/products/{id}/typed-variants/{vid}/gallery",get(variant_gallery_get).put(variant_gallery_set))}
+ .route("/admin/products/{id}/typed-variants/{vid}/gallery",get(variant_gallery_get).put(variant_gallery_set)).route("/admin/products/{id}/typed-variants/bulk-media",post(bulk_variant_media))}
 async fn model_lock(tx:&mut Tx<'_>,pid:&str)->Result<String>{let s:Option<String>=sqlx::query_scalar("SELECT status FROM products WHERE id=$1 FOR UPDATE").bind(pid).fetch_optional(&mut **tx).await?;s.ok_or_else(notfound)}
 async fn rev(db:&mut PgConnection,pid:&str)->Result<i64>{Ok(sqlx::query_scalar("SELECT revision FROM catalog_model_schema WHERE product_id=$1").bind(pid).fetch_optional(db).await?.unwrap_or(0))}
 async fn bump(tx:&mut Tx<'_>,pid:&str)->Result<i64>{
@@ -155,7 +155,7 @@ async fn update_sellable(State(a):State<App>,Path((pid,vid)):Path<(String,String
  if let Some(id)=&req.default_variant_id{let ready:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_typed_ready r JOIN sellable_variants v USING(product_id,variant_id) WHERE r.product_id=$1 AND r.variant_id=$2 AND v.active AND v.price_vnd>0)").bind(&pid).bind(id).fetch_one(&mut *tx).await?;
  if !ready{return Err(conflict("DEFAULT_VARIANT_NOT_SALE_READY"))}
  sqlx::query("UPDATE products SET default_variant_id=$2 WHERE id=$1").bind(&pid).bind(id).execute(&mut *tx).await?;}
- if status=="published"{let def_ready:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_public_ready_variants v JOIN products p ON (p.id,p.default_variant_id)=(v.product_id,v.variant_id) WHERE p.id=$1)").bind(&pid).fetch_one(&mut *tx).await?;if !def_ready{return Err(conflict("DEFAULT_VARIANT_NOT_SALE_READY"))}}
+ let invalid_default:bool=sqlx::query_scalar("SELECT (p.default_variant_id IS NOT NULL OR p.status='published') AND NOT EXISTS(SELECT 1 FROM catalog_public_ready_variants v WHERE (v.product_id,v.variant_id)=(p.id,p.default_variant_id)) FROM products p WHERE p.id=$1").bind(&pid).fetch_one(&mut *tx).await?;if invalid_default{return Err(conflict("DEFAULT_VARIANT_NOT_SALE_READY"))}
  let r=bump(&mut tx,&pid).await?;tx.commit().await?;crate::common::increment_catalog(&a).await;
  Ok(Json(json!({"revision":r,"variant_id":vid,"active":req.active,"price_vnd":req.price_vnd,"stock":req.stock})))
 }
@@ -242,15 +242,41 @@ async fn gallery_set(State(a):State<App>,Path(pid):Path<String>,Json(v):Json<Gal
 async fn variant_gallery_get(State(a):State<App>,Path((pid,vid)):Path<(String,String)>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;model_lock(&mut tx,&pid).await?;let rows=sqlx::query_scalar::<_,Value>("SELECT jsonb_build_object('media_id',media_id,'primary_image',primary_image) FROM catalog_variant_media WHERE product_id=$1 AND variant_id=$2 ORDER BY position").bind(&pid).bind(vid).fetch_all(&mut *tx).await?;let r=media_rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"images":rows})))
 }
+async fn assignment_valid(tx:&mut Tx<'_>,pid:&str,vid:&str,images:&[Assignment])->Result<bool>{
+ let valid:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sellable_variants WHERE product_id=$1 AND variant_id=$2)").bind(pid).bind(vid).fetch_one(&mut **tx).await?;
+ if !valid||images.len()>64||images.iter().map(|x|&x.media_id).collect::<BTreeSet<_>>().len()!=images.len()||images.iter().filter(|x|x.primary_image).count()>1{return Ok(false)}
+ for x in images{let owned:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_product_media WHERE product_id=$1 AND media_id=$2)").bind(pid).bind(&x.media_id).fetch_one(&mut **tx).await?;if !owned{return Ok(false)}}Ok(true)
+}
+async fn replace_assignments(tx:&mut Tx<'_>,pid:&str,vid:&str,images:&[Assignment])->Result<()>{
+ sqlx::query("DELETE FROM catalog_variant_media WHERE product_id=$1 AND variant_id=$2").bind(pid).bind(vid).execute(&mut **tx).await?;
+ for (n,x) in images.iter().enumerate(){sqlx::query("INSERT INTO catalog_variant_media VALUES($1,$2,$3,$4,$5)").bind(pid).bind(vid).bind(&x.media_id).bind(n as i32).bind(x.primary_image).execute(&mut **tx).await?;}Ok(())
+}
 async fn variant_gallery_set(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json(v):Json<AssignIn>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;if model_lock(&mut tx,&pid).await?=="archived"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE"))}
  if media_rev(&mut tx,&pid).await?!=v.revision{return Err(conflict("STALE_PRODUCT_MODEL"))}
- let valid:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sellable_variants WHERE product_id=$1 AND variant_id=$2)").bind(&pid).bind(&vid).fetch_one(&mut *tx).await?;
- if !valid||v.images.len()>64||v.images.iter().map(|x|&x.media_id).collect::<BTreeSet<_>>().len()!=v.images.len()||v.images.iter().filter(|x|x.primary_image).count()>1{return Err(bad("INVALID_VARIANT_MEDIA_ASSIGNMENT"))}
- for x in &v.images{let owned:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_product_media WHERE product_id=$1 AND media_id=$2)").bind(&pid).bind(&x.media_id).fetch_one(&mut *tx).await?;if !owned{return Err(bad("INVALID_VARIANT_MEDIA_ASSIGNMENT"))}}
- sqlx::query("DELETE FROM catalog_variant_media WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).execute(&mut *tx).await?;
- for (n,x) in v.images.iter().enumerate(){sqlx::query("INSERT INTO catalog_variant_media VALUES($1,$2,$3,$4,$5)").bind(&pid).bind(&vid).bind(&x.media_id).bind(n as i32).bind(x.primary_image).execute(&mut *tx).await?;}
+ if !assignment_valid(&mut tx,&pid,&vid,&v.images).await?{return Err(bad("INVALID_VARIANT_MEDIA_ASSIGNMENT"))}
+ replace_assignments(&mut tx,&pid,&vid,&v.images).await?;
  let previous_schema_revision=rev(&mut tx,&pid).await?;let r=media_bump(&mut tx,&pid).await?;let schema_revision=rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"images":v.images,"previous_schema_revision":previous_schema_revision,"schema_revision":schema_revision})))
+}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct BulkMediaItem{variant_id:String,images:Vec<Assignment>}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct BulkMediaIn{revision:i64,items:Vec<BulkMediaItem>}
+/// One operator command, single model lock. Invalid semantic rows never reach writes.
+/// Valid rows preserve client order; aggregate CAS is checked once at the start.
+async fn bulk_variant_media(State(a):State<App>,Path(pid):Path<String>,Json(v):Json<BulkMediaIn>)->Result<Json<Value>>{
+ if v.items.is_empty()||v.items.len()>500{return Err(bad("INVALID_VARIANT_MEDIA_ASSIGNMENT"))}
+ let mut tx=a.db.begin().await?;if model_lock(&mut tx,&pid).await?=="archived"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE"))}
+ if media_rev(&mut tx,&pid).await?!=v.revision{return Err(conflict("STALE_PRODUCT_MODEL"))}
+ let previous_schema_revision=rev(&mut tx,&pid).await?;let mut seen=BTreeSet::new();let mut results=Vec::new();let mut updated=0;
+ for (index,item) in v.items.into_iter().enumerate(){
+  if !seen.insert(item.variant_id.clone())||!assignment_valid(&mut tx,&pid,&item.variant_id,&item.images).await?{
+   results.push(json!({"index":index,"variant_id":item.variant_id,"status":"failed","error":"INVALID_VARIANT_MEDIA_ASSIGNMENT"}));continue
+  }
+  replace_assignments(&mut tx,&pid,&item.variant_id,&item.images).await?;updated+=1;
+  results.push(json!({"index":index,"variant_id":item.variant_id,"status":"updated","images":item.images}));
+ }
+ let r=if updated>0{media_bump(&mut tx,&pid).await?}else{v.revision};let schema_revision=rev(&mut tx,&pid).await?;
+ tx.commit().await?;if updated>0{crate::common::increment_catalog(&a).await;}
+ Ok(Json(json!({"revision":r,"previous_schema_revision":previous_schema_revision,"schema_revision":schema_revision,"results":results})))
 }
 
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct MerchIn{revision:i64,status:Option<String>}
