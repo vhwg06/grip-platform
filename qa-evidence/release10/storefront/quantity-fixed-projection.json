@@ -1,0 +1,112 @@
+{
+  "detail": {
+    "fixed_values": [
+      {
+        "definition_id": "49b88b78-3855-4278-b07b-1c360ac46fd8",
+        "label": "QA Fixed Pack R10",
+        "reference_name": "QA Hộp 4",
+        "value": "726e0baa-270f-407d-8819-eed62c2bbbd3"
+      }
+    ],
+    "typed_dimensions": [
+      {
+        "definition_id": "e568afe6-f5ea-4922-91c1-949d5f49d5c4",
+        "code": "qa_r10_finish",
+        "label": "QA Finish R10",
+        "role": "finish",
+        "active": true,
+        "kind": "enum",
+        "values": [
+          {
+            "value": "38277f39-f451-44eb-8f7c-246d719b6f17",
+            "label": "Red",
+            "key": "e:red",
+            "active": true
+          }
+        ]
+      }
+    ],
+    "model": {
+      "id": "qa-r10-fixed",
+      "slug": "qa-r10-fixed",
+      "name": "QA R10 Fixed",
+      "description": "Sản phẩm tổng hợp QA",
+      "category": "Ghế băng",
+      "default_variant_id": "9f352ef80ee14e06a7f7536cdb54d9b7",
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "price_vnd": 120000,
+      "variant_count": 1,
+      "merchandising": null
+    },
+    "variants": [
+      {
+        "id": "9f352ef80ee14e06a7f7536cdb54d9b7",
+        "sku": "qa-r10-fixed-red",
+        "label": "Red",
+        "price_vnd": 120000,
+        "finish": "Red",
+        "size": "",
+        "pack": "QA Hộp 4",
+        "pack_details": {
+          "base_unit": "chiếc",
+          "name": "QA Hộp 4",
+          "quantity": 6,
+          "reference_id": "726e0baa-270f-407d-8819-eed62c2bbbd3",
+          "selling_unit": "bộ"
+        },
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "typed_selection": {
+          "e568afe6-f5ea-4922-91c1-949d5f49d5c4": "38277f39-f451-44eb-8f7c-246d719b6f17"
+        },
+        "technical": []
+      }
+    ],
+    "dimensions": [],
+    "gallery": [],
+    "information": [],
+    "related": []
+  },
+  "resolve": {
+    "variant": {
+      "id": "9f352ef80ee14e06a7f7536cdb54d9b7",
+      "sku": "qa-r10-fixed-red",
+      "label": "Red",
+      "price_vnd": 120000,
+      "finish": "Red",
+      "size": "",
+      "pack": "QA Hộp 4",
+      "pack_details": {
+        "base_unit": "chiếc",
+        "name": "QA Hộp 4",
+        "quantity": 6,
+        "reference_id": "726e0baa-270f-407d-8819-eed62c2bbbd3",
+        "selling_unit": "bộ"
+      },
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "typed_selection": {
+        "e568afe6-f5ea-4922-91c1-949d5f49d5c4": "38277f39-f451-44eb-8f7c-246d719b6f17"
+      },
+      "technical": []
+    },
+    "compatible": [],
+    "typed_compatible": [
+      {
+        "definition_id": "e568afe6-f5ea-4922-91c1-949d5f49d5c4",
+        "code": "qa_r10_finish",
+        "label": "QA Finish R10",
+        "role": "finish",
+        "active": true,
+        "kind": "enum",
+        "values": [
+          {
+            "value": "38277f39-f451-44eb-8f7c-246d719b6f17",
+            "label": "Red",
+            "key": "e:red",
+            "active": true
+          }
+        ]
+      }
+    ]
+  },
+  "http": 200
+}
