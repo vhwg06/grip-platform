@@ -1,0 +1,16 @@
+anchor,prior_status,R7_status,evidence_scope,evidence_path
+C-I05,BLOCKED,PASS,Known last service slot capacity1 exact distinct shoppers/merchandise 409/201 and fallback,capacity-results.json
+G10,BLOCKED,PASS,Two valid quotes one placement loser no order slot removed re-quote rejected eligibility true alternative quote succeeds,capacity-results.json
+ORD-RSC-004,FAIL,PASS,Commerce QA independent actual stale reschedule at 390/1440 canonical order+group refresh and action denied,qa/release7-commerce
+ORD-ACT-001,FAIL,PARTIAL,Specific prior stale reschedule action freshness fixed; not every action/state verified,qa/release7-commerce
+PRO-I01,PARTIAL,PASS,Product scoped auto discount updates eligible projection regular unrelated retained,promotion-results.json
+PRO-I04,PARTIAL,PASS,Prior disabled/exhausted plus R7 scheduled/expired/min/wrong scope 409; no inapplicable discount,promotion-results.json
+PRO-I05,PASS,PASS,Overlarge fixed discount clamps payable merchandise zero,promotion-results.json
+PRO-I07,PASS,PASS,Real rule disable/edit/reactivate changes new quote from 2312000 to2064000 old full historical snapshot unchanged,promotion-results.json
+G07,PARTIAL,PASS,Product/category targets threshold/time/normalization auto stack and real one-code replacement/remove; all six actual cart quote reason classes exact with zero discount,promotion-results.json category-promo-results.json coupon-ui-results.json promotion-reasons-results.json
+G08,PARTIAL,PASS,Discount floor and historical quote/order rule edit complete,promotion-results.json
+G27,PARTIAL,CONDITIONAL,Prior actual local order_confirmation matched historic purchase; external provider exception and fault policies not implemented/adopted; no real provider calls,qa/release6-api cross-interactive.json
+ORD-PLC-003,PASS,PASS,Legitimate double order submission/replay exactly one purchase,api-results.json
+ORD-SNP-003,PASS,PASS,Actual accepted quote/order total matches snapshot,api-results.json
+PRO-I06,PASS,PASS,One-use coupon race 201/409 one redemption and no extra order,api-results.json
+PRO-I03,UNTESTED,PASS,Cart actual first code then replacement exactly one active coupon; removes to regular subtotal,coupon-ui-results.json promotion-reasons-results.json
