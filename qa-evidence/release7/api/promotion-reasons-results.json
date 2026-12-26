@@ -1,0 +1,247 @@
+{
+  "build": "9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd",
+  "cases": [
+    {
+      "id": "AUTH-CUSTOMER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-OTHER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-STAFF",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "AUTH-SUPPORT",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "OPTIONS",
+      "srs": "C-I03/C-I04",
+      "result": "PASS",
+      "expected": "location-specific fees",
+      "actual": {
+        "delivery": 80000,
+        "pickup": 0
+      }
+    },
+    {
+      "id": "G07-REASON-INVALID_CODE",
+      "srs": "Promotions §7",
+      "result": "PASS",
+      "expected": "normal cart invalid/ineligible coupon returns canonical actionable reason and no discount",
+      "actual": {
+        "http": 200,
+        "coupon_error": "INVALID_CODE",
+        "coupon_discount": 0
+      }
+    },
+    {
+      "id": "G07-REASON-NOT_STARTED",
+      "srs": "Promotions §7",
+      "result": "PASS",
+      "expected": "normal cart invalid/ineligible coupon returns canonical actionable reason and no discount",
+      "actual": {
+        "http": 200,
+        "coupon_error": "NOT_STARTED",
+        "coupon_discount": 0
+      }
+    },
+    {
+      "id": "G07-REASON-EXPIRED",
+      "srs": "Promotions §7",
+      "result": "PASS",
+      "expected": "normal cart invalid/ineligible coupon returns canonical actionable reason and no discount",
+      "actual": {
+        "http": 200,
+        "coupon_error": "EXPIRED",
+        "coupon_discount": 0
+      }
+    },
+    {
+      "id": "G07-REASON-MINIMUM_NOT_MET",
+      "srs": "Promotions §7",
+      "result": "PASS",
+      "expected": "normal cart invalid/ineligible coupon returns canonical actionable reason and no discount",
+      "actual": {
+        "http": 200,
+        "coupon_error": "MINIMUM_NOT_MET",
+        "coupon_discount": 0
+      }
+    },
+    {
+      "id": "G07-REASON-NOT_APPLICABLE",
+      "srs": "Promotions §7",
+      "result": "PASS",
+      "expected": "normal cart invalid/ineligible coupon returns canonical actionable reason and no discount",
+      "actual": {
+        "http": 200,
+        "coupon_error": "NOT_APPLICABLE",
+        "coupon_discount": 0
+      }
+    },
+    {
+      "id": "G07-REASON-USAGE_LIMIT_REACHED",
+      "srs": "Promotions §7",
+      "result": "PASS",
+      "expected": "normal cart invalid/ineligible coupon returns canonical actionable reason and no discount",
+      "actual": {
+        "http": 200,
+        "coupon_error": "USAGE_LIMIT_REACHED",
+        "coupon_discount": 0
+      }
+    },
+    {
+      "id": "G07-REMOVE",
+      "srs": "PRO-I03 / Promotion §12",
+      "result": "PASS",
+      "expected": "actual shopper removes applied coupon and restores regular subtotal",
+      "actual": {
+        "old_discounted": true,
+        "restored": true,
+        "coupon_removed": true
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/options?zone=HCM",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/97974ab9-aa05-40eb-9957-c612d26cf982/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/80ca4e23-1379-44cb-bcbd-b436c63b1970/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/a07dc440-0a06-4472-832b-0abfdca93bfe/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/e1c8dd90-7d8d-43f5-9940-20b4dcba830b/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/533bd583-2e22-43c8-99f8-abad087e8d27/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/9c0c77f9-15c6-4124-935b-4062eb937789/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/promotions/quote",
+      "status": 200
+    }
+  ]
+}
