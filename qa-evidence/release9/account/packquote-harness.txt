@@ -1,0 +1,124 @@
+from playwright.sync_api import sync_playwright
+import os,sys,re,json,traceback
+from pathlib import Path
+D=Path('/workspace/shared/grip-qa-results/account-r6')
+W=os.environ['QA_WEB_URL']; w=int(sys.argv[1]); results=[]
+def ck(k,ok,details=''):
+ results.append([w,k,'PASS' if ok else 'FAIL',str(details)[:300]]);print('CASE',results[-1],flush=True)
+def wait(a,t):a.p.get_by_text(t,exact=False).filter(visible=True).first.wait_for(timeout=18000)
+class App:
+ def __init__(s,b,role=None,route='/account'):
+  s.ctx=b.new_context(viewport={'width':w,'height':920});s.p=s.ctx.new_page();s.p.set_default_timeout(12000);s.net=[]
+  s.p.on('response',lambda r:s.net.append([r.request.method,r.status,r.url.split('/api/v1/')[-1]]) if '/api/v1/' in r.url else None)
+  if role:
+   s.goto(route);s.p.locator('input[type=email]').first.fill(os.environ['QA_'+role+'_EMAIL']);s.p.locator('input[type=password]').first.fill(os.environ['QA_'+role+'_PASSWORD']);s.click('Đăng nhập');s.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=15000)
+ def goto(s,p):s.p.goto(W+'/#'+p);s.p.wait_for_timeout(700)
+ def body(s):return s.p.locator('body').inner_text()
+ def btn(s,t):return s.p.get_by_role('button',name=t,exact=True)
+ def click(s,t):s.btn(t).first.click();s.p.wait_for_timeout(750)
+ def fill(s,l,t):s.p.get_by_label(l).first.fill(t)
+ def dump(s,t):
+  print(t,s.p.url,s.body()[:3200],flush=True)
+  print('CONTROLS',s.p.locator('button, input, textarea, select').evaluate_all("(es)=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,x.type,x.innerText?.slice(0,50),x.labels?.[0]?.innerText?.slice(0,60)])"),flush=True)
+  s.p.screenshot(path=str(D/(t+'-'+str(w)+'.png')),full_page=True)
+ def reload(s):s.p.reload();s.p.wait_for_timeout(1000)
+ def confirm(s):
+  if s.btn('Xác nhận').count():s.click('Xác nhận')
+def run(k,f):
+ try:f()
+ except Exception as e:
+  print('HARNESS',k,str(e)[:280],flush=True);results.append([w,k,'INCOMPLETE',str(e)[:280]])
+
+## packquote.py
+from common import *
+mode=sys.argv[2] if len(sys.argv)>2 else 'price'
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');s=App(b,'STAFF','/admin')
+ def visible(app,t):app.p.get_by_text(t,exact=True).filter(visible=True).last.click();app.p.wait_for_timeout(600)
+ def form(tab,code,name,fields={}):
+  s.goto('/admin/references');visible(s,tab);visible(s,'Thêm bản ghi');s.dump('pack-reference-'+code)
+  s.fill('Mã ổn định',code);s.fill('Tên hiển thị',name)
+  for label,val in fields.items():
+   x=s.p.get_by_label(re.compile('^'+re.escape(label))).first
+   if x.evaluate('e=>e.tagName')=='SELECT':x.select_option(label=val)
+   else:x.fill(str(val))
+  visible(s,'Lưu thay đổi')
+  s.p.wait_for_timeout(700)
+ def fixture():
+  form('Quy cách bán','qa_r9_quote_pack4','Bộ 4 QA Quote',{'Đơn vị bán':'bộ','Số lượng mỗi đơn vị':'4','Đơn vị cơ sở':'chiếc'})
+  form('Định nghĩa thuộc tính','qa_r9_quote_fixed_pack','QA Quote Fixed Pack',{'Kiểu giá trị':'Tham chiếu dữ liệu dùng chung','Loại tham chiếu':'Quy cách bán'})
+  form('Định nghĩa thuộc tính','qa_r9_quote_finish','QA Quote Finish',{'Kiểu giá trị':'Danh sách lựa chọn'})
+  form('Giá trị lựa chọn','qa_r9_quote_red','Red QA Quote',{'Định nghĩa thuộc tính':'QA Quote Finish'})
+  s.goto('/admin/products/new');s.fill('Tên sản phẩm','QA Quote Pack Product');s.p.get_by_label('Danh mục').select_option(label='Ghế băng');s.fill('Đường dẫn','qa-quote-pack');s.fill('Mô tả','Synthetic pack quote fixture');s.fill('Đường dẫn ảnh nội bộ','/assets/storefront/21a9cbcb40e42432.webp');s.click('Tạo bản nháp');s.dump('pack-product-draft')
+  # supported observed fixed Pack + Finish-only SKU
+  def sel(n,v):s.p.get_by_label(re.compile('^'+n)).first.select_option(label=v);s.p.wait_for_timeout(400)
+  sel('Định nghĩa thuộc tính','QA Quote Fixed Pack');sel('Giá trị','Bộ 4 QA Quote');s.click('Lưu thuộc tính')
+  s.click('Bắt đầu cấu hình phiên bản');s.click('Thêm nhóm');sel('Định nghĩa nhóm','QA Quote Finish');sel('Vai trò','Hoàn thiện');s.p.get_by_label('Red QA Quote',exact=True).check();s.click('Lưu nhóm');s.click('Xem trước tổ hợp');s.dump('pack-preview')
+  sel('Tổ hợp mới','Red QA Quote');s.p.get_by_label('SKU',exact=True).fill('qa-r9-quote-red');s.click('Tạo một phiên bản');s.click('Chỉnh sửa phiên bản');s.p.get_by_label('Giá bán (₫)',exact=True).fill('120000');s.p.get_by_label('Tồn kho từ dịch vụ thương mại',exact=True).fill('8');s.p.get_by_label('Hoạt động',exact=True).check();s.p.get_by_label('Phiên bản mặc định',exact=True).check();s.click('Lưu phiên bản');s.click('Đăng bán');s.confirm();s.reload();s.dump('pack-published')
+  a.goto('/products/qa-quote-pack');wait(a,'QA Quote Pack Product');a.dump('pack-public-pdp');ck('R9 published pack actual PDP','Bộ 4 QA Quote' in a.body())
+ def buyer_probe(stage):
+  q=App(b);q.goto('/products/qa-quote-pack');wait(q,'QA Quote Pack Product');q.p.locator('input[type=number]').first.fill('8');q.click('Thêm vào giỏ');q.goto('/cart');q.p.wait_for_timeout(1800);q.dump('pack-stock-public-'+stage)
+  ck('G04 independent public selection full offered 8 packs '+stage,'8' in q.body() and 'Bộ 4 QA Quote' in q.body() and 'không đủ' not in q.body().lower() and 'không còn' not in q.body().lower() and q.btn('Tiếp tục đặt hàng').is_enabled())
+ def project(path,stamp):
+  j=a.p.evaluate("async path=>{const r=await fetch('/api/v1/'+path,{credentials:'include'});return [r.status,await r.json()]}",path);print('QUOTE_API_'+stamp,json.dumps(j,ensure_ascii=False),flush=True);return j
+ def staff_project(stamp):
+  paths=[x[2] for x in s.net if x[0]=='GET' and re.fullmatch(r'admin/business/requests/[^/?]+',x[2])];
+  if paths:
+   j=s.p.evaluate("async path=>{const r=await fetch('/api/v1/'+path,{credentials:'include'});return [r.status,await r.json()]}",paths[-1]);print('STAFF_QUOTE_'+stamp,json.dumps(j,ensure_ascii=False),flush=True)
+ def draft_issue(ver,qty):
+  opts=s.p.get_by_label('Phiên bản đang bán').locator('option').all_text_contents();opt=next(x for x in opts if 'QA Quote Pack Product' in x);s.p.get_by_label('Phiên bản đang bán').select_option(label=opt);s.fill('Tóm tắt đề xuất','QA Pack v'+str(ver));s.fill('Số lượng',str(qty));s.click('Thêm vào đề xuất');s.dump('pack-proposal-line-v'+str(ver));s.click('Lưu đề xuất nháp');staff_project('proposal_draft_v'+str(ver));s.click('Chia sẻ đề xuất');s.confirm();idx=next((i for i,x in enumerate(s.p.get_by_label('Phiên bản đề xuất').locator('option').all_text_contents()) if 'QA Pack v'+str(ver) in x),1);s.p.get_by_label('Phiên bản đề xuất').select_option(index=idx);s.fill('Hiệu lực đến','2027-12-20T10:30');s.click('Lưu báo giá nháp');staff_project('quote_draft_v'+str(ver));s.click('Phát hành báo giá');s.confirm();staff_project('quote_issued_v'+str(ver))
+ def quote():
+  a.goto('/account/membership');a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA R9 Pack Studio');a.click('Tạo doanh nghiệp')
+  a.goto('/business/new?type=planning')
+  for k,v in [('Nhu cầu chính','QA Pack quote'),('Yêu cầu chi tiết','Synthetic pack quote selection'),('Không gian / mục đích sử dụng','QA lounge'),('Số lượng / quy mô','2'),('Ngân sách dự kiến','500000'),('Liên hệ ưu tiên','In-app only')]:a.fill(k,v)
+  a.click('Gửi yêu cầu');wait(a,'Đã tiếp nhận yêu cầu');s.goto('/admin/business');s.p.get_by_role('link',name='Mở yêu cầu',exact=True).first.click();s.p.wait_for_timeout(700);s.dump('pack-quote-picker')
+  opts=s.p.get_by_label('Phiên bản đang bán').locator('option').all_text_contents();print('PACK_PICKER_OPTIONS',opts,flush=True)
+  opts_match=[x for x in opts if 'QA Quote Pack Product' in x];ck('R9 quote picker includes published typed pack product',bool(opts_match));assert opts_match
+  draft_issue(1,1)
+  a.goto('/business');links=[e for e in a.p.get_by_role('link').all() if '#/business/request/' in (e.get_attribute('href') or '')];links[0].click();wait(a,'Chấp nhận báo giá');a.dump('pack-quote-v1-issued');quote_url=a.p.url
+  detailpaths=[x[2] for x in a.net if x[0]=='GET' and re.fullmatch(r'business/requests/[^/?]+',x[2])];path=detailpaths[-1];v1=project(path,'V1_ISSUED')
+  a.click('Yêu cầu điều chỉnh');a.fill('Nội dung cần điều chỉnh','QA revise from one to two packs');a.click('Gửi yêu cầu điều chỉnh');wait(a,'Đã yêu cầu điều chỉnh');ck('G05 obsolete no accept',a.btn('Chấp nhận báo giá').count()==0 and 'Đã thay thế' in a.body())
+  s.reload();draft_issue(2,2);a.reload();wait(a,'Chấp nhận báo giá');a.dump('pack-quote-v2-issued');j=project(path,'V2_ISSUED');ck('G05 fixed pack v1 unchanged and v2 qty2', 'Phiên bản 1' in a.body() and 'Phiên bản 2' in a.body() and '× 2' in a.body() and 'Bộ 4 QA Quote' in a.body())
+  with a.p.expect_response(lambda r:r.request.method=='POST' and 'business/requests/' in r.url and r.url.endswith('/accept')) as accept:
+   a.click('Chấp nhận báo giá');a.confirm()
+  print('OBSERVED_ACCEPT_API',accept.value.status, json.dumps(accept.value.json(),ensure_ascii=False),flush=True)
+  a.dump('pack-quote-accepted');j=a.p.evaluate("async path=>{const r=await fetch('/api/v1/'+path,{credentials:'include'});return [r.status,await r.json()]}",path);print('OBSERVED_QUOTE_API_ACCEPTED',json.dumps(j,ensure_ascii=False),flush=True);ck('R9 accepted quote captures explicit pack','Bộ 4 QA Quote' in a.body() and '× 2' in a.body())
+  buyer_probe('accepted')
+  a.click('Tiếp tục mua từ báo giá');wait(a,'Từ báo giá');a.dump('pack-quote-cart');ck('R9 quote handoff exact pack quantity','Bộ 4 QA Quote' in a.body() and '2' in a.body() and 'QA R9 Pack Studio' in a.body())
+  # modify stock/price via actual typed variant editor; original quote historical read must not change
+  if mode=='price':
+   s.goto('/admin/products/qa-quote-pack');s.click('Chỉnh sửa phiên bản');s.p.get_by_label('Giá bán (₫)',exact=True).fill('150000');s.click('Lưu phiên bản');s.reload();s.dump('pack-current-price')
+  if mode=='composition':
+   s.goto('/admin/references');visible(s,'Quy cách bán');visible(s,'Bộ 4 QA Quote');s.dump('pack-master-edit-original');s.fill('Tên hiển thị','Bộ 6 QA Quote');s.fill('Số lượng mỗi đơn vị','6');visible(s,'Lưu thay đổi');s.dump('pack-master-edit-result');s.goto('/admin/references');visible(s,'Quy cách bán');s.dump('pack-master-updated-list')
+   public=App(b);public.goto('/products/qa-quote-pack');wait(public,'QA Quote Pack Product');public.dump('pack-public-after-master');ck('current master change propagated to public PDP','Bộ 6 QA Quote' in public.body());
+  a.p.goto(quote_url);wait(a,'Tiếp tục mua từ báo giá');a.dump('pack-accepted-after-price');project(path,'AFTER_CATALOG_CHANGE');ck('R9 accepted quote original price and Pack immutable','240.000' in a.body() and 'Bộ 4 QA Quote' in a.body())
+  a.goto('/cart');a.p.wait_for_timeout(1000);a.dump('pack-cart-current-price');current_total='300.000' if mode=='price' else '240.000';current_pack='Bộ 6 QA Quote' if mode=='composition' else 'Bộ 4 QA Quote';ck('R9 cart current pack price',current_total in a.body() and current_pack in a.body())
+  a.click('Tiếp tục đặt hàng');a.dump('pack-checkout-fields')
+  for el in a.p.locator('input:visible,textarea:visible').all():
+   t=str(el.evaluate("x=>[x.type,x.labels?.[0]?.innerText]")).lower()
+   if 'họ tên' in t or 'người nhận' in t:el.fill('QA Pack Buyer')
+   elif 'điện thoại' in t:el.fill('0901234567')
+   elif 'địa chỉ' in t:el.fill('17 QA Avenue')
+   elif el.get_attribute('type')=='email':el.fill(os.environ['QA_CUSTOMER_EMAIL'])
+  for lab in ['Khu vực nhận hàng','Hình thức nhận hàng','Lịch giao nhận','Khung giờ giao nhận','Ngày giao hàng']:
+   f=a.p.get_by_label(re.compile('^'+lab))
+   if f.count():f.first.select_option(index=1);a.p.wait_for_timeout(700)
+  for i in range(a.p.locator('select:visible').count()):
+   x=a.p.locator('select:visible').nth(i)
+   if not x.input_value():x.select_option(index=1);a.p.wait_for_timeout(600)
+  a.dump('pack-checkout-filled');a.click('Tiếp tục thanh toán');a.dump('pack-payment-ui')
+  for el in a.p.locator('input[type=radio]').all():
+   if any(v in str(el.evaluate("x=>[x.value,x.labels?.[0]?.innerText]")).lower() for v in ['cod','khi nhận']):el.check()
+  for el in a.p.locator('input[type=checkbox]:visible').all():el.check()
+  a.click('Kiểm tra đơn hàng');a.dump('pack-checkout-current-price')
+  if mode!='unchanged':
+   ck('R9 changed quote explicit consent before placement',not a.btn('Xác nhận đặt hàng').is_enabled());acks=a.p.locator('input[type=checkbox]:visible');print('ACK_LABELS',acks.evaluate_all("es=>es.map(x=>x.labels?.[0]?.innerText)"),flush=True)
+   for el in acks.all():el.check()
+  else:ck('R9 unchanged Pack no changed quote acknowledgment needed',a.btn('Xác nhận đặt hàng').is_enabled())
+  a.click('Xác nhận đặt hàng');wait(a,'Xem chi tiết đơn hàng');a.p.get_by_role('link',name='Xem chi tiết đơn hàng',exact=True).click();wait(a,'CHI TIẾT ĐƠN HÀNG');a.dump('pack-placed-order');paths=[x[2] for x in a.net if x[0]=='GET' and re.fullmatch(r'orders/[^/?]+',x[2])]
+  if paths:
+   j=a.p.evaluate("async path=>{const r=await fetch('/api/v1/'+path,{credentials:'include'});return [r.status,await r.json()]}",paths[-1]);print('OBSERVED_OWN_ORDER_API',json.dumps(j,ensure_ascii=False),flush=True)
+  ck('R9 placed order exact pack quote variant qty',current_pack in a.body() and 'qa-r9-quote-red'.lower() in a.body().lower() and 'QA R9 Pack Studio' in a.body() and 'Báo giá nguồn' in a.body() and current_total in a.body() and current_pack in a.body())
+ try:fixture();buyer_probe('before-quote');quote()
+ except Exception as e:print('HARNESS pack fixture or workflow',str(e)[:500],flush=True);results.append([w,'pack quote workflow','INCOMPLETE',str(e)[:300]])
+ (D/('packapi-'+str(w)+'-'+mode+'.json')).write_text(json.dumps(results,ensure_ascii=False,indent=2))
