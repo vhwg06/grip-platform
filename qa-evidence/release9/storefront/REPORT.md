@@ -12,7 +12,7 @@ Recreated typed draft using normal form and staff UI: grip-handle-a, model-owned
 - PUBLIC-003 PASS real PDP exact explicit selection Red/200 and active media/price.
 - PUBLIC-004 PASS exact Red/M; missing, partial, unexpected, inactive and non-sale-ready combinations variant null.
 - PUBLIC-005 PASS 20cm equivalent 200mm resolves same SKU.
-- PUBLIC-006 PASS compatible ordered public options East, excludes inactive and incompatible values (Red→200 only, 200→Red only; alternative valid option order retained).
+- PUBLIC-006 PASS compatible ordered public options; excludes inactive and incompatible values (Red→200 only, 200→Red only; alternative valid option order retained).
 - PUBLIC-007 PASS variant primary over model media; no-primary variant falls back to model.
 - PUBLIC-008 PASS actual second category and fixed HTTP limit1 exact category.
 One raw harness interruption at last new Draft creation due R9 form lacking former optional Giá cơ sở control; adjusted to observed new field set, completed actual lifecycle/001/002 assertions. No defect. Durable exact model-and-bdd-cases.json, real draft-preview/public-detail/red-m-public projections.
