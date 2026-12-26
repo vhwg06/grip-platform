@@ -226,7 +226,7 @@ async fn gallery_set(State(a):State<App>,Path(pid):Path<String>,Json(v):Json<Gal
  for (i,g) in v.media.iter().enumerate(){sqlx::query("INSERT INTO catalog_product_media VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(product_id,media_id) DO UPDATE SET path=excluded.path,alt=excluded.alt,position=excluded.position,primary_image=excluded.primary_image").bind(&pid).bind(&g.id).bind(&g.path).bind(&g.alt).bind(i as i32).bind(g.primary_image).execute(&mut *tx).await?;}
  let primary=v.media.iter().find(|g|g.primary_image).map(|g|&g.path);
  sqlx::query("UPDATE products SET image=$2 WHERE id=$1").bind(&pid).bind(primary).execute(&mut *tx).await?;
- let r=media_bump(&mut tx,&pid).await?;tx.commit().await?;crate::common::increment_catalog(&a).await;Ok(Json(json!({"revision":r,"media":v.media})))
+ let previous_schema_revision=rev(&mut tx,&pid).await?;let r=media_bump(&mut tx,&pid).await?;let schema_revision=rev(&mut tx,&pid).await?;tx.commit().await?;crate::common::increment_catalog(&a).await;Ok(Json(json!({"revision":r,"media":v.media,"previous_schema_revision":previous_schema_revision,"schema_revision":schema_revision})))
 }
 async fn variant_gallery_get(State(a):State<App>,Path((pid,vid)):Path<(String,String)>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;model_lock(&mut tx,&pid).await?;let rows=sqlx::query_scalar::<_,Value>("SELECT jsonb_build_object('media_id',media_id,'primary_image',primary_image) FROM catalog_variant_media WHERE product_id=$1 AND variant_id=$2 ORDER BY position").bind(&pid).bind(vid).fetch_all(&mut *tx).await?;let r=media_rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"images":rows})))
@@ -239,7 +239,7 @@ async fn variant_gallery_set(State(a):State<App>,Path((pid,vid)):Path<(String,St
  for x in &v.images{let owned:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_product_media WHERE product_id=$1 AND media_id=$2)").bind(&pid).bind(&x.media_id).fetch_one(&mut *tx).await?;if !owned{return Err(bad("INVALID_VARIANT_MEDIA_ASSIGNMENT"))}}
  sqlx::query("DELETE FROM catalog_variant_media WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).execute(&mut *tx).await?;
  for (n,x) in v.images.iter().enumerate(){sqlx::query("INSERT INTO catalog_variant_media VALUES($1,$2,$3,$4,$5)").bind(&pid).bind(&vid).bind(&x.media_id).bind(n as i32).bind(x.primary_image).execute(&mut *tx).await?;}
- let r=media_bump(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"images":v.images})))
+ let previous_schema_revision=rev(&mut tx,&pid).await?;let r=media_bump(&mut tx,&pid).await?;let schema_revision=rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"images":v.images,"previous_schema_revision":previous_schema_revision,"schema_revision":schema_revision})))
 }
 
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct MerchIn{revision:i64,status:Option<String>}

@@ -1,14 +1,14 @@
 <script lang="ts">
  import {untrack} from 'svelte';import {Button} from '../../lib/foundation';import {staff} from './request';
- type Media={id:string;path:string;alt:string;primary_image:boolean};type Assignment={media_id:string;primary_image:boolean};type Gallery={revision:number;media:Media[]};type VariantGallery={revision:number;images:Assignment[]};
- let {id,variantId='',disabled=false,onChange}:{id:string;variantId?:string;disabled?:boolean;onChange:()=>void}=$props();
+ type Media={id:string;path:string;alt:string;primary_image:boolean};type Assignment={media_id:string;primary_image:boolean};type Mutation={previous_schema_revision?:number;schema_revision?:number};type Gallery={revision:number;media:Media[]}&Mutation;type VariantGallery={revision:number;images:Assignment[]}&Mutation;
+ let {id,variantId='',disabled=false,onChange}:{id:string;variantId?:string;disabled?:boolean;onChange:(result:Gallery|VariantGallery)=>void}=$props();
  let gallery=$state<Gallery>({revision:0,media:[]}),variant=$state<VariantGallery>({revision:0,images:[]}),busy=$state(false),error=$state(''),notice=$state(''),loaded=$state(false),seq=0;
  const prefix=(key:string)=>'products/'+encodeURIComponent(key)+'/';
  async function load(k:string,v:string){const n=++seq;loaded=false;try{const g=await staff<Gallery>(prefix(k)+'gallery');const selected=v?await staff<VariantGallery>(prefix(k)+'typed-variants/'+encodeURIComponent(v)+'/gallery'):null;if(n===seq){gallery=g;if(selected)variant=selected;loaded=true;}}catch(e){if(n===seq)error=(e as Error).message;}}
  $effect(()=>{const k=id,v=variantId;untrack(()=>{void load(k,v);});});
  function move<T>(a:T[],i:number,delta:number):T[]{const n=i+delta;if(n<0||n>=a.length)return a;const b=[...a];[b[i],b[n]]=[b[n],b[i]];return b;}
  function toggle(mid:string,on:boolean){if(on){if(!variant.images.some(x=>x.media_id===mid))variant.images=[...variant.images,{media_id:mid,primary_image:false}];}else variant.images=variant.images.filter(x=>x.media_id!==mid);}
- async function save(){if(busy)return;busy=true;error='';try{if(variantId)variant=await staff<VariantGallery>(prefix(id)+'typed-variants/'+encodeURIComponent(variantId)+'/gallery','PUT',$state.snapshot(variant));else gallery=await staff<Gallery>(prefix(id)+'gallery','PUT',$state.snapshot(gallery));notice='Đã lưu ảnh.';onChange();}catch(e){error=(e as Error).message;}finally{busy=false;}}
+ async function save(){if(busy)return;busy=true;error='';try{if(variantId)variant=await staff<VariantGallery>(prefix(id)+'typed-variants/'+encodeURIComponent(variantId)+'/gallery','PUT',{revision:variant.revision,images:$state.snapshot(variant.images)});else gallery=await staff<Gallery>(prefix(id)+'gallery','PUT',{revision:gallery.revision,media:$state.snapshot(gallery.media)});notice='Đã lưu ảnh.';onChange(variantId?variant:gallery);}catch(e){error=(e as Error).message;}finally{busy=false;}}
 </script>
 <section class="panel"><h3>{variantId?'Ảnh phiên bản':'Thư viện ảnh sản phẩm'}</h3>{#if error}<p role="alert" class="error-msg">{error} <button class="textlink" onclick={()=>load(id,variantId)}>Tải lại</button></p>{/if}{#if notice}<p role="status">{notice}</p>{/if}
 {#if loaded}{#if variantId}<p class="muted">Chọn ảnh từ thư viện sản phẩm. Nếu không có ảnh riêng, giao diện dùng ảnh sản phẩm.</p>{#each gallery.media as m}<label class="check"><input type="checkbox" checked={variant.images.some(x=>x.media_id===m.id)} disabled={disabled} onchange={e=>toggle(m.id,e.currentTarget.checked)}/> {m.alt||m.path}</label>{/each}
