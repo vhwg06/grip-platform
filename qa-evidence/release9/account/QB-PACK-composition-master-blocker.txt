@@ -1,0 +1,272 @@
+CASE [1440, 'R9 published pack actual PDP', 'PASS', '']
+CASE [1440, 'G04 independent public selection full offered 8 packs before-quote', 'PASS', '']
+CASE [1440, 'R9 quote picker includes published typed pack product', 'PASS', '']
+CASE [1440, 'G05 obsolete no accept', 'PASS', '']
+CASE [1440, 'G05 fixed pack v1 unchanged and v2 qty2', 'PASS', '']
+CASE [1440, 'R9 accepted quote captures explicit pack', 'PASS', '']
+CASE [1440, 'G04 independent public selection full offered 8 packs accepted', 'PASS', '']
+CASE [1440, 'R9 quote handoff exact pack quantity', 'PASS', '']
+CASE [1440, 'current master change propagated to public PDP', 'FAIL', '']
+CASE [1440, 'R9 accepted quote original price and Pack immutable', 'PASS', '']
+CASE [1440, 'R9 cart current pack price', 'FAIL', '']
+HARNESS pack fixture or workflow Locator.click: Timeout 12000ms exceeded.
+pack-master-edit-result http://127.0.0.1:5193/#/admin/references/[synthetic-id] Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Danh mục & thuộc tính
+Bộ 6 QA Quote
+
+Quản lý dữ liệu dùng chung cho danh mục sản phẩm.
+
+Đã lưu Bộ 6 QA Quote.
+
+Loại bản ghi
+Danh mục
+Định nghĩa thuộc tính
+Giá trị lựa chọn
+Vật liệu
+Hoàn thiện
+Quy cách bán
+Mã ổn định
+Tên hiển thị
+Vị trí
+Đơn vị bán
+Số lượng mỗi đơn vị
+Đơn vị cơ sở
+Mô tả
+Đang dùng cho phép gán mới
+
+Ngừng dùng không xóa dữ liệu đã tham chiếu.
+
+Lưu thay đổi
+Quay lại
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['SELECT', 'select-one', 'Danh mục\nĐịnh nghĩa thuộc tính\nGiá trị lựa chọn\nVậ', 'Loại bản ghi\nDanh mục\nĐịnh nghĩa thuộc tính\nGiá trị lựa chọn'], ['INPUT', 'text', '', 'Mã ổn định'], ['INPUT', 'text', '', 'Tên hiển thị'], ['INPUT', 'number', '', 'Vị trí'], ['INPUT', 'text', '', 'Đơn vị bán'], ['INPUT', 'number', '', 'Số lượng mỗi đơn vị'], ['INPUT', 'text', '', 'Đơn vị cơ sở'], ['TEXTAREA', 'textarea', '', 'Mô tả'], ['INPUT', 'checkbox', '', 'Đang dùng cho phép gán mới'], ['BUTTON', 'submit', 'Lưu thay đổi', None]]
+pack-master-updated-list http://127.0.0.1:5193/#/admin/references Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Sản phẩm
+Danh mục & thuộc tính
+
+Quản lý dữ liệu dùng chung cho danh mục sản phẩm.
+
+Thêm bản ghi
+
+Đã lưu Bộ 6 QA Quote.
+
+Danh mục
+Định nghĩa thuộc tính
+Giá trị lựa chọn
+Vật liệu
+Hoàn thiện
+Quy cách bán
+Tìm trong danh mục
+Trạng thái
+Tất cả
+Đang dùng
+Ngừng dùng
+Bộ 6 QA Quote
+qa_r9_quote_pack4
+Đang dùng
+Chỉnh sửa
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'button', 'Danh mục', None], ['BUTTON', 'button', 'Định nghĩa thuộc tính', None], ['BUTTON', 'button', 'Giá trị lựa chọn', None], ['BUTTON', 'button', 'Vật liệu', None], ['BUTTON', 'button', 'Hoàn thiện', None], ['BUTTON', 'button', 'Quy cách bán', None], ['INPUT', 'search', '', 'Tìm trong danh mục'], ['SELECT', 'select-one', 'Tất cả\nĐang dùng\nNgừng dùng', 'Trạng thái\nTất cả\nĐang dùng\nNgừng dùng']]
+pack-public-after-master http://127.0.0.1:5193/#/products/qa-quote-pack Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Khám phá / Ghế băng / QA Quote Pack Product
+QA Quote Pack Product
+
+Synthetic pack quote fixture
+
+120.000₫
+
+QA Quote Finish
+Red QA Quote
+Lựa chọn hiện tại
+
+Red QA Quote
+
+Mã sản phẩm: qa-r9-quote-red
+Giao hàng và nhận tại điểm
+Khu vực 
+Chọn tỉnh thành
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Phí và lịch được xác nhận lại khi thanh toán.
+Số lượng
+−
++
+
+Số lượng là số bộ: 1 bộ × Bộ 4 QA Quote. Khả năng giao hàng được xác nhận khi thanh toán.
+
+Thêm vào giỏ
+Lưu sản phẩm
+Hỗ trợ sau mua và đổi trả
+Thông tin sản phẩm
+Chi tiết sản phẩm
+
+Synthetic pack quote fixture
+
+Đặc điểm sản phẩm
+Đánh giá của khách hàng
+
+Chưa có đánh giá được hiển thị.
+
+Xem tất cả đánh giá
+CONTROLS [['INPUT', 'radio', '', 'Red QA Quote'], ['SELECT', 'select-one', 'Chọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành ', 'Khu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành k'], ['BUTTON', 'submit', '−', None], ['INPUT', 'number', '', 'Số lượng'], ['BUTTON', 'submit', '+', None], ['BUTTON', 'button', 'Thêm vào giỏ', None], ['BUTTON', 'button', 'Lưu sản phẩm', None]]
+CASE [1440, 'current master change propagated to public PDP', 'FAIL', '']
+pack-accepted-after-price http://127.0.0.1:5193/#/business/request/[synthetic-id] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+2
+← Danh sách yêu cầu
+QA Pack quote
+Đã chấp nhận
+Doanh nghiệp
+QA R9 Pack Studio
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic pack quote selection
+Không gian / sản phẩm: QA lounge
+Quy mô: 2
+
+500000
+In-app only
+Phương án đã chia sẻ
+Phiên bản 2
+Đã chấp nhận
+
+QA Pack v2
+
+QA Quote Pack Product · Red QA Quote · 2 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+26/12/2026
+Phiên bản 1
+Đã thay thế
+
+QA Pack v1
+
+QA Quote Pack Product · Red QA Quote · 1 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+26/12/2026
+Lịch sử điều chỉnh
+
+QA revise from one to two packs
+
+Báo giá
+Đã chấp nhận
+QA Quote Pack Product · Red QA Quote · 2 bộ × Bộ 4 QA Quote (Mỗi bộ gồm 4 chiếc)
+240.000₫
+Tổng báo giá
+240.000₫
+Hiệu lực đến 10:30:00 20/12/2027. Quy cách, giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Tiếp tục mua từ báo giá
+CONTROLS [['BUTTON', 'button', 'Tiếp tục mua từ báo giá', None]]
+QUOTE_API_AFTER_CATALOG_CHANGE [200, {"consultations": [], "handoff": {"accepted_by": "[synthetic-id]", "business_id": "[synthetic-id]", "created_at": "2026-12-26T13:35:35.270809+00:00", "id": "[synthetic-id]", "order_id": null, "proposal_id": "[synthetic-id]", "quotation_id": "[synthetic-id]", "request_id": "[synthetic-id]"}, "proposals": [{"created_at": "2026-12-26T13:35:17.286049+00:00", "id": "[synthetic-id]", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-id]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "00a9efcaecab41ab96aa7f7077b75273"}], "request_id": "[synthetic-id]", "shared_at": "2026-12-26T13:35:18.882647+00:00", "status": "superseded", "summary": "QA Pack v1", "version": 1}, {"created_at": "2026-12-26T13:35:27.655322+00:00", "id": "[synthetic-id]", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-id]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "00a9efcaecab41ab96aa7f7077b75273"}], "request_id": "[synthetic-id]", "shared_at": "2026-12-26T13:35:29.308763+00:00", "status": "accepted", "summary": "QA Pack v2", "version": 2}], "quotations": [{"business_id": "[synthetic-id]", "created_at": "2026-12-26T13:35:19.719198+00:00", "id": "[synthetic-id]", "issued_at": "2026-12-26T13:35:21.47817+00:00", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-id]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 1, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "00a9efcaecab41ab96aa7f7077b75273"}], "proposal_id": "[synthetic-id]", "request_id": "[synthetic-id]", "status": "superseded", "total_vnd": 120000, "valid_until": "2027-12-20T03:30:00+00:00"}, {"business_id": "[synthetic-id]", "created_at": "2026-12-26T13:35:30.345195+00:00", "id": "[synthetic-id]", "issued_at": "2026-12-26T13:35:31.989402+00:00", "lines": [{"label": "Red QA Quote", "name": "QA Quote Pack Product", "pack": "Bộ 4 QA Quote", "pack_details": {"base_unit": "chiếc", "name": "Bộ 4 QA Quote", "quantity": 4, "reference_id": "[synthetic-id]", "selling_unit": "bộ"}, "product_id": "qa-quote-pack", "quantity": 2, "quoted_unit_price_vnd": 120000, "sku": "qa-r9-quote-red", "variant_id": "00a9efcaecab41ab96aa7f7077b75273"}], "proposal_id": "[synthetic-id]", "request_id": "[synthetic-id]", "status": "accepted", "total_vnd": 240000, "valid_until": "2027-12-20T03:30:00+00:00"}], "request": {"budget_note": "500000", "business_id": "[synthetic-id]", "created_at": "2026-12-26T13:35:13.432767+00:00", "id": "[synthetic-id]", "owner_id": "[synthetic-id]", "preferred_contact": "In-app only", "request_type": "planning_help", "requirements": "Synthetic pack quote selection\nKhông gian / sản phẩm: QA lounge\nQuy mô: 2", "status": "accepted", "summary": "QA Pack quote", "updated_at": "2026-12-26T13:35:35.270809+00:00"}, "revisions": [{"created_at": "2026-12-26T13:35:24.386592+00:00", "id": "[synthetic-id]", "note": "QA revise from one to two packs", "proposal_id": "[synthetic-id]", "request_id": "[synthetic-id]"}]}]
+CASE [1440, 'R9 accepted quote original price and Pack immutable', 'PASS', '']
+pack-payment-ui http://127.0.0.1:5193/#/checkout Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+2
+Xem đơn
+Người mua & giao hàng
+Thanh toán
+Kiểm tra & đặt
+Mua cho: QA R9 Pack Studio· Từ báo giá: [synthetic-id]
+Quay về báo giá doanh nghiệp
+Thông tin người mua & giao hàng
+
+Điền thông tin liên hệ và địa chỉ giao hàng.
+
+Tóm tắt đơn hàng
+2 bộ
+QA Quote Pack Product
+Red QA Quote
+2 bộ × Bộ 4 QA Quote
+1 bộ gồm 4 chiếc
+240.000 ₫
+Tạm tính
+240.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+240.000 ₫
+Thông tin người mua
+Họ tên
+Email (không bắt buộc)
+Số điện thoại
+Giao/nhận hàng
+
+Mua cho: QA R9 Pack Studio
+Từ báo giá: [synthetic-id]
+
+Khu vực nhận hàng
+Chọn khu vực
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Hình thức nhận hàng
+Chọn dịch vụ
+Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫
+Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫
+Lịch khả dụng
+Chọn ngày
+2026-12-28
+2026-12-29
+2026-12-30
+2026-12-31
+2027-01-01
+2027-01-02
+2027-01-03
+2027-01-04
+Người nhận (nếu khác người mua)
+Địa chỉ giao hàng
+Ghi chú (không bắt buộc)
+Tiếp tục thanh toán
+
+Quy cách bán không nhất quán. Vui lòng kiểm tra lại cấu hình sản phẩm.
+CONTROLS [['INPUT', 'text', '', 'Họ tên'], ['INPUT', 'email', '', 'Email (không bắt buộc)'], ['INPUT', 'tel', '', 'Số điện thoại'], ['SELECT', 'select-one', 'Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khá', 'Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh t'], ['SELECT', 'select-one', 'Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 8', 'Hình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Ch'], ['SELECT', 'select-one', 'Chọn ngày\n2026-12-28\n2026-12-29\n2026-12-30\n2026-12', 'Lịch khả dụng\nChọn ngày\n2026-12-28\n2026-12-29\n2026-12-30\n202'], ['INPUT', 'text', '', 'Người nhận (nếu khác người mua)'], ['INPUT', 'text', '', 'Địa chỉ giao hàng'], ['TEXTAREA', 'textarea', '', 'Ghi chú (không bắt buộc)'], ['BUTTON', 'submit', 'Tiếp tục thanh toán', None]]
