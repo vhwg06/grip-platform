@@ -1,0 +1,1481 @@
+{
+  "pack_id": "c24fab25-290e-4919-9873-2116507cb89d",
+  "before": {
+    "fixed": {
+      "id": "qa-r10-fixed",
+      "variant": {
+        "active": true,
+        "canonical": "qa-r10-fixed-size=e:qa-r10-fixed-m",
+        "label": "QA M",
+        "pack": "QA Pack Original",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "QA Pack Original",
+          "quantity": 2,
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "selling_unit": "box"
+        },
+        "price_vnd": 125000,
+        "selection": {
+          "3a1f81d3-62ea-4e33-a3c8-a52470f64176": "9e307c5c-3124-4f6e-aa92-a1fa0accb263"
+        },
+        "sku": "gr-b004e63c281c4a268f8451dc9eda6760",
+        "stock": 3,
+        "variant_id": "b004e63c281c4a268f8451dc9eda6760"
+      },
+      "fixed": [
+        {
+          "active": true,
+          "definition_id": "a3b78ea3-076f-4dd8-9cc9-508de9d8d220",
+          "label": "QA fixed Pack",
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "reference_name": "QA Pack Original",
+          "value": "c24fab25-290e-4919-9873-2116507cb89d"
+        }
+      ],
+      "dimensions": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r10-fixed-size",
+            "definition_id": "3a1f81d3-62ea-4e33-a3c8-a52470f64176",
+            "kind": "enum",
+            "label": "QA Size qa-r10-fixed",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r10-fixed-m",
+                "label": "QA M",
+                "value": "9e307c5c-3124-4f6e-aa92-a1fa0accb263"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r10-fixed-l",
+                "label": "QA L",
+                "value": "703b468f-7f68-4b7d-8190-d2c4a423281d"
+              }
+            ]
+          }
+        ],
+        "revision": 5
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/catalog/products/qa-r10-fixed",
+          "request_body": null,
+          "status": 200,
+          "response": {
+            "fixed_values": [
+              {
+                "definition_id": "a3b78ea3-076f-4dd8-9cc9-508de9d8d220",
+                "label": "QA fixed Pack",
+                "reference_name": "QA Pack Original",
+                "value": "c24fab25-290e-4919-9873-2116507cb89d"
+              }
+            ],
+            "typed_dimensions": [
+              {
+                "definition_id": "3a1f81d3-62ea-4e33-a3c8-a52470f64176",
+                "code": "qa-r10-fixed-size",
+                "label": "QA Size qa-r10-fixed",
+                "role": "size",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "9e307c5c-3124-4f6e-aa92-a1fa0accb263",
+                    "label": "QA M",
+                    "key": "e:qa-r10-fixed-m",
+                    "active": true
+                  },
+                  {
+                    "value": "703b468f-7f68-4b7d-8190-d2c4a423281d",
+                    "label": "QA L",
+                    "key": "e:qa-r10-fixed-l",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "variants": [
+              {
+                "id": "b004e63c281c4a268f8451dc9eda6760",
+                "sku": "gr-b004e63c281c4a268f8451dc9eda6760",
+                "label": "QA M",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA M",
+                "pack": "QA Pack Original",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Original",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "3a1f81d3-62ea-4e33-a3c8-a52470f64176": "9e307c5c-3124-4f6e-aa92-a1fa0accb263"
+                },
+                "technical": []
+              },
+              {
+                "id": "413e5961ee3d43b9be3c8dec518a4500",
+                "sku": "gr-413e5961ee3d43b9be3c8dec518a4500",
+                "label": "QA L",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA L",
+                "pack": "QA Pack Original",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Original",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "3a1f81d3-62ea-4e33-a3c8-a52470f64176": "703b468f-7f68-4b7d-8190-d2c4a423281d"
+                },
+                "technical": []
+              }
+            ]
+          }
+        }
+      ],
+      "ui": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA qa-r10-fixed\nQA qa-r10-fixed\n\n125.000₫\n\n2 lựa chọn\n\nQA Size qa-r10-fixed\nQA M\nQA L\nLựa chọn hiện tại\n\nQA M\n\nMã sản phẩm: gr-b004e63c281c4a268f8451dc9eda6760\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × QA Pack Original (2 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+    },
+    "dimension": {
+      "id": "qa-r10-dimension",
+      "variant": {
+        "active": true,
+        "canonical": "qa-r10-dimension-pack=r:c24fab25-290e-4919-9873-2116507cb89d|qa-r10-dimension-size=e:qa-r10-dimension-m",
+        "label": "QA M · QA Pack Original",
+        "pack": "QA Pack Original",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "QA Pack Original",
+          "quantity": 2,
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "selling_unit": "box"
+        },
+        "price_vnd": 125000,
+        "selection": {
+          "6e601070-3472-48dd-9cae-f3330d663c6d": "c24fab25-290e-4919-9873-2116507cb89d",
+          "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6": "684bfe47-4db1-4c71-93b2-5c4f81952cb5"
+        },
+        "sku": "gr-b5f3616d704b45b69c073669a6833298",
+        "stock": 3,
+        "variant_id": "b5f3616d704b45b69c073669a6833298"
+      },
+      "fixed": [],
+      "dimensions": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r10-dimension-size",
+            "definition_id": "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6",
+            "kind": "enum",
+            "label": "QA Size qa-r10-dimension",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r10-dimension-m",
+                "label": "QA M",
+                "value": "684bfe47-4db1-4c71-93b2-5c4f81952cb5"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r10-dimension-l",
+                "label": "QA L",
+                "value": "8b2dcb47-d3f6-4ad0-9140-ca48b10e52d3"
+              }
+            ]
+          },
+          {
+            "active": true,
+            "code": "qa-r10-dimension-pack",
+            "definition_id": "6e601070-3472-48dd-9cae-f3330d663c6d",
+            "kind": "master_reference",
+            "label": "QA Pack dimension",
+            "role": "pack",
+            "values": [
+              {
+                "active": true,
+                "key": "r:c24fab25-290e-4919-9873-2116507cb89d",
+                "label": "QA Pack Original",
+                "value": "c24fab25-290e-4919-9873-2116507cb89d"
+              }
+            ]
+          }
+        ],
+        "revision": 5
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/catalog/products/qa-r10-dimension",
+          "request_body": null,
+          "status": 200,
+          "response": {
+            "fixed_values": [],
+            "typed_dimensions": [
+              {
+                "definition_id": "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6",
+                "code": "qa-r10-dimension-size",
+                "label": "QA Size qa-r10-dimension",
+                "role": "size",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "684bfe47-4db1-4c71-93b2-5c4f81952cb5",
+                    "label": "QA M",
+                    "key": "e:qa-r10-dimension-m",
+                    "active": true
+                  },
+                  {
+                    "value": "8b2dcb47-d3f6-4ad0-9140-ca48b10e52d3",
+                    "label": "QA L",
+                    "key": "e:qa-r10-dimension-l",
+                    "active": true
+                  }
+                ]
+              },
+              {
+                "definition_id": "6e601070-3472-48dd-9cae-f3330d663c6d",
+                "code": "qa-r10-dimension-pack",
+                "label": "QA Pack dimension",
+                "role": "pack",
+                "active": true,
+                "kind": "master_reference",
+                "values": [
+                  {
+                    "value": "c24fab25-290e-4919-9873-2116507cb89d",
+                    "label": "QA Pack Original",
+                    "key": "r:c24fab25-290e-4919-9873-2116507cb89d",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "variants": [
+              {
+                "id": "b5f3616d704b45b69c073669a6833298",
+                "sku": "gr-b5f3616d704b45b69c073669a6833298",
+                "label": "QA M · QA Pack Original",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA M",
+                "pack": "QA Pack Original",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Original",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "6e601070-3472-48dd-9cae-f3330d663c6d": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6": "684bfe47-4db1-4c71-93b2-5c4f81952cb5"
+                },
+                "technical": []
+              },
+              {
+                "id": "df1f8ad51fae467d88d83b21606b4a03",
+                "sku": "gr-df1f8ad51fae467d88d83b21606b4a03",
+                "label": "QA L · QA Pack Original",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA L",
+                "pack": "QA Pack Original",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Original",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "6e601070-3472-48dd-9cae-f3330d663c6d": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6": "8b2dcb47-d3f6-4ad0-9140-ca48b10e52d3"
+                },
+                "technical": []
+              }
+            ]
+          }
+        }
+      ],
+      "ui": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA qa-r10-dimension\nQA qa-r10-dimension\n\n125.000₫\n\n2 lựa chọn\n\nQA Size qa-r10-dimension\nQA M\nQA L\nQA Pack dimension\nQA Pack Original\nLựa chọn hiện tại\n\nQA M · QA Pack Original\n\nMã sản phẩm: gr-b5f3616d704b45b69c073669a6833298\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × QA Pack Original (2 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+    },
+    "explicit": {
+      "id": "qa-r10-explicit",
+      "variant": {
+        "active": true,
+        "canonical": "qa-r10-explicit-size=e:qa-r10-explicit-m",
+        "label": "QA M",
+        "pack": "QA Pack Original",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "QA Pack Original",
+          "quantity": 2,
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "selling_unit": "box"
+        },
+        "price_vnd": 125000,
+        "selection": {
+          "26de5c3d-9c2a-4877-acaa-68c01b9e8400": "f53cbe00-9a16-468e-ac8e-78214bb291ad"
+        },
+        "sku": "gr-f393fa8394f14853a399c0f352d8fa6e",
+        "stock": 3,
+        "variant_id": "f393fa8394f14853a399c0f352d8fa6e"
+      },
+      "fixed": [],
+      "dimensions": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r10-explicit-size",
+            "definition_id": "26de5c3d-9c2a-4877-acaa-68c01b9e8400",
+            "kind": "enum",
+            "label": "QA Size qa-r10-explicit",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r10-explicit-m",
+                "label": "QA M",
+                "value": "f53cbe00-9a16-468e-ac8e-78214bb291ad"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r10-explicit-l",
+                "label": "QA L",
+                "value": "88421fd2-03f7-4943-afa0-58af29b23fd1"
+              }
+            ]
+          }
+        ],
+        "revision": 7
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/catalog/products/qa-r10-explicit",
+          "request_body": null,
+          "status": 200,
+          "response": {
+            "fixed_values": [],
+            "typed_dimensions": [
+              {
+                "definition_id": "26de5c3d-9c2a-4877-acaa-68c01b9e8400",
+                "code": "qa-r10-explicit-size",
+                "label": "QA Size qa-r10-explicit",
+                "role": "size",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "f53cbe00-9a16-468e-ac8e-78214bb291ad",
+                    "label": "QA M",
+                    "key": "e:qa-r10-explicit-m",
+                    "active": true
+                  },
+                  {
+                    "value": "88421fd2-03f7-4943-afa0-58af29b23fd1",
+                    "label": "QA L",
+                    "key": "e:qa-r10-explicit-l",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "variants": [
+              {
+                "id": "f393fa8394f14853a399c0f352d8fa6e",
+                "sku": "gr-f393fa8394f14853a399c0f352d8fa6e",
+                "label": "QA M",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA M",
+                "pack": "QA Pack Original",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Original",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "26de5c3d-9c2a-4877-acaa-68c01b9e8400": "f53cbe00-9a16-468e-ac8e-78214bb291ad"
+                },
+                "technical": []
+              },
+              {
+                "id": "62b0c034a2844b2c8493240a96e8df5f",
+                "sku": "gr-62b0c034a2844b2c8493240a96e8df5f",
+                "label": "QA L",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA L",
+                "pack": "QA Pack Original",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Original",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "26de5c3d-9c2a-4877-acaa-68c01b9e8400": "88421fd2-03f7-4943-afa0-58af29b23fd1"
+                },
+                "technical": []
+              }
+            ]
+          }
+        }
+      ],
+      "ui": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA qa-r10-explicit\nQA qa-r10-explicit\n\n125.000₫\n\n2 lựa chọn\n\nQA Size qa-r10-explicit\nQA M\nQA L\nLựa chọn hiện tại\n\nQA M\n\nMã sản phẩm: gr-f393fa8394f14853a399c0f352d8fa6e\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × QA Pack Original (2 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+    }
+  },
+  "after_rename": {
+    "fixed": {
+      "id": "qa-r10-fixed",
+      "variant": {
+        "active": true,
+        "canonical": "qa-r10-fixed-size=e:qa-r10-fixed-m",
+        "label": "QA M",
+        "pack": "QA Pack Renamed",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "QA Pack Renamed",
+          "quantity": 2,
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "selling_unit": "box"
+        },
+        "price_vnd": 125000,
+        "selection": {
+          "3a1f81d3-62ea-4e33-a3c8-a52470f64176": "9e307c5c-3124-4f6e-aa92-a1fa0accb263"
+        },
+        "sku": "gr-b004e63c281c4a268f8451dc9eda6760",
+        "stock": 3,
+        "variant_id": "b004e63c281c4a268f8451dc9eda6760"
+      },
+      "fixed": [
+        {
+          "active": true,
+          "definition_id": "a3b78ea3-076f-4dd8-9cc9-508de9d8d220",
+          "label": "QA fixed Pack",
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "reference_name": "QA Pack Renamed",
+          "value": "c24fab25-290e-4919-9873-2116507cb89d"
+        }
+      ],
+      "dimensions": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r10-fixed-size",
+            "definition_id": "3a1f81d3-62ea-4e33-a3c8-a52470f64176",
+            "kind": "enum",
+            "label": "QA Size qa-r10-fixed",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r10-fixed-m",
+                "label": "QA M",
+                "value": "9e307c5c-3124-4f6e-aa92-a1fa0accb263"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r10-fixed-l",
+                "label": "QA L",
+                "value": "703b468f-7f68-4b7d-8190-d2c4a423281d"
+              }
+            ]
+          }
+        ],
+        "revision": 6
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/catalog/products/qa-r10-fixed",
+          "request_body": null,
+          "status": 200,
+          "response": {
+            "fixed_values": [
+              {
+                "definition_id": "a3b78ea3-076f-4dd8-9cc9-508de9d8d220",
+                "label": "QA fixed Pack",
+                "reference_name": "QA Pack Renamed",
+                "value": "c24fab25-290e-4919-9873-2116507cb89d"
+              }
+            ],
+            "typed_dimensions": [
+              {
+                "definition_id": "3a1f81d3-62ea-4e33-a3c8-a52470f64176",
+                "code": "qa-r10-fixed-size",
+                "label": "QA Size qa-r10-fixed",
+                "role": "size",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "9e307c5c-3124-4f6e-aa92-a1fa0accb263",
+                    "label": "QA M",
+                    "key": "e:qa-r10-fixed-m",
+                    "active": true
+                  },
+                  {
+                    "value": "703b468f-7f68-4b7d-8190-d2c4a423281d",
+                    "label": "QA L",
+                    "key": "e:qa-r10-fixed-l",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "variants": [
+              {
+                "id": "b004e63c281c4a268f8451dc9eda6760",
+                "sku": "gr-b004e63c281c4a268f8451dc9eda6760",
+                "label": "QA M",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA M",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "3a1f81d3-62ea-4e33-a3c8-a52470f64176": "9e307c5c-3124-4f6e-aa92-a1fa0accb263"
+                },
+                "technical": []
+              },
+              {
+                "id": "413e5961ee3d43b9be3c8dec518a4500",
+                "sku": "gr-413e5961ee3d43b9be3c8dec518a4500",
+                "label": "QA L",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA L",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "3a1f81d3-62ea-4e33-a3c8-a52470f64176": "703b468f-7f68-4b7d-8190-d2c4a423281d"
+                },
+                "technical": []
+              }
+            ]
+          }
+        }
+      ],
+      "ui": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA qa-r10-fixed\nQA qa-r10-fixed\n\n125.000₫\n\n2 lựa chọn\n\nQA Size qa-r10-fixed\nQA M\nQA L\nLựa chọn hiện tại\n\nQA M\n\nMã sản phẩm: gr-b004e63c281c4a268f8451dc9eda6760\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × QA Pack Renamed (2 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+    },
+    "dimension": {
+      "id": "qa-r10-dimension",
+      "variant": {
+        "active": true,
+        "canonical": "qa-r10-dimension-pack=r:c24fab25-290e-4919-9873-2116507cb89d|qa-r10-dimension-size=e:qa-r10-dimension-m",
+        "label": "QA M · QA Pack Renamed",
+        "pack": "QA Pack Renamed",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "QA Pack Renamed",
+          "quantity": 2,
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "selling_unit": "box"
+        },
+        "price_vnd": 125000,
+        "selection": {
+          "6e601070-3472-48dd-9cae-f3330d663c6d": "c24fab25-290e-4919-9873-2116507cb89d",
+          "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6": "684bfe47-4db1-4c71-93b2-5c4f81952cb5"
+        },
+        "sku": "gr-b5f3616d704b45b69c073669a6833298",
+        "stock": 3,
+        "variant_id": "b5f3616d704b45b69c073669a6833298"
+      },
+      "fixed": [],
+      "dimensions": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r10-dimension-size",
+            "definition_id": "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6",
+            "kind": "enum",
+            "label": "QA Size qa-r10-dimension",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r10-dimension-m",
+                "label": "QA M",
+                "value": "684bfe47-4db1-4c71-93b2-5c4f81952cb5"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r10-dimension-l",
+                "label": "QA L",
+                "value": "8b2dcb47-d3f6-4ad0-9140-ca48b10e52d3"
+              }
+            ]
+          },
+          {
+            "active": true,
+            "code": "qa-r10-dimension-pack",
+            "definition_id": "6e601070-3472-48dd-9cae-f3330d663c6d",
+            "kind": "master_reference",
+            "label": "QA Pack dimension",
+            "role": "pack",
+            "values": [
+              {
+                "active": true,
+                "key": "r:c24fab25-290e-4919-9873-2116507cb89d",
+                "label": "QA Pack Renamed",
+                "value": "c24fab25-290e-4919-9873-2116507cb89d"
+              }
+            ]
+          }
+        ],
+        "revision": 6
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/catalog/products/qa-r10-dimension",
+          "request_body": null,
+          "status": 200,
+          "response": {
+            "fixed_values": [],
+            "typed_dimensions": [
+              {
+                "definition_id": "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6",
+                "code": "qa-r10-dimension-size",
+                "label": "QA Size qa-r10-dimension",
+                "role": "size",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "684bfe47-4db1-4c71-93b2-5c4f81952cb5",
+                    "label": "QA M",
+                    "key": "e:qa-r10-dimension-m",
+                    "active": true
+                  },
+                  {
+                    "value": "8b2dcb47-d3f6-4ad0-9140-ca48b10e52d3",
+                    "label": "QA L",
+                    "key": "e:qa-r10-dimension-l",
+                    "active": true
+                  }
+                ]
+              },
+              {
+                "definition_id": "6e601070-3472-48dd-9cae-f3330d663c6d",
+                "code": "qa-r10-dimension-pack",
+                "label": "QA Pack dimension",
+                "role": "pack",
+                "active": true,
+                "kind": "master_reference",
+                "values": [
+                  {
+                    "value": "c24fab25-290e-4919-9873-2116507cb89d",
+                    "label": "QA Pack Renamed",
+                    "key": "r:c24fab25-290e-4919-9873-2116507cb89d",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "variants": [
+              {
+                "id": "b5f3616d704b45b69c073669a6833298",
+                "sku": "gr-b5f3616d704b45b69c073669a6833298",
+                "label": "QA M · QA Pack Renamed",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA M",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "6e601070-3472-48dd-9cae-f3330d663c6d": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6": "684bfe47-4db1-4c71-93b2-5c4f81952cb5"
+                },
+                "technical": []
+              },
+              {
+                "id": "df1f8ad51fae467d88d83b21606b4a03",
+                "sku": "gr-df1f8ad51fae467d88d83b21606b4a03",
+                "label": "QA L · QA Pack Renamed",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA L",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "6e601070-3472-48dd-9cae-f3330d663c6d": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6": "8b2dcb47-d3f6-4ad0-9140-ca48b10e52d3"
+                },
+                "technical": []
+              }
+            ]
+          }
+        }
+      ],
+      "ui": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA qa-r10-dimension\nQA qa-r10-dimension\n\n125.000₫\n\n2 lựa chọn\n\nQA Size qa-r10-dimension\nQA M\nQA L\nQA Pack dimension\nQA Pack Renamed\nLựa chọn hiện tại\n\nQA M · QA Pack Renamed\n\nMã sản phẩm: gr-b5f3616d704b45b69c073669a6833298\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × QA Pack Renamed (2 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+    },
+    "explicit": {
+      "id": "qa-r10-explicit",
+      "variant": {
+        "active": true,
+        "canonical": "qa-r10-explicit-size=e:qa-r10-explicit-m",
+        "label": "QA M",
+        "pack": "QA Pack Renamed",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "QA Pack Renamed",
+          "quantity": 2,
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "selling_unit": "box"
+        },
+        "price_vnd": 125000,
+        "selection": {
+          "26de5c3d-9c2a-4877-acaa-68c01b9e8400": "f53cbe00-9a16-468e-ac8e-78214bb291ad"
+        },
+        "sku": "gr-f393fa8394f14853a399c0f352d8fa6e",
+        "stock": 3,
+        "variant_id": "f393fa8394f14853a399c0f352d8fa6e"
+      },
+      "fixed": [],
+      "dimensions": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r10-explicit-size",
+            "definition_id": "26de5c3d-9c2a-4877-acaa-68c01b9e8400",
+            "kind": "enum",
+            "label": "QA Size qa-r10-explicit",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r10-explicit-m",
+                "label": "QA M",
+                "value": "f53cbe00-9a16-468e-ac8e-78214bb291ad"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r10-explicit-l",
+                "label": "QA L",
+                "value": "88421fd2-03f7-4943-afa0-58af29b23fd1"
+              }
+            ]
+          }
+        ],
+        "revision": 8
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/catalog/products/qa-r10-explicit",
+          "request_body": null,
+          "status": 200,
+          "response": {
+            "fixed_values": [],
+            "typed_dimensions": [
+              {
+                "definition_id": "26de5c3d-9c2a-4877-acaa-68c01b9e8400",
+                "code": "qa-r10-explicit-size",
+                "label": "QA Size qa-r10-explicit",
+                "role": "size",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "f53cbe00-9a16-468e-ac8e-78214bb291ad",
+                    "label": "QA M",
+                    "key": "e:qa-r10-explicit-m",
+                    "active": true
+                  },
+                  {
+                    "value": "88421fd2-03f7-4943-afa0-58af29b23fd1",
+                    "label": "QA L",
+                    "key": "e:qa-r10-explicit-l",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "variants": [
+              {
+                "id": "f393fa8394f14853a399c0f352d8fa6e",
+                "sku": "gr-f393fa8394f14853a399c0f352d8fa6e",
+                "label": "QA M",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA M",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "26de5c3d-9c2a-4877-acaa-68c01b9e8400": "f53cbe00-9a16-468e-ac8e-78214bb291ad"
+                },
+                "technical": []
+              },
+              {
+                "id": "62b0c034a2844b2c8493240a96e8df5f",
+                "sku": "gr-62b0c034a2844b2c8493240a96e8df5f",
+                "label": "QA L",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA L",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 2,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "26de5c3d-9c2a-4877-acaa-68c01b9e8400": "88421fd2-03f7-4943-afa0-58af29b23fd1"
+                },
+                "technical": []
+              }
+            ]
+          }
+        }
+      ],
+      "ui": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA qa-r10-explicit\nQA qa-r10-explicit\n\n125.000₫\n\n2 lựa chọn\n\nQA Size qa-r10-explicit\nQA M\nQA L\nLựa chọn hiện tại\n\nQA M\n\nMã sản phẩm: gr-f393fa8394f14853a399c0f352d8fa6e\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × QA Pack Renamed (2 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+    }
+  },
+  "after_quantity": {
+    "fixed": {
+      "id": "qa-r10-fixed",
+      "variant": {
+        "active": true,
+        "canonical": "qa-r10-fixed-size=e:qa-r10-fixed-m",
+        "label": "QA M",
+        "pack": "QA Pack Renamed",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "QA Pack Renamed",
+          "quantity": 5,
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "selling_unit": "box"
+        },
+        "price_vnd": 125000,
+        "selection": {
+          "3a1f81d3-62ea-4e33-a3c8-a52470f64176": "9e307c5c-3124-4f6e-aa92-a1fa0accb263"
+        },
+        "sku": "gr-b004e63c281c4a268f8451dc9eda6760",
+        "stock": 3,
+        "variant_id": "b004e63c281c4a268f8451dc9eda6760"
+      },
+      "fixed": [
+        {
+          "active": true,
+          "definition_id": "a3b78ea3-076f-4dd8-9cc9-508de9d8d220",
+          "label": "QA fixed Pack",
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "reference_name": "QA Pack Renamed",
+          "value": "c24fab25-290e-4919-9873-2116507cb89d"
+        }
+      ],
+      "dimensions": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r10-fixed-size",
+            "definition_id": "3a1f81d3-62ea-4e33-a3c8-a52470f64176",
+            "kind": "enum",
+            "label": "QA Size qa-r10-fixed",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r10-fixed-m",
+                "label": "QA M",
+                "value": "9e307c5c-3124-4f6e-aa92-a1fa0accb263"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r10-fixed-l",
+                "label": "QA L",
+                "value": "703b468f-7f68-4b7d-8190-d2c4a423281d"
+              }
+            ]
+          }
+        ],
+        "revision": 7
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/catalog/products/qa-r10-fixed",
+          "request_body": null,
+          "status": 200,
+          "response": {
+            "fixed_values": [
+              {
+                "definition_id": "a3b78ea3-076f-4dd8-9cc9-508de9d8d220",
+                "label": "QA fixed Pack",
+                "reference_name": "QA Pack Renamed",
+                "value": "c24fab25-290e-4919-9873-2116507cb89d"
+              }
+            ],
+            "typed_dimensions": [
+              {
+                "definition_id": "3a1f81d3-62ea-4e33-a3c8-a52470f64176",
+                "code": "qa-r10-fixed-size",
+                "label": "QA Size qa-r10-fixed",
+                "role": "size",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "9e307c5c-3124-4f6e-aa92-a1fa0accb263",
+                    "label": "QA M",
+                    "key": "e:qa-r10-fixed-m",
+                    "active": true
+                  },
+                  {
+                    "value": "703b468f-7f68-4b7d-8190-d2c4a423281d",
+                    "label": "QA L",
+                    "key": "e:qa-r10-fixed-l",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "variants": [
+              {
+                "id": "b004e63c281c4a268f8451dc9eda6760",
+                "sku": "gr-b004e63c281c4a268f8451dc9eda6760",
+                "label": "QA M",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA M",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 5,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "3a1f81d3-62ea-4e33-a3c8-a52470f64176": "9e307c5c-3124-4f6e-aa92-a1fa0accb263"
+                },
+                "technical": []
+              },
+              {
+                "id": "413e5961ee3d43b9be3c8dec518a4500",
+                "sku": "gr-413e5961ee3d43b9be3c8dec518a4500",
+                "label": "QA L",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA L",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 5,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "3a1f81d3-62ea-4e33-a3c8-a52470f64176": "703b468f-7f68-4b7d-8190-d2c4a423281d"
+                },
+                "technical": []
+              }
+            ]
+          }
+        }
+      ],
+      "ui": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA qa-r10-fixed\nQA qa-r10-fixed\n\n125.000₫\n\n2 lựa chọn\n\nQA Size qa-r10-fixed\nQA M\nQA L\nLựa chọn hiện tại\n\nQA M\n\nMã sản phẩm: gr-b004e63c281c4a268f8451dc9eda6760\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × QA Pack Renamed (5 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+    },
+    "dimension": {
+      "id": "qa-r10-dimension",
+      "variant": {
+        "active": true,
+        "canonical": "qa-r10-dimension-pack=r:c24fab25-290e-4919-9873-2116507cb89d|qa-r10-dimension-size=e:qa-r10-dimension-m",
+        "label": "QA M · QA Pack Renamed",
+        "pack": "QA Pack Renamed",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "QA Pack Renamed",
+          "quantity": 5,
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "selling_unit": "box"
+        },
+        "price_vnd": 125000,
+        "selection": {
+          "6e601070-3472-48dd-9cae-f3330d663c6d": "c24fab25-290e-4919-9873-2116507cb89d",
+          "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6": "684bfe47-4db1-4c71-93b2-5c4f81952cb5"
+        },
+        "sku": "gr-b5f3616d704b45b69c073669a6833298",
+        "stock": 3,
+        "variant_id": "b5f3616d704b45b69c073669a6833298"
+      },
+      "fixed": [],
+      "dimensions": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r10-dimension-size",
+            "definition_id": "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6",
+            "kind": "enum",
+            "label": "QA Size qa-r10-dimension",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r10-dimension-m",
+                "label": "QA M",
+                "value": "684bfe47-4db1-4c71-93b2-5c4f81952cb5"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r10-dimension-l",
+                "label": "QA L",
+                "value": "8b2dcb47-d3f6-4ad0-9140-ca48b10e52d3"
+              }
+            ]
+          },
+          {
+            "active": true,
+            "code": "qa-r10-dimension-pack",
+            "definition_id": "6e601070-3472-48dd-9cae-f3330d663c6d",
+            "kind": "master_reference",
+            "label": "QA Pack dimension",
+            "role": "pack",
+            "values": [
+              {
+                "active": true,
+                "key": "r:c24fab25-290e-4919-9873-2116507cb89d",
+                "label": "QA Pack Renamed",
+                "value": "c24fab25-290e-4919-9873-2116507cb89d"
+              }
+            ]
+          }
+        ],
+        "revision": 7
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/catalog/products/qa-r10-dimension",
+          "request_body": null,
+          "status": 200,
+          "response": {
+            "fixed_values": [],
+            "typed_dimensions": [
+              {
+                "definition_id": "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6",
+                "code": "qa-r10-dimension-size",
+                "label": "QA Size qa-r10-dimension",
+                "role": "size",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "684bfe47-4db1-4c71-93b2-5c4f81952cb5",
+                    "label": "QA M",
+                    "key": "e:qa-r10-dimension-m",
+                    "active": true
+                  },
+                  {
+                    "value": "8b2dcb47-d3f6-4ad0-9140-ca48b10e52d3",
+                    "label": "QA L",
+                    "key": "e:qa-r10-dimension-l",
+                    "active": true
+                  }
+                ]
+              },
+              {
+                "definition_id": "6e601070-3472-48dd-9cae-f3330d663c6d",
+                "code": "qa-r10-dimension-pack",
+                "label": "QA Pack dimension",
+                "role": "pack",
+                "active": true,
+                "kind": "master_reference",
+                "values": [
+                  {
+                    "value": "c24fab25-290e-4919-9873-2116507cb89d",
+                    "label": "QA Pack Renamed",
+                    "key": "r:c24fab25-290e-4919-9873-2116507cb89d",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "variants": [
+              {
+                "id": "b5f3616d704b45b69c073669a6833298",
+                "sku": "gr-b5f3616d704b45b69c073669a6833298",
+                "label": "QA M · QA Pack Renamed",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA M",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 5,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "6e601070-3472-48dd-9cae-f3330d663c6d": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6": "684bfe47-4db1-4c71-93b2-5c4f81952cb5"
+                },
+                "technical": []
+              },
+              {
+                "id": "df1f8ad51fae467d88d83b21606b4a03",
+                "sku": "gr-df1f8ad51fae467d88d83b21606b4a03",
+                "label": "QA L · QA Pack Renamed",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA L",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 5,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "6e601070-3472-48dd-9cae-f3330d663c6d": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "fbfc9e42-724f-45ea-bf49-10c2dff5d2a6": "8b2dcb47-d3f6-4ad0-9140-ca48b10e52d3"
+                },
+                "technical": []
+              }
+            ]
+          }
+        }
+      ],
+      "ui": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA qa-r10-dimension\nQA qa-r10-dimension\n\n125.000₫\n\n2 lựa chọn\n\nQA Size qa-r10-dimension\nQA M\nQA L\nQA Pack dimension\nQA Pack Renamed\nLựa chọn hiện tại\n\nQA M · QA Pack Renamed\n\nMã sản phẩm: gr-b5f3616d704b45b69c073669a6833298\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × QA Pack Renamed (5 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+    },
+    "explicit": {
+      "id": "qa-r10-explicit",
+      "variant": {
+        "active": true,
+        "canonical": "qa-r10-explicit-size=e:qa-r10-explicit-m",
+        "label": "QA M",
+        "pack": "QA Pack Renamed",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "QA Pack Renamed",
+          "quantity": 5,
+          "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+          "selling_unit": "box"
+        },
+        "price_vnd": 125000,
+        "selection": {
+          "26de5c3d-9c2a-4877-acaa-68c01b9e8400": "f53cbe00-9a16-468e-ac8e-78214bb291ad"
+        },
+        "sku": "gr-f393fa8394f14853a399c0f352d8fa6e",
+        "stock": 3,
+        "variant_id": "f393fa8394f14853a399c0f352d8fa6e"
+      },
+      "fixed": [],
+      "dimensions": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r10-explicit-size",
+            "definition_id": "26de5c3d-9c2a-4877-acaa-68c01b9e8400",
+            "kind": "enum",
+            "label": "QA Size qa-r10-explicit",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r10-explicit-m",
+                "label": "QA M",
+                "value": "f53cbe00-9a16-468e-ac8e-78214bb291ad"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r10-explicit-l",
+                "label": "QA L",
+                "value": "88421fd2-03f7-4943-afa0-58af29b23fd1"
+              }
+            ]
+          }
+        ],
+        "revision": 9
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/catalog/products/qa-r10-explicit",
+          "request_body": null,
+          "status": 200,
+          "response": {
+            "fixed_values": [],
+            "typed_dimensions": [
+              {
+                "definition_id": "26de5c3d-9c2a-4877-acaa-68c01b9e8400",
+                "code": "qa-r10-explicit-size",
+                "label": "QA Size qa-r10-explicit",
+                "role": "size",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "f53cbe00-9a16-468e-ac8e-78214bb291ad",
+                    "label": "QA M",
+                    "key": "e:qa-r10-explicit-m",
+                    "active": true
+                  },
+                  {
+                    "value": "88421fd2-03f7-4943-afa0-58af29b23fd1",
+                    "label": "QA L",
+                    "key": "e:qa-r10-explicit-l",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "variants": [
+              {
+                "id": "f393fa8394f14853a399c0f352d8fa6e",
+                "sku": "gr-f393fa8394f14853a399c0f352d8fa6e",
+                "label": "QA M",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA M",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 5,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "26de5c3d-9c2a-4877-acaa-68c01b9e8400": "f53cbe00-9a16-468e-ac8e-78214bb291ad"
+                },
+                "technical": []
+              },
+              {
+                "id": "62b0c034a2844b2c8493240a96e8df5f",
+                "sku": "gr-62b0c034a2844b2c8493240a96e8df5f",
+                "label": "QA L",
+                "price_vnd": 125000,
+                "finish": "",
+                "size": "QA L",
+                "pack": "QA Pack Renamed",
+                "pack_details": {
+                  "base_unit": "piece",
+                  "name": "QA Pack Renamed",
+                  "quantity": 5,
+                  "reference_id": "c24fab25-290e-4919-9873-2116507cb89d",
+                  "selling_unit": "box"
+                },
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "26de5c3d-9c2a-4877-acaa-68c01b9e8400": "88421fd2-03f7-4943-afa0-58af29b23fd1"
+                },
+                "technical": []
+              }
+            ]
+          }
+        }
+      ],
+      "ui": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / QA qa-r10-explicit\nQA qa-r10-explicit\n\n125.000₫\n\n2 lựa chọn\n\nQA Size qa-r10-explicit\nQA M\nQA L\nLựa chọn hiện tại\n\nQA M\n\nMã sản phẩm: gr-f393fa8394f14853a399c0f352d8fa6e\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × QA Pack Renamed (5 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+    }
+  },
+  "refs": [
+    [
+      200,
+      {
+        "id": "c24fab25-290e-4919-9873-2116507cb89d",
+        "kind": "pack",
+        "code": "qa-r10-pack-shared",
+        "name": "QA Pack Renamed",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 2,
+        "base_unit": "piece",
+        "ever_used": true,
+        "revision": 2
+      }
+    ],
+    [
+      200,
+      {
+        "id": "c24fab25-290e-4919-9873-2116507cb89d",
+        "kind": "pack",
+        "code": "qa-r10-pack-shared",
+        "name": "QA Pack Renamed",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 5,
+        "base_unit": "piece",
+        "ever_used": true,
+        "revision": 3
+      }
+    ]
+  ],
+  "comparison": [
+    {
+      "stage": "before",
+      "mode": "fixed",
+      "pack_details_equal": true,
+      "label_equal": true,
+      "sku_equal": true,
+      "rendered_quantity": true,
+      "stable_reference": true,
+      "stable_identity": true
+    },
+    {
+      "stage": "before",
+      "mode": "dimension",
+      "pack_details_equal": true,
+      "label_equal": true,
+      "sku_equal": true,
+      "rendered_quantity": true,
+      "stable_reference": true,
+      "stable_identity": true
+    },
+    {
+      "stage": "before",
+      "mode": "explicit",
+      "pack_details_equal": true,
+      "label_equal": true,
+      "sku_equal": true,
+      "rendered_quantity": true,
+      "stable_reference": true,
+      "stable_identity": true
+    },
+    {
+      "stage": "after_rename",
+      "mode": "fixed",
+      "pack_details_equal": true,
+      "label_equal": true,
+      "sku_equal": true,
+      "rendered_quantity": true,
+      "stable_reference": true,
+      "stable_identity": true
+    },
+    {
+      "stage": "after_rename",
+      "mode": "dimension",
+      "pack_details_equal": true,
+      "label_equal": true,
+      "sku_equal": true,
+      "rendered_quantity": true,
+      "stable_reference": true,
+      "stable_identity": true
+    },
+    {
+      "stage": "after_rename",
+      "mode": "explicit",
+      "pack_details_equal": true,
+      "label_equal": true,
+      "sku_equal": true,
+      "rendered_quantity": true,
+      "stable_reference": true,
+      "stable_identity": true
+    },
+    {
+      "stage": "after_quantity",
+      "mode": "fixed",
+      "pack_details_equal": true,
+      "label_equal": true,
+      "sku_equal": true,
+      "rendered_quantity": true,
+      "stable_reference": true,
+      "stable_identity": true
+    },
+    {
+      "stage": "after_quantity",
+      "mode": "dimension",
+      "pack_details_equal": true,
+      "label_equal": true,
+      "sku_equal": true,
+      "rendered_quantity": true,
+      "stable_reference": true,
+      "stable_identity": true
+    },
+    {
+      "stage": "after_quantity",
+      "mode": "explicit",
+      "pack_details_equal": true,
+      "label_equal": true,
+      "sku_equal": true,
+      "rendered_quantity": true,
+      "stable_reference": true,
+      "stable_identity": true
+    }
+  ]
+}
