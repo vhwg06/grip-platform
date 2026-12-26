@@ -1,0 +1,269 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "cases": [
+    {
+      "case": "SC-GREEN-MODEL-004",
+      "status": "PARTIAL",
+      "expected": "description and typed fixed Pack, equivalent measured units verified if canonical values same, invalid unit denied if supported; warranty summary operation not observed, operational ownership not independently asserted",
+      "actual": "[{'method': 'PUT', 'path': '/admin/products/qa-r8-content-exact/fixed-values/35d52fbc-388b-4f52-8946-53e7a3a55c49', 'status': 200, 'payload': '{\"value\":{\"amount\":200,\"unit\":\"mm\"},\"revision\":3}', 'response': {'definition_id': '35d52fbc-388b-4f52-8946-53e7a3a55c49', 'reference_id': None, 'revision': 4, 'value': {'mm': 200}}}, {'method': 'PUT', 'path': '/admin/products/qa-r8-content-exact/fixed-values/35d52fbc-388b-4f52-8946-53e7a3a55c49', 'status': 200, 'payload': '{\"value\":{\"amount\":20,\"unit\":\"cm\"},\"revision\":4}', 'response': {'definition_id': '35d52fbc-388b-4f52-8946-53e7a3a55c49', 'reference_id': None, 'revision': 5, 'value': {'mm': 200}}}, (422, {'error': 'INVALID_LENGTH_UNIT'}), 'ăng\\nQA parent category\\nQA child category\\nĐường dẫn\\nMô tả\\nNhãn trưng bày\\n\\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\\n\\nNhãn\\nKhông có nhãn\\nMới\\nNổi bật\\nBán chạy\\nLưu nhãn\\nNhóm và tổ hợp phiên bản\\n\\nMô hình chưa cấu hình tổ hợp có kiểu dữ liệu.\\n\\nBắt đầu cấu hình phiên bản\\nPhiên bản\\n\\n0 phiên bản\\n\\nThêm phiên bản\\n\\nChưa có phiên bản. Thêm phiên bản để thiết lập giá bán.\\n\\nẢnh chính\\nĐường dẫn ảnh nội bộ\\nThư viện ảnh sản phẩm\\n\\nChưa có thư viện ảnh riêng.\\n\\nThêm ảnh\\nLưu thư viện ảnh\\nThuộc tính cố định\\n\\nQA Pack definition: QA Fixed Pack\\n\\nQA length: 200 mm\\n\\nĐịnh nghĩa thuộc tính\\nChọn thuộc tính\\nQA Owned text\\nQA Pack definition\\nQA Used Enum\\nQA default size\\nQA dimension material\\nQA fixed material\\nQA length\\nQA master boolean\\nQA master enum\\nQA master master_reference\\nQA master number\\nQA master text\\nQA owned size\\nQA size category\\nLưu thuộc tính\\nQuản lý danh mục\\nThông tin từ dịch vụ thương mại\\n\\nGiá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\\n\\nGiá cơ sở (₫)\\nTồn kho tổng\\nĐăng bán\\n\\nBản nháp\\n\\nPhiên bản mặc định\\nChưa chọn\\n\\nLưu thay đổi để kiểm tra điều kiện đăng bán.\\n\\nLưu thay đổi\\nXem trước\\nĐiều kiện đăng bán\\nChưa sẵn sàng đăng bán\\n\\n5/8 điều kiện đạt · 3 mục cần xử lý\\n\\nCác mục cần hoàn thiện\\nẢnh chính\\n\\nThêm ảnh chính của sản phẩm.\\n\\nMISSING_PRIMARY_MEDIA\\nĐi đến mục cần sửa\\nPhiên bản sẵn sàng bán\\n\\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\\n\\nNO_SALE_READY_VARIANT\\nĐi đến mục cần sửa\\nPhiên bản mặc định\\n\\nChọn phiên bản mặc định đang sẵn sàng bán.\\n\\nDEFAULT_VARIANT_REQUIRED\\nĐi đến mục cần sửa\\n\\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\\n\\nKiểm tra lại\\nVòng đời\\n\\nĐăng bán chỉ khi đủ điều kiện.\\n\\nĐăng bán']"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "slug": "qa-r8-content-exact",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r8-content-exact",
+        "slug": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-content-size",
+        "name": "QA length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0,
+        "unit_family": "length"
+      },
+      "response": {
+        "id": "35d52fbc-388b-4f52-8946-53e7a3a55c49",
+        "kind": "definition",
+        "code": "r8-content-size",
+        "name": "QA length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "unit_family": "length",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "pack",
+        "code": "r8-content-pack",
+        "name": "QA Fixed Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 2,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "f94e0557-9cf9-4de4-8e45-84f31304d59c",
+        "kind": "pack",
+        "code": "r8-content-pack",
+        "name": "QA Fixed Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 2,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-content-pack-def",
+        "name": "QA Pack definition",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "target_kind": "pack",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "121c679f-3676-461b-bdb8-1534c79c10d9",
+        "kind": "definition",
+        "code": "r8-content-pack-def",
+        "name": "QA Pack definition",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "pack",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-content-exact",
+      "status": 200,
+      "payload": {
+        "id": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "slug": "qa-r8-content-exact",
+        "description": "QA catalog description",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "revision": 1,
+        "default_variant_id": null,
+        "image": null,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 2,
+        "default_variant_id": null,
+        "id": "qa-r8-content-exact",
+        "slug": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "category": "Ghế băng",
+        "description": "QA catalog description",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-content-exact/fixed-values/121c679f-3676-461b-bdb8-1534c79c10d9",
+      "status": 200,
+      "payload": {
+        "value": "f94e0557-9cf9-4de4-8e45-84f31304d59c",
+        "revision": 2
+      },
+      "response": {
+        "definition_id": "121c679f-3676-461b-bdb8-1534c79c10d9",
+        "reference_id": "f94e0557-9cf9-4de4-8e45-84f31304d59c",
+        "revision": 3,
+        "value": "f94e0557-9cf9-4de4-8e45-84f31304d59c"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-content-exact/fixed-values/35d52fbc-388b-4f52-8946-53e7a3a55c49",
+      "status": 200,
+      "payload": "{\"value\":{\"amount\":200,\"unit\":\"mm\"},\"revision\":3}",
+      "response": {
+        "definition_id": "35d52fbc-388b-4f52-8946-53e7a3a55c49",
+        "reference_id": null,
+        "revision": 4,
+        "value": {
+          "mm": 200
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-content-exact/fixed-values/35d52fbc-388b-4f52-8946-53e7a3a55c49",
+      "status": 200,
+      "payload": "{\"value\":{\"amount\":20,\"unit\":\"cm\"},\"revision\":4}",
+      "response": {
+        "definition_id": "35d52fbc-388b-4f52-8946-53e7a3a55c49",
+        "reference_id": null,
+        "revision": 5,
+        "value": {
+          "mm": 200
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-content-exact/fixed-values/35d52fbc-388b-4f52-8946-53e7a3a55c49",
+      "status": 422,
+      "payload": {
+        "value": {
+          "amount": 20,
+          "unit": "kg"
+        },
+        "revision": 5
+      },
+      "response": {
+        "error": "INVALID_LENGTH_UNIT"
+      }
+    }
+  ]
+}
