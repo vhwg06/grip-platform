@@ -1,0 +1,252 @@
+DUPLICATE http://127.0.0.1:5193/#/account/membership Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Doanh nghiệp của tôi
+
+Email này đã có lời mời đang chờ.
+
+QA Studio
+Chủ sở hữu
+Mở yêu cầu và báo giá
+Đổi tên doanh nghiệp
+Thành viên
+QA Retest 1440
+Chủ sở hữu
+Lời mời đang chờ
+
+qa-other@example.test · member
+
+Email người nhận
+Vai trò
+Thành viên
+Quản trị viên
+Mời thành viên
+Người nhận xem lời mời sau khi đăng nhập; không gửi email tự động.
+Ngừng hoạt động doanh nghiệp
+Tạo hồ sơ doanh nghiệp
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Đổi tên doanh nghiệp', None], ['INPUT', 'email', '', 'Email người nhận'], ['SELECT', 'select-one', 'Thành viên\nQuản trị viên', 'Vai trò\nThành viên\nQuản trị viên'], ['BUTTON', 'submit', 'Mời thành viên', None], ['BUTTON', 'submit', 'Ngừng hoạt động doanh nghiệp', None], ['BUTTON', 'button', 'Tạo hồ sơ doanh nghiệp', None]]
+CASE [1440, 'QA-MEM-01 duplicate feedback', 'PASS', "[[201, 409], ' báo giá\\nĐổi tên doanh nghiệp\\nThành viên\\nQA Retest 1440\\nChủ sở hữu\\nLời mời đang chờ\\n\\nqa-other@example.test · member\\n\\nEmail người nhận\\nVai trò\\nThành viên\\nQuản trị viên\\nMời thành viên\\nNgười nhận xem lời mời sau khi đăng nhập; không gửi email tự động.\\nNgừng hoạt động doanh "]
+STAFF_CONSULT http://127.0.0.1:5193/#/admin/business/[synthetic-id] Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Business Solutions
+QA Studio
+
+Tư vấn, lập đề xuất và phát hành báo giá.
+
+Đã lưu cập nhật.
+
+QA Studio
+Đang tư vấn
+QA Workspace r2
+
+QA Retest 1440 · In-app only
+
+Synthetic consultation
+Không gian / sản phẩm: QA lounge
+Quy mô: 5
+
+30000000
+Tư vấn
+
+Tin nhắn · QA planning · QA reviewed items
+
+Kênh
+Tin nhắn
+Trực tuyến
+Trực tiếp
+Ghi chú
+Kết quả
+Lưu buổi tư vấn
+Đề xuất sản phẩm
+Tóm tắt đề xuất
+Phiên bản đang bán
+Ghế băng Cella · Gỗ tối · 3.190.000 ₫
+Ghế băng Cella · Gỗ tự nhiên · 3.190.000 ₫
+Ghế băng Mộc · Gỗ tối · 3.190.000 ₫
+Ghế băng Mộc · Gỗ tự nhiên · 3.190.000 ₫
+Ghế băng Noma · Gỗ tối · 2.480.000 ₫
+Ghế băng Noma · Gỗ tự nhiên · 2.480.000 ₫
+Số lượng
+Thêm vào đề xuất
+
+Tổng dự kiến: 0 ₫
+
+Lưu đề xuất nháp
+Phát hành báo giá
+Phiên bản đề xuất
+Chọn đề xuất
+Hiệu lực đến
+Lưu báo giá nháp
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['SELECT', 'select-one', 'Tin nhắn\nTrực tuyến\nTrực tiếp', 'Kênh\nTin nhắn\nTrực tuyến\nTrực tiếp'], ['INPUT', 'text', '', 'Ghi chú'], ['INPUT', 'text', '', 'Kết quả'], ['BUTTON', 'button', 'Lưu buổi tư vấn', None], ['INPUT', 'text', '', 'Tóm tắt đề xuất'], ['SELECT', 'select-one', 'Ghế băng Cella · Gỗ tối · 3.190.000\xa0₫\nGhế băng Cel', 'Phiên bản đang bán\nGhế băng Cella · Gỗ tối · 3.190.000\xa0₫\nGhế'], ['INPUT', 'number', '', 'Số lượng'], ['BUTTON', 'button', 'Thêm vào đề xuất', None], ['BUTTON', 'button', 'Lưu đề xuất nháp', None], ['SELECT', 'select-one', 'Chọn đề xuất', 'Phiên bản đề xuất\nChọn đề xuất'], ['INPUT', 'datetime-local', '', 'Hiệu lực đến'], ['BUTTON', 'button', 'Lưu báo giá nháp', None]]
+CASE [1440, 'QA-BUS-01 staff localized', 'PASS', 'Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n']
+CLIENT_QUOTE http://127.0.0.1:5193/#/business/request/[synthetic-id] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Danh sách yêu cầu
+QA Workspace r2
+Đã phát hành báo giá
+Doanh nghiệp
+QA Studio
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic consultation
+Không gian / sản phẩm: QA lounge
+Quy mô: 5
+
+30000000
+In-app only
+Trao đổi tư vấn
+
+QA reviewed items
+
+Tin nhắn · 26/12/2026
+Phương án đã chia sẻ
+Phiên bản 1
+Đã chia sẻ
+
+QA v1
+
+Ghế băng Cella · Gỗ tối × 2
+26/12/2026
+Báo giá
+Có hiệu lực
+Ghế băng Cella · Gỗ tối × 2
+6.380.000₫
+Tổng báo giá
+6.380.000₫
+Hiệu lực đến 10:30:00 20/12/2027. Giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Chấp nhận báo giá
+Từ chối báo giá
+Yêu cầu điều chỉnh
+CONTROLS [['BUTTON', 'button', 'Chấp nhận báo giá', None], ['BUTTON', 'button', 'Từ chối báo giá', None], ['BUTTON', 'button', 'Yêu cầu điều chỉnh', None]]
+CASE [1440, 'QA-BUS-01 client localized', 'PASS', '']
+CLIENT_V2 http://127.0.0.1:5193/#/business/request/[synthetic-id] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Danh sách yêu cầu
+QA Workspace r2
+Đã chia sẻ phương án
+Doanh nghiệp
+QA Studio
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic consultation
+Không gian / sản phẩm: QA lounge
+Quy mô: 5
+
+30000000
+In-app only
+Trao đổi tư vấn
+
+QA reviewed items
+
+Tin nhắn · 26/12/2026
+Phương án đã chia sẻ
+Phiên bản 2
+Đã chia sẻ
+
+QA v2
+
+Ghế băng Cella · Gỗ tối × 3
+26/12/2026
+Phiên bản 1
+Đã thay thế
+
+QA v1
+
+Ghế băng Cella · Gỗ tối × 2
+26/12/2026
+Yêu cầu điều chỉnh phương án
+Lịch sử điều chỉnh
+
+QA please change to 3
+
+Báo giá
+Đã thay thế
+Ghế băng Cella · Gỗ tối × 2
+6.380.000₫
+Tổng báo giá
+6.380.000₫
+Hiệu lực đến 10:30:00 20/12/2027. Giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+CONTROLS [['BUTTON', 'button', 'Yêu cầu điều chỉnh phương án', None]]
+CASE [1440, 'BUS-I03 v1 and v2 separately retained', 'PASS', '']
+QUOTE_CART http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+3
+Xem đơn
+Người mua & giao hàng
+Thanh toán
+Kiểm tra & đặt
+Mua cho: QA Studio· Từ báo giá: [synthetic-id]
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Tóm tắt đơn hàng
+3 sản phẩm
+Ghế băng Cella × 3
+9.570.000 ₫
+Tạm tính
+9.570.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+9.570.000 ₫
+Sản phẩm
+Ghế băng Cella
+Gỗ tối
+Xóa
+−
+3
++
+9.570.000 ₫
+
+3 sản phẩm trong giỏ hàng
+
+Mã khuyến mãi
+Tiếp tục đặt hàng
+CONTROLS [['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', '−', None], ['BUTTON', 'submit', '+', None], ['INPUT', 'text', '', ''], ['BUTTON', 'submit', '', None], ['BUTTON', 'button', 'Tiếp tục đặt hàng', None]]
+CASE [1440, 'BUS-I05 cart carries quote and company', 'PASS', '']
