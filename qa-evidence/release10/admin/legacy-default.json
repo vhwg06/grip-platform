@@ -1,0 +1,152 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "cases": [
+    {
+      "id": "anonymous identity",
+      "status": "PASS",
+      "expected": "anonymous has no named operator",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nĐăng nhập quản trị\n\nPhiên này chỉ dành cho người vận hành.\n\nEmail quản trị\nMật khẩu quản trị\nDùng mã thiết lập quản trị\nĐăng nhập"
+    },
+    {
+      "id": "staff name",
+      "status": "PASS",
+      "expected": "real signed-in identity",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\nSản phẩm\n\nQuản lý sản phẩm, phiên bản và trạng thá"
+    },
+    {
+      "id": "support name / role",
+      "status": "PASS",
+      "expected": "correct role and forbidden catalog",
+      "actual": "Đến nội dung chính\nGRIP\nKhách hàng\nQA support\nHỗ trợ\nPhiên quản trị\nĐăng xuất\nKhách hàng\n← Sản phẩm\nKhách hàng\nTìm khách hàng\nTrạng thái\nTất cả\nHoạt động\nĐã vô hiệu hóa\nTìm kiếm\nQA Customer\nqa-customer@example.test\nHoạt động\nXem hồ sơ\nQA Other Customer\nqa-other@example.test\nHoạt động\nXem hồ sơ"
+    },
+    {
+      "id": "MODEL016 legacy zero default guard",
+      "status": "PASS",
+      "expected": "assign explicit zero-price default in normal legacy editor refused, unchanged draft",
+      "actual": "[{'method': 'PUT', 'path': '/admin/products/qa-r9-legacy-default', 'status': 409, 'payload': '{\"id\":\"qa-r9-legacy-default\",\"name\":\"QA legacy default\",\"slug\":\"qa-r9-legacy-default\",\"description\":\"\",\"category\":\"Ghế băng\",\"status\":\"draft\",\"price_vnd\":0,\"stock\":0,\"revision\":2,\"preserve_variants\":false,\"default_variant_id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[{\"id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"label\":\"QA Legacy variant\",\"sku\":\"QA-R9-LEGACY-001\",\"price_vnd\":0,\"stock\":0,\"finish\":\"\",\"size\":\"\",\"pack\":\"\"}]}', 'response': {'error': 'DEFAULT_VARIANT_NOT_SALE_READY'}}, {'revision': 2, 'default_variant_id': None, 'id': 'qa-r9-legacy-default', 'slug': 'qa-r9-legacy-default', 'name': 'QA legacy default', 'category': 'Ghế băng', 'description': '', 'price_vnd': 0, 'stock': 0, 'status': 'draft', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': []}]"
+    },
+    {
+      "id": "legacy positive default valid",
+      "status": "PASS",
+      "expected": "same normal row positive price allowed explicit default",
+      "actual": "[{'method': 'PUT', 'path': '/admin/products/qa-r9-legacy-default', 'status': 200, 'payload': '{\"id\":\"qa-r9-legacy-default\",\"name\":\"QA legacy default\",\"slug\":\"qa-r9-legacy-default\",\"description\":\"\",\"category\":\"Ghế băng\",\"status\":\"draft\",\"price_vnd\":0,\"stock\":0,\"revision\":2,\"preserve_variants\":false,\"default_variant_id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[{\"id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"label\":\"QA Legacy variant\",\"sku\":\"QA-R9-LEGACY-001\",\"price_vnd\":125000,\"stock\":0,\"finish\":\"\",\"size\":\"\",\"pack\":\"\"}]}', 'response': {'revision': 3, 'default_variant_id': 'c73a8d03-738b-4a28-a5a4-9935e7e1d177', 'id': 'qa-r9-legacy-default', 'slug': 'qa-r9-legacy-default', 'name': 'QA legacy default', 'category': 'Ghế băng', 'description': '', 'price_vnd': 125000, 'stock': 0, 'status': 'draft', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': 'c73a8d03-738b-4a28-a5a4-9935e7e1d177', 'label': 'QA Legacy variant', 'stock': 0, 'sku': 'QA-R9-LEGACY-001', 'finish': '', 'size': '', 'pack': '', 'pack_details': None, 'price_vnd': 125000}]}}, {'revision': 3, 'default_variant_id': 'c73a8d03-738b-4a28-a5a4-9935e7e1d177', 'id': 'qa-r9-legacy-default', 'slug': 'qa-r9-legacy-default', 'name': 'QA legacy default', 'category': 'Ghế băng', 'description': '', 'price_vnd': 125000, 'stock': 0, 'status': 'draft', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': 'c73a8d03-738b-4a28-a5a4-9935e7e1d177', 'label': 'QA Legacy variant', 'stock': 0, 'sku': 'QA-R9-LEGACY-001', 'finish': '', 'size': '', 'pack': '', 'pack_details': None, 'price_vnd': 125000}]}]"
+    },
+    {
+      "id": "MODEL016 legacy devaluation guard",
+      "status": "PASS",
+      "expected": "existing legacy default cannot be devalued to zero through ordinary form",
+      "actual": "[{'method': 'PUT', 'path': '/admin/products/qa-r9-legacy-default', 'status': 409, 'payload': '{\"id\":\"qa-r9-legacy-default\",\"name\":\"QA legacy default\",\"slug\":\"qa-r9-legacy-default\",\"description\":\"\",\"category\":\"Ghế băng\",\"status\":\"draft\",\"price_vnd\":125000,\"stock\":0,\"revision\":3,\"preserve_variants\":false,\"default_variant_id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[{\"id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"label\":\"QA Legacy variant\",\"sku\":\"QA-R9-LEGACY-001\",\"price_vnd\":0,\"stock\":0,\"finish\":\"\",\"size\":\"\",\"pack\":\"\"}]}', 'response': {'error': 'DEFAULT_VARIANT_NOT_SALE_READY'}}, {'revision': 3, 'default_variant_id': 'c73a8d03-738b-4a28-a5a4-9935e7e1d177', 'id': 'qa-r9-legacy-default', 'slug': 'qa-r9-legacy-default', 'name': 'QA legacy default', 'category': 'Ghế băng', 'description': '', 'price_vnd': 125000, 'stock': 0, 'status': 'draft', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': 'c73a8d03-738b-4a28-a5a4-9935e7e1d177', 'label': 'QA Legacy variant', 'stock': 0, 'sku': 'QA-R9-LEGACY-001', 'finish': '', 'size': '', 'pack': '', 'pack_details': None, 'price_vnd': 125000}]}, {'revision': 3, 'default_variant_id': 'c73a8d03-738b-4a28-a5a4-9935e7e1d177', 'id': 'qa-r9-legacy-default', 'slug': 'qa-r9-legacy-default', 'name': 'QA legacy default', 'category': 'Ghế băng', 'description': '', 'price_vnd': 125000, 'stock': 0, 'status': 'draft', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': 'c73a8d03-738b-4a28-a5a4-9935e7e1d177', 'label': 'QA Legacy variant', 'stock': 0, 'sku': 'QA-R9-LEGACY-001', 'finish': '', 'size': '', 'pack': '', 'pack_details': None, 'price_vnd': 125000}]}]"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r9-legacy-default",
+        "name": "QA legacy default",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r9-legacy-default"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r9-legacy-default",
+        "slug": "qa-r9-legacy-default",
+        "name": "QA legacy default",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r9-legacy-default/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "cfe341f4-dcc5-4780-95e6-b4ecabe5f867",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA synthetic",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA synthetic",
+            "id": "cfe341f4-dcc5-4780-95e6-b4ecabe5f867",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 0,
+        "revision": 1,
+        "schema_revision": 0
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r9-legacy-default",
+      "status": 409,
+      "payload": "{\"id\":\"qa-r9-legacy-default\",\"name\":\"QA legacy default\",\"slug\":\"qa-r9-legacy-default\",\"description\":\"\",\"category\":\"Ghế băng\",\"status\":\"draft\",\"price_vnd\":0,\"stock\":0,\"revision\":2,\"preserve_variants\":false,\"default_variant_id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[{\"id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"label\":\"QA Legacy variant\",\"sku\":\"QA-R9-LEGACY-001\",\"price_vnd\":0,\"stock\":0,\"finish\":\"\",\"size\":\"\",\"pack\":\"\"}]}",
+      "response": {
+        "error": "DEFAULT_VARIANT_NOT_SALE_READY"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r9-legacy-default",
+      "status": 200,
+      "payload": "{\"id\":\"qa-r9-legacy-default\",\"name\":\"QA legacy default\",\"slug\":\"qa-r9-legacy-default\",\"description\":\"\",\"category\":\"Ghế băng\",\"status\":\"draft\",\"price_vnd\":0,\"stock\":0,\"revision\":2,\"preserve_variants\":false,\"default_variant_id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[{\"id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"label\":\"QA Legacy variant\",\"sku\":\"QA-R9-LEGACY-001\",\"price_vnd\":125000,\"stock\":0,\"finish\":\"\",\"size\":\"\",\"pack\":\"\"}]}",
+      "response": {
+        "revision": 3,
+        "default_variant_id": "c73a8d03-738b-4a28-a5a4-9935e7e1d177",
+        "id": "qa-r9-legacy-default",
+        "slug": "qa-r9-legacy-default",
+        "name": "QA legacy default",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 125000,
+        "stock": 0,
+        "status": "draft",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "c73a8d03-738b-4a28-a5a4-9935e7e1d177",
+            "label": "QA Legacy variant",
+            "stock": 0,
+            "sku": "QA-R9-LEGACY-001",
+            "finish": "",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 125000
+          }
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r9-legacy-default",
+      "status": 409,
+      "payload": "{\"id\":\"qa-r9-legacy-default\",\"name\":\"QA legacy default\",\"slug\":\"qa-r9-legacy-default\",\"description\":\"\",\"category\":\"Ghế băng\",\"status\":\"draft\",\"price_vnd\":125000,\"stock\":0,\"revision\":3,\"preserve_variants\":false,\"default_variant_id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[{\"id\":\"c73a8d03-738b-4a28-a5a4-9935e7e1d177\",\"label\":\"QA Legacy variant\",\"sku\":\"QA-R9-LEGACY-001\",\"price_vnd\":0,\"stock\":0,\"finish\":\"\",\"size\":\"\",\"pack\":\"\"}]}",
+      "response": {
+        "error": "DEFAULT_VARIANT_NOT_SALE_READY"
+      }
+    }
+  ]
+}
