@@ -1,0 +1,90 @@
+{
+  "widths": [
+    {
+      "w": 320,
+      "topTab": {
+        "tag": "A",
+        "text": "Business Solutions",
+        "rect": [
+          222,
+          328,
+          23,
+          41
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true,
+        "hit": "Quản trị",
+        "hitWithin": false,
+        "title": "Đơn hàng · GRIP",
+        "main": false
+      },
+      "topEnter": {
+        "url": "/admin/business",
+        "title": "Business Solutions · GRIP"
+      },
+      "duplicateTab": {
+        "tag": "A",
+        "text": "Business Solutions",
+        "rect": [
+          87,
+          206,
+          179,
+          209
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true,
+        "hit": "Business Solutions",
+        "hitWithin": true,
+        "title": "Đơn hàng · GRIP",
+        "main": true
+      },
+      "duplicateEnter": {
+        "url": "/admin/business",
+        "title": "Business Solutions · GRIP"
+      }
+    },
+    {
+      "w": 390,
+      "topTab": {
+        "tag": "A",
+        "text": "Business Solutions",
+        "rect": [
+          222,
+          328,
+          23,
+          41
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true,
+        "hit": "Business Solutions",
+        "hitWithin": true,
+        "title": "Đơn hàng · GRIP",
+        "main": false
+      },
+      "topEnter": {
+        "url": "/admin/business",
+        "title": "Business Solutions · GRIP"
+      },
+      "duplicateTab": {
+        "tag": "A",
+        "text": "Business Solutions",
+        "rect": [
+          242,
+          361,
+          141,
+          171
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true,
+        "hit": "Business Solutions",
+        "hitWithin": true,
+        "title": "Đơn hàng · GRIP",
+        "main": true
+      },
+      "duplicateEnter": {
+        "url": "/admin/business",
+        "title": "Business Solutions · GRIP"
+      }
+    }
+  ]
+}

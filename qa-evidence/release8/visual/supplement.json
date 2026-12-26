@@ -1,0 +1,112 @@
+{
+  "skipStartURL": "/products/moc",
+  "skipBefore": {
+    "tag": "A",
+    "text": "Đến nội dung chính",
+    "main": false,
+    "title": "Ghế băng Mộc · GRIP"
+  },
+  "skipAfter": {
+    "tag": "MAIN",
+    "text": "Khám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa ",
+    "main": true,
+    "title": "Ghế băng Mộc · GRIP"
+  },
+  "skipEndURL": "/products/moc",
+  "contrast": [
+    {
+      "txt": "Ghế băng",
+      "fg": "rgb(36, 33, 29)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "26px",
+      "ratio": 15.775
+    },
+    {
+      "txt": "Ghế băng có thể chọn theo hoàn thiện, kích thước và quy cách.",
+      "fg": "rgb(111, 103, 94)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "13px",
+      "ratio": 5.472
+    },
+    {
+      "txt": "Ghế băng cho góc đọc",
+      "fg": "rgb(36, 33, 29)",
+      "bg": "rgb(241, 235, 227)",
+      "size": "16px",
+      "ratio": 13.533
+    },
+    {
+      "txt": "Chọn chất liệu và kích thước phù hợp.",
+      "fg": "rgb(111, 103, 94)",
+      "bg": "rgb(241, 235, 227)",
+      "size": "12px",
+      "ratio": 4.694
+    },
+    {
+      "txt": "3 sản phẩm",
+      "fg": "rgb(111, 103, 94)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "13px",
+      "ratio": 5.472
+    },
+    {
+      "txt": "Ghế băng gỗ tự nhiên.",
+      "fg": "rgb(111, 103, 94)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "12px",
+      "ratio": 5.472
+    },
+    {
+      "txt": "3.190.000₫",
+      "fg": "rgb(128, 95, 36)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "14px",
+      "ratio": 5.773
+    },
+    {
+      "txt": "Ghế băng cho không gian sống.",
+      "fg": "rgb(111, 103, 94)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "12px",
+      "ratio": 5.472
+    },
+    {
+      "txt": "2.480.000₫",
+      "fg": "rgb(128, 95, 36)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "14px",
+      "ratio": 5.773
+    },
+    {
+      "txt": "Ghế băng Cella.",
+      "fg": "rgb(111, 103, 94)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "12px",
+      "ratio": 5.472
+    },
+    {
+      "txt": "3.190.000₫",
+      "fg": "rgb(128, 95, 36)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "14px",
+      "ratio": 5.773
+    },
+    {
+      "txt": "Gợi ý theo lựa chọn của bạn",
+      "fg": "rgb(36, 33, 29)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "17px",
+      "ratio": 15.775
+    },
+    {
+      "txt": "Cùng chất liệu vải dệt để so sánh.",
+      "fg": "rgb(111, 103, 94)",
+      "bg": "rgb(255, 253, 249)",
+      "size": "12px",
+      "ratio": 5.472
+    }
+  ],
+  "adminAlert": [
+    "Vui lòng đăng nhập."
+  ]
+}
