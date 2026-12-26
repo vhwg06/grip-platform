@@ -1,0 +1,161 @@
+CASE [390, 'G05 accepted current only', 'PASS', '']
+CASE [390, 'G04 staff stock not decremented on accepted quotation', 'PASS', "['10', '10']"]
+CASE [390, 'G04 quote handoff cart actual business', 'PASS', '']
+CASE [390, 'G04 handoff has no order', 'PASS', '']
+CASE [390, 'G04 staff price saved', 'PASS', '']
+CASE [390, 'G04 current price revalidated in cart', 'PASS', 'g\nMua cho: QA R8 business· Từ báo giá: [synthetic-id]\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n11.970.000\xa0₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n11.970.000\xa0₫\nSản phẩm\nGhế băng Cella\nGỗ tối\nXóa\n−\n3\n+\nĐơn g']
+CASE [390, 'G04 checkout revalidated current price', 'PASS', '']
+CASE [390, 'G04 changed quote placement requires explicit acknowledgment', 'PASS', '']
+CASE [390, 'G04 exact placed quote business variant/qty and live total', 'PASS', '']
+AFTER_REMOVE_OWN_MEMBERSHIP [200, []]
+CASE [390, 'G04 removed actor fresh membership empty', 'PASS', '']
+CASE [390, 'G04 historic quote order after removal', 'PASS', '']
+G04-purchase-review http://127.0.0.1:5193/#/checkout/review Đến nội dung chính
+GRIP
+3
+Kiểm tra & đặt
+Mua cho: QA R8 business· Từ báo giá: [synthetic-id]
+Kiểm tra & đặt hàng
+
+Kiểm tra thông tin trước khi xác nhận đặt hàng.
+
+Tóm tắt đơn hàng
+3 sản phẩm
+Tạm tính
+11.970.000 ₫
+Giao/nhận hàng
+80.000 ₫
+Tổng cộng
+12.050.000 ₫
+Người mua & giao hàng
+Chỉnh sửa
+QA R8 buyer
+
+0901234567
+
+17 QA Avenue
+
+Người nhận: QA R8 buyer
+
+Thanh toán
+Chỉnh sửa
+
+Thanh toán khi nhận hàng
+
+Giao/nhận hàng
+
+Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28
+
+Giá hiện tại khác báo giá gốc. Tôi đã kiểm tra và chấp nhận tổng hiện tại.
+Xác nhận đặt hàng
+CONTROLS [['BUTTON', 'button', '', None], ['INPUT', 'checkbox', '', 'Giá hiện tại khác báo giá gốc. Tôi đã kiểm tra và chấp nhận '], ['BUTTON', 'button', 'Xác nhận đặt hàng', None]]
+CASE [390, 'G04 checkout revalidated current price', 'PASS', '']
+G04-canonical-placed-order http://127.0.0.1:5193/#/orders/[synthetic-id] Đến nội dung chính
+GRIP
+← Đơn hàng của tôi
+CHI TIẾT ĐƠN HÀNG
+GR-B0C1D7D3D827
+
+Ngày đặt: 26 thg 12, 2026
+
+Trạng thái đơn hàng
+Chờ xác nhận
+
+Đang xác nhận trạng thái đơn hàng mới nhất; thao tác tạm khóa.
+
+Nhóm giao nhận
+
+Đang tải thông tin giao nhận…
+
+Đang tải lại thông tin…
+Tải xác nhận đơn hàng (.json)
+Không phải hóa đơn thuế hoặc chứng từ thanh toán.
+Sản phẩm đã mua
+Ghế băng Cella
+Gỗ tối
+Số lượng: 3 · 3.990.000 ₫/sp
+SKU: CELLA-DARK
+11.970.000 ₫
+Thông tin giao hàng
+
+QA R8 buyer
+
+17 QA Avenue
+
+0901234567
+
+Tóm tắt đơn hàng
+Giá sản phẩm
+11.970.000 ₫
+Ưu đãi sản phẩm
+−0 ₫
+Giao nhận
+80.000 ₫
+Doanh nghiệp khi đặt
+QA R8 business
+Báo giá nguồn
+[synthetic-id]
+Tổng đơn hàng
+12.050.000 ₫
+Thanh toán
+Khi nhận hàng
+Hỗ trợ sau mua
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Đang tải lại thông tin…', None], ['BUTTON', 'button', 'Tải xác nhận đơn hàng (.json)', None]]
+CASE [390, 'G04 exact placed quote business variant/qty and live total', 'PASS', '']
+G04-canonical-order-after-removal http://127.0.0.1:5193/#/orders/[synthetic-id] Đến nội dung chính
+GRIP
+← Đơn hàng của tôi
+CHI TIẾT ĐƠN HÀNG
+GR-B0C1D7D3D827
+
+Ngày đặt: 26 thg 12, 2026
+
+Trạng thái đơn hàng
+Chờ xác nhận
+Nhóm giao nhận
+Nhóm 1 · Giao hàng
+Giao tiêu chuẩn · TP. Hồ Chí Minh
+Đang chuẩn bị
+
+Lịch hiện tại: 2026-12-28
+
+Ghế băng Cella · Gỗ tối · SKU: CELLA-DARK × 3
+Lịch sử nhóm
+Đổi lịch giao nhận
+Lịch sử đơn hàng
+Tải lại thông tin
+Tải xác nhận đơn hàng (.json)
+Không phải hóa đơn thuế hoặc chứng từ thanh toán.
+Sản phẩm đã mua
+Ghế băng Cella
+Gỗ tối
+Số lượng: 3 · 3.990.000 ₫/sp
+SKU: CELLA-DARK
+11.970.000 ₫
+Thông tin giao hàng
+
+QA R8 buyer
+
+17 QA Avenue
+
+0901234567
+
+Tóm tắt đơn hàng
+Giá sản phẩm
+11.970.000 ₫
+Ưu đãi sản phẩm
+−0 ₫
+Giao nhận
+80.000 ₫
+Doanh nghiệp khi đặt
+QA R8 business
+Báo giá nguồn
+[synthetic-id]
+Tổng đơn hàng
+12.050.000 ₫
+Thanh toán
+Khi nhận hàng
+Hỗ trợ sau mua
+Hủy đơn hàng
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Đổi lịch giao nhận', None], ['BUTTON', 'button', 'Tải lại thông tin', None], ['BUTTON', 'button', 'Tải xác nhận đơn hàng (.json)', None]]
+CASE [390, 'G04 historic quote order after removal', 'PASS', '']
