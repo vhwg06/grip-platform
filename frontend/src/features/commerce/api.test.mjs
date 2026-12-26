@@ -22,3 +22,12 @@ test('same uncertain placement reuses its idempotency key; success clears intent
   await assert.rejects(api.place([line],fields,'quote-test'));await api.place([line],fields,'quote-test');await api.place([line],fields,'quote-test');
   assert.equal(keys[0],keys[1]);assert.notEqual(keys[1],keys[2]);
 });
+
+test('explicit handoff acknowledgement is serialized only when affirmed',async()=>{
+ const requests=[];const api=makeOrderApi('/api/v1/',async(url,init)=>{requests.push(JSON.parse(init.body));return Response.json({id:'done'})});
+ const fields={customer_name:'QA',phone:'0900000000',delivery_address:'QA',note:''};
+ await api.place([line],fields,'reviewed','cod',undefined,true);
+ await api.place([line],fields,'unreviewed','cod',undefined,false);
+ assert.equal(requests[0].handoff_revalidation_accepted,true);
+ assert.equal('handoff_revalidation_accepted' in requests[1],false);
+});

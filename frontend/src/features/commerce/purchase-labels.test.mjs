@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {historicalAllocationLabel,packName,packQuantityLabel,configurationWithoutPack,purchasePacksMatchQuote,quotePurchaseLine} from './purchase-labels.ts';
+import {historicalAllocationLabel,packName,packQuantityLabel,configurationWithoutPack,purchasePacksMatchQuote,quotePurchaseLine,cartUnitsLabel,describePack} from './purchase-labels.ts';
 const lines=[
  {line_id:'a',product_id:'moc',name:'Ghế băng Mộc',variant_id:'natural',variant_label:'Gỗ tự nhiên',sku:'MOC-NATURAL',quantity:3,unit_price_vnd:3190000},
  {line_id:'b',product_id:'moc',name:'Ghế băng Mộc',variant_id:'dark',variant_label:'Gỗ tối',sku:'MOC-DARK',quantity:1,unit_price_vnd:3190000}
@@ -34,4 +34,21 @@ test('authoritative accepted quote preserves exact pack identity and sellable qu
  assert.equal(purchasePacksMatchQuote(cart,[{...quote[0],pack:'Bộ 6 QA'}]),false);
  assert.equal(purchasePacksMatchQuote(cart,[{...quote[0],quantity:8}]),false);
  assert.equal(purchasePacksMatchQuote(cart,[{...quote[0],variant_id:'blue'}]),false);
+});
+
+test('B2B requires explicit current Pack details, distinguishes unknown from null and changed reference',()=>{
+ const details={reference_id:'ref-4',name:'Bộ 4 QA',selling_unit:'bộ',base_unit:'chiếc',quantity:4};
+ const cart=[{id:'fixed',variantId:'red',pack:'Bộ 4 QA',packDetails:details,quantity:2}];
+ const quote=[{product_id:'fixed',variant_id:'red',pack:'Bộ 4 QA',pack_details:details,quantity:2}];
+ assert.equal(purchasePacksMatchQuote(cart,quote,true),true);
+ assert.equal(purchasePacksMatchQuote([{...cart[0],packDetails:undefined}],quote,true),false);
+ assert.equal(purchasePacksMatchQuote(cart,[{...quote[0],pack_details:{...details,reference_id:'other'}}],true),false);
+ assert.equal(purchasePacksMatchQuote(cart,[{...quote[0],pack_details:{...details,quantity:6}}],true),false);
+ assert.equal(purchasePacksMatchQuote([{...cart[0],pack:'',packDetails:null}],[{...quote[0],pack:'',pack_details:null}],true),true);
+ assert.equal(purchasePacksMatchQuote([{...cart[0],packDetails:undefined}],quote),true,'ordinary storefront legacy selection remains valid');
+ assert.equal(cartUnitsLabel([...cart,{quantity:1,pack:''},{quantity:3,pack:'Hộp 6',packDetails:{...details,selling_unit:'hộp'}}]),'2 bộ · 1 sản phẩm · 3 hộp');
+ assert.equal(packQuantityLabel(2,'Hộp 6',{...details,selling_unit:'hộp'}),'2 hộp × Hộp 6');
+ assert.equal(describePack(null,null),'Không có dữ liệu quy cách trong báo giá cũ');
+ assert.equal(describePack('',null),'Không có quy cách đóng gói');
+ assert.equal(describePack('Bộ 4 QA',details),'Bộ 4 QA · 1 bộ gồm 4 chiếc');
 });
