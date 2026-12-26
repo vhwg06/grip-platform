@@ -3,6 +3,7 @@
   import { Header, AdminHeader } from './lib/foundation';
   import { resolveRoute, routeTitle } from './lib/router.js';
   import { cartCount } from './features/commerce/cart';
+  import PendingAddNotice from './features/storefront/PendingAddNotice.svelte';
 
   // Only load the active feature; one route renderer handles its own nested states.
   const files = import.meta.glob<{default: Component<{path: string}>}>([
@@ -51,6 +52,7 @@
 <a class="skip" href="#grip-main" onclick={(e) => {e.preventDefault(); main?.focus();}}>Đến nội dung chính</a>
 {#if route.admin}<AdminHeader active={route.path} />{:else}<Header active={route.path} cartCount={$cartCount} />{/if}
 <main id="grip-main" tabindex="-1" bind:this={main}>
+  {#if !route.admin && !/^\/(?:cart|checkout)(?:[/?]|$)/.test(route.path)}<PendingAddNotice/>{/if}
   {#if view}
     {#await view}
       <p class="status" role="status">Đang tải…</p>

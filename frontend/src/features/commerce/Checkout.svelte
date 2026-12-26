@@ -1,5 +1,6 @@
 <script lang="ts">
   import { get } from 'svelte/store';
+  import {pendingAdds,hasPendingAdds,retryAdd,dismissAdd} from '../storefront/pending-add';
   import {saveCartLineForLater,cartSaveNotice} from '../accountbiz/cart-save';
   import type {CartLine} from './domain';
   import { cartLines,cartCount,cartSubtotal,updateQuantity,removeLine,placeMockOrder,consumeCart,orders } from './cart';
@@ -17,7 +18,9 @@
   let busy=$state(false),message=$state(''),couponOpen=$state(false),coupon=$state(''),couponMessage=$state('');
   let cartIssues=$state<Record<string,string>>({}),eligibilityBusy=$state(false),checkingLine=$state('');
   const eligibilityMessage:Record<string,string>={unavailable:'Sản phẩm hiện không còn khả dụng.',out_of_stock:'Sản phẩm đang hết hàng.',insufficient_quantity:'Số lượng vượt khả năng cung ứng.',quantity_limit:'Số lượng vượt giới hạn mua.'};
-  const blockCart=$derived(!!Object.keys(cartIssues).length||eligibilityBusy);
+  const unresolvedAdds=$derived($pendingAdds.length>0);
+  const blockCart=$derived(!!Object.keys(cartIssues).length||eligibilityBusy||unresolvedAdds);
+  function ensureResolvedAdds(){if(!get(pendingAdds).length)return true;message='Vui lòng hoàn tất hoặc bỏ yêu cầu thêm sản phẩm trước khi tiếp tục đặt hàng.';return false;}
   let paymentMethods=$state<{id:TenderMethod;label:string}[]>([{id:'cod',label:'Thanh toán khi nhận hàng'}]),methodError=$state(''),methodBusy=$state(false),outcome=$state<'approve'|'decline'>('approve');
   $effect(()=>{if(step!==2||!api)return;let live=true;methodBusy=true;methodError='';api.paymentMethods().then(v=>{if(live){paymentMethods=v.methods;if(!v.methods.some(m=>m.id===$tender))tender.set('cod');}}).catch(e=>{if(live){methodError=errText(e);paymentMethods=[{id:'cod',label:'Thanh toán khi nhận hàng'}];tender.set('cod')}}).finally(()=>{if(live)methodBusy=false});return()=>{live=false}});
   let repricedAccepted=$state(false),promoBusy=$state(false);
@@ -58,15 +61,15 @@
   }
   const quoteKey=()=>JSON.stringify([get(cartLines),get(fulfillment),get(couponCode),get(purchaseContext),get(draft).delivery_address]);
   async function quoteFor(next:number){
-    if(busy)return;message='';if(!api){go(next);return;}
+    if(busy||!ensureResolvedAdds())return;message='';if(!api){go(next);return;}
     if(!$fulfillment.option_id||!$fulfillment.slot){message='Vui lòng chọn dịch vụ và lịch nhận hàng.';return;}
     busy=true;const key=quoteKey();
-    try{const q=await api.quote(get(cartLines),get(fulfillment),get(couponCode),get(purchaseContext));if(key!==quoteKey())throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');acceptedQuote.set(q);repricedAccepted=false;if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){message=errText(e)}finally{busy=false;}
+    try{const q=await api.quote(get(cartLines),get(fulfillment),get(couponCode),get(purchaseContext));if(key!==quoteKey()||get(pendingAdds).length)throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');acceptedQuote.set(q);repricedAccepted=false;if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){message=errText(e)}finally{busy=false;}
   }
-  async function review(){if(api&&(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now())){acceptedQuote.set(null);await quoteFor(2);return;}go(3);}
+  async function review(){if(!ensureResolvedAdds())return;if(api&&(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now())){acceptedQuote.set(null);await quoteFor(2);return;}go(3);}
   async function buyerSubmit(e:SubmitEvent){e.preventDefault();if(!validBuyer){message='Vui lòng kiểm tra thông tin bắt buộc.';return;}await quoteFor(2);}
   async function submit(){
-    if(busy)return;
+    if(busy||!ensureResolvedAdds())return;
     if(!validBuyer||!$draft.accepted){message='Vui lòng kiểm tra đầy đủ thông tin và xác nhận trước khi đặt.';return;}
     busy=true;message='';const submitted=get(cartLines).map(l=>({...l}));
     try {
@@ -81,6 +84,7 @@
           }
           if(Date.parse(a.expires_at)<=Date.now()){tenderAttempt.set(null);throw new Error('Phiên sandbox đã hết hạn. Hãy thử lại.');}
         }
+        if(!ensureResolvedAdds())return;
         order=await api.place(submitted,{customer_name:$draft.customer_name,phone:$draft.phone,delivery_address:isPickup?'':$draft.delivery_address,note:[!isPickup&&$draft.recipient.trim()?'Người nhận: '+$draft.recipient.trim():'',$draft.note].filter(Boolean).join('; ')},$acceptedQuote.id,$tender,$tenderAttempt?.id);consumeCart(submitted);}
       else {const p=demoPricing(get(cartSubtotal),get(couponCode));if(p.coupon_error)throw new Error(couponErrors[p.coupon_error]);order=toView(placeMockOrder('standard',0,p.coupon_discount_vnd,get(couponCode)));}
       lastReceipt.set(order);draft.set(startDraft());clearCheckout();navigate('/checkout/success/'+encodeURIComponent(order.id));
@@ -112,8 +116,27 @@
     {/if}
     <section class="checkout-main">
     {#if step===0&&$cartSaveNotice}<p role="status" class="muted">{$cartSaveNotice} <a href="#/saved">Đã lưu</a></p>{/if}
+    {#if unresolvedAdds}
+      <section class="panel stack pending-adds" aria-label="Yêu cầu thêm vào giỏ">
+        <h2>{$hasPendingAdds?'Đang xác nhận sản phẩm':'Cần xử lý yêu cầu thêm sản phẩm'}</h2>
+        <p class="muted">Các sản phẩm dưới đây chưa được tính vào giỏ hàng và tổng tiền.</p>
+        {#each $pendingAdds as request (request.id)}
+          <article class="pending-add-row" aria-label={request.name+' · '+request.configuration}>
+            <strong>{request.name}</strong><p>{request.configuration||request.variantId} · Số lượng: {request.quantity}</p>
+            {#if request.phase==='pending'}
+              <p role="status">{request.message}</p>
+            {:else}
+              <p class="error" role="alert">Không thể thêm vào giỏ. {request.message}</p>
+              <div class="actions"><Button compact variant="secondary" onclick={()=>retryAdd(request.id)}>Thử lại</Button><Button compact variant="secondary" onclick={()=>dismissAdd(request.id)}>Bỏ yêu cầu</Button><a href={'#/products/'+encodeURIComponent(request.slug)}>Xem sản phẩm</a></div>
+            {/if}
+          </article>
+        {/each}
+        <small>Vui lòng chờ xác nhận hoặc xử lý yêu cầu chưa thành công trước khi tiếp tục đặt hàng.</small>
+      </section>
+    {/if}
     {#if !$cartLines.length}
-      <div class="empty"><h2>Giỏ hàng đang trống</h2><p class="muted">Thêm sản phẩm để bắt đầu mua sắm.</p><a class="call" href="#/catalog">Khám phá sản phẩm</a></div>
+      {#if unresolvedAdds}<div class="empty"><h2>Chưa có sản phẩm đã xác nhận</h2><p class="muted">Giỏ hàng chỉ thay đổi sau khi kiểm tra thành công.</p><Button disabled>Tiếp tục đặt hàng</Button></div>
+      {:else}<div class="empty"><h2>Giỏ hàng đang trống</h2><p class="muted">Thêm sản phẩm để bắt đầu mua sắm.</p><a class="call" href="#/catalog">Khám phá sản phẩm</a></div>{/if}
     {:else if step===0}
       <h2>Sản phẩm</h2>
       <ul class="lines">{#each $cartLines as l (l.key)}
@@ -125,6 +148,8 @@
       <p class="muted">{$cartCount} sản phẩm trong giỏ hàng</p>
       <details class="coupon" bind:open={couponOpen}><summary>Mã khuyến mãi{#if $couponCode} · {$couponCode}{/if}</summary>{#if !api}<small>Mã thử nghiệm: GRIP10</small>{/if}<form class="inline-form" onsubmit={(e)=>{e.preventDefault();couponCode.set(coupon.trim().toUpperCase())}}><Input label="Mã khuyến mãi" hideLabel bind:value={coupon} placeholder="Nhập mã khuyến mãi" required/><Button compact type="submit" variant="secondary">Áp dụng</Button>{#if $couponCode}<button type="button" class="link" onclick={()=>{coupon='';couponCode.set('')}}>Gỡ mã</button>{/if}</form>{#if couponMessage}<p role="status">{couponMessage}</p>{/if}</details>
       <Button disabled={promoBusy||blockCart||!!checkingLine||Boolean($promoSnapshot?.coupon_error)} onclick={()=>go(1)}>Tiếp tục đặt hàng</Button>
+    {:else if unresolvedAdds}
+      <div class="panel stack"><h2>Giỏ hàng chưa được xác nhận đầy đủ</h2><p>Hoàn tất hoặc bỏ yêu cầu thêm sản phẩm trước khi tiếp tục.</p><a href="#/cart">Về giỏ hàng</a></div>
     {:else if step===1}
       <form onsubmit={buyerSubmit} class="stack">
         <h2>Thông tin người mua</h2>
