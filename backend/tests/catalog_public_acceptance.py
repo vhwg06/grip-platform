@@ -47,6 +47,8 @@ resolve=lambda dims:req(url+'/moc/resolve',{'dimensions':dims})
 assert resolve({'finish':'Gỗ tối'})['variant']['id']=='dark'
 for dims in ({},{'a':'1'},{'finish':'unknown'},{'finish':'Gỗ tối','pack':'99'}):assert resolve(dims)['variant'] is None
 mutate("""UPDATE sellable_variants SET size_label='100 cm',pack='Bộ 4 chiếc' WHERE product_id='moc';
+-- Explicit ProductImage identity belongs to Mộc before attachment.
+INSERT INTO catalog_product_image_owner(media_id,product_id) VALUES ('side','moc');
 INSERT INTO catalog_product_media VALUES ('moc','side','/assets/side.png','Side',1,false);
 INSERT INTO catalog_variant_media VALUES ('moc','dark','side',0,true);
 UPDATE products SET slug='stable-moc' WHERE id='moc';""")
