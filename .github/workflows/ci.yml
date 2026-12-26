@@ -3,6 +3,7 @@ on:
   push:
     branches-ignore:
       - 'qa/**'
+      - 'validation/**'
   pull_request:
 permissions:
   contents: read

@@ -1,0 +1,61 @@
+name: GRIP hosted black-box QA
+on:
+  push:
+    branches: ['validation/release6-hosted-qa']
+    paths: ['.github/workflows/hosted-qa.yml', 'validation/hosted-qa/**']
+permissions:
+  contents: read
+jobs:
+  isolated-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: validation-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: acf89a0fc854db565cd49e562d9ab06cfadf5f53
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: b11c00bcb7662ceec300c447bddd4ad5a08fe2ae
+          path: qa-evidence-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build exact frozen product
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = 'acf89a0fc854db565cd49e562d9ab06cfadf5f53'
+          test "$(git -C qa-evidence-source rev-parse HEAD)" = 'b11c00bcb7662ceec300c447bddd4ad5a08fe2ae'
+          cd candidate/backend
+          cargo +stable build --locked --bins
+          cd ../frontend
+          npm ci
+          VITE_API_MODE=live VITE_API_BASE_URL=/api/v1 npm run build
+      - name: Install actual Chromium for browser QA
+        shell: bash
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: /tmp/gripqa-browsers
+        run: |
+          python -m pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+      - name: Run isolated hosted synthetic QA
+        shell: bash
+        run: bash validation-source/validation/hosted-qa/run.sh
+      - name: Preserve sanitized independent evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release6-hosted-qa-evidence
+          path: ${{ runner.temp }}/grip-hosted-artifacts/
+          retention-days: 14
+          if-no-files-found: warn
