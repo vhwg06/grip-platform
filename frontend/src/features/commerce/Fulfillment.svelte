@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {untrack} from 'svelte';
+  import {onMount} from 'svelte';
   import type {OrderService,ApiOrder,FulfillmentView,FulfillmentGroup} from './api';
   import {dateText,errText,statusLabel} from './order-view';
   import {refreshOrderDetail} from './order-refresh';
@@ -21,9 +21,9 @@
       return false;
     }finally{if(generation===epoch&&orderId===id)loading=false;}
   }
-  // Use the stable scalar ID rather than the refreshed order object; publishing
-  // new details to the parent must not recursively trigger another fetch.
-  $effect(()=>{const id=orderId;untrack(()=>{view=null;error='';notice='';void refreshCombined(id);});return()=>{epoch++;};});
+  // The parent keys this component by order ID. Fetch once per mount rather
+  // than observing the refreshed order prop, which could recursively reload.
+  onMount(()=>{void refreshCombined(orderId);return()=>{epoch++;};});
   async function reschedule(g:FulfillmentGroup){
     if(!slot||busy||loading||refreshRequired)return;
     const id=orderId,newSlot=slot,generation=epoch;busy=true;error='';notice='';

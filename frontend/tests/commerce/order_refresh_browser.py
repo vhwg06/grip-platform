@@ -27,11 +27,14 @@ with sync_playwright() as p:
  assert staff.post("/api/v1/admin/session",data={"token":os.environ["ADMIN_TOKEN"]}).status==204
  for width in (390,1440):
   for mode in ("normal","refresh-outage"):
-   page=b.new_page(viewport={"width":width,"height":900});errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+   page=b.new_page(viewport={"width":width,"height":900});errors=[];reads=[];page.on("pageerror",lambda e:errors.append(str(e)));page.on("request",lambda r:reads.append(r.url) if r.method=="GET" else None)
    page.goto(url+"/#/orders");order=place(page);oid=order["id"]
    page.goto(url+"/#/orders/"+oid)
    expect(header(page).get_by_text("Chờ xác nhận",exact=True)).to_be_visible()
    expect(page.get_by_role("link",name="Hủy đơn hàng",exact=True)).to_be_visible()
+   read_count=lambda:sum(x.endswith("/api/v1/orders/"+oid) or x.endswith("/api/v1/orders/"+oid+"/fulfillment") for x in reads)
+   initial_reads=read_count();assert initial_reads<=3,initial_reads
+   page.wait_for_timeout(350);assert read_count()==initial_reads,"Unexpected recursive initial refresh"
    page.get_by_role("button",name="Đổi lịch giao nhận",exact=True).click()
    page.get_by_label("Lịch mới").select_option(index=1)
    group=staff.get(f"/api/v1/admin/orders/{oid}/fulfillment").json()["groups"][0];original=group["slot"]
@@ -65,6 +68,7 @@ with sync_playwright() as p:
    expect(page.get_by_text("Đã hoàn thành",exact=True).first).to_be_visible()
    expect(page.get_by_role("link",name="Hủy đơn hàng",exact=True)).to_have_count(0)
    expect(page.get_by_text("Lịch hiện tại: "+original,exact=True)).to_be_visible()
+   final_reads=read_count();page.wait_for_timeout(350);assert read_count()==final_reads,"Unexpected recursive detail refresh"
    assert not errors,errors
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
    print(f"PASS R6-API-01 {width}px {mode}: stale reschedule rejected, original slot preserved, authoritative header + action refreshed",flush=True)
