@@ -1,0 +1,1390 @@
+{
+  "release": "9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd",
+  "cases": [
+    {
+      "id": "anonymous identity",
+      "status": "PASS",
+      "expected": "anonymous has no named operator",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nĐăng nhập quản trị\n\nPhiên này chỉ dành cho người vận hành.\n\nEmail quản trị\nMật khẩu quản trị\nDùng mã thiết lập quản trị\nĐăng nhập"
+    },
+    {
+      "id": "staff name",
+      "status": "PASS",
+      "expected": "real signed-in identity",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\nSản phẩm\n\nQuản lý sản phẩm, phiên bản và trạng thá"
+    },
+    {
+      "id": "support name / role",
+      "status": "PASS",
+      "expected": "correct role and forbidden catalog",
+      "actual": "Đến nội dung chính\nGRIP\nKhách hàng\nQA support\nHỗ trợ\nPhiên quản trị\nĐăng xuất\nKhách hàng\n← Sản phẩm\nKhách hàng\nTìm khách hàng\nTrạng thái\nTất cả\nHoạt động\nĐã vô hiệu hóa\nTìm kiếm\nQA Customer\nqa-customer@example.test\nHoạt động\nXem hồ sơ\nQA Other Customer\nqa-other@example.test\nHoạt động\nXem hồ sơ"
+    },
+    {
+      "id": "VARIANT-008 manual creation",
+      "status": "FAIL",
+      "expected": "normal manual SKU assignment trims/lowercases, duplicate refused exact code",
+      "actual": "[None, {'method': 'POST', 'path': '/admin/products/qa-r7-skus/variants/create', 'status': 409, 'payload': '{\"revision\":2,\"selection\":{\"7587f244-79d6-4399-bd0d-93bce74ab3e3\":\"c84d964e-d4e0-4add-afc0-ee4b723747d0\"},\"sku\":\"ABC-001\",\"label\":null}', 'response': {'error': 'SKU_ALREADY_EXISTS'}}, {'revision': 3, 'default_variant_id': None, 'id': 'qa-r7-skus', 'slug': 'qa-r7-skus', 'name': 'QA qa-r7-skus', 'category': 'Ghế băng', 'description': '', 'price_vnd': 0, 'stock': 0, 'status': 'draft', 'image': None, 'variants': []}]"
+    },
+    {
+      "id": "VARIANT-008 existing SKU edit",
+      "status": "PARTIAL",
+      "expected": "existing Variant SKU edit UI if offered, manual creation tested separately",
+      "actual": "[['text', 'Tên sản phẩm'], ['select-one', 'Danh mục\\nChọn danh mục\\nGhế băng'], ['text', 'Đường dẫn'], ['textarea', 'Mô tả'], ['select-one', 'Nhãn\\nKhông có nhãn\\nMới\\nNổi bật\\nBán chạy'], ['checkbox', 'QA Size qa-r7-skus'], ['checkbox', 'Chọn phiên bản'], ['number', 'Giá bán (₫)'], ['number', 'Tồn kho từ dịch vụ thương mại'], ['checkbox', 'Hoạt động'], ['checkbox', 'Phiên bản mặc định'], ['text', 'Đường dẫn ảnh nội bộ'], ['select-one', 'Định nghĩa thuộc tính\\nChọn thuộc tính\\nQA Size qa-r7-skus']]"
+    },
+    {
+      "id": "MODEL-013 active subcase",
+      "status": "PASS",
+      "expected": "active delete refused, remains actual public",
+      "actual": "(409, {'error': 'INVALID_PRODUCT_LIFECYCLE_TRANSITION'})"
+    },
+    {
+      "id": "VARIANT-001",
+      "status": "PASS",
+      "expected": "ordered dimensions and allowed values, duplicate refusal, display order independent identity",
+      "actual": "[(200, {'dimensions': [{'active': True, 'code': 'qa-r7-color', 'definition_id': '1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406', 'kind': 'enum', 'label': 'QA Color', 'role': 'finish', 'values': [{'active': True, 'key': 'e:qa-r7-red', 'label': 'QA Red', 'value': '5d6c46bf-149c-4ed6-8a6d-6553f9756de0'}, {'active': True, 'key': 'e:qa-r7-blue', 'label': 'QA Blue', 'value': '8141592b-08fb-43b9-8389-62aed82a74f3'}]}, {'active': True, 'code': 'qa-r7-exactdim-size', 'definition_id': '16e717e9-423a-4d94-9853-b9e455bb53a1', 'kind': 'enum', 'label': 'QA Size qa-r7-exactdim', 'role': 'size', 'values': [{'active': True, 'key': 'e:qa-r7-exactdim-m', 'label': 'QA M', 'value': '98bc2d68-7d40-4848-be24-5c74293d9399'}, {'active': True, 'key': 'e:qa-r7-exactdim-l', 'label': 'QA L', 'value': '0cf22372-fc0d-47c3-a368-e8c420d23e4b'}]}], 'revision': 2}), (422, {'error': 'VARIANT_DIMENSION_DUPLICATED'}), (200, {'dimensions': [{'active': True, 'code': 'qa-r7-exactdim-size', 'definition_id': '16e717e9-423a-4d94-9853-b9e455bb53a1', 'kind': 'enum', 'label': 'QA Size qa-r7-exactdim', 'role': 'size', 'values': [{'active': True, 'key': 'e:qa-r7-exactdim-m', 'label': 'QA M', 'value': '98bc2d68-7d40-4848-be24-5c74293d9399'}, {'active': True, 'key': 'e:qa-r7-exactdim-l', 'label': 'QA L', 'value': '0cf22372-fc0d-47c3-a368-e8c420d23e4b'}]}, {'active': True, 'code': 'qa-r7-color', 'definition_id': '1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406', 'kind': 'enum', 'label': 'QA Color', 'role': 'finish', 'values': [{'active': True, 'key': 'e:qa-r7-red', 'label': 'QA Red', 'value': '5d6c46bf-149c-4ed6-8a6d-6553f9756de0'}, {'active': True, 'key': 'e:qa-r7-blue', 'label': 'QA Blue', 'value': '8141592b-08fb-43b9-8389-62aed82a74f3'}]}], 'revision': 3}), ['qa-r7-color=e:qa-r7-blue|qa-r7-exactdim-size=e:qa-r7-exactdim-l', 'qa-r7-color=e:qa-r7-blue|qa-r7-exactdim-size=e:qa-r7-exactdim-m', 'qa-r7-color=e:qa-r7-red|qa-r7-exactdim-size=e:qa-r7-exactdim-l', 'qa-r7-color=e:qa-r7-red|qa-r7-exactdim-size=e:qa-r7-exactdim-m'], {'revision': 3, 'rows': [{'canonical': 'qa-r7-color=e:qa-r7-red|qa-r7-exactdim-size=e:qa-r7-exactdim-m', 'selection': {'16e717e9-423a-4d94-9853-b9e455bb53a1': '98bc2d68-7d40-4848-be24-5c74293d9399', '1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406': '5d6c46bf-149c-4ed6-8a6d-6553f9756de0'}, 'status': 'new', 'variant_id': None}, {'canonical': 'qa-r7-color=e:qa-r7-blue|qa-r7-exactdim-size=e:qa-r7-exactdim-m', 'selection': {'16e717e9-423a-4d94-9853-b9e455bb53a1': '98bc2d68-7d40-4848-be24-5c74293d9399', '1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406': '8141592b-08fb-43b9-8389-62aed82a74f3'}, 'status': 'new', 'variant_id': None}, {'canonical': 'qa-r7-color=e:qa-r7-red|qa-r7-exactdim-size=e:qa-r7-exactdim-l', 'selection': {'16e717e9-423a-4d94-9853-b9e455bb53a1': '0cf22372-fc0d-47c3-a368-e8c420d23e4b', '1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406': '5d6c46bf-149c-4ed6-8a6d-6553f9756de0'}, 'status': 'new', 'variant_id': None}, {'canonical': 'qa-r7-color=e:qa-r7-blue|qa-r7-exactdim-size=e:qa-r7-exactdim-l', 'selection': {'16e717e9-423a-4d94-9853-b9e455bb53a1': '0cf22372-fc0d-47c3-a368-e8c420d23e4b', '1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406': '8141592b-08fb-43b9-8389-62aed82a74f3'}, 'status': 'new', 'variant_id': None}], 'total': 4, 'warning': None}]"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r7-skus",
+        "name": "QA qa-r7-skus",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-skus"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r7-skus",
+        "slug": "qa-r7-skus",
+        "name": "QA qa-r7-skus",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r7-skus-size",
+        "name": "QA Size qa-r7-skus",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "7587f244-79d6-4399-bd0d-93bce74ab3e3",
+        "kind": "definition",
+        "code": "qa-r7-skus-size",
+        "name": "QA Size qa-r7-skus",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-skus-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "7587f244-79d6-4399-bd0d-93bce74ab3e3",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "ac746e32-cf63-4c65-8a63-c5082306d5fe",
+        "kind": "option",
+        "code": "qa-r7-skus-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "7587f244-79d6-4399-bd0d-93bce74ab3e3",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-skus-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "7587f244-79d6-4399-bd0d-93bce74ab3e3",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "c84d964e-d4e0-4add-afc0-ee4b723747d0",
+        "kind": "option",
+        "code": "qa-r7-skus-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "7587f244-79d6-4399-bd0d-93bce74ab3e3",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-skus/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "7587f244-79d6-4399-bd0d-93bce74ab3e3",
+            "role": "size",
+            "values": [
+              "ac746e32-cf63-4c65-8a63-c5082306d5fe",
+              "c84d964e-d4e0-4add-afc0-ee4b723747d0"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r7-skus-size",
+            "definition_id": "7587f244-79d6-4399-bd0d-93bce74ab3e3",
+            "kind": "enum",
+            "label": "QA Size qa-r7-skus",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r7-skus-m",
+                "label": "QA M",
+                "value": "ac746e32-cf63-4c65-8a63-c5082306d5fe"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r7-skus-l",
+                "label": "QA L",
+                "value": "c84d964e-d4e0-4add-afc0-ee4b723747d0"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-skus/combinations/preview",
+      "status": 200,
+      "payload": "{}",
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "qa-r7-skus-size=e:qa-r7-skus-m",
+            "selection": {
+              "7587f244-79d6-4399-bd0d-93bce74ab3e3": "ac746e32-cf63-4c65-8a63-c5082306d5fe"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-skus-size=e:qa-r7-skus-l",
+            "selection": {
+              "7587f244-79d6-4399-bd0d-93bce74ab3e3": "c84d964e-d4e0-4add-afc0-ee4b723747d0"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-skus/variants/create",
+      "status": 200,
+      "payload": "{\"revision\":1,\"selection\":{\"7587f244-79d6-4399-bd0d-93bce74ab3e3\":\"ac746e32-cf63-4c65-8a63-c5082306d5fe\"},\"sku\":\"ABC-001\",\"label\":null}",
+      "response": {
+        "revision": 2,
+        "status": "created",
+        "variant_id": "f7e170fa0d3b4907b508ffca6e63d885"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-skus/combinations/preview",
+      "status": 200,
+      "payload": "{}",
+      "response": {
+        "revision": 2,
+        "rows": [
+          {
+            "canonical": "qa-r7-skus-size=e:qa-r7-skus-m",
+            "selection": {
+              "7587f244-79d6-4399-bd0d-93bce74ab3e3": "ac746e32-cf63-4c65-8a63-c5082306d5fe"
+            },
+            "status": "existing",
+            "variant_id": "f7e170fa0d3b4907b508ffca6e63d885"
+          },
+          {
+            "canonical": "qa-r7-skus-size=e:qa-r7-skus-l",
+            "selection": {
+              "7587f244-79d6-4399-bd0d-93bce74ab3e3": "c84d964e-d4e0-4add-afc0-ee4b723747d0"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-skus/variants/create",
+      "status": 409,
+      "payload": "{\"revision\":2,\"selection\":{\"7587f244-79d6-4399-bd0d-93bce74ab3e3\":\"c84d964e-d4e0-4add-afc0-ee4b723747d0\"},\"sku\":\"ABC-001\",\"label\":null}",
+      "response": {
+        "error": "SKU_ALREADY_EXISTS"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r7-actdelete",
+        "name": "QA qa-r7-actdelete",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-actdelete"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r7-actdelete",
+        "slug": "qa-r7-actdelete",
+        "name": "QA qa-r7-actdelete",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r7-actdelete-size",
+        "name": "QA Size qa-r7-actdelete",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "2e2a949a-4455-4bb4-b57d-7868164b1236",
+        "kind": "definition",
+        "code": "qa-r7-actdelete-size",
+        "name": "QA Size qa-r7-actdelete",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-actdelete-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "2e2a949a-4455-4bb4-b57d-7868164b1236",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "75520eed-846e-4a36-9a9d-a24ae615d5a7",
+        "kind": "option",
+        "code": "qa-r7-actdelete-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "2e2a949a-4455-4bb4-b57d-7868164b1236",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-actdelete-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "2e2a949a-4455-4bb4-b57d-7868164b1236",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "bbfe47f5-fd7c-4ddf-b42c-12e6774d81e7",
+        "kind": "option",
+        "code": "qa-r7-actdelete-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "2e2a949a-4455-4bb4-b57d-7868164b1236",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-actdelete/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "2e2a949a-4455-4bb4-b57d-7868164b1236",
+            "role": "size",
+            "values": [
+              "75520eed-846e-4a36-9a9d-a24ae615d5a7",
+              "bbfe47f5-fd7c-4ddf-b42c-12e6774d81e7"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r7-actdelete-size",
+            "definition_id": "2e2a949a-4455-4bb4-b57d-7868164b1236",
+            "kind": "enum",
+            "label": "QA Size qa-r7-actdelete",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r7-actdelete-m",
+                "label": "QA M",
+                "value": "75520eed-846e-4a36-9a9d-a24ae615d5a7"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r7-actdelete-l",
+                "label": "QA L",
+                "value": "bbfe47f5-fd7c-4ddf-b42c-12e6774d81e7"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-actdelete/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "qa-r7-actdelete-size=e:qa-r7-actdelete-m",
+            "selection": {
+              "2e2a949a-4455-4bb4-b57d-7868164b1236": "75520eed-846e-4a36-9a9d-a24ae615d5a7"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-actdelete-size=e:qa-r7-actdelete-l",
+            "selection": {
+              "2e2a949a-4455-4bb4-b57d-7868164b1236": "bbfe47f5-fd7c-4ddf-b42c-12e6774d81e7"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-actdelete/combinations/generate",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "selected": [
+          {
+            "2e2a949a-4455-4bb4-b57d-7868164b1236": "75520eed-846e-4a36-9a9d-a24ae615d5a7"
+          }
+        ]
+      },
+      "response": {
+        "results": [
+          {
+            "index": 0,
+            "status": "created",
+            "variant_id": "c551b27b8531401a96e1934bea7636d7"
+          }
+        ],
+        "revision": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-actdelete/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "b672de7e-ad4d-4676-8c7e-e7ca2ae70d96",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA synthetic",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA synthetic",
+            "id": "b672de7e-ad4d-4676-8c7e-e7ca2ae70d96",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 2,
+        "revision": 1,
+        "schema_revision": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-actdelete/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "qa-r7-actdelete-size=e:qa-r7-actdelete-m",
+            "selection": {
+              "2e2a949a-4455-4bb4-b57d-7868164b1236": "75520eed-846e-4a36-9a9d-a24ae615d5a7"
+            },
+            "status": "existing",
+            "variant_id": "c551b27b8531401a96e1934bea7636d7"
+          },
+          {
+            "canonical": "qa-r7-actdelete-size=e:qa-r7-actdelete-l",
+            "selection": {
+              "2e2a949a-4455-4bb4-b57d-7868164b1236": "bbfe47f5-fd7c-4ddf-b42c-12e6774d81e7"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-actdelete/typed-variants/c551b27b8531401a96e1934bea7636d7",
+      "status": 200,
+      "payload": {
+        "revision": 3,
+        "price_vnd": 99000,
+        "stock": 3,
+        "active": true,
+        "default_variant_id": "c551b27b8531401a96e1934bea7636d7"
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 99000,
+        "revision": 4,
+        "stock": 3,
+        "variant_id": "c551b27b8531401a96e1934bea7636d7"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-actdelete",
+      "status": 200,
+      "payload": {
+        "id": "qa-r7-actdelete",
+        "name": "QA qa-r7-actdelete",
+        "slug": "qa-r7-actdelete",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "published",
+        "price_vnd": 99000,
+        "stock": 3,
+        "revision": 5,
+        "default_variant_id": "c551b27b8531401a96e1934bea7636d7",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "revision": 6,
+        "default_variant_id": "c551b27b8531401a96e1934bea7636d7",
+        "id": "qa-r7-actdelete",
+        "slug": "qa-r7-actdelete",
+        "name": "QA qa-r7-actdelete",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 99000,
+        "stock": 3,
+        "status": "published",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "c551b27b8531401a96e1934bea7636d7",
+            "label": "QA M",
+            "stock": 3,
+            "sku": "gr-c551b27b8531401a96e1934bea7636d7",
+            "finish": "",
+            "size": "QA M",
+            "pack": "",
+            "price_vnd": 99000
+          }
+        ]
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/products/qa-r7-actdelete",
+      "status": 409,
+      "payload": null,
+      "response": {
+        "error": "INVALID_PRODUCT_LIFECYCLE_TRANSITION"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r7-exactdim",
+        "name": "QA qa-r7-exactdim",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": [],
+        "slug": "qa-r7-exactdim"
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r7-exactdim",
+        "slug": "qa-r7-exactdim",
+        "name": "QA qa-r7-exactdim",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r7-exactdim-size",
+        "name": "QA Size qa-r7-exactdim",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+        "kind": "definition",
+        "code": "qa-r7-exactdim-size",
+        "name": "QA Size qa-r7-exactdim",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-exactdim-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "98bc2d68-7d40-4848-be24-5c74293d9399",
+        "kind": "option",
+        "code": "qa-r7-exactdim-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-exactdim-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "0cf22372-fc0d-47c3-a368-e8c420d23e4b",
+        "kind": "option",
+        "code": "qa-r7-exactdim-l",
+        "name": "QA L",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-exactdim/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+            "role": "size",
+            "values": [
+              "98bc2d68-7d40-4848-be24-5c74293d9399",
+              "0cf22372-fc0d-47c3-a368-e8c420d23e4b"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r7-exactdim-size",
+            "definition_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+            "kind": "enum",
+            "label": "QA Size qa-r7-exactdim",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r7-exactdim-m",
+                "label": "QA M",
+                "value": "98bc2d68-7d40-4848-be24-5c74293d9399"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r7-exactdim-l",
+                "label": "QA L",
+                "value": "0cf22372-fc0d-47c3-a368-e8c420d23e4b"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-r7-color",
+        "name": "QA Color",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406",
+        "kind": "definition",
+        "code": "qa-r7-color",
+        "name": "QA Color",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-red",
+        "name": "QA Red",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "5d6c46bf-149c-4ed6-8a6d-6553f9756de0",
+        "kind": "option",
+        "code": "qa-r7-red",
+        "name": "QA Red",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-r7-blue",
+        "name": "QA Blue",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "8141592b-08fb-43b9-8389-62aed82a74f3",
+        "kind": "option",
+        "code": "qa-r7-blue",
+        "name": "QA Blue",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-exactdim/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "qa-r7-exactdim-size=e:qa-r7-exactdim-m",
+            "selection": {
+              "16e717e9-423a-4d94-9853-b9e455bb53a1": "98bc2d68-7d40-4848-be24-5c74293d9399"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-exactdim-size=e:qa-r7-exactdim-l",
+            "selection": {
+              "16e717e9-423a-4d94-9853-b9e455bb53a1": "0cf22372-fc0d-47c3-a368-e8c420d23e4b"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-exactdim/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "dimensions": [
+          {
+            "definition_id": "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406",
+            "role": "finish",
+            "values": [
+              "5d6c46bf-149c-4ed6-8a6d-6553f9756de0",
+              "8141592b-08fb-43b9-8389-62aed82a74f3"
+            ]
+          },
+          {
+            "definition_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+            "role": "size",
+            "values": [
+              "98bc2d68-7d40-4848-be24-5c74293d9399",
+              "0cf22372-fc0d-47c3-a368-e8c420d23e4b"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r7-color",
+            "definition_id": "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406",
+            "kind": "enum",
+            "label": "QA Color",
+            "role": "finish",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r7-red",
+                "label": "QA Red",
+                "value": "5d6c46bf-149c-4ed6-8a6d-6553f9756de0"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r7-blue",
+                "label": "QA Blue",
+                "value": "8141592b-08fb-43b9-8389-62aed82a74f3"
+              }
+            ]
+          },
+          {
+            "active": true,
+            "code": "qa-r7-exactdim-size",
+            "definition_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+            "kind": "enum",
+            "label": "QA Size qa-r7-exactdim",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r7-exactdim-m",
+                "label": "QA M",
+                "value": "98bc2d68-7d40-4848-be24-5c74293d9399"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r7-exactdim-l",
+                "label": "QA L",
+                "value": "0cf22372-fc0d-47c3-a368-e8c420d23e4b"
+              }
+            ]
+          }
+        ],
+        "revision": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-exactdim/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 2,
+        "rows": [
+          {
+            "canonical": "qa-r7-color=e:qa-r7-red|qa-r7-exactdim-size=e:qa-r7-exactdim-m",
+            "selection": {
+              "16e717e9-423a-4d94-9853-b9e455bb53a1": "98bc2d68-7d40-4848-be24-5c74293d9399",
+              "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406": "5d6c46bf-149c-4ed6-8a6d-6553f9756de0"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-color=e:qa-r7-red|qa-r7-exactdim-size=e:qa-r7-exactdim-l",
+            "selection": {
+              "16e717e9-423a-4d94-9853-b9e455bb53a1": "0cf22372-fc0d-47c3-a368-e8c420d23e4b",
+              "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406": "5d6c46bf-149c-4ed6-8a6d-6553f9756de0"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-color=e:qa-r7-blue|qa-r7-exactdim-size=e:qa-r7-exactdim-m",
+            "selection": {
+              "16e717e9-423a-4d94-9853-b9e455bb53a1": "98bc2d68-7d40-4848-be24-5c74293d9399",
+              "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406": "8141592b-08fb-43b9-8389-62aed82a74f3"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-color=e:qa-r7-blue|qa-r7-exactdim-size=e:qa-r7-exactdim-l",
+            "selection": {
+              "16e717e9-423a-4d94-9853-b9e455bb53a1": "0cf22372-fc0d-47c3-a368-e8c420d23e4b",
+              "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406": "8141592b-08fb-43b9-8389-62aed82a74f3"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-exactdim/dimensions",
+      "status": 422,
+      "payload": {
+        "revision": 2,
+        "dimensions": [
+          {
+            "definition_id": "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406",
+            "role": "finish",
+            "values": [
+              "5d6c46bf-149c-4ed6-8a6d-6553f9756de0",
+              "8141592b-08fb-43b9-8389-62aed82a74f3"
+            ]
+          },
+          {
+            "definition_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+            "role": "size",
+            "values": [
+              "98bc2d68-7d40-4848-be24-5c74293d9399",
+              "0cf22372-fc0d-47c3-a368-e8c420d23e4b"
+            ]
+          },
+          {
+            "definition_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+            "role": "size",
+            "values": [
+              "98bc2d68-7d40-4848-be24-5c74293d9399",
+              "0cf22372-fc0d-47c3-a368-e8c420d23e4b"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "error": "VARIANT_DIMENSION_DUPLICATED"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-exactdim/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 2,
+        "dimensions": [
+          {
+            "definition_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+            "role": "size",
+            "values": [
+              "98bc2d68-7d40-4848-be24-5c74293d9399",
+              "0cf22372-fc0d-47c3-a368-e8c420d23e4b"
+            ]
+          },
+          {
+            "definition_id": "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406",
+            "role": "finish",
+            "values": [
+              "5d6c46bf-149c-4ed6-8a6d-6553f9756de0",
+              "8141592b-08fb-43b9-8389-62aed82a74f3"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "qa-r7-exactdim-size",
+            "definition_id": "16e717e9-423a-4d94-9853-b9e455bb53a1",
+            "kind": "enum",
+            "label": "QA Size qa-r7-exactdim",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r7-exactdim-m",
+                "label": "QA M",
+                "value": "98bc2d68-7d40-4848-be24-5c74293d9399"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r7-exactdim-l",
+                "label": "QA L",
+                "value": "0cf22372-fc0d-47c3-a368-e8c420d23e4b"
+              }
+            ]
+          },
+          {
+            "active": true,
+            "code": "qa-r7-color",
+            "definition_id": "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406",
+            "kind": "enum",
+            "label": "QA Color",
+            "role": "finish",
+            "values": [
+              {
+                "active": true,
+                "key": "e:qa-r7-red",
+                "label": "QA Red",
+                "value": "5d6c46bf-149c-4ed6-8a6d-6553f9756de0"
+              },
+              {
+                "active": true,
+                "key": "e:qa-r7-blue",
+                "label": "QA Blue",
+                "value": "8141592b-08fb-43b9-8389-62aed82a74f3"
+              }
+            ]
+          }
+        ],
+        "revision": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-exactdim/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "qa-r7-color=e:qa-r7-red|qa-r7-exactdim-size=e:qa-r7-exactdim-m",
+            "selection": {
+              "16e717e9-423a-4d94-9853-b9e455bb53a1": "98bc2d68-7d40-4848-be24-5c74293d9399",
+              "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406": "5d6c46bf-149c-4ed6-8a6d-6553f9756de0"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-color=e:qa-r7-blue|qa-r7-exactdim-size=e:qa-r7-exactdim-m",
+            "selection": {
+              "16e717e9-423a-4d94-9853-b9e455bb53a1": "98bc2d68-7d40-4848-be24-5c74293d9399",
+              "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406": "8141592b-08fb-43b9-8389-62aed82a74f3"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-color=e:qa-r7-red|qa-r7-exactdim-size=e:qa-r7-exactdim-l",
+            "selection": {
+              "16e717e9-423a-4d94-9853-b9e455bb53a1": "0cf22372-fc0d-47c3-a368-e8c420d23e4b",
+              "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406": "5d6c46bf-149c-4ed6-8a6d-6553f9756de0"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "qa-r7-color=e:qa-r7-blue|qa-r7-exactdim-size=e:qa-r7-exactdim-l",
+            "selection": {
+              "16e717e9-423a-4d94-9853-b9e455bb53a1": "0cf22372-fc0d-47c3-a368-e8c420d23e4b",
+              "1f3f9c9d-e3d9-4dea-b7ed-d6ce9efc5406": "8141592b-08fb-43b9-8389-62aed82a74f3"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      }
+    }
+  ]
+}
