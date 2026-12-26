@@ -1,0 +1,96 @@
+CASE [390, 'G21 same selection only one', 'PASS', '']
+CASE [390, 'G21 recipient can shop exact variant', 'PASS', '']
+CASE [390, 'G21 recipient independently saves item', 'PASS', '']
+CASE [390, 'G21 source unchanged by recipient', 'PASS', '']
+CASE [390, 'G21 owner remove source item', 'PASS', '']
+CASE [390, 'G21 recipient saved independent after remove', 'PASS', '']
+CASE [390, 'G21 current catalog updated', 'PASS', '']
+CASE [390, 'G21 saved list current price', 'PASS', '']
+CASE [390, 'G21 independent recipient saved price live', 'PASS', '']
+CASE [390, 'G21 recipient shared link current price', 'PASS', '']
+CASE [390, 'G21 discontinued no cart add', 'PASS', '']
+CASE [390, 'G21 named deletion persisted', 'PASS', '']
+G21-saved-current-price http://127.0.0.1:5193/#/account/saved Đến nội dung chính
+GRIP
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 1
+Đã lưu
+1 lựa chọn
+Chia sẻ
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.980.000₫
+Biến thể: Gỗ tối
+Xem chi tiết và lựa chọn
+Thêm vào giỏ hàng
+Xóa khỏi danh sách
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'button', 'Thêm vào giỏ hàng', None], ['BUTTON', 'submit', 'Xóa khỏi danh sách', None]]
+CASE [390, 'G21 saved list current price', 'PASS', '']
+G21-recipient-price-current http://127.0.0.1:5193/#/account/saved Đến nội dung chính
+GRIP
+1
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 1
+Đã lưu
+1 lựa chọn
+Chia sẻ
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.980.000₫
+Biến thể: Gỗ tối
+Xem chi tiết và lựa chọn
+Thêm vào giỏ hàng
+Xóa khỏi danh sách
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'button', 'Thêm vào giỏ hàng', None], ['BUTTON', 'submit', 'Xóa khỏi danh sách', None]]
+CASE [390, 'G21 independent recipient saved price live', 'PASS', '']
+G21-shared-live-price http://127.0.0.1:5193/#/saved?share=[synthetic-id] Đến nội dung chính
+GRIP
+1
+Danh sách được chia sẻ
+
+Người nhận chỉ xem được các sản phẩm trong danh sách.
+
+Đã lưu
+1 lựa chọn
+Sao chép danh sách
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.980.000₫
+Biến thể: Gỗ tối
+Xem chi tiết và lựa chọn
+Thêm vào giỏ hàng
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Sao chép danh sách', None], ['BUTTON', 'button', 'Thêm vào giỏ hàng', None]]
+CASE [390, 'G21 recipient shared link current price', 'PASS', '']
+G21-saved-withdrawn http://127.0.0.1:5193/#/account/saved Đến nội dung chính
+GRIP
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 1
+Đã lưu
+1 lựa chọn
+Chia sẻ
+Sản phẩm không còn khả dụng
+Không thể mua sản phẩm này từ danh mục hiện tại.
+Xóa khỏi danh sách
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'submit', 'Xóa khỏi danh sách', None]]
+CASE [390, 'G21 discontinued no cart add', 'PASS', '']
