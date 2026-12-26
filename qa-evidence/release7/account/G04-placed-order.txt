@@ -1,0 +1,37 @@
+G04-business-order-success http://127.0.0.1:5193/#/checkout/success/[synthetic-id] Đến nội dung chính
+GRIP
+GRIP / ĐƠN HÀNG
+Đã đặt hàng thành công
+
+Mã đơn giúp bạn xem lại chi tiết và theo dõi trạng thái.
+
+Mã đơn hàng
+GR-056043987B62
+Tổng đơn hàng
+12.050.000 ₫
+Xem chi tiết đơn hàng
+CONTROLS [['BUTTON', 'button', '', None]]
+CASE [390, 'G05 obsolete quotation no acceptance', 'PASS', '']
+CASE [390, 'G05 v1 and v2 retained', 'PASS', '']
+CASE [390, 'G05 accepted current only', 'PASS', '']
+CASE [390, 'G04 quote handoff cart actual business', 'PASS', '']
+CASE [390, 'G04 handoff has no order', 'PASS', '']
+CASE [390, 'G04 staff price saved', 'PASS', '']
+CASE [390, 'G04 current price revalidated in cart', 'PASS', 'g\nMua cho: QA R6 business· Từ báo giá: [synthetic-id]\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n11.970.000\xa0₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n11.970.000\xa0₫\nSản phẩm\nGhế băng Cella\nGỗ tối\nXóa\n−\n3\n+\nĐơn g']
+CASE [390, 'G04 checkout revalidated current price', 'PASS', '']
+CASE [390, 'G04 changed quote placement requires explicit acknowledgment', 'PASS', '']
+History guessed route incomplete (not product defect):
+G04-history-after-removal http://127.0.0.1:5193/#/account/orders Đến nội dung chính
+GRIP
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Không tìm thấy mục tài khoản
+Quay lại tổng quan
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', 'Đăng xuất', None]]
