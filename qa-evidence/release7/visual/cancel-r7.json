@@ -1,0 +1,123 @@
+{
+  "candidate": "9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd",
+  "samples": [
+    {
+      "local": "2026-12-26T19:19:37.385550+07:00",
+      "utc": "2026-12-26T12:19:37.385593+00:00",
+      "list": false,
+      "detail": [
+        "Nội dung không khả dụng"
+      ],
+      "network": [
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "containsCanceled": false
+        },
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "containsCanceled": false
+        },
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "containsCanceled": false
+        },
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "containsCanceled": false
+        }
+      ]
+    },
+    {
+      "local": "2026-12-26T19:20:25.664174+07:00",
+      "utc": "2026-12-26T12:20:25.664257+00:00",
+      "list": false,
+      "detail": [
+        "Nội dung không khả dụng"
+      ],
+      "network": [
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "containsCanceled": false
+        },
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "containsCanceled": false
+        },
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "containsCanceled": false
+        },
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "containsCanceled": false
+        }
+      ]
+    },
+    {
+      "local": "2026-12-26T19:20:28.083656+07:00",
+      "utc": "2026-12-26T12:20:28.083685+00:00",
+      "list": false,
+      "detail": [
+        "Nội dung không khả dụng"
+      ],
+      "network": [
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "containsCanceled": false
+        },
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "containsCanceled": false
+        },
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "containsCanceled": false
+        },
+        {
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "containsCanceled": false
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "timestamp": "2026-12-26T19:19:33.365421+07:00",
+      "method": "PUT",
+      "path": "http://127.0.0.1:5196/api/v1/admin/content/f5cf46b5-f2aa-4a38-9953-4afccd097607/schedule",
+      "schedule": {
+        "publish_at": "2026-12-26T12:20:00.000Z",
+        "unpublish_at": null
+      }
+    },
+    {
+      "timestamp": "2026-12-26T19:19:33.633737+07:00",
+      "method": "PUT",
+      "path": "http://127.0.0.1:5196/api/v1/admin/content/f5cf46b5-f2aa-4a38-9953-4afccd097607/schedule",
+      "schedule": {
+        "publish_at": null,
+        "unpublish_at": null
+      }
+    }
+  ],
+  "draft": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã lưu bản nháp.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 confirmed cancellation synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/f5cf46b5-f2aa-4a38-9953-4afccd097607/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 confirmed cancellation synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-confirmed-cancel\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết thử nghiệm hủy lịch.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group: Lên lịch\n      - button \"Lưu trữ nội dung\"",
+  "dueLocal": "2026-12-26T19:20:00+07:00",
+  "dueUTC": "2026-12-26T12:20:00+00:00",
+  "scheduled": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 confirmed cancellation synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/f5cf46b5-f2aa-4a38-9953-4afccd097607/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\" [disabled]:\n      - option \"Bài viết\" [disabled] [selected]\n      - option \"Cẩm nang\" [disabled]\n      - option \"Bộ chủ đề\" [disabled]\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\" [disabled]: QA R7 confirmed cancellation synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\" [disabled]:\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-confirmed-cancel\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\" [disabled]: Bài viết thử nghiệm hủy lịch.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\" [disabled]\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked] [disabled]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\" [disabled]\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\" [disabled]\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\" [disabled]\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\" [disabled]\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\" [disabled]\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\" [disabled]\n    - text: Nội dung\n    - textbox \"Nội dung\" [disabled]: Nội dung thử nghiệm.\n    - text: Loại khối\n    - combobox \"Loại khối\" [disabled]:\n      - option \"Tiêu đề mục\" [disabled]\n      - option \"Đoạn văn\" [disabled] [selected]\n      - option \"Ghi chú\" [disabled]\n      - option \"Sản phẩm\" [disabled]\n      - option \"Nhóm sản phẩm\" [disabled]\n      - option \"Hình ảnh\" [disabled]\n      - option \"Danh mục\" [disabled]\n      - option \"Nội dung liên quan\" [disabled]\n      - option \"Giải pháp doanh nghiệp\" [disabled]\n    - button \"Thêm khối\" [disabled]\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Đang lưu…\" [disabled]\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\" [disabled]\n      - group:\n        - text: Lên lịch\n        - paragraph: \"Múi giờ: Asia/Bangkok\"\n        - text: Giờ xuất bản\n        - textbox \"Giờ xuất bản\" [disabled]: 2026-12-26T19:20\n        - text: Giờ gỡ\n        - textbox \"Giờ gỡ\" [disabled]\n        - button \"Lưu lịch\" [disabled]\n        - button \"Hủy lịch\" [disabled]\n      - button \"Lưu trữ nội dung\" [disabled]",
+  "cancelConfirmed": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã hủy lịch.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 confirmed cancellation synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/f5cf46b5-f2aa-4a38-9953-4afccd097607/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 confirmed cancellation synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-confirmed-cancel\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết thử nghiệm hủy lịch.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group:\n        - text: Lên lịch\n        - paragraph: \"Múi giờ: Asia/Bangkok\"\n        - text: Giờ xuất bản\n        - textbox \"Giờ xuất bản\"\n        - text: Giờ gỡ\n        - textbox \"Giờ gỡ\"\n        - button \"Lưu lịch\" [disabled]\n      - button \"Lưu trữ nội dung\"",
+  "cancelTime": "2026-12-26T19:19:34.344576+07:00",
+  "reloadAfterCancel": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 confirmed cancellation synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/f5cf46b5-f2aa-4a38-9953-4afccd097607/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 confirmed cancellation synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-confirmed-cancel\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết thử nghiệm hủy lịch.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group: Lên lịch\n      - button \"Lưu trữ nội dung\"",
+  "afterDueAdmin": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 confirmed cancellation synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/f5cf46b5-f2aa-4a38-9953-4afccd097607/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 confirmed cancellation synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-confirmed-cancel\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết thử nghiệm hủy lịch.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group: Lên lịch\n      - button \"Lưu trữ nội dung\""
+}

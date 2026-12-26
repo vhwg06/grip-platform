@@ -1,0 +1,1445 @@
+{
+  "candidate": "9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd",
+  "samples": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Ghế băng · GRIP",
+      "headings": [
+        "Ghế băng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "catalog",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Bộ sưu tập · GRIP",
+      "headings": [
+        "Bộ sưu tập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "collections",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Tìm kiếm · GRIP",
+      "headings": [
+        "Tìm kiếm"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "search",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Ghế băng Mộc · GRIP",
+      "headings": [
+        "Ghế băng Mộc"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "products/moc",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Giỏ hàng của bạn · GRIP",
+      "headings": [
+        "Giỏ hàng của bạn"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "cart",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Thông tin người mua & giao hàng · GRIP",
+      "headings": [
+        "Thông tin người mua & giao hàng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "checkout",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Đăng nhập · GRIP",
+      "headings": [
+        "Đăng nhập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "account",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Đăng nhập · GRIP",
+      "headings": [
+        "Đăng nhập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "business",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Ý tưởng và cẩm nang · GRIP",
+      "headings": [
+        "Ý tưởng và cẩm nang"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "content",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Đơn hàng của tôi · GRIP",
+      "headings": [
+        "Đơn hàng của tôi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "orders",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Đăng nhập quản trị · GRIP",
+      "headings": [
+        "Đăng nhập quản trị"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/products",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Ghế băng · GRIP",
+      "headings": [
+        "Ghế băng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "catalog",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Bộ sưu tập · GRIP",
+      "headings": [
+        "Bộ sưu tập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "collections",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Tìm kiếm · GRIP",
+      "headings": [
+        "Tìm kiếm"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "search",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Ghế băng Mộc · GRIP",
+      "headings": [
+        "Ghế băng Mộc"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "products/moc",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Giỏ hàng của bạn · GRIP",
+      "headings": [
+        "Giỏ hàng của bạn"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "cart",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Thông tin người mua & giao hàng · GRIP",
+      "headings": [
+        "Thông tin người mua & giao hàng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "checkout",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Đăng nhập · GRIP",
+      "headings": [
+        "Đăng nhập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "account",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Đăng nhập · GRIP",
+      "headings": [
+        "Đăng nhập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "business",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Ý tưởng và cẩm nang · GRIP",
+      "headings": [
+        "Ý tưởng và cẩm nang"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "content",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Đơn hàng của tôi · GRIP",
+      "headings": [
+        "Đơn hàng của tôi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "orders",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Đăng nhập quản trị · GRIP",
+      "headings": [
+        "Đăng nhập quản trị"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/products",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Ghế băng · GRIP",
+      "headings": [
+        "Ghế băng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "catalog",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Bộ sưu tập · GRIP",
+      "headings": [
+        "Bộ sưu tập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "collections",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Tìm kiếm · GRIP",
+      "headings": [
+        "Tìm kiếm"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "search",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Ghế băng Mộc · GRIP",
+      "headings": [
+        "Ghế băng Mộc"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "products/moc",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Giỏ hàng của bạn · GRIP",
+      "headings": [
+        "Giỏ hàng của bạn"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "cart",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Thông tin người mua & giao hàng · GRIP",
+      "headings": [
+        "Thông tin người mua & giao hàng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "checkout",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Đăng nhập · GRIP",
+      "headings": [
+        "Đăng nhập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "account",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Đăng nhập · GRIP",
+      "headings": [
+        "Đăng nhập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "business",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Ý tưởng và cẩm nang · GRIP",
+      "headings": [
+        "Ý tưởng và cẩm nang"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "content",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Đơn hàng của tôi · GRIP",
+      "headings": [
+        "Đơn hàng của tôi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "orders",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Đăng nhập quản trị · GRIP",
+      "headings": [
+        "Đăng nhập quản trị"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/products",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Ghế băng · GRIP",
+      "headings": [
+        "Ghế băng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "catalog",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Bộ sưu tập · GRIP",
+      "headings": [
+        "Bộ sưu tập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "collections",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Tìm kiếm · GRIP",
+      "headings": [
+        "Tìm kiếm"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "search",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Ghế băng Mộc · GRIP",
+      "headings": [
+        "Ghế băng Mộc"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "products/moc",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Giỏ hàng của bạn · GRIP",
+      "headings": [
+        "Giỏ hàng của bạn"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "cart",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Thông tin người mua & giao hàng · GRIP",
+      "headings": [
+        "Thông tin người mua & giao hàng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "checkout",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Đăng nhập · GRIP",
+      "headings": [
+        "Đăng nhập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "account",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Đăng nhập · GRIP",
+      "headings": [
+        "Đăng nhập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "business",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Ý tưởng và cẩm nang · GRIP",
+      "headings": [
+        "Ý tưởng và cẩm nang"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "content",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Đơn hàng của tôi · GRIP",
+      "headings": [
+        "Đơn hàng của tôi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "orders",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Đăng nhập quản trị · GRIP",
+      "headings": [
+        "Đăng nhập quản trị"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/products",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Ghế băng · GRIP",
+      "headings": [
+        "Ghế băng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "catalog",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Bộ sưu tập · GRIP",
+      "headings": [
+        "Bộ sưu tập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "collections",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Tìm kiếm · GRIP",
+      "headings": [
+        "Tìm kiếm"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "search",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Ghế băng Mộc · GRIP",
+      "headings": [
+        "Ghế băng Mộc"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "products/moc",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Giỏ hàng của bạn · GRIP",
+      "headings": [
+        "Giỏ hàng của bạn"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "cart",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Thông tin người mua & giao hàng · GRIP",
+      "headings": [
+        "Thông tin người mua & giao hàng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "checkout",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Đăng nhập · GRIP",
+      "headings": [
+        "Đăng nhập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "account",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Đăng nhập · GRIP",
+      "headings": [
+        "Đăng nhập"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "business",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Ý tưởng và cẩm nang · GRIP",
+      "headings": [
+        "Ý tưởng và cẩm nang"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "content",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Đơn hàng của tôi · GRIP",
+      "headings": [
+        "Đơn hàng của tôi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "orders",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Đăng nhập quản trị · GRIP",
+      "headings": [
+        "Đăng nhập quản trị"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/products",
+      "role": "anon",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Đăng nhập quản trị · GRIP",
+      "headings": [
+        "Đăng nhập quản trị"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/products",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Đăng nhập quản trị · GRIP",
+      "headings": [
+        "Đăng nhập quản trị"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/orders",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Hậu mãi · GRIP",
+      "headings": [
+        "Hậu mãi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/aftersales",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Business Solutions · GRIP",
+      "headings": [
+        "Business Solutions"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/business",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "lang": "vi",
+      "title": "Khuyến mãi · GRIP",
+      "headings": [
+        "Khuyến mãi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/promotions",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Sản phẩm · GRIP",
+      "headings": [
+        "Sản phẩm"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/products",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Đơn hàng · GRIP",
+      "headings": [
+        "Đơn hàng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/orders",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Hậu mãi · GRIP",
+      "headings": [
+        "Hậu mãi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/aftersales",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Business Solutions · GRIP",
+      "headings": [
+        "Business Solutions"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/business",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "lang": "vi",
+      "title": "Khuyến mãi · GRIP",
+      "headings": [
+        "Khuyến mãi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/promotions",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Sản phẩm · GRIP",
+      "headings": [
+        "Sản phẩm"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/products",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Đơn hàng · GRIP",
+      "headings": [
+        "Đơn hàng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/orders",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Hậu mãi · GRIP",
+      "headings": [
+        "Hậu mãi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/aftersales",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Business Solutions · GRIP",
+      "headings": [
+        "Business Solutions"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/business",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "lang": "vi",
+      "title": "Khuyến mãi · GRIP",
+      "headings": [
+        "Khuyến mãi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/promotions",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Sản phẩm · GRIP",
+      "headings": [
+        "Sản phẩm"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/products",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Đơn hàng · GRIP",
+      "headings": [
+        "Đơn hàng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/orders",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Hậu mãi · GRIP",
+      "headings": [
+        "Hậu mãi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/aftersales",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Business Solutions · GRIP",
+      "headings": [
+        "Business Solutions"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/business",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "lang": "vi",
+      "title": "Khuyến mãi · GRIP",
+      "headings": [
+        "Khuyến mãi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/promotions",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Sản phẩm · GRIP",
+      "headings": [
+        "Sản phẩm"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/products",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Đơn hàng · GRIP",
+      "headings": [
+        "Đơn hàng"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/orders",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Hậu mãi · GRIP",
+      "headings": [
+        "Hậu mãi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/aftersales",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Business Solutions · GRIP",
+      "headings": [
+        "Business Solutions"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/business",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "lang": "vi",
+      "title": "Khuyến mãi · GRIP",
+      "headings": [
+        "Khuyến mãi"
+      ],
+      "imagesMissing": [],
+      "missingAlt": 0,
+      "route": "admin/promotions",
+      "role": "staff",
+      "main": 1,
+      "nameless": {}
+    }
+  ],
+  "metrics": [
+    {
+      "name": "catalog",
+      "reference_size": [
+        180,
+        1024
+      ],
+      "exact_pct": 54.295,
+      "different_gt10_pct": 9.28,
+      "mae": 3.988
+    },
+    {
+      "name": "header-mobile",
+      "reference_size": [
+        390,
+        64
+      ],
+      "exact_pct": 98.922,
+      "different_gt10_pct": 0.657,
+      "mae": 0.233
+    },
+    {
+      "name": "header-desktop",
+      "reference_size": [
+        1024,
+        53
+      ],
+      "exact_pct": 82.039,
+      "different_gt10_pct": 7.158,
+      "mae": 3.0
+    }
+  ],
+  "interaction": {
+    "catalogTitle": "Ghế băng · GRIP",
+    "pdpFocus": {
+      "tag": "MAIN",
+      "text": "Khám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn",
+      "main": true,
+      "outline": "rgb(36, 33, 29) none 3px",
+      "title": "Ghế băng Mộc · GRIP"
+    },
+    "nextTab": {
+      "tag": "A",
+      "text": "Khám phá",
+      "main": true,
+      "outline": "rgb(128, 95, 36) solid 2px",
+      "title": "Ghế băng Mộc · GRIP"
+    },
+    "beforeCategory": [
+      {
+        "role": null,
+        "live": "polite",
+        "text": "3 sản phẩm"
+      }
+    ],
+    "afterCategory": {
+      "live": [
+        {
+          "role": null,
+          "live": "polite",
+          "text": "0 sản phẩm"
+        }
+      ],
+      "focus": {
+        "tag": "BUTTON",
+        "text": "Ghế sofa",
+        "main": true,
+        "outline": "rgb(36, 33, 29) none 3px",
+        "title": "Ghế sofa · GRIP"
+      },
+      "url": "/catalog"
+    },
+    "skipBefore": {
+      "tag": "A",
+      "text": "Khám phá",
+      "main": true,
+      "outline": "rgb(128, 95, 36) solid 2px",
+      "title": "Ghế băng Mộc · GRIP"
+    },
+    "skipAfter": {
+      "tag": "MAIN",
+      "text": "Khám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băn",
+      "main": true,
+      "outline": "rgb(36, 33, 29) none 3px",
+      "title": "Ghế băng · GRIP"
+    },
+    "menuTab": {
+      "tag": "A",
+      "text": "Khám phá",
+      "main": false,
+      "outline": "rgb(128, 95, 36) solid 2px",
+      "title": "Ghế băng · GRIP"
+    },
+    "menuEscape": {
+      "tag": "BUTTON",
+      "text": "Mở menu",
+      "main": false,
+      "outline": "rgb(128, 95, 36) solid 2px",
+      "title": "Ghế băng · GRIP"
+    },
+    "filterOpen": {
+      "focus": {
+        "tag": "BUTTON",
+        "text": "Đóng bộ lọc",
+        "main": true,
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "title": "Ghế băng · GRIP"
+      },
+      "dialogs": 1
+    },
+    "filterTabs": [
+      {
+        "tag": "SUMMARY",
+        "text": "Danh mục",
+        "main": true,
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "title": "Ghế băng · GRIP"
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Chất liệu",
+        "main": true,
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "title": "Ghế băng · GRIP"
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Giá",
+        "main": true,
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "title": "Ghế băng · GRIP"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Xem 3 sản phẩm",
+        "main": true,
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "title": "Ghế băng · GRIP"
+      },
+      {
+        "tag": "BODY",
+        "text": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thư",
+        "main": false,
+        "outline": "rgb(36, 33, 29) none 3px",
+        "title": "Ghế băng · GRIP"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Đóng bộ lọc",
+        "main": true,
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "title": "Ghế băng · GRIP"
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Danh mục",
+        "main": true,
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "title": "Ghế băng · GRIP"
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Chất liệu",
+        "main": true,
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "title": "Ghế băng · GRIP"
+      }
+    ],
+    "filterEscape": {
+      "tag": "BUTTON",
+      "text": "Lọc sản phẩm",
+      "main": true,
+      "outline": "rgb(128, 95, 36) solid 2px",
+      "title": "Ghế băng · GRIP"
+    }
+  },
+  "exceptions": [],
+  "browser": "158.0.8127.0",
+  "geometry": {
+    "section": {
+      "text": "Gợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệ",
+      "box": [
+        24,
+        1808,
+        342,
+        340
+      ],
+      "lineHeight": "24px",
+      "fontSize": "16px"
+    },
+    "heading": {
+      "text": "Gợi ý theo lựa chọn của bạn",
+      "box": [
+        24,
+        1829,
+        342,
+        24
+      ],
+      "lineHeight": "24px",
+      "fontSize": "17px"
+    },
+    "elements": [
+      {
+        "text": "Cùng chất liệu vải dệt để so sánh.",
+        "box": [
+          24,
+          1861,
+          342,
+          16
+        ],
+        "lineHeight": "16px",
+        "fontSize": "12px"
+      },
+      {
+        "text": "Ghế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫",
+        "box": [
+          24,
+          1908,
+          342,
+          112
+        ],
+        "lineHeight": "24px",
+        "fontSize": "16px"
+      },
+      {
+        "text": "Ghế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+        "box": [
+          24,
+          2036,
+          342,
+          112
+        ],
+        "lineHeight": "24px",
+        "fontSize": "16px"
+      }
+    ]
+  },
+  "staffLoginHeading": [
+    "Đăng nhập quản trị"
+  ]
+}
