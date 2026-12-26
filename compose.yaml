@@ -38,6 +38,8 @@ services:
       ADMIN_ACTOR: ${ADMIN_ACTOR:-local-operator}
       ADMIN_SUPPORT_TOKEN: ${ADMIN_SUPPORT_TOKEN:-}
       COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+      GRIP_SANDBOX_TENDER: "${GRIP_SANDBOX_TENDER:-false}"
+      STAFF_BOOTSTRAP_DISABLED: "${STAFF_BOOTSTRAP_DISABLED:-false}"
       PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:-http://localhost:4173}"
       RUST_LOG: grip_api=info
     healthcheck:

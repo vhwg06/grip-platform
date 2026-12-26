@@ -36,6 +36,14 @@ view=req(guest,"POST",gpath+"/reschedule",{"slot":new_slot,"version":group["vers
 updated=view["groups"][0];assert updated["slot"]==new_slot and updated["version"]>group["version"]
 req(guest,"POST",gpath+"/reschedule",{"slot":opt["slots"][0],"version":group["version"]},409)
 assert req(guest,"GET",path+"/receipt")==receipt
+staff_slot=updated["reschedule_slots"][0]
+req(other,"POST","/admin"+gpath+"/reschedule",{"slot":staff_slot,"version":updated["version"]},401)
+staff_view=req(staff,"POST","/admin"+gpath+"/reschedule",{"slot":staff_slot,"version":updated["version"]})
+req(staff,"POST","/admin"+gpath+"/reschedule",{"slot":new_slot,"version":updated["version"]},409)
+updated=staff_view["groups"][0]
+assert req(guest,"GET",path+"/fulfillment")["groups"][0]["slot"]==staff_slot
+assert req(guest,"GET",path+"/receipt")==receipt
+print("PASS staff reschedule, optimistic stale guard, customer projection and immutable receipts",flush=True)
 line=next(l for l in created["items"] if l["variant_id"]=="natural")
 case={"line_id":line["line_id"],"quantity":1,"intent":"missing","description":"QA missing item"}
 req(guest,"POST",path+"/support",case,409)

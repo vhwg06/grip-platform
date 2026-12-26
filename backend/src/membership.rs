@@ -11,7 +11,7 @@ struct Business{id:Uuid,name:String,status:String,role:String}
 #[derive(Serialize,FromRow)]
 struct Member{account_id:Uuid,display_name:String,role:String}
 #[derive(Serialize,FromRow)]
-struct Invite{id:Uuid,business_id:Uuid,email:String,role:String,status:String,expires_at:DateTime<Utc>}
+struct Invite{id:Uuid,business_id:Uuid,business_name:String,email:String,role:String,status:String,expires_at:DateTime<Utc>}
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Name{name:String}
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Role{role:String}
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct InviteIn{email:String,role:String}
@@ -59,7 +59,7 @@ async fn create(State(a):State<App>,Extension(s):Extension<Session>,Json(n):Json
 async fn member_data(app:&App,id:Uuid,manager:bool)->Result<Value>{
  let people:Vec<Member>=sqlx::query_as("SELECT m.account_id,a.display_name,m.role FROM business_members m JOIN accounts a ON a.id=m.account_id WHERE m.business_id=$1 AND m.status='active' ORDER BY CASE m.role WHEN 'owner' THEN 0 WHEN 'admin' THEN 1 ELSE 2 END,a.display_name")
  .bind(id).fetch_all(&app.db).await?;
- let invitations:Vec<Invite>=if manager{sqlx::query_as("SELECT id,business_id,email,role,status,expires_at FROM business_invitations WHERE business_id=$1 AND status='pending' AND expires_at>now() ORDER BY created_at")
+ let invitations:Vec<Invite>=if manager{sqlx::query_as("SELECT i.id,i.business_id,b.name AS business_name,i.email,i.role,i.status,i.expires_at FROM business_invitations i JOIN businesses b ON b.id=i.business_id WHERE i.business_id=$1 AND i.status='pending' AND i.expires_at>now() ORDER BY i.created_at")
  .bind(id).fetch_all(&app.db).await?}else{vec![]};
  Ok(json!({"members":people,"invitations":invitations}))
 }
@@ -95,10 +95,10 @@ async fn invite(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Pat
  let exists:bool=sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM business_members m JOIN accounts a ON a.id=m.account_id WHERE lower(a.email)=$1 AND m.business_id=$2 AND m.status='active')").bind(&email).bind(id).fetch_one(&mut *tx).await?;
  if exists{return Err(conflict("Tài khoản đã là thành viên."))}
  sqlx::query("UPDATE business_invitations SET status='expired' WHERE business_id=$1 AND status='pending' AND expires_at<=now()").bind(id).execute(&mut *tx).await?;
- let i=sqlx::query_as("INSERT INTO business_invitations(id,business_id,email,role,status,created_by) VALUES($1,$2,$3,$4,'pending',$5) RETURNING id,business_id,email,role,status,expires_at")
+ let i=sqlx::query_as("INSERT INTO business_invitations(id,business_id,email,role,status,created_by) VALUES($1,$2,$3,$4,'pending',$5) RETURNING id,business_id,(SELECT name FROM businesses WHERE id=$2) AS business_name,email,role,status,expires_at")
  .bind(Uuid::new_v4()).bind(id).bind(email).bind(v.role).bind(user).fetch_one(&mut *tx).await?;tx.commit().await?;Ok((StatusCode::CREATED,Json(i)))}
 async fn inbox(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Vec<Invite>>>{let user=require_member(&s)?;
- Ok(Json(sqlx::query_as("SELECT i.id,i.business_id,i.email,i.role,i.status,i.expires_at FROM business_invitations i JOIN accounts a ON lower(a.email)=lower(i.email) JOIN businesses b ON b.id=i.business_id WHERE a.id=$1 AND i.status='pending' AND i.expires_at>now() AND b.status='active' ORDER BY i.created_at")
+ Ok(Json(sqlx::query_as("SELECT i.id,i.business_id,b.name AS business_name,i.email,i.role,i.status,i.expires_at FROM business_invitations i JOIN accounts a ON lower(a.email)=lower(i.email) JOIN businesses b ON b.id=i.business_id WHERE a.id=$1 AND i.status='pending' AND i.expires_at>now() AND b.status='active' ORDER BY i.created_at")
  .bind(user).fetch_all(&a.db).await?))}
 async fn resolve_invite(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>,Json(d):Json<Decision>)->Result<StatusCode>{
  let user=require_member(&s)?;let mut tx=a.db.begin().await?;

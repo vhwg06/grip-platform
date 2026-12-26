@@ -1,7 +1,7 @@
 //! Historical/rescheduling/support projections. These handlers have no payment/refund/provider side effects.
 use crate::common::*;
 use axum::{Router,Extension,Json,extract::{State,Path},routing::{get,post}};
-use chrono::{Utc,Duration,NaiveDate,DateTime};
+use chrono::{Utc,NaiveDate,DateTime};
 use serde::{Serialize,Deserialize};use serde_json::{json,Value};
 use sqlx::{FromRow,types::Json as DbJson};
 use std::collections::BTreeMap;
@@ -20,8 +20,10 @@ fn digits(s:&str)->String{s.chars().filter(char::is_ascii_digit).collect()}
 async fn lookup(State(a):State<App>,Extension(s):Extension<Session>,Json(i):Json<Lookup>)->Result<Json<Value>>{
  limit(&a,format!("grip:lookup:{}",s.owner),8,300).await?;
  let phone=digits(&i.phone);if !text_in(&i.reference,5,32)||!(7..=18).contains(&phone.len()){return Err(notfound())}
- let v:Option<Value>=sqlx::query_scalar("SELECT jsonb_build_object('code',code,'status',status,'created_at',created_at,'total_vnd',total_vnd,'items',(SELECT jsonb_agg(jsonb_build_object('name',item->>'name','quantity',item->'quantity','variant_label',item->>'variant_label')) FROM jsonb_array_elements(items) item)) FROM orders WHERE code=$1 AND regexp_replace(phone,'[^0-9]','','g')=$2")
- .bind(i.reference.trim().to_uppercase()).bind(phone).fetch_optional(&a.db).await?;Ok(Json(v.ok_or_else(notfound)?))
+ let reference=i.reference.trim().to_uppercase();if !reference.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'-'){return Err(notfound())}
+ limit(&a,format!("grip:lookup-ref:{reference}"),30,300).await?;
+ let v:Option<Value>=sqlx::query_scalar("SELECT jsonb_build_object('code',code,'status',status,'created_at',created_at,'total_vnd',total_vnd,'items',(SELECT jsonb_agg(jsonb_build_object('name',item->>'name','quantity',item->'quantity','variant_label',item->>'variant_label')) FROM jsonb_array_elements(items) item),'fulfillment_groups',(SELECT coalesce(jsonb_agg(jsonb_build_object('label',s.label,'method',s.method,'slot',f.slot,'status',f.status) ORDER BY f.created_at),'[]'::jsonb) FROM order_fulfillments f JOIN fulfillment_services s ON s.id=f.service_id WHERE f.order_id=orders.id)) FROM orders WHERE code=$1 AND regexp_replace(phone,'[^0-9]','','g')=$2")
+ .bind(reference).bind(phone).fetch_optional(&a.db).await?;Ok(Json(v.ok_or_else(notfound)?))
 }
 const GROUP:&str="SELECT f.id,f.service_id,s.label,s.method,f.slot,f.status,f.allocations,f.version FROM order_fulfillments f JOIN fulfillment_services s ON s.id=f.service_id";
 async fn access(tx:&mut Tx<'_>,oid:Uuid,owner:Option<Uuid>)->Result<String>{
@@ -47,14 +49,16 @@ async fn describe(a:&App,oid:Uuid,owner:Option<Uuid>)->Result<Value>{
 }
 async fn detail(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>)->Result<Json<Value>>{Ok(Json(describe(&a,id,Some(s.owner)).await?))}
 async fn staff_detail(State(a):State<App>,Path(id):Path<Uuid>)->Result<Json<Value>>{Ok(Json(describe(&a,id,None).await?))}
-async fn reschedule(State(a):State<App>,Extension(s):Extension<Session>,Path((oid,gid)):Path<(Uuid,Uuid)>,Json(b):Json<Schedule>)->Result<Json<Value>>{
- let mut tx=a.db.begin().await?;let parent=access(&mut tx,oid,Some(s.owner)).await?;
+async fn reschedule(State(a):State<App>,Extension(s):Extension<Session>,Path((oid,gid)):Path<(Uuid,Uuid)>,Json(b):Json<Schedule>)->Result<Json<Value>>{reschedule_guarded(a,oid,gid,b,Some(s.owner)).await}
+async fn staff_reschedule(State(a):State<App>,Path((oid,gid)):Path<(Uuid,Uuid)>,Json(b):Json<Schedule>)->Result<Json<Value>>{reschedule_guarded(a,oid,gid,b,None).await}
+async fn reschedule_guarded(a:App,oid:Uuid,gid:Uuid,b:Schedule,owner:Option<Uuid>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;let parent=access(&mut tx,oid,owner).await?;
  let g=sqlx::query_as::<_,Group>(&format!("{GROUP} WHERE f.id=$1 AND f.order_id=$2 FOR UPDATE OF f")).bind(gid).bind(oid).fetch_one(&mut *tx).await?;
  if g.version!=b.version||g.status!="preparing"||!matches!(parent.as_str(),"pending"|"confirmed")||b.slot==g.slot{return Err(conflict("Lịch giao nhận đã thay đổi hoặc không còn có thể đổi lịch."))}
  take_slot(&mut tx,&g.service_id,b.slot).await?;sqlx::query("UPDATE fulfillment_slot_usage SET used=GREATEST(used-1,0) WHERE service_id=$1 AND slot=$2").bind(&g.service_id).bind(g.slot).execute(&mut *tx).await?;
  sqlx::query("UPDATE order_fulfillments SET slot=$2,version=version+1 WHERE id=$1").bind(gid).bind(b.slot).execute(&mut *tx).await?;
  sqlx::query("INSERT INTO fulfillment_events(group_id,event,slot) VALUES($1,'rescheduled',$2)").bind(gid).bind(b.slot).execute(&mut *tx).await?;
- tx.commit().await?;Ok(Json(describe(&a,oid,Some(s.owner)).await?))
+ tx.commit().await?;Ok(Json(describe(&a,oid,owner).await?))
 }
 async fn split(State(a):State<App>,Path((oid,gid)):Path<(Uuid,Uuid)>,Json(b):Json<Split>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;let p=access(&mut tx,oid,None).await?;
@@ -107,5 +111,5 @@ pub fn customer()->Router<App>{Router::new().route("/orders/lookup",post(lookup)
  .route("/orders/{id}/receipt",get(receipt)).route("/orders/{id}/fulfillments/{group}/reschedule",post(reschedule))
  .route("/orders/{id}/support",post(submit_case)).route("/support-cases",get(cases))}
 pub fn staff()->Router<App>{Router::new().route("/admin/orders/{id}/fulfillment",get(staff_detail))
- .route("/admin/orders/{id}/fulfillments/{group}/split",post(split)).route("/admin/orders/{id}/fulfillments/{group}/transition",post(transition))
+ .route("/admin/orders/{id}/fulfillments/{group}/reschedule",post(staff_reschedule)).route("/admin/orders/{id}/fulfillments/{group}/split",post(split)).route("/admin/orders/{id}/fulfillments/{group}/transition",post(transition))
  .route("/admin/support-cases",get(staff_cases)).route("/admin/support-cases/{id}/transition",post(staff_case))}

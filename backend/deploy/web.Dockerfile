@@ -4,6 +4,7 @@ COPY frontend/package*.json ./
 RUN npm ci --ignore-scripts=false
 COPY frontend/ ./
 ENV VITE_API_BASE_URL=/api/v1
+ENV VITE_API_MODE=live
 RUN npm run build
 FROM nginx:stable-alpine
 COPY backend/deploy/nginx.conf /etc/nginx/conf.d/default.conf

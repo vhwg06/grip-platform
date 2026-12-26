@@ -2,13 +2,14 @@ use crate::{common::*,model::Profile};
 use argon2::{Argon2,PasswordHash,PasswordHasher,PasswordVerifier,password_hash::{SaltString,rand_core::OsRng}};
 use axum::{Extension,Json,extract::{State,Request},http::{HeaderMap,StatusCode,header},response::{IntoResponse,Response},middleware::Next};
 use redis::AsyncCommands;
-use serde::Deserialize;
+use serde::{Serialize,Deserialize};
 use std::{hash::{DefaultHasher,Hash,Hasher},sync::Arc};
 use uuid::Uuid;
 use subtle::ConstantTimeEq;
 #[derive(Deserialize)] pub struct Login {email:String,password:String}
 #[derive(Deserialize)] pub struct PasswordChange {current_password:String,new_password:String}
-#[derive(Deserialize)] pub struct StaffLogin {token:String}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)] pub struct StaffLogin {token:Option<String>,email:Option<String>,password:Option<String>}
+#[derive(Serialize,Deserialize)]struct StaffSession{principal:Option<Uuid>,role:String,version:i64}
 pub async fn session_layer(State(app):State<App>,mut req:Request,next:Next)->Result<Response>{
  let mut r=app.cache.clone();let cookie=cookie_id(req.headers(),USER_COOKIE);let mut maybe=None;
  if let Some(id)=cookie{let s:Option<String>=r.get(format!("grip:s:{id}")).await?;maybe=s.and_then(|v|serde_json::from_str::<Session>(&v).ok());}
@@ -21,15 +22,23 @@ pub async fn session_layer(State(app):State<App>,mut req:Request,next:Next)->Res
 }
 pub async fn staff_guard(State(app):State<App>,mut req:Request,next:Next)->Result<Response>{
  let id=cookie_id(req.headers(),ADMIN_COOKIE).ok_or_else(unauth)?;
- let role:Option<String>=app.cache.clone().get(format!("grip:staff:{id}")).await?;let role=role.ok_or_else(unauth)?;
+ let raw:Option<String>=app.cache.clone().get(format!("grip:staff:{id}")).await?;
+ let stored:StaffSession=raw.as_deref().and_then(|x|serde_json::from_str(x).ok()).ok_or_else(unauth)?;
+ let (actor_id,role)=if let Some(pid)=stored.principal{
+ let role:String=sqlx::query_scalar("SELECT role FROM staff_principals WHERE id=$1 AND active AND auth_version=$2").bind(pid).bind(stored.version).fetch_optional(&app.db).await?.ok_or_else(unauth)?;
+ (pid.to_string(),role)
+ }else{
+ if std::env::var("STAFF_BOOTSTRAP_DISABLED").is_ok_and(|s|s=="true"){return Err(unauth())}
+ let actor=if stored.role=="support"{app.support_actor.to_string()}else{app.admin_actor.to_string()};(actor,stored.role)
+ };
  let path=req.uri().path();let scope=path.strip_prefix("/api/v1").unwrap_or(path);
  if role=="support" && !(req.method()==axum::http::Method::GET && (scope=="/admin/accounts" || scope.starts_with("/admin/accounts/") || scope=="/admin/session")){
  return Err(Error(StatusCode::FORBIDDEN,"Tài khoản hỗ trợ chỉ có quyền xem khách hàng."));}
- let actor_id=if role=="support"{app.support_actor.to_string()}else{app.admin_actor.to_string()};req.extensions_mut().insert(Staff{actor_id,role});Ok(next.run(req).await)
+ req.extensions_mut().insert(Staff{actor_id,role});Ok(next.run(req).await)
 }
 fn fingerprint(s:&str)->u64{let mut h=DefaultHasher::new();s.hash(&mut h);h.finish()}
 async fn auth_rate(a:&App,id:&str)->Result<()>{limit(a,format!("grip:auth-attempt:{:x}",fingerprint(id)),15,300).await?;limit(a,"grip:auth-budget".into(),1000,60).await}
-async fn hash(a:&App,pass:String)->Result<String>{let permit=Arc::clone(&a.hash_slots).acquire_owned().await.map_err(|_|bad("Máy chủ bận."))?;
+pub(crate) async fn hash(a:&App,pass:String)->Result<String>{let permit=Arc::clone(&a.hash_slots).acquire_owned().await.map_err(|_|bad("Máy chủ bận."))?;
  tokio::task::spawn_blocking(move||{let _p=permit;Argon2::default().hash_password(pass.as_bytes(),&SaltString::generate(&mut OsRng)).map(|h|h.to_string()).map_err(|_|Error(StatusCode::INTERNAL_SERVER_ERROR,"Không thể tạo tài khoản."))}).await.map_err(|_|bad("Máy chủ bận."))?
 }
 async fn verified(a:&App,pass:String,hash:String)->Result<bool>{let permit=Arc::clone(&a.hash_slots).acquire_owned().await.map_err(|_|bad("Máy chủ bận."))?;
@@ -65,10 +74,26 @@ pub async fn logout(State(a):State<App>,h:HeaderMap)->Result<Response>{if let So
 pub async fn me(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Profile>>{
  Ok(Json(sqlx::query_as("SELECT id,email,display_name FROM accounts WHERE id=$1").bind(require_member(&s)?).fetch_one(&a.db).await?))
 }
-pub async fn staff_login(State(a):State<App>,Json(b):Json<StaffLogin>)->Result<Response>{
- limit(&a,"grip:staff-login".into(),30,300).await?;
- let role=if bool::from(b.token.as_bytes().ct_eq(a.admin_token.as_bytes())){"admin"}else if a.support_token.as_ref().is_some_and(|t|bool::from(b.token.as_bytes().ct_eq(t.as_bytes()))){"support"}else{return Err(unauth())};
- let id=Uuid::new_v4();let _:()=a.cache.clone().set_ex(format!("grip:staff:{id}"),role,3600).await?;
+pub async fn staff_login(State(a):State<App>,h:HeaderMap,Json(b):Json<StaffLogin>)->Result<Response>{
+ let session=match (b.token,b.email,b.password) {
+ (Some(token),None,None)=>{
+ if std::env::var("STAFF_BOOTSTRAP_DISABLED").is_ok_and(|s|s=="true"){return Err(unauth())}
+ limit(&a,"grip:staff-bootstrap-login".into(),30,300).await?;
+ let role=if bool::from(token.as_bytes().ct_eq(a.admin_token.as_bytes())){"admin"}else if a.support_token.as_ref().is_some_and(|t|bool::from(token.as_bytes().ct_eq(t.as_bytes()))){"support"}else{return Err(unauth())};
+ StaffSession{principal:None,role:role.into(),version:0}
+ },
+ (None,Some(email),Some(password))=>{
+ let email=email.trim().to_ascii_lowercase();if !email_ok(&email)||password.len()>128{return Err(unauth())}
+ auth_rate(&a,&format!("staff:{email}")).await?;
+ let row:Option<(Uuid,String,String,i64)>=sqlx::query_as("SELECT id,role,password_hash,auth_version FROM staff_principals WHERE email=$1 AND active").bind(email).fetch_optional(&a.db).await?;
+ let dummy="$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHQxMjM0NTY3OA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+ let valid=verified(&a,password,row.as_ref().map(|r|r.2.as_str()).unwrap_or(dummy).to_string()).await?;
+ let (id,role,_,version)=row.filter(|_|valid).ok_or_else(unauth)?;StaffSession{principal:Some(id),role,version}
+ },_=>return Err(unauth())};
+ let id=Uuid::new_v4();let mut cache=a.cache.clone();let mut pipe=redis::pipe();pipe.atomic();
+ pipe.cmd("SETEX").arg(format!("grip:staff:{id}")).arg(3600).arg(serde_json::to_string(&session).unwrap()).ignore();
+ if let Some(old)=cookie_id(&h,ADMIN_COOKIE){pipe.cmd("DEL").arg(format!("grip:staff:{old}")).ignore();}
+ pipe.query_async::<()>(&mut cache).await?;
  let mut r=StatusCode::NO_CONTENT.into_response();set_cookie(&mut r,&a,ADMIN_COOKIE,&id.to_string(),3600,"/api/v1/admin");Ok(r)
 }
 pub async fn staff_logout(State(a):State<App>,h:HeaderMap)->Result<Response>{if let Some(id)=cookie_id(&h,ADMIN_COOKIE){let _:usize=a.cache.clone().del(format!("grip:staff:{id}")).await?;}let mut r=StatusCode::NO_CONTENT.into_response();set_cookie(&mut r,&a,ADMIN_COOKIE,"",0,"/api/v1/admin");Ok(r)}

@@ -9,7 +9,7 @@ export const ASSETS = {
   chevron: '/assets/storefront/af776cba04cfae94.png',
   arrow: '/assets/storefront/48b6f259137e7f6e.png'
 } as const;
-export type Category = 'bench' | 'sofa';
+export type Category = string;
 export type Sort = 'relevant' | 'price-asc' | 'price-desc' | 'name';
 export type SourceValue=string|boolean|{amount:number;unit:string};
 export type TypedDim={definition_id:string;code:string;label:string;role:string;values:{value:SourceValue;key:string;label:string;active:boolean}[]};
@@ -19,7 +19,7 @@ export type GalleryImage = {id:string;path:string;alt:string;primary_image:boole
 export type Info = {key:string;title:string;summary:string;body:string};
 export interface CatalogProduct {
   id: string; name: string; price: number; description: string; image: string;
-  category: string; fixedValues?:{definition_id:string;label:string;value:unknown;reference_name?:string|null}[];typedDimensions?:TypedDim[];categoryLabel?:string;reason?:string;variantCount?:number; options: string; materials: string[]; finishes: string[]; slug?:string;defaultVariantId?:string;variants?:CatalogVariant[];offer?:Offer;
+  category: string; fixedValues?:{definition_id:string;label:string;value:unknown;reference_name?:string|null}[];typedDimensions?:TypedDim[];merchandising?:'new'|'hot'|'bestseller'|null;categoryLabel?:string;reason?:string;variantCount?:number; options: string; materials: string[]; finishes: string[]; slug?:string;defaultVariantId?:string;variants?:CatalogVariant[];offer?:Offer;
   gallery?:GalleryImage[];information?:Info[];related?:{slug:string;name:string;reason:string}[];
 }
 export const products: CatalogProduct[] = [

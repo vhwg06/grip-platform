@@ -1,12 +1,13 @@
 //! Content SRS: draft vs public snapshot, typed refs, controlled taxonomy, scheduled publication.
 use crate::common::{bad, conflict, notfound, valid_id, App, Result};
-use axum::{extract::{Path, State}, routing::{get, post, put}, Json, Router};
+use axum::{body::Bytes,extract::{DefaultBodyLimit, Path, State}, http::{header,HeaderMap}, response::{IntoResponse,Response},routing::{get, post, put}, Json, Router};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use sqlx::{PgPool, Postgres, Transaction, types::Json as DbJson};
 use std::collections::HashSet;
 use uuid::Uuid;
 
+#[cfg(test)]
 const TAGS: &[&str] = &["Phòng khách","Phòng ngủ","Phòng bếp","Góc làm việc","Không gian nhỏ","Sắp xếp & lưu trữ","Làm việc tại nhà"];
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 pub struct Block { kind: String, value:String, #[serde(default,skip_serializing_if="Option::is_none")] alt:Option<String> }
@@ -34,24 +35,47 @@ impl From<Row> for Staff {fn from(r:Row)->Self {
 #[derive(Serialize)]
 struct Public {id:Uuid,#[serde(flatten)] doc:Doc, featured_rank:Option<i32>}
 fn valid_slug(v:&str)->bool{!v.is_empty()&&v.len()<=90&&v.split('-').all(|p|!p.is_empty()&&p.bytes().all(|b|b.is_ascii_lowercase()||b.is_ascii_digit()))}
-fn valid_media(v:&str)->bool{v.starts_with("/assets/")&&!v.contains("..")&&!v.contains("//")&&v.bytes().all(|b|b.is_ascii_alphanumeric()||b"/_-.".contains(&b))&&[".png",".jpg",".jpeg",".webp",".avif"].iter().any(|ext|v.ends_with(ext))}
+fn valid_media(v:&str)->bool{if let Some(id)=v.strip_prefix("media:"){return Uuid::parse_str(id).is_ok();}v.starts_with("/assets/")&&!v.contains("..")&&!v.contains("//")&&v.bytes().all(|b|b.is_ascii_alphanumeric()||b"/_-.".contains(&b))&&[".png",".jpg",".jpeg",".webp",".avif"].iter().any(|ext|v.ends_with(ext))}
 fn check_doc(d:&Doc,complete:bool)->Result<()>{
  if !valid_slug(&d.slug)||d.title.trim().is_empty()||d.title.chars().count()>180||d.summary.chars().count()>500||!["guide","article","landing"].contains(&d.kind.as_str()){return Err(bad("Loại, tiêu đề, slug hoặc giới thiệu không hợp lệ."));}
- if d.tags.len()>10||d.tags.iter().any(|t|!TAGS.contains(&t.as_str()))||d.blocks.len()>60||d.seo_title.chars().count()>180||d.seo_description.chars().count()>500 {return Err(bad("Nhãn, SEO hoặc số lượng khối không hợp lệ."));}
+ if d.tags.len()>10||d.tags.iter().any(|t|t.trim()!=t || t.is_empty() || t.chars().count()>80)||d.blocks.len()>60||d.seo_title.chars().count()>180||d.seo_description.chars().count()>500 {return Err(bad("Nhãn, SEO hoặc số lượng khối không hợp lệ."));}
  if complete&&(d.summary.trim().is_empty()||d.blocks.is_empty()){return Err(bad("Cần giới thiệu và nội dung trước khi xuất bản."));}
  for b in &d.blocks{
   if !["heading","paragraph","callout","media","product","products","category","related","business"].contains(&b.kind.as_str())||b.value.chars().count()>5000||b.alt.as_ref().is_some_and(|s|s.chars().count()>500) {return Err(bad("Khối không hợp lệ."));}
   if complete&&b.value.trim().is_empty(){return Err(bad("Khối nội dung còn trống."));}
   if b.kind=="media"&&(!b.value.is_empty()&&!valid_media(&b.value)||complete&&b.alt.as_deref().unwrap_or("").trim().is_empty()){return Err(bad("Ảnh cần đường dẫn tài nguyên và mô tả thay thế."));}
-  if complete&&b.kind=="category"&&!["all","bench","sofa"].contains(&b.value.as_str()){return Err(bad("Danh mục không hợp lệ."));}
+  if complete&&b.kind=="category"&&(b.value.len()>100||b.value.trim().is_empty()||b.value.chars().any(char::is_control)){return Err(bad("Danh mục không hợp lệ."));}
   if complete&&b.kind=="related"&&!valid_slug(&b.value){return Err(bad("Tham chiếu nội dung không hợp lệ."));}
  }
  Ok(())
 }
+async fn check_tags(tx:&mut Transaction<'_,Postgres>,d:&Doc)->Result<()> {
+ let tags:HashSet<&str>=d.tags.iter().map(String::as_str).collect();
+ let labels:Vec<&str>=tags.into_iter().collect();
+ let count:i64=sqlx::query_scalar("SELECT count(*) FROM editorial_taxonomy WHERE label=ANY($1)").bind(&labels).fetch_one(&mut **tx).await?;
+ if count!=labels.len() as i64||labels.len()!=d.tags.len(){return Err(bad("Phân loại chưa được quản trị phê duyệt hoặc trùng lặp."));}Ok(())
+}
 async fn check_refs(tx:&mut Transaction<'_,Postgres>,d:&Doc)->Result<()>{
+ check_tags(tx,d).await?;
+ for b in d.blocks.iter().filter(|b|b.kind=="media"){
+   if let Some(id)=b.value.strip_prefix("media:"){
+    let id=Uuid::parse_str(id).map_err(|_|bad("Tài nguyên hình ảnh không hợp lệ."))?;
+    let present:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM editorial_media WHERE id=$1)").bind(id).fetch_one(&mut **tx).await?;
+    if !present{return Err(bad("Không tìm thấy tài nguyên hình ảnh."));}
+   }
+ }
+ for b in d.blocks.iter().filter(|b|b.kind=="category"&&b.value!="all"){
+   let valid:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM products p JOIN catalog_public_ready_variants dv ON (dv.product_id,dv.variant_id)=(p.id,p.default_variant_id) AND dv.active AND dv.price_vnd>0 WHERE p.status='published' AND p.category=$1)").bind(&b.value).fetch_one(&mut **tx).await?;
+   if !valid{return Err(bad("Danh mục tham chiếu không còn khả dụng."));}
+ }
+ for b in d.blocks.iter().filter(|b|b.kind=="related"){
+   let linked:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM editorial_content WHERE status='published' AND (id::text=$1 OR live->>'slug'=$1) AND id IS DISTINCT FROM (SELECT content_id FROM editorial_slugs WHERE slug=$2) AND (unpublish_at IS NULL OR unpublish_at>now()))").bind(&b.value).bind(&d.slug).fetch_one(&mut **tx).await?;
+   if !linked{return Err(bad("Nội dung liên quan không còn được xuất bản hoặc trỏ về chính nội dung này."));}
+ }
+ 
  let ids:HashSet<&str>=d.blocks.iter().filter(|b|b.kind=="product"||b.kind=="products").flat_map(|b|b.value.split(',').map(str::trim)).collect();
  if ids.is_empty(){return Ok(());} if ids.len()>100||ids.iter().any(|id|!valid_id(id)){return Err(bad("Tham chiếu sản phẩm không hợp lệ."));}
- let args:Vec<&str>=ids.into_iter().collect();let count:i64=sqlx::query_scalar("SELECT count(*) FROM products WHERE status='published' AND id=ANY($1)").bind(&args).fetch_one(&mut **tx).await?;
+ let args:Vec<&str>=ids.into_iter().collect();let count:i64=sqlx::query_scalar("SELECT count(*) FROM products p JOIN catalog_public_ready_variants dv ON (dv.product_id,dv.variant_id)=(p.id,p.default_variant_id) AND dv.active AND dv.price_vnd>0 WHERE p.status='published' AND p.id=ANY($1)").bind(&args).fetch_one(&mut **tx).await?;
  if count!=args.len() as i64{return Err(bad("Sản phẩm tham chiếu không còn khả dụng."));} Ok(())
 }
 async fn reserve(tx:&mut Transaction<'_,Postgres>,id:Uuid,slug:&str)->Result<()>{
@@ -85,14 +109,50 @@ pub async fn apply_due(db:&PgPool)->Result<()>{
  Ok(())
 }
 pub fn public()->Router<App>{
- Router::new().route("/content",get(public_list)).route("/content/{slug}",get(public_one))
+ Router::new().route("/content-media/{id}",get(public_media)).route("/content-taxonomy",get(taxonomy_list)).route("/content",get(public_list)).route("/content/{slug}",get(public_one))
 }
 pub fn staff()->Router<App>{
- Router::new().route("/admin/content",get(staff_list).post(create))
+ Router::new().route("/admin/editorial-media",post(upload_media).layer(DefaultBodyLimit::max(4*1024*1024))).route("/admin/editorial-media/{id}",get(staff_media)).route("/admin/content/taxonomy",get(taxonomy_list).post(taxonomy_create)).route("/admin/content",get(staff_list).post(create))
  .route("/admin/content/{id}",get(staff_one).put(save))
  .route("/admin/content/{id}/schedule",put(schedule))
  .route("/admin/content/{id}/feature",put(feature))
  .route("/admin/content/{id}/{action}",post(action))
+}
+#[derive(Serialize)]struct MediaRef {value:String}
+fn detect_image(bytes:&[u8])->Option<&'static str>{
+ if bytes.len()<16||bytes.len()>4*1024*1024{return None;}
+ if bytes.starts_with(b"\x89PNG\r\n\x1a\n") && bytes.get(12..16)==Some(b"IHDR"){Some("image/png")}
+ else if bytes.starts_with(b"\xff\xd8\xff")&&bytes.ends_with(b"\xff\xd9"){Some("image/jpeg")}
+ else if bytes.get(..4)==Some(b"RIFF")&&bytes.get(8..12)==Some(b"WEBP")&&bytes.len()>=20{Some("image/webp")}else{None}
+}
+async fn upload_media(State(a):State<App>,headers:HeaderMap,body:Bytes)->Result<Json<MediaRef>>{
+ let mime=detect_image(&body).ok_or_else(||bad("Chỉ chấp nhận ảnh PNG, JPEG hoặc WebP tối đa 4 MiB."))?;
+ if headers.get(header::CONTENT_TYPE).and_then(|h|h.to_str().ok())!=Some(mime){return Err(bad("Loại ảnh không khớp nội dung."))}
+ let id=Uuid::new_v4();sqlx::query("INSERT INTO editorial_media(id,mime,bytes) VALUES($1,$2,$3)").bind(id).bind(mime).bind(body.to_vec()).execute(&a.db).await?;
+ Ok(Json(MediaRef{value:format!("media:{id}")}))
+}
+fn render_media((mime,body):(String,Vec<u8>))->Response{
+ ([(header::CONTENT_TYPE,mime.as_str()),(header::X_CONTENT_TYPE_OPTIONS,"nosniff"),(header::CONTENT_SECURITY_POLICY,"default-src 'none'; sandbox")],body).into_response()
+}
+async fn staff_media(State(a):State<App>,Path(id):Path<Uuid>)->Result<Response>{
+ let data=sqlx::query_as("SELECT mime,bytes FROM editorial_media WHERE id=$1").bind(id).fetch_one(&a.db).await?;Ok(render_media(data))
+}
+async fn public_media(State(a):State<App>,Path(id):Path<Uuid>)->Result<Response>{
+ apply_due(&a.db).await?;
+ let data=sqlx::query_as("SELECT mime,bytes FROM editorial_media m WHERE id=$1 AND EXISTS(SELECT 1 FROM editorial_content c CROSS JOIN LATERAL jsonb_array_elements(c.live->'blocks') b WHERE c.status='published' AND (c.unpublish_at IS NULL OR c.unpublish_at>now()) AND b->>'kind'='media' AND b->>'value'=$2)").bind(id).bind(format!("media:{id}")).fetch_one(&a.db).await?;
+ Ok(render_media(data))
+}
+async fn taxonomy_list(State(a):State<App>)->Result<Json<Vec<String>>>{
+ let labels=sqlx::query_scalar("SELECT label FROM editorial_taxonomy ORDER BY created_at,label").fetch_all(&a.db).await?;
+ Ok(Json(labels))
+}
+#[derive(Deserialize)]struct NewTag {label:String}
+async fn taxonomy_create(State(a):State<App>,Json(t):Json<NewTag>)->Result<Json<Vec<String>>>{
+ let label=t.label.trim();
+ if label.is_empty()||label.chars().count()>80||label.chars().any(char::is_control){return Err(bad("Nhãn phân loại từ 1 đến 80 ký tự."));}
+ let created=sqlx::query("INSERT INTO editorial_taxonomy(label) VALUES($1) ON CONFLICT DO NOTHING").bind(label).execute(&a.db).await?;
+ if created.rows_affected()==0{return Err(conflict("Nhãn này đã tồn tại."));}
+ taxonomy_list(State(a)).await
 }
 async fn public_list(State(a):State<App>)->Result<Json<Vec<Public>>>{
  apply_due(&a.db).await?;
@@ -106,11 +166,11 @@ async fn public_one(State(a):State<App>,Path(slug):Path<String>)->Result<Json<Pu
 }
 async fn staff_list(State(a):State<App>)->Result<Json<Vec<Staff>>>{apply_due(&a.db).await?;let rs:Vec<Row>=sqlx::query_as("SELECT * FROM editorial_content ORDER BY updated_at DESC,id").fetch_all(&a.db).await?;Ok(Json(rs.into_iter().map(Staff::from).collect()))}
 async fn staff_one(State(a):State<App>,Path(id):Path<Uuid>)->Result<Json<Staff>>{apply_due(&a.db).await?;let r:Row=sqlx::query_as("SELECT * FROM editorial_content WHERE id=$1").bind(id).fetch_one(&a.db).await?;Ok(Json(r.into()))}
-async fn create(State(a):State<App>,Json(d):Json<Doc>)->Result<Json<Staff>>{check_doc(&d,false)?;let id=Uuid::new_v4();let mut tx=a.db.begin().await?;
+async fn create(State(a):State<App>,Json(d):Json<Doc>)->Result<Json<Staff>>{check_doc(&d,false)?;let id=Uuid::new_v4();let mut tx=a.db.begin().await?;check_tags(&mut tx,&d).await?;
  let r:Row=sqlx::query_as("INSERT INTO editorial_content(id,draft,status) VALUES($1,$2,'draft') RETURNING *").bind(id).bind(DbJson(&d)).fetch_one(&mut *tx).await?;
  reserve(&mut tx,id,&d.slug).await?;tx.commit().await?;Ok(Json(r.into()))}
 #[derive(Deserialize)]struct Edit {revision:i64,#[serde(flatten)] doc:Doc}
-async fn save(State(a):State<App>,Path(id):Path<Uuid>,Json(e):Json<Edit>)->Result<Json<Staff>>{check_doc(&e.doc,false)?;apply_due(&a.db).await?;let mut tx=a.db.begin().await?;let current=lock(&mut tx,id,e.revision).await?;
+async fn save(State(a):State<App>,Path(id):Path<Uuid>,Json(e):Json<Edit>)->Result<Json<Staff>>{check_doc(&e.doc,false)?;apply_due(&a.db).await?;let mut tx=a.db.begin().await?;let current=lock(&mut tx,id,e.revision).await?;check_tags(&mut tx,&e.doc).await?;
  if current.status=="archived"{return Err(conflict("Nội dung đã lưu trữ."));}reserve(&mut tx,id,&e.doc.slug).await?;
  let r:Row=sqlx::query_as("UPDATE editorial_content SET draft=$2,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(DbJson(e.doc)).fetch_one(&mut *tx).await?;
  tx.commit().await?;Ok(Json(r.into()))}
@@ -141,7 +201,7 @@ mod tests {use super::*;
  fn doc()->Doc{Doc{kind:"article".into(),title:"Nội dung".into(),slug:"noi-dung".into(),summary:"Tóm tắt".into(),tags:vec![TAGS[0].into()],blocks:vec![Block{kind:"paragraph".into(),value:"Nội dung mẫu".into(),alt:None}],seo_title:String::new(),seo_description:String::new()}}
  #[test]fn complete_document(){assert!(check_doc(&doc(),true).is_ok());}
  #[test]fn incomplete_draft_is_not_publishable(){let mut d=doc();d.blocks.clear();assert!(check_doc(&d,false).is_ok());assert!(check_doc(&d,true).is_err());}
- #[test]fn controlled_taxonomy(){let mut d=doc();d.tags.push("uncontrolled".into());assert!(check_doc(&d,true).is_err());}
+ #[test]fn controlled_taxonomy(){let mut d=doc();d.tags.push(" ".into());assert!(check_doc(&d,true).is_err());}
  #[test]fn informative_media_requires_alt(){let mut d=doc();d.blocks=vec![Block{kind:"media".into(),value:"/assets/content/photo.webp".into(),alt:None}];assert!(check_doc(&d,true).is_err());d.blocks[0].alt=Some("Phòng khách".into());assert!(check_doc(&d,true).is_ok());}
  #[test]fn validate_slug_and_asset_path(){assert!(valid_slug("abc-1"));assert!(!valid_slug("x--2"));assert!(!valid_media("/assets/../private.png"));assert!(!valid_media("//cdn/image.png"));}
 }

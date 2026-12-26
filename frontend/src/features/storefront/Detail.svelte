@@ -53,7 +53,7 @@
   $effect(()=>{const v=sel,n=total+qty;void advisoryRetry;advisory=undefined;checkError=false;checking=false;if(!live||!v||!Number.isInteger(n)||n<1)return;const ctl=new AbortController();checking=true;cartEligibility(product.id,v.id,n,ctl.signal).then(r=>{if(!ctl.signal.aborted)advisory=r}).catch(()=>{if(!ctl.signal.aborted)checkError=true}).finally(()=>{if(!ctl.signal.aborted)checking=false});return()=>ctl.abort()});
   let activeImage=$derived(photo||sel?.image||product.image);
 </script>
-<main class="product-detail"><nav aria-label="Đường dẫn"><a href="#/catalog">Khám phá</a> / <a href="#/catalog">{product.categoryLabel??(product.category==='sofa'?'Ghế sofa':'Ghế băng')}</a> / {product.name}</nav>
+<main class="product-detail"><nav aria-label="Đường dẫn"><a href="#/catalog">Khám phá</a> / <a href={'#/catalog?category='+encodeURIComponent(product.category)}>{product.categoryLabel??(product.category==='sofa'?'Ghế sofa':'Ghế băng')}</a> / {product.name}</nav>
 <div class="detail-grid">
   <div class="intro"><h1>{product.name}</h1><p>{product.description}</p></div>
   <div class="gallery"><div class="hero-photo">{#if activeImage}<img src={activeImage} alt={product.name}/>{:else}<span>Chưa có ảnh</span>{/if}</div>

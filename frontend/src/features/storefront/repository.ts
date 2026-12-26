@@ -1,15 +1,17 @@
 import { products, type CatalogProduct, type CatalogVariant, type Filters, type Offer,type TypedDim, type Info, type GalleryImage } from './catalog';
 import { isLive, apiBase } from '../../lib/api-config';
-interface Model {id:string;slug:string;default_variant_id:string;name:string;category:string;description:string;price_vnd:number;image?:string|null;variant_count:number}
+interface Model {id:string;slug:string;default_variant_id:string;name:string;category:string;description:string;price_vnd:number;image?:string|null;variant_count:number;merchandising?:CatalogProduct["merchandising"]}
 type DetailDto={fixed_values?:CatalogProduct["fixedValues"];typed_dimensions?:TypedDim[]|null;model:Model;variants:CatalogVariant[];gallery:GalleryImage[];information:Info[];related:{slug:string;name:string;reason:string}[]};
 export interface CatalogPage {items:CatalogProduct[];total:number;page:number;hasMore:boolean}
-const categoryCode = (c:string) => c==='Ghế băng'?'bench':c==='Ghế sofa'?'sofa':c;
-const relativeAsset=(p?:string|null)=>p?.startsWith('/')&&!p.startsWith('//')&&!p.includes('\\')?p:'';
+export const categoryCode = (c:string) => c==='Ghế băng'?'bench':c==='Ghế sofa'?'sofa':c;
+export const categoryLabel=(c:string)=>c==='bench'?'Ghế băng':c==='sofa'?'Ghế sofa':c;
+export const categoryOptions=async(signal:AbortSignal)=>isLive?(await request<string[]>('/catalog/categories',signal)).map(c=>({key:categoryCode(c),label:c})):[];
+const relativeAsset=(p?:string|null)=>p?.startsWith('/')&&!p.startsWith('//')&&!p.includes('\\')&&!p.split('/').includes('..')?p:'';
 const positiveMoney=(n:unknown): n is number=>Number.isSafeInteger(n)&&Number(n)>0;
 function fromModel(m:Model):CatalogProduct{
   if(!m||!m.id||!m.slug||!m.default_variant_id||!positiveMoney(m.price_vnd)||typeof m.name!=='string')throw Error('Dữ liệu sản phẩm không hợp lệ.');
   
-  return {id:m.id,slug:m.slug,defaultVariantId:m.default_variant_id,name:m.name,category:categoryCode(m.category),categoryLabel:m.category,variantCount:m.variant_count,description:m.description||'',
+  return {id:m.id,slug:m.slug,defaultVariantId:m.default_variant_id,name:m.name,category:categoryCode(m.category),merchandising:m.merchandising,categoryLabel:m.category,variantCount:m.variant_count,description:m.description||'',
    price:m.price_vnd,image:relativeAsset(m.image),options:m.variant_count>1?m.variant_count+' lựa chọn':'',materials:[],finishes:[]};
 }
 async function request<T>(path:string,signal:AbortSignal,post?:unknown):Promise<T>{
@@ -28,7 +30,7 @@ export async function fetchOffers(items:{product_id:string;variant_id:string}[],
 export async function listCatalogPage(f:Filters,page:number,signal:AbortSignal):Promise<CatalogPage>{
  const params=new URLSearchParams({page:String(page),limit:'12',sort:f.sort});
  if(f.q.trim())params.set('q',f.q.trim());
- if(f.category!=='all') params.set('category',f.category==='bench'?'Ghế băng':'Ghế sofa');
+ if(f.category!=='all') params.set('category',categoryLabel(f.category));
  if(f.material)params.set('material',f.material);if(f.maxPrice!=null)params.set('max_price',String(f.maxPrice));
  const result=await request<{items:Model[];total:number;page:number;has_more:boolean}>('/catalog/products?'+params,signal);
  const rows=result.items.map(fromModel);

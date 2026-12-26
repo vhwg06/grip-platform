@@ -6,7 +6,7 @@ use serde::Deserialize;use serde_json::{Value,json};use uuid::Uuid;
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Status{status:String}
 pub fn staff()->Router<App>{Router::new().route("/admin/accounts",get(list)).route("/admin/accounts/{id}",get(show).patch(edit))
 .route("/admin/accounts/{id}/status",axum::routing::patch(state)).route("/admin/principals",get(principals)).route("/admin/session",get(session))}
-async fn session(Extension(s):Extension<Staff>)->Json<Value>{Json(json!({"actor_id":s.actor_id,"role":s.role,"permissions":if s.role=="support"{vec!["accounts:read"]}else{vec!["staff:all"]}}))}
+async fn session(Extension(s):Extension<Staff>)->Json<Value>{Json(json!({"actor":s.actor_id,"actor_id":s.actor_id,"role":s.role,"permissions":if s.role=="support"{vec!["accounts:read"]}else{vec!["staff:all"]}}))}
 async fn principals(State(a):State<App>)->Json<Value>{let mut items=vec![json!({"actor_id":a.admin_actor.to_string(),"role":"admin","source":"environment","mutable":false})];if a.support_token.is_some(){items.push(json!({"actor_id":a.support_actor.to_string(),"role":"support","source":"environment","mutable":false}));}Json(json!(items))}
 async fn list(State(a):State<App>,Query(q):Query<Search>)->Result<Json<Vec<Value>>>{let term=q.q.unwrap_or_default();if !text_in(&term,0,160){return Err(bad("Từ khóa quá dài."))}
  Ok(Json(sqlx::query_scalar("SELECT jsonb_build_object('id',id,'display_name',display_name,'email',email,'phone',phone,'status',account_state) FROM accounts WHERE strpos(lower(email||' '||display_name||' '||phone),lower($1))>0 ORDER BY display_name,id LIMIT 250").bind(term.trim()).fetch_all(&a.db).await?))}

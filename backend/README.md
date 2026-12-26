@@ -5,7 +5,7 @@ PostgreSQL is authoritative. Redis stores expiring sessions and rate limits; the
 
 ## Development with Docker Compose
 
-From repository root run `./scripts/init-env.sh`, then `docker compose up --build -d`. The full-stack web entry is http://localhost:4173. The API is reverse-proxied at `/api/v1`. Database and cache are internal-only. Check `docker compose ps` and `docker compose logs api`; do not paste secrets into issue reports. This backend-first checkpoint may precede the frontend files on main.
+From repository root run `./scripts/init-env.sh`, then `docker compose up --build -d`. The full-stack web entry is http://localhost:4173. The API is reverse-proxied at `/api/v1`. Database and cache are internal-only. Check `docker compose ps` and `docker compose logs api`; do not paste secrets into issue reports. The Compose website is compiled in live API mode rather than mock mode.
 
 There are no default customer passwords or public registration. To create a local fixture account in Bash:
 ```sh
@@ -13,7 +13,7 @@ read -rsp 'Fixture password (12+ characters): ' GRIP_PASS; echo
 printf '%s' "$GRIP_PASS" | docker compose exec -T api grip-provision demo@example.test 'Demo User'
 unset GRIP_PASS
 ```
-Staff sign-in uses the locally generated admin credential in the untracked .env. The separate support credential has read-only access to the account directory. Both are development operator identities, not a multi-tenant staff SSO solution. Use TLS, secure cookies, explicit allowed origins, managed secrets, backups and individual operator credentials before public deployment. No external payments, shipments, invoices, emails or purchases are issued by the development stack.
+Staff sign-in supports individual operator email/password accounts; the random admin bootstrap token in the private .env provisions the first named administrator. Use the Staff Access panel to create operators; support has read-only customer-directory access. Set STAFF_BOOTSTRAP_DISABLED=true after setup and restart the API to disable shared credential sign-in. No secret appears in frontend code. Use TLS, secure cookies, explicit allowed origins, managed secrets, backups and individual operator credentials before public deployment. No external payments, shipments, invoices, emails or purchases are issued by the development stack.
 
 ## Native development
 
@@ -25,7 +25,7 @@ All routes are under `/api/v1` unless specified. Staff routes require their own 
 
 - Browse `GET /catalog/products` and `GET /catalog/products/{slug}`; legacy `/products` endpoints expose availability but not raw quantities.
 - Request a cookie with a customer API call. Sign in with `POST /auth/login`; profile, addresses, engagement and memberships have dedicated owner-scoped APIs.
-- Select `GET /checkout/options?zone=HCM`, then `POST /checkout/quote` with exact variant IDs, quantities, chosen service and slot. Quote is short-lived. Submit the same selections and quote ID to `POST /orders` with an `Idempotency-Key` header. Only COD is currently supported, not a live payment processor.
+- Select `GET /checkout/options?zone=HCM`, then `POST /checkout/quote` with exact variant IDs, quantities, chosen service and slot. Quote is short-lived. Submit the same selections and quote ID to `POST /orders` with an `Idempotency-Key` header. COD is the default. Explicitly opt in with GRIP_SANDBOX_TENDER=true for non-charge QA approval/decline flows; these use no real card details and do not communicate with a payment processor.
 - Factual order state and fulfillment action eligibility come from the server; quantities within individual order lines govern returns. Coupons, redemption and order placement are transactional.
 - Staff authentication: `POST /admin/session`, `{"token":"…"}`. Never embed credentials in frontend assets. See `src/main.rs` and domain routers for the exact method/path inventory.
 - No standards-compliance or pixel-perfect certification is implied by the passing tests. Product/SRS traceability and outstanding gaps live under docs.

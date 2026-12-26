@@ -6,7 +6,7 @@ const base=(process.env.GRIP_BASE_URL||'http://127.0.0.1:5173').replace(/\/$/,''
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
 try {const p=await browser.newPage({viewport:{width:390,height:844}}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
 await p.goto(base+'/#/catalog');await p.locator('.catalog-card').first().waitFor();
-const a=p.locator('.catalog-card').filter({hasText:'Ghế băng Mộc'});const direct=a.getByRole('button',{name:'Thêm vào giỏ'});await direct.focus();await evidence(p,'.catalog-card','tile-direct-focus');
+const a=p.locator('.catalog-card').filter({hasText:'Ghế băng Mộc'});assert.equal(await a.getByText('Mới',{exact:true}).count(),1);const direct=a.getByRole('button',{name:'Thêm vào giỏ'});await direct.focus();await evidence(p,'.catalog-card','tile-direct-focus');
 await p.route('**/catalog/products/moc/resolve',r=>r.abort(),{times:1});await direct.click();await a.locator('.tile-notice').waitFor();assert.equal(await a.getByRole('link',{name:'Xem giỏ hàng'}).count(),0);await evidence(p,'.catalog-card','tile-direct-error');
 const g=gate();await p.route('**/catalog/products/moc/resolve',async r=>{await g.wait;await r.continue()},{times:1});await direct.click();
 await a.getByRole('button',{name:'Đang thêm…'}).waitFor();assert.ok(await a.getByRole('button',{name:'Đang thêm…'}).isDisabled());await evidence(p,'.catalog-card','tile-direct-pending');g.ok();
@@ -19,6 +19,7 @@ await p.getByLabel('Số lượng',{exact:true}).fill('100');await p.getByText(/
 const h=gate();await p.route('**/catalog/products/noma/resolve',async r=>{await h.wait;await r.continue()},{times:1});await add.click();await p.getByRole('button',{name:'Đang thêm…',exact:true}).waitFor();await evidence(p,'.data','pdp-cart-pending');h.ok();
 await p.getByText('Đã thêm vào giỏ hàng.',{exact:false}).waitFor();
 await evidence(p,'.data','pdp-cart-success');const cart=await p.evaluate(()=>JSON.parse(localStorage.getItem('grip.commerce.v1')).cart);assert.equal(cart.length,2);assert.equal(cart.find(l=>l.id==='noma').quantity,2);assert.equal(cart.find(l=>l.id==='noma').variantId,'natural');
-await p.goto(base+'/#/search?q=cella');await p.locator('.catalog-card').first().waitFor();assert.equal(await p.locator('.catalog-card').count(),1);assert.deepEqual(errors,[]);
+await p.goto(base+'/#/search?q=cella');await p.locator('.catalog-card').first().waitFor();assert.equal(await p.locator('.catalog-card').count(),1);await p.goto(base+'/#/catalog?category=sofa');await p.getByRole('heading',{level:1,name:'Ghế sofa'}).waitFor();
+await p.getByRole('heading',{name:'Chưa có sản phẩm phù hợp'}).waitFor();assert.deepEqual(errors,[]);
 console.log('PASS live browser: real automatic projection; single-SKU direct add; real no-stock disabled; delivery/pickup lookup; semantic selection+quantity; saved cart; live search.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

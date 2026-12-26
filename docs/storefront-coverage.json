@@ -21,7 +21,7 @@
     "route": "#/catalog",
     "api": "GET /catalog/products; catalog_product_media",
     "functional_status": "partial",
-    "evidence": "M · eight source anchors match (0px delta in current render); actual content differs, no full-image pixel equality."
+    "evidence": "Latest mock browser mobile anchor positions match with 0px delta; actual source image geometry; WebP visually high quality; 3 vs 42 seeded data differences."
   },
   {
     "node": "864:4563",
@@ -33,7 +33,7 @@
     "route": "#/products/:slug",
     "api": "GET /catalog/products/:slug; products.default_variant_id",
     "functional_status": "partial",
-    "evidence": "H · explicit default; M · selected finish,size,pack; L · default SKU in live."
+    "evidence": "Actual typed default / four-piece pack selection; states/pdp-gallery-390.png + pdp-four-piece-390.png; individual Figma references missing."
   },
   {
     "node": "864:4564",
@@ -45,7 +45,7 @@
     "route": "#/products/:slug",
     "api": "GET /catalog/products/:slug; products.default_variant_id",
     "functional_status": "partial",
-    "evidence": "H · explicit default; M · selected finish,size,pack; L · default SKU in live."
+    "evidence": "Actual typed default / four-piece pack selection; states/pdp-gallery-390.png + pdp-four-piece-390.png; individual Figma references missing."
   },
   {
     "node": "864:4565",
@@ -117,7 +117,7 @@
     "route": "#/catalog",
     "api": "GET /catalog/products",
     "functional_status": "partial",
-    "evidence": "M · open mobile filter and apply."
+    "evidence": "Actual browse filter dialog states/browse-filter-390.png."
   },
   {
     "node": "952:1600",
@@ -129,7 +129,7 @@
     "route": "#/catalog",
     "api": "POST /cart/eligibility + /catalog/products/:slug/resolve",
     "functional_status": "partial",
-    "evidence": "L · single sellable SKU adds to cart; no reference."
+    "evidence": "Actual direct add success states/tile-direct-success-discount.png; cart SKU and qty persisted."
   },
   {
     "node": "952:1733",
@@ -141,7 +141,7 @@
     "route": "#/catalog",
     "api": "POST /cart/eligibility + /catalog/products/:slug/resolve",
     "functional_status": "partial",
-    "evidence": "L · single sellable SKU adds to cart; no reference."
+    "evidence": "Actual direct add success states/tile-direct-success-discount.png; cart SKU and qty persisted."
   },
   {
     "node": "952:1803",
@@ -177,7 +177,7 @@
     "route": "#/catalog",
     "api": "resolver + advisory",
     "functional_status": "partial",
-    "evidence": "Disables submit in-flight. No frame-specific comparison or injected-delay capture."
+    "evidence": "Actual deferred resolver pending via Playwright screenshot states/tile-direct-pending.png; live disabled submit."
   },
   {
     "node": "952:2139",
@@ -189,7 +189,7 @@
     "route": "#/catalog",
     "api": "resolver + advisory",
     "functional_status": "partial",
-    "evidence": "Disables submit in-flight. No frame-specific comparison or injected-delay capture."
+    "evidence": "Actual deferred resolver pending via Playwright screenshot states/tile-direct-pending.png; live disabled submit."
   },
   {
     "node": "952:2209",
@@ -201,7 +201,7 @@
     "route": "#/catalog",
     "api": "resolver + advisory",
     "functional_status": "partial",
-    "evidence": "Retry available after error. No frame-specific comparison or injected-failure capture."
+    "evidence": "Actual aborted resolver error and recovery states/tile-direct-error.png; no false add."
   },
   {
     "node": "952:2342",
@@ -213,7 +213,7 @@
     "route": "#/catalog",
     "api": "resolver + advisory",
     "functional_status": "partial",
-    "evidence": "Retry available after error. No frame-specific comparison or injected-failure capture."
+    "evidence": "Actual aborted resolver error and recovery states/tile-direct-error.png; no false add."
   },
   {
     "node": "954:2902",
@@ -249,7 +249,7 @@
     "route": "#/products/:slug",
     "api": "POST /cart/eligibility + inventory, separate from catalog",
     "functional_status": "partial",
-    "evidence": "H/L · sold-out SKU remains visible, Add disabled."
+    "evidence": "Actual no-stock advisory via PostgreSQL inventory, states/pdp-out-of-stock.png."
   },
   {
     "node": "954:3311",
@@ -261,7 +261,7 @@
     "route": "#/products/:slug",
     "api": "POST /cart/eligibility + inventory, separate from catalog",
     "functional_status": "partial",
-    "evidence": "H/L · sold-out SKU remains visible, Add disabled."
+    "evidence": "Actual no-stock advisory via PostgreSQL inventory, states/pdp-out-of-stock.png."
   },
   {
     "node": "954:3438",
@@ -273,7 +273,7 @@
     "route": "#/products/:slug",
     "api": "POST /cart/eligibility",
     "functional_status": "partial",
-    "evidence": "H · 99-unit cap; quantity stepper reflects cart contents. Per-campaign product-specific cap not supported."
+    "evidence": "Actual 99-unit cap states/pdp-limit.png; model-specific purchase cap is not implemented."
   },
   {
     "node": "954:3581",
@@ -285,7 +285,7 @@
     "route": "#/products/:slug",
     "api": "POST /cart/eligibility",
     "functional_status": "partial",
-    "evidence": "H · 99-unit cap; quantity stepper reflects cart contents. Per-campaign product-specific cap not supported."
+    "evidence": "Actual 99-unit cap states/pdp-limit.png; model-specific purchase cap is not implemented."
   },
   {
     "node": "954:3708",
@@ -369,7 +369,7 @@
     "route": "#/catalog",
     "api": "Client :focus-visible for eligible direct add",
     "functional_status": "partial",
-    "evidence": "Keyboard CSS implemented; reference missing."
+    "evidence": "Actual keyboard focus crop in states/tile-direct-focus.png; exact reference unavailable."
   },
   {
     "node": "957:4621",
@@ -381,7 +381,7 @@
     "route": "#/catalog",
     "api": "Client :focus-visible for eligible direct add",
     "functional_status": "partial",
-    "evidence": "Keyboard CSS implemented; reference missing."
+    "evidence": "Actual keyboard focus crop in states/tile-direct-focus.png; exact reference unavailable."
   },
   {
     "node": "961:4742",
@@ -417,7 +417,7 @@
     "route": "#/catalog",
     "api": "POST /promotions/catalog-prices",
     "functional_status": "partial",
-    "evidence": "L · seeded automatic 10% displays real base/effective price."
+    "evidence": "Actual per-variant independent server quote, crop states/tile-direct-success-discount.png."
   },
   {
     "node": "1057:1232",
@@ -429,7 +429,7 @@
     "route": "#/catalog",
     "api": "POST /promotions/catalog-prices",
     "functional_status": "partial",
-    "evidence": "L · seeded automatic 10% displays real base/effective price."
+    "evidence": "Actual per-variant independent server quote, crop states/tile-direct-success-discount.png."
   },
   {
     "node": "952:874",
@@ -441,7 +441,7 @@
     "route": "#/products/:slug",
     "api": "resolve + cart/eligibility",
     "functional_status": "partial",
-    "evidence": "Locks controls until authoritative resolution/advisory completes. No frame-specific capture."
+    "evidence": "Actual PDP deferred resolver states/pdp-cart-pending.png."
   },
   {
     "node": "952:1003",
@@ -453,7 +453,7 @@
     "route": "#/products/:slug",
     "api": "resolve + cart/eligibility",
     "functional_status": "partial",
-    "evidence": "Locks controls until authoritative resolution/advisory completes. No frame-specific capture."
+    "evidence": "Actual PDP deferred resolver states/pdp-cart-pending.png."
   },
   {
     "node": "952:1116",
@@ -465,7 +465,7 @@
     "route": "#/products/:slug",
     "api": "resolve + cart/eligibility + shared cart store",
     "functional_status": "partial",
-    "evidence": "M/L · exact variant and qty persisted."
+    "evidence": "Actual PDP add success states/pdp-cart-success.png; actual cart variant and qty."
   },
   {
     "node": "952:1245",
@@ -477,7 +477,7 @@
     "route": "#/products/:slug",
     "api": "resolve + cart/eligibility + shared cart store",
     "functional_status": "partial",
-    "evidence": "M/L · exact variant and qty persisted."
+    "evidence": "Actual PDP add success states/pdp-cart-success.png; actual cart variant and qty."
   },
   {
     "node": "952:1358",
@@ -489,7 +489,7 @@
     "route": "#/products/:slug",
     "api": "resolve + cart/eligibility",
     "functional_status": "partial",
-    "evidence": "Errors surfaced, immutable pending choice, no invented success. Explicit error-state capture pending."
+    "evidence": "Actual PDP aborted resolver and retry states/pdp-cart-error.png."
   },
   {
     "node": "952:1487",
@@ -501,6 +501,6 @@
     "route": "#/products/:slug",
     "api": "resolve + cart/eligibility",
     "functional_status": "partial",
-    "evidence": "Errors surfaced, immutable pending choice, no invented success. Explicit error-state capture pending."
+    "evidence": "Actual PDP aborted resolver and retry states/pdp-cart-error.png."
   }
 ]

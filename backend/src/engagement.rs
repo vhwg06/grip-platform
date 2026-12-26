@@ -10,7 +10,7 @@ use uuid::Uuid;use chrono::{DateTime,Utc};use sqlx::FromRow;
 #[derive(Serialize,FromRow)]struct List{id:Uuid,name:String,is_default:bool,share_ref:Option<Uuid>}
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct ReviewIn{rating:i32,#[serde(default)]title:String,body:String}
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Moderate{action:String,reason:Option<String>}
-#[derive(Deserialize)]struct Queue{state:Option<String>}
+#[derive(Deserialize)]struct Queue{state:Option<String>,rating:Option<i32>,product_id:Option<String>,q:Option<String>,submitted_after:Option<DateTime<Utc>>,submitted_before:Option<DateTime<Utc>>,limit:Option<i64>,offset:Option<i64>}
 #[derive(Serialize,FromRow)]struct Review{id:Uuid,product_id:String,rating:i32,title:String,body:String,state:String,submitted_at:DateTime<Utc>,published_at:Option<DateTime<Utc>>}
 pub fn customer()->Router<App>{Router::new()
  .route("/engagement/lists",get(lists).post(create_list))
@@ -104,9 +104,14 @@ async fn published(State(a):State<App>,Path(p):Path<String>,Query(page):Query<Re
  let (count,average):(i64,Option<f64>)=sqlx::query_as("SELECT count(*),avg(rating)::float8 FROM product_reviews WHERE product_id=$1 AND state='published'").bind(p).fetch_one(&a.db).await?;
  let public_rows:Vec<Value>=rows.into_iter().map(|r|json!({"id":r.id,"product_id":r.product_id,"rating":r.rating,"title":r.title,"body":r.body,"published_at":r.published_at,"author_display":"Khách hàng GRIP","verified_purchase":true})).collect();
  Ok(Json(json!({"count":count,"average":average,"reviews":public_rows,"next_offset":(offset+limit<count).then_some(offset+limit)})))}
-async fn queue(State(a):State<App>,Query(q):Query<Queue>)->Result<Json<Vec<Review>>>{
- let s=q.state.as_deref().unwrap_or("pending");if !matches!(s,"pending"|"published"|"hidden"|"rejected"){return Err(bad("Bộ lọc chưa hợp lệ."))}
- Ok(Json(sqlx::query_as("SELECT id,product_id,rating,title,body,state,submitted_at,published_at FROM product_reviews WHERE state=$1 ORDER BY submitted_at,id LIMIT 500").bind(s).fetch_all(&a.db).await?))}
+async fn queue(State(a):State<App>,Query(q):Query<Queue>)->Result<Json<Vec<Value>>>{
+ let s=q.state.as_deref().unwrap_or("pending");let limit=q.limit.unwrap_or(100);let offset=q.offset.unwrap_or(0);
+ if !matches!(s,"pending"|"published"|"hidden"|"rejected")||q.rating.is_some_and(|r|!(1..=5).contains(&r))||q.product_id.as_deref().is_some_and(|p|!valid_id(p))||q.q.as_ref().is_some_and(|x|x.chars().count()>200)||!(1..=500).contains(&limit)||!(0..=1_000_000).contains(&offset)||q.submitted_after.zip(q.submitted_before).is_some_and(|(a,b)|a>=b){return Err(bad("Bộ lọc chưa hợp lệ."))}
+ // Staff-only trusted moderation projection. No password, phone, email or order contents.
+ let rows=sqlx::query_scalar("SELECT jsonb_build_object('id',id,'product_id',product_id,'rating',rating,'title',title,'body',body,'state',state,'submitted_at',submitted_at,'published_at',published_at,'verified_purchase',true,'owner_id',owner_id,'order_id',order_id) FROM product_reviews WHERE state=$1 AND ($2::int IS NULL OR rating=$2) AND ($3::text IS NULL OR product_id=$3) AND ($4::text IS NULL OR position(lower($4) in lower(concat_ws(' ',title,body,product_id)))>0) AND ($5::timestamptz IS NULL OR submitted_at >=$5) AND ($6::timestamptz IS NULL OR submitted_at <$6) ORDER BY submitted_at,id LIMIT $7 OFFSET $8")
+ .bind(s).bind(q.rating).bind(q.product_id).bind(q.q).bind(q.submitted_after).bind(q.submitted_before).bind(limit).bind(offset).fetch_all(&a.db).await?;
+ Ok(Json(rows))}
+
 async fn moderate(State(a):State<App>,Extension(staff):Extension<Staff>,Path(id):Path<Uuid>,Json(v):Json<Moderate>)->Result<Json<Review>>{
  let (from,to)=match v.action.as_str(){"approve"=>("pending","published"),"reject"=>("pending","rejected"),"hide"=>("published","hidden"),_=>return Err(bad("Thao tác không hợp lệ."))};
  let reason=if v.action=="approve"{None}else{match v.reason.as_deref(){Some(s @ ("spam"|"off_topic"|"abusive"|"private_information"))=>Some(s),_=>return Err(bad("Cần lý do kiểm duyệt hợp lệ."))}};

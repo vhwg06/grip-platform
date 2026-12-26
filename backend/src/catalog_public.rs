@@ -9,7 +9,7 @@ use crate::common::{App, Result, bad, notfound, conflict, valid_id};
 
 #[derive(Clone,Serialize,FromRow)]
 struct Model { id:String, slug:String, name:String, description:String, category:String, default_variant_id:String,
-  image:Option<String>, price_vnd:i64, variant_count:i64 }
+  image:Option<String>, price_vnd:i64, variant_count:i64, merchandising:Option<String> }
 #[derive(Clone,Serialize,FromRow)]
 struct Variant { id:String, sku:String, label:String, price_vnd:i64, finish:String,size:String,pack:String, image:Option<String>, #[sqlx(default)] typed_selection:Option<Value>, #[sqlx(default)] technical:Option<Value> }
 #[derive(Serialize,FromRow)]struct Media { id:String,path:String,alt:String,primary_image:bool }
@@ -24,13 +24,13 @@ struct Variant { id:String, sku:String, label:String, price_vnd:i64, finish:Stri
 #[derive(Serialize)]struct Resolution{variant:Option<Variant>,compatible:Vec<Dimension>,typed_compatible:Option<Vec<typed::Dim>>}
 const KEYS:[(&str,&str);3]=[("finish","Hoàn thiện"),("size","Kích thước"),("pack","Quy cách")];
 const FROM:&str = " FROM products p JOIN catalog_public_ready_variants dv ON (dv.product_id,dv.variant_id)=(p.id,p.default_variant_id) AND dv.active AND dv.price_vnd>0 WHERE p.status='published' ";
-const FIELDS:&str = "p.id,p.slug,p.name,p.description,p.category,p.default_variant_id,dv.price_vnd,
+const FIELDS:&str = "p.id,p.slug,p.name,p.description,p.category,p.default_variant_id,dv.price_vnd,p.merchandising,
   COALESCE((SELECT m.path FROM catalog_product_media m WHERE m.product_id=p.id AND m.primary_image),p.image) AS image,
   (SELECT COUNT(*) FROM catalog_public_ready_variants v WHERE v.product_id=p.id AND v.active AND v.price_vnd>0
   ) AS variant_count";
 const FILTER:&str = " AND ($1::text='' OR lower(p.category)=lower($1)) AND ($2::text='' OR NOT EXISTS(SELECT 1 FROM regexp_split_to_table(catalog_fold($2),'[[:space:]]+') t(word) WHERE strpos(catalog_fold(p.name||' '||p.description||' '||COALESCE((SELECT string_agg(f.label,' ') FROM catalog_material_facets f WHERE f.product_id=p.id),'')),t.word)=0)) AND ($3::text='' OR EXISTS(SELECT 1 FROM catalog_material_facets f WHERE f.product_id=p.id AND f.label=$3)) AND ($4::bigint IS NULL OR dv.price_vnd<=$4) ";
 pub fn public()->Router<App>{
-  Router::new().route("/cart/eligibility",post(cart_eligibility)).route("/catalog/products",get(list)).route("/catalog/products/{slug}",get(detail)).route("/catalog/products/{slug}/resolve",post(resolve)).route("/catalog/products/{slug}/recommendations",get(recommendations))
+  Router::new().route("/cart/eligibility",post(cart_eligibility)).route("/catalog/categories",get(categories)).route("/catalog/products",get(list)).route("/catalog/products/{slug}",get(detail)).route("/catalog/products/{slug}/resolve",post(resolve)).route("/catalog/products/{slug}/recommendations",get(recommendations))
 }
 // Cart advisory, not part of the public Catalog projection. Never reserves a SKU or exposes counts.
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct CartEligibility{product_id:String,variant_id:String,requested_qty:i32}
@@ -46,6 +46,7 @@ async fn cart_eligibility(State(a):State<App>,Json(i):Json<CartEligibility>)->Re
  let reason=match qty{None=>Some("unavailable"),Some(0)=>Some("out_of_stock"),Some(_) if i.requested_qty>99=>Some("quantity_limit"),Some(n) if n<i.requested_qty=>Some("insufficient_quantity"),Some(_)=>None};
  Ok(Json(Advisory{eligible:reason.is_none(),reason}))
 }
+async fn categories(State(a):State<App>)->Result<Json<Vec<String>>>{Ok(Json(sqlx::query_scalar(&format!("SELECT DISTINCT p.category {FROM} ORDER BY p.category")).fetch_all(&a.db).await?))}
 async fn list(State(app):State<App>, Query(q):Query<ListQuery>)->Result<Json<Page>>{
   let (p,n)=(q.page.unwrap_or(1),q.limit.unwrap_or(24));
   if !(1..=100_000).contains(&p)||!(1..=100).contains(&n){return Err(bad("Trang hoặc số lượng không hợp lệ."))}
@@ -160,4 +161,23 @@ async fn resolve(State(app):State<App>,Path(slug):Path<String>,Json(selection):J
  let opts=compatible(&vs,&s(&[("finish","Sage")]));assert_eq!(opts.iter().find(|d|d.key=="pack").unwrap().options,vec!["4 chiếc"]);}
  #[test]fn equivalent_lengths_and_enum_labels_are_not_interchangeable(){assert_eq!(canonical("0,125 m"),canonical("125 mm"));assert_ne!(canonical("1"),canonical("1m"));assert_ne!(canonical("Bộ 4 chiếc"),canonical("4"));assert_eq!(canonical(" SAGE "),"option:sage");}
  #[test]fn ambiguous_variants_are_not_silently_substituted(){let vs=[v("a","Sage","1 m",""),v("b","sage","100 cm","")];assert!(exact(&vs,&s(&[("finish","Sage"),("size","1m")])).is_err());}
+}
+/// Staff-only preview reuses shopper-safe display fields and never makes a draft public.
+/// Explicit null for a missing/invalid default; no implicit cheapest or first choice.
+pub async fn preview(State(a):State<App>,Path(id):Path<String>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY").execute(&mut *tx).await?;
+ let model:Value=sqlx::query_scalar("SELECT jsonb_build_object('id',p.id,'slug',p.slug,'name',p.name,'category',p.category,'description',p.description,'image',coalesce((SELECT path FROM catalog_product_media WHERE product_id=p.id AND primary_image),p.image),'default_variant_id',p.default_variant_id,'status',p.status,'merchandising',p.merchandising) FROM products p WHERE p.id=$1").bind(&id).fetch_one(&mut *tx).await?;
+ let image=model["image"].as_str();let default=model["default_variant_id"].as_str();
+ let mut vs=sqlx::query_as::<_,Variant>("SELECT v.variant_id AS id,v.sku,v.label,v.price_vnd,v.finish,v.size_label AS size,v.pack,COALESCE((SELECT im.path FROM catalog_variant_media vm JOIN catalog_product_media im USING(product_id,media_id) WHERE (vm.product_id,vm.variant_id)=(v.product_id,v.variant_id) AND vm.primary_image),$3::text) AS image
+ FROM sellable_variants v WHERE v.product_id=$1 AND v.active AND v.price_vnd>0 AND (NOT EXISTS(SELECT 1 FROM catalog_model_schema s WHERE s.product_id=v.product_id) OR EXISTS(SELECT 1 FROM catalog_typed_ready r WHERE (r.product_id,r.variant_id)=(v.product_id,v.variant_id))) ORDER BY coalesce(v.variant_id=$2,false) DESC,v.variant_id")
+ .bind(&id).bind(default).bind(image).fetch_all(&mut *tx).await?;
+ let tuples=typed::public_tuples(&mut tx,&id).await?;for v in &mut vs{v.typed_selection=tuples.get(&v.id).map(|s|json!(s));v.technical=Some(json!(typed::technical_values(&mut tx,&id,&v.id).await?));}
+ let typed_dims=typed::schema(&mut tx,&id).await?;
+ let legacy_dims=if typed_dims.is_empty(){compatible(&vs,&BTreeMap::new())}else{vec![]};
+ let gallery=sqlx::query_as::<_,Media>("SELECT media_id AS id,path,alt,primary_image FROM catalog_product_media WHERE product_id=$1 ORDER BY position,media_id").bind(&id).fetch_all(&mut *tx).await?;
+ let fixed_values=sqlx::query_scalar::<_,Value>("SELECT jsonb_build_object('definition_id',d.id,'label',d.name,'value',fv.value,'reference_name',r.name) FROM catalog_fixed_values fv JOIN catalog_refs d ON d.id=fv.definition_id LEFT JOIN catalog_refs r ON r.id=fv.reference_id WHERE fv.product_id=$1 ORDER BY d.position,d.code").bind(&id).fetch_all(&mut *tx).await?;
+ let information=sqlx::query_as::<_,Info>("SELECT section_key AS key,title,summary,body FROM catalog_product_information WHERE product_id=$1 ORDER BY position,section_key").bind(&id).fetch_all(&mut *tx).await?;
+ tx.commit().await?;
+ let selected=vs.iter().find(|v|default==Some(v.id.as_str()));let price=selected.map(|v|v.price_vnd);let mut p=model.clone();p["price_vnd"]=json!(price);p["variant_count"]=json!(vs.len());
+ Ok(Json(json!({"model":p,"default_variant":selected,"variants":vs,"typed_dimensions":typed_dims,"dimensions":legacy_dims,"gallery":gallery,"fixed_values":fixed_values,"information":information,"related":[]})))
 }

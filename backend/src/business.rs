@@ -11,8 +11,8 @@ type Tx<'a>=Transaction<'a,Postgres>;
 #[derive(Deserialize)]struct Filter{business_id:Uuid}
 #[derive(Deserialize)]struct ConsultationIn{channel:String,notes:String,outcome:String,scheduled_at:Option<DateTime<Utc>>}
 #[derive(Deserialize,Serialize)]struct Item{product_id:String,variant_id:String,quantity:i32}
-#[derive(Deserialize)]struct ProposalIn{summary:String,items:Vec<Item>,#[serde(default)]notes:String}
-#[derive(Deserialize)]struct Issue{proposal_id:Uuid,valid_until:Option<DateTime<Utc>>}
+#[derive(Deserialize)]struct ProposalIn{summary:String,items:Vec<Item>,#[serde(default)]notes:String,#[serde(default)]draft:bool}
+#[derive(Deserialize)]struct Issue{proposal_id:Uuid,valid_until:Option<DateTime<Utc>>,#[serde(default)]draft:bool}
 #[derive(Deserialize)]struct Revision{note:String}
 #[derive(Deserialize)]struct Decision{quotation_id:Uuid}
 fn request_valid(d:&Intake)->bool{matches!(d.request_type.as_str(),"planning_help"|"order_assistance")&&text_in(&d.summary,2,200)&&text_in(&d.requirements,2,6000)&&text_in(&d.budget_note,0,300)&&text_in(&d.preferred_contact,0,200)}
@@ -20,10 +20,10 @@ async fn context(tx:&mut Tx<'_>,actor:Uuid,id:Uuid)->Result<Uuid>{let org:Uuid=s
 async fn locked(tx:&mut Tx<'_>,id:Uuid)->Result<(String,Uuid)>{Ok(sqlx::query_as("SELECT status,business_id FROM business_requests WHERE id=$1 FOR UPDATE").bind(id).fetch_one(&mut **tx).await?)}
 async fn change(tx:&mut Tx<'_>,id:Uuid,status:&str)->Result<()>{sqlx::query("UPDATE business_requests SET status=$2,updated_at=now() WHERE id=$1").bind(id).bind(status).execute(&mut **tx).await?;Ok(())}
 async fn detail(tx:&mut Tx<'_>,id:Uuid,staff:bool)->Result<Value>{
- let req:Value=sqlx::query_scalar("SELECT to_jsonb(r) FROM business_requests r WHERE id=$1").bind(id).fetch_one(&mut **tx).await?;
+ let req:Value=sqlx::query_scalar("SELECT to_jsonb(r)||CASE WHEN $2 THEN jsonb_build_object('business_name',b.name,'acting_display_name',a.display_name) ELSE '{}'::jsonb END FROM business_requests r JOIN businesses b ON b.id=r.business_id JOIN accounts a ON a.id=r.owner_id WHERE r.id=$1").bind(id).bind(staff).fetch_one(&mut **tx).await?;
  let c:Vec<Value>=sqlx::query_scalar("SELECT CASE WHEN $2 THEN to_jsonb(c) ELSE to_jsonb(c)-'notes'-'operator_ref' END FROM consultations c WHERE request_id=$1 ORDER BY created_at").bind(id).bind(staff).fetch_all(&mut **tx).await?;
- let p:Vec<Value>=sqlx::query_scalar("SELECT CASE WHEN $2 THEN to_jsonb(p) ELSE to_jsonb(p)-'notes' END FROM proposals p WHERE request_id=$1 AND ($2 OR status IN ('shared','superseded','accepted','declined')) ORDER BY version").bind(id).bind(staff).fetch_all(&mut **tx).await?;
- let q:Vec<Value>=sqlx::query_scalar("SELECT to_jsonb(q)||jsonb_build_object('status',CASE WHEN status='issued' AND valid_until<=now() THEN 'expired' ELSE status END) FROM quotations q WHERE request_id=$1 ORDER BY issued_at").bind(id).fetch_all(&mut **tx).await?;
+ let p:Vec<Value>=sqlx::query_scalar("SELECT CASE WHEN $2 THEN to_jsonb(p) ELSE to_jsonb(p)-'notes' END FROM proposals p WHERE request_id=$1 AND ($2 OR shared_at IS NOT NULL) ORDER BY version").bind(id).bind(staff).fetch_all(&mut **tx).await?;
+ let q:Vec<Value>=sqlx::query_scalar("SELECT to_jsonb(q)||jsonb_build_object('status',CASE WHEN status='issued' AND valid_until<=now() THEN 'expired' ELSE status END) FROM quotations q WHERE request_id=$1 AND ($2 OR issued_at IS NOT NULL) ORDER BY created_at").bind(id).bind(staff).fetch_all(&mut **tx).await?;
  let revisions:Vec<Value>=sqlx::query_scalar("SELECT to_jsonb(r) FROM proposal_revisions r WHERE request_id=$1 ORDER BY created_at").bind(id).fetch_all(&mut **tx).await?;
  let handoff:Option<Value>=sqlx::query_scalar("SELECT to_jsonb(h) FROM purchase_handoffs h WHERE request_id=$1").bind(id).fetch_optional(&mut **tx).await?;
  Ok(json!({"request":req,"consultations":c,"proposals":p,"quotations":q,"revisions":revisions,"handoff":handoff}))
@@ -37,7 +37,7 @@ async fn start(State(a):State<App>,Extension(s):Extension<Session>,Json(d):Json<
 async fn list(State(a):State<App>,Extension(s):Extension<Session>,Query(f):Query<Filter>)->Result<Json<Vec<Value>>>{let mut tx=a.db.begin().await?;membership::checkout_context(&mut tx,require_member(&s)?,f.business_id).await?;
  let r=sqlx::query_scalar("SELECT to_jsonb(r) FROM business_requests r WHERE business_id=$1 ORDER BY created_at DESC").bind(f.business_id).fetch_all(&mut *tx).await?;tx.commit().await?;Ok(Json(r))}
 async fn show(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;context(&mut tx,require_member(&s)?,id).await?;let r=detail(&mut tx,id,false).await?;tx.commit().await?;Ok(Json(r))}
-async fn all(State(a):State<App>)->Result<Json<Vec<Value>>>{Ok(Json(sqlx::query_scalar("SELECT to_jsonb(r) FROM business_requests r ORDER BY created_at DESC").fetch_all(&a.db).await?))}
+async fn all(State(a):State<App>)->Result<Json<Vec<Value>>>{Ok(Json(sqlx::query_scalar("SELECT to_jsonb(r)||jsonb_build_object('business_name',b.name,'acting_display_name',a.display_name) FROM business_requests r JOIN businesses b ON b.id=r.business_id JOIN accounts a ON a.id=r.owner_id ORDER BY r.created_at DESC").fetch_all(&a.db).await?))}
 async fn staff_detail(State(a):State<App>,Path(id):Path<Uuid>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;let r=detail(&mut tx,id,true).await?;tx.commit().await?;Ok(Json(r))}
 async fn consult(State(a):State<App>,Extension(st):Extension<Staff>,Path(id):Path<Uuid>,Json(d):Json<ConsultationIn>)->Result<Json<Value>>{
  if !matches!(d.channel.as_str(),"online"|"offline"|"async")||!text_in(&d.notes,0,3000)||!text_in(&d.outcome,1,3000){return Err(bad("Ghi nhận tư vấn không hợp lệ."))}
@@ -48,31 +48,58 @@ async fn consult(State(a):State<App>,Extension(st):Extension<Staff>,Path(id):Pat
 async fn price_lines(tx:&mut Tx<'_>,items:&[Item])->Result<(Vec<Value>,i64)>{
  if items.is_empty()||items.len()>75{return Err(bad("Đề xuất cần từ 1 đến 75 dòng."))}let mut seen=std::collections::HashSet::new();let mut out=vec![];let mut total=0i64;
  for l in items{if !valid_id(&l.product_id)||!valid_id(&l.variant_id)||!seen.insert((&l.product_id,&l.variant_id))||!(1..=99).contains(&l.quantity){return Err(bad("Cấu hình/số lượng đề xuất không hợp lệ."))}
- let (name,sku,label,price)=sqlx::query_as::<_,(String,String,String,i64)>("SELECT p.name,v.sku,v.label,v.price_vnd FROM products p JOIN sellable_variants v ON v.product_id=p.id WHERE p.id=$1 AND v.variant_id=$2 AND v.active AND p.status='published' FOR SHARE OF p,v")
+ let (name,sku,label,price)=sqlx::query_as::<_,(String,String,String,i64)>("SELECT p.name,v.sku,v.label,v.price_vnd FROM products p JOIN catalog_public_ready_variants v ON v.product_id=p.id WHERE p.id=$1 AND v.variant_id=$2 AND v.active AND p.status='published' FOR SHARE OF p")
  .bind(&l.product_id).bind(&l.variant_id).fetch_optional(&mut **tx).await?.ok_or_else(||conflict("Sản phẩm không còn được bán."))?;total=total.checked_add(price*l.quantity as i64).ok_or_else(||bad("Tổng tiền ngoài giới hạn."))?;
  out.push(json!({"product_id":l.product_id,"variant_id":l.variant_id,"name":name,"sku":sku,"label":label,"quantity":l.quantity,"quoted_unit_price_vnd":price}));}Ok((out,total))
 }
+async fn share_in(tx:&mut Tx<'_>,request:Uuid,draft:Uuid)->Result<()> {
+ let (status,_)=locked(tx,request).await?;
+ if !matches!(status.as_str(),"submitted"|"consulting"|"revision_requested"){return Err(conflict("Chưa thể chia sẻ đề xuất."))}
+ let raw:Value=sqlx::query_scalar("SELECT lines FROM proposals WHERE id=$1 AND request_id=$2 AND status='draft'").bind(draft).bind(request).fetch_optional(&mut **tx).await?.ok_or_else(||conflict("Đề xuất không còn là bản nháp."))?;
+ let items:Vec<Item>=serde_json::from_value(raw).map_err(|_|bad("Đề xuất không hợp lệ."))?;let (lines,_)=price_lines(tx,&items).await?;
+ sqlx::query("UPDATE proposals SET status='superseded' WHERE request_id=$1 AND status='shared'").bind(request).execute(&mut **tx).await?;
+ sqlx::query("UPDATE quotations SET status='superseded' WHERE request_id=$1 AND status IN ('issued','draft')").bind(request).execute(&mut **tx).await?;
+ sqlx::query("UPDATE proposals SET status='shared',shared_at=now(),lines=$2 WHERE id=$1").bind(draft).bind(json!(lines)).execute(&mut **tx).await?;
+ change(tx,request,"proposal_shared").await
+}
 async fn propose(State(a):State<App>,Path(id):Path<Uuid>,Json(d):Json<ProposalIn>)->Result<Json<Value>>{
  if !text_in(&d.summary,2,1000)||!text_in(&d.notes,0,3000){return Err(bad("Mô tả đề xuất không hợp lệ."))}
- let mut tx=a.db.begin().await?;let(status,_)=locked(&mut tx,id).await?;if !matches!(status.as_str(),"submitted"|"consulting"|"revision_requested"){return Err(conflict("Chưa thể chia sẻ đề xuất."))}
- let (lines,_)=price_lines(&mut tx,&d.items).await?;let version:i32=sqlx::query_scalar("SELECT coalesce(max(version),0)+1 FROM proposals WHERE request_id=$1").bind(id).fetch_one(&mut *tx).await?;
- sqlx::query("UPDATE proposals SET status='superseded' WHERE request_id=$1 AND status='shared'").bind(id).execute(&mut *tx).await?;
- sqlx::query("UPDATE quotations SET status='superseded' WHERE request_id=$1 AND status='issued'").bind(id).execute(&mut *tx).await?;
- sqlx::query("INSERT INTO proposals(id,request_id,version,summary,notes,lines,status) VALUES($1,$2,$3,$4,$5,$6,'shared')").bind(Uuid::new_v4()).bind(id).bind(version).bind(d.summary).bind(d.notes).bind(json!(lines)).execute(&mut *tx).await?;
- change(&mut tx,id,"proposal_shared").await?;let r=detail(&mut tx,id,true).await?;tx.commit().await?;Ok(Json(r))
+ let mut tx=a.db.begin().await?;let(status,_)=locked(&mut tx,id).await?;if !matches!(status.as_str(),"submitted"|"consulting"|"revision_requested"){return Err(conflict("Chưa thể tạo đề xuất."))}
+ let (lines,_)=price_lines(&mut tx,&d.items).await?;
+ let existing:Option<Uuid>=sqlx::query_scalar("SELECT id FROM proposals WHERE request_id=$1 AND status='draft'").bind(id).fetch_optional(&mut *tx).await?;
+ let draft=if let Some(pid)=existing{sqlx::query("UPDATE proposals SET summary=$2,notes=$3,lines=$4 WHERE id=$1").bind(pid).bind(&d.summary).bind(&d.notes).bind(json!(lines)).execute(&mut *tx).await?;pid}else{
+ let version:i32=sqlx::query_scalar("SELECT coalesce(max(version),0)+1 FROM proposals WHERE request_id=$1").bind(id).fetch_one(&mut *tx).await?;let pid=Uuid::new_v4();
+ sqlx::query("INSERT INTO proposals(id,request_id,version,summary,notes,lines,status,shared_at) VALUES($1,$2,$3,$4,$5,$6,'draft',NULL)").bind(pid).bind(id).bind(version).bind(&d.summary).bind(&d.notes).bind(json!(lines)).execute(&mut *tx).await?;pid};
+ if !d.draft{share_in(&mut tx,id,draft).await?}let r=detail(&mut tx,id,true).await?;tx.commit().await?;Ok(Json(r))
+}
+async fn share(State(a):State<App>,Path((id,pid)):Path<(Uuid,Uuid)>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;share_in(&mut tx,id,pid).await?;let r=detail(&mut tx,id,true).await?;tx.commit().await?;Ok(Json(r))
+}
+async fn issue_in(tx:&mut Tx<'_>,id:Uuid,qid:Uuid)->Result<()> {
+ let(status,_)=locked(tx,id).await?;if status!="proposal_shared"{return Err(conflict("Cần có đề xuất đang chia sẻ."))}
+ let (raw,valid):(Value,Option<DateTime<Utc>>)=sqlx::query_as("SELECT p.lines,q.valid_until FROM quotations q JOIN proposals p ON p.id=q.proposal_id WHERE q.id=$1 AND q.request_id=$2 AND q.status='draft' AND p.status='shared'").bind(qid).bind(id).fetch_optional(&mut **tx).await?.ok_or_else(||conflict("Báo giá không còn khả dụng."))?;
+ if valid.is_some_and(|t|t<=Utc::now()){return Err(bad("Thời hạn báo giá đã qua."))}
+ let items:Vec<Item>=serde_json::from_value(raw).map_err(|_|bad("Đề xuất không hợp lệ."))?;let(lines,total)=price_lines(tx,&items).await?;
+ sqlx::query("UPDATE quotations SET status='issued',issued_at=now(),lines=$2,total_vnd=$3 WHERE id=$1").bind(qid).bind(json!(lines)).bind(total).execute(&mut **tx).await?;
+ change(tx,id,"quotation_issued").await
 }
 async fn issue(State(a):State<App>,Path(id):Path<Uuid>,Json(d):Json<Issue>)->Result<Json<Value>>{
  if d.valid_until.is_some_and(|t|t<=Utc::now()){return Err(bad("Thời hạn báo giá đã qua."))}
  let mut tx=a.db.begin().await?;let(status,biz)=locked(&mut tx,id).await?;if status!="proposal_shared"{return Err(conflict("Cần có đề xuất đang chia sẻ."))}
  let raw:Value=sqlx::query_scalar("SELECT lines FROM proposals WHERE id=$1 AND request_id=$2 AND status='shared'").bind(d.proposal_id).bind(id).fetch_one(&mut *tx).await?;
- let request:Vec<Item>=serde_json::from_value(raw).map_err(|_|conflict("Đề xuất không hợp lệ."))?;let(lines,total)=price_lines(&mut tx,&request).await?;
- sqlx::query("INSERT INTO quotations(id,request_id,proposal_id,business_id,lines,total_vnd,status,valid_until) VALUES($1,$2,$3,$4,$5,$6,'issued',$7)").bind(Uuid::new_v4()).bind(id).bind(d.proposal_id).bind(biz).bind(json!(lines)).bind(total).bind(d.valid_until).execute(&mut *tx).await?;
- change(&mut tx,id,"quotation_issued").await?;let r=detail(&mut tx,id,true).await?;tx.commit().await?;Ok(Json(r))
+ let items:Vec<Item>=serde_json::from_value(raw).map_err(|_|conflict("Đề xuất không hợp lệ."))?;let(lines,total)=price_lines(&mut tx,&items).await?;
+ let existing:Option<Uuid>=sqlx::query_scalar("SELECT id FROM quotations WHERE request_id=$1 AND status='draft'").bind(id).fetch_optional(&mut *tx).await?;
+ let draft=if let Some(qid)=existing{sqlx::query("UPDATE quotations SET proposal_id=$2,lines=$3,total_vnd=$4,valid_until=$5 WHERE id=$1").bind(qid).bind(d.proposal_id).bind(json!(lines)).bind(total).bind(d.valid_until).execute(&mut *tx).await?;qid}else{
+ let qid=Uuid::new_v4();sqlx::query("INSERT INTO quotations(id,request_id,proposal_id,business_id,lines,total_vnd,status,valid_until,issued_at) VALUES($1,$2,$3,$4,$5,$6,'draft',$7,NULL)").bind(qid).bind(id).bind(d.proposal_id).bind(biz).bind(json!(lines)).bind(total).bind(d.valid_until).execute(&mut *tx).await?;qid};
+ if !d.draft{issue_in(&mut tx,id,draft).await?}let r=detail(&mut tx,id,true).await?;tx.commit().await?;Ok(Json(r))
+}
+async fn issue_draft(State(a):State<App>,Path((id,qid)):Path<(Uuid,Uuid)>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;issue_in(&mut tx,id,qid).await?;let r=detail(&mut tx,id,true).await?;tx.commit().await?;Ok(Json(r))
 }
 async fn revision(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>,Json(d):Json<Revision>)->Result<Json<Value>>{
  if !text_in(&d.note,1,3000){return Err(bad("Cần mô tả nội dung muốn sửa."))}let mut tx=a.db.begin().await?;context(&mut tx,require_member(&s)?,id).await?;let(status,_)=locked(&mut tx,id).await?;if !matches!(status.as_str(),"proposal_shared"|"quotation_issued"){return Err(conflict("Không thể yêu cầu chỉnh sửa ở trạng thái hiện tại."))}
  sqlx::query("INSERT INTO proposal_revisions(id,request_id,proposal_id,note) SELECT $1,$2,id,$3 FROM proposals WHERE request_id=$2 AND status='shared'").bind(Uuid::new_v4()).bind(id).bind(d.note).execute(&mut *tx).await?;
- sqlx::query("UPDATE quotations SET status='superseded' WHERE request_id=$1 AND status='issued'").bind(id).execute(&mut *tx).await?;
+ sqlx::query("UPDATE quotations SET status='superseded' WHERE request_id=$1 AND status IN ('issued','draft')").bind(id).execute(&mut *tx).await?;
  change(&mut tx,id,"revision_requested").await?;let r=detail(&mut tx,id,false).await?;tx.commit().await?;Ok(Json(r))
 }
 async fn decide(a:&App,s:&Session,id:Uuid,qid:Uuid,accept:bool)->Result<Json<Value>>{let actor=require_member(s)?;let mut tx=a.db.begin().await?;let biz=context(&mut tx,actor,id).await?;let(status,_)=locked(&mut tx,id).await?;
@@ -91,4 +118,4 @@ pub async fn mark_placed(tx:&mut Tx<'_>,handoff:Uuid,order:Uuid)->Result<()>{let
 pub fn customer()->Router<App>{Router::new().route("/business/requests",get(list).post(start)).route("/business/requests/{id}",get(show))
  .route("/business/requests/{id}/revisions",post(revision)).route("/business/requests/{id}/accept",post(accept)).route("/business/requests/{id}/decline",post(decline))}
 pub fn staff()->Router<App>{Router::new().route("/admin/business/requests",get(all)).route("/admin/business/requests/{id}",get(staff_detail))
- .route("/admin/business/requests/{id}/consultation",post(consult)).route("/admin/business/requests/{id}/proposal",post(propose)).route("/admin/business/requests/{id}/quotation",post(issue))}
+ .route("/admin/business/requests/{id}/consultation",post(consult)).route("/admin/business/requests/{id}/proposal",post(propose)).route("/admin/business/requests/{id}/proposal/{pid}/share",post(share)).route("/admin/business/requests/{id}/quotation",post(issue)).route("/admin/business/requests/{id}/quotation/{qid}/issue",post(issue_draft))}

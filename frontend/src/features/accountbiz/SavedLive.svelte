@@ -24,12 +24,12 @@
 </script>
 <section class="ab"><div class="stack">
  <div class="between"><div class="stack sm"><h1>{share?'Danh sách được chia sẻ':'Đã lưu'}</h1><p class="muted">{share?'Người nhận chỉ xem được các sản phẩm trong danh sách.':'Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.'}</p></div>
- {#if !share}<Button onclick={()=>{mode='create';title=''}}>Tạo danh sách</Button>{/if}</div>
+ {#if !share}<Button disabled={busy||loading} onclick={()=>{mode='create';title=''}}>Tạo danh sách</Button>{/if}</div>
  {#if loading}<p aria-busy="true">Đang tải danh sách…</p>{/if}{#if error}<p class="warning" role="alert">{error}</p>{/if}
  <div class="account-grid">{#if !share}<nav class="nav" aria-label="Danh sách"><strong style="padding:8px 24px">Danh sách của tôi</strong>{#each lists as l}<a href={'#/saved?list='+l.id} class={{active:l.id===selectedId}}>{l.name} · {l.selections.length}</a>{/each}</nav>{/if}
  <div class="panel stack">
  {#if linked||remote}<div class="between"><div><h2>{share?remote?.name:linked?.name}</h2><small>{selections.length} lựa chọn</small></div>
- {#if linked&&!share}<div class="row"><button class="link" onclick={()=>mode='share'}>Chia sẻ</button>{#if !linked.is_default}<button class="link" onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button class="link" onclick={()=>mode='delete'}>Xóa danh sách</button>{/if}</div>
+ {#if linked&&!share}<div class="row"><button class="link" disabled={busy||loading} onclick={()=>mode='share'}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button class="link" disabled={busy||loading} onclick={()=>mode='delete'}>Xóa danh sách</button>{/if}</div>
  {:else if remote&&$viewer}<Button variant="secondary" onclick={()=>{mode='copy';title=(remote?.name??'Danh sách')+' (bản sao)'}}>Sao chép danh sách</Button>{:else if remote}<a href={'#/account/sign-in?returnTo='+encodeURIComponent('/saved?share='+share)} class="cta secondary">Đăng nhập để sao chép danh sách</a>{/if}</div><hr/>{/if}
  {#if ['copy','create','rename'].includes(mode)}<form class="panel subtle stack" onsubmit={submitName}><Input label="Tên danh sách" required maxlength={80} bind:value={title}/><div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>mode=''}>Hủy</Button></div></form>
  {:else if mode==='delete'&&linked&&!linked.is_default}<section class="panel subtle stack"><h3>Xóa danh sách “{linked.name}”?</h3><div class="row"><Button disabled={busy} onclick={()=>mutate(async()=>{await api(base+'/'+linked!.id,'DELETE');location.hash='/saved'},'Đã xóa danh sách.')}>Xóa danh sách</Button><Button variant="secondary" onclick={()=>mode=''}>Hủy</Button></div></section>

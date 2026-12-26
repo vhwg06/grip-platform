@@ -8,6 +8,7 @@
   const bits=$derived(path.split('/').filter(Boolean));const creating=$derived(bits[1]==='new');const orderId=$derived(creating?bits[2]||'':'');const caseId=$derived(!creating?bits[1]||'':'');
   let liveOrders=$state<ApiOrder[]>([]),liveCases=$state<ApiReturn[]>([]),pending=$state(false),busy=$state(false),error=$state(''),failure=$state(''),nonce=$state(0);
   let supportCases=$state<ApiCase[]>([]),fulfill=$state<FulfillmentView|null>(null);
+  let refreshRequired=$state(false);
   let selected=$state(0),quantity=$state(1),reason=$state(''),intent=$state('return');
   const availableOrders=$derived(api?liveOrders:$orders.map(toView));const returns=$derived(api?liveCases:$afterSaleRequests.map(toRequest));
   const cases=$derived([...returns.map(r=>({...r,intent:'return',next_step:''})),...supportCases.map(r=>({...r,reason:r.description}))].sort((a,b)=>b.created_at.localeCompare(a.created_at)));
@@ -17,7 +18,7 @@
   const activeGroups=$derived((fulfill?.groups||[]).filter(g=>g.allocations.some(a=>a.line_id===item?.line_id)&&!['completed','cancelled'].includes(g.status)));
   const intents=[['return','Trả sản phẩm'],['damaged','Sản phẩm hư hỏng'],['missing','Thiếu sản phẩm trong đơn'],['part','Thiếu bộ phận sản phẩm'],['quality','Vấn đề chất lượng'],['warranty','Trợ giúp bảo hành']];
   $effect(()=>{void path;selected=0;quantity=1;reason='';intent='return';failure='';});
-  $effect(()=>{const id=orderId;void nonce;error='';if(!api)return;let active=true;pending=true;
+  $effect(()=>{const id=orderId;void nonce;error='';refreshRequired=false;if(!api)return;let active=true;pending=true;
     Promise.all([id?api.detail(id).then(o=>[o]):api.list(),api.returns(),api.cases(),id?api.fulfillment(id):Promise.resolve(null)]).then(([o,c,k,f])=>{if(active){liveOrders=o;liveCases=c;supportCases=k;fulfill=f}}).catch(e=>{if(active)error=errText(e)}).finally(()=>{if(active)pending=false});return ()=>{active=false};
   });
   async function send(e:SubmitEvent){
@@ -28,13 +29,13 @@
       else {const local=$orders.find(o=>o.id===order.id);if(!local)throw new Error('Không tìm thấy đơn hàng.');
         ref=submitMockAfterSale(local.id,local.lines[selected].key,'return',reason,quantity).id;}
       navigate('/aftersales/'+encodeURIComponent(ref));
-    }catch(e){failure=errText(e);if(api){try{liveOrders=[await api.detail(order.id)];liveCases=await api.returns();supportCases=await api.cases()}catch{/* preserve last known order and error */}}}finally{busy=false;}
+    }catch(e){failure=errText(e);if(api){try{liveOrders=[await api.detail(order.id)];liveCases=await api.returns();supportCases=await api.cases()}catch{refreshRequired=true;}}}finally{busy=false;}
   }
 </script>
 <main class="gr-commerce narrow">
   <a class="back" href={order?'#/orders/'+encodeURIComponent(order.id):'#/orders'}>← {order?'Quay về đơn hàng':'Đơn hàng của tôi'}</a>
   {#if pending}<h1>Đang tải yêu cầu…</h1>
-  {:else if error}<h1>Chưa tải được thông tin</h1><p class="error" role="alert">{error}</p><Button onclick={()=>nonce++}>Thử lại</Button>
+  {:else if error}<h1>Chưa tải được thông tin</h1>{#if caseId}<p>Mã yêu cầu: {caseId}</p>{/if}<p class="error" role="alert">{error}</p><Button onclick={()=>nonce++}>Thử lại</Button>
   {:else if creating}
     <h1>Hỗ trợ sau mua</h1>
     {#if !order}<div class="empty"><h2>Không tìm thấy đơn hàng</h2><a href="#/orders">Chọn đơn hàng</a></div>
@@ -45,7 +46,7 @@
         {#if intent!=='return'&&!api}
           <div class="panel"><h2>{intents.find(i=>i[0]===intent)?.[1]}</h2><p>Đối chiếu thông tin sản phẩm và giữ lại mã đơn {order.code||order.id} khi liên hệ bộ phận chăm sóc khách hàng.</p><p class="muted">Hệ thống hiện chưa tiếp nhận trực tuyến loại yêu cầu này. Chưa có yêu cầu nào được gửi.</p></div>
         {:else if intent==='return'&&!order.can_return}
-          <div class="panel"><h2>Chưa đủ điều kiện trả hàng</h2><p>Theo trạng thái hiện tại, đơn này không hỗ trợ gửi yêu cầu trả hàng.</p></div>
+          <div class="panel"><h2>Chưa đủ điều kiện trả hàng</h2><p>{order.status==='delivered'?'Không còn số lượng sản phẩm đủ điều kiện gửi yêu cầu trả hàng.':'Theo trạng thái hiện tại, đơn này không hỗ trợ gửi yêu cầu trả hàng.'}</p></div>
         {:else if item}
           <h2>{intent==='return'?'Chọn sản phẩm cần trả':'Chọn sản phẩm cần hỗ trợ'}</h2>
           <label class="field">Sản phẩm<select bind:value={selected} onchange={()=>quantity=1}>{#each order.items as l,i}<option value={i}>{l.name}{l.variant_label?' · '+l.variant_label:''}</option>{/each}</select></label>
@@ -55,10 +56,10 @@
           {:else}
           <label class="field">{intent==='return'?'Lý do trả sản phẩm':'Mô tả vấn đề'}<textarea required minlength={intent==='return'?1:2} maxlength="500" bind:value={reason} rows="4" placeholder="Mô tả ngắn gọn lý do của bạn"></textarea></label>
           <p class="muted">Gửi yêu cầu không đồng nghĩa với việc hoàn tiền. Bạn có thể theo dõi trạng thái sau khi gửi.</p>
-          <Button type="submit" disabled={busy||!reason.trim()||!quantity||quantity>(intent==='return'?remaining:item.quantity)}>{busy?'Đang gửi…':intent==='return'?'Gửi yêu cầu trả hàng':'Gửi yêu cầu hỗ trợ'}</Button>
+          <Button type="submit" disabled={busy||refreshRequired||!reason.trim()||!quantity||quantity>(intent==='return'?remaining:item.quantity)}>{busy?'Đang gửi…':intent==='return'?'Gửi yêu cầu trả hàng':'Gửi yêu cầu hỗ trợ'}</Button>
           {/if}
         {/if}
-        {#if failure}<p class="error" role="alert">{failure}</p>{/if}
+        {#if failure}<p class="error" role="alert">{failure}</p>{#if refreshRequired}<p>Chưa tải được điều kiện mới nhất.</p><Button variant="secondary" onclick={()=>nonce++}>Tải lại điều kiện</Button>{/if}{/if}
       </form>
     {/if}
   {:else if caseId}

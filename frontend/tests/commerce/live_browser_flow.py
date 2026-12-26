@@ -42,11 +42,48 @@ with sync_playwright() as p:
         page.get_by_role('button',name='Tra cứu').click()
         expect(page.get_by_role('heading',name=code)).to_be_visible()
         page.goto(base+'/#/orders/'+oid+'/cancel')
+        page.get_by_role('button',name='Xác nhận hủy đơn').wait_for()
+        # Real cancellation succeeds; emulate only the subsequent GET outage.
+        detail_url='**/api/v1/orders/'+oid
+        def unavailable(route):
+            route.fulfill(status=503,content_type='application/json',body='{"error":"QA refresh unavailable"}')
+        page.route(detail_url,unavailable)
         page.get_by_role('button',name='Xác nhận hủy đơn').click()
+        expect(page.get_by_role('heading',name='Yêu cầu hủy đã thành công')).to_be_visible()
+        page.unroute(detail_url,unavailable)
+        page.get_by_role('button',name='Thử lại').click()
         expect(page.get_by_text('Đã hủy',exact=True).first).to_be_visible()
+        # Second local synthetic purchase follows verified delivery and user-facing aftersales.
+        fixture=page.evaluate("""async()=>{
+          const r=await fetch('/api/v1/checkout/options?zone=HCM').then(r=>r.json());
+          const o=r.options.find(x=>x.id==='hcm-delivery');const items=[{product_id:'moc',variant_id:'natural',quantity:2}];
+          const q=await fetch('/api/v1/checkout/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,zone:'HCM',option_id:o.id,slot:o.slots[0]})}).then(r=>r.json());
+          const place=await fetch('/api/v1/orders',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({items,quote_id:q.id,customer_name:'QA Synthetic',phone:'0900001234',delivery_address:'QA test address',payment_method:'cod'})});
+          if(!place.ok)throw Error(await place.text());return place.json();
+        }""")
+        staff=p.request.new_context(base_url=base)
+        assert staff.post('/api/v1/admin/session',data={"token":os.environ['ADMIN_TOKEN']}).status==204
+        for state in ['confirmed','shipping','delivered']:
+            response=staff.patch('/api/v1/admin/orders/'+fixture['id'],data={'status':state});assert response.ok,response.status
+        staff.dispose()
+        page.goto(base+'/#/aftersales/new/'+fixture['id'])
+        page.get_by_label('Bạn cần hỗ trợ điều gì?').select_option('damaged')
+        page.get_by_label('Mô tả vấn đề').fill('QA damaged item')
+        page.get_by_role('button',name='Gửi yêu cầu hỗ trợ').click()
+        expect(page.get_by_role('heading',name='Chi tiết yêu cầu sau mua')).to_be_visible()
+        expect(page.get_by_text('QA damaged item')).to_be_visible()
+        for remaining in [2,1]:
+            page.goto(base+'/#/aftersales/new/'+fixture['id'])
+            expect(page.get_by_text(f'Còn có thể yêu cầu: {remaining}')).to_be_visible()
+            page.get_by_label('Lý do trả sản phẩm').fill('QA partial return')
+            page.get_by_role('button',name='Gửi yêu cầu trả hàng').click()
+            expect(page.get_by_role('heading',name='Chi tiết yêu cầu sau mua')).to_be_visible()
+        page.goto(base+'/#/aftersales/new/'+fixture['id'])
+        expect(page.get_by_role('heading',name='Chưa đủ điều kiện trả hàng')).to_be_visible()
+        assert not page.get_by_role('button',name='Gửi yêu cầu trả hàng').count()
         assert page.evaluate("!JSON.stringify(localStorage).includes('0900001234')")
         assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
         assert not errors,errors
-        print(f'PASS {width}px live checkout, split-ready view, reschedule, receipt, missing-item gate, guest lookup, cancel',flush=True)
+        print(f'PASS {width}px live checkout, split-ready view, reschedule, receipt, missing-item gate, guest lookup, cancel, support and partial returns',flush=True)
         page.close()
     browser.close()

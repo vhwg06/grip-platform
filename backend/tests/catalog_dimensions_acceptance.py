@@ -31,6 +31,7 @@ bad={**ds[1],'values':[width(100,'cm'),width(1000,'mm')]}
 assert req(root+'/dimensions','PUT',{'revision':0,'dimensions':[bad]},422)['error']=='INVALID_DIMENSION_VALUE'
 assert req(root+'/dimensions','PUT',{'revision':0,'dimensions':[dimension(fid,'finish',[four['id']])]},422)['error']=='ATTRIBUTE_OPTION_NOT_FOUND'
 r=req(root+'/dimensions','PUT',{'revision':0,'dimensions':ds})['revision'];assert r==1
+assert req(root+'/dimensions','PUT',{'revision':r,'dimensions':ds+[ds[0]]},422)['error']=='VARIANT_DIMENSION_DUPLICATED'
 det=req(root+'/dimensions');assert [x['definition_id'] for x in det['dimensions']]==[fid,sid,pak]
 preview=req(root+'/combinations/preview','POST',{});assert preview['total']==4 and all(row['status']=='new' for row in preview['rows'])
 assert req(root+'/typed-variants')['variants']==[]
@@ -41,6 +42,9 @@ assert req(root+'/combinations/generate','POST',{'revision':1,'selected':[one]})
 v=out['results'][0]['variant_id'];assert v==out['results'][2]['variant_id']
 assert req(root+'/variants/create','POST',{'revision':r,'selection':one,'sku':'TYPED-1'},409)['error']=='DUPLICATE_VARIANT_COMBINATION'
 created=req(root+'/variants/create','POST',{'revision':r,'selection':two,'sku':'TYPED-2'});r=created['revision'];v2=created['variant_id']
+other={fid:sage['id'],sid:width(120,'cm'),pak:four['id']}
+assert req(root+'/variants/create','POST',{'revision':r,'selection':other,'sku':' TYPED-2 '},409)['error']=='SKU_ALREADY_EXISTS'
+assert req(root+'/variants/create','POST',{'revision':r,'selection':{**two,'abcdef':'unexpected'},'sku':'test-extra'},422)['error']=='UNEXPECTED_DIMENSION_VALUE'
 row=req(root+'/typed-variants')['variants'];assert len(row)==2 and all(not x['active'] and x['price_vnd']==0 for x in row)
 req('/catalog/products/'+pid,guest=True,code=404)
 assert req(root+'/dimensions','PUT',{'revision':0,'dimensions':ds},409)['error']=='STALE_PRODUCT_MODEL'
@@ -59,10 +63,21 @@ g=req(root+'/gallery','PUT',{'revision':0,'media':photo})['revision']
 assert req(root+'/typed-variants/'+v2+'/gallery','PUT',{'revision':g,'images':[{'media_id':'missing','primary_image':True}]},422)['error']=='INVALID_VARIANT_MEDIA_ASSIGNMENT'
 g=req(root+'/typed-variants/'+v2+'/gallery','PUT',{'revision':g,'images':[{'media_id':'alternate','primary_image':True}]})['revision']
 r=req(root+'/dimensions')['revision']
+preview=req(root+'/storefront-preview');assert preview['model']['status']=='draft' and preview['default_variant']['id']==v
+assert preview['typed_dimensions'][1]['definition_id']==sid and preview['gallery'][0]['id']=='main'
+assert next(x for x in preview['variants'] if x['id']==v2)['technical'][0]['definition_id']==tech
+req(root+'/storefront-preview',guest=True,code=(401,403));req('/catalog/products/'+pid,guest=True,code=404)
+assert 'stock' not in str(list(preview['model'])) and all('stock' not in x for x in preview['variants'])
 # Core publication endpoint is the authoritative lifecycle path with revision and readiness.
 model=next(x for x in req('/admin/products') if x['id']==pid)
 req(root,'PUT',{**{k:model[k] for k in ('id','name','slug','category','description','price_vnd','stock','image','revision','default_variant_id')},'preserve_variants':True,'status':'published','variants':[]})
 r=req(root+'/dimensions')['revision'];d=req('/catalog/products/'+pid,guest=True)
+merch=req(root+'/merchandising');assert merch['status'] is None
+merch=req(root+'/merchandising','PUT',{'revision':merch['revision'],'status':'bestseller'})
+assert req(root+'/merchandising','PUT',{'revision':merch['revision']-1,'status':None},409)['error']=='STALE_PRODUCT_MODEL'
+assert req(root+'/merchandising','PUT',{'revision':merch['revision'],'status':'flash-sale'},422)['error']=='INVALID_MERCHANDISING_STATUS'
+assert req('/catalog/products/'+pid,guest=True)['model']['merchandising']=='bestseller'
+r=req(root+'/dimensions')['revision']
 assert [g['role'] for g in d['typed_dimensions']]==['finish','size','pack'] and d['dimensions']==[] and len(d['variants'])==2
 reso=lambda s:req('/catalog/products/'+pid+'/resolve','POST',{'dimensions':s},guest=True)
 assert reso(two)['variant']['technical'][0]['value']=={'millimetres_scaled':200000000,'scale':1000000}
@@ -82,5 +97,12 @@ lim=limit_schema(10,10,0);assert req(rr+'/combinations/preview','POST',{})['warn
 lim=limit_schema(23,22,lim);preview=req(rr+'/combinations/preview','POST',{});assert preview['warning']=='VARIANT_COMBINATION_WARNING' and preview['total']==506
 assert req(rr+'/combinations/generate','POST',{'revision':lim,'selected':[i['selection'] for i in preview['rows']]},422)['error']=='VARIANT_COMBINATION_LIMIT_EXCEEDED'
 assert req(rr+'/typed-variants')['variants']==[]
+# Persist precisely 499 combinations; 2 more is rejected atomically.
+chosen=[x['selection'] for x in preview['rows']]
+g=req(rr+'/combinations/generate','POST',{'revision':lim,'selected':chosen[:499]});lim=g['revision'];assert sum(x['status']=='created' for x in g['results'])==499
+assert req(rr+'/combinations/generate','POST',{'revision':lim,'selected':chosen[499:501]},422)['error']=='VARIANT_COMBINATION_LIMIT_EXCEEDED'
+assert len(req(rr+'/typed-variants')['variants'])==499
+# New dimension values expand the same schema without changing existing combinations.
+
 lim=limit_schema(32,32,lim);assert req(rr+'/combinations/preview','POST',{},422)['error']=='VARIANT_COMBINATION_LIMIT_EXCEEDED'
 print('PASS typed catalog: master/enum/number refs, exact unit equivalence, staged drafts, guarded schema revisions, stable SKU+tuple identity, selected generation w/ independent failures + retries, public default and compatible options, inactive exclusion.')

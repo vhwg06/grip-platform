@@ -13,5 +13,5 @@
  {#if busy}<main class="system" aria-busy="true">Đang tải sản phẩm…</main>
  {:else if product}{#key product.id}<Detail {product} items={isLive?[]:products} live={isLive}/>{/key}
  {:else}<main class="system"><h1>{error||'Không tìm thấy sản phẩm'}</h1>{#if error}<button onclick={()=>retry++}>Thử lại</button>{/if}<a href="#/catalog">Trở về danh mục</a></main>{/if}
-{:else}{#key current}<Browse all={products} page={url.pathname==='/search'?'search':url.pathname==='/collections'?'collections':'catalog'} initialQuery={url.searchParams.get('q')??''}/>{/key}{/if}
+{:else}{#key current}<Browse all={products} page={url.pathname==='/search'?'search':url.pathname==='/collections'?'collections':'catalog'} initialQuery={url.searchParams.get('q')??''} initialCategory={url.searchParams.get('category')??''}/>{/key}{/if}
 <style>.system{padding:48px;min-height:50vh;background:var(--surface)}.system button,.system a{color:var(--accent);margin-right:12px}</style>

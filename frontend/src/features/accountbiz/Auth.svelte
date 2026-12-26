@@ -3,10 +3,10 @@
  import {resumeSave} from './saved';import {resumeCartSave} from './cart-save';import {resumeSavedSelection} from './selection-saved'; import { LIVE, ApiError, messageOf } from './api'; import { localReturnPath, signIn, startDemo } from './session';
  let { returnTo=null }: {returnTo?:string|null}=$props();
  let email=$state(''),password=$state(''),reveal=$state(false),busy=$state(false),error=$state('');
- async function submit(e:SubmitEvent){e.preventDefault(); if(busy)return;error='';busy=true;
-  try{await signIn(email,password);const back=localReturnPath(returnTo);await resumeSave(back);await resumeCartSave(back);await resumeSavedSelection(back);location.hash=back;}
+ async function submit(e:SubmitEvent){e.preventDefault(); if(busy)return;error='';busy=true;const back=localReturnPath(returnTo);
+  try{await signIn(email,password);await resumeSave(back);await resumeCartSave(back);await resumeSavedSelection(back);location.hash=back;}
   catch(e){error=e instanceof ApiError&&e.status===401?'Email hoặc mật khẩu chưa đúng.':messageOf(e)}finally{busy=false;password=''}}
- async function demo(){startDemo();const back=localReturnPath(returnTo);await resumeSave(back);await resumeCartSave(back);await resumeSavedSelection(back);location.hash=back;}
+ async function demo(){const back=localReturnPath(returnTo);startDemo();await resumeSave(back);await resumeCartSave(back);await resumeSavedSelection(back);location.hash=back;}
 </script>
 <section class="ab auth-grid">
  <aside class="auth-context panel subtle"><h2>Tài khoản GRIP</h2><p>Quản lý đơn hàng và thông tin của bạn.</p><small>Thông tin tài khoản ở một nơi.</small><ul><li>Đơn hàng</li><li>Thông tin giao hàng</li><li>Thông tin cá nhân</li></ul></aside>

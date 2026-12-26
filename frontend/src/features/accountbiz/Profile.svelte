@@ -1,6 +1,6 @@
 <script lang="ts">
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
- import {savedSelections} from './selection-saved';import { onMount } from 'svelte'; import * as data from './account-data'; import {viewer} from './session';
+ import {savedSelections,refreshSavedSelections} from './selection-saved';import {myBusinesses,type Business} from './membership';import { onMount } from 'svelte'; import * as data from './account-data'; import {viewer} from './session';
  import {api,LIVE, messageOf } from './api'; import { signOut, type Person } from './session'; import { savedIds,refreshSaved } from './saved';import {orders as demoOrders} from '../commerce/cart';import {formatPrice} from '../storefront/catalog';
  import { loadValue, saveValue, isRecord } from './storage';
  import Membership from './Membership.svelte';
@@ -16,12 +16,14 @@
  let previewOrders=$derived(LIVE?liveOrders.slice(0,2):$demoOrders.slice(0,2).map(o=>({id:o.id,code:o.id,status:o.status,total_vnd:o.total,created_at:o.createdAt})));
  let oldPassword=$state(''),newPassword=$state(''),editCredential=$state(false),securityNote=$state('');
  async function changePassword(e:SubmitEvent){e.preventDefault();if(!LIVE||busy)return;busy=true;actionError='';try{await api('/me/password','POST',{current_password:oldPassword,new_password:newPassword});editCredential=false;securityNote='Đã đổi mật khẩu và cập nhật phiên đăng nhập.'}catch(e){actionError=messageOf(e)}finally{busy=false;oldPassword='';newPassword=''}}
+ let businesses=$state<Business[]>([]),activeBusinesses=$derived(businesses.filter(b=>b.status==='active'));
  let currentAddress=$derived(addresses.find(x=>x.primary));
  let nickname=$state(''),phone=$state(''),personEdit=$state(false),profileMsg=$state(''),actionError=$state('');
  let demoProfile=$state(loadValue('grip:v1:demo-personal',{name:'Minh Anh',phone:''},(x:unknown):x is {name:string;phone:string}=>isRecord(x)&&typeof x.name==='string'&&typeof x.phone==='string'));
  let liveProfile=$state<data.ProfileDto|null>(null),busy=$state(false);
  let display=$derived(LIVE?liveProfile?.display_name??person.display_name:demoProfile.name);
- onMount(()=>{void refreshSaved().catch(e=>actionError=messageOf(e));if(LIVE){
+ onMount(()=>{void refreshSaved().catch(e=>actionError=messageOf(e));void refreshSavedSelections().catch(e=>actionError=messageOf(e));if(LIVE){
+   void myBusinesses().then(bs=>businesses=bs).catch(e=>actionError=messageOf(e));
    void api<typeof liveOrders>('/orders').then(rows=>liveOrders=rows).catch(e=>orderErr=messageOf(e)).finally(()=>orderPending=false);
    void Promise.all([data.getProfile(),data.getAddresses()]).then(([p,ads])=>{liveProfile=p;addresses=ads}).catch(e=>actionError=messageOf(e))}});
  let addressEditor=$state<'add'|'edit'|'delete'|''>(''),addressId=$state(''),label=$state(''),contact=$state(''),address=$state(''),primary=$state(false);
@@ -35,9 +37,9 @@
  async function removeCurrent(){if(busy)return;busy=true;try{if(LIVE){await data.deleteAddress(addressId);addresses=await data.getAddresses()}else saveAddresses(addresses.filter(a=>a.id!==addressId));resetAddress()}catch(e){actionError=messageOf(e)}finally{busy=false}}
  async function makePrimary(a:Address){if(busy)return;busy=true;try{if(LIVE){await data.editAddress(a.id,{label:a.label,contact:a.contact,address:a.address,primary:true});addresses=await data.getAddresses()}else saveAddresses(addresses.map(x=>({...x,primary:x.id===a.id})))}catch(e){actionError=messageOf(e)}finally{busy=false}}
  async function saveProfile(e:SubmitEvent){e.preventDefault();if(busy||!nickname.trim())return;busy=true;try{if(LIVE){liveProfile=await data.setProfile(nickname.trim(),phone.trim());viewer.set(liveProfile)}else{demoProfile={name:nickname.trim(),phone:phone.trim()};saveValue('grip:v1:demo-personal',$state.snapshot(demoProfile))}personEdit=false;profileMsg='Đã lưu thay đổi.'}catch(e){actionError=messageOf(e)}finally{busy=false}}
- async function logout(){try{await signOut();savedIds.set([]);savedSelections.set([]);location.hash='/account/sign-in'}catch(e){actionError=messageOf(e)}}
+ async function logout(){try{await signOut();savedIds.set([]);savedSelections.set([]);location.replace('#/account/sign-in');}catch(e){actionError=messageOf(e)}}
 </script>
-<section class="ab account-page" class:overview={section==='overview'}>
+<section class={['ab account-page',{overview:section==='overview'}]}>
  <div class="account-grid">
  <nav class="nav" aria-label="Tài khoản"><strong style="padding:8px 24px">Tài khoản của tôi</strong>
  {#each sections as s}<a href={hrefFor(s[0])} class={{active:section===s[0]}} aria-current={section===s[0]?'page':undefined}>{s[1]}</a>{/each}
@@ -46,10 +48,10 @@
  {#if section==='overview'}
   <header class="stack sm"><h1>Tài khoản của tôi</h1><p class="muted">Thông tin và hoạt động của bạn tại GRIP.</p></header>
   <div class="wide overview-grid"><div class="stack overview-left"><h2 class="greeting">Xin chào, {display}</h2><div class="panel stack recent-orders"><h3>Đơn hàng gần đây</h3>{#if orderPending}<small>Đang tải đơn hàng…</small>{:else if orderErr}<p role="alert">{orderErr}</p>{:else}{#each previewOrders as o}<div class="line-item stack sm"><strong>{o.code}</strong><small>{new Date(o.created_at).toLocaleDateString('vi-VN')} · {formatPrice(o.total_vnd)} · {o.status}</small><a href={'#/orders/'+o.id} class="link">Xem chi tiết</a></div>{:else}<p class="muted">Bạn chưa có đơn hàng.</p>{/each}{/if}<a class="link" href="#/orders">Xem đơn hàng của tôi</a></div>
-  <div class="panel between saved-shortcut"><div><h3>Đã lưu</h3><small>{$savedIds.length} sản phẩm trong danh sách</small></div><a class="link" href="#/account/saved">Mở danh sách</a></div></div>
+  <div class="panel between saved-shortcut"><div><h3>Đã lưu</h3><small>{$savedIds.length+$savedSelections.length} lựa chọn trong danh sách</small></div><a class="link" href="#/account/saved">Mở danh sách</a></div></div>
   <aside class="stack overview-aside"><div class="panel stack sm delivery-summary"><h3>Thông tin giao hàng</h3>{#if currentAddress}<strong>{currentAddress.label}</strong><small>{currentAddress.contact}</small><p>{currentAddress.address}</p>{:else}<p class="muted">Chưa có địa chỉ hiển thị.</p>{/if}<a class="link" href="#/account/delivery">Quản lý địa chỉ</a></div>
    <div class="panel stack sm personal-summary"><h3>Thông tin cá nhân</h3><p>{display}</p><small>{person.email}</small><a class="link" href="#/account/personal">Quản lý</a></div>
-   <div class="panel stack sm business-summary"><h3>Doanh nghiệp</h3><a class="link" href="#/business">Yêu cầu tư vấn và báo giá</a></div></aside></div>
+   <div class="panel stack sm business-summary"><h3>Doanh nghiệp</h3>{#if !LIVE}<strong>GRIP Studio</strong><small>Chủ sở hữu · Dữ liệu mẫu</small>{:else if activeBusinesses.length===1}<strong>{activeBusinesses[0].name}</strong><small>{activeBusinesses[0].role==='owner'?'Chủ sở hữu':activeBusinesses[0].role==='admin'?'Quản trị viên':'Thành viên'}</small>{:else if activeBusinesses.length>1}<p>{activeBusinesses.length} doanh nghiệp hoạt động</p>{:else}<small>Chưa có doanh nghiệp đang hoạt động.</small>{/if}<a class="link" href="#/account/membership">Quản lý doanh nghiệp</a><a class="link" href="#/business">Yêu cầu tư vấn và báo giá</a></div></aside></div>
  {:else if section==='delivery'}
   <h1>Thông tin giao hàng</h1>
   {#if addressEditor==='delete'}<div class="panel stack"><h2>Xóa địa chỉ “{label}”?</h2><p>Bạn sẽ không còn chọn được địa chỉ này trong sổ địa chỉ.</p><div class="row"><Button variant="secondary" onclick={resetAddress}>Giữ lại</Button><Button onclick={removeCurrent} disabled={busy}>Xóa địa chỉ</Button></div></div>

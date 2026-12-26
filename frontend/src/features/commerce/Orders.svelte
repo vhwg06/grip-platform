@@ -1,6 +1,6 @@
 <script lang="ts">
   
-  import type {ApiOrder, OrderService, LookupOrder} from './api';
+  import type {ApiOrder, ApiLine, OrderService, LookupOrder} from './api';
   import {orders,cancelMockOrder,addDeliveredExample} from './cart';
   import {money} from './domain';
   import {dateText,errText,navigate,statusLabel,toView} from './order-view';
@@ -11,20 +11,24 @@
   let {api,path}:{api:OrderService|null;path:string}=$props();
   const bits=$derived(path.split('/').filter(Boolean));const tracking=$derived(bits[1]==='track');
   const id=$derived(tracking?'':bits[1]||'');const cancel=$derived(bits[2]==='cancel');
+  let visibleCount=$state(10);
   let live=$state<ApiOrder[]>([]),pending=$state(false),loadError=$state(''),actionError=$state(''),nonce=$state(0),busy=$state(false);
+  let cancelledRef=$state(''),refreshRequired=$state(false);
   let lookup=$state(''),lookupPhone=$state(''),lookupResult=$state(''),found=$state<LookupOrder|null>(null);
-  const rows=$derived(api?live:$orders.map(toView));const selected=$derived(rows.find(o=>o.id===id)); const snap=$derived(selected?.checkout_snapshot); 
-  $effect(()=>{const ref=id;void nonce;actionError='';loadError='';if(!api||tracking){pending=false;return;}
+  const rows=$derived(api?live:$orders.map(toView)); const paged=$derived(rows.slice(0,visibleCount));const selected=$derived(rows.find(o=>o.id===id)); const snap=$derived(selected?.checkout_snapshot); 
+  $effect(()=>{const ref=id;void nonce;visibleCount=10;actionError='';loadError='';refreshRequired=false;if(!api||tracking){pending=false;return;}
     let current=true;pending=true;live=[];const result=ref?api.detail(ref).then(o=>[o]):api.list();
     result.then(a=>{if(current)live=a}).catch(e=>{if(current)loadError=errText(e)}).finally(()=>{if(current)pending=false});
     return ()=>{current=false};
   });
   async function track(e:SubmitEvent){e.preventDefault();found=null;lookupResult='';if(api){if(busy)return;busy=true;try{found=await api.lookup(lookup.trim(),lookupPhone.trim())}catch(e){lookupResult=errText(e)}finally{busy=false}return;}const needle=lookup.trim().toLowerCase();const hit=rows.find(o=>(o.code||o.id).toLowerCase()===needle||o.id.toLowerCase()===needle);if(hit)navigate('/orders/'+encodeURIComponent(hit.id));else lookupResult='Không tìm thấy đơn phù hợp trong phiên này. Hãy kiểm tra mã đơn.';}
   async function confirmCancel(){if(!selected||busy)return;busy=true;actionError='';try{
-    if(api)await api.cancel(selected.id);else cancelMockOrder(selected.id);
+    if(api)await api.cancel(selected.id);else cancelMockOrder(selected.id);cancelledRef=selected.id;
     const key=selected.id;nonce++;navigate('/orders/'+encodeURIComponent(key));
-  }catch(e){actionError=errText(e);if(api){try{live=[await api.detail(selected.id)]}catch{/* keep last known detail and explicit failure */}}}finally{busy=false;}}
-  const canCancel=(o:ApiOrder)=>o.can_cancel===true;
+  }catch(e){actionError=errText(e);if(api){try{live=[await api.detail(selected.id)]}catch{refreshRequired=true;}}}finally{busy=false;}}
+  const canCancel=(o:ApiOrder)=>o.can_cancel===true&&!refreshRequired;
+  const historical=(l:ApiLine)=>snap?.commercial?.lines?.find(x=>x.product_id===l.product_id&&x.variant_id===l.variant_id);
+  const purchasedAmount=(l:ApiLine)=>{const q=historical(l);return q?q.effective_unit_vnd*l.quantity-(q.coupon_vnd||0):l.unit_price_vnd*l.quantity;};
   const gotOrder=(s:string)=>['delivered','completed'].includes(s);
   const orderLink=(o:ApiOrder)=>'#/orders/'+encodeURIComponent(o.id);
 
@@ -32,34 +36,34 @@
 <main class={['gr-commerce',(tracking||cancel||(!id&&!pending&&!rows.length)) && 'narrow']}>
   {#if id||tracking}<a class="back" href="#/orders">← Đơn hàng của tôi</a>{/if}
   {#if pending}<section class="empty" role="status"><h1>Đang tải đơn hàng…</h1></section>
-  {:else if loadError}<section class="empty"><h1>Chưa tải được đơn hàng</h1><p class="error" role="alert">{loadError}</p><Button onclick={()=>nonce++}>Thử lại</Button></section>
+  {:else if loadError}<section class="empty">{#if id&&cancelledRef===id}<h1>Yêu cầu hủy đã thành công</h1><p>Đơn đã được xác nhận hủy, nhưng chưa tải lại được chi tiết mới nhất.</p>{:else}<h1>Chưa tải được đơn hàng</h1>{/if}<p class="error" role="alert">{loadError}</p><Button onclick={()=>nonce++}>Thử lại</Button></section>
   {:else if tracking}
     <h1>Tra cứu đơn hàng</h1><p class="muted">{api?'Nhập mã đơn và số điện thoại đã dùng khi đặt. Kết quả chỉ cho phép xem.':'Nhập mã để mở đơn demo thuộc phiên của bạn.'}</p>
     <form class="stack" onsubmit={track}><Input label="Mã đơn hàng" bind:value={lookup} required autocomplete="off"/>{#if api}<Input label="Số điện thoại đặt hàng" bind:value={lookupPhone} required type="tel" autocomplete="tel"/>{/if}<Button type="submit" disabled={busy}>{busy?'Đang tra…':'Tra cứu'}</Button>{#if lookupResult}<p class="error" role="status">{lookupResult}</p>{/if}</form>
-    {#if found}<div class="panel"><h2>{found.code}</h2><p>{dateText(found.created_at)} · {statusLabel[found.status]||found.status}</p><ul>{#each found.items as it}<li>{it.name} · {it.variant_label||''} × {it.quantity}</li>{/each}</ul><strong>{money(found.total_vnd)}</strong></div>{/if}
+    {#if found}<div class="panel"><h2>{found.code}</h2><p>{dateText(found.created_at)} · {statusLabel[found.status]||found.status}</p><ul>{#each found.items as it}<li>{it.name} · {it.variant_label||''} × {it.quantity}</li>{/each}</ul><strong>{money(found.total_vnd)}</strong>{#if found.fulfillment_groups?.length}<h3>Nhóm giao nhận</h3><ul>{#each found.fulfillment_groups as g}<li>{g.label} · {g.slot} · {({preparing:"Đang chuẩn bị",ready:"Sẵn sàng để nhận",in_transit:"Đang vận chuyển",completed:"Hoàn thành",cancelled:"Đã hủy"} as Record<string,string>)[g.status]||g.status}</li>{/each}</ul>{/if}</div>{/if}
   {:else if id&&!selected}<div class="empty"><h1>Đơn hàng không khả dụng</h1><p class="muted">Không tìm thấy đơn trong phiên này.</p><a href="#/orders">Về danh sách đơn hàng</a></div>
   {:else if selected && cancel}
     <h1>Hủy đơn hàng?</h1><p class="muted">{selected.code||selected.id}</p>
     <div class="panel"><h2>Điều gì sẽ xảy ra?</h2><p>Đơn sẽ được đánh dấu đã hủy. Thao tác này không thể hoàn tác.</p></div>
     {#if canCancel(selected)}<div class="actions"><Button disabled={busy} onclick={confirmCancel}>{busy?'Đang hủy…':'Xác nhận hủy đơn'}</Button><a href={orderLink(selected)}>Giữ đơn hàng</a></div>
     {:else}<p>Đơn không còn đủ điều kiện hủy.</p><a href={orderLink(selected)}>Về đơn hàng</a>{/if}
-    {#if actionError}<p class="error" role="alert">{actionError}</p>{/if}
+    {#if actionError}<p class="error" role="alert">{actionError}</p>{#if refreshRequired}<p>Chưa xác nhận được trạng thái mới nhất.</p><Button variant="secondary" onclick={()=>nonce++}>Tải lại đơn hàng</Button>{/if}{/if}
   {:else if selected}
     <div class="page-title"><div class="eyebrow">CHI TIẾT ĐƠN HÀNG</div><h1>{selected.code||selected.id}</h1><p class="muted">Ngày đặt: {dateText(selected.created_at)}</p></div>
     <div class="detail-grid"><section class="stack">
       <div class="panel"><div class="block-title"><h2>Trạng thái đơn hàng</h2><StatusBadge tone={gotOrder(selected.status)?'success':'neutral'}>{statusLabel[selected.status]||selected.status}</StatusBadge></div>
       {#if !api}<p class="muted">Đơn demo không có hành trình vận chuyển thực tế.</p>{/if}</div>
       {#if api}<Fulfillment {api} order={selected}/>{/if}
-      <div class="panel"><h2>Sản phẩm đã mua</h2><ul class="lines">{#each selected.items as l}<li class="historyline"><span><strong>{l.name}</strong>{#if l.variant_label}<small>{l.variant_label}</small>{/if}<small>Số lượng: {l.quantity}</small></span><strong>{money(l.quantity*l.unit_price_vnd)}</strong></li>{/each}</ul></div>
+      <div class="panel"><h2>Sản phẩm đã mua</h2><ul class="lines">{#each selected.items as l}<li class="historyline"><span><strong>{l.name}</strong>{#if l.variant_label}<small>{l.variant_label}</small>{/if}<small>Số lượng: {l.quantity} · {money(l.unit_price_vnd)}/sp</small>{#if l.sku}<small>SKU: {l.sku}</small>{/if}{#if historical(l)?.automatic?.name}<small>{historical(l)?.automatic?.name}</small>{/if}</span><strong>{money(purchasedAmount(l))}</strong></li>{/each}</ul></div>
       {#if selected.delivery_address}<div class="panel"><h2>Thông tin giao hàng</h2><p>{selected.customer_name}</p><p>{selected.delivery_address}</p>{#if selected.phone}<p>{selected.phone}</p>{/if}</div>{/if}
-    </section><aside class="panel"><h2>Tóm tắt đơn hàng</h2><dl class="rows">{#if snap?.commercial}<div><dt>Giá sản phẩm</dt><dd>{money(snap.commercial.regular_merchandise_vnd)}</dd></div><div><dt>Ưu đãi sản phẩm</dt><dd>−{money(snap.commercial.automatic_discount_vnd+snap.commercial.coupon_discount_vnd)}</dd></div><div><dt>Giao nhận</dt><dd>{money(snap.commercial.shipping_vnd-snap.commercial.shipping_discount_vnd)}</dd></div>{#if snap.assembly_vnd}<div><dt>Lắp ráp</dt><dd>{money(snap.assembly_vnd)}</dd></div>{/if}{#if snap.business}<div><dt>Doanh nghiệp khi đặt</dt><dd>{snap.business.business_name}</dd></div>{/if}{#if snap.handoff}<div><dt>Báo giá nguồn</dt><dd>{snap.handoff.quotation_ref}</dd></div>{/if}{/if}<div><dt>Tổng đơn hàng</dt><dd>{money(selected.total_vnd)}</dd></div><div><dt>Thanh toán</dt><dd>{selected.payment_method==='cod'?'Khi nhận hàng':(selected.payment_method||'Theo đơn')}</dd></div></dl>
+    </section><aside class="panel"><h2>Tóm tắt đơn hàng</h2><dl class="rows">{#if snap?.commercial}<div><dt>Giá sản phẩm</dt><dd>{money(snap.commercial.regular_merchandise_vnd)}</dd></div><div><dt>Ưu đãi sản phẩm</dt><dd>−{money(snap.commercial.automatic_discount_vnd+snap.commercial.coupon_discount_vnd)}</dd></div>{#if snap.commercial.coupon}<div><dt>Mã đã áp dụng</dt><dd>{snap.commercial.coupon.code}</dd></div>{/if}<div><dt>Giao nhận</dt><dd>{money(snap.commercial.shipping_vnd-snap.commercial.shipping_discount_vnd)}</dd></div>{#if snap.assembly_vnd}<div><dt>Lắp ráp</dt><dd>{money(snap.assembly_vnd)}</dd></div>{/if}{#if snap.business}<div><dt>Doanh nghiệp khi đặt</dt><dd>{snap.business.business_name}</dd></div>{/if}{#if snap.handoff}<div><dt>Báo giá nguồn</dt><dd>{snap.handoff.quotation_ref}</dd></div>{/if}{/if}<div><dt>Tổng đơn hàng</dt><dd>{money(selected.total_vnd)}</dd></div><div><dt>Thanh toán</dt><dd>{selected.payment_method==='cod'?'Khi nhận hàng':selected.payment_method==='sandbox'?'Sandbox (không thu tiền)':(selected.payment_method||'Theo đơn')}</dd></div></dl>
       <div class="stack"><a href={'#/aftersales/new/'+encodeURIComponent(selected.id)}>Hỗ trợ sau mua</a>
       {#if canCancel(selected)}<a href={orderLink(selected)+'/cancel'}>Hủy đơn hàng</a>{/if}</div></aside>
     </div>
   {:else}
     <div class="block-title"><div><h1>Đơn hàng của tôi</h1><p class="muted">Theo dõi trạng thái và xem lại các đơn đã đặt.</p></div><a href="#/orders/track">Tra cứu đơn hàng</a></div>
     {#if !rows.length}<div class="empty"><h2>Bạn chưa có đơn hàng</h2><p class="muted">Đơn hàng mới sẽ xuất hiện tại đây.</p><div class="actions"><a class="call" href="#/catalog">Khám phá sản phẩm</a>{#if !api}<Button variant="secondary" onclick={()=>navigate('/orders/'+addDeliveredExample())}>Xem đơn demo đã giao</Button>{/if}</div></div>
-    {:else}<h2>Danh sách đơn hàng</h2><ul class="order-list">{#each rows as o(o.id)}<li><div><small>Đơn hàng · {dateText(o.created_at)}</small><strong>{o.code||o.id}</strong><p>{o.items.map(l=>l.name).join(' · ')}</p></div><div><small>Trạng thái</small><StatusBadge tone={gotOrder(o.status)?'success':'neutral'}>{statusLabel[o.status]||o.status}</StatusBadge></div><div><small>Tổng cộng</small><strong>{money(o.total_vnd)}</strong></div><a href={orderLink(o)}>Xem đơn →</a></li>{/each}</ul>{/if}
+    {:else}<h2>Danh sách đơn hàng</h2><ul class="order-list">{#each paged as o(o.id)}<li><div><small>Đơn hàng · {dateText(o.created_at)}</small><strong>{o.code||o.id}</strong><p>{o.items.map(l=>l.name).join(' · ')}</p></div><div><small>Trạng thái</small><StatusBadge tone={gotOrder(o.status)?'success':'neutral'}>{statusLabel[o.status]||o.status}</StatusBadge></div><div><small>Tổng cộng</small><strong>{money(o.total_vnd)}</strong></div><a href={orderLink(o)}>Xem đơn →</a></li>{/each}</ul>{#if paged.length<rows.length}<Button variant="secondary" onclick={()=>visibleCount+=10}>Xem thêm đơn hàng</Button>{/if}{/if}
     <a href="#/aftersales">Yêu cầu sau mua</a>
   {/if}
 </main>

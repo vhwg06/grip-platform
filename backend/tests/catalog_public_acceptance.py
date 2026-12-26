@@ -26,6 +26,10 @@ assert p('?category='+urllib.parse.quote('Ghế băng')+'&max_price=2500000')['i
 assert [x['id'] for x in p('?material='+urllib.parse.quote('Gỗ'))['items']]==['moc','cella']
 assert [x['id'] for x in p('?sort=price-asc')['items']][:1]==['noma'];assert p('?q=CELLA')['total']==1;assert [x['id'] for x in p('?q=ghe%20moc')['items']]==['moc']
 req(url+'?page=0',expect=422);req(url+'?sort=unknown',expect=422)
+mutate("UPDATE products SET category='Ghế sofa' WHERE id='cella'")
+assert [x['id'] for x in p('?category='+urllib.parse.quote('Ghế sofa')+'&limit=1')['items']]==['cella']
+assert set(req('/catalog/categories'))=={'Ghế sofa','Ghế băng'}
+mutate("UPDATE products SET category='Ghế băng' WHERE id='cella'")
 detail=p('/moc');safe(detail);assert detail['model']['default_variant_id']=='natural'
 assert detail['gallery'][0]['primary_image'] and detail['related'] and detail['information'] and detail['variants'][0]['id']=='natural'
 assert [v['key'] for v in detail['dimensions']]==['finish']
@@ -57,5 +61,6 @@ mutate("UPDATE sellable_variants SET price_vnd=0 WHERE product_id='moc' AND vari
 assert p()['total']==2;req(url+'/stable-moc',expect=404)
 mutate("UPDATE products SET status='draft' WHERE id='noma'")
 assert p()['total']==1;req(url+'/noma',expect=404);req(url+'/noma/resolve',{'dimensions':{}},expect=404)
-assert p('/cella')['related']==[] 
+assert p('/cella')['related']==[]
+mutate("UPDATE products SET status='archived' WHERE id='cella'");assert p()['total']==0;req(url+'/cella',expect=404) 
 print('PASS public catalog: deterministic pages, filters, safe DTO, stable slug, readiness, default, ordered gallery, selected-image fallback, exact/canonical resolution, active-only recommendations.')

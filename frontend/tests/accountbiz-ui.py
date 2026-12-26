@@ -42,7 +42,7 @@ with sync_playwright() as pw:
         goto('/cart'); p.get_by_role('button',name='Xóa Ghế băng Mộc',exact=True).click()
         goto('/account/security');btn('Đăng xuất').first.click();expect(p).to_have_url(url+'/#/account/sign-in');expect(heading('Đăng nhập')).to_be_visible()
         stamp('U5 cart save contextual return, direct re-add, failure safety')
-        goto('/account/delivery');expect(heading('Đăng nhập')).to_be_visible()
+        goto('/account/delivery');expect(p).to_have_url(url+'/#/account/delivery');expect(heading('Đăng nhập')).to_be_visible();p.reload();expect(heading('Đăng nhập')).to_be_visible()
         if live:
             p.get_by_label('Email',exact=True).fill(os.environ['GRIP_TEST_EMAIL'])
             p.get_by_label('Mật khẩu',exact=True).fill(os.environ['GRIP_TEST_PASSWORD'])
@@ -59,17 +59,17 @@ with sync_playwright() as pw:
             p.get_by_label('Người nhận và liên hệ').fill('Alternate recipient')
             p.locator('textarea').fill('789 Alternate Street');btn('Lưu địa chỉ').click()
             expect(heading('Alternate '+str(width))).to_be_visible()
-            goto('/products/moc');expect(btn('Thêm vào giỏ')).to_be_enabled();btn('Thêm vào giỏ').click()
-            expect(p.get_by_text('Đã thêm vào giỏ hàng.',exact=False)).to_be_visible()
+            goto('/saved');expect(btn('Thêm vào giỏ hàng').first).to_be_enabled();btn('Thêm vào giỏ hàng').first.click()
+            expect(text('Đã thêm lựa chọn vào giỏ hàng.')).to_be_visible()
             goto('/checkout')
             address_field=p.get_by_label('Địa chỉ giao hàng',exact=True)
             expect(address_field).to_have_value('123 Synthetic Sample Street')
-            select=p.get_by_label('Chọn địa chỉ đã lưu',exact=True)
+            select=p.locator('label.field').filter(has_text='Chọn địa chỉ đã lưu').locator('select')
             select.select_option(label='Alternate '+str(width)+' · 789 Alternate Street')
             expect(address_field).to_have_value('123 Synthetic Sample Street')
             btn('Dùng địa chỉ này').click();expect(address_field).to_have_value('789 Alternate Street')
             address_field.fill('Draft-only address edit')
-            goto('/account/delivery');expect(text('789 Alternate Street')).to_be_visible()
+            goto('/account/delivery');expect(p.locator('.panel').filter(has=p.get_by_role('heading',name='Alternate '+str(width),exact=True)).get_by_text('789 Alternate Street',exact=True)).to_be_visible()
             goto('/checkout');expect(address_field).to_have_value('Draft-only address edit')
             goto('/cart');p.get_by_role('button',name='Xóa Ghế băng Mộc',exact=True).click()
             stamp('U6 default address prefill, explicit copied alternate, draft isolation')
@@ -99,6 +99,36 @@ with sync_playwright() as pw:
         btn('Gửi yêu cầu').click();expect(heading('Đã tiếp nhận yêu cầu')).to_be_visible()
         p.get_by_role('link',name='Xem chi tiết',exact=True).click();expect(heading('Nội dung yêu cầu')).to_be_visible();fits()
         stamp('U3 business intake and scoped request detail')
+        if live:
+            ap= os.environ['GRIP_TEST_API']
+            assert urlsplit(ap).hostname in ('localhost','127.0.0.1')
+            staff=pw.request.new_context(base_url=ap+'/',timeout=15000)
+            r=staff.post('admin/session',data={'token':os.environ['ADMIN_TOKEN']})
+            assert r.status==204
+            reqid=p.url.rsplit('/',1)[-1];path='admin/business/requests/'+reqid
+            def staff_post(suffix,data):
+                response=staff.post(path+suffix,data=data)
+                assert response.ok,(suffix,response.status)
+                return response.json()
+            staff_post('/consultation',{'channel':'async','notes':'internal-only fixture','outcome':'Office seating plan'})
+            proposal=staff_post('/proposal',{'summary':'Office proposal v1','items':[{'product_id':'moc','variant_id':'natural','quantity':1}],'notes':'not customer-visible'})
+            first=staff_post('/quotation',{'proposal_id':proposal['proposals'][-1]['id']})['quotations'][-1]
+            p.reload();expect(text('Office proposal v1')).to_be_visible()
+            btn('Yêu cầu điều chỉnh').click();p.get_by_label('Nội dung cần điều chỉnh').fill('Two seats instead of one')
+            btn('Gửi yêu cầu điều chỉnh').click();expect(text('Two seats instead of one')).to_be_visible()
+            proposal=staff_post('/proposal',{'summary':'Office proposal v2','items':[{'product_id':'moc','variant_id':'natural','quantity':2}],'notes':'second revision'})
+            second=staff_post('/quotation',{'proposal_id':proposal['proposals'][-1]['id']})['quotations'][-1]
+            assert second['id']!=first['id']
+            p.reload();expect(text('Office proposal v2')).to_be_visible()
+            btn('Chấp nhận báo giá').click();btn('Xác nhận').click()
+            expect(btn('Tiếp tục mua từ báo giá')).to_be_visible()
+            btn('Tiếp tục mua từ báo giá').click()
+            expect(heading('Giỏ hàng của bạn')).to_be_visible()
+            expect(p.get_by_text('Từ báo giá:',exact=False).first).to_be_visible()
+            expect(p.get_by_role('button',name='Lưu để mua sau Ghế băng Mộc',exact=True)).to_have_count(0)
+            staff.dispose()
+            stamp('U7 B2B versioned proposal, customer revision, quote acceptance and explicit cart handoff')
+
         goto('/engagement/reviews?product=moc');expect(heading('Đánh giá sản phẩm')).to_be_visible();expect(btn('Viết đánh giá')).to_have_count(0);fits()
         stamp('U4 review eligibility and responsive layouts')
         assert not errors,errors

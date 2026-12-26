@@ -51,7 +51,7 @@ org=req(owner,'POST',bp,{'name':'Synthetic team'},201)
 b=bp+'/'+org['id']; assert req(owner,'GET',b)['business']['role']=='owner'
 req(member,'GET',b,want=404)
 inv=req(owner,'POST',b+'/invitations',{'email':member_email,'role':'member'},201)
-assert req(member,'GET','/membership/invitations')[0]['id']==inv['id']
+assert req(member,'GET','/membership/invitations')[0]['id']==inv['id'] and inv['business_name']=='Synthetic team'
 req(member,'POST','/membership/invitations/'+inv['id'],{'accept':True},204)
 req(member,'PATCH',b,{'name':'Member may not edit'},403)
 req(owner,'PATCH',b+'/members/'+member_acc['id'],{'role':'admin'},204)
@@ -105,6 +105,10 @@ assert req(owner,'GET',rp+'/eligibility')['eligible']
 r=req(owner,'POST',rp+'/reviews',review,201)
 assert r['state']=='pending' and req(public,'GET',rp+'/reviews')['count']==0
 req(owner,'POST',rp+'/reviews',review,409)
+queue=req(staff,'GET','/admin/engagement/reviews?state=pending&rating=4&q=Solid&product_id=moc')
+assert len(queue)==1 and queue[0]['order_id']==order['id'] and queue[0]['owner_id']==owner_acc['id'] and queue[0]['verified_purchase']
+assert not req(staff,'GET','/admin/engagement/reviews?state=pending&rating=1')
+req(owner,'GET','/admin/engagement/reviews',want=401)
 ad='/admin/engagement/reviews/'+r['id']
 req(staff,'POST',ad+'/moderate',{'action':'approve'})
 pub=req(public,'GET',rp+'/reviews'); assert pub['count']==1 and pub['average']==4 and pub['reviews'][0]['body']==review['body']

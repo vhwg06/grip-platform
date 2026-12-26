@@ -1,4 +1,4 @@
-mod catalog_public;mod catalog_refs;mod catalog_dimensions;mod engagement;mod common;mod model;mod auth;mod catalog;mod orders;mod account_extra;mod admin_accounts;mod membership;mod business;mod commerce_extra;mod commerce_quote;mod content;mod promotions;
+mod catalog_public;mod catalog_refs;mod catalog_dimensions;mod engagement;mod common;mod model;mod auth;mod catalog;mod orders;mod account_extra;mod admin_accounts;mod staff_principals;mod membership;mod business;mod commerce_extra;mod commerce_quote;mod sandbox_payment;mod content;mod promotions;
 use axum::{Router,Json,routing::{get,post,delete,put,patch},middleware::{self,Next},extract::{Request,State,DefaultBodyLimit},http::{StatusCode,header,HeaderValue,Method},response::{Response,IntoResponse}};
 use common::App;use serde_json::json;use sqlx::postgres::PgPoolOptions;use std::{sync::Arc,env,time::Duration};use tokio::sync::Semaphore;
 async fn headers(req:Request,next:Next)->Response{
@@ -17,9 +17,9 @@ fn routes(a:App)->Router {
  let customer=Router::new().route("/auth/login",post(auth::login)).route("/auth/session",delete(auth::logout)).route("/me",get(auth::me)).route("/me/password",post(auth::change_password))
  .route("/saved",get(catalog::saved)).route("/saved/{id}",put(catalog::save).delete(catalog::unsave))
  .route("/orders",get(orders::mine).post(orders::place)).route("/orders/{id}",get(orders::detail)).route("/orders/{id}/cancel",post(orders::cancel)).route("/orders/{id}/returns",post(orders::submit_return)).route("/returns",get(orders::returns))
- .merge(engagement::customer()).merge(account_extra::routes()).merge(membership::customer()).merge(business::customer()).merge(commerce_quote::customer()).merge(commerce_extra::customer()).route_layer(middleware::from_fn_with_state(a.clone(),auth::session_layer));
+ .merge(engagement::customer()).merge(account_extra::routes()).merge(membership::customer()).merge(business::customer()).merge(commerce_quote::customer()).merge(sandbox_payment::customer()).merge(commerce_extra::customer()).route_layer(middleware::from_fn_with_state(a.clone(),auth::session_layer));
  let admin=Router::new().route("/admin/products",get(catalog::staff_products).post(catalog::create_product)).route("/admin/products/{id}",put(catalog::update_product).delete(catalog::archive)).route("/admin/orders",get(orders::staff_orders)).route("/admin/orders/{id}",patch(orders::staff_transition)).route("/admin/returns",get(orders::staff_returns)).route("/admin/returns/{id}",patch(orders::update_return))
- .merge(engagement::staff()).merge(content::staff()).merge(promotions::staff()).merge(catalog_refs::staff()).merge(catalog_dimensions::staff()).merge(admin_accounts::staff()).merge(membership::staff()).merge(business::staff()).merge(commerce_extra::staff()).route_layer(middleware::from_fn_with_state(a.clone(),auth::staff_guard));
+ .merge(engagement::staff()).merge(content::staff()).merge(promotions::staff()).merge(catalog_refs::staff()).merge(catalog_dimensions::staff()).merge(admin_accounts::staff()).merge(staff_principals::staff()).merge(membership::staff()).merge(business::staff()).merge(commerce_extra::staff()).route_layer(middleware::from_fn_with_state(a.clone(),auth::staff_guard));
  Router::new().route("/healthz",get(||async{Json(json!({"status":"ok"}))})).route("/readyz",get(ready)).nest("/api/v1",public.merge(customer).merge(admin))
  .layer(DefaultBodyLimit::max(256*1024)).layer(middleware::from_fn(headers)).with_state(a)
 }

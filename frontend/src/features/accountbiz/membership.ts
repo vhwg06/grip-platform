@@ -2,7 +2,7 @@ import {api} from './api';
 export type BusinessRole='owner'|'admin'|'member';
 export interface Business {id:string;name:string;status:'active'|'inactive';role:BusinessRole}
 export interface Member {account_id:string;display_name:string;role:BusinessRole}
-export interface Invite{id:string;business_id:string;email:string;role:'admin'|'member';status:string;expires_at:string}
+export interface Invite{id:string;business_id:string;business_name?:string;email:string;role:'admin'|'member';status:string;expires_at:string}
 export interface BusinessDetail{business:Business;members:Member[];invitations:Invite[]}
 const base='/membership/businesses';
 export const myBusinesses=()=>api<Business[]>(base);

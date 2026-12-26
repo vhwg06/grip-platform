@@ -5,7 +5,7 @@
 Source: [exact upstream SRS snapshot](SRS-SOURCE.txt), not changed during implementation. This dashboard inventories evidence; passing representative tests do not certify every acceptance clause. See each worker ledger for narrower test assertions and gaps.
 
 * Canonical source files: **75**. [Registry](SRS-REGISTRY.csv), [section and requirement index](SRS-SOURCE-INDEX.csv) (2333 entries; 697 direct evidence links). The index includes research/governance headings as well as formal requirements; row count is not a requirement-percentage denominator.
-* [SRS implementation ledger](MASTER-SRS.csv): 786 worker-scoped evidence rows (duplicates/cross-domain obligations expected), mixed verified/partial/open.
+* [SRS implementation ledger](MASTER-SRS.csv): 794 worker-scoped evidence rows (duplicates/cross-domain obligations expected), mixed verified/partial/open.
 * [Figma frame ledger](MASTER-FIGMA.csv): 517 named frames and states; 517 linked to candidate implementation, 0 missing direct mapping. **Zero whole-screen exact visual acceptances certified.** Figma Starter connector quota prevented reference access.
 
 | Figma module | Frames | No mapping |

@@ -6,7 +6,7 @@
  import Reading from './Reading.svelte';
  import ContentAdmin from './ContentAdmin.svelte';
  let {path}:{path:string}=$props();
- let items=$state<PublicItem[]>([]),products=$state<CatalogProduct[]>([]),busy=$state(true),error=$state(''),refresh=$state(0);
+ let tags=$state<string[]>([...taxonomy]),items=$state<PublicItem[]>([]),products=$state<CatalogProduct[]>([]),busy=$state(true),error=$state(''),refresh=$state(0);
  let isAdmin=$derived(path.startsWith('/admin/content'));
  let u=$derived(new URL(path,'https://grip.invalid'));
  let slug=$derived(u.pathname.startsWith('/content/')?u.pathname.slice(9):'');
@@ -16,8 +16,8 @@
  let doc=$derived(items.find(i=>i.slug===slug));
  function filter(key:string,value:string){const params=new URLSearchParams(u.search);if(value)params.set(key,value);else params.delete(key);location.hash='/content'+(params.size?'?'+params.toString():'');}
  function search(e:SubmitEvent){e.preventDefault();filter('q',String(new FormData(e.currentTarget as HTMLFormElement).get('q')??''));}
- $effect(()=>{const staff=isAdmin;const _retry=refresh;if(staff)return;const ac=new AbortController();busy=true;error='';
-  Promise.all([contentApi.public(ac.signal),listCatalog(ac.signal).catch(()=>[] as CatalogProduct[])]).then(([news,goods])=>{if(!ac.signal.aborted){items=news;products=goods;}})
+ $effect(()=>{const staff=isAdmin;const _retry=refresh;const _currentSlug=slug;if(staff)return;const ac=new AbortController();busy=true;error='';
+  Promise.all([contentApi.public(ac.signal),listCatalog(ac.signal).catch(()=>[] as CatalogProduct[]),contentApi.taxonomy(ac.signal)]).then(([news,goods,terms])=>{if(!ac.signal.aborted){items=news;products=goods;tags=terms;}})
   .catch(e=>{if(!ac.signal.aborted)error=e instanceof Error?e.message:'Không tải được nội dung.';}).finally(()=>{if(!ac.signal.aborted)busy=false;});
   return()=>ac.abort();});
 </script>
@@ -31,7 +31,7 @@
  <main class="hub">
  <h1>Ý tưởng và cẩm nang</h1>
  {#if !tag&&!q&&!kind&&featured[0]}<article class="lead"><div class="label">Nội dung nổi bật · {kinds[featured[0].kind]}</div><h2>{featured[0].title}</h2><p>{featured[0].summary}</p><a href={'#/content/'+featured[0].slug}>Đọc {kinds[featured[0].kind].toLowerCase()} →</a></article>{/if}
- <section class="discover" aria-label="Khám phá theo chủ đề"><h2>Khám phá theo phòng và chủ đề</h2><div class="tags">{#each taxonomy as t}<button aria-pressed={tag===t} onclick={()=>filter('tag',tag===t?'':t)}>{t}</button>{/each}</div></section>
+ <section class="discover" aria-label="Khám phá theo chủ đề"><h2>Khám phá theo phòng và chủ đề</h2><div class="tags">{#each tags as t}<button aria-pressed={tag===t} onclick={()=>filter('tag',tag===t?'':t)}>{t}</button>{/each}</div></section>
  <div class="toolbar">
   <form onsubmit={search}><label><span class="grip-sr">Tìm nội dung</span><input name="q" type="search" placeholder="Tìm ý tưởng hoặc cẩm nang" value={q} /></label><button>Tìm</button></form>
   <label><span class="grip-sr">Loại nội dung</span><select value={kind} onchange={e=>filter('kind',e.currentTarget.value)}><option value="">Tất cả loại nội dung</option>{#each Object.entries(kinds) as [key,label]}<option value={key}>{label}</option>{/each}</select></label>

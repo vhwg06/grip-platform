@@ -1,12 +1,12 @@
 <script lang="ts">
  import {untrack} from 'svelte';import {Button} from '../../lib/foundation';import {refs,type Ref} from './refs';import {staff} from './request';
- let {id,readOnly=false}:{id:string;readOnly?:boolean}=$props();type Fixed={definition_id:string;label:string;value:unknown;reference_name:string|null;active:boolean};
+ let {id,readOnly=false,revision,onChange}:{id:string;readOnly?:boolean;revision:number;onChange:()=>void}=$props();type Fixed={definition_id:string;label:string;value:unknown;reference_name:string|null;active:boolean};
  let rows=$state<Fixed[]>([]),all=$state<Ref[]>([]),did=$state(''),raw=$state(''),unit=$state('mm'),error=$state(''),msg=$state(''),busy=$state(false);
  let current=$derived(all.find(x=>x.id===did)),options=$derived(all.filter(x=>x.active&&(current?.value_kind==='enum'?x.kind==='option'&&x.parent_id===did:current?.target_kind===x.kind)));
  let seq=0;async function load(k:string){const n=++seq;try{const [v,r]=await Promise.all([staff<Fixed[]>('products/'+encodeURIComponent(k)+'/fixed-values'),refs()]);if(n===seq){rows=v;all=r;}}catch(e){if(n===seq)error=(e as Error).message;}}
  $effect(()=>{const k=id;untrack(()=>{did='';raw='';error='';msg='';void load(k);});});
  function display(x:Fixed){if(x.reference_name)return x.reference_name;if(x.value&&typeof x.value==='object'&&'mm' in x.value)return x.value.mm+' mm';if(typeof x.value==='boolean')return x.value?'Có':'Không';return String(x.value);}
- async function apply(){if(!current||busy||!raw)return;busy=true;try{const value=current.value_kind==='number'?{amount:Number(raw),unit}:current.value_kind==='boolean'?raw==='true':raw;await staff('products/'+encodeURIComponent(id)+'/fixed-values/'+did,'PUT',{value});msg='Đã lưu thuộc tính.';error='';await load(id);did='';raw='';}catch(e){error=(e as Error).message;}finally{busy=false;}}
+ async function apply(){if(!current||busy||!raw)return;busy=true;try{const value=current.value_kind==='number'?{amount:Number(raw),unit}:current.value_kind==='boolean'?raw==='true':raw;await staff('products/'+encodeURIComponent(id)+'/fixed-values/'+did,'PUT',{value,revision});onChange();msg='Đã lưu thuộc tính.';error='';await load(id);did='';raw='';}catch(e){error=(e as Error).message;}finally{busy=false;}}
 </script>
 <section class="panel"><h2>Thuộc tính cố định</h2>{#if error}<p role="alert" class="error-msg">{error}</p>{/if}{#if msg}<p role="status">{msg}</p>{/if}
 {#each rows as x}<p><b>{x.label}:</b> {display(x)}{x.active?'':' · ngừng dùng'}</p>{:else}<p class="muted">Chưa thiết lập thuộc tính.</p>{/each}

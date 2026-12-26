@@ -1,5 +1,8 @@
 <script lang="ts">
   import {onMount,untrack} from 'svelte';
+  import Merchandising from './Merchandising.svelte';
+  import StorefrontPreview from './StorefrontPreview.svelte';
+  import MediaEditor from './MediaEditor.svelte';
   import TypedVariants from './TypedVariants.svelte';
   import FixedValues from './FixedValues.svelte';import {refs,type Ref} from './refs';
   import VariantBuilder from './VariantBuilder.svelte';
@@ -11,7 +14,7 @@
   let categories=$state<Ref[]>([]);
   let rows=$state<Product[]>([]),busy=$state(false),loading=$state(true),error=$state(''),notice=$state('');
   let q=$state(''),status=$state(''),selected=$state<string[]>([]),bulk=$state<number|undefined>(),confirmRemove=$state(false),preview=$state(false);
-  let draft=$state<ProductDraft>(blankDraft()),rev=0,basePrice=$state(0),baseStock=$state(0),savedImage=$state<string|undefined>(),typedRevision=$state(0),typedKnown=$state(false);
+  let draft=$state<ProductDraft>(blankDraft()),rev=$state(0),basePrice=$state(0),baseStock=$state(0),savedImage=$state<string|undefined>(),typedRevision=$state(0),typedKnown=$state(false);
   let editId=$derived(path.split('?')[0].replace(/\/$/,'').split('/')[3]||'');
   let creating=$derived(editId==='new'),notFound=$state(false);
   let filtered=$derived(filterProducts(rows,q,status));
@@ -48,7 +51,7 @@
       if(creating)location.hash='/admin/products/'+encodeURIComponent(saved.id);else await load(editId);
     }catch(e){showError(e);}finally{busy=false;}
   }
-  async function refreshTyped(){try{const fresh=(await api.products()).find(x=>x.id===editId);if(fresh){rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;}}catch(e){showError(e);}}
+  async function refreshTyped(){try{const fresh=(await api.products()).find(x=>x.id===editId);if(fresh){rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;savedImage=fresh.image;}}catch(e){showError(e);}}
   async function readImage(e:Event){const file=(e.currentTarget as HTMLInputElement).files?.[0];if(!file)return;
     if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>850000){error='Chọn ảnh PNG, JPEG hoặc WebP dưới 850 KB cho bản demo.';return;}
     const data=await new Promise<string>((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(String(reader.result));reader.onerror=()=>no(Error('Không đọc được ảnh.'));reader.readAsDataURL(file);});draft.primaryImage=data;
@@ -87,7 +90,7 @@
           <Input label="Đường dẫn" placeholder={slugify(draft.name)} readonly={!creating && draft.status!=='draft'} bind:value={draft.slug}/>
           <label class="span-two">Mô tả<textarea rows="3" bind:value={draft.description}></textarea></label>
         </div></section>
-        {#if !creating&&live}<TypedVariants id={editId} defaultId={draft.defaultVariantId} disabled={draft.status==='archived'} legacyCount={draft.variants.length} onSchema={(n)=>{typedRevision=n;typedKnown=true;}} onChange={refreshTyped}/>{/if}
+        {#if !creating&&live}<Merchandising id={editId} disabled={draft.status==='archived'} onChange={refreshTyped}/><TypedVariants id={editId} defaultId={draft.defaultVariantId} disabled={draft.status==='archived'} legacyCount={draft.variants.length} onSchema={(n)=>{typedRevision=n;typedKnown=true;}} onChange={refreshTyped}/>{/if}
         {#if !creating&&(!live||(typedKnown&&typedRevision===0))}
         <section class="panel"><div class="panel-head"><div><h2>Phiên bản</h2><p class="muted">{draft.variants.length} phiên bản</p></div>{#if live}<Button compact variant="secondary" onclick={()=>draft.variants=[...draft.variants,newVariant()]}>Thêm phiên bản</Button>{/if}</div>
           {#if !live}<VariantBuilder bind:draft/>{/if}
@@ -101,7 +104,8 @@
         </section>
         {/if}
         {#if live}<section class="panel"><h2>Ảnh chính</h2><label>Đường dẫn ảnh nội bộ<input type="text" value={savedImage||''} oninput={(e)=>savedImage=e.currentTarget.value||undefined}/></label>{#if savedImage&&savedImage.startsWith('/')&&!savedImage.startsWith('//')}<img class="media-thumb" src={savedImage} alt="Ảnh sản phẩm"/>{/if}</section>{/if}
-        {#if !creating && live}<FixedValues id={editId} readOnly={draft.status==='archived'}/>{/if}
+        {#if !creating&&live}<MediaEditor id={editId} disabled={draft.status==='archived'} onChange={refreshTyped}/>{/if}
+        {#if !creating && live}<FixedValues id={editId} readOnly={draft.status==='archived'} revision={rev} onChange={refreshTyped}/>{/if}
         {#if !creating && !live}<section class="panel"><h2>Ảnh & thông tin sản phẩm</h2><label>Ảnh chính<input type="file" accept="image/png,image/jpeg,image/webp" onchange={readImage}/></label>{#if draft.primaryImage}<img class="media-thumb" src={draft.primaryImage} alt={'Ảnh chính '+draft.name}/>{/if}<div class="form-grid"><Input label="Kích thước" bind:value={draft.measurements}/><Input label="Tóm tắt bảo hành" bind:value={draft.warranty}/></div></section>{/if}
         {#if live&&typedRevision===0}<section class="panel"><h2>Thông tin từ dịch vụ thương mại</h2><p class="muted">Giá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.</p><div class="form-grid"><label>Giá cơ sở (₫)<input type="number" min="0" step="1" bind:value={basePrice}/></label><label>Tồn kho tổng<input type="number" min="0" step="1" bind:value={baseStock}/></label></div></section>{/if}
       </div>
@@ -111,7 +115,7 @@
         <p class="muted">{live?'Máy chủ sẽ kiểm tra điều kiện đăng bán.':missingForPublish(draft).length?'Còn thiếu: '+missingForPublish(draft).join(', '):'Đã đủ thông tin để đăng bán.'}</p>{/if}
         <div class="actions"><Button type="submit" disabled={busy || draft.status==='archived'||live&&!creating&&!typedKnown}>{busy?'Đang lưu…':creating?'Tạo bản nháp':'Lưu thay đổi'}</Button>
         {#if !creating}<Button variant="secondary" onclick={()=>preview=!preview}>{preview?'Đóng xem trước':'Xem trước'}</Button>{/if}</div>
-        {#if preview}<div class="preview"><b>{draft.name}</b><p>{draft.category}</p>{#each draft.variants as v}<p>{v.label} · {money(v.price)}</p>{/each}</div>{/if}
+        {#if preview&&live}<StorefrontPreview id={editId} close={()=>preview=false}/>{:else if preview}<div class="preview"><b>{draft.name}</b><p>{draft.category}</p>{#each draft.variants as v}<p>{v.label} · {money(v.price)}</p>{/each}</div>{/if}
       </section>{#if !creating && draft.status!=='archived'}<section class="panel"><h2>Vòng đời</h2>
         <p class="muted">{draft.status==='draft'?'Đăng bán chỉ khi đủ điều kiện.':'Ngừng kinh doanh là trạng thái cuối cùng.'}</p>
         <Button compact variant="secondary" disabled={busy || live&&!typedKnown || (draft.status==='draft' && !live && missingForPublish(draft).length>0)} onclick={()=>confirmRemove=true}>{draft.status==='draft'?'Đăng bán':'Ngừng kinh doanh'}</Button>
