@@ -1,0 +1,108 @@
+review-1440
+CASE [1440, 'ORD-ENG-004 not eligible pre-delivery', 'PASS', '']
+CASE [1440, 'G23 one active review no second UI submission', 'PASS', '']
+CASE [1440, 'ENG-REV-008 moderation pending hidden', 'PASS', '']
+CASE [1440, 'G23 moderator cannot edit review text', 'PASS', '']
+CASE [1440, 'G23 low rating approved', 'PASS', '']
+CASE [1440, 'G23 localized approval action', 'PASS', '']
+AUDIT_API [200, [{"acted_at": "2026-12-26T12:58:58.247761+00:00", "action": "approve", "actor_id": "[synthetic-actor-approve]", "new_state": "published", "prior_state": "pending", "reason": null}]]
+CASE [1440, 'ENG-MOD-005 hidden excluded', 'PASS', '']
+G23-audit-actor-time http://127.0.0.1:5193/#/admin/reviews Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Sản phẩm
+Kiểm duyệt đánh giá
+Về danh sách
+QA R8 verified
+
+moc · 1/5 · Đã đăng
+
+The finish on this synthetic purchase was not satisfactory.
+
+Đã xác minh đơn mua hàng.
+
+Mở sản phẩm
+Mở hồ sơ khách hàng
+Mở đơn hàng
+Ẩn đánh giá
+Lịch sử kiểm duyệt
+
+Phê duyệt
+
+Mã người kiểm duyệt: [synthetic-actor-approve]
+
+Thời gian: 19:58:58 26 thg 12, 2026 (giờ Việt Nam)
+
+Chờ duyệt → Đã đăng
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Về danh sách', None], ['BUTTON', 'button', 'Ẩn đánh giá', None]]
+reject-390
+CASE [390, 'ORD-ENG-004 not eligible pre-delivery', 'PASS', '']
+CASE [390, 'G23 one active review no second UI submission', 'PASS', '']
+CASE [390, 'ENG-REV-008 moderation pending hidden', 'PASS', '']
+CASE [390, 'G23 moderator cannot edit review text', 'PASS', '']
+CASE [390, 'G23 rejected not public', 'PASS', '']
+CASE [390, 'G23 localized rejected action/reason', 'PASS', '']
+AUDIT_API [200, [{"acted_at": "2026-12-26T12:59:52.342606+00:00", "action": "reject", "actor_id": "[synthetic-actor-reject]", "new_state": "rejected", "prior_state": "pending", "reason": "off_topic"}]]
+G23-audit-actor-time http://127.0.0.1:5193/#/admin/reviews Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Sản phẩm
+Kiểm duyệt đánh giá
+Về danh sách
+QA R8 delivery-only
+
+moc · 1/5 · Đã từ chối
+
+This describes late delivery only, rather than product quality.
+
+Đã xác minh đơn mua hàng.
+
+Mở sản phẩm
+Mở hồ sơ khách hàng
+Mở đơn hàng
+Lịch sử kiểm duyệt
+
+Từ chối· Không liên quan
+
+Mã người kiểm duyệt: [synthetic-actor-reject]
+
+Thời gian: 19:59:52 26 thg 12, 2026 (giờ Việt Nam)
+
+Chờ duyệt → Đã từ chối
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Về danh sách', None]]
