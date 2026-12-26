@@ -1,0 +1,65 @@
+G23-rejected-public http://127.0.0.1:5193/#/engagement/reviews?product=moc Đến nội dung chính
+GRIP
+← Sản phẩm
+Đánh giá sản phẩm
+Ghế băng Mộc
+Ghế băng gỗ tự nhiên.
+
+Chưa có đánh giá đã được duyệt cho sản phẩm này.
+
+Đăng nhập để kiểm tra quyền đánh giá
+CONTROLS [['BUTTON', 'button', '', None]]
+CASE [390, 'G23 rejected not public', 'PASS', '']
+G23-rejected-audit http://127.0.0.1:5193/#/admin/reviews Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Sản phẩm
+Kiểm duyệt đánh giá
+Về danh sách
+QA R7 delivery-only
+
+moc · 1/5 · Đã từ chối
+
+This describes late delivery only, rather than product quality.
+
+Đã xác minh đơn mua hàng.
+
+Mở sản phẩm
+Mở hồ sơ khách hàng
+Mở đơn hàng
+Lịch sử kiểm duyệt
+
+Từ chối· Không liên quan
+
+Mã người kiểm duyệt: [synthetic-actor-B]
+
+Thời gian: 19:13:27 26 thg 12, 2026 (giờ Việt Nam)
+
+Chờ duyệt → Đã từ chối
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Về danh sách', None]]
+CASE [390, 'G23 localized rejected action/reason', 'PASS', '']
+CASE [390, 'ORD-ENG-004 not eligible pre-delivery', 'PASS', '']
+CASE [390, 'G23 one active review no second UI submission', 'PASS', '']
+CASE [390, 'ENG-REV-008 moderation pending hidden', 'PASS', '']
+CASE [390, 'G23 moderator cannot edit review text', 'PASS', '']
+CASE [390, 'G23 rejected not public', 'PASS', '']
+CASE [390, 'G23 localized rejected action/reason', 'PASS', '']
+AUDIT_API [200, [{"acted_at": "2026-12-26T12:13:27.899405+00:00", "action": "reject", "actor_id": "[synthetic-actor-B]", "new_state": "rejected", "prior_state": "pending", "reason": "off_topic"}]]
