@@ -1,0 +1,59 @@
+CASE [390, 'ENG-SAV-006 saved exact DARK variant', 'PASS', '']
+CASE [390, 'ENG-SAV-009 cart exact variant', 'PASS', '']
+CASE [390, 'ENG-SAV-009 saved item remains', 'PASS', '']
+CASE [390, 'MEM-I02/06 owner transfer', 'PASS', '']
+CASE [390, 'MEM-I03 removed account remains', 'PASS', '']
+CASE [390, 'MEM-I03 removed membership cannot initiate business', 'PASS', '']
+CASE [390, 'MEM-I07 inactive company blocked', 'PASS', '']
+CASE [390, 'ACC-DEL-005 default switched', 'PASS', '']
+CASE [390, 'ACC-DEL-003 edit persisted', 'PASS', '']
+CASE [390, 'ACC-CHK-002 default prefill', 'PASS', '']
+CASE [390, 'ACC-DEL-004 deleted persisted', 'PASS', '']
+ADDRESS_DELETE_CONFIRM http://127.0.0.1:5193/#/account/delivery Đến nội dung chính
+GRIP
+1
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Thông tin giao hàng
+Xóa địa chỉ “QA Modified”?
+
+Bạn sẽ không còn chọn được địa chỉ này trong sổ địa chỉ.
+
+Giữ lại
+Xóa địa chỉ
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'button', 'Giữ lại', None], ['BUTTON', 'button', 'Xóa địa chỉ', None]]
+delete confirm buttons ['', 'Đăng xuất', 'Giữ lại', 'Xóa địa chỉ']
+ADDRESS_AFTER_DELETE http://127.0.0.1:5193/#/account/delivery Đến nội dung chính
+GRIP
+1
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Thông tin giao hàng
+
+Quản lý địa chỉ nhận hàng.
+
+QA North
+QA Synthetic 0901234111
+
+123 QA Way
+
+Đặt mặc định
+Chỉnh sửa
+Xóa
+Thêm địa chỉ
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'button', 'Đặt mặc định', None], ['BUTTON', 'button', 'Chỉnh sửa', None], ['BUTTON', 'button', 'Xóa', None], ['BUTTON', 'button', 'Thêm địa chỉ', None]]
+CASE [390, 'ACC-DEL-004 deleted persisted', 'PASS', '']
