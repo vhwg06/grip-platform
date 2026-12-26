@@ -1,0 +1,155 @@
+[
+  {
+    "id": "SF04-D-pending",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Hold actual resolve network response; exact Dark x2 pending excluded, Natural x1 present, cart continue disabled, direct checkout blocked. Release actual request: Natural x1 plus Dark x2=9570000 once."
+  },
+  {
+    "id": "SF04-D-retry",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Failed Dark x2 stayed unresolved through direct checkout; retry yielded total 15950000 (Natural1/Dark4)."
+  },
+  {
+    "id": "SF04-D-discard",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Discard removes unresolved request while preserving Natural1/Dark4 and 15950000"
+  },
+  {
+    "id": "SF04-M-pending",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Mobile pending excluded existing Natural1 kept, cart/direct checkout blocked; release confirms Dark2 exactly once"
+  },
+  {
+    "id": "SF04-M-retry",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Retry from direct Checkout adds Dark2 once, expected Dark4+Natural1 total15950000"
+  },
+  {
+    "id": "SF04-M-discard",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Discard preserves confirmed cart only"
+  },
+  {
+    "id": "G11-same-day-consent",
+    "status": "FAIL",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Prior consent True for Dec28; changed delivery (and same-day assembly) to Dec29; consent stays True and fresh quote succeeds, without explicitly accepting changed schedule, despite checkbox consent to selected fee/date."
+  },
+  {
+    "id": "G09",
+    "status": "BLOCKED",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Mixed Natural/Dark checkout produces only one fulfillment group; delivery selection one service for basket. No legitimate split-group fixture yet; no group-specific assertions accepted."
+  },
+  {
+    "id": "G12-transit",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Full product missing in preparation and in transit shows still-active group/date and no unsupported escalation; damaged pre-delivery blocked"
+  },
+  {
+    "id": "G12-delivered",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Distinct missing full, missing part, damaged, quality, warranty requests accepted, purchased variant and stable reference; no unsupported resolution promises"
+  },
+  {
+    "id": "G12-staff-intent",
+    "status": "FAIL",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Two customer cases distinct missing part vs quality, same generic description and variant/qty; staff list and detail both generic Hỗ trợ, no visible type. SRS AFS-ADM-002 / admin UX §7 customer-reported intent."
+  },
+  {
+    "id": "G13-quantity",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Dark qty4 split into two qty2 claims; qty3 on second disabled; Dark remains visible with remaining0 and disabled submit, Natural still remaining1."
+  },
+  {
+    "id": "G13-rejection",
+    "status": "PASS",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "Staff explicitly rejects second return, customer case says Không được duyệt; remaining Dark qty2 restored, initial case still retained."
+  },
+  {
+    "id": "G13-window-proof",
+    "status": "BLOCKED",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "details": "No expired delivery/warranty product-specific proof fixture supplied. Do not claim return window expiry or conditional warranty document acceptance. Public warranty shows submitted not approval."
+  },
+  {
+    "id": "G01-customer",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Default A and nondefault B saved. Checkout displayed confirmation before switching B; draft edited C without saving. Actual order C; both saved A/B unchanged. Edit A and delete B; historical order address remains C. Full B confirmation and staff account edit not yet tested."
+  },
+  {
+    "id": "G01-B-confirm",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Confirmed nondefault B2 through explicit Dùng địa chỉ này; order draft C2 placed; B2 remains unchanged then deleted, historical C2 remains."
+  },
+  {
+    "id": "G01-staff",
+    "status": "PASS",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "details": "Staff edits synthetic account display name and phone through permitted admin UI; old order explicitly remains QA Customer Buyer/0901234567/QA Draft C2."
+  }
+]
