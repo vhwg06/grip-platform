@@ -1,0 +1,480 @@
+{
+  "release": "c77dfa8019f375379ccb747024e72a135740a651",
+  "cases": [
+    {
+      "case": "product content",
+      "status": "BLOCKED",
+      "expected": "Required full scenario",
+      "actual": "Locator.select_option: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator(\"select\").filter(has=locator(\"option[value=mm]\")).last\n"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "slug": "qa-r8-content-exact",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r8-content-exact",
+        "slug": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-content-size",
+        "name": "QA length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0,
+        "unit_family": "length"
+      },
+      "response": {
+        "id": "af122a37-ba49-4cde-abdd-8ce97ca849ba",
+        "kind": "definition",
+        "code": "r8-content-size",
+        "name": "QA length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "unit_family": "length",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "pack",
+        "code": "r8-content-pack",
+        "name": "QA Fixed Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 2,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "f16d7cec-0106-4c7a-89d2-ba84354d704e",
+        "kind": "pack",
+        "code": "r8-content-pack",
+        "name": "QA Fixed Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 2,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-content-pack-def",
+        "name": "QA Pack definition",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "target_kind": "pack",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "b3399877-0ec3-4b8b-a3df-d85956a263a8",
+        "kind": "definition",
+        "code": "r8-content-pack-def",
+        "name": "QA Pack definition",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "pack",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "cella",
+          "slug": "cella",
+          "name": "Ghế băng Cella",
+          "category": "Ghế băng",
+          "description": "Ghế băng Cella.",
+          "price_vnd": 3190000,
+          "stock": 10,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 5,
+              "sku": "CELLA-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 5,
+              "sku": "CELLA-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "moc",
+          "slug": "moc",
+          "name": "Ghế băng Mộc",
+          "category": "Ghế băng",
+          "description": "Ghế băng gỗ tự nhiên.",
+          "price_vnd": 3190000,
+          "stock": 20,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 8,
+              "sku": "MOC-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 12,
+              "sku": "MOC-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "noma",
+          "slug": "noma",
+          "name": "Ghế băng Noma",
+          "category": "Ghế băng",
+          "description": "Ghế băng cho không gian sống.",
+          "price_vnd": 2480000,
+          "stock": 16,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 8,
+              "sku": "NOMA-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 2480000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 8,
+              "sku": "NOMA-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 2480000
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "default_variant_id": null,
+          "id": "qa-r8-content-exact",
+          "slug": "qa-r8-content-exact",
+          "name": "QA typed content",
+          "category": "Ghế băng",
+          "description": "",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-content-exact",
+      "status": 200,
+      "payload": {
+        "id": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "slug": "qa-r8-content-exact",
+        "description": "QA catalog description",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "revision": 1,
+        "default_variant_id": null,
+        "image": null,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 2,
+        "default_variant_id": null,
+        "id": "qa-r8-content-exact",
+        "slug": "qa-r8-content-exact",
+        "name": "QA typed content",
+        "category": "Ghế băng",
+        "description": "QA catalog description",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "cella",
+          "slug": "cella",
+          "name": "Ghế băng Cella",
+          "category": "Ghế băng",
+          "description": "Ghế băng Cella.",
+          "price_vnd": 3190000,
+          "stock": 10,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 5,
+              "sku": "CELLA-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 5,
+              "sku": "CELLA-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "moc",
+          "slug": "moc",
+          "name": "Ghế băng Mộc",
+          "category": "Ghế băng",
+          "description": "Ghế băng gỗ tự nhiên.",
+          "price_vnd": 3190000,
+          "stock": 20,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 8,
+              "sku": "MOC-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 12,
+              "sku": "MOC-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 3190000
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "default_variant_id": "natural",
+          "id": "noma",
+          "slug": "noma",
+          "name": "Ghế băng Noma",
+          "category": "Ghế băng",
+          "description": "Ghế băng cho không gian sống.",
+          "price_vnd": 2480000,
+          "stock": 16,
+          "status": "published",
+          "image": null,
+          "variants": [
+            {
+              "id": "dark",
+              "label": "Gỗ tối",
+              "stock": 8,
+              "sku": "NOMA-DARK",
+              "finish": "Gỗ tối",
+              "size": "",
+              "pack": "",
+              "price_vnd": 2480000
+            },
+            {
+              "id": "natural",
+              "label": "Gỗ tự nhiên",
+              "stock": 8,
+              "sku": "NOMA-NATURAL",
+              "finish": "Gỗ tự nhiên",
+              "size": "",
+              "pack": "",
+              "price_vnd": 2480000
+            }
+          ]
+        },
+        {
+          "revision": 2,
+          "default_variant_id": null,
+          "id": "qa-r8-content-exact",
+          "slug": "qa-r8-content-exact",
+          "name": "QA typed content",
+          "category": "Ghế băng",
+          "description": "QA catalog description",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-content-exact/fixed-values/b3399877-0ec3-4b8b-a3df-d85956a263a8",
+      "status": 200,
+      "payload": {
+        "value": "f16d7cec-0106-4c7a-89d2-ba84354d704e",
+        "revision": 2
+      },
+      "response": {
+        "definition_id": "b3399877-0ec3-4b8b-a3df-d85956a263a8",
+        "reference_id": "f16d7cec-0106-4c7a-89d2-ba84354d704e",
+        "revision": 3,
+        "value": "f16d7cec-0106-4c7a-89d2-ba84354d704e"
+      }
+    }
+  ]
+}
