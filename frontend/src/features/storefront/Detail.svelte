@@ -1,12 +1,12 @@
 <script lang="ts">
   import {onDestroy} from 'svelte';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';
   import {formatPrice, type CatalogProduct,type CatalogVariant,type Offer} from './catalog';
-  import {curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding} from './pending-add';
+  import {curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding,detachAddOwner} from './pending-add';
   import {savedSelections,refreshSavedSelections,toggleSavedSelection} from '../accountbiz/selection-saved';import Button from '../../lib/foundation/Button.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
   let {product,items,live}:{product:CatalogProduct;items:CatalogProduct[];live:boolean}=$props();
   let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),saving=$state(false),attempting=$state(false);
   let priceOffer=$state<Offer|undefined>(),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
-  let photo=$state(''), addedVariant=$state('');let mounted=true;
+  let photo=$state(''), addedVariant=$state('');let mounted=true;const addOwner=Symbol('PDP add');
   function technicalValue(v:unknown):string{if(typeof v==='boolean')return v?'Có':'Không';if(v&&typeof v==='object'&&'mm'in v)return String(v.mm)+' mm';if(v&&typeof v==='object'&&'millimetres_scaled'in v&&'scale'in v)return (Number(v.millimetres_scaled)/Number(v.scale)).toLocaleString('vi-VN')+' mm';return String(v??'')}
   let vs=$derived(product.variants??[]), def=$derived(vs.find(v=>v.id===product.defaultVariantId));
   let used=$derived(allDimensions(product)), sel=$derived(vs.find(v=>used.every(d=>chosen[d.key]&&chosen[d.key]===chosenKey(v,d)))),
@@ -19,9 +19,10 @@
   let blocked=$derived(!sel||stockBlocked||qty<1||qty>limit||!Number.isInteger(qty));
   let quantityDisabled=$derived(adding||!sel||stockBlocked);
   function retryAvailability(){status='';error=false;advisoryRetry++}
-  function defaults(){chosen=Object.fromEntries(used.map(d=>[d.key,def?chosenKey(def,d):'']));qty=1;error=false;status=''}
+  function defaults(){detachAddOwner(addOwner);chosen=Object.fromEntries(used.map(d=>[d.key,def?chosenKey(def,d):'']));qty=1;error=false;status=''}
   $effect(()=>{const d=def;if(d)chosen=Object.fromEntries(used.map(group=>[group.key,chosenKey(d,group)]));});
   function choose(k:string,value:string){
+   detachAddOwner(addOwner);
    const next={...chosen,[k]:value};let prefix:Record<string,string>={};
    for(const d of used){const dk=d.key;if(!next[dk])continue;
     if(vs.some(v=>Object.entries(prefix).every(([a,b])=>{const grp=used.find(d=>d.key===a);return grp&&chosenKey(v,grp)===b})&&chosenKey(v,d)===next[dk]))prefix[dk]=next[dk];else next[dk]='';
@@ -33,12 +34,12 @@
   $effect(()=>{const v=sel;priceOffer=undefined;if(!live||!v)return;const ctl=new AbortController();
     fetchOffers([{product_id:product.id,variant_id:v.id}],ctl.signal).then(m=>{if(!ctl.signal.aborted)priceOffer=m.get(product.id+'|'+v.id)}).catch(()=>{});return()=>ctl.abort();});
   $effect(()=>{const id=product.id;review=undefined;reviewError=false;if(!live)return;const ctl=new AbortController();reviews(id,ctl.signal).then(r=>{if(!ctl.signal.aborted)review=r}).catch(()=>{if(!ctl.signal.aborted)reviewError=true});return()=>ctl.abort();});
-  onDestroy(()=>{mounted=false});$effect(()=>{if(live)void refreshSavedSelections().catch(()=>{})});let isSaved=$derived(!!sel&&$savedSelections.some(s=>s.productId===product.id&&s.variantId===sel?.id));
+  onDestroy(()=>{mounted=false;detachAddOwner(addOwner)});$effect(()=>{if(live)void refreshSavedSelections().catch(()=>{})});let isSaved=$derived(!!sel&&$savedSelections.some(s=>s.productId===product.id&&s.variantId===sel?.id));
   async function add(){
    if(adding||blocked||!sel||checking||checkError||advisory?.eligible===false)return;
    const selected=sel,config={...chosen},n=qty,oldPrice=price,label=selection;
    attempting=true;status='Đang thêm sản phẩm…';error=false;
-   const result=await beginAdd({productId:product.id,slug:product.slug??product.id,variantId:selected.id,name:product.name,price:oldPrice,quantity:n,configuration:label,variant:label||selected.label,pack:selected.pack||undefined,image:selected.image||product.image,live,dimensions:payloadFor(used,config)});
+   const result=await beginAdd({productId:product.id,slug:product.slug??product.id,variantId:selected.id,name:product.name,price:oldPrice,quantity:n,configuration:label,variant:label||selected.label,pack:selected.pack||undefined,image:selected.image||product.image,live,dimensions:payloadFor(used,config)},addOwner);
    if(!mounted)return;
    if(result.advisory){advisory=result.advisory;advisoryVariant=selected.id}
    error=!result.ok;status=result.message;if(result.ok)addedVariant=label;
