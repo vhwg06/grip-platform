@@ -1,0 +1,626 @@
+{
+  "candidate": "9cefccb1eaa3251e68354bf8a61ac97c62e0c1fd",
+  "cases": {
+    "control": {
+      "draft": {
+        "url": "http://127.0.0.1:5196/#/admin/content/883a8e8a-44ef-456a-9089-227d383c2f99",
+        "snapshot": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã lưu bản nháp.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 control synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/883a8e8a-44ef-456a-9089-227d383c2f99/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 control synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-control\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết kiểm thử lịch tổng hợp.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm không gian sống.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group: Lên lịch\n      - button \"Lưu trữ nội dung\""
+      },
+      "manualPublish": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã cập nhật trạng thái xuất bản.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Đã xuất bản\n  - heading \"QA R7 control synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/883a8e8a-44ef-456a-9089-227d383c2f99/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 control synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-control\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết kiểm thử lịch tổng hợp.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm không gian sống.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Đã xuất bản\n    - group:\n      - button \"Xuất bản ngay\"\n      - button \"Ngừng xuất bản\"\n      - group: Lên lịch\n      - group: Vị trí nổi bật\n      - button \"Lưu trữ nội dung\""
+    },
+    "publish": {
+      "draft": {
+        "url": "http://127.0.0.1:5196/#/admin/content/6d4db7b8-3c68-4c20-a972-377628637cf4",
+        "snapshot": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã lưu bản nháp.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 publish synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/6d4db7b8-3c68-4c20-a972-377628637cf4/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 publish synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-publish-only\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết kiểm thử lịch tổng hợp.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm không gian sống.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group: Lên lịch\n      - button \"Lưu trữ nội dung\""
+      },
+      "scheduled": {
+        "time": {
+          "local": "2026-12-26T19:15:33.448776+07:00",
+          "utc": "2026-12-26T12:15:33.448795+00:00"
+        },
+        "snapshot": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã cập nhật lịch.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 publish synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/6d4db7b8-3c68-4c20-a972-377628637cf4/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 publish synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-publish-only\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết kiểm thử lịch tổng hợp.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm không gian sống.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group:\n        - text: Lên lịch\n        - paragraph: \"Múi giờ: Asia/Bangkok\"\n        - text: Giờ xuất bản\n        - textbox \"Giờ xuất bản\": 2026-12-26T19:17\n        - text: Giờ gỡ\n        - textbox \"Giờ gỡ\"\n        - button \"Lưu lịch\"\n        - button \"Hủy lịch\"\n      - button \"Lưu trữ nội dung\""
+      }
+    },
+    "paired": {
+      "draft": {
+        "url": "http://127.0.0.1:5196/#/admin/content/958d20e3-eaff-4df4-be37-b30a1161e2d0",
+        "snapshot": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã lưu bản nháp.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 paired synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/958d20e3-eaff-4df4-be37-b30a1161e2d0/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 paired synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-paired\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết kiểm thử lịch tổng hợp.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm không gian sống.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group: Lên lịch\n      - button \"Lưu trữ nội dung\""
+      },
+      "scheduled": {
+        "time": {
+          "local": "2026-12-26T19:15:35.302569+07:00",
+          "utc": "2026-12-26T12:15:35.302781+00:00"
+        },
+        "snapshot": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã cập nhật lịch.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 paired synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/958d20e3-eaff-4df4-be37-b30a1161e2d0/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 paired synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-paired\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết kiểm thử lịch tổng hợp.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm không gian sống.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group:\n        - text: Lên lịch\n        - paragraph: \"Múi giờ: Asia/Bangkok\"\n        - text: Giờ xuất bản\n        - textbox \"Giờ xuất bản\": 2026-12-26T19:17\n        - text: Giờ gỡ\n        - textbox \"Giờ gỡ\": 2026-12-26T19:18\n        - button \"Lưu lịch\"\n        - button \"Hủy lịch\"\n      - button \"Lưu trữ nội dung\""
+      }
+    },
+    "cancel": {
+      "draft": {
+        "url": "http://127.0.0.1:5196/#/admin/content/398b8c7c-aa17-4c8b-b02c-a697f3b27462",
+        "snapshot": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã lưu bản nháp.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 cancel synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/398b8c7c-aa17-4c8b-b02c-a697f3b27462/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 cancel synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-cancel\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết kiểm thử lịch tổng hợp.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm không gian sống.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group: Lên lịch\n      - button \"Lưu trữ nội dung\""
+      },
+      "scheduled": {
+        "time": {
+          "local": "2026-12-26T19:15:37.182949+07:00",
+          "utc": "2026-12-26T12:15:37.182968+00:00"
+        },
+        "snapshot": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã cập nhật lịch.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 cancel synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/398b8c7c-aa17-4c8b-b02c-a697f3b27462/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 cancel synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-cancel\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết kiểm thử lịch tổng hợp.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm không gian sống.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group:\n        - text: Lên lịch\n        - paragraph: \"Múi giờ: Asia/Bangkok\"\n        - text: Giờ xuất bản\n        - textbox \"Giờ xuất bản\": 2026-12-26T19:17\n        - text: Giờ gỡ\n        - textbox \"Giờ gỡ\"\n        - button \"Lưu lịch\"\n        - button \"Hủy lịch\"\n      - button \"Lưu trữ nội dung\""
+      },
+      "canceled": {
+        "time": {
+          "local": "2026-12-26T19:15:38.558047+07:00",
+          "utc": "2026-12-26T12:15:38.559687+00:00"
+        },
+        "snapshot": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - status: Đã cập nhật lịch.\n  - link \"← Kho nội dung\":\n    - /url: \"#/admin/content\"\n  - paragraph: Bản nháp\n  - heading \"QA R7 cancel synthetic article\" [level=1]\n  - link \"Xem trước bản đã lưu →\":\n    - /url: \"#/admin/content/398b8c7c-aa17-4c8b-b02c-a697f3b27462/preview\"\n  - heading \"Bản nháp\" [level=2]\n  - group:\n    - text: Loại nội dung\n    - combobox \"Loại nội dung\":\n      - option \"Bài viết\" [selected]\n      - option \"Cẩm nang\"\n      - option \"Bộ chủ đề\"\n    - text: Tiêu đề\n    - textbox \"Tiêu đề\": QA R7 cancel synthetic article\n    - text: Slug (đường dẫn công khai)\n    - textbox \"Slug (đường dẫn công khai)\":\n      - /placeholder: vi-du-bai-viet\n      - text: qa-r7-cancel\n    - text: Giới thiệu\n    - textbox \"Giới thiệu\": Bài viết kiểm thử lịch tổng hợp.\n    - heading \"Phòng và chủ đề\" [level=3]\n    - checkbox \"Góc làm việc\"\n    - text: Góc làm việc\n    - checkbox \"Không gian nhỏ\" [checked]\n    - text: Không gian nhỏ\n    - checkbox \"Làm việc tại nhà\"\n    - text: Làm việc tại nhà\n    - checkbox \"Phòng bếp\"\n    - text: Phòng bếp\n    - checkbox \"Phòng khách\"\n    - text: Phòng khách\n    - checkbox \"Phòng ngủ\"\n    - text: Phòng ngủ\n    - checkbox \"Sắp xếp & lưu trữ\"\n    - text: Sắp xếp & lưu trữ\n    - heading \"Khối nội dung\" [level=3]\n    - paragraph: Dùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n    - text: 1. Đoạn văn\n    - button \"Di chuyển khối 1 lên\" [disabled]: ↑\n    - button \"Di chuyển khối 1 xuống\" [disabled]: ↓\n    - button \"Xóa\"\n    - text: Nội dung\n    - textbox \"Nội dung\": Nội dung thử nghiệm không gian sống.\n    - text: Loại khối\n    - combobox \"Loại khối\":\n      - option \"Tiêu đề mục\"\n      - option \"Đoạn văn\" [selected]\n      - option \"Ghi chú\"\n      - option \"Sản phẩm\"\n      - option \"Nhóm sản phẩm\"\n      - option \"Hình ảnh\"\n      - option \"Danh mục\"\n      - option \"Nội dung liên quan\"\n      - option \"Giải pháp doanh nghiệp\"\n    - button \"Thêm khối\"\n    - group: Thông tin tìm kiếm (SEO)\n    - button \"Lưu bản nháp\"\n  - complementary:\n    - heading \"Xuất bản\" [level=2]\n    - text: Bản nháp\n    - group:\n      - button \"Xuất bản ngay\"\n      - group:\n        - text: Lên lịch\n        - paragraph: \"Múi giờ: Asia/Bangkok\"\n        - text: Giờ xuất bản\n        - textbox \"Giờ xuất bản\": 2026-12-26T19:17\n        - text: Giờ gỡ\n        - textbox \"Giờ gỡ\"\n        - button \"Lưu lịch\"\n        - button \"Hủy lịch\"\n        - paragraph: Hủy lịch xuất bản và gỡ đang chờ?\n        - button \"Xác nhận hủy lịch\"\n        - button \"Giữ lịch\"\n      - button \"Lưu trữ nội dung\""
+      }
+    }
+  },
+  "samples": [
+    {
+      "start": {
+        "local": "2026-12-26T19:15:38.969459+07:00",
+        "utc": "2026-12-26T12:15:38.969482+00:00"
+      },
+      "detail": {
+        "publish": {
+          "title": "Nội dung không khả dụng · GRIP",
+          "heading": [
+            "Nội dung không khả dụng"
+          ],
+          "visible": false,
+          "main": "Nội dung không khả dụng\nTrở lại Ý tưởng"
+        },
+        "paired": {
+          "title": "Nội dung không khả dụng · GRIP",
+          "heading": [
+            "Nội dung không khả dụng"
+          ],
+          "visible": false,
+          "main": "Nội dung không khả dụng\nTrở lại Ý tưởng"
+        },
+        "cancel": {
+          "title": "Nội dung không khả dụng · GRIP",
+          "heading": [
+            "Nội dung không khả dụng"
+          ],
+          "visible": false,
+          "main": "Nội dung không khả dụng\nTrở lại Ý tưởng"
+        }
+      },
+      "admin": {
+        "publish": "← Kho nội dung\n\nBản nháp\n\nQA R7 publish synthetic article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp &",
+        "paired": "← Kho nội dung\n\nBản nháp\n\nQA R7 paired synthetic article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & ",
+        "cancel": "← Kho nội dung\n\nBản nháp\n\nQA R7 cancel synthetic article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & "
+      },
+      "network": [
+        {
+          "surface": "list",
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "syntheticPresence": {
+            "control": true,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "list",
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "list",
+          "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "publish-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "publish-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "syntheticPresence": {
+            "control": true,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "publish-detail",
+          "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "paired-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "paired-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "syntheticPresence": {
+            "control": true,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "paired-detail",
+          "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "cancel-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "cancel-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "syntheticPresence": {
+            "control": true,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "cancel-detail",
+          "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        }
+      ],
+      "list": {
+        "control": true,
+        "publish": false,
+        "paired": false,
+        "cancel": false
+      },
+      "listText": "Ý tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nBài viết\nQA R7 control synthetic article\n\nBài viết kiểm thử lịch tổng hợp.\n\nKhông gian nhỏ",
+      "end": {
+        "local": "2026-12-26T19:15:48.036068+07:00",
+        "utc": "2026-12-26T12:15:48.036131+00:00"
+      }
+    },
+    {
+      "start": {
+        "local": "2026-12-26T19:15:53.273511+07:00",
+        "utc": "2026-12-26T12:15:53.273540+00:00"
+      },
+      "detail": {
+        "publish": {
+          "title": "Nội dung không khả dụng · GRIP",
+          "heading": [
+            "Nội dung không khả dụng"
+          ],
+          "visible": false,
+          "main": "Nội dung không khả dụng\nTrở lại Ý tưởng"
+        },
+        "paired": {
+          "title": "Nội dung không khả dụng · GRIP",
+          "heading": [
+            "Nội dung không khả dụng"
+          ],
+          "visible": false,
+          "main": "Nội dung không khả dụng\nTrở lại Ý tưởng"
+        },
+        "cancel": {
+          "title": "Nội dung không khả dụng · GRIP",
+          "heading": [
+            "Nội dung không khả dụng"
+          ],
+          "visible": false,
+          "main": "Nội dung không khả dụng\nTrở lại Ý tưởng"
+        }
+      },
+      "admin": {
+        "publish": "← Kho nội dung\n\nBản nháp\n\nQA R7 publish synthetic article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp &",
+        "paired": "← Kho nội dung\n\nBản nháp\n\nQA R7 paired synthetic article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & ",
+        "cancel": "← Kho nội dung\n\nBản nháp\n\nQA R7 cancel synthetic article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & "
+      },
+      "network": [
+        {
+          "surface": "list",
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "list",
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "syntheticPresence": {
+            "control": true,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "list",
+          "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "publish-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "publish-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "syntheticPresence": {
+            "control": true,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "publish-detail",
+          "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "paired-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "syntheticPresence": {
+            "control": true,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "paired-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "paired-detail",
+          "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "cancel-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content",
+          "status": 200,
+          "syntheticPresence": {
+            "control": true,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "cancel-detail",
+          "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        },
+        {
+          "surface": "cancel-detail",
+          "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+          "status": 200,
+          "syntheticPresence": {
+            "control": false,
+            "publish": false,
+            "paired": false,
+            "cancel": false
+          }
+        }
+      ],
+      "list": {
+        "control": true,
+        "publish": false,
+        "paired": false,
+        "cancel": false
+      },
+      "listText": "Ý tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nBài viết\nQA R7 control synthetic article\n\nBài viết kiểm thử lịch tổng hợp.\n\nKhông gian nhỏ",
+      "end": {
+        "local": "2026-12-26T19:16:03.328336+07:00",
+        "utc": "2026-12-26T12:16:03.328359+00:00"
+      }
+    }
+  ],
+  "payloadTimes": [
+    {
+      "local": "2026-12-26T19:15:32.182917+07:00",
+      "utc": "2026-12-26T12:15:32.182941+00:00",
+      "method": "PUT",
+      "path": "http://127.0.0.1:5196/api/v1/admin/content/6d4db7b8-3c68-4c20-a972-377628637cf4/schedule",
+      "dates": [
+        {
+          "field": ".publish_at",
+          "value": "2026-12-26T12:17:00.000Z"
+        }
+      ]
+    },
+    {
+      "local": "2026-12-26T19:15:34.023705+07:00",
+      "utc": "2026-12-26T12:15:34.023729+00:00",
+      "method": "PUT",
+      "path": "http://127.0.0.1:5196/api/v1/admin/content/958d20e3-eaff-4df4-be37-b30a1161e2d0/schedule",
+      "dates": [
+        {
+          "field": ".publish_at",
+          "value": "2026-12-26T12:17:00.000Z"
+        },
+        {
+          "field": ".unpublish_at",
+          "value": "2026-12-26T12:18:00.000Z"
+        }
+      ]
+    },
+    {
+      "local": "2026-12-26T19:15:35.905200+07:00",
+      "utc": "2026-12-26T12:15:35.905225+00:00",
+      "method": "PUT",
+      "path": "http://127.0.0.1:5196/api/v1/admin/content/398b8c7c-aa17-4c8b-b02c-a697f3b27462/schedule",
+      "dates": [
+        {
+          "field": ".publish_at",
+          "value": "2026-12-26T12:17:00.000Z"
+        }
+      ]
+    }
+  ],
+  "browser": "158.0.8127.0",
+  "controlListProbe": {
+    "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n    - button \"Mở menu\"\n- main:\n  - heading \"Ý tưởng và cẩm nang\" [level=1]\n  - region \"Khám phá theo chủ đề\":\n    - heading \"Khám phá theo phòng và chủ đề\" [level=2]\n    - button \"Góc làm việc\"\n    - button \"Không gian nhỏ\"\n    - button \"Làm việc tại nhà\"\n    - button \"Phòng bếp\"\n    - button \"Phòng khách\"\n    - button \"Phòng ngủ\"\n    - button \"Sắp xếp & lưu trữ\"\n  - text: Tìm nội dung\n  - searchbox \"Tìm nội dung\"\n  - button \"Tìm\"\n  - text: Loại nội dung\n  - combobox \"Loại nội dung\":\n    - option \"Tất cả loại nội dung\" [selected]\n    - option \"Bài viết\"\n    - option \"Cẩm nang\"\n    - option \"Bộ chủ đề\"\n  - article:\n    - text: Bài viết\n    - heading \"QA R7 control synthetic article\" [level=3]:\n      - link \"QA R7 control synthetic article\":\n        - /url: \"#/content/qa-r7-control\"\n    - paragraph: Bài viết kiểm thử lịch tổng hợp.\n    - text: Không gian nhỏ",
+    "network": [
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+        "status": 200,
+        "syntheticPresence": {
+          "control": false,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      },
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/content",
+        "status": 200,
+        "syntheticPresence": {
+          "control": true,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      },
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+        "status": 200,
+        "syntheticPresence": {
+          "control": false,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      }
+    ]
+  },
+  "controlList": {
+    "href": "#/content/qa-r7-control",
+    "network": [
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+        "status": 200,
+        "syntheticPresence": {
+          "control": false,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      },
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/content",
+        "status": 200,
+        "syntheticPresence": {
+          "control": true,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      },
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+        "status": 200,
+        "syntheticPresence": {
+          "control": false,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      }
+    ],
+    "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng\":\n      - /url: \"#/cart\"\n    - button \"Mở menu\"\n- main:\n  - heading \"Ý tưởng và cẩm nang\" [level=1]\n  - region \"Khám phá theo chủ đề\":\n    - heading \"Khám phá theo phòng và chủ đề\" [level=2]\n    - button \"Góc làm việc\"\n    - button \"Không gian nhỏ\"\n    - button \"Làm việc tại nhà\"\n    - button \"Phòng bếp\"\n    - button \"Phòng khách\"\n    - button \"Phòng ngủ\"\n    - button \"Sắp xếp & lưu trữ\"\n  - text: Tìm nội dung\n  - searchbox \"Tìm nội dung\"\n  - button \"Tìm\"\n  - text: Loại nội dung\n  - combobox \"Loại nội dung\":\n    - option \"Tất cả loại nội dung\" [selected]\n    - option \"Bài viết\"\n    - option \"Cẩm nang\"\n    - option \"Bộ chủ đề\"\n  - article:\n    - text: Bài viết\n    - heading \"QA R7 control synthetic article\" [level=3]:\n      - link \"QA R7 control synthetic article\":\n        - /url: \"#/content/qa-r7-control\"\n    - paragraph: Bài viết kiểm thử lịch tổng hợp.\n    - text: Không gian nhỏ"
+  },
+  "controlDetail": {
+    "url": "http://127.0.0.1:5196/#/content/qa-r7-control",
+    "network": [
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+        "status": 200,
+        "syntheticPresence": {
+          "control": false,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      },
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/content",
+        "status": 200,
+        "syntheticPresence": {
+          "control": true,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      },
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+        "status": 200,
+        "syntheticPresence": {
+          "control": false,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      },
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/content-taxonomy",
+        "status": 200,
+        "syntheticPresence": {
+          "control": false,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      },
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/content",
+        "status": 200,
+        "syntheticPresence": {
+          "control": true,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      },
+      {
+        "surface": "control-list",
+        "url": "http://127.0.0.1:5196/api/v1/catalog/products",
+        "status": 200,
+        "syntheticPresence": {
+          "control": false,
+          "publish": false,
+          "paired": false,
+          "cancel": false
+        }
+      }
+    ],
+    "main": "Ý tưởng/Bài viết\n\nBài viết\n\nQA R7 control synthetic article\n\nBài viết kiểm thử lịch tổng hợp.\n\nKhông gian nhỏ\n\nNội dung thử nghiệm không gian sống."
+  },
+  "clock": {
+    "start": {
+      "local": "2026-12-26T19:15:31.373956+07:00",
+      "utc": "2026-12-26T12:15:31.374305+00:00"
+    },
+    "publishLocal": "2026-12-26T19:17:00+07:00",
+    "publishUTC": "2026-12-26T12:17:00+00:00",
+    "removeLocal": "2026-12-26T19:18:00+07:00",
+    "removeUTC": "2026-12-26T12:18:00+00:00"
+  }
+}
