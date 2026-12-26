@@ -9,6 +9,7 @@
   import type { OrderService,ApiOrder,TenderMethod } from './api';
   import Delivery from './Delivery.svelte';
   import {currentAssemblyConsent,assemblyQuoteMatches} from './assembly-consent';
+  import {packName,packQuantityLabel,configurationWithoutPack,quotePurchaseLine,purchasePacksMatchQuote} from './purchase-labels';
   import {fulfillment,purchaseContext,couponCode,promoSnapshot,acceptedQuote,clearCheckout,tender,tenderAttempt,deliveryOptionsRevision} from './checkout-state';
   import {demoPricing,couponErrors} from './est';
   import Button from '../../lib/foundation/Button.svelte';
@@ -43,6 +44,9 @@
   const isPickup=$derived($fulfillment.method==='pickup');
   const validBuyer=$derived(checkoutComplete($draft,!isPickup));
   const shownPricing=$derived($acceptedQuote?.snapshot.commercial||$promoSnapshot);
+  const acceptedLine=(l:CartLine)=>quotePurchaseLine(l,$acceptedQuote?.snapshot.lines??[]);
+  const displayPack=(l:CartLine)=>acceptedLine(l)?.pack??l.pack;
+  const displayConfiguration=(l:CartLine)=>configurationWithoutPack(acceptedLine(l)?.variant_label??l.variant,displayPack(l));
   const quoteLine=(l:CartLine)=>shownPricing?.lines?.find(x=>x.product_id===l.id&&x.variant_id===l.variantId);
   const lineTotal=(l:CartLine)=>{const price=quoteLine(l);return price?price.effective_unit_vnd*l.quantity-(price.coupon_vnd||0):l.price*l.quantity};
   const displayedTotal=$derived($acceptedQuote?.snapshot.total_vnd??shownPricing?.total_vnd??$cartSubtotal);
@@ -66,7 +70,7 @@
     if(!$fulfillment.option_id||!$fulfillment.slot){message='Vui lòng chọn dịch vụ và lịch nhận hàng.';return;}
     const f=get(fulfillment),lines=get(cartLines);if(f.assembly_lines.length&&!currentAssemblyConsent(f,lines)){message='Hãy xác nhận lại phí, ngày và sản phẩm lắp đặt hiện tại.';if(step!==1)go(1);return;}
     busy=true;const key=quoteKey();
-    try{const q=await api.quote(lines,f,get(couponCode),get(purchaseContext));if(key!==quoteKey()||get(pendingAdds).length)throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');if(!assemblyQuoteMatches(f,lines,q.snapshot)){fulfillment.update(x=>({...x,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);acceptedQuote.set(null);message='Điều kiện lắp đặt đã thay đổi. Hãy xác nhận lại phí và lịch lắp đặt.';if(step!==1)go(1);return;}acceptedQuote.set(q);repricedAccepted=false;if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){message=errText(e)}finally{busy=false;}
+    try{const q=await api.quote(lines,f,get(couponCode),get(purchaseContext));if(key!==quoteKey()||get(pendingAdds).length)throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');if(!purchasePacksMatchQuote(lines,q.snapshot.lines)){acceptedQuote.set(null);message='Quy cách hoặc số lượng bán đã thay đổi. Vui lòng về giỏ hàng và chọn lại sản phẩm.';return;}if(!assemblyQuoteMatches(f,lines,q.snapshot)){fulfillment.update(x=>({...x,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);acceptedQuote.set(null);message='Điều kiện lắp đặt đã thay đổi. Hãy xác nhận lại phí và lịch lắp đặt.';if(step!==1)go(1);return;}acceptedQuote.set(q);repricedAccepted=false;if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){message=errText(e)}finally{busy=false;}
   }
   async function review(){if(!ensureResolvedAdds())return;if(api&&(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now())){acceptedQuote.set(null);await quoteFor(2);return;}go(3);}
   async function buyerSubmit(e:SubmitEvent){e.preventDefault();if(!validBuyer){message='Vui lòng kiểm tra thông tin bắt buộc.';return;}await quoteFor(2);}
@@ -76,7 +80,7 @@
     busy=true;message='';const submitted=get(cartLines).map(l=>({...l}));
     try {
       let order:ApiOrder;
-      if(api){if(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now()){acceptedQuote.set(null);throw new Error('Báo giá đã hết hạn. Hãy kiểm tra lại.')}if(!assemblyQuoteMatches(get(fulfillment),submitted,$acceptedQuote.snapshot)){acceptedQuote.set(null);fulfillment.update(f=>({...f,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);go(1);throw Error('Cần xác nhận lại điều kiện lắp đặt.')}if($acceptedQuote.snapshot.handoff?.revalidation_required&&!repricedAccepted)throw new Error('Hãy xác nhận thay đổi so với báo giá gốc.');if($tender==='sandbox'){
+      if(api){if(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now()){acceptedQuote.set(null);throw new Error('Báo giá đã hết hạn. Hãy kiểm tra lại.')}if(!purchasePacksMatchQuote(submitted,$acceptedQuote.snapshot.lines)){acceptedQuote.set(null);throw Error('Quy cách sản phẩm đã thay đổi. Vui lòng kiểm tra lại giỏ hàng.')}if(!assemblyQuoteMatches(get(fulfillment),submitted,$acceptedQuote.snapshot)){acceptedQuote.set(null);fulfillment.update(f=>({...f,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);go(1);throw Error('Cần xác nhận lại điều kiện lắp đặt.')}if($acceptedQuote.snapshot.handoff?.revalidation_required&&!repricedAccepted)throw new Error('Hãy xác nhận thay đổi so với báo giá gốc.');if($tender==='sandbox'){
           const q=$acceptedQuote;
           let a=get(tenderAttempt);
           if(!a||a.quote_id!==q.id||a.status!=='authorized'){
@@ -100,6 +104,7 @@
     <div class="eyebrow">GRIP / {api?'ĐƠN HÀNG':'ĐƠN DEMO'}</div>
     <h1>Đã đặt hàng thành công</h1><p class="muted">Mã đơn giúp bạn xem lại chi tiết và theo dõi trạng thái.</p>
     <div class="panel"><dl class="rows"><div><dt>Mã đơn hàng</dt><dd>{receipt.code||receipt.id}</dd></div><div><dt>Tổng đơn hàng</dt><dd>{money(receipt.total_vnd)}</dd></div></dl></div>
+    {#if receipt.items.some(l=>packName(l.pack))}<div class="panel stack"><h2>Quy cách sản phẩm đã đặt</h2><ul>{#each receipt.items.filter(l=>packName(l.pack)) as l}<li>{l.name}{#if configurationWithoutPack(l.variant_label,l.pack)} · {configurationWithoutPack(l.variant_label,l.pack)}{/if} · {packQuantityLabel(l.quantity,l.pack)}</li>{/each}</ul></div>{/if}
     <a class="call" href={'#/orders/'+encodeURIComponent(receipt.id)}>Xem chi tiết đơn hàng</a>
   {:else}<h1>Không tìm thấy xác nhận</h1><p>{receiptError||'Không có đơn hàng tương ứng với phiên này.'}</p><a href="#/orders">Về đơn hàng của tôi</a>{/if}
 </div>
@@ -112,7 +117,7 @@
     <header class="page-title">{#if $purchaseContext}<div class="eyebrow">Mua cho: {$purchaseContext.businessName||'Doanh nghiệp'}{#if $purchaseContext.quotationRef} · Từ báo giá: {$purchaseContext.quotationRef}{/if}</div>{/if}<h1>{titles[step]}</h1><p class="muted">{subtitles[step]}</p></header>
     {#if $cartLines.length}
     <aside class="summary" aria-label="Tóm tắt đơn hàng"><h2>Tóm tắt đơn hàng</h2><span class="muted">{$cartCount} sản phẩm</span>
-      <div class="summary-items">{#each $cartLines as l (l.key)}<div><span>{l.name} × {l.quantity}</span><strong>{shownPricing||!api?money(lineTotal(l)):'Đang xác nhận…'}</strong></div>{/each}</div>
+      <div class={['summary-items',step!==0&&$cartLines.some(l=>packName(displayPack(l)))?'pack-lines':'']}>{#each $cartLines as l (l.key)}<div><span>{l.name}{#if packName(displayPack(l))}{#if displayConfiguration(l)}<small>{displayConfiguration(l)}</small>{/if}<small>{packQuantityLabel(l.quantity,displayPack(l))}</small>{:else} × {l.quantity}{/if}</span><strong>{shownPricing||!api?money(lineTotal(l)):'Đang xác nhận…'}</strong></div>{/each}</div>
       <dl class="rows"><div><dt>Tạm tính</dt><dd>{api&&!shownPricing?'Đang xác nhận…':money(shownPricing?.regular_merchandise_vnd??$cartSubtotal)}</dd></div>{#if shownPricing && (shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)>0}<div><dt>Giảm giá</dt><dd>−{money(shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)}</dd></div>{/if}<div><dt>Giao/nhận hàng</dt><dd>{$acceptedQuote?money($acceptedQuote.snapshot.commercial.shipping_vnd-$acceptedQuote.snapshot.commercial.shipping_discount_vnd):api?'Tính sau khi chọn dịch vụ':'Miễn phí (demo)'}</dd></div>{#if $acceptedQuote?.snapshot?.assembly_vnd}<div><dt>Lắp đặt</dt><dd>{money($acceptedQuote.snapshot.assembly_vnd)}</dd></div>{/if}<div class="total"><dt>{api&&!$acceptedQuote?'Tạm tính':'Tổng cộng'}</dt><dd>{api&&!shownPricing?'Đang xác nhận…':money(displayedTotal)}</dd></div></dl>
     </aside>
     {/if}
@@ -143,7 +148,7 @@
       <h2>Sản phẩm</h2>
       <ul class="lines">{#each $cartLines as l (l.key)}
         <li class="cartline">{#if l.image}<img src={l.image} alt=""/>{/if}
-          <div class="line-name"><strong>{l.name}</strong>{#if l.variant}<small>{l.variant}</small>{/if}<button class="link" aria-label={'Xóa '+l.name} disabled={!!$purchaseContext?.handoffId} onclick={()=>removeLine(l.key)}>Xóa</button>{#if !$purchaseContext?.handoffId}<button class="link" disabled={!!savingLine} aria-label={'Lưu để mua sau '+l.name} onclick={()=>saveLater(l)}>{savingLine===l.key?'Đang lưu…':'Lưu để mua sau'}</button>{/if}</div>
+          <div class="line-name"><strong>{l.name}</strong>{#if displayConfiguration(l)}<small>{displayConfiguration(l)}</small>{/if}{#if packName(displayPack(l))}<small>{packQuantityLabel(l.quantity,displayPack(l))}</small>{/if}<button class="link" aria-label={'Xóa '+l.name} disabled={!!$purchaseContext?.handoffId} onclick={()=>removeLine(l.key)}>Xóa</button>{#if !$purchaseContext?.handoffId}<button class="link" disabled={!!savingLine} aria-label={'Lưu để mua sau '+l.name} onclick={()=>saveLater(l)}>{savingLine===l.key?'Đang lưu…':'Lưu để mua sau'}</button>{/if}</div>
           <div class="qty" role="group" aria-label={'Số lượng '+l.name}><button aria-label="Giảm số lượng" disabled={l.quantity<=1||!!$purchaseContext?.handoffId||!!checkingLine} onclick={()=>changeQty(l,l.quantity-1)}>−</button><output>{l.quantity}</output><button aria-label="Tăng số lượng" disabled={l.quantity>=99||!!$purchaseContext?.handoffId||!!checkingLine} onclick={()=>changeQty(l,l.quantity+1)}>+</button></div>
           <div class="line-total">{#if quoteLine(l)&&quoteLine(l)!.base_unit_vnd!==l.price}<small>Đơn giá đã cập nhật: {money(quoteLine(l)!.base_unit_vnd)}</small>{/if}{#if quoteLine(l)?.automatic_vnd||quoteLine(l)?.coupon_vnd}<small><s>{money((quoteLine(l)?.base_unit_vnd??l.price)*l.quantity)}</s> · {quoteLine(l)?.automatic?.name||'Ưu đãi'}</small>{/if}<strong>{money(lineTotal(l))}</strong></div>{#if cartIssues[l.key]}<p class="error" role="status">{cartIssues[l.key]}</p>{/if}
         </li>{/each}</ul>

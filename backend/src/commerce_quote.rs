@@ -50,7 +50,7 @@ async fn resolve(tx:&mut Tx<'_>,req:&QuoteIn)->Result<Vec<Line>>{
 }
 fn line_projection(lines:&[Line])->Vec<Value>{
  let mut sorted:Vec<_>=lines.iter().collect();sorted.sort_by(|a,b|(&a.product_id,&a.variant_id).cmp(&(&b.product_id,&b.variant_id)));
- sorted.into_iter().map(|l|json!({"product_id":l.product_id,"variant_id":l.variant_id,"sku":l.sku,"quantity":l.quantity,"unit_price_vnd":l.unit_price_vnd})).collect()
+ sorted.into_iter().map(|l|json!({"product_id":l.product_id,"variant_id":l.variant_id,"sku":l.sku,"name":l.name,"variant_label":l.variant_label,"pack":l.pack,"quantity":l.quantity,"unit_price_vnd":l.unit_price_vnd})).collect()
 }
 async fn calculate(tx:&mut Tx<'_>,s:&Session,req:&QuoteIn,lines:&[Line],consuming:bool)->Result<Settlement>{
  if req.coupon_code.as_ref().is_some_and(|c|!text_in(c,1,80))||req.alternate_collector.as_ref().is_some_and(|c|!text_in(c,1,100)){return Err(bad("Dữ liệu mã ưu đãi/người nhận không hợp lệ."))}
