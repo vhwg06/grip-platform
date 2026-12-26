@@ -1,0 +1,89 @@
+CASE [390, 'G05 obsolete quotation no acceptance', 'PASS', '']
+CASE [390, 'G05 v1 and v2 retained', 'PASS', '']
+CASE [390, 'G05 accepted current only', 'PASS', '']
+CASE [390, 'G04 quote handoff cart actual business', 'PASS', '']
+CASE [390, 'G04 handoff has no order', 'PASS', '']
+CASE [390, 'G04 staff price saved', 'PASS', '']
+CASE [390, 'G04 current price revalidated in cart', 'PASS', 'g\nMua cho: QA R6 business· Từ báo giá: [synthetic-id]\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n11.970.000\xa0₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n11.970.000\xa0₫\nSản phẩm\nGhế băng Cella\nGỗ tối\nXóa\n−\n3\n+\nĐơn g']
+CASE [390, 'G04 checkout revalidated current price', 'PASS', '']
+HARNESS G04 staff price change Locator.click: Timeout 12000ms exceeded.
+G04-cart-after-price-change http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+3
+Xem đơn
+Người mua & giao hàng
+Mua cho: QA R6 business· Từ báo giá: [synthetic-id]
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Tóm tắt đơn hàng
+3 sản phẩm
+Tạm tính
+11.970.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+11.970.000 ₫
+Sản phẩm
+Ghế băng Cella
+Gỗ tối
+Xóa
+−
+3
++
+Đơn giá đã cập nhật: 3.990.000 ₫
+11.970.000 ₫
+
+3 sản phẩm trong giỏ hàng
+
+Mã khuyến mãi
+Tiếp tục đặt hàng
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', '−', None], ['BUTTON', 'submit', '+', None], ['INPUT', 'text', '', ''], ['BUTTON', 'submit', '', None], ['BUTTON', 'button', 'Tiếp tục đặt hàng', None]]
+CASE [390, 'G04 current price revalidated in cart', 'PASS', 'g\nMua cho: QA R6 business· Từ báo giá: [synthetic-id]\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n11.970.000\xa0₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n11.970.000\xa0₫\nSản phẩm\nGhế băng Cella\nGỗ tối\nXóa\n−\n3\n+\nĐơn g']
+G04-purchase-review http://127.0.0.1:5193/#/checkout/review Đến nội dung chính
+GRIP
+3
+Kiểm tra & đặt
+Mua cho: QA R6 business· Từ báo giá: [synthetic-id]
+Kiểm tra & đặt hàng
+
+Kiểm tra thông tin trước khi xác nhận đặt hàng.
+
+Tóm tắt đơn hàng
+3 sản phẩm
+Tạm tính
+11.970.000 ₫
+Giao/nhận hàng
+80.000 ₫
+Tổng cộng
+12.050.000 ₫
+Người mua & giao hàng
+Chỉnh sửa
+QA R6 buyer
+
+0901234567
+
+17 QA Avenue
+
+Người nhận: QA R6 buyer
+
+Thanh toán
+Chỉnh sửa
+
+Thanh toán khi nhận hàng
+
+Giao/nhận hàng
+
+Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-28
+
+Giá hiện tại khác báo giá gốc. Tôi đã kiểm tra và chấp nhận tổng hiện tại.
+Xác nhận đặt hàng
+CONTROLS [['BUTTON', 'button', '', None], ['INPUT', 'checkbox', '', 'Giá hiện tại khác báo giá gốc. Tôi đã kiểm tra và chấp nhận '], ['BUTTON', 'button', 'Xác nhận đặt hàng', None]]
+CASE [390, 'G04 checkout revalidated current price', 'PASS', '']
+HARNESS G04 staff price change Locator.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Xác nhận đặt hàng", exact=True).first
+    - locator resolved to <button disabled type="button" class="button primary svelte-1xy79dh">…</button>
+  - attempting click action
+    2 × waiti
