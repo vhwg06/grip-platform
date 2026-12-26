@@ -1,0 +1,174 @@
+{
+  "build": "c77dfa8019f375379ccb747024e72a135740a651",
+  "cases": [
+    {
+      "id": "AUTH-CUSTOMER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-OTHER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-STAFF",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "AUTH-SUPPORT",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "G10-two-quotes",
+      "srs": "C-I05",
+      "result": "PASS",
+      "expected": "two independent legitimate shopper quotes same available pickup slot before placement",
+      "actual": {
+        "http": [
+          200,
+          200
+        ],
+        "slot": "2026-12-27",
+        "service_id": "hcm-pickup"
+      }
+    },
+    {
+      "id": "G10-last-slot",
+      "srs": "C-I05",
+      "result": "PASS",
+      "expected": "single configured last collection capacity; exactly one order and other recoverable stock-independent denial",
+      "actual": {
+        "http": [
+          201,
+          409
+        ],
+        "order_delta": [
+          1,
+          0
+        ],
+        "loser_reason": "Khung lịch vừa hết chỗ. Hãy chọn lại."
+      }
+    },
+    {
+      "id": "G10-recovery",
+      "srs": "C-I05",
+      "result": "PASS",
+      "expected": "full slot unavailable on fresh quote/options, losing merchandise still eligible",
+      "actual": {
+        "slot_still_offered": false,
+        "requote_http": 409,
+        "merchandise_eligible": true,
+        "quote_reason": "Khung lịch đã đầy. Hãy chọn lại."
+      }
+    },
+    {
+      "id": "G10-alternate",
+      "srs": "C-I05",
+      "result": "PASS",
+      "expected": "loser can preserve basket and choose currently advertised alternative for fresh quote",
+      "actual": {
+        "http": 200,
+        "alternative_service": "hcm-delivery",
+        "alternative_slot": "2026-12-28"
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/options?zone=HCM",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/options?zone=HCM",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    }
+  ]
+}
