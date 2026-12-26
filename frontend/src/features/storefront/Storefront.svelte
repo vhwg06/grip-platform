@@ -10,8 +10,8 @@
     getCatalogDetail(slug,ctl.signal).then(p=>{if(!ctl.signal.aborted)product=p}).catch(e=>{if(!ctl.signal.aborted){product=undefined;error=e instanceof Error?e.message:'Không tải được sản phẩm.'}}).finally(()=>{if(!ctl.signal.aborted)busy=false;});return()=>ctl.abort();});
 </script>
 {#if match}
- {#if busy}<main class="system" aria-busy="true">Đang tải sản phẩm…</main>
+ {#if busy}<div class="system" aria-busy="true" role="status">Đang tải sản phẩm…</div>
  {:else if product}{#key product.id}<Detail {product} items={isLive?[]:products} live={isLive}/>{/key}
- {:else}<main class="system"><h1>{error||'Không tìm thấy sản phẩm'}</h1>{#if error}<button onclick={()=>retry++}>Thử lại</button>{/if}<a href="#/catalog">Trở về danh mục</a></main>{/if}
+ {:else}<div class="system"><h1>{error||'Không tìm thấy sản phẩm'}</h1>{#if error}<button onclick={()=>retry++}>Thử lại</button>{/if}<a href="#/catalog">Trở về danh mục</a></div>{/if}
 {:else}{#key current}<Browse all={products} page={url.pathname==='/search'?'search':url.pathname==='/collections'?'collections':'catalog'} initialQuery={url.searchParams.get('q')??''} initialCategory={url.searchParams.get('category')??''}/>{/key}{/if}
 <style>.system{padding:48px;min-height:50vh;background:var(--surface)}.system button,.system a{color:var(--accent);margin-right:12px}</style>
