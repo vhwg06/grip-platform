@@ -1,0 +1,92 @@
+VISIBLE_STOCK before-quote 10
+QUOTE_OPTIONS [['Kênh\nTin nhắn\nTrực tuyến\nTrực tiếp', 'Tin nhắn', 'Trực tuyến', 'Trực tiếp'], ['Phiên bản đang bán\nGhế băng Cella · Gỗ tối · 3.190.000\xa0₫\nGhế băng Cella · Gỗ tự nhiên · 3.190.000\xa0₫\nGhế băng Mộc · Gỗ tối · 3.190.000\xa0₫\nGhế băng Mộc · Gỗ tự nhiên · 3.190.000\xa0₫\nGhế băng Noma · Gỗ tối · 2.480.000\xa0₫\nGhế băng Noma · Gỗ tự nhiên · 2.480.000\xa0₫', 'Ghế băng Cella · Gỗ tối · 3.190.000\xa0₫', 'Ghế băng Cella · Gỗ tự nhiên · 3.190.000\xa0₫', 'Ghế băng Mộc · Gỗ tối · 3.190.000\xa0₫', 'Ghế băng Mộc · Gỗ tự nhiên · 3.190.000\xa0₫', 'Ghế băng Noma · Gỗ tối · 2.480.000\xa0₫', 'Ghế băng Noma · Gỗ tự nhiên · 2.480.000\xa0₫'], ['Phiên bản đề xuất\nChọn đề xuất', 'Chọn đề xuất']]
+CASE [390, 'G05 obsolete quotation no acceptance', 'PASS', '']
+QUOTE_OPTIONS [['Kênh\nTin nhắn\nTrực tuyến\nTrực tiếp', 'Tin nhắn', 'Trực tuyến', 'Trực tiếp'], ['Phiên bản đang bán\nGhế băng Cella · Gỗ tối · 3.190.000\xa0₫\nGhế băng Cella · Gỗ tự nhiên · 3.190.000\xa0₫\nGhế băng Mộc · Gỗ tối · 3.190.000\xa0₫\nGhế băng Mộc · Gỗ tự nhiên · 3.190.000\xa0₫\nGhế băng Noma · Gỗ tối · 2.480.000\xa0₫\nGhế băng Noma · Gỗ tự nhiên · 2.480.000\xa0₫', 'Ghế băng Cella · Gỗ tối · 3.190.000\xa0₫', 'Ghế băng Cella · Gỗ tự nhiên · 3.190.000\xa0₫', 'Ghế băng Mộc · Gỗ tối · 3.190.000\xa0₫', 'Ghế băng Mộc · Gỗ tự nhiên · 3.190.000\xa0₫', 'Ghế băng Noma · Gỗ tối · 2.480.000\xa0₫', 'Ghế băng Noma · Gỗ tự nhiên · 2.480.000\xa0₫'], ['Phiên bản đề xuất\nChọn đề xuất\nQA v1', 'Chọn đề xuất', 'QA v1']]
+CASE [390, 'G05 v1 and v2 retained', 'PASS', '']
+CASE [390, 'G05 accepted current only', 'PASS', '']
+VISIBLE_STOCK after-accepted 10
+CASE [390, 'G04 staff stock not decremented on accepted quotation', 'PASS', "['10', '10']"]
+CASE [390, 'G04 quote handoff cart actual business', 'PASS', '']
+CASE [390, 'G04 handoff has no order', 'PASS', '']
+CASE [390, 'G04 staff price saved', 'PASS', '']
+CASE [390, 'G04 current price revalidated in cart', 'PASS', 'g\nMua cho: QA R8 business· Từ báo giá: [synthetic-id]\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n11.970.000\xa0₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n11.970.000\xa0₫\nSản phẩm\nGhế băng Cella\nGỗ tối\nXóa\n−\n3\n+\nĐơn g']
+G05-v2-quote http://127.0.0.1:5193/#/business/request/[synthetic-id] Đến nội dung chính
+GRIP
+← Danh sách yêu cầu
+QA R8 quote
+Đã phát hành báo giá
+Doanh nghiệp
+QA R8 business
+Tư vấn không gian
+Nội dung yêu cầu
+
+Synthetic consultation
+Không gian / sản phẩm: QA lounge
+Quy mô: 5
+
+30000000
+In-app only
+Phương án đã chia sẻ
+Phiên bản 2
+Đã chia sẻ
+
+QA v2
+
+Ghế băng Cella · Gỗ tối × 3
+26/12/2026
+Phiên bản 1
+Đã thay thế
+
+QA v1
+
+Ghế băng Cella · Gỗ tối × 2
+26/12/2026
+Lịch sử điều chỉnh
+
+QA revise up
+
+Báo giá
+Có hiệu lực
+Ghế băng Cella · Gỗ tối × 3
+9.570.000₫
+Tổng báo giá
+9.570.000₫
+Hiệu lực đến 10:30:00 21/12/2027. Giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Chấp nhận báo giá
+Từ chối báo giá
+Yêu cầu điều chỉnh
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Chấp nhận báo giá', None], ['BUTTON', 'button', 'Từ chối báo giá', None], ['BUTTON', 'button', 'Yêu cầu điều chỉnh', None]]
+CASE [390, 'G05 v1 and v2 retained', 'PASS', '']
+G04-quote-cart http://127.0.0.1:5193/#/cart Đến nội dung chính
+GRIP
+3
+Xem đơn
+Người mua & giao hàng
+Mua cho: QA R8 business· Từ báo giá: [synthetic-id]
+Giỏ hàng của bạn
+
+Kiểm tra sản phẩm và số lượng trong giỏ hàng.
+
+Tóm tắt đơn hàng
+3 sản phẩm
+Tạm tính
+9.570.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+9.570.000 ₫
+Sản phẩm
+Ghế băng Cella
+Gỗ tối
+Xóa
+−
+3
++
+9.570.000 ₫
+
+3 sản phẩm trong giỏ hàng
+
+Mã khuyến mãi
+Tiếp tục đặt hàng
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', 'Xóa', None], ['BUTTON', 'submit', '−', None], ['BUTTON', 'submit', '+', None], ['INPUT', 'text', '', ''], ['BUTTON', 'submit', '', None], ['BUTTON', 'button', 'Tiếp tục đặt hàng', None]]
+CASE [390, 'G04 quote handoff cart actual business', 'PASS', '']
