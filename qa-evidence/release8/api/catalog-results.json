@@ -1,0 +1,1304 @@
+{
+  "build": "c77dfa8019f375379ccb747024e72a135740a651",
+  "cases": [
+    {
+      "id": "SC-GREEN-GENERATION-001",
+      "srs": "Catalog Gherkin exact",
+      "result": "PASS",
+      "expected": "2x2 preview exactly four canonical classified rows and zero persisted",
+      "actual": {
+        "http": 200,
+        "total": 4,
+        "row_status": [
+          "new",
+          "new",
+          "new",
+          "new"
+        ],
+        "persisted": 0
+      }
+    },
+    {
+      "id": "SC-GREEN-GENERATION-002",
+      "srs": "Catalog Gherkin exact",
+      "result": "PASS",
+      "expected": "preview identifies Red/S existing and other valid combos new with no duplicates",
+      "actual": {
+        "http": 200,
+        "existing": 1,
+        "new": 3,
+        "persisted": 1
+      }
+    },
+    {
+      "id": "SC-GREEN-GENERATION-006",
+      "srs": "Catalog Gherkin exact",
+      "result": "PASS",
+      "expected": "retry existing canonical selection returns existing, no duplicate",
+      "actual": {
+        "http": 200,
+        "result": {
+          "results": [
+            {
+              "index": 0,
+              "status": "existing",
+              "variant_id": "a97b5f1b4be042bea11d02949b9cb74f"
+            }
+          ],
+          "revision": 2,
+          "warning": null
+        },
+        "persisted": 1
+      }
+    },
+    {
+      "id": "SC-GREEN-GENERATION-005",
+      "srs": "Catalog Gherkin exact",
+      "result": "PASS",
+      "expected": "create precisely two chosen Inactive of six, four absent",
+      "actual": {
+        "http": 200,
+        "total": 6,
+        "persisted": 2,
+        "all_inactive": true
+      }
+    },
+    {
+      "id": "SC-GREEN-GENERATION-007",
+      "srs": "Catalog Gherkin exact",
+      "result": "PASS",
+      "expected": "mixed ordinary selected valid and incomplete dimension; good created Inactive and failed semantic, no rollback",
+      "actual": {
+        "http": 200,
+        "result": {
+          "results": [
+            {
+              "index": 0,
+              "status": "created",
+              "variant_id": "5ccb9b5af1ac4d788cbb228e244f3f8e"
+            },
+            {
+              "error": "MISSING_DIMENSION_VALUE",
+              "index": 1,
+              "status": "failed"
+            }
+          ],
+          "revision": 3,
+          "warning": null
+        },
+        "persisted": 3
+      }
+    },
+    {
+      "id": "SC-GREEN-GENERATION-003",
+      "srs": "Catalog Gherkin exact",
+      "result": "PASS",
+      "expected": "101 preview warning succeeds and persists zero",
+      "actual": {
+        "http": 200,
+        "total": 101,
+        "warning": "VARIANT_COMBINATION_WARNING",
+        "persisted": 0
+      }
+    },
+    {
+      "id": "SC-GREEN-GENERATION-004",
+      "srs": "Catalog Gherkin exact",
+      "result": "PASS",
+      "expected": "1001 canonical combinations rejected and zero persisted",
+      "actual": {
+        "http": 422,
+        "result": {
+          "error": "VARIANT_COMBINATION_LIMIT_EXCEEDED"
+        },
+        "persisted": 0
+      }
+    },
+    {
+      "id": "SC-GREEN-GENERATION-008",
+      "srs": "Catalog Gherkin exact",
+      "result": "PASS",
+      "expected": "499 persisted, next two entire command rejected, no new variant",
+      "actual": {
+        "http": 422,
+        "before": 499,
+        "after": 499,
+        "result": {
+          "error": "VARIANT_COMBINATION_LIMIT_EXCEEDED"
+        }
+      }
+    },
+    {
+      "id": "SC-GREEN-BULK-001",
+      "srs": "Catalog Gherkin exact",
+      "result": "PASS",
+      "expected": "3 selected variant price updates, per-item results updated and persisted 400000",
+      "actual": {
+        "writes": 3,
+        "persisted_updates": 3,
+        "updated_text_count": 3
+      }
+    },
+    {
+      "id": "SC-GREEN-BULK-002",
+      "srs": "Catalog Gherkin exact",
+      "result": "BLOCKED",
+      "reason": "Additional synthetic invalid-item/default/pack/media fixture and actual supported admin UI workflow required; see subsequent suite if run."
+    },
+    {
+      "id": "SC-GREEN-BULK-003",
+      "srs": "Catalog Gherkin exact",
+      "result": "BLOCKED",
+      "reason": "Additional synthetic invalid-item/default/pack/media fixture and actual supported admin UI workflow required; see subsequent suite if run."
+    },
+    {
+      "id": "SC-GREEN-BULK-004",
+      "srs": "Catalog Gherkin exact",
+      "result": "BLOCKED",
+      "reason": "Additional synthetic invalid-item/default/pack/media fixture and actual supported admin UI workflow required; see subsequent suite if run."
+    },
+    {
+      "id": "SC-GREEN-BULK-005",
+      "srs": "Catalog Gherkin exact",
+      "result": "BLOCKED",
+      "reason": "Additional synthetic invalid-item/default/pack/media fixture and actual supported admin UI workflow required; see subsequent suite if run."
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-gen-four/dimensions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-four/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-four/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-four/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-four/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-four/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-four/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-four/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-four/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-four/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-four/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-four/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-four/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-gen-six/dimensions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-six/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-six/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-six/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-six/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-six/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-six/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-six/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-gen-warning/dimensions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-warning/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-warning/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-warning/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-gen-hard/dimensions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-hard/combinations/preview",
+      "status": 422
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-hard/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-hard/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-gen-persist-limit/dimensions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-persist-limit/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-persist-limit/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-persist-limit/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-persist-limit/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-persist-limit/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-persist-limit/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-persist-limit/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-persist-limit/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-persist-limit/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-persist-limit/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-persist-limit/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-persist-limit/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-persist-limit/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-persist-limit/combinations/generate",
+      "status": 422
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-persist-limit/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-six/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-six/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-gen-six/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-six/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-gen-six/typed-variants",
+      "status": 200
+    }
+  ]
+}
