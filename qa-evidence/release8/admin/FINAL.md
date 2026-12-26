@@ -1,0 +1,31 @@
+# R8 independent admin final QA
+Frozen c77dfa8019f375379ccb747024e72a135740a651, tree caabac7e3790442d0ba5cda558d1a6a2f7bc450a. Original SRS + normative BDD, actual supported browser/HTTP on disposable synthetic fixture(s); no source, developer tests, direct DB/cache or launcher internals read. No real external messages/payments/fulfillment.
+
+## G09 split real fixture
+**PASS both assigned scenarios**, 6/6 final named assertions in split-final-condensed.json. Group 1 displays actual historical Mộc / Gỗ tự nhiên / MOC-NATURAL ×1; group 2 displays Mộc / Gỗ tối / MOC-DARK ×1, no sibling confusion, matches actual purchased order snapshot, at 1440 and 390 widths. First actual staff session opened legitimate cancellation confirmation while both groups preparing. Second session confirmed, advanced only group 1 to completion, left group 2 preparing. Fresh completed+preparing order returned can_cancel=false and no cancel action on desktop/mobile. Old dialog submission produced actual PATCH 409 “Đã bắt đầu thực hiện đơn; không thể huỷ.” and UI explicitly reloaded canonical order, displayed completed+preparing, no invalid cancel control. Full actual order JSON and fulfillment groups/history JSON unchanged by rejected stale cancellation, including events. Intermediate split-condensed.json records assertion label mismatch (“Đã giao” vs canonical group UI “Hoàn thành”); corrected independent rerun conclusively PASS.
+
+## Exact BDD current-build ledger (24 IDs in this lane)
+Master-data: MASTER-001/002/003/004/005/006/007/008 all **PASS** on R8. Actual ordered category hierarchy and no hard-delete; Active historical category preserves public product while new inactive/missing assignment denies exact codes; five typed definition kinds/canonical length configuration; stable option metadata/code and uniqueness; inactive/missing option exact errors, hard-delete ATTRIBUTE_OPTION_IN_USE, historic readability; used Definition metadata vs semantic immutability exact errors; Material/Finish/Pack typed references, used Master deactivation denies new assignment while existing fixed product and Variant reference remain readable, wrong/missing exact errors, unique names/kind lock, Pack selling unit/qty/base unit and Finish swatch, no inventory/quantity pricing fields. MASTER008 also independently corroborated by variant QA (coordinator noted its evidence head 6de9fef).
+
+| Model exact ID | Verdict | Actual evidence |
+|---|---|---|
+| MODEL001 | PASS | Omitted slug with name Grip Handle A normalized to grip-handle-a despite distinct explicit ID; duplicate semantic refusal; same draft owns actual category/content/typed fixed value/dimensions/gallery/variant/default. model-extra-condensed. |
+| MODEL002 | PASS | explicit draft slug edit + rename stability + duplicate PRODUCT_SLUG_ALREADY_EXISTS. retest. |
+| MODEL003 | PASS | already fixed Material cannot enter Dimension nor technical scope, exact ATTRIBUTE_SCOPE_CONFLICT, retained existing Fixed value. master-r8-condensed. |
+| MODEL004 | PARTIAL | actual description and fixed Pack-typed reference persisted; UI length supports mm/cm; numeric entry equivalent unit validation and warranty summary operation were not fully verified. Locator timeout was harness, not a product finding. No backend ownership inference. last.json. |
+| MODEL005 | PASS | gallery ordering/one primary replacement, entity UUID cannot belong to two ProductModels, own gallery GET readback; independent UUID on same permitted asset path accepted. retest. |
+| MODEL006 | PASS | primary image + positive active Variant no explicit default, 422 structured DEFAULT_VARIANT_REQUIRED; remains draft. model-extra-condensed. |
+| MODEL007 | BLOCKED | legitimate draft missing name + invalid Category cannot be established by supported authoring; actual normal update 422, unchanged valid draft. Ordinary incomplete-draft readiness still passes; exact invalid Given all four blockers and nonpersistence of percentage not certified. No bypass. model-extra-condensed. |
+| MODEL008 | PASS | valid name/slug/category/fixed value/typed dimension/primary/sale-ready/default actual publish succeeds and public list; prior stale write refused. retest. |
+| MODEL009 | PASS | explicit normal UI terminal archive; public list/detail absent; republish INVALID_PRODUCT_LIFECYCLE_TRANSITION, duplicate slug PRODUCT_SLUG_ALREADY_EXISTS. retest. |
+| MODEL010 | PASS | last sale-ready status change blocked exact VARIANT_NOT_SALE_READY; active public retained. retest. |
+| MODEL011 | PASS | removing sole primary on active denied MISSING_PRIMARY_MEDIA, unchanged public model. model-extra-condensed. |
+| MODEL012 | PASS | stale publish exact STALE_PRODUCT_MODEL, first writer preserved/draft/revision. retest. |
+| MODEL013 | PASS | Draft, Active, Archived delete all refused INVALID_PRODUCT_LIFECYCLE_TRANSITION; missing synthetic ID PRODUCT_MODEL_NOT_FOUND; existing retained correct visibility/state. retest + model-extra-condensed. |
+| MODEL014 | PASS | published slug edit exact PRODUCT_MODEL_NOT_DRAFT; unchanged. retest. |
+| MODEL015 | PASS | draft archive denied PRODUCT_MODEL_NOT_ACTIVE; unchanged. retest. |
+| MODEL016 | BLOCKED | required Draft explicit zero-price Default Variant cannot be established normally; actual assignment is rejected earlier DEFAULT_VARIANT_NOT_SALE_READY. Protective behavior, not evidence exact later publish Given. No bypass. model-extra-condensed. |
+
+**Total: 21 PASS, 1 PARTIAL, 2 BLOCKED.** All six R6→R7 semantic/integrity fixes pass again (MODEL002/005/009/010/014/015). No new reproducible defect in scoped tests. Existing ordinary readiness structured 422/mobile visible, named staff/support and anonymous no named identity, role disallow and same-tab gallery→SKU save also pass. CMS actual uploaded TXT denied, self-generated PNG accepted, missing alt prevents publish, valid meaningful alt preserved in public article; spot regression PASS, not exhaustive.
+
+Original admin Figma raster references unavailable, so exact matching remains blocked. No universal 100% implementation/QA claim. All persisted evidence is QA-created and synthetic, no credentials. `retest.py/json`, `master-r8.py/master-r8-condensed.json`, `model-extra.py/model-extra-condensed.json`, `last.py/last.json`, split runners/results; numeric harness attempts noted separately as partial.
