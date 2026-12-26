@@ -1,0 +1,425 @@
+{
+  "release": "e2a9f57625d0dd3e3de080b2c1dfab11b8b5e057",
+  "cases": [
+    {
+      "case": "identity anonymous",
+      "status": "PASS",
+      "evidence": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nĐăng nhập quản trị\n\nPhiên này chỉ dành cho người vận hành.\n\nEmail quản trị\nMật khẩu quản trị\nDùng mã thiết lập quản trị\nĐăng nhập"
+    },
+    {
+      "case": "identity staff",
+      "status": "PASS",
+      "evidence": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\nSản phẩm\n\nQuản lý sản phẩm, phiên bản và trạng thá"
+    },
+    {
+      "case": "identity support",
+      "status": "PASS",
+      "evidence": "Đến nội dung chính\nGRIP\nKhách hàng\nQA support\nHỗ trợ\nPhiên quản trị\nĐăng xuất\nKhách hàng\n← Sản phẩm\nKhách hàng\nTìm khách hàng\nTrạng thái\nTất cả\nHoạt động\nĐã vô hiệu hóa\nTìm kiếm\nQA Customer\nqa-customer@example.test\nHoạt động\nXem hồ sơ\nQA Other Customer\nqa-other@example.test\nHoạt động\nXem hồ sơ"
+    },
+    {
+      "case": "support role permissions",
+      "status": "PASS",
+      "evidence": "{'/admin/accounts': 200, '/admin/products': 403, '/admin/promotions': 403, '/admin/content': 403}"
+    },
+    {
+      "case": "readiness workspace three blockers",
+      "status": "PASS",
+      "evidence": "y\nLưu nhãn\nNhóm và tổ hợp phiên bản\n\nMô hình chưa cấu hình tổ hợp có kiểu dữ liệu.\n\nBắt đầu cấu hình phiên bản\nPhiên bản\n\n0 phiên bản\n\nThêm phiên bản\n\nChưa có phiên bản. Thêm phiên bản để thiết lập giá bán.\n\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\n\nChưa có thư viện ảnh riêng.\n\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nLưu thuộc tính\nQuản lý danh mục\nThông tin từ dịch vụ thương mại\n\nGiá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n\nGiá cơ sở (₫)\nTồn kho tổng\nĐăng bán\n\nBản nháp\n\nPhiên bản mặc định\nChưa chọn\n\nLưu thay đổi để kiểm tra điều kiện đăng bán.\n\nLưu thay đổi\nXem trước\nĐiều kiện đăng bán\nChưa sẵn sàng đăng bán\n\n5/8 điều kiện đạt · 3 mục cần xử lý\n\nCác mục cần hoàn thiện\nẢnh chính\n\nThêm ảnh chính của sản phẩm.\n\nMISSING_PRIMARY_MEDIA\nĐi đến mục cần sửa\nPhiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa\nPhiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa\n\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n\nKiểm tra lại\nVòng đời\n\nĐăng bán chỉ khi đủ điều kiện.\n\nĐăng bán"
+    },
+    {
+      "case": "readiness list counts",
+      "status": "PASS",
+      "evidence": "\n\nQuản lý sản phẩm, phiên bản và trạng thái đăng bán.\n\nThêm sản phẩm\nTìm sản phẩm\nLọc trạng thái\nTất cả trạng thái\nBản nháp\nĐang bán\nNgừng kinh doanh\n4 sản phẩm\nSản phẩm\nDanh mục\nPhiên bản\nTrạng thái\nGhế băng Cella\ncella\nGhế băng\n2 phiên bản\nĐang bán\nMở sản phẩm→\nGhế băng Mộc\nmoc\nGhế băng\n2 phiên bản\nĐang bán\nMở sản phẩm→\nGhế băng Noma\nnoma\nGhế băng\n2 phiên bản\nĐang bán\nMở sản phẩm→\nQA Retest Table\nqa-r2-table\nGhế băng\n0 phiên bản\nBản nháp\nChưa sẵn sàng · 5/8 đạt· 3 mục cần xử lý\nMở sản phẩm→\nDanh mục & thuộc tính\nKhuyến mãi\nGiải pháp doanh nghiệp\nĐơn hàng\nHậu mãi\nĐánh giá\nKhách hàng\nQuyền truy cập\nNội dung\nTra cứu checkout\nHồ sơ doanh nghiệp"
+    },
+    {
+      "case": "mobile no horizontal overflow",
+      "status": "PASS",
+      "evidence": "390"
+    },
+    {
+      "case": "UI blocks incomplete publication",
+      "status": "PASS",
+      "evidence": "button disabled"
+    },
+    {
+      "case": "explicit invalid publication semantic 422",
+      "status": "PASS",
+      "evidence": "[422, '{\"error\":\"PRODUCT_NOT_PUBLISHABLE\",\"issues\":[{\"code\":\"MISSING_PRIMARY_MEDIA\",\"field\":\"primary_image\",\"message\":\"Thêm ảnh chính của sản phẩm.\",\"scope\":\"product_model\",\"section\":\"media\",\"target_id\":\"qa-r2-table\"},{\"code\":\"NO_SALE_READY_VARIANT\",\"field\":\"variants\",\"message\":\"Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\",\"scope\":\"product_model\",\"section\":\"variants\",\"target_id\":\"qa-r2-table\"},{\"code\":\"DEFAULT_VARIANT_REQUIRED\",\"field\":\"default_variant_id\",\"message\":\"Chọn phiên bản mặc định đang sẵn sàng bán.\",\"scope\":\"product_model\",\"section\":\"default-variant\",\"target_id\":\"qa-r2-table\"}],\"readiness\":{\"blockers\":[{\"code\":\"MISSING_PRIMARY_MEDIA\",\"field\":\"primary_image\",\"message\":\"Thêm ảnh chính của sản phẩm.\",\"scope\":\"product_model\",\"section\":\"media\",\"target_id\":\"qa-r2-table\"},{\"code\":\"NO_SALE_READY_VARIANT\",\"field\":\"variants\",\"message\":\"Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\",\"scope\":\"product_model\",\"section\":\"variants\",\"target_id\":\"qa-r2-table\"},{\"code\":\"DEFAULT_VARIANT_REQUIRED\",\"field\":\"default_variant_id\",\"message\":\"Chọn phiên bản mặc định đang sẵn sàng bán.\",\"scope\":\"product_model\",\"section\":\"default-variant\",\"target_id\":\"qa-r2-table\"}],\"passed_count\":5,\"ready\":false,\"total_count\":8,\"warnings\":[]}}']"
+    },
+    {
+      "case": "incomplete draft remains private",
+      "status": "PASS",
+      "evidence": "draft"
+    },
+    {
+      "case": "same-tab gallery then SKU update",
+      "status": "PASS",
+      "evidence": "{'revision': 7, 'default_variant_id': 'd1420a3086aa4fb7895d83d94511591d', 'id': 'qa-r2-table', 'slug': 'qa-r2-table', 'name': 'QA Retest Table', 'category': 'Ghế băng', 'description': '', 'price_vnd': 125000, 'stock': 4, 'status': 'draft', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': 'd1420a3086aa4fb7895d83d94511591d', 'label': 'QA Small', 'stock': 4, 'sku': 'gr-d1420a3086aa4fb7895d83d94511591d', 'finish': '', 'size': 'QA Small', 'pack': '', 'price_vnd': 125000}]}"
+    },
+    {
+      "case": "actual stale editor rejected",
+      "status": "PASS",
+      "evidence": "['QA first winner', 'Đến nội dung chính\\nGRIP\\nSản phẩm\\nKhuyến mãi\\nBusiness Solutions\\nQA admin\\nQuản trị\\nPhiên quản trị\\nĐăng xuất\\nSản phẩm\\nDanh mục & thuộc tính\\nKhuyến mãi\\nĐơn hàng\\nCheckout\\nHậu mãi\\nBusiness Solutions\\nKhách hàng\\nDoanh nghiệp\\nĐánh giá\\nNội dung\\nQuyền truy cập\\nSTALE_PRODUCT_MODEL Tải lại\\n← Sản phẩm\\nQA Retest Table\\n\\nKhông gian làm việc sản phẩm\\n\\nBản nháp\\nThông tin cơ bả']"
+    },
+    {
+      "case": "typed publication",
+      "status": "FAIL",
+      "evidence": "{'revision': 8, 'default_variant_id': 'd1420a3086aa4fb7895d83d94511591d', 'id': 'qa-r2-table', 'slug': 'qa-r2-table', 'name': 'QA Retest Table', 'category': 'Ghế băng', 'description': 'QA first winner', 'price_vnd': 125000, 'stock': 4, 'status': 'draft', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'variants': [{'id': 'd1420a3086aa4fb7895d83d94511591d', 'label': 'QA Small', 'stock': 4, 'sku': 'gr-d1420a3086aa4fb7895d83d94511591d', 'finish': '', 'size': 'QA Small', 'pack': '', 'price_vnd': 125000}]}"
+    },
+    {
+      "case": "auto promo activation",
+      "status": "PASS",
+      "evidence": "[('QA R2 Auto', True)]"
+    },
+    {
+      "case": "CMS draft private",
+      "status": "PASS",
+      "evidence": "public list"
+    },
+    {
+      "case": "CMS published",
+      "status": "PASS",
+      "evidence": "public list"
+    }
+  ],
+  "network": [
+    [
+      "POST",
+      "admin/products",
+      201,
+      {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r2-table",
+        "slug": "qa-r2-table",
+        "name": "QA Retest Table",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      },
+      "{\"id\":\"qa-r2-table\",\"name\":\"QA Retest Table\",\"slug\":\"qa-r2-table\",\"description\":\"\",\"category\":\"Ghế băng\",\"status\":\"draft\",\"price_vnd\":0,\"stock\":0,\"preserve_variants\":false,\"variants\":[]}"
+    ],
+    [
+      "PUT",
+      "admin/products/qa-r2-table",
+      200,
+      {
+        "revision": 2,
+        "default_variant_id": null,
+        "id": "qa-r2-table",
+        "slug": "qa-r2-table",
+        "name": "QA Retest Table",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      },
+      "{\"id\":\"qa-r2-table\",\"name\":\"QA Retest Table\",\"slug\":\"qa-r2-table\",\"description\":\"\",\"category\":\"Ghế băng\",\"status\":\"draft\",\"price_vnd\":0,\"stock\":0,\"revision\":1,\"preserve_variants\":false,\"variants\":[]}"
+    ],
+    [
+      "POST",
+      "admin/references",
+      200,
+      {
+        "id": "c2af4a65-6f82-40fd-bc2c-f75d2b6cecec",
+        "kind": "definition",
+        "code": "r2-size",
+        "name": "QA Size",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      },
+      "{\"id\":\"\",\"kind\":\"definition\",\"code\":\"r2-size\",\"name\":\"QA Size\",\"description\":\"\",\"position\":0,\"active\":true,\"parent_id\":null,\"value_kind\":\"enum\",\"unit\":null,\"target_kind\":null,\"swatch\":null,\"selling_unit\":null,\"quantity\":null,\"base_unit\":null,\"ever_used\":false,\"revision\":0}"
+    ],
+    [
+      "POST",
+      "admin/references",
+      200,
+      {
+        "id": "f581495b-51be-4002-88f0-9128d414faaa",
+        "kind": "option",
+        "code": "r2-small",
+        "name": "QA Small",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "c2af4a65-6f82-40fd-bc2c-f75d2b6cecec",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      },
+      "{\"id\":\"\",\"kind\":\"option\",\"code\":\"r2-small\",\"name\":\"QA Small\",\"description\":\"\",\"position\":0,\"active\":true,\"parent_id\":\"c2af4a65-6f82-40fd-bc2c-f75d2b6cecec\",\"value_kind\":null,\"unit\":null,\"target_kind\":null,\"swatch\":null,\"selling_unit\":null,\"quantity\":null,\"base_unit\":null,\"ever_used\":false,\"revision\":0}"
+    ],
+    [
+      "POST",
+      "admin/references",
+      200,
+      {
+        "id": "1be136a8-841f-4103-8975-05bfacada4fc",
+        "kind": "pack",
+        "code": "qa-r2-pack",
+        "name": "QA Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 2,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 1
+      },
+      "{\"id\":\"\",\"kind\":\"pack\",\"code\":\"qa-r2-pack\",\"name\":\"QA Pack\",\"description\":\"\",\"position\":0,\"active\":true,\"parent_id\":null,\"value_kind\":null,\"unit\":null,\"target_kind\":null,\"swatch\":null,\"selling_unit\":\"box\",\"quantity\":2,\"base_unit\":\"piece\",\"ever_used\":false,\"revision\":0}"
+    ],
+    [
+      "PUT",
+      "admin/products/qa-r2-table/dimensions",
+      200,
+      {
+        "dimensions": [],
+        "revision": 1
+      },
+      "{\"revision\":0,\"dimensions\":[]}"
+    ],
+    [
+      "PUT",
+      "admin/products/qa-r2-table/dimensions",
+      200,
+      {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "r2-size",
+            "definition_id": "c2af4a65-6f82-40fd-bc2c-f75d2b6cecec",
+            "kind": "enum",
+            "label": "QA Size",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:r2-small",
+                "label": "QA Small",
+                "value": "f581495b-51be-4002-88f0-9128d414faaa"
+              }
+            ]
+          }
+        ],
+        "revision": 2
+      },
+      "{\"revision\":1,\"dimensions\":[{\"definition_id\":\"c2af4a65-6f82-40fd-bc2c-f75d2b6cecec\",\"role\":\"size\",\"values\":[\"f581495b-51be-4002-88f0-9128d414faaa\"]}]}"
+    ],
+    [
+      "POST",
+      "admin/products/qa-r2-table/combinations/preview",
+      200,
+      {
+        "revision": 2,
+        "rows": [
+          {
+            "canonical": "r2-size=e:r2-small",
+            "selection": {
+              "c2af4a65-6f82-40fd-bc2c-f75d2b6cecec": "f581495b-51be-4002-88f0-9128d414faaa"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 1,
+        "warning": null
+      },
+      "{}"
+    ],
+    [
+      "POST",
+      "admin/products/qa-r2-table/combinations/generate",
+      200,
+      {
+        "results": [
+          {
+            "index": 0,
+            "status": "created",
+            "variant_id": "d1420a3086aa4fb7895d83d94511591d"
+          }
+        ],
+        "revision": 3,
+        "warning": null
+      },
+      "{\"revision\":2,\"selected\":[{\"c2af4a65-6f82-40fd-bc2c-f75d2b6cecec\":\"f581495b-51be-4002-88f0-9128d414faaa\"}]}"
+    ],
+    [
+      "PUT",
+      "admin/products/qa-r2-table/gallery",
+      200,
+      {
+        "media": [
+          {
+            "alt": "QA gallery",
+            "id": "b657c9ce-3a2c-42c7-951a-78678df68328",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 3,
+        "revision": 1,
+        "schema_revision": 4
+      },
+      "{\"revision\":0,\"media\":[{\"id\":\"b657c9ce-3a2c-42c7-951a-78678df68328\",\"path\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"alt\":\"QA gallery\",\"primary_image\":true}]}"
+    ],
+    [
+      "PUT",
+      "admin/products/qa-r2-table/typed-variants/d1420a3086aa4fb7895d83d94511591d",
+      200,
+      {
+        "active": true,
+        "price_vnd": 125000,
+        "revision": 5,
+        "stock": 4,
+        "variant_id": "d1420a3086aa4fb7895d83d94511591d"
+      },
+      "{\"revision\":4,\"price_vnd\":125000,\"stock\":4,\"active\":true,\"default_variant_id\":\"d1420a3086aa4fb7895d83d94511591d\"}"
+    ],
+    [
+      "PUT",
+      "admin/products/qa-r2-table",
+      409,
+      {
+        "error": "STALE_PRODUCT_MODEL"
+      },
+      "{\"id\":\"qa-r2-table\",\"name\":\"QA Retest Table\",\"slug\":\"qa-r2-table\",\"description\":\"\",\"category\":\"Ghế băng\",\"status\":\"published\",\"price_vnd\":125000,\"stock\":4,\"revision\":7,\"preserve_variants\":true,\"default_variant_id\":\"d1420a3086aa4fb7895d83d94511591d\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[]}"
+    ],
+    [
+      "POST",
+      "admin/promotions",
+      200,
+      {
+        "id": "473b2038-f428-4bc9-8e13-b6bba26f48d8",
+        "name": "QA R2 Auto",
+        "kind": "automatic",
+        "code": null,
+        "effect": "percent",
+        "value": 10,
+        "apply_to": "all",
+        "target_ids": [],
+        "minimum_vnd": 0,
+        "usage_limit": null,
+        "usage_count": 0,
+        "active": false,
+        "valid_from": null,
+        "valid_until": null
+      },
+      "{\"name\":\"QA R2 Auto\",\"kind\":\"automatic\",\"code\":null,\"effect\":\"percent\",\"value\":10,\"apply_to\":\"all\",\"target_ids\":[],\"minimum_vnd\":0,\"usage_limit\":null,\"valid_from\":null,\"valid_until\":null}"
+    ],
+    [
+      "POST",
+      "admin/promotions/473b2038-f428-4bc9-8e13-b6bba26f48d8/activate",
+      200,
+      {
+        "id": "473b2038-f428-4bc9-8e13-b6bba26f48d8",
+        "name": "QA R2 Auto",
+        "kind": "automatic",
+        "code": null,
+        "effect": "percent",
+        "value": 10,
+        "apply_to": "all",
+        "target_ids": [],
+        "minimum_vnd": 0,
+        "usage_limit": null,
+        "usage_count": 0,
+        "active": true,
+        "valid_from": null,
+        "valid_until": null
+      },
+      null
+    ],
+    [
+      "POST",
+      "admin/content",
+      200,
+      {
+        "id": "cc247ba2-cd04-4019-8670-63c86b4f2d90",
+        "slug": "qa-r2-guide",
+        "title": "QA R2 Guide",
+        "summary": "QA summary",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-26T11:05:03.498672Z"
+      },
+      "{\"slug\":\"qa-r2-guide\",\"title\":\"QA R2 Guide\",\"summary\":\"QA summary\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA body\"}],\"seo_title\":\"\",\"seo_description\":\"\"}"
+    ],
+    [
+      "POST",
+      "admin/content/cc247ba2-cd04-4019-8670-63c86b4f2d90/publish",
+      200,
+      {
+        "id": "cc247ba2-cd04-4019-8670-63c86b4f2d90",
+        "slug": "qa-r2-guide",
+        "title": "QA R2 Guide",
+        "summary": "QA summary",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "published",
+        "revision": 2,
+        "has_draft_changes": false,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-26T11:05:05.073748Z"
+      },
+      "{\"revision\":1}"
+    ]
+  ]
+}
