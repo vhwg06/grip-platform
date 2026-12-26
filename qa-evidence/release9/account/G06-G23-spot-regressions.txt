@@ -1,0 +1,143 @@
+CASE [390, 'G06 guest exact cart before auth', 'PASS', '']
+CASE [390, 'G06 returns intended checkout', 'PASS', '']
+CASE [390, 'G06 exact cart retained', 'PASS', '']
+CURRENT_QTY 2 DARK_SELECTED True
+CASE [390, 'G06 exact restored quantity', 'PASS', '']
+CASE [390, 'G06 current Dark marked saved', 'PASS', '']
+CASE [390, 'G06 save returns same product', 'PASS', '']
+CASE [390, 'G06 manual variant switching unaffected', 'PASS', '']
+CASE [390, 'G06 selecting saved variant again shows saved', 'PASS', '']
+CASE [390, 'G06 deferred save exact selection and one item', 'PASS', '']
+G06-save-return http://127.0.0.1:5193/#/products/moc Đến nội dung chính
+GRIP
+Khám phá / Ghế băng / Ghế băng Mộc
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+
+2 lựa chọn
+
+Hoàn thiện
+Gỗ tự nhiên
+Gỗ tối
+Lựa chọn hiện tại
+
+Gỗ tối
+
+Mã sản phẩm: MOC-DARK
+Giao hàng và nhận tại điểm
+Khu vực 
+Chọn tỉnh thành
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Phí và lịch được xác nhận lại khi thanh toán.
+Số lượng
+−
++
+
+Khả năng giao hàng được xác nhận khi thanh toán.
+
+Cần mua số lượng?
+Thêm vào giỏ
+Đã lưu
+Hỗ trợ sau mua và đổi trả
+Đã lưu lựa chọn.
+Thông tin sản phẩm
+Chi tiết sản phẩm
+
+Ghế băng gỗ tự nhiên.
+
+Chất liệu và hoàn thiện
+Sage · chân gỗ
+Đánh giá của khách hàng
+
+Chưa có đánh giá được hiển thị.
+
+Xem tất cả đánh giá
+Sản phẩm tương tự
+Ghế băng Noma
+Cùng chất liệu vải dệt để so sánh.
+2.480.000₫
+Ghế băng Cella
+Cùng chất liệu vải dệt để so sánh.
+3.190.000₫
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'submit', '', None], ['INPUT', 'radio', '', 'Gỗ tự nhiên'], ['INPUT', 'radio', '', 'Gỗ tối'], ['SELECT', 'select-one', 'Chọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành ', 'Khu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành k'], ['BUTTON', 'submit', '−', None], ['INPUT', 'number', '', 'Số lượng'], ['BUTTON', 'submit', '+', None], ['BUTTON', 'button', 'Thêm vào giỏ', None], ['BUTTON', 'button', 'Đã lưu', None]]
+G06-saved-after http://127.0.0.1:5193/#/account/saved Đến nội dung chính
+GRIP
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 1
+Đã lưu
+1 lựa chọn
+Chia sẻ
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+Biến thể: Gỗ tối
+Xem chi tiết và lựa chọn
+Thêm vào giỏ hàng
+Xóa khỏi danh sách
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'button', 'Thêm vào giỏ hàng', None], ['BUTTON', 'submit', 'Xóa khỏi danh sách', None]]
+CASE [1440, 'ORD-ENG-004 not eligible pre-delivery', 'PASS', '']
+CASE [1440, 'G23 one active review no second UI submission', 'PASS', '']
+CASE [1440, 'ENG-REV-008 moderation pending hidden', 'PASS', '']
+CASE [1440, 'G23 moderator cannot edit review text', 'PASS', '']
+CASE [1440, 'G23 low rating approved', 'PASS', '']
+CASE [1440, 'G23 localized approval action', 'PASS', '']
+AUDIT_API [200, [{"acted_at": "2026-12-26T13:39:12.31722+00:00", "action": "approve", "actor_id": "[synthetic-actor]", "new_state": "published", "prior_state": "pending", "reason": null}]]
+CASE [1440, 'ENG-MOD-005 hidden excluded', 'PASS', '']
+G23-audit-actor-time http://127.0.0.1:5193/#/admin/reviews Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Sản phẩm
+Kiểm duyệt đánh giá
+Về danh sách
+QA R9 verified
+
+moc · 1/5 · Đã đăng
+
+The finish on this synthetic purchase was not satisfactory.
+
+Đã xác minh đơn mua hàng.
+
+Mở sản phẩm
+Mở hồ sơ khách hàng
+Mở đơn hàng
+Ẩn đánh giá
+Lịch sử kiểm duyệt
+
+Phê duyệt
+
+Mã người kiểm duyệt: [synthetic-actor]
+
+Thời gian: 20:39:12 26 thg 12, 2026 (giờ Việt Nam)
+
+Chờ duyệt → Đã đăng
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'submit', 'Về danh sách', None], ['BUTTON', 'button', 'Ẩn đánh giá', None]]
