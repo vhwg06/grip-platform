@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "SC-GREEN-VARIANT-004",
+    "status": "PASS",
+    "detail": {
+      "remove_dimension": [
+        409,
+        {
+          "error": "VARIANT_DIMENSION_LOCKED"
+        }
+      ],
+      "replace": [
+        409,
+        {
+          "error": "VARIANT_DIMENSION_LOCKED"
+        }
+      ],
+      "add": [
+        200,
+        {
+          "dimensions": [
+            {
+              "active": true,
+              "code": "vqa-color",
+              "definition_id": "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0",
+              "kind": "text",
+              "label": "VQA Color",
+              "role": "finish",
+              "values": [
+                {
+                  "active": true,
+                  "key": "t:black",
+                  "label": "black",
+                  "value": "black"
+                },
+                {
+                  "active": true,
+                  "key": "t:blue",
+                  "label": "blue",
+                  "value": "blue"
+                },
+                {
+                  "active": true,
+                  "key": "t:red",
+                  "label": "red",
+                  "value": "red"
+                }
+              ]
+            }
+          ],
+          "revision": 5
+        }
+      ],
+      "reorder": [
+        200,
+        {
+          "dimensions": [
+            {
+              "active": true,
+              "code": "vqa-color",
+              "definition_id": "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0",
+              "kind": "text",
+              "label": "VQA Color",
+              "role": "finish",
+              "values": [
+                {
+                  "active": true,
+                  "key": "t:red",
+                  "label": "red",
+                  "value": "red"
+                },
+                {
+                  "active": true,
+                  "key": "t:blue",
+                  "label": "blue",
+                  "value": "blue"
+                },
+                {
+                  "active": true,
+                  "key": "t:black",
+                  "label": "black",
+                  "value": "black"
+                }
+              ]
+            }
+          ],
+          "revision": 6
+        }
+      ],
+      "preview": {
+        "revision": 6,
+        "rows": [
+          {
+            "canonical": "vqa-color=t:red",
+            "selection": {
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "red"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue",
+            "selection": {
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black",
+            "selection": {
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+            },
+            "status": "existing",
+            "variant_id": "d4beb407d2ab49e2b18812d54f6d880a"
+          }
+        ],
+        "total": 3,
+        "warning": null
+      },
+      "remove_used": [
+        409,
+        {
+          "error": "VARIANT_DIMENSION_LOCKED"
+        }
+      ],
+      "variant_before": {
+        "active": false,
+        "canonical": "vqa-color=t:black",
+        "label": "black",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+        },
+        "sku": "vqa-r7-004-black",
+        "stock": 0,
+        "variant_id": "d4beb407d2ab49e2b18812d54f6d880a"
+      },
+      "after": [
+        {
+          "active": true,
+          "canonical": "vqa-color=t:black",
+          "label": "black",
+          "pack": "",
+          "price_vnd": 99000,
+          "selection": {
+            "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+          },
+          "sku": "vqa-r7-004-black",
+          "stock": 3,
+          "variant_id": "d4beb407d2ab49e2b18812d54f6d880a"
+        }
+      ],
+      "schema": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "vqa-color",
+            "definition_id": "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0",
+            "kind": "text",
+            "label": "VQA Color",
+            "role": "finish",
+            "values": [
+              {
+                "active": true,
+                "key": "t:red",
+                "label": "red",
+                "value": "red"
+              },
+              {
+                "active": true,
+                "key": "t:blue",
+                "label": "blue",
+                "value": "blue"
+              },
+              {
+                "active": true,
+                "key": "t:black",
+                "label": "black",
+                "value": "black"
+              }
+            ]
+          }
+        ],
+        "revision": 6
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-005",
+    "status": "PASS",
+    "detail": {
+      "before": {
+        "active": false,
+        "canonical": "vqa-color=t:black handle",
+        "label": "black handle",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black handle"
+        },
+        "sku": "vqa-r7-005-first",
+        "stock": 0,
+        "variant_id": "c7df7a4659944949acac39e64799f971"
+      },
+      "duplicate": [
+        409,
+        {
+          "error": "DUPLICATE_VARIANT_COMBINATION"
+        }
+      ],
+      "after": [
+        {
+          "active": false,
+          "canonical": "vqa-color=t:black handle",
+          "label": "black handle",
+          "pack": "",
+          "price_vnd": 0,
+          "selection": {
+            "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black handle"
+          },
+          "sku": "vqa-r7-005-first",
+          "stock": 0,
+          "variant_id": "c7df7a4659944949acac39e64799f971"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-006",
+    "status": "PASS",
+    "detail": {
+      "before": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:200000000",
+            "selection": {
+              "516b4239-4506-4a4c-8600-1862cef3bd11": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:200000000",
+            "selection": {
+              "516b4239-4506-4a4c-8600-1862cef3bd11": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:300000000",
+            "selection": {
+              "516b4239-4506-4a4c-8600-1862cef3bd11": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:300000000",
+            "selection": {
+              "516b4239-4506-4a4c-8600-1862cef3bd11": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      },
+      "display_reorder": [
+        200,
+        {
+          "dimensions": [
+            {
+              "active": true,
+              "code": "vqa-color",
+              "definition_id": "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0",
+              "kind": "text",
+              "label": "VQA Color",
+              "role": "finish",
+              "values": [
+                {
+                  "active": true,
+                  "key": "t:blue",
+                  "label": "blue",
+                  "value": "blue"
+                },
+                {
+                  "active": true,
+                  "key": "t:black",
+                  "label": "black",
+                  "value": "black"
+                }
+              ]
+            },
+            {
+              "active": true,
+              "code": "vqa-length",
+              "definition_id": "516b4239-4506-4a4c-8600-1862cef3bd11",
+              "kind": "number",
+              "label": "VQA Length",
+              "role": "size",
+              "values": [
+                {
+                  "active": true,
+                  "key": "n:300000000",
+                  "label": "300 mm",
+                  "value": {
+                    "amount": 300,
+                    "unit": "mm"
+                  }
+                },
+                {
+                  "active": true,
+                  "key": "n:200000000",
+                  "label": "200 mm",
+                  "value": {
+                    "amount": 200,
+                    "unit": "mm"
+                  }
+                }
+              ]
+            }
+          ],
+          "revision": 2
+        }
+      ],
+      "after": {
+        "revision": 2,
+        "rows": [
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:300000000",
+            "selection": {
+              "516b4239-4506-4a4c-8600-1862cef3bd11": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:blue|vqa-length=n:200000000",
+            "selection": {
+              "516b4239-4506-4a4c-8600-1862cef3bd11": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "blue"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:300000000",
+            "selection": {
+              "516b4239-4506-4a4c-8600-1862cef3bd11": {
+                "amount": 300,
+                "unit": "mm"
+              },
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-color=t:black|vqa-length=n:200000000",
+            "selection": {
+              "516b4239-4506-4a4c-8600-1862cef3bd11": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      },
+      "first": {
+        "active": false,
+        "canonical": "vqa-color=t:black|vqa-length=n:200000000",
+        "label": "black · 200 mm",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "516b4239-4506-4a4c-8600-1862cef3bd11": {
+            "amount": 200,
+            "unit": "mm"
+          },
+          "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+        },
+        "sku": "vqa-r7-006-first",
+        "stock": 0,
+        "variant_id": "5d819b56ff5d41ffab25032df4c59f94"
+      },
+      "equivalent": [
+        409,
+        {
+          "error": "DUPLICATE_VARIANT_COMBINATION"
+        }
+      ],
+      "client_canonical": [
+        422,
+        "Failed to deserialize the JSON body into the target type: canonical: unknown field `canonical`, expected one of `revision`, `selection`, `sku`, `label` at line 1 column 204"
+      ],
+      "persisted": [
+        {
+          "active": false,
+          "canonical": "vqa-color=t:black|vqa-length=n:200000000",
+          "label": "black · 200 mm",
+          "pack": "",
+          "price_vnd": 0,
+          "selection": {
+            "516b4239-4506-4a4c-8600-1862cef3bd11": {
+              "amount": 200,
+              "unit": "mm"
+            },
+            "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+          },
+          "sku": "vqa-r7-006-first",
+          "stock": 0,
+          "variant_id": "5d819b56ff5d41ffab25032df4c59f94"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-009",
+    "status": "FAIL",
+    "detail": {
+      "zero": [
+        200,
+        {
+          "active": true,
+          "price_vnd": 0,
+          "revision": 4,
+          "stock": 3,
+          "variant_id": "62c27346a3b14a11b6c4f30eb7b1de8c"
+        }
+      ],
+      "zero_variant": {
+        "active": true,
+        "canonical": "vqa-color=t:black",
+        "label": "black",
+        "pack": "",
+        "price_vnd": 0,
+        "selection": {
+          "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+        },
+        "sku": "vqa-r7-009-black",
+        "stock": 3,
+        "variant_id": "62c27346a3b14a11b6c4f30eb7b1de8c"
+      },
+      "zero_ui": "ản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nvqa-r7-009\n\nKhông gian làm việc sản phẩm\n\nBản nháp\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nNhãn trưng bày\n\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\nVQA Color\nblack\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nĐịnh nghĩa kỹ thuật\n\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\n\nVQA Color\nVQA Color Replacement\nVQA Length\nVQA Pack Definition Lưu thuộc tính kỹ thuật\nPhiên bản đã lưu\nblack\n\nSKU: vqa-r7-009-black\n\nHoạt động\n\n0 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\nĐường dẫn ảnh 1\nChú thích\nẢnh chính\n↑\n↓\nBỏ ảnh\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nVQA Color\nVQA Color Replacement\nVQA Length\nVQA Pack Definition\nLưu thuộc tính\nQuản lý danh mục\nĐăng bán\n\nBản nháp\n\nLưu thay đổi\nXem trước\nĐiều kiện đăng bán\nChưa sẵn sàng đăng bán\n\n6/8 điều kiện đạt · 2 mục cần xử lý\n\nCác mục cần hoàn thiện\nPhiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa\nPhiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa\n\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n\nKiểm tra lại\nVòng đời\n\nĐăng bán chỉ khi đủ điều kiện.\n\nĐăng bán",
+      "zero_reads": [
+        {
+          "path": "/admin/products/vqa-r7-009/merchandising",
+          "status": 200,
+          "response": {
+            "revision": 5,
+            "status": null
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/gallery",
+          "status": 200,
+          "response": {
+            "media": [
+              {
+                "alt": "VQA one",
+                "id": "79b4afd2-8303-400b-a268-a4e187ec7f40",
+                "path": "/assets/storefront/21a9cbcb40e42432.webp",
+                "primary_image": true
+              }
+            ],
+            "revision": 1
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/fixed-values",
+          "status": 200,
+          "response": []
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/gallery",
+          "status": 200,
+          "response": {
+            "media": [
+              {
+                "alt": "VQA one",
+                "id": "79b4afd2-8303-400b-a268-a4e187ec7f40",
+                "path": "/assets/storefront/21a9cbcb40e42432.webp",
+                "primary_image": true
+              }
+            ],
+            "revision": 1
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/dimensions",
+          "status": 200,
+          "response": {
+            "dimensions": [
+              {
+                "active": true,
+                "code": "vqa-color",
+                "definition_id": "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0",
+                "kind": "text",
+                "label": "VQA Color",
+                "role": "finish",
+                "values": [
+                  {
+                    "active": true,
+                    "key": "t:black",
+                    "label": "black",
+                    "value": "black"
+                  }
+                ]
+              }
+            ],
+            "revision": 4
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/typed-variants",
+          "status": 200,
+          "response": {
+            "revision": 4,
+            "variants": [
+              {
+                "active": true,
+                "canonical": "vqa-color=t:black",
+                "label": "black",
+                "pack": "",
+                "price_vnd": 0,
+                "selection": {
+                  "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+                },
+                "sku": "vqa-r7-009-black",
+                "stock": 3,
+                "variant_id": "62c27346a3b14a11b6c4f30eb7b1de8c"
+              }
+            ]
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/readiness",
+          "status": 200,
+          "response": {
+            "ready": false,
+            "passed_count": 6,
+            "total_count": 8,
+            "blockers": [
+              {
+                "code": "NO_SALE_READY_VARIANT",
+                "scope": "product_model",
+                "target_id": "vqa-r7-009",
+                "section": "variants",
+                "field": "variants",
+                "message": "Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ."
+              },
+              {
+                "code": "DEFAULT_VARIANT_REQUIRED",
+                "scope": "product_model",
+                "target_id": "vqa-r7-009",
+                "section": "default-variant",
+                "field": "default_variant_id",
+                "message": "Chọn phiên bản mặc định đang sẵn sàng bán."
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/readiness",
+          "status": 200,
+          "response": {
+            "ready": false,
+            "passed_count": 6,
+            "total_count": 8,
+            "blockers": [
+              {
+                "code": "NO_SALE_READY_VARIANT",
+                "scope": "product_model",
+                "target_id": "vqa-r7-009",
+                "section": "variants",
+                "field": "variants",
+                "message": "Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ."
+              },
+              {
+                "code": "DEFAULT_VARIANT_REQUIRED",
+                "scope": "product_model",
+                "target_id": "vqa-r7-009",
+                "section": "default-variant",
+                "field": "default_variant_id",
+                "message": "Chọn phiên bản mặc định đang sẵn sàng bán."
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/dimensions",
+          "status": 200,
+          "response": {
+            "dimensions": [
+              {
+                "active": true,
+                "code": "vqa-color",
+                "definition_id": "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0",
+                "kind": "text",
+                "label": "VQA Color",
+                "role": "finish",
+                "values": [
+                  {
+                    "active": true,
+                    "key": "t:black",
+                    "label": "black",
+                    "value": "black"
+                  }
+                ]
+              }
+            ],
+            "revision": 4
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/merchandising",
+          "status": 200,
+          "response": {
+            "revision": 5,
+            "status": null
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/gallery",
+          "status": 200,
+          "response": {
+            "media": [
+              {
+                "alt": "VQA one",
+                "id": "79b4afd2-8303-400b-a268-a4e187ec7f40",
+                "path": "/assets/storefront/21a9cbcb40e42432.webp",
+                "primary_image": true
+              }
+            ],
+            "revision": 1
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/fixed-values",
+          "status": 200,
+          "response": []
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/gallery",
+          "status": 200,
+          "response": {
+            "media": [
+              {
+                "alt": "VQA one",
+                "id": "79b4afd2-8303-400b-a268-a4e187ec7f40",
+                "path": "/assets/storefront/21a9cbcb40e42432.webp",
+                "primary_image": true
+              }
+            ],
+            "revision": 1
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/readiness",
+          "status": 200,
+          "response": {
+            "ready": false,
+            "passed_count": 6,
+            "total_count": 8,
+            "blockers": [
+              {
+                "code": "NO_SALE_READY_VARIANT",
+                "scope": "product_model",
+                "target_id": "vqa-r7-009",
+                "section": "variants",
+                "field": "variants",
+                "message": "Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ."
+              },
+              {
+                "code": "DEFAULT_VARIANT_REQUIRED",
+                "scope": "product_model",
+                "target_id": "vqa-r7-009",
+                "section": "default-variant",
+                "field": "default_variant_id",
+                "message": "Chọn phiên bản mặc định đang sẵn sàng bán."
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/typed-variants",
+          "status": 200,
+          "response": {
+            "revision": 4,
+            "variants": [
+              {
+                "active": true,
+                "canonical": "vqa-color=t:black",
+                "label": "black",
+                "pack": "",
+                "price_vnd": 0,
+                "selection": {
+                  "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+                },
+                "sku": "vqa-r7-009-black",
+                "stock": 3,
+                "variant_id": "62c27346a3b14a11b6c4f30eb7b1de8c"
+              }
+            ]
+          }
+        },
+        {
+          "path": "/admin/products/vqa-r7-009/technical-definitions",
+          "status": 200,
+          "response": {
+            "definitions": [],
+            "revision": 4
+          }
+        }
+      ],
+      "positive": [
+        200,
+        {
+          "active": true,
+          "price_vnd": 99000,
+          "revision": 5,
+          "stock": 3,
+          "variant_id": "62c27346a3b14a11b6c4f30eb7b1de8c"
+        }
+      ],
+      "positive_variant": {
+        "active": true,
+        "canonical": "vqa-color=t:black",
+        "label": "black",
+        "pack": "",
+        "price_vnd": 99000,
+        "selection": {
+          "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+        },
+        "sku": "vqa-r7-009-black",
+        "stock": 3,
+        "variant_id": "62c27346a3b14a11b6c4f30eb7b1de8c"
+      },
+      "positive_ui": "ản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nvqa-r7-009\n\nKhông gian làm việc sản phẩm\n\nBản nháp\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nNhãn trưng bày\n\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\nVQA Color\nblack\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nĐịnh nghĩa kỹ thuật\n\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\n\nVQA Color\nVQA Color Replacement\nVQA Length\nVQA Pack Definition Lưu thuộc tính kỹ thuật\nPhiên bản đã lưu\nblack\n\nSKU: vqa-r7-009-black\n\nHoạt động\n\n0 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\nĐường dẫn ảnh 1\nChú thích\nẢnh chính\n↑\n↓\nBỏ ảnh\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nVQA Color\nVQA Color Replacement\nVQA Length\nVQA Pack Definition\nLưu thuộc tính\nQuản lý danh mục\nĐăng bán\n\nBản nháp\n\nLưu thay đổi\nXem trước\nĐiều kiện đăng bán\nChưa sẵn sàng đăng bán\n\n6/8 điều kiện đạt · 2 mục cần xử lý\n\nCác mục cần hoàn thiện\nPhiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa\nPhiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa\n\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n\nKiểm tra lại\nVòng đời\n\nĐăng bán chỉ khi đủ điều kiện.\n\nĐăng bán",
+      "positive_reads": []
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-013",
+    "status": "PARTIAL",
+    "detail": {
+      "before": {
+        "active": true,
+        "canonical": "vqa-color=t:red",
+        "label": "red",
+        "pack": "VQA Pack",
+        "price_vnd": 99000,
+        "selection": {
+          "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "red"
+        },
+        "sku": "vqa-r7-013-red",
+        "stock": 3,
+        "variant_id": "b0dba8b2f73341449a7828e8efc95b8a"
+      },
+      "after": {
+        "active": false,
+        "canonical": "vqa-color=t:red",
+        "label": "red",
+        "pack": "VQA Pack",
+        "price_vnd": 99000,
+        "selection": {
+          "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "red"
+        },
+        "sku": "vqa-r7-013-red",
+        "stock": 3,
+        "variant_id": "b0dba8b2f73341449a7828e8efc95b8a"
+      },
+      "inactivation": [
+        200,
+        {
+          "active": false,
+          "price_vnd": 99000,
+          "revision": 8,
+          "stock": 3,
+          "variant_id": "b0dba8b2f73341449a7828e8efc95b8a"
+        }
+      ],
+      "public_before": {
+        "fixed_values": [
+          {
+            "definition_id": "142d65ee-a257-4cc6-98e8-1a2e7d586a53",
+            "label": "VQA Pack Definition",
+            "reference_name": "VQA Pack",
+            "value": "f64f7e61-5773-4c67-b218-27d898853caa"
+          }
+        ],
+        "typed_dimensions": [
+          {
+            "definition_id": "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0",
+            "code": "vqa-color",
+            "label": "VQA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "text",
+            "values": [
+              {
+                "value": "black",
+                "label": "black",
+                "key": "t:black",
+                "active": true
+              },
+              {
+                "value": "red",
+                "label": "red",
+                "key": "t:red",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "vqa-r7-013",
+          "slug": "vqa-r7-013",
+          "name": "vqa-r7-013",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "97f657c8a59a4cc998ceda726263c75c",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 99000,
+          "variant_count": 2,
+          "merchandising": null
+        },
+        "variants": [
+          {
+            "id": "97f657c8a59a4cc998ceda726263c75c",
+            "sku": "vqa-r7-013-black",
+            "label": "black",
+            "price_vnd": 99000,
+            "finish": "black",
+            "size": "",
+            "pack": "VQA Pack",
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+            },
+            "technical": []
+          },
+          {
+            "id": "b0dba8b2f73341449a7828e8efc95b8a",
+            "sku": "vqa-r7-013-red",
+            "label": "red",
+            "price_vnd": 99000,
+            "finish": "red",
+            "size": "",
+            "pack": "VQA Pack",
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "red"
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "bcc0afea-13b2-4195-b26b-29e08ca16a71",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "public_after": {
+        "fixed_values": [
+          {
+            "definition_id": "142d65ee-a257-4cc6-98e8-1a2e7d586a53",
+            "label": "VQA Pack Definition",
+            "reference_name": "VQA Pack",
+            "value": "f64f7e61-5773-4c67-b218-27d898853caa"
+          }
+        ],
+        "typed_dimensions": [
+          {
+            "definition_id": "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0",
+            "code": "vqa-color",
+            "label": "VQA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "text",
+            "values": [
+              {
+                "value": "black",
+                "label": "black",
+                "key": "t:black",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "vqa-r7-013",
+          "slug": "vqa-r7-013",
+          "name": "vqa-r7-013",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "97f657c8a59a4cc998ceda726263c75c",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 99000,
+          "variant_count": 1,
+          "merchandising": null
+        },
+        "variants": [
+          {
+            "id": "97f657c8a59a4cc998ceda726263c75c",
+            "sku": "vqa-r7-013-black",
+            "label": "black",
+            "price_vnd": 99000,
+            "finish": "black",
+            "size": "",
+            "pack": "VQA Pack",
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "bcc0afea-13b2-4195-b26b-29e08ca16a71",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "duplicate_sku": [
+        409,
+        {
+          "error": "SKU_ALREADY_EXISTS"
+        }
+      ],
+      "ui_before": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / vqa-r7-013\nvqa-r7-013\n\nVariant QA\n\n99.000₫\n\n2 lựa chọn\n\nVQA Color\nblack\nred\nLựa chọn hiện tại\n\nblack\n\nMã sản phẩm: vqa-r7-013-black\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 1 bộ × VQA Pack. Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nVariant QA\n\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá",
+      "ui_after": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / vqa-r7-013\nvqa-r7-013\n\nVariant QA\n\n99.000₫\n\nVQA Color\nblack\nLựa chọn hiện tại\n\nblack\n\nMã sản phẩm: vqa-r7-013-black\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là số bộ: 1 bộ × VQA Pack. Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nVariant QA\n\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá",
+      "public_calls": [
+        {
+          "path": "/catalog/products/vqa-r7-013",
+          "method": "GET",
+          "status": 200,
+          "payload": null,
+          "response": {
+            "fixed_values": [
+              {
+                "definition_id": "142d65ee-a257-4cc6-98e8-1a2e7d586a53",
+                "label": "VQA Pack Definition",
+                "reference_name": "VQA Pack",
+                "value": "f64f7e61-5773-4c67-b218-27d898853caa"
+              }
+            ],
+            "typed_dimensions": [
+              {
+                "definition_id": "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0",
+                "code": "vqa-color",
+                "label": "VQA Color",
+                "role": "finish",
+                "active": true,
+                "kind": "text",
+                "values": [
+                  {
+                    "value": "black",
+                    "label": "black",
+                    "key": "t:black",
+                    "active": true
+                  },
+                  {
+                    "value": "red",
+                    "label": "red",
+                    "key": "t:red",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "model": {
+              "id": "vqa-r7-013",
+              "slug": "vqa-r7-013",
+              "name": "vqa-r7-013",
+              "description": "Variant QA",
+              "category": "Ghế băng",
+              "default_variant_id": "97f657c8a59a4cc998ceda726263c75c",
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "price_vnd": 99000,
+              "variant_count": 2,
+              "merchandising": null
+            },
+            "variants": [
+              {
+                "id": "97f657c8a59a4cc998ceda726263c75c",
+                "sku": "vqa-r7-013-black",
+                "label": "black",
+                "price_vnd": 99000,
+                "finish": "black",
+                "size": "",
+                "pack": "VQA Pack",
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+                },
+                "technical": []
+              },
+              {
+                "id": "b0dba8b2f73341449a7828e8efc95b8a",
+                "sku": "vqa-r7-013-red",
+                "label": "red",
+                "price_vnd": 99000,
+                "finish": "red",
+                "size": "",
+                "pack": "VQA Pack",
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "red"
+                },
+                "technical": []
+              }
+            ],
+            "dimensions": [],
+            "gallery": [
+              {
+                "id": "bcc0afea-13b2-4195-b26b-29e08ca16a71",
+                "path": "/assets/storefront/21a9cbcb40e42432.webp",
+                "alt": "VQA one",
+                "primary_image": true
+              }
+            ],
+            "information": [],
+            "related": []
+          }
+        },
+        {
+          "path": "/catalog/products/vqa-r7-013/recommendations",
+          "method": "GET",
+          "status": 200,
+          "payload": null,
+          "response": []
+        },
+        {
+          "path": "/catalog/products/vqa-r7-013",
+          "method": "GET",
+          "status": 200,
+          "payload": null,
+          "response": {
+            "fixed_values": [
+              {
+                "definition_id": "142d65ee-a257-4cc6-98e8-1a2e7d586a53",
+                "label": "VQA Pack Definition",
+                "reference_name": "VQA Pack",
+                "value": "f64f7e61-5773-4c67-b218-27d898853caa"
+              }
+            ],
+            "typed_dimensions": [
+              {
+                "definition_id": "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0",
+                "code": "vqa-color",
+                "label": "VQA Color",
+                "role": "finish",
+                "active": true,
+                "kind": "text",
+                "values": [
+                  {
+                    "value": "black",
+                    "label": "black",
+                    "key": "t:black",
+                    "active": true
+                  }
+                ]
+              }
+            ],
+            "model": {
+              "id": "vqa-r7-013",
+              "slug": "vqa-r7-013",
+              "name": "vqa-r7-013",
+              "description": "Variant QA",
+              "category": "Ghế băng",
+              "default_variant_id": "97f657c8a59a4cc998ceda726263c75c",
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "price_vnd": 99000,
+              "variant_count": 1,
+              "merchandising": null
+            },
+            "variants": [
+              {
+                "id": "97f657c8a59a4cc998ceda726263c75c",
+                "sku": "vqa-r7-013-black",
+                "label": "black",
+                "price_vnd": 99000,
+                "finish": "black",
+                "size": "",
+                "pack": "VQA Pack",
+                "image": "/assets/storefront/21a9cbcb40e42432.webp",
+                "typed_selection": {
+                  "f4a6dfc3-ad14-40e8-a55b-6cbb03e65bd0": "black"
+                },
+                "technical": []
+              }
+            ],
+            "dimensions": [],
+            "gallery": [
+              {
+                "id": "bcc0afea-13b2-4195-b26b-29e08ca16a71",
+                "path": "/assets/storefront/21a9cbcb40e42432.webp",
+                "alt": "VQA one",
+                "primary_image": true
+              }
+            ],
+            "information": [],
+            "related": []
+          }
+        },
+        {
+          "path": "/catalog/products/vqa-r7-013/recommendations",
+          "method": "GET",
+          "status": 200,
+          "payload": null,
+          "response": []
+        }
+      ],
+      "limit": "History and explicit resolution to be established from known supported surface."
+    }
+  }
+]
