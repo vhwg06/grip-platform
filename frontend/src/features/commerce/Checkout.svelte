@@ -36,15 +36,17 @@
   });
   $effect(()=>{void path;message='';});
   const go=(n:number)=>navigate(hrefs[n]);
+  const isPickup=$derived($fulfillment.method==='pickup');
+  const validBuyer=$derived(checkoutComplete($draft,!isPickup));
   const shownPricing=$derived($acceptedQuote?.snapshot.commercial||$promoSnapshot);
   const quoteLine=(l:CartLine)=>shownPricing?.lines?.find(x=>x.product_id===l.id&&x.variant_id===l.variantId);
   const lineTotal=(l:CartLine)=>{const price=quoteLine(l);return price?price.effective_unit_vnd*l.quantity-(price.coupon_vnd||0):l.price*l.quantity};
   const displayedTotal=$derived($acceptedQuote?.snapshot.total_vnd??shownPricing?.total_vnd??$cartSubtotal);
   $effect(()=>{
-    const rows=$cartLines,code=$couponCode;if(!rows.length||step!==0)return;
-    let good=true;couponMessage='';promoBusy=true;
-    const result=api?api.price(rows,code):Promise.resolve(demoPricing(rows.reduce((n,l)=>n+l.quantity*l.price,0),code));
-    result.then(v=>{if(!good)return;promoSnapshot.set(v);couponMessage=v.coupon_error?(couponErrors[v.coupon_error]||v.coupon_error):v.coupon?'Đã áp dụng '+v.coupon.code+'.':'';}).catch(e=>{if(good){promoSnapshot.set(null);couponMessage=errText(e);}}).finally(()=>{if(good)promoBusy=false});return()=>{good=false};
+    const rows=$cartLines,code=$couponCode;if(!rows.length||step===4||$acceptedQuote)return;
+    let good=true;couponMessage='';promoBusy=true;promoSnapshot.set(null);
+    const priceKey=JSON.stringify([rows,code]);const result=api?api.price(rows,code):Promise.resolve(demoPricing(rows.reduce((n,l)=>n+l.quantity*l.price,0),code));
+    result.then(v=>{if(!good||JSON.stringify([get(cartLines),get(couponCode)])!==priceKey)return;promoSnapshot.set(v);couponMessage=v.coupon_error?(couponErrors[v.coupon_error]||v.coupon_error):v.coupon?'Đã áp dụng '+v.coupon.code+'.':'';}).catch(e=>{if(good){promoSnapshot.set(null);couponMessage=errText(e);}}).finally(()=>{if(good)promoBusy=false});return()=>{good=false};
   });
   $effect(()=>{const rows=$cartLines;if(!api||step!==0||!rows.length){cartIssues={};eligibilityBusy=false;return;}
     let valid=true;eligibilityBusy=true;cartIssues={};
@@ -54,14 +56,18 @@
     if($purchaseContext?.handoffId){message='Không thể thay đổi số lượng của báo giá đã chấp nhận.';return;}
     checkingLine=l.key;message='';try{const r=await api.eligibility(l,qty);if(!r.eligible){message=eligibilityMessage[r.reason||'']||'Không thể xác nhận số lượng.';return;}if(get(cartLines).find(x=>x.key===l.key)?.quantity===l.quantity)updateQuantity(l.key,qty);}catch(e){message=errText(e)}finally{checkingLine='';}
   }
-  async function review(){if(busy)return;message='';if(!api){go(3);return;}
+  const quoteKey=()=>JSON.stringify([get(cartLines),get(fulfillment),get(couponCode),get(purchaseContext),get(draft).delivery_address]);
+  async function quoteFor(next:number){
+    if(busy)return;message='';if(!api){go(next);return;}
     if(!$fulfillment.option_id||!$fulfillment.slot){message='Vui lòng chọn dịch vụ và lịch nhận hàng.';return;}
-    busy=true;try{const q=await api.quote(get(cartLines),get(fulfillment),get(couponCode),get(purchaseContext));acceptedQuote.set(q);repricedAccepted=false;go(3);}catch(e){message=errText(e)}finally{busy=false}
+    busy=true;const key=quoteKey();
+    try{const q=await api.quote(get(cartLines),get(fulfillment),get(couponCode),get(purchaseContext));if(key!==quoteKey())throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');acceptedQuote.set(q);repricedAccepted=false;if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){message=errText(e)}finally{busy=false;}
   }
-  function buyerSubmit(e:SubmitEvent){e.preventDefault();if(!checkoutComplete($draft)){message='Vui lòng kiểm tra thông tin bắt buộc.';return;}if(api&&(!$fulfillment.option_id||!$fulfillment.slot)){message='Chọn dịch vụ và lịch nhận hàng trước khi tiếp tục.';return;}go(2);}
+  async function review(){if(api&&(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now())){acceptedQuote.set(null);await quoteFor(2);return;}go(3);}
+  async function buyerSubmit(e:SubmitEvent){e.preventDefault();if(!validBuyer){message='Vui lòng kiểm tra thông tin bắt buộc.';return;}await quoteFor(2);}
   async function submit(){
     if(busy)return;
-    if(!checkoutComplete($draft)||!$draft.accepted){message='Vui lòng kiểm tra đầy đủ thông tin và xác nhận trước khi đặt.';return;}
+    if(!validBuyer||!$draft.accepted){message='Vui lòng kiểm tra đầy đủ thông tin và xác nhận trước khi đặt.';return;}
     busy=true;message='';const submitted=get(cartLines).map(l=>({...l}));
     try {
       let order:ApiOrder;
@@ -75,7 +81,7 @@
           }
           if(Date.parse(a.expires_at)<=Date.now()){tenderAttempt.set(null);throw new Error('Phiên sandbox đã hết hạn. Hãy thử lại.');}
         }
-        order=await api.place(submitted,{customer_name:$draft.customer_name,phone:$draft.phone,delivery_address:$draft.delivery_address,note:[$draft.recipient.trim()?'Người nhận: '+$draft.recipient.trim():'',$draft.note].filter(Boolean).join('; ')},$acceptedQuote.id,$tender,$tenderAttempt?.id);consumeCart(submitted);}
+        order=await api.place(submitted,{customer_name:$draft.customer_name,phone:$draft.phone,delivery_address:isPickup?'':$draft.delivery_address,note:[!isPickup&&$draft.recipient.trim()?'Người nhận: '+$draft.recipient.trim():'',$draft.note].filter(Boolean).join('; ')},$acceptedQuote.id,$tender,$tenderAttempt?.id);consumeCart(submitted);}
       else {const p=demoPricing(get(cartSubtotal),get(couponCode));if(p.coupon_error)throw new Error(couponErrors[p.coupon_error]);order=toView(placeMockOrder('standard',0,p.coupon_discount_vnd,get(couponCode)));}
       lastReceipt.set(order);draft.set(startDraft());clearCheckout();navigate('/checkout/success/'+encodeURIComponent(order.id));
     }catch(e){message=errText(e)}finally{busy=false;}
@@ -100,8 +106,8 @@
     <header class="page-title">{#if $purchaseContext}<div class="eyebrow">Mua cho: {$purchaseContext.businessName||'Doanh nghiệp'}{#if $purchaseContext.quotationRef} · Từ báo giá: {$purchaseContext.quotationRef}{/if}</div>{/if}<h1>{titles[step]}</h1><p class="muted">{subtitles[step]}</p></header>
     {#if $cartLines.length}
     <aside class="summary" aria-label="Tóm tắt đơn hàng"><h2>Tóm tắt đơn hàng</h2><span class="muted">{$cartCount} sản phẩm</span>
-      <div class="summary-items">{#each $cartLines as l (l.key)}<div><span>{l.name} × {l.quantity}</span><strong>{money(lineTotal(l))}</strong></div>{/each}</div>
-      <dl class="rows"><div><dt>Tạm tính</dt><dd>{money(shownPricing?.regular_merchandise_vnd??$cartSubtotal)}</dd></div>{#if shownPricing && (shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)>0}<div><dt>Giảm giá</dt><dd>−{money(shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)}</dd></div>{/if}<div><dt>Giao/nhận hàng</dt><dd>{$acceptedQuote?money($acceptedQuote.snapshot.commercial.shipping_vnd-$acceptedQuote.snapshot.commercial.shipping_discount_vnd):api?'Tính sau khi chọn dịch vụ':'Miễn phí (demo)'}</dd></div>{#if $acceptedQuote?.snapshot?.assembly_vnd}<div><dt>Lắp đặt</dt><dd>{money($acceptedQuote.snapshot.assembly_vnd)}</dd></div>{/if}<div class="total"><dt>{api&&!$acceptedQuote?'Tạm tính':'Tổng cộng'}</dt><dd>{money(displayedTotal)}</dd></div></dl>
+      <div class="summary-items">{#each $cartLines as l (l.key)}<div><span>{l.name} × {l.quantity}</span><strong>{shownPricing||!api?money(lineTotal(l)):'Đang xác nhận…'}</strong></div>{/each}</div>
+      <dl class="rows"><div><dt>Tạm tính</dt><dd>{api&&!shownPricing?'Đang xác nhận…':money(shownPricing?.regular_merchandise_vnd??$cartSubtotal)}</dd></div>{#if shownPricing && (shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)>0}<div><dt>Giảm giá</dt><dd>−{money(shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)}</dd></div>{/if}<div><dt>Giao/nhận hàng</dt><dd>{$acceptedQuote?money($acceptedQuote.snapshot.commercial.shipping_vnd-$acceptedQuote.snapshot.commercial.shipping_discount_vnd):api?'Tính sau khi chọn dịch vụ':'Miễn phí (demo)'}</dd></div>{#if $acceptedQuote?.snapshot?.assembly_vnd}<div><dt>Lắp đặt</dt><dd>{money($acceptedQuote.snapshot.assembly_vnd)}</dd></div>{/if}<div class="total"><dt>{api&&!$acceptedQuote?'Tạm tính':'Tổng cộng'}</dt><dd>{api&&!shownPricing?'Đang xác nhận…':money(displayedTotal)}</dd></div></dl>
     </aside>
     {/if}
     <section class="checkout-main">
@@ -125,14 +131,15 @@
         <Input label="Họ tên" bind:value={$draft.customer_name} autocomplete="name" required maxlength={100}/>
         <Input label="Email (không bắt buộc)" type="email" bind:value={$draft.email} autocomplete="email" maxlength={254}/>
         <Input label="Số điện thoại" type="tel" bind:value={$draft.phone} autocomplete="tel" pattern={'[0-9 +]{7,24}'} required maxlength={24}/>
-        <h2>Giao hàng</h2>{#if api}<Delivery {api}/>{/if}
-        <Input label="Người nhận (nếu khác người mua)" bind:value={$draft.recipient} maxlength={100}/>
-        <Input label="Địa chỉ giao hàng" bind:value={$draft.delivery_address} autocomplete="street-address" required maxlength={300}/>
+        <h2>Giao/nhận hàng</h2>{#if api}<Delivery {api}/>{/if}
+        {#if !isPickup}<Input label="Người nhận (nếu khác người mua)" bind:value={$draft.recipient} maxlength={100}/>
+        <Input label="Địa chỉ giao hàng" bind:value={$draft.delivery_address} autocomplete="street-address" required maxlength={300}/>{/if}
         <label class="field">Ghi chú (không bắt buộc)<textarea bind:value={$draft.note} maxlength="300" rows="3"></textarea></label>
-        <Button type="submit">Tiếp tục thanh toán</Button>
+        <Button type="submit" disabled={busy}>{busy?'Đang xác nhận tổng tiền…':'Tiếp tục thanh toán'}</Button>
       </form>
-    {:else if !checkoutComplete($draft)}
+    {:else if !validBuyer}
       <div class="empty"><h2>Cần thông tin giao hàng</h2><p>Thông tin liên hệ không được lưu sau khi tải lại trang.</p><a class="call" href="#/checkout">Nhập thông tin giao hàng</a></div>
+    {:else if step===2&&api&&!$acceptedQuote}<div class="panel"><h2>Cần xác nhận tổng tiền</h2><p>Giỏ hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra báo giá trước khi xác nhận thanh toán.</p><Button disabled={busy} onclick={()=>quoteFor(2)}>Kiểm tra báo giá</Button><a href="#/checkout">Về thông tin giao nhận</a></div>
     {:else if step===2}
       <form class="stack" onsubmit={e=>{e.preventDefault();if($draft.accepted)review()}}>
         <h2>Phương thức thanh toán</h2>
@@ -145,13 +152,13 @@
       </form>
     {:else}
       <div class="stack"><div class="block-title"><h2>Người mua & giao hàng</h2><a href="#/checkout">Chỉnh sửa</a></div>
-        <div class="panel"><strong>{$draft.customer_name}</strong><p>{$draft.phone}</p><p>{$draft.delivery_address}</p>{#if $draft.recipient}<p>Người nhận: {$draft.recipient}</p>{/if}</div>
+        <div class="panel"><strong>{$draft.customer_name}</strong><p>{$draft.phone}</p>{#if isPickup}<p>Nhận tại: {$acceptedQuote?.snapshot.fulfillment.venue||$acceptedQuote?.snapshot.fulfillment.label||'Điểm nhận đã chọn'}</p>{#if $acceptedQuote?.snapshot.fulfillment.alternate_collector}<p>Người nhận thay: {$acceptedQuote.snapshot.fulfillment.alternate_collector}</p>{/if}{:else}<p>{$draft.delivery_address}</p>{#if $draft.recipient}<p>Người nhận: {$draft.recipient}</p>{/if}{/if}</div>
         <div class="block-title"><h2>Thanh toán</h2><a href="#/checkout/payment">Chỉnh sửa</a></div><p>{$tender==='sandbox'?'Thanh toán sandbox (không thu tiền)':'Thanh toán khi nhận hàng'}</p>
         {#if $tender==='sandbox'}<label class="field">Kết quả kiểm thử<select value={outcome} onchange={e=>{outcome=e.currentTarget.value as 'approve'|'decline';tenderAttempt.set(null)}}><option value="approve">Ủy quyền giả lập thành công</option><option value="decline">Thanh toán giả lập bị từ chối</option></select></label>{/if}
         {#if !$draft.accepted}<p class="error">Chưa xác nhận phương thức thanh toán. <a href="#/checkout/payment">Quay lại</a></p>{/if}
         {#if !api}<p class="muted">Chế độ demo: đơn chỉ được lưu trên trình duyệt, không gửi đến cửa hàng.</p>{/if}
-        {#if api && !$acceptedQuote}<p>Chưa có báo giá hợp lệ. Kiểm tra lại dịch vụ, hàng còn và tổng tiền trước khi đặt.</p><Button variant="secondary" disabled={busy} onclick={review}>Kiểm tra báo giá</Button>{/if}
-        {#if $acceptedQuote}<div class="panel"><h2>Giao/nhận hàng</h2><p>{$acceptedQuote.snapshot.fulfillment.label} · {$acceptedQuote.snapshot.fulfillment.slot}</p>{#if $acceptedQuote.snapshot.handoff?.revalidation_required}<label class="check"><input type="checkbox" bind:checked={repricedAccepted}/>Giá hiện tại khác báo giá gốc. Tôi đã kiểm tra và chấp nhận tổng hiện tại.</label>{/if}</div>{/if}
+        {#if api && !$acceptedQuote}<p>Chưa có báo giá hợp lệ. Kiểm tra lại dịch vụ, hàng còn và tổng tiền trước khi đặt.</p><Button variant="secondary" disabled={busy} onclick={()=>quoteFor(2)}>Kiểm tra báo giá</Button>{/if}
+        {#if $acceptedQuote}<div class="panel"><h2>Giao/nhận hàng</h2><p>{$acceptedQuote.snapshot.fulfillment.label} · {$acceptedQuote.snapshot.fulfillment.slot}</p>{#if $acceptedQuote.snapshot.assembly_lines?.length}<h3>Lắp đặt theo sản phẩm</h3><ul>{#each $acceptedQuote.snapshot.assembly_lines as l}<li>{l.name} · {l.variant_label} × {l.quantity} · {money(l.total_vnd)}</li>{/each}</ul>{/if}{#if $acceptedQuote.snapshot.handoff?.revalidation_required}<label class="check"><input type="checkbox" bind:checked={repricedAccepted}/>Giá hiện tại khác báo giá gốc. Tôi đã kiểm tra và chấp nhận tổng hiện tại.</label>{/if}</div>{/if}
         <Button disabled={busy||!$draft.accepted||(Boolean(api)&&!$acceptedQuote)||($acceptedQuote?.snapshot.handoff?.revalidation_required&&!repricedAccepted)} onclick={submit}>{busy?'Đang đặt hàng…':'Xác nhận đặt hàng'}</Button>
       </div>
     {/if}
