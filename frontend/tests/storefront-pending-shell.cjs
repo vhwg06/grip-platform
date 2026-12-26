@@ -7,7 +7,7 @@ function gate(){let release,seen;return {hold:new Promise(r=>release=r),entered:
 const lines=(p)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)||'{"cart":[]}').cart,key);
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
 try{
- for(const width of [390,1440])for(const target of ['content','account']){
+ for(const width of [390,1440])for(const target of ['content','account','catalog']){
   const p=await browser.newPage({viewport:{width,height:900}}),first=gate(),second=gate(),errors=[],responses=[];
   p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.url().includes('/catalog/products/moc/resolve'))responses.push(r.status())});
   const global=p.getByRole('complementary',{name:'Yêu cầu thêm sản phẩm chưa hoàn tất'});
@@ -20,8 +20,11 @@ try{
    await p.getByRole('button',{name:'Thêm vào giỏ',exact:true}).click();await first.entered;
    await p.getByRole('button',{name:'Đang thêm…',exact:true}).waitFor();
    assert.equal(await global.count(),0,'PDP owns its local pending notice while mounted');
-   if(width===390)await p.getByRole('button',{name:'Mở menu',exact:true}).click();
-   await p.locator(width===390?'#grip-menu':'header').getByRole('link',{name:target==='content'?'Về GRIP':'Tài khoản',exact:true}).click();
+   if(target==='catalog')await p.locator('header a.brand').click();
+   else{
+    if(width===390)await p.getByRole('button',{name:'Mở menu',exact:true}).click();
+    await p.locator(width===390?'#grip-menu':'header').getByRole('link',{name:target==='content'?'Về GRIP':'Tài khoản',exact:true}).click();
+   }
    await p.waitForURL(u=>u.hash.startsWith('#/'+target));await global.waitFor();
    const status=global.getByRole('status');await status.waitFor();const pendingNode=await status.elementHandle();assert.match(await status.innerText(),/Đang thêm vào giỏ/);assert.match(await status.innerText(),/Gỗ tối.*Số lượng 2/s);
    assert.equal((await lines(p)).length,0);
@@ -44,7 +47,7 @@ try{
    assert.equal(await global.count(),0,'Cart owns its own feedback surface');assert.equal(await completed.count(),0,'No duplicate detached success in Cart');const final=await lines(p);assert.equal(final.length,1);assert.equal(final[0].quantity,2);assert.equal(final[0].variantId,'dark');assert.equal(responses.filter(s=>s===200).length,1);assert.deepEqual(errors,[]);
    await p.locator('header a.brand').click();await p.getByRole('heading',{name:'Ghế băng',level:1}).waitFor();
    assert.equal(await completed.count(),0,'A previously announced completion must not reappear after Cart');
-   console.log('PASS SF-04 shell',width,target,target==='content'?'detached success':'detached network failure → retry','dark ×2, one explicit live-region success, no stale notice');
+   console.log('PASS SF-04 shell',width,target,target==='account'?'detached network failure → retry':'detached success','dark ×2, one explicit live-region success, no stale notice');
   }finally{first.release();second.release();await p.close()}
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
