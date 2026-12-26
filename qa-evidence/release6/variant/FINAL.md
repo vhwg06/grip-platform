@@ -1,0 +1,19 @@
+# Independent Variant QA, release6 frozen restored build
+
+Candidate acf89a0fc854db565cd49e562d9ab06cfadf5f53, tree 090a323201c83088f71a58be7a1baf2303d89b83. Runtime rebuilt after computer reset from verified tracked candidate per coordinator. Actual fresh disposable product UI Chromium + authenticated ordinary HTTP; canonical original BDD vhwg06/grip-store@924e743 test/modules/catalog/variant/behavior.feature and SRS catalog/srs_001_product.md. No implementation source, developer tests, database/cache or launcher source read. Only synthetic fixture records.
+
+| Scenario | Final | Evidence |
+|---|---|---|
+| VARIANT-002 | PASS | Missing Size and unexpected undeclared dimension both exact per-item failed status/code; zero variants persisted. suite1. |
+| VARIANT-003 | PASS | XL outside allowed and L after disabling return exact INVALID_DIMENSION_VALUE / ATTRIBUTE_OPTION_INACTIVE; zero persists. suite1. |
+| VARIANT-005 | PARTIAL | Existing black handle and padded mixed-case equivalent resolve to same canonical/one variant; real generation command intentionally idempotent (200 existing). Distinct create operation returning DUPLICATE_VARIANT_COMBINATION not established. |
+| VARIANT-006 | PARTIAL | 200 mm and 20 cm same canonical n:200000000 and same variant. Exact distinct-create error, display-order independence and authoritative client canonical not established. |
+| VARIANT-007 | PASS | 300 mm Size unchanged selection/identity; separate 1200 mm technical value write+GET scaled 1200000000; assigning technical value to Size dimension denied 422 INVALID_VARIANT_TECHNICAL_VALUE. |
+| VARIANT-008 | BLOCKED / documented operation gap | Gherkin explicitly assigns padded raw ABC-001 and requires lowercase abc-001, global uniqueness with SKU_ALREADY_EXISTS. SRS §Operator requires configuring SKU. Observed normal variant edit offers price, stock, active, default only; supported PUT typed-variants/:id rejects sku as unknown field, no edit route established. No claim of uniqueness violation. Dev owner to establish supported operator SKU assignment route, then QA retry. |
+| VARIANT-011 | PASS | Set fixed Pack before generating Color-only Variant: pack inherited, combination excludes Pack. Pack-dimension variant uses active permitted Pack, stable reference UUID identity across renaming. Wrong-kind and inactive selection rejected. suite2. |
+| VARIANT-012 | PASS | Actual browser media UI produced supported gallery write contract; independently assign same two ProductImages to two variants with reverse order and different primary. GETs preserve respective order; dual-primary and foreign-product image both exact 422 INVALID_VARIANT_MEDIA_ASSIGNMENT, both saved sets unchanged. suite3. |
+| VARIANT-013 | PARTIAL | Exact given in suite2 fixed Pack before generation, two active positive price variants, explicit default. Non-default inactivation 200 retains SKU/price/Pack/selection and public detail now excludes its ID and option. Explicit history, public resolution endpoint and reserve inactive SKU still unverified; 008 route blocker. |
+
+Earlier suite1 generated variants *before* assigning fixed Pack; product accepted assignment, public fixed_values shows Pack but existing variants displayed blank pack. In suite2 setting fixed Pack first produced correct pack. This is ordering-dependent observation, outside exact VARIANT-011 Given; potential SRS interpretation/propagation question, not claimed exact scenario failure.
+
+Final: **5 PASS, 3 PARTIAL, 1 BLOCKED**. No full SRS or Figma acceptance claim. Reproduce with frozen R6 harness, unique disposable fixture runtime; suite1/2/3 scripts and JSON verdicts correspond to separate actual runs. Intermediate raw statuses for 011, 012 superseded by targeted evidence; no false PASS for omitted assertions. No credentials, auth headers or customer data archived.
