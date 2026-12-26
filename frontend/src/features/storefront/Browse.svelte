@@ -22,6 +22,7 @@
   let result=$derived(isLive?remote:selectProducts(all,filters));let visible=$derived(isLive?result:result.slice(0,limit));let count=$derived(isLive?total:result.length);
   let editorial=$state<PublicItem[]>([]);let editorialError=$state(false);$effect(()=>{const q=query;editorial=[];editorialError=false;if(page!=='search'||!q.trim())return;const ctl=new AbortController();contentApi.public(ctl.signal).then(items=>{if(!ctl.signal.aborted)editorial=findPublic(items,q,'','')}).catch(()=>{if(!ctl.signal.aborted)editorialError=true});return()=>ctl.abort()});
   let title=$derived(page==='search'?'Tìm kiếm':page==='collections'?'Bộ sưu tập':category==='all'?'Tất cả sản phẩm':categoryLabel(category));
+  let categoryHelper=$derived(category==='bench'?'Ghế băng có thể chọn theo hoàn thiện, kích thước và quy cách.':category==='sofa'?'Chọn ghế sofa phù hợp không gian sống và nhu cầu thư giãn.':category==='all'?'Sản phẩm có thể chọn theo hoàn thiện, kích thước và quy cách.':'Khám phá '+categoryLabel(category)+' theo hoàn thiện, kích thước và quy cách.');
   let actualCategories=$state<{key:string;label:string}[]>([]);$effect(()=>{if(!isLive)return;const ctl=new AbortController();categoryOptions(ctl.signal).then(r=>{if(!ctl.signal.aborted)actualCategories=r}).catch(()=>{});return()=>ctl.abort()});
   function reset(){category=initialCategory||(page==='search'?'all':'bench');material='';maxPrice=null;sort='relevant';query='';limit=6}
   async function showResults(){await tick();resultsEl?.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -30,13 +31,13 @@
   $effect(()=>{const first=remote[0]?.slug;liveSuggestions=[];if(!isLive||!first||category!=='bench'||material||query||maxPrice)return;const ctl=new AbortController();curatedSuggestions(first,ctl.signal).then(s=>{if(!ctl.signal.aborted)liveSuggestions=s}).catch(()=>{});return()=>ctl.abort()});
   let recommendations=$derived(isLive?liveSuggestions:all.filter(p=>p.id==='noma'||p.id==='cella'));
 </script>
-<main class="browse">
+<div class="browse">
   <nav class="crumb" aria-label="Đường dẫn"><a href="#/catalog">Khám phá</a> / {title}</nav>
   <h1>{title}</h1>
   {#if page==='search'}
     <form class="search" onsubmit={(e)=>{e.preventDefault();window.location.hash='/search?q='+encodeURIComponent(query)}}><input type="search" placeholder="Tìm tên sản phẩm, chất liệu…" aria-label="Từ khóa" bind:value={query}/><button>Tìm kiếm</button></form>
   {:else}
-    <p class="helper">Sản phẩm có thể chọn theo hoàn thiện, kích thước và quy cách.</p>
+    <p class="helper">{categoryHelper}</p>
     <div class="category-rail" aria-label="Danh mục sản phẩm">
       {#each [{key:'bench',name:'Ghế băng',image:ASSETS.bench},{key:'sofa',name:'Ghế sofa',image:ASSETS.sofa},...actualCategories.filter(c=>c.key!=='bench'&&c.key!=='sofa').map(c=>({key:c.key,name:c.label,image:''}))] as c}
         <button class={{active:category===c.key}} aria-pressed={category===c.key} onclick={()=>{category=c.key as Category;limit=6}}>{#if c.image}<img src={c.image} alt=""/>{:else}<span class="category-placeholder">{c.name}</span>{/if}<span>{c.name}</span></button>
@@ -56,7 +57,7 @@
   </div>
   {#if page==='search'&&(editorial.length||editorialError)}<section class="editorial"><h2>Ý tưởng và cẩm nang</h2>{#if editorialError}<p>Chưa tải được nội dung.</p>{:else}{#each editorial as doc (doc.id)}<a href={'#/content/'+encodeURIComponent(doc.slug)}><strong>{doc.title}</strong><span>{doc.summary}</span></a>{/each}{/if}</section>{/if}
   {#if !query && !material && !maxPrice && category==='bench'}<Recommendations items={recommendations}/>{/if}
-</main>
+</div>
 <dialog class="filter-modal" bind:this={filterDialog} aria-label="Lọc sản phẩm"><button class="close" onclick={()=>filterDialog.close()} aria-label="Đóng bộ lọc">Đóng</button><Filters bind:category bind:material bind:maxPrice categories={actualCategories} {reset}/><button class="apply" onclick={()=>{filterDialog.close();showResults()}}>Xem {count} sản phẩm</button></dialog>
 <style>
 .editorial{padding:24px 0;border-top:1px solid var(--line);margin-top:32px}.editorial h2{font-size:20px;margin-bottom:20px}.editorial a{display:block;margin:16px 0;color:var(--ink);text-decoration:none}.editorial span{display:block;color:var(--muted);font-size:13px;margin-top:4px}.browse{color:var(--ink,#24211d);background:var(--surface,#fffdf9);padding:32px 24px 56px;max-width:1440px;margin:auto;min-height:70vh;box-sizing:border-box}
