@@ -1,0 +1,1787 @@
+{
+  "release": "c77dfa8019f375379ccb747024e72a135740a651",
+  "cases": [
+    {
+      "case": "SC-GREEN-MASTER-001",
+      "status": "PASS",
+      "expected": "ordered classification-only Category hierarchy",
+      "actual": "[{'id': '91e78e33-725b-48c9-936f-06bab24cccd7', 'kind': 'category', 'code': 'r8-master-parent', 'name': 'QA parent category', 'description': '', 'position': 11, 'active': True, 'parent_id': None, 'value_kind': None, 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': False, 'revision': 1}, {'id': '8560ab48-331c-41c0-b935-9577df80688a', 'kind': 'category', 'code': 'r8-master-child', 'name': 'QA child category', 'description': '', 'position': 12, 'active': True, 'parent_id': '91e78e33-725b-48c9-936f-06bab24cccd7', 'value_kind': None, 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': False, 'revision': 1}]"
+    },
+    {
+      "case": "SC-GREEN-MASTER-003",
+      "status": "PASS",
+      "expected": "reference cannot be hard-deleted; still readable",
+      "actual": "[(409, {'error': 'REFERENCE_DELETE_NOT_SUPPORTED'}), True]"
+    },
+    {
+      "case": "SC-GREEN-MASTER-004",
+      "status": "PASS",
+      "expected": "all typed definitions, canonical length, boolean nulls, stable child enum ID, valid master target",
+      "actual": "[{'id': 'df4f0817-c491-4b77-8bbd-a9273028eb46', 'kind': 'definition', 'code': 'r8-master-text', 'name': 'QA master text', 'description': '', 'position': 0, 'active': True, 'parent_id': None, 'value_kind': 'text', 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': False, 'revision': 1}, {'id': 'dd862ad4-a9e0-43a8-9f5a-9497822a47f3', 'kind': 'definition', 'code': 'r8-master-number', 'name': 'QA master number', 'description': '', 'position': 0, 'active': True, 'parent_id': None, 'value_kind': 'number', 'unit': 'mm', 'unit_family': 'length', 'target_kind': None, 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': False, 'revision': 1}, {'id': 'ec214619-0686-408f-b310-4abd5b60f5d1', 'kind': 'definition', 'code': 'r8-master-boolean', 'name': 'QA master boolean', 'description': '', 'position': 0, 'active': True, 'parent_id': None, 'value_kind': 'boolean', 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': False, 'revision': 1}, {'id': '3510bb9a-3144-4ef0-923d-8b94792de8d6', 'kind': 'definition', 'code': 'r8-master-enum', 'name': 'QA master enum', 'description': '', 'position': 0, 'active': True, 'parent_id': None, 'value_kind': 'enum', 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': False, 'revision': 1}, {'id': 'c0ac117f-fe5b-48e0-a7ec-7ac4ba88ec23', 'kind': 'definition', 'code': 'r8-master-master_reference', 'name': 'QA master master_reference', 'description': '', 'position': 0, 'active': True, 'parent_id': None, 'value_kind': 'master_reference', 'unit': None, 'unit_family': None, 'target_kind': 'material', 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': False, 'revision': 1}, {'id': 'aeda21a1-8db8-489b-9ed9-8ca34eeec32d', 'kind': 'option', 'code': 'r8-m-opt', 'name': 'QA stable option', 'description': '', 'position': 0, 'active': True, 'parent_id': '3510bb9a-3144-4ef0-923d-8b94792de8d6', 'value_kind': None, 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': False, 'revision': 1}]"
+    },
+    {
+      "case": "SC-GREEN-MASTER-002",
+      "status": "PASS",
+      "expected": "historical active product remains public; new inactive/nonexistent classification exact errors",
+      "actual": "[(200, {'id': '330d7f97-0359-401d-b481-4f278f74fe9c', 'kind': 'category', 'code': 'r8-active-cat', 'name': 'QA live category', 'description': '', 'position': 0, 'active': False, 'parent_id': None, 'value_kind': None, 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': True, 'revision': 2}), (422, {'error': 'CATEGORY_INACTIVE'}), (422, {'error': 'CATEGORY_NOT_FOUND'}), True]"
+    },
+    {
+      "case": "SC-GREEN-MODEL-003",
+      "status": "PASS",
+      "expected": "both scope conflicts denied, existing value retained",
+      "actual": "((422, {'error': 'ATTRIBUTE_SCOPE_CONFLICT'}), (422, {'error': 'ATTRIBUTE_SCOPE_CONFLICT'}), 'háp\\nThông tin cơ bản\\nTên sản phẩm\\nDanh mục\\nChọn danh mục\\nGhế băng\\nQA parent category\\nQA child category\\nĐường dẫn\\nMô tả\\nNhãn trưng bày\\n\\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\\n\\nNhãn\\nKhông có nhãn\\nMới\\nNổi bật\\nBán chạy\\nLưu nhãn\\nNhóm và tổ hợp phiên bản\\n\\nSản phẩm có thể dùng một phiên bản tiêu chuẩn.\\n\\nThêm nhóm\\nXem trước tổ hợp\\nĐịnh nghĩa kỹ thuật\\n\\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\\n\\nMaterial\\nQA master boolean\\nQA master enum\\nQA master master_reference\\nQA master number\\nQA master text\\nQA size category Lưu thuộc tính kỹ thuật\\nPhiên bản đã lưu\\n\\nChưa có phiên bản.\\n\\nẢnh chính\\nĐường dẫn ảnh nội bộ\\nThư viện ảnh sản phẩm\\n\\nChưa có thư viện ảnh riêng.\\n\\nThêm ảnh\\nLưu thư viện ảnh\\nThuộc tính cố định\\n\\nMaterial: QA Material\\n\\nĐịnh nghĩa thuộc tính\\nChọn thuộc tính\\nMaterial\\nQA master boolean\\nQA master enum\\nQA master master_reference\\nQA master number\\nQA master text\\nQA size category\\nLưu thuộc tính\\nQuản lý danh mục\\nĐăng bán\\n\\nBản nháp\\n\\nLưu thay đổi\\nXem trước\\nĐiều kiện đăng bán\\nChưa sẵn sàng đăng bán\\n\\n5/8 điều kiện đạt · 3 mục cần xử lý\\n\\nCác mục cần hoàn thiện\\nẢnh chính\\n\\nThêm ảnh chính của sản phẩm.\\n\\nMISSING_PRIMARY_MEDIA\\nĐi đến mục cần sửa\\nPhiên bản sẵn sàng bán\\n\\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\\n\\nNO_SALE_READY_VARIANT\\nĐi đến mục cần sửa\\nPhiên bản mặc định\\n\\nChọn phiên bản mặc định đang sẵn sàng bán.\\n\\nDEFAULT_VARIANT_REQUIRED\\nĐi đến mục cần sửa\\n\\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\\n\\nKiểm tra lại\\nVòng đời\\n\\nĐăng bán chỉ khi đủ điều kiện.\\n\\nĐăng bán')"
+    },
+    {
+      "case": "SC-GREEN-MASTER-008",
+      "status": "PARTIAL",
+      "expected": "three kinds, inactive/new rejection, wrong kind/missing, unique (kind,name), immutable kind, historical product and variant references, Pack/swatches and no inventory state",
+      "actual": "[(200, {'id': '74abfb83-c78e-45bf-b8dd-d624bcd4ea12', 'kind': 'material', 'code': 'qa-mat', 'name': 'QA Material', 'description': '', 'position': 0, 'active': False, 'parent_id': None, 'value_kind': None, 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': True, 'revision': 2}), (422, {'error': 'MASTER_INACTIVE'}), (422, {'error': 'MASTER_KIND_MISMATCH'}), (422, {'error': 'MASTER_NOT_FOUND'}), (409, {'error': 'Bản ghi đã tồn tại.'}), (409, {'error': 'REFERENCE_KIND_IMMUTABLE'}), 'ính kỹ thuật\\nPhiên bản đã lưu\\n\\nChưa có phiên bản.\\n\\nẢnh chính\\nĐường dẫn ảnh nội bộ\\nThư viện ảnh sản phẩm\\n\\nChưa có thư viện ảnh riêng.\\n\\nThêm ảnh\\nLưu thư viện ảnh\\nThuộc tính cố định\\n\\nMaterial: QA Material\\n\\nĐịnh nghĩa thuộc tính\\nChọn thuộc tính\\nMaterial\\nQA master boolean\\nQA master enum\\nQA master master_reference\\nQA master number\\nQA master text\\nQA size category\\nLưu thuộc tính\\nQuản lý danh mục\\nĐăng bán\\n\\nBản nháp\\n\\nLưu thay đổi\\nXem trước\\nĐiều kiện đăng bán\\nChưa sẵn sàng đăng bán\\n\\n5/8 điều kiện đạt · 3 mục cần xử lý\\n\\nCác mục cần hoàn thiện\\nẢnh chính\\n\\nThêm ảnh chính của sản phẩm.\\n\\nMISSING_PRIMARY_MEDIA\\nĐi đến mục cần sửa\\nPhiên bản sẵn sàng bán\\n\\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\\n\\nNO_SALE_READY_VARIANT\\nĐi đến mục cần sửa\\nPhiên bản mặc định\\n\\nChọn phiên bản mặc định đang sẵn sàng bán.\\n\\nDEFAULT_VARIANT_REQUIRED\\nĐi đến mục cần sửa\\n\\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\\n\\nKiểm tra lại\\nVòng đời\\n\\nĐăng bán chỉ khi đủ điều kiện.\\n\\nĐăng bán']"
+    },
+    {
+      "case": "SC-GREEN-MASTER-007",
+      "status": "PASS",
+      "expected": "display metadata accepted, semantic immutable; missing/inactive assigned denied; historical value visible",
+      "actual": "[(200, {'id': '9fc3349b-9bd8-4222-9bfd-b2e4c682167c', 'kind': 'definition', 'code': 'qa-mat-def', 'name': 'Material renamed', 'description': '', 'position': 2, 'active': True, 'parent_id': None, 'value_kind': 'master_reference', 'unit': None, 'unit_family': None, 'target_kind': 'material', 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': True, 'revision': 2}), (409, {'error': 'ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE'}), (422, {'error': 'ATTRIBUTE_DEFINITION_NOT_FOUND'}), (200, {'id': '9fc3349b-9bd8-4222-9bfd-b2e4c682167c', 'kind': 'definition', 'code': 'qa-mat-def', 'name': 'Material renamed', 'description': '', 'position': 2, 'active': False, 'parent_id': None, 'value_kind': 'master_reference', 'unit': None, 'unit_family': None, 'target_kind': 'material', 'swatch': None, 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': True, 'revision': 3}), (422, {'error': 'ATTRIBUTE_DEFINITION_INACTIVE'}), ' không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\\n\\nQA master boolean\\nQA master enum\\nQA master master_reference\\nQA master number\\nQA master text\\nQA size category Lưu thuộc tính kỹ thuật\\nPhiên bản đã lưu\\n\\nChưa có phiên bản.\\n\\nẢnh chính\\nĐường dẫn ảnh nội bộ\\nThư viện ảnh sản phẩm\\n\\nChưa có thư viện ảnh riêng.\\n\\nThêm ảnh\\nLưu thư viện ảnh\\nThuộc tính cố định\\n\\nMaterial renamed: QA Material · ngừng dùng\\n\\nĐịnh nghĩa thuộc tính\\nChọn thuộc tính\\nQA master boolean\\nQA master enum\\nQA master master_reference\\nQA master number\\nQA master text\\nQA size category\\nLưu thuộc tính\\nQuản lý danh mục\\nĐăng bán\\n\\nBản nháp\\n\\nLưu thay đổi\\nXem trước\\nĐiều kiện đăng bán\\nChưa sẵn sàng đăng bán\\n\\n5/8 điều kiện đạt · 3 mục cần xử lý\\n\\nCác mục cần hoàn thiện\\nẢnh chính\\n\\nThêm ảnh chính của sản phẩm.\\n\\nMISSING_PRIMARY_MEDIA\\nĐi đến mục cần sửa\\nPhiên bản sẵn sàng bán\\n\\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\\n\\nNO_SALE_READY_VARIANT\\nĐi đến mục cần sửa\\nPhiên bản mặc định\\n\\nChọn phiên bản mặc định đang sẵn sàng bán.\\n\\nDEFAULT_VARIANT_REQUIRED\\nĐi đến mục cần sửa\\n\\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\\n\\nKiểm tra lại\\nVòng đời\\n\\nĐăng bán chỉ khi đủ điều kiện.\\n\\nĐăng bán']"
+    },
+    {
+      "case": "SC-GREEN-MASTER-005",
+      "status": "PASS",
+      "expected": "stable code, duplicate refusal, independent display changes, used code immutable",
+      "actual": "[(200, {'id': '9f634b73-5409-4292-bfa6-7ade3151052a', 'kind': 'option', 'code': 'qa-used-option', 'name': 'QA Option changed', 'description': '', 'position': 2, 'active': True, 'parent_id': '09819e69-2078-4d80-bf99-799f29d06c7b', 'value_kind': None, 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': '/assets/storefront/d17bb3947f042c85.webp', 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': True, 'revision': 2}), (409, {'error': 'Bản ghi đã tồn tại.'}), (409, {'error': 'ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE'})]"
+    },
+    {
+      "case": "SC-GREEN-MASTER-006",
+      "status": "PASS",
+      "expected": "inactive/missing options new assignment semantic error, existing value remains, no hard delete",
+      "actual": "[(200, {'id': '9f634b73-5409-4292-bfa6-7ade3151052a', 'kind': 'option', 'code': 'qa-used-option', 'name': 'QA Option changed', 'description': '', 'position': 2, 'active': False, 'parent_id': '09819e69-2078-4d80-bf99-799f29d06c7b', 'value_kind': None, 'unit': None, 'unit_family': None, 'target_kind': None, 'swatch': '/assets/storefront/d17bb3947f042c85.webp', 'selling_unit': None, 'quantity': None, 'base_unit': None, 'ever_used': True, 'revision': 3}), (422, {'error': 'ATTRIBUTE_OPTION_INACTIVE'}), (422, {'error': 'ATTRIBUTE_OPTION_NOT_FOUND'}), (409, {'error': 'ATTRIBUTE_OPTION_IN_USE'}), 'hãn\\nMới\\nNổi bật\\nBán chạy\\nLưu nhãn\\nNhóm và tổ hợp phiên bản\\n\\nMô hình chưa cấu hình tổ hợp có kiểu dữ liệu.\\n\\nBắt đầu cấu hình phiên bản\\nPhiên bản\\n\\n0 phiên bản\\n\\nThêm phiên bản\\n\\nChưa có phiên bản. Thêm phiên bản để thiết lập giá bán.\\n\\nẢnh chính\\nĐường dẫn ảnh nội bộ\\nThư viện ảnh sản phẩm\\n\\nChưa có thư viện ảnh riêng.\\n\\nThêm ảnh\\nLưu thư viện ảnh\\nThuộc tính cố định\\n\\nQA Used Enum: QA Option changed\\n\\nĐịnh nghĩa thuộc tính\\nChọn thuộc tính\\nQA Used Enum\\nQA master boolean\\nQA master enum\\nQA master master_reference\\nQA master number\\nQA master text\\nQA size category\\nLưu thuộc tính\\nQuản lý danh mục\\nThông tin từ dịch vụ thương mại\\n\\nGiá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\\n\\nGiá cơ sở (₫)\\nTồn kho tổng\\nĐăng bán\\n\\nBản nháp\\n\\nPhiên bản mặc định\\nChưa chọn\\n\\nLưu thay đổi để kiểm tra điều kiện đăng bán.\\n\\nLưu thay đổi\\nXem trước\\nĐiều kiện đăng bán\\nChưa sẵn sàng đăng bán\\n\\n5/8 điều kiện đạt · 3 mục cần xử lý\\n\\nCác mục cần hoàn thiện\\nẢnh chính\\n\\nThêm ảnh chính của sản phẩm.\\n\\nMISSING_PRIMARY_MEDIA\\nĐi đến mục cần sửa\\nPhiên bản sẵn sàng bán\\n\\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\\n\\nNO_SALE_READY_VARIANT\\nĐi đến mục cần sửa\\nPhiên bản mặc định\\n\\nChọn phiên bản mặc định đang sẵn sàng bán.\\n\\nDEFAULT_VARIANT_REQUIRED\\nĐi đến mục cần sửa\\n\\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\\n\\nKiểm tra lại\\nVòng đời\\n\\nĐăng bán chỉ khi đủ điều kiện.\\n\\nĐăng bán']"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "category",
+        "code": "r8-master-parent",
+        "name": "QA parent category",
+        "description": "",
+        "position": 11,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "91e78e33-725b-48c9-936f-06bab24cccd7",
+        "kind": "category",
+        "code": "r8-master-parent",
+        "name": "QA parent category",
+        "description": "",
+        "position": 11,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "category",
+        "code": "r8-master-child",
+        "name": "QA child category",
+        "description": "",
+        "position": 12,
+        "active": true,
+        "parent_id": "91e78e33-725b-48c9-936f-06bab24cccd7",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "8560ab48-331c-41c0-b935-9577df80688a",
+        "kind": "category",
+        "code": "r8-master-child",
+        "name": "QA child category",
+        "description": "",
+        "position": 12,
+        "active": true,
+        "parent_id": "91e78e33-725b-48c9-936f-06bab24cccd7",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/references/8560ab48-331c-41c0-b935-9577df80688a",
+      "status": 409,
+      "payload": null,
+      "response": {
+        "error": "REFERENCE_DELETE_NOT_SUPPORTED"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-master-text",
+        "name": "QA master text",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "text",
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "df4f0817-c491-4b77-8bbd-a9273028eb46",
+        "kind": "definition",
+        "code": "r8-master-text",
+        "name": "QA master text",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "text",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-master-number",
+        "name": "QA master number",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0,
+        "unit_family": "length"
+      },
+      "response": {
+        "id": "dd862ad4-a9e0-43a8-9f5a-9497822a47f3",
+        "kind": "definition",
+        "code": "r8-master-number",
+        "name": "QA master number",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "unit_family": "length",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-master-boolean",
+        "name": "QA master boolean",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "boolean",
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "ec214619-0686-408f-b310-4abd5b60f5d1",
+        "kind": "definition",
+        "code": "r8-master-boolean",
+        "name": "QA master boolean",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "boolean",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-master-enum",
+        "name": "QA master enum",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "3510bb9a-3144-4ef0-923d-8b94792de8d6",
+        "kind": "definition",
+        "code": "r8-master-enum",
+        "name": "QA master enum",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-master-master_reference",
+        "name": "QA master master_reference",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "target_kind": "material",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "c0ac117f-fe5b-48e0-a7ec-7ac4ba88ec23",
+        "kind": "definition",
+        "code": "r8-master-master_reference",
+        "name": "QA master master_reference",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "material",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "r8-m-opt",
+        "name": "QA stable option",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "3510bb9a-3144-4ef0-923d-8b94792de8d6",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "aeda21a1-8db8-489b-9ed9-8ca34eeec32d",
+        "kind": "option",
+        "code": "r8-m-opt",
+        "name": "QA stable option",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "3510bb9a-3144-4ef0-923d-8b94792de8d6",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "category",
+        "code": "r8-active-cat",
+        "name": "QA live category",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "330d7f97-0359-401d-b481-4f278f74fe9c",
+        "kind": "category",
+        "code": "r8-active-cat",
+        "name": "QA live category",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r8-category-size",
+        "name": "QA size category",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "d3a5e57f-2698-4a25-aa55-e25f274d7232",
+        "kind": "definition",
+        "code": "r8-category-size",
+        "name": "QA size category",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "r8-cat-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "d3a5e57f-2698-4a25-aa55-e25f274d7232",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "fea38b63-27dd-446d-9574-ce3497c08e9c",
+        "kind": "option",
+        "code": "r8-cat-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "d3a5e57f-2698-4a25-aa55-e25f274d7232",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r8-cat",
+        "name": "QA qa-r8-cat",
+        "slug": "qa-r8-cat",
+        "description": "",
+        "category": "QA live category",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r8-cat",
+        "slug": "qa-r8-cat",
+        "name": "QA qa-r8-cat",
+        "category": "QA live category",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-cat/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "d3a5e57f-2698-4a25-aa55-e25f274d7232",
+            "role": "size",
+            "values": [
+              "fea38b63-27dd-446d-9574-ce3497c08e9c"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "r8-category-size",
+            "definition_id": "d3a5e57f-2698-4a25-aa55-e25f274d7232",
+            "kind": "enum",
+            "label": "QA size category",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:r8-cat-m",
+                "label": "QA M",
+                "value": "fea38b63-27dd-446d-9574-ce3497c08e9c"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r8-cat/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "r8-category-size=e:r8-cat-m",
+            "selection": {
+              "d3a5e57f-2698-4a25-aa55-e25f274d7232": "fea38b63-27dd-446d-9574-ce3497c08e9c"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r8-cat/combinations/generate",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "selected": [
+          {
+            "d3a5e57f-2698-4a25-aa55-e25f274d7232": "fea38b63-27dd-446d-9574-ce3497c08e9c"
+          }
+        ]
+      },
+      "response": {
+        "results": [
+          {
+            "index": 0,
+            "status": "created",
+            "variant_id": "c1535e6b95b7439a81e03b32d85edd92"
+          }
+        ],
+        "revision": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-cat/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "f4241044-6696-4ee7-b579-47fa78358c35",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA photo",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "f4241044-6696-4ee7-b579-47fa78358c35",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 2,
+        "revision": 1,
+        "schema_revision": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r8-cat/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "r8-category-size=e:r8-cat-m",
+            "selection": {
+              "d3a5e57f-2698-4a25-aa55-e25f274d7232": "fea38b63-27dd-446d-9574-ce3497c08e9c"
+            },
+            "status": "existing",
+            "variant_id": "c1535e6b95b7439a81e03b32d85edd92"
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-cat/typed-variants/c1535e6b95b7439a81e03b32d85edd92",
+      "status": 200,
+      "payload": {
+        "revision": 3,
+        "price_vnd": 125000,
+        "stock": 3,
+        "active": true,
+        "default_variant_id": "c1535e6b95b7439a81e03b32d85edd92"
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 125000,
+        "revision": 4,
+        "stock": 3,
+        "variant_id": "c1535e6b95b7439a81e03b32d85edd92"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r8-cat",
+      "status": 200,
+      "payload": {
+        "id": "qa-r8-cat",
+        "name": "QA qa-r8-cat",
+        "slug": "qa-r8-cat",
+        "description": "",
+        "category": "QA live category",
+        "status": "published",
+        "price_vnd": 125000,
+        "stock": 3,
+        "revision": 5,
+        "default_variant_id": "c1535e6b95b7439a81e03b32d85edd92",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "revision": 6,
+        "default_variant_id": "c1535e6b95b7439a81e03b32d85edd92",
+        "id": "qa-r8-cat",
+        "slug": "qa-r8-cat",
+        "name": "QA qa-r8-cat",
+        "category": "QA live category",
+        "description": "",
+        "price_vnd": 125000,
+        "stock": 3,
+        "status": "published",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "c1535e6b95b7439a81e03b32d85edd92",
+            "label": "QA M",
+            "stock": 3,
+            "sku": "gr-c1535e6b95b7439a81e03b32d85edd92",
+            "finish": "",
+            "size": "QA M",
+            "pack": "",
+            "price_vnd": 125000
+          }
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/330d7f97-0359-401d-b481-4f278f74fe9c",
+      "status": 200,
+      "payload": {
+        "id": "330d7f97-0359-401d-b481-4f278f74fe9c",
+        "kind": "category",
+        "code": "r8-active-cat",
+        "name": "QA live category",
+        "description": "",
+        "position": 0,
+        "active": false,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 1
+      },
+      "response": {
+        "id": "330d7f97-0359-401d-b481-4f278f74fe9c",
+        "kind": "category",
+        "code": "r8-active-cat",
+        "name": "QA live category",
+        "description": "",
+        "position": 0,
+        "active": false,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 422,
+      "payload": {
+        "id": "qa-r8-cat-inactive",
+        "slug": "qa-r8-cat-inactive",
+        "name": "QA invalid assignment",
+        "category": "QA live category",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "variants": []
+      },
+      "response": {
+        "error": "CATEGORY_INACTIVE"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 422,
+      "payload": {
+        "id": "qa-r8-cat-missing",
+        "slug": "qa-r8-cat-missing",
+        "name": "QA invalid assignment",
+        "category": "QA nonexistent category",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "variants": []
+      },
+      "response": {
+        "error": "CATEGORY_NOT_FOUND"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r6-fixed-main",
+        "name": "QA main",
+        "slug": "qa-r6-fixed-main",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r6-fixed-main",
+        "slug": "qa-r6-fixed-main",
+        "name": "QA main",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r6-fixed-other",
+        "name": "QA other",
+        "slug": "qa-r6-fixed-other",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r6-fixed-other",
+        "slug": "qa-r6-fixed-other",
+        "name": "QA other",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "material",
+        "code": "qa-mat",
+        "name": "QA Material",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+        "kind": "material",
+        "code": "qa-mat",
+        "name": "QA Material",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "finish",
+        "code": "qa-fin",
+        "name": "QA Finish",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": "/assets/storefront/21a9cbcb40e42432.webp",
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "6bf0ee15-7683-4906-87e3-a931a1608f83",
+        "kind": "finish",
+        "code": "qa-fin",
+        "name": "QA Finish",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": "/assets/storefront/21a9cbcb40e42432.webp",
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "pack",
+        "code": "qa-pack",
+        "name": "QA Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 4,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "f8800796-513b-4d8e-ad4e-c91829085d70",
+        "kind": "pack",
+        "code": "qa-pack",
+        "name": "QA Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 4,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-mat-def",
+        "name": "Material",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "target_kind": "material",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+        "kind": "definition",
+        "code": "qa-mat-def",
+        "name": "Material",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "material",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-fixed-main/fixed-values/9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+      "status": 200,
+      "payload": {
+        "value": "74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+        "revision": 1
+      },
+      "response": {
+        "definition_id": "9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+        "reference_id": "74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+        "revision": 2,
+        "value": "74abfb83-c78e-45bf-b8dd-d624bcd4ea12"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-fixed-main/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": []
+      },
+      "response": {
+        "dimensions": [],
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-fixed-main/dimensions",
+      "status": 422,
+      "payload": {
+        "revision": 1,
+        "dimensions": [
+          {
+            "definition_id": "9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+            "role": "finish",
+            "values": [
+              "74abfb83-c78e-45bf-b8dd-d624bcd4ea12"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "error": "ATTRIBUTE_SCOPE_CONFLICT"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-fixed-main/technical-definitions",
+      "status": 422,
+      "payload": {
+        "revision": 1,
+        "definition_ids": [
+          "9fc3349b-9bd8-4222-9bfd-b2e4c682167c"
+        ]
+      },
+      "response": {
+        "error": "ATTRIBUTE_SCOPE_CONFLICT"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+      "status": 200,
+      "payload": {
+        "id": "74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+        "kind": "material",
+        "code": "qa-mat",
+        "name": "QA Material",
+        "description": "",
+        "position": 0,
+        "active": false,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 1
+      },
+      "response": {
+        "id": "74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+        "kind": "material",
+        "code": "qa-mat",
+        "name": "QA Material",
+        "description": "",
+        "position": 0,
+        "active": false,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-fixed-other/fixed-values/9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+      "status": 422,
+      "payload": {
+        "value": "74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+        "revision": 1
+      },
+      "response": {
+        "error": "MASTER_INACTIVE"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-fixed-other/fixed-values/9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+      "status": 422,
+      "payload": {
+        "value": "6bf0ee15-7683-4906-87e3-a931a1608f83",
+        "revision": 1
+      },
+      "response": {
+        "error": "MASTER_KIND_MISMATCH"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-fixed-other/fixed-values/9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+      "status": 422,
+      "payload": {
+        "value": "9fbe281d-2028-448e-8bf3-1e0e9f8b09f9",
+        "revision": 1
+      },
+      "response": {
+        "error": "MASTER_NOT_FOUND"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 409,
+      "payload": {
+        "id": "",
+        "kind": "material",
+        "code": "qa-mat-duplicate",
+        "name": "QA Material",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "error": "Bản ghi đã tồn tại."
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+      "status": 409,
+      "payload": {
+        "id": "74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+        "kind": "finish",
+        "code": "qa-mat",
+        "name": "QA Material",
+        "description": "",
+        "position": 0,
+        "active": false,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      },
+      "response": {
+        "error": "REFERENCE_KIND_IMMUTABLE"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+      "status": 200,
+      "payload": {
+        "id": "9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+        "kind": "definition",
+        "code": "qa-mat-def",
+        "name": "Material renamed",
+        "description": "",
+        "position": 2,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "material",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 1
+      },
+      "response": {
+        "id": "9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+        "kind": "definition",
+        "code": "qa-mat-def",
+        "name": "Material renamed",
+        "description": "",
+        "position": 2,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "material",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+      "status": 409,
+      "payload": {
+        "id": "9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+        "kind": "definition",
+        "code": "qa-mat-def",
+        "name": "Material renamed",
+        "description": "",
+        "position": 2,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "text",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      },
+      "response": {
+        "error": "ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-fixed-other/fixed-values/d13fa836-0b08-4b90-b766-c18c9f710d91",
+      "status": 422,
+      "payload": {
+        "value": "74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+        "revision": 1
+      },
+      "response": {
+        "error": "ATTRIBUTE_DEFINITION_NOT_FOUND"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+      "status": 200,
+      "payload": {
+        "id": "9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+        "kind": "definition",
+        "code": "qa-mat-def",
+        "name": "Material renamed",
+        "description": "",
+        "position": 2,
+        "active": false,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "material",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      },
+      "response": {
+        "id": "9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+        "kind": "definition",
+        "code": "qa-mat-def",
+        "name": "Material renamed",
+        "description": "",
+        "position": 2,
+        "active": false,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "material",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 3
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-fixed-other/fixed-values/9fc3349b-9bd8-4222-9bfd-b2e4c682167c",
+      "status": 422,
+      "payload": {
+        "value": "74abfb83-c78e-45bf-b8dd-d624bcd4ea12",
+        "revision": 1
+      },
+      "response": {
+        "error": "ATTRIBUTE_DEFINITION_INACTIVE"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "qa-used-enum",
+        "name": "QA Used Enum",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "09819e69-2078-4d80-bf99-799f29d06c7b",
+        "kind": "definition",
+        "code": "qa-used-enum",
+        "name": "QA Used Enum",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-used-option",
+        "name": "QA Used Option",
+        "description": "",
+        "position": 1,
+        "active": true,
+        "parent_id": "09819e69-2078-4d80-bf99-799f29d06c7b",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": "/assets/storefront/21a9cbcb40e42432.webp",
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "9f634b73-5409-4292-bfa6-7ade3151052a",
+        "kind": "option",
+        "code": "qa-used-option",
+        "name": "QA Used Option",
+        "description": "",
+        "position": 1,
+        "active": true,
+        "parent_id": "09819e69-2078-4d80-bf99-799f29d06c7b",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": "/assets/storefront/21a9cbcb40e42432.webp",
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r6-enum1",
+        "name": "QA enum1",
+        "slug": "qa-r6-enum1",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r6-enum1",
+        "slug": "qa-r6-enum1",
+        "name": "QA enum1",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r6-enum2",
+        "name": "QA enum2",
+        "slug": "qa-r6-enum2",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r6-enum2",
+        "slug": "qa-r6-enum2",
+        "name": "QA enum2",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-enum1/fixed-values/09819e69-2078-4d80-bf99-799f29d06c7b",
+      "status": 200,
+      "payload": {
+        "value": "9f634b73-5409-4292-bfa6-7ade3151052a",
+        "revision": 1
+      },
+      "response": {
+        "definition_id": "09819e69-2078-4d80-bf99-799f29d06c7b",
+        "reference_id": "9f634b73-5409-4292-bfa6-7ade3151052a",
+        "revision": 2,
+        "value": "qa-used-option"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/9f634b73-5409-4292-bfa6-7ade3151052a",
+      "status": 200,
+      "payload": {
+        "id": "9f634b73-5409-4292-bfa6-7ade3151052a",
+        "kind": "option",
+        "code": "qa-used-option",
+        "name": "QA Option changed",
+        "description": "",
+        "position": 2,
+        "active": true,
+        "parent_id": "09819e69-2078-4d80-bf99-799f29d06c7b",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": "/assets/storefront/d17bb3947f042c85.webp",
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 1
+      },
+      "response": {
+        "id": "9f634b73-5409-4292-bfa6-7ade3151052a",
+        "kind": "option",
+        "code": "qa-used-option",
+        "name": "QA Option changed",
+        "description": "",
+        "position": 2,
+        "active": true,
+        "parent_id": "09819e69-2078-4d80-bf99-799f29d06c7b",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": "/assets/storefront/d17bb3947f042c85.webp",
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 409,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "qa-used-option",
+        "name": "QA another label",
+        "description": "",
+        "position": 1,
+        "active": true,
+        "parent_id": "09819e69-2078-4d80-bf99-799f29d06c7b",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": "/assets/storefront/21a9cbcb40e42432.webp",
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "error": "Bản ghi đã tồn tại."
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/9f634b73-5409-4292-bfa6-7ade3151052a",
+      "status": 409,
+      "payload": {
+        "id": "9f634b73-5409-4292-bfa6-7ade3151052a",
+        "kind": "option",
+        "code": "qa-different-code",
+        "name": "QA Option changed",
+        "description": "",
+        "position": 2,
+        "active": true,
+        "parent_id": "09819e69-2078-4d80-bf99-799f29d06c7b",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": "/assets/storefront/d17bb3947f042c85.webp",
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      },
+      "response": {
+        "error": "ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/references/9f634b73-5409-4292-bfa6-7ade3151052a",
+      "status": 200,
+      "payload": {
+        "id": "9f634b73-5409-4292-bfa6-7ade3151052a",
+        "kind": "option",
+        "code": "qa-used-option",
+        "name": "QA Option changed",
+        "description": "",
+        "position": 2,
+        "active": false,
+        "parent_id": "09819e69-2078-4d80-bf99-799f29d06c7b",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": "/assets/storefront/d17bb3947f042c85.webp",
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      },
+      "response": {
+        "id": "9f634b73-5409-4292-bfa6-7ade3151052a",
+        "kind": "option",
+        "code": "qa-used-option",
+        "name": "QA Option changed",
+        "description": "",
+        "position": 2,
+        "active": false,
+        "parent_id": "09819e69-2078-4d80-bf99-799f29d06c7b",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": "/assets/storefront/d17bb3947f042c85.webp",
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 3
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-enum2/fixed-values/09819e69-2078-4d80-bf99-799f29d06c7b",
+      "status": 422,
+      "payload": {
+        "value": "9f634b73-5409-4292-bfa6-7ade3151052a",
+        "revision": 1
+      },
+      "response": {
+        "error": "ATTRIBUTE_OPTION_INACTIVE"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r6-enum2/fixed-values/09819e69-2078-4d80-bf99-799f29d06c7b",
+      "status": 422,
+      "payload": {
+        "value": "3da279b2-8cdb-4a2f-b76d-9c4b5c099572",
+        "revision": 1
+      },
+      "response": {
+        "error": "ATTRIBUTE_OPTION_NOT_FOUND"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/references/9f634b73-5409-4292-bfa6-7ade3151052a",
+      "status": 409,
+      "payload": null,
+      "response": {
+        "error": "ATTRIBUTE_OPTION_IN_USE"
+      }
+    }
+  ]
+}
