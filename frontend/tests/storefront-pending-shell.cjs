@@ -23,7 +23,7 @@ try{
    if(width===390)await p.getByRole('button',{name:'Mở menu',exact:true}).click();
    await p.locator(width===390?'#grip-menu':'header').getByRole('link',{name:target==='content'?'Về GRIP':'Tài khoản',exact:true}).click();
    await p.waitForURL(u=>u.hash.startsWith('#/'+target));await global.waitFor();
-   const status=global.getByRole('status');await status.waitFor();assert.match(await status.innerText(),/Đang thêm vào giỏ/);assert.match(await status.innerText(),/Gỗ tối.*Số lượng 2/s);
+   const status=global.getByRole('status');await status.waitFor();const pendingNode=await status.elementHandle();assert.match(await status.innerText(),/Đang thêm vào giỏ/);assert.match(await status.innerText(),/Gỗ tối.*Số lượng 2/s);
    assert.equal((await lines(p)).length,0);
    first.release();
    if(target==='account'){
@@ -33,10 +33,18 @@ try{
     await global.getByRole('status').waitFor();assert.equal(await global.getByRole('button',{name:'Thử lại',exact:true}).count(),0,'Retry must be single flight');
     assert.equal((await lines(p)).length,0);second.release();
    }
+   const completed=p.getByRole('complementary',{name:'Thông báo thêm sản phẩm'}),success=completed.getByRole('status');
+   await success.waitFor();assert.equal(await completed.getByRole('status').count(),1);
+   assert.match(await success.innerText(),/Đã thêm vào giỏ hàng\./);assert.match(await success.innerText(),/Gỗ tối.*Số lượng 2/s);
+   assert.equal(await success.getAttribute('aria-atomic'),'true');
+   assert.ok(await success.evaluate((current,previous)=>current===previous,pendingNode),'Pending live region must update into success, not be removed and silently replaced');
+   assert.match(await p.locator('header a.cart').getAttribute('aria-label'),/2 sản phẩm/);
    await global.waitFor({state:'detached'});await p.waitForFunction(k=>{const a=JSON.parse(localStorage.getItem(k)).cart;return a.length===1&&a[0].variantId==='dark'&&a[0].quantity===2},key);
    await p.locator('header a.cart').click();await p.getByRole('heading',{name:'Giỏ hàng của bạn',level:1}).waitFor();
-   assert.equal(await global.count(),0,'Cart owns its own feedback surface');const final=await lines(p);assert.equal(final.length,1);assert.equal(final[0].quantity,2);assert.equal(final[0].variantId,'dark');assert.equal(responses.filter(s=>s===200).length,1);assert.deepEqual(errors,[]);
-   console.log('PASS SF-04 shell',width,target,target==='content'?'detached success':'detached network failure → retry','dark ×2 exactly once');
+   assert.equal(await global.count(),0,'Cart owns its own feedback surface');assert.equal(await completed.count(),0,'No duplicate detached success in Cart');const final=await lines(p);assert.equal(final.length,1);assert.equal(final[0].quantity,2);assert.equal(final[0].variantId,'dark');assert.equal(responses.filter(s=>s===200).length,1);assert.deepEqual(errors,[]);
+   await p.locator('header a.brand').click();await p.getByRole('heading',{name:'Ghế băng',level:1}).waitFor();
+   assert.equal(await completed.count(),0,'A previously announced completion must not reappear after Cart');
+   console.log('PASS SF-04 shell',width,target,target==='content'?'detached success':'detached network failure → retry','dark ×2, one explicit live-region success, no stale notice');
   }finally{first.release();second.release();await p.close()}
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

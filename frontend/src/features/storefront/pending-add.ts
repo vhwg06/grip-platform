@@ -18,6 +18,24 @@ export type AddResult = {ok:true;message:string;advisory?:Advisory}|{ok:false;me
 const rows=writable<PendingAdd[]>([]);
 export const pendingAdds=derived(rows,r=>r);
 export const hasPendingAdds=derived(rows,r=>r.some(x=>x.phase==='pending'));
+/** Completed cart mutations are feedback only, never unresolved purchase state. */
+export type DetachedAddSuccess=Omit<PendingAdd,'phase'> & {phase:'success'};
+const successes=writable<DetachedAddSuccess[]>([]);
+export const detachedAddSuccesses=derived(successes,all=>all);
+const successTimers=new Map<string,ReturnType<typeof setTimeout>>();
+export function dismissDetachedSuccess(id:string){
+ const timer=successTimers.get(id);if(timer!==undefined)clearTimeout(timer);successTimers.delete(id);
+ successes.update(all=>all.filter(r=>r.id!==id));
+}
+export function clearDetachedSuccesses(){
+ for(const timer of successTimers.values())clearTimeout(timer);
+ successTimers.clear();successes.set([]);
+}
+function canPresentDetachedSuccess(){
+ if(typeof window==='undefined')return false;
+ const path=window.location.hash.replace(/^#/, '').split('?')[0];
+ return !/^\/(?:cart|checkout|admin)(?:\/|$)/.test(path);
+}
 const intents=new Map<string,AddIntent>();
 const running=new Map<string,Promise<AddResult>>();
 const owners=new Map<string,symbol>();
@@ -26,6 +44,13 @@ export const isAdding=(entries:readonly PendingAdd[],productId:string,variantId?
 const countFor=(i:AddIntent)=>get(cartLines).filter(l=>l.id===i.productId&&l.variantId===i.variantId).reduce((sum,l)=>sum+l.quantity,0);
 function replace(row:PendingAdd){rows.update(old=>[...old.filter(x=>x.id!==row.id),row]);}
 function record(id:string,i:AddIntent,phase:PendingAdd['phase'],message:string):PendingAdd{return {id,name:i.name,variantId:i.variantId,configuration:i.configuration,quantity:i.quantity,slug:i.slug,phase,message,locallyPresented:owners.has(id)};}
+function announceDetachedSuccess(id:string,i:AddIntent){
+ if(owners.has(id)||!canPresentDetachedSuccess())return;
+ dismissDetachedSuccess(id);
+ const completed:DetachedAddSuccess={...record(id,i,'pending','Đã thêm vào giỏ hàng.'),phase:'success'};
+ successes.update(all=>[...all,completed]);
+ successTimers.set(id,setTimeout(()=>dismissDetachedSuccess(id),8000));
+}
 function remove(id:string){owners.delete(id);rows.update(old=>old.filter(x=>x.id!==id));intents.delete(id);}
 /** Local PDP/card notice owns feedback only while that component still displays the intent. */
 export function detachAddOwner(owner:symbol){
@@ -62,6 +87,9 @@ async function perform(id:string,i:AddIntent):Promise<AddResult>{
   // Refuse stale validation rather than cap/truncate the customer's explicit qty.
   if(countFor(i)!==previous)throw Error('Giỏ hàng đã thay đổi. Hãy thử lại để giữ đúng số lượng.');
   addToCart(line);
+  // Announce only the actual committed cart addition and only if its original
+  // local notice detached; Cart/Checkout have their own accepted-line feedback.
+  announceDetachedSuccess(id,shown);
   remove(id);
   return {ok:true,message:'Đã thêm vào giỏ hàng.',advisory:advice};
  }catch(e){
@@ -71,6 +99,7 @@ async function perform(id:string,i:AddIntent):Promise<AddResult>{
 }
 function start(id:string,i:AddIntent,owner?:symbol):Promise<AddResult>{
  const existing=running.get(id);if(existing)return existing;
+ dismissDetachedSuccess(id);
  intents.set(id,i);if(owner)owners.set(id,owner);else owners.delete(id);
  const task=Promise.resolve().then(()=>perform(id,i));running.set(id,task);
  replace(record(id,i,'pending','Đang thêm vào giỏ…'));
