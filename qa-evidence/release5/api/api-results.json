@@ -1,0 +1,1161 @@
+{
+  "build": "e2a9f57625d0dd3e3de080b2c1dfab11b8b5e057",
+  "cases": [
+    {
+      "id": "AUTH-CUSTOMER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-OTHER",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 200
+    },
+    {
+      "id": "AUTH-STAFF",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "AUTH-SUPPORT",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "own synthetic identity signs in",
+      "actual": 204
+    },
+    {
+      "id": "GUEST",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "guest session requires login",
+      "actual": 401
+    },
+    {
+      "id": "DISTINCT",
+      "srs": "Account/session",
+      "result": "PASS",
+      "expected": "separate signed-in sessions",
+      "actual": {
+        "http": [
+          200,
+          200
+        ],
+        "different": true
+      }
+    },
+    {
+      "id": "VIEW-/me/addresses",
+      "srs": "Account",
+      "result": "PASS",
+      "expected": "own-account resource available",
+      "actual": 200
+    },
+    {
+      "id": "VIEW-/me/profile",
+      "srs": "Account",
+      "result": "PASS",
+      "expected": "own-account resource available",
+      "actual": 200
+    },
+    {
+      "id": "VIEW-/engagement/lists",
+      "srs": "Account",
+      "result": "PASS",
+      "expected": "own-account resource available",
+      "actual": 200
+    },
+    {
+      "id": "VIEW-/membership/businesses",
+      "srs": "Account",
+      "result": "PASS",
+      "expected": "own-account resource available",
+      "actual": 200
+    },
+    {
+      "id": "VIEW-/orders",
+      "srs": "Account",
+      "result": "PASS",
+      "expected": "own-account resource available",
+      "actual": 200
+    },
+    {
+      "id": "SUPPORT-ROLE",
+      "srs": "Account/roles",
+      "result": "PASS",
+      "expected": "assigned support session",
+      "actual": {
+        "http": 200,
+        "role": "support"
+      }
+    },
+    {
+      "id": "SUPPORT-LOOKUP",
+      "srs": "Account/roles",
+      "result": "PASS",
+      "expected": "support own landing page loads",
+      "actual": 200
+    },
+    {
+      "id": "CATALOG",
+      "srs": "Catalog/browse",
+      "result": "PASS",
+      "expected": "available public products",
+      "actual": {
+        "http": 200,
+        "total": 3,
+        "page": 3
+      }
+    },
+    {
+      "id": "PAGING",
+      "srs": "Catalog/browse",
+      "result": "PASS",
+      "expected": "pagination distinct",
+      "actual": {
+        "ids": [
+          "moc",
+          "noma",
+          "cella"
+        ]
+      }
+    },
+    {
+      "id": "PAST-END",
+      "srs": "Catalog/browse",
+      "result": "PASS",
+      "expected": "past catalog page empty",
+      "actual": 200
+    },
+    {
+      "id": "DEFAULT",
+      "srs": "Catalog/variants",
+      "result": "PASS",
+      "expected": "PDP has selectable variants",
+      "actual": 200
+    },
+    {
+      "id": "SKU-natural",
+      "srs": "Catalog/exact SKU",
+      "result": "PASS",
+      "expected": "advertised finish resolves matching SKU",
+      "actual": {
+        "http": 200,
+        "matched": true
+      }
+    },
+    {
+      "id": "SKU-dark",
+      "srs": "Catalog/exact SKU",
+      "result": "PASS",
+      "expected": "advertised finish resolves matching SKU",
+      "actual": {
+        "http": 200,
+        "matched": true
+      }
+    },
+    {
+      "id": "RECOMMEND",
+      "srs": "Catalog/recommendations",
+      "result": "PASS",
+      "expected": "recommendations load",
+      "actual": 200
+    },
+    {
+      "id": "QTY-1",
+      "srs": "C-I01",
+      "result": "PASS",
+      "expected": "only available positive quantities eligible",
+      "actual": {
+        "http": 200,
+        "eligible": true
+      }
+    },
+    {
+      "id": "QTY-0",
+      "srs": "C-I01",
+      "result": "PASS",
+      "expected": "only available positive quantities eligible",
+      "actual": {
+        "http": 422,
+        "eligible": null
+      }
+    },
+    {
+      "id": "QTY--1",
+      "srs": "C-I01",
+      "result": "PASS",
+      "expected": "only available positive quantities eligible",
+      "actual": {
+        "http": 422,
+        "eligible": null
+      }
+    },
+    {
+      "id": "QTY-1000000",
+      "srs": "C-I01",
+      "result": "PASS",
+      "expected": "only available positive quantities eligible",
+      "actual": {
+        "http": 200,
+        "eligible": false
+      }
+    },
+    {
+      "id": "PUBLIC-/content",
+      "srs": "Content/public",
+      "result": "PASS",
+      "expected": "public delivery path",
+      "actual": 200
+    },
+    {
+      "id": "PUBLIC-/content-taxonomy",
+      "srs": "Content/public",
+      "result": "PASS",
+      "expected": "public delivery path",
+      "actual": 200
+    },
+    {
+      "id": "OPTIONS",
+      "srs": "C-I03/C-I04",
+      "result": "PASS",
+      "expected": "location-specific fees",
+      "actual": {
+        "delivery": 80000,
+        "pickup": 0
+      }
+    },
+    {
+      "id": "QUOTE-DELIVERY",
+      "srs": "C-I04/C-I10",
+      "result": "PASS",
+      "expected": "exact merchandise and selected service fee from public API",
+      "actual": {
+        "http": 200,
+        "expected": 3270000,
+        "total": 3270000
+      }
+    },
+    {
+      "id": "QUOTE-TWO-UNITS",
+      "srs": "C-I04/C-I10",
+      "result": "PASS",
+      "expected": "exact merchandise and selected service fee from public API",
+      "actual": {
+        "http": 200,
+        "expected": 6460000,
+        "total": 6460000
+      }
+    },
+    {
+      "id": "QUOTE-PICKUP",
+      "srs": "C-I04/C-I10",
+      "result": "PASS",
+      "expected": "exact merchandise and selected service fee from public API",
+      "actual": {
+        "http": 200,
+        "expected": 3190000,
+        "total": 3190000
+      }
+    },
+    {
+      "id": "QUOTE-ASSEMBLY",
+      "srs": "C-I04/C-I10",
+      "result": "PASS",
+      "expected": "exact merchandise and selected service fee from public API",
+      "actual": {
+        "http": 200,
+        "expected": 3420000,
+        "total": 3420000
+      }
+    },
+    {
+      "id": "VALIDATE-ZONE",
+      "srs": "C-I01/C-I03/C-I10/C-I11",
+      "result": "PASS",
+      "expected": "invalid shopper selection rejected and recoverable",
+      "actual": {
+        "http": 409,
+        "message": "Dịch vụ không khả dụng tại khu vực này."
+      }
+    },
+    {
+      "id": "VALIDATE-SLOT",
+      "srs": "C-I01/C-I03/C-I10/C-I11",
+      "result": "PASS",
+      "expected": "invalid shopper selection rejected and recoverable",
+      "actual": {
+        "http": 409,
+        "message": "Lịch đã đổi. Hãy chọn lại."
+      }
+    },
+    {
+      "id": "VALIDATE-PICK-ASSEMBLY",
+      "srs": "C-I01/C-I03/C-I10/C-I11",
+      "result": "PASS",
+      "expected": "invalid shopper selection rejected and recoverable",
+      "actual": {
+        "http": 422,
+        "message": "Dịch vụ lắp đặt chưa khả dụng hoặc chưa được xác nhận."
+      }
+    },
+    {
+      "id": "VALIDATE-NO-CONSENT",
+      "srs": "C-I01/C-I03/C-I10/C-I11",
+      "result": "PASS",
+      "expected": "invalid shopper selection rejected and recoverable",
+      "actual": {
+        "http": 422,
+        "message": "Dịch vụ lắp đặt chưa khả dụng hoặc chưa được xác nhận."
+      }
+    },
+    {
+      "id": "VALIDATE-EMPTY",
+      "srs": "C-I01/C-I03/C-I10/C-I11",
+      "result": "PASS",
+      "expected": "invalid shopper selection rejected and recoverable",
+      "actual": {
+        "http": 422,
+        "message": "Giỏ hàng phải có 1–50 dòng."
+      }
+    },
+    {
+      "id": "VALIDATE-ZERO",
+      "srs": "C-I01/C-I03/C-I10/C-I11",
+      "result": "PASS",
+      "expected": "invalid shopper selection rejected and recoverable",
+      "actual": {
+        "http": 422,
+        "message": "Dòng sản phẩm không hợp lệ."
+      }
+    },
+    {
+      "id": "VALIDATE-NEGATIVE",
+      "srs": "C-I01/C-I03/C-I10/C-I11",
+      "result": "PASS",
+      "expected": "invalid shopper selection rejected and recoverable",
+      "actual": {
+        "http": 422,
+        "message": "Dòng sản phẩm không hợp lệ."
+      }
+    },
+    {
+      "id": "VALIDATE-OVER",
+      "srs": "C-I01/C-I03/C-I10/C-I11",
+      "result": "PASS",
+      "expected": "invalid shopper selection rejected and recoverable",
+      "actual": {
+        "http": 422,
+        "message": "Dòng sản phẩm không hợp lệ."
+      }
+    },
+    {
+      "id": "VALIDATE-ASSEMBLY-QUANTITY",
+      "srs": "C-I01/C-I03/C-I10/C-I11",
+      "result": "PASS",
+      "expected": "invalid shopper selection rejected and recoverable",
+      "actual": {
+        "http": 422,
+        "message": "Dòng hoặc số lượng lắp đặt không hợp lệ."
+      }
+    },
+    {
+      "id": "PARTIAL-ASSEMBLY",
+      "srs": "C-I10",
+      "result": "PASS",
+      "expected": "assembly selected for one of three units; exact service quantity/price",
+      "actual": {
+        "http": 200,
+        "total": 9800000,
+        "assembly_line_quantity": 1
+      }
+    },
+    {
+      "id": "PICKUP-COLLECTOR",
+      "srs": "C-I03/C-I06",
+      "result": "PASS",
+      "expected": "pickup quote permits chosen named alternate collector",
+      "actual": {
+        "http": 200,
+        "total": 3190000
+      }
+    },
+    {
+      "id": "QUOTE-RECOVERY",
+      "srs": "C-I01",
+      "result": "PASS",
+      "expected": "valid quote after correction",
+      "actual": 200
+    },
+    {
+      "id": "DOUBLE-CLICK",
+      "srs": "Order/AS-01",
+      "result": "PASS",
+      "expected": "overlapping identical buyer submissions produce one order and ordinary replay returns receipt",
+      "actual": {
+        "http": [
+          201,
+          200,
+          200
+        ],
+        "orders_delta": 1
+      }
+    },
+    {
+      "id": "RECEIPT",
+      "srs": "ORD-DOC-002",
+      "result": "PASS",
+      "expected": "placed snapshot matches agreed checkout",
+      "actual": {
+        "quote_total": 3270000,
+        "actual_total": 3270000
+      }
+    },
+    {
+      "id": "OTHER-HISTORY",
+      "srs": "Order/AS-05",
+      "result": "PASS",
+      "expected": "other customer own history unchanged",
+      "actual": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    {
+      "id": "COD",
+      "srs": "C-I12",
+      "result": "PASS",
+      "expected": "COD offered without real charging",
+      "actual": 200
+    },
+    {
+      "id": "LAST-STOCK-PREP",
+      "srs": "C-I01",
+      "result": "PASS",
+      "expected": "normal synthetic purchase reduces remaining units",
+      "actual": {
+        "http": 201,
+        "qty": 10
+      }
+    },
+    {
+      "id": "LAST-STOCK",
+      "srs": "C-I01/C-I02",
+      "result": "PASS",
+      "expected": "exactly one final merchandise unit allocated",
+      "actual": {
+        "http": [
+          409,
+          201
+        ],
+        "orders_delta": 1
+      }
+    },
+    {
+      "id": "COUPON-PREP",
+      "srs": "Promotion §9",
+      "result": "PASS",
+      "expected": "staff activates one-use coupon",
+      "actual": 200
+    },
+    {
+      "id": "COUPON-LAST",
+      "srs": "Promotion §9",
+      "result": "PASS",
+      "expected": "one successful purchase consumes one-use coupon at agreed price",
+      "actual": {
+        "http": [
+          409,
+          201
+        ],
+        "orders_delta": 1
+      }
+    },
+    {
+      "id": "COUPON-EXHAUSTED",
+      "srs": "Promotion §9",
+      "result": "PASS",
+      "expected": "exhausted code does not quote a discounted purchase",
+      "actual": 409
+    },
+    {
+      "id": "RETRY",
+      "srs": "Order/transaction recovery",
+      "result": "PASS",
+      "expected": "correct normal recipient form with same key; single order",
+      "actual": {
+        "http": [
+          422,
+          201
+        ],
+        "delta": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "DRAFT",
+      "srs": "CNT-SEO-003",
+      "result": "PASS",
+      "expected": "new draft absent from public list",
+      "actual": 200
+    },
+    {
+      "id": "REVISION",
+      "srs": "CNT-ADM-EDT-002",
+      "result": "PASS",
+      "expected": "concurrent normal same-revision saves not silently lost",
+      "actual": {
+        "http": [
+          200,
+          409
+        ],
+        "revision": 2
+      }
+    },
+    {
+      "id": "PUBLISH",
+      "srs": "CNT-PUB-002",
+      "result": "PASS",
+      "expected": "published revision visible",
+      "actual": 200
+    },
+    {
+      "id": "LIVE-DRAFT",
+      "srs": "CNT-ADM-EDT-003",
+      "result": "PASS",
+      "expected": "editing published draft preserves live revision",
+      "actual": 200
+    },
+    {
+      "id": "SIGNOUT-CUSTOMER",
+      "srs": "Account/logout",
+      "result": "PASS",
+      "expected": "current session ends",
+      "actual": {
+        "http": [
+          200,
+          204,
+          401
+        ]
+      }
+    },
+    {
+      "id": "SIGNOUT-STAFF",
+      "srs": "Account/logout",
+      "result": "PASS",
+      "expected": "current session ends",
+      "actual": {
+        "http": [
+          200,
+          204,
+          401
+        ]
+      }
+    },
+    {
+      "id": "SIGNOUT-SUPPORT",
+      "srs": "Account/logout",
+      "result": "PASS",
+      "expected": "current session ends",
+      "actual": {
+        "http": [
+          200,
+          204,
+          401
+        ]
+      }
+    },
+    {
+      "id": "CAPACITY",
+      "srs": "C-I05",
+      "result": "BLOCKED",
+      "reason": "Last external collection service slot capacity not furnished"
+    },
+    {
+      "id": "OUTAGE",
+      "srs": "Order/recovery",
+      "result": "BLOCKED",
+      "reason": "No fixture for operational outage"
+    },
+    {
+      "id": "REAL-TENDER",
+      "srs": "C-I12",
+      "result": "BLOCKED",
+      "reason": "External real tender and invoice providers outside QA"
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/me/addresses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/me/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/engagement/lists",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/accounts?q=",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products?page=1&limit=12&sort=relevant",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products?page=1&limit=1&sort=relevant",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products?page=2&limit=1&sort=relevant",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products?page=3&limit=1&sort=relevant",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products?page=4&limit=1&sort=relevant",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products/moc",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/products/moc/resolve",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/products/moc/resolve",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products/moc/recommendations",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/content",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/content-taxonomy",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/options?zone=HCM",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/options?zone=HN",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/payment-methods",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/promotions/29dd0772-a2af-4e30-bb51-5b7cdb6ea173/activate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 422
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/content",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/56e2cc1c-262d-4c8f-8cb9-6124b2945e37",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/56e2cc1c-262d-4c8f-8cb9-6124b2945e37",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content/56e2cc1c-262d-4c8f-8cb9-6124b2945e37/publish",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/content",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/56e2cc1c-262d-4c8f-8cb9-6124b2945e37",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/content",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/me/profile",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/session",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/me/profile",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/session",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/admin/session",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/admin/session",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/admin/session",
+      "status": 401
+    }
+  ]
+}
