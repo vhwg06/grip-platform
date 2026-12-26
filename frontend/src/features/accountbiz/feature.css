@@ -1,0 +1,59 @@
+/* Functional preview surface uses the shared, Figma-verified GRIP primitives.
+   Per-frame visual comparison is tracked in coverage.md (not pixel-certified). */
+.ab { max-width:1440px; margin:0 auto; padding:clamp(24px,4.4vw,64px); color:var(--ink); }
+.ab h1,.ab h2,.ab h3,.ab p { margin:0; }
+.ab h1 { font:var(--page-heading);letter-spacing:-.6px }
+.ab h2 { font:var(--section-heading);letter-spacing:-.1px }
+.ab h3 {font-size:18px;line-height:24px}
+.ab .stack {display:grid;gap:20px;align-content:start}.ab .stack.sm{gap:10px}.ab .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ab .between {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ab .panel {background:var(--surface);padding:24px;min-width:0}
+.ab .subtle {background:var(--subtle)}
+.ab .muted,.ab small {color:var(--muted)}.ab small{font:var(--label)}
+.ab .wide{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:32px}
+.ab .two {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ab .account-grid {display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ab .nav {display:grid;gap:4px;padding:16px 0;background:var(--surface)}
+.ab .nav a,.ab .nav button {display:block;text-align:left;padding:12px 24px;text-decoration:none;background:none;border:0}
+.ab .nav .active {background:var(--subtle);box-shadow:inset 4px 0 0 var(--accent);font-weight:600}
+.ab .narrow {max-width:720px;margin:auto}
+.ab .auth-grid,.ab.auth-grid {display:grid;grid-template-columns:minmax(200px,480px) minmax(360px,520px);gap:clamp(32px,9vw,128px);align-items:start;justify-content:center}
+.ab .auth-grid .panel{padding:clamp(24px,3vw,40px)}
+.ab .link {background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--accent);cursor:pointer}
+.ab .cta {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;text-decoration:none;color:var(--surface);background:var(--accent);border-radius:var(--radius-control);border:1px solid transparent;font:var(--label);width:fit-content}
+.ab .cta.secondary {background:var(--surface);border-color:var(--line);color:var(--ink)}
+.ab .warning {color:var(--danger)}.ab .notice {padding:12px 16px;border-inline-start:3px solid var(--accent);background:var(--subtle)}
+.ab label {display:grid;gap:6px;font:var(--label)}.ab textarea,.ab select {font:var(--body);border:1px solid var(--line);border-radius:var(--radius-control);background:var(--surface);padding:12px 16px;max-width:100%;width:100%}.ab textarea{min-height:112px;resize:vertical}
+.ab a[aria-current=page]{color:var(--accent)} .ab hr{border:0;border-top:1px solid var(--line);margin:0}
+.ab .line-item{padding:14px 0;border-bottom:1px solid var(--line)}.ab .pill{padding:4px 10px;background:var(--subtle);border-radius:4px;color:var(--accent);font:var(--label);width:fit-content}
+.ab .cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
+.ab .item-picture{width:100%;aspect-ratio:342/170;object-fit:cover;display:block;background:var(--subtle)}
+.ab fieldset {border:0;padding:0;margin:0;min-width:0}.ab legend{margin-bottom:8px}
+@media(max-width:800px){.ab .wide,.ab .account-grid,.ab .auth-grid,.ab.auth-grid{grid-template-columns:1fr;gap:24px}.ab .nav{display:flex;overflow:auto;padding:0}.ab .nav a,.ab .nav button{padding:10px 14px;white-space:nowrap}.ab .nav .active{box-shadow:inset 0 -2px 0 var(--accent)}.ab .auth-context{order:2}.ab .two{grid-template-columns:1fr}.ab .panel{padding:20px}.ab .stack{gap:16px}}
+/* Account surface geometry from Figma 838:1442/1444/1445 and 840:2057.
+   Keep real form controls, focus order, and narrow/zoomed layouts usable. */
+.ab.auth-grid {padding:48px 0 72px clamp(32px,8.333vw,120px);grid-template-columns:minmax(240px,480px) minmax(360px,520px);column-gap:clamp(32px,11.111vw,160px);justify-content:start;padding-right:clamp(32px,11.111vw,160px)}
+.auth-grid .auth-context {margin-top:32px;min-height:360px;padding:36px 32px}
+.auth-context h2 {margin:0 0 24px}.auth-context p{margin-bottom:15px}
+.auth-context ul{list-style:none;padding:0;margin:54px 0 0;display:grid;gap:14px}
+.auth-grid .auth-card {min-height:520px;padding:32px 40px;position:relative}
+.auth-card .auth-back{display:block;margin-bottom:23px}.auth-card h1 {font-size:30px;line-height:36px;margin-bottom:16px}
+.auth-card form{display:grid;position:relative;gap:0}.auth-card .field{gap:10px}
+.auth-pass{position:relative;margin-top:32px}.auth-reveal{position:absolute;right:16px;bottom:0;height:52px}.auth-pass input{padding-right:62px}
+.auth-submit{margin-top:44px}.auth-submit button{width:100%}
+.auth-card .auth-note {font-size:12px;line-height:17px;margin:8px 0 0}.auth-note+.auth-submit{margin-top:19px}
+.account-page{padding-top:48px}.account-page .nav{margin-top:8px;min-height:620px;align-content:start;gap:2px}.account-page .nav strong{min-height:38px}.account-page .nav a{min-height:46px}.account-page .nav button{margin-top:112px}
+.overview .overview-grid{grid-template-columns:minmax(0,480px) minmax(0,440px);gap:clamp(24px,4.1667vw,60px);margin-top:12px}
+.overview .overview-aside{padding-top:20px;gap:36px}.overview .delivery-summary{min-height:240px}.overview .personal-summary,.overview .business-summary{min-height:180px}
+.overview .recent-orders{min-height:320px;background:transparent;padding:8px 0}.overview .saved-shortcut{min-height:80px}
+@media(max-width:800px){
+ .ab.auth-grid{display:block;padding:44px 24px}.auth-grid .auth-context,.auth-card .auth-back{display:none}
+ .auth-grid .auth-card{padding:28px 24px;min-height:560px}.auth-card h1{font-size:28px;line-height:34px;margin-bottom:8px}
+ .auth-card .auth-pass{margin-top:24px}.auth-card .auth-note{margin-top:40px}.auth-card .auth-submit{margin-top:190px}.auth-card .auth-note+.auth-submit{margin-top:112px}
+ .account-page{padding-top:32px}.account-page .account-grid>.nav{min-height:0;margin:0}.account-page .nav button{margin:0}
+ .account-page.overview .account-grid>nav{order:2;display:grid;gap:0;overflow:visible}.account-page.overview .nav strong,.account-page.overview .nav a[href="#/account"]{display:none}.account-page.overview .nav a,.account-page.overview .nav button{padding:10px 20px;min-height:44px;text-align:left}
+ .overview .overview-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:0}
+ .overview .overview-left,.overview .overview-aside{display:contents}
+ .overview .greeting{order:0}.overview .recent-orders{order:1;background:var(--surface);min-height:122px;padding:16px 24px}.overview .delivery-summary{order:2;min-height:180px}
+ .overview .saved-shortcut{order:3;min-height:64px}.overview .personal-summary{order:4;min-height:88px}.overview .business-summary{order:5;min-height:100px}
+}

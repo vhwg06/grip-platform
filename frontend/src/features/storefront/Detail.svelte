@@ -1,0 +1,90 @@
+<script lang="ts">
+  import {onDestroy} from 'svelte';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';
+  import {formatPrice, type CatalogProduct,type CatalogVariant,type Offer} from './catalog';
+  import {curatedSuggestions,checkConfiguration,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {addToCart,cartLines} from '../commerce/cart';
+  import {savedSelections,refreshSavedSelections,toggleSavedSelection} from '../accountbiz/selection-saved';import Button from '../../lib/foundation/Button.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
+  let {product,items,live}:{product:CatalogProduct;items:CatalogProduct[];live:boolean}=$props();
+  let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),saving=$state(false),adding=$state(false);
+  let priceOffer=$state<Offer|undefined>(),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
+  let photo=$state(''), token:AbortController|undefined, addedVariant=$state('');
+  function technicalValue(v:unknown):string{if(typeof v==='boolean')return v?'Có':'Không';if(v&&typeof v==='object'&&'mm'in v)return String(v.mm)+' mm';if(v&&typeof v==='object'&&'millimetres_scaled'in v&&'scale'in v)return (Number(v.millimetres_scaled)/Number(v.scale)).toLocaleString('vi-VN')+' mm';return String(v??'')}
+  let vs=$derived(product.variants??[]), def=$derived(vs.find(v=>v.id===product.defaultVariantId));
+  let used=$derived(allDimensions(product)), sel=$derived(vs.find(v=>used.every(d=>chosen[d.key]&&chosen[d.key]===chosenKey(v,d)))),
+    selection=$derived(used.map(d=>chosenLabel(d,chosen[d.key])).filter(Boolean).join(' · ')), price=$derived(sel?.price_vnd??product.price);
+  let total=$derived($cartLines.filter(l=>l.id===product.id && l.variantId===sel?.id).reduce((sum,l)=>sum+l.quantity,0));
+  let limit=$derived(Math.max(0,99-total)), incomplete=$derived(used.some(d=>!chosen[d.key]));
+  let blocked=$derived(!sel||sel.available===false||qty<1||qty>limit||!Number.isInteger(qty));
+  function defaults(){chosen=Object.fromEntries(used.map(d=>[d.key,def?chosenKey(def,d):'']));qty=1;error=false;status=''}
+  $effect(()=>{const d=def;if(d)chosen=Object.fromEntries(used.map(group=>[group.key,chosenKey(d,group)]));});
+  function choose(k:string,value:string){
+   const next={...chosen,[k]:value};let prefix:Record<string,string>={};
+   for(const d of used){const dk=d.key;if(!next[dk])continue;
+    if(vs.some(v=>Object.entries(prefix).every(([a,b])=>{const grp=used.find(d=>d.key===a);return grp&&chosenKey(v,grp)===b})&&chosenKey(v,d)===next[dk]))prefix[dk]=next[dk];else next[dk]='';
+   }chosen=next;qty=1;status='';error=false;photo='';
+  }
+  function options(k:string){const group=used.find(d=>d.key===k);if(!group)return [];const before=used.slice(0,used.findIndex(d=>d.key===k));
+   return group.options.map(o=>({...o,compatible:vs.some(v=>chosenKey(v,group)===o.key&&before.every(d=>!chosen[d.key]||chosenKey(v,d)===chosen[d.key]))}));
+  }
+  $effect(()=>{const v=sel;priceOffer=undefined;if(!live||!v)return;const ctl=new AbortController();
+    fetchOffers([{product_id:product.id,variant_id:v.id}],ctl.signal).then(m=>{if(!ctl.signal.aborted)priceOffer=m.get(product.id+'|'+v.id)}).catch(()=>{});return()=>ctl.abort();});
+  $effect(()=>{const id=product.id;review=undefined;reviewError=false;if(!live)return;const ctl=new AbortController();reviews(id,ctl.signal).then(r=>{if(!ctl.signal.aborted)review=r}).catch(()=>{if(!ctl.signal.aborted)reviewError=true});return()=>ctl.abort();});
+  onDestroy(()=>token?.abort());$effect(()=>{if(live)void refreshSavedSelections().catch(()=>{})});let isSaved=$derived(!!sel&&$savedSelections.some(s=>s.productId===product.id&&s.variantId===sel?.id));
+  async function add(){
+   if(adding||blocked||!sel||checking||checkError||advisory?.eligible===false)return;
+   const selected=sel,config={...chosen},n=qty,oldPrice=price;
+   const ctl=new AbortController();token=ctl;adding=true;status='Đang thêm sản phẩm…';error=false;
+   try{
+    if(live){
+      const payload=payloadFor(used,config), confirmed=await checkConfiguration(product.slug??product.id,payload,ctl.signal);
+      const eligibility=await cartEligibility(product.id,selected.id,total+n,ctl.signal);if(!eligibility.eligible)throw Error(advisoryMessage(eligibility.reason));
+      if(!confirmed||confirmed.id!==selected.id||confirmed.price_vnd!==oldPrice)throw Error('Lựa chọn hoặc giá đã thay đổi. Hãy tải lại sản phẩm trước khi tiếp tục.');
+    }
+    if(ctl.signal.aborted)return;
+    addToCart({id:product.id,name:product.name,price:oldPrice,image:selected.image||product.image,variant:selection||selected.label,variantId:selected.id,configuration:selection,pack:selected.pack||undefined,quantity:n});
+    addedVariant=selection;status='Đã thêm vào giỏ hàng.';
+   }catch(e){if(!ctl.signal.aborted){error=true;status=e instanceof Error?e.message:'Không thể thêm vào giỏ.'}}
+   finally{if(!ctl.signal.aborted)adding=false}
+  }
+  async function save(){const selected=sel;if(!selected)return;saving=true;try{await toggleSavedSelection(product.id,selected.id);status=$savedSelections.some(s=>s.productId===product.id&&s.variantId===selected.id)?'Đã lưu lựa chọn.':'Đã bỏ lưu lựa chọn.';error=false}catch(e){error=true;status=e instanceof Error?e.message:'Không thể lưu sản phẩm.'}finally{saving=false}}
+  let alternatives=$state<CatalogProduct[]>([]);
+  $effect(()=>{const id=product.id,slug=product.slug??id;if(!live){alternatives=items.filter(p=>p.id!==id&&p.category===product.category).slice(0,3).map(p=>({...p,reason:'Cùng danh mục với '+product.name+'.'}));return}
+   alternatives=[];const ctl=new AbortController();curatedSuggestions(slug,ctl.signal).then(r=>{if(!ctl.signal.aborted)alternatives=r}).catch(()=>{});return()=>ctl.abort()});
+  let advisory=$state<Advisory|undefined>(),checking=$state(false),checkError=$state(false),advisoryRetry=$state(0);
+  $effect(()=>{const v=sel,n=total+qty;void advisoryRetry;advisory=undefined;checkError=false;checking=false;if(!live||!v||!Number.isInteger(n)||n<1)return;const ctl=new AbortController();checking=true;cartEligibility(product.id,v.id,n,ctl.signal).then(r=>{if(!ctl.signal.aborted)advisory=r}).catch(()=>{if(!ctl.signal.aborted)checkError=true}).finally(()=>{if(!ctl.signal.aborted)checking=false});return()=>ctl.abort()});
+  let activeImage=$derived(photo||sel?.image||product.image);
+</script>
+<main class="product-detail"><nav aria-label="Đường dẫn"><a href="#/catalog">Khám phá</a> / <a href="#/catalog">{product.categoryLabel??(product.category==='sofa'?'Ghế sofa':'Ghế băng')}</a> / {product.name}</nav>
+<div class="detail-grid">
+  <div class="intro"><h1>{product.name}</h1><p>{product.description}</p></div>
+  <div class="gallery"><div class="hero-photo">{#if activeImage}<img src={activeImage} alt={product.name}/>{:else}<span>Chưa có ảnh</span>{/if}</div>
+   {#if product.gallery?.length}<div class="thumbs" aria-label="Thư viện ảnh">{#each product.gallery as g (g.id)}<button aria-label={'Xem ảnh: '+g.alt} aria-pressed={g.path===activeImage} onclick={()=>photo=g.path}><img src={g.path} alt={g.alt}/></button>{/each}</div>{/if}
+  </div>
+  <div class="data"><div class="price-proof"><strong class="price">{formatPrice(priceOffer?.effective??price)}</strong>{#if review?.count && review.average!==null}<a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}><Icon name="star" size={16}/> {review.average.toFixed(1)} · {review.count} đánh giá</a>{/if}</div>
+    {#if priceOffer}<div class="promoprice"><s>{formatPrice(priceOffer.base)}</s> · {priceOffer.name} · Tiết kiệm {formatPrice(priceOffer.base-priceOffer.effective)}</div>{/if}
+    <p class="help">{product.options}</p>
+    {#each used as d (d.key)}<fieldset disabled={adding}><legend>{product.id==='cella'&&d.key==='finish'?'Chất liệu':d.label}</legend><div class="choices">{#each options(d.key) as o}<label class={{selected:chosen[d.key]===o.key,unavailable:!o.compatible}}><input type="radio" name={d.key} checked={chosen[d.key]===o.key} disabled={!o.compatible} onchange={()=>choose(d.key,o.key)}/>{o.label}</label>{/each}</div></fieldset>{/each}
+    <section class="summary"><strong>Lựa chọn hiện tại</strong><p>{selection||'Chưa chọn cấu hình'}</p>
+    {#if sel}<small>Mã sản phẩm: {sel.sku}</small>{:else}<small>{incomplete?'Chọn đủ các tùy chọn để tiếp tục.':'Tổ hợp này không khả dụng.'} <button onclick={defaults}>Đặt lại lựa chọn</button></small>{/if}</section>
+    <Delivery {live}/><div class="quantity"><label for="purchase-quantity">Số lượng</label><div><button disabled={adding||qty<=1} aria-label="Giảm số lượng" onclick={()=>qty--}>−</button><input id="purchase-quantity" disabled={adding} type="number" min="1" max={limit} step="1" bind:value={qty}/><button disabled={adding||qty>=limit} aria-label="Tăng số lượng" onclick={()=>qty++}>+</button></div></div>
+    <p class="pack-note">{#if sel?.pack}Số lượng là số bộ: {qty||0} bộ × {sel.pack}.{/if} {#if advisory && !advisory.eligible}{advisoryMessage(advisory.reason)}{:else if checkError}Chưa kiểm tra được khả năng mua. <button onclick={()=>advisoryRetry++}>Thử lại</button>{:else if qty>limit}Số lượng tối đa còn có thể thêm: {limit}.{:else if sel?.available===false}Tạm hết hàng.{:else if live}Khả năng giao hàng được xác nhận khi thanh toán.{/if}</p>
+    {#if qty>1}<a class="business-link" href={'#/business/new?type=order&source=product&product='+encodeURIComponent(product.id)+'&variant='+encodeURIComponent(sel?.id??'')+'&qty='+qty}>Cần mua số lượng?</a>{/if}
+    <div class="actions"><Button disabled={adding||blocked||checking||checkError||advisory?.eligible===false} onclick={add}>{adding?'Đang thêm…':sel?.available===false||advisory?.reason==='out_of_stock'?'Hết hàng':'Thêm vào giỏ'}</Button>
+      <Button variant="secondary" disabled={saving||!sel} aria-pressed={isSaved} onclick={save}>{isSaved?'Đã lưu':'Lưu sản phẩm'}</Button></div>
+    <a class="service-link" href="#/aftersales">Hỗ trợ sau mua và đổi trả</a>
+    <div class={['notice',{error}]} aria-live="polite">{status} {#if status==='Đã thêm vào giỏ hàng.'}{addedVariant} · <a href="#/cart">Xem giỏ hàng</a>{/if}</div>
+  </div>
+</div>
+<section class="spec"><h2>Thông tin sản phẩm</h2>{#if product.description}<details open><summary>Chi tiết sản phẩm</summary><p>{product.description}</p></details>{/if}
+{#if product.fixedValues?.length}<details><summary>Đặc điểm sản phẩm</summary>{#each product.fixedValues as row}<p>{row.label}: {row.reference_name??technicalValue(row.value)}</p>{/each}</details>{/if}
+{#each product.information??[] as row (row.key)}<details><summary>{row.title} <small>{row.summary}</small></summary><p>{row.body||row.summary}</p></details>{/each}
+</section>
+{#if sel?.technical?.length}<details class="technical"><summary>Thông số kỹ thuật</summary>{#each sel.technical as row}<p>{row.label}: {row.reference_name??technicalValue(row.value)}</p>{/each}</details>{/if}
+<section class="review"><h2>Đánh giá của khách hàng</h2><p>{#if review?.count && review.average!==null}<Icon name="star" size={16}/> {review.average.toFixed(1)} / 5 · {review.count} đánh giá{:else if reviewError}Chưa tải được đánh giá.{:else if live && !review}Đang tải đánh giá…{:else}Chưa có đánh giá được hiển thị.{/if}</p><a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}>Xem tất cả đánh giá</a></section>
+<Similar items={alternatives}/></main>
+<style>
+.service-link,.price-proof a{color:var(--muted);font-size:12px}.service-link{display:inline-block;margin-top:12px}.price-proof{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.product-detail{max-width:1440px;margin:auto;min-height:80vh;padding:32px 24px 56px;background:var(--surface);color:var(--ink)}
+nav{font-size:12px;line-height:16px;color:var(--muted);margin-bottom:18px}nav a{color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}h1,h2,p{margin:0}.intro h1{font-size:26px;line-height:34px;letter-spacing:-.35px}.intro p{margin:10px 0 24px;color:var(--muted);font-size:13px}.hero-photo{background:var(--subtle);border-radius:8px;overflow:hidden}.hero-photo img{display:block;width:100%;aspect-ratio:342/320;object-fit:cover}.data{padding-top:32px}.price{font-size:24px;color:var(--accent);font-variant-numeric:tabular-nums}.help{font-size:13px;color:var(--muted);margin-top:5px}fieldset{margin:24px 0 0;padding:0;border:0}legend,.summary strong,.quantity label{font-weight:600;font-size:15px}.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px}.choices label{border:1px solid var(--line);border-radius:7px;background:var(--surface);min-width:72px;text-align:center;padding:9px 15px;font-size:13px;cursor:pointer;position:relative}.choices label.selected{border-color:var(--accent);background:#f2e5ce}.choices input{position:absolute;opacity:0;width:1px;height:1px}.choices label:focus-within{outline:2px solid var(--accent);outline-offset:2px}.summary{margin:24px 0 16px;padding:16px;border-radius:8px;background:var(--canvas)}.summary p,.spec p{font-size:14px;color:var(--muted);margin-top:7px}
+.pack-note{font-size:12px;color:var(--muted);margin:0 0 12px}.business-link{display:inline-block;color:var(--accent);font-size:13px;margin:0 0 12px}.summary small{display:block;color:var(--muted);font-size:12px;margin-top:5px}.quantity{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0}.quantity div{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.quantity button,.quantity input{height:42px;border:0;background:var(--surface);text-align:center;width:40px;appearance:textfield;-moz-appearance:textfield}.quantity input::-webkit-inner-spin-button{appearance:none}.quantity button:disabled{color:var(--muted);opacity:.5}.actions{display:flex;flex-wrap:wrap;gap:8px}.notice{color:var(--success);font-size:14px;min-height:32px;margin-top:12px}.notice.error{color:var(--danger)}.notice a{color:var(--accent)}.spec{border-top:1px solid var(--line);padding-top:28px;margin-top:38px}.spec h2{font-size:22px}.spec details{padding:16px 0;border-bottom:1px solid var(--line)}.spec summary{font-weight:500;font-size:15px;cursor:pointer}
+@media(min-width:760px){.product-detail{padding:36px clamp(30px,3.333vw,48px) 60px}nav{margin-bottom:26px;font-size:13px}.detail-grid{display:grid;grid-template-columns:minmax(0,760fr) minmax(0,512fr);grid-template-rows:auto 1fr;align-items:start;column-gap:5%}.gallery{grid-area:1/1/3/2}.hero-photo img{aspect-ratio:760/650}.intro,.data{grid-column:2}.intro h1{font-size:34px;line-height:42px}.intro p{font-size:15px;margin:6px 0 0}.data{padding-top:24px}.spec{margin-top:48px}.choices label{min-width:80px}}
+.thumbs{display:flex;gap:12px;margin-top:18px}.thumbs button{padding:0;background:var(--canvas);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer}.thumbs button[aria-pressed=true]{border-color:var(--accent)}.thumbs img{display:block;width:80px;height:64px;object-fit:cover}.choices .unavailable{opacity:.55;text-decoration:line-through;cursor:not-allowed}.spec summary small{display:block;margin-top:4px;font-size:12px;color:var(--muted);font-weight:400}.review{padding:24px 0;border-bottom:1px solid var(--line)}.review h2{font-size:20px}.review p,.promoprice{color:var(--muted);font-size:13px}.review a,.summary button{color:var(--accent);font-size:14px}.summary button{border:0;background:none;text-decoration:underline}.review p{margin:8px 0}.promoprice{margin-top:4px}
+</style>

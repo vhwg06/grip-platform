@@ -1,0 +1,20 @@
+# Account, Membership, Engagement & Business Solutions
+
+## What is and is not verified
+
+- [158 SRS IDs](coverage-accountbiz-srs.csv) map to an entry point, owning frontend/API, schema migration, related test and explicit status. Acceptance scenarios named AS-xx are qualified by module. The 52 representative functional checks are **not** 52 pixel-perfect frames or proof of every clause of an SRS ID.
+- [207 Figma screen/state nodes](coverage-accountbiz-figma.csv) include customer and staff cross-references, desktop/mobile variants and the 8 Business Solutions frames outside the main sections. Source: page 514:557. Node IDs, dimensions and hierarchy were available. No authenticated source rasters for these account/business features were available for screenshot-diff acceptance; **zero** of these 207 frames is claimed visually verified.
+- Real browser at 390 and 1440 pixels, both mock and live: U1 sign-in retains intended delivery destination; create default address. U2 create named list, enable sharing, read-only recipient state and revoke link. U3 new business membership/selection in live, planning intake and read persisted detail. U4 review eligibility gating. Checked horizontal overflow and unhandled page errors. See `frontend/tests/accountbiz-ui.py`.
+- Real backend integration using Axum + Postgres + Redis, separate provisioned accounts and staff: A1 profile/address scope and single/no default, M1 invitations, roles, owner transfer, active/inactive access and staff inspection; E1 lists, selection deduplication and read-only sharing/revocation/independent copy; E2 actual order placement and delivery prerequisite, moderation, no premature publication, public aggregate/pagination, audit. See `backend/tests/accountbiz-e2e.py`. Shared B2B quote→accept→handoff→checkout tested separately by `backend/tests/acceptance.py`.
+- These are functional tests, not source-image comparisons. Busy/error states are presented where their real service returns that outcome; most were not independently screenshot-tested. B2B operator, customer admin, checkout and PDP/component-specific routes should also be reconciled against their owners’ matrices.
+
+## Running
+
+Use only a **fresh disposable loopback stack** with fixture accounts. See the backend README and acceptance tests for setup. For API acceptance set `GRIP_TEST_API`, `DATABASE_URL` (local database ending in `_test`), `GRIP_TEST_EMAIL`, `GRIP_TEST_PASSWORD`, `ADMIN_TOKEN`, `GRIP_PROVISION_BIN` in the environment; run `python3 backend/tests/accountbiz-e2e.py`. Do not check credentials into Git. For UI acceptance start Vite (mock or live with a local proxy to the same isolated backend), install Playwright for Python, point `GRIP_TEST_WEB` to the frontend and optionally `GRIP_CHROMIUM` to Chromium. Run `python3 frontend/tests/accountbiz-ui.py` (mock), or append `--live` with the fixture email/password. The live UI run creates synthetic records and requires a fresh account with no prior active business context.
+
+## Scope notes
+
+- Live mode is never an automatic mock fallback. Sign-in is for existing operator-provisioned accounts; no public sign-up, third-party credential recovery or actual email invitation delivery is claimed. Test fixtures are synthetic.
+- The source of truth for delivery, membership and saved lists is PostgreSQL. Membership owns business identity/roles, Business Solutions owns versioned proposals/quotes, and Checkout alone creates Orders. Review eligibility comes from actual delivered Order evidence.
+- The mock is a separately marked device-local demo. Same-browser share previews do not establish public network access. Live share references grant read-only list access, can be revoked and do not expose owner contact data. Only the live purchase handoff carries canonical accepted quotation lines.
+- Full policy decisions for public deletion/retention and granular staff provisioning, any unverified neighboring module integrations, plus source-accurate typography/layout/copy/imagery across every state remain subject to verification; successful tests are not a 100% production-parity signoff.

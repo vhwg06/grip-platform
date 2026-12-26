@@ -1,0 +1,64 @@
+name: GRIP verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: frontend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run check --if-present
+      - run: npm test
+      - run: npm run build
+        env: {VITE_API_BASE_URL: /api/v1}
+  api-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [acceptance.py, accountbiz-e2e.py, catalog_public_acceptance.py, catalog_dimensions_acceptance.py, catalog_refs_live.py, commerce_extra_acceptance.py, content_acceptance.py, promotions_live.py]
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: {POSTGRES_DB: grip_test, POSTGRES_USER: grip, POSTGRES_PASSWORD: ephemeral_ci_only}
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U grip -d grip_test" --health-interval 3s --health-timeout 4s --health-retries 15
+      redis:
+        image: redis:8-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 3s --health-timeout 4s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://grip:ephemeral_ci_only@127.0.0.1:5432/grip_test
+      REDIS_URL: redis://127.0.0.1:6379/0
+      PGPASSWORD: ephemeral_ci_only
+      COOKIE_SECURE: 'false'
+      BIND_ADDR: 127.0.0.1:18080
+    defaults: {run: {working-directory: backend}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable --no-self-update
+      - run: cargo +stable test --locked --all-targets
+      - run: cargo +stable build --locked --bins
+      - name: Real HTTP / Postgres / Redis integration
+        run: |
+          set -eu
+          export ADMIN_TOKEN="$(openssl rand -hex 32)"
+          export ADMIN_SUPPORT_TOKEN="$(openssl rand -hex 32)"
+          export GRIP_TEST_PASSWORD="$(openssl rand -hex 20)"
+          export GRIP_TEST_EMAIL="integration@example.test" GRIP_TEST_API="http://127.0.0.1:18080/api/v1"
+          printf '%s' "$GRIP_TEST_PASSWORD" | target/debug/grip-provision "$GRIP_TEST_EMAIL" "Test Account"
+          target/debug/grip-api > /tmp/grip-api.log 2>&1 &
+          pid=$!; trap 'kill "$pid" || true' EXIT
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:18080/readyz
+          export GRIP_PROVISION_BIN="$PWD/target/debug/grip-provision"
+          python3 tests/${{ matrix.suite }}

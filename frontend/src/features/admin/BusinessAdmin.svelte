@@ -1,0 +1,39 @@
+<script lang="ts">
+ import {onMount,untrack} from 'svelte';import {Input,Button,StatusBadge} from '../../lib/foundation';import {isLive} from '../../lib/api-config';import {staff} from './request';import {money} from './catalog';
+ import {requests,issueDemoQuote,statusName,type BusinessRequest} from '../accountbiz/business';import {products} from '../storefront/catalog';
+ type Option={id:string;label:string;price:number;productId:string;variantId:string};
+ type BDetail={request:BusinessRequest;proposals:{id:string;summary:string;version?:number}[];quotations:{id:string;proposal_id:string;total_vnd?:number;status:string}[];consultations:{id:string;channel:string;notes:string;outcome:string}[];handoff:unknown};
+ let {id=''}:{id?:string}=$props();let list=$state<BusinessRequest[]>([]),detail=$state<BDetail|null>(null),opts=$state<Option[]>([]),q=$state(''),tab=$state('all'),selection=$state(''),qty=$state(1),summary=$state(''),channel=$state('async'),notes=$state(''),outcome=$state(''),until=$state(''),proposal=$state(''),draftLines=$state<{option:Option;qty:number}[]>([]),error=$state(''),notice=$state(''),ready=$state(false),busy=$state(false),loading=$state(false);
+ let rows=$derived(isLive?list:$requests),row=$derived(detail?.request ||rows.find(x=>x.id===id));const queue=(s:string)=>['quotation_issued','quoted','revision_submitted'].includes(s)?'waiting':['accepted','declined','completed','closed'].includes(s)?'done':'working';
+ let shown=$derived(rows.filter(x=>(tab==='all'||queue(x.status)===tab)&&(!q||[x.id,x.company,x.contact_name].join(' ').toLowerCase().includes(q.toLowerCase()))));
+ let total=$derived(draftLines.reduce((a,l)=>a+l.qty*l.option.price,0));let seq=0;
+ async function load(k:string){const n=++seq;loading=true;error='';detail=null;draftLines=[];proposal='';notes='';summary='';outcome='';until='';try{
+  if(isLive){if(!k){const v=await staff<BusinessRequest[]>('business/requests');if(n===seq)list=v;}
+   else{const [d,all]=await Promise.all([staff<BDetail>('business/requests/'+encodeURIComponent(k)),staff<{id:string;name:string;price_vnd:number;status:string;variants:{id:string;label:string;price_vnd?:number;active?:boolean}[]}[]>('products')]);if(n!==seq)return;detail=d;proposal=d.proposals?.at(-1)?.id||'';opts=all.filter(p=>p.status==='published').flatMap(p=>p.variants.filter(v=>v.active!==false).map(v=>({id:p.id+'/'+v.id,productId:p.id,variantId:v.id,label:p.name+' · '+v.label,price:v.price_vnd??p.price_vnd})));}}
+  else opts=products.map(p=>({id:p.id,productId:p.id,variantId:'',label:p.name,price:p.price}));
+  selection=opts[0]?.id||'';
+ }catch(e){if(n===seq)error=(e as Error).message;}finally{if(n===seq)loading=false;}}
+ onMount(()=>{ready=true;});$effect(()=>{const k=id;if(ready)untrack(()=>{void load(k);});});
+ function add(){const option=opts.find(p=>p.id===selection);if(!option||!Number.isInteger(qty)||qty<1||qty>99){error='Chọn phiên bản và số lượng từ 1 đến 99.';return;}const old=draftLines.find(l=>l.option.id===option.id);if(old&&old.qty+qty>99){error='Một dòng tối đa 99 sản phẩm.';return;}draftLines=old?draftLines.map(l=>l===old?{...l,qty:l.qty+qty}:l):[...draftLines,{option,qty}];error='';}
+ async function action(a:'consultation'|'proposal'|'quotation'){
+ if(!row||busy)return;busy=true;error='';try{
+ if(a==='consultation'){if(!notes.trim()||!outcome.trim())throw Error('Nhập ghi chú và kết quả tư vấn.');await staff('business/requests/'+encodeURIComponent(id)+'/consultation','POST',{channel,notes,outcome});}
+ if(a==='proposal'){if(!draftLines.length||!summary.trim())throw Error('Nhập tóm tắt và chọn ít nhất một phiên bản.');if(isLive)await staff('business/requests/'+encodeURIComponent(id)+'/proposal','POST',{summary,items:draftLines.map(l=>({product_id:l.option.productId,variant_id:l.option.variantId,quantity:l.qty})),notes:''});
+  else issueDemoQuote(id,draftLines.map(l=>({name:l.option.label,quantity:l.qty,unit_price_vnd:l.option.price})),0);}
+ if(a==='quotation'){if(!proposal)throw Error('Chọn đề xuất đã lưu.');await staff('business/requests/'+encodeURIComponent(id)+'/quotation','POST',{proposal_id:proposal,valid_until:until?new Date(until).toISOString():null});}
+ notice='Đã lưu cập nhật.';await load(id);
+ }catch(e){error=(e as Error).message;}finally{busy=false;}}
+</script>
+<div class="admin-page"><a class="back" href={id?'#/admin/business':'#/admin/products'}>← {id?'Business Solutions':'Sản phẩm'}</a>
+ <div class="page-head"><div><h1>{id?row?.company||'Chi tiết yêu cầu':'Business Solutions'}</h1><p class="muted">{id?'Tư vấn, lập đề xuất và phát hành báo giá.':'Theo dõi yêu cầu và đề xuất cho khách doanh nghiệp.'}</p></div></div>
+ {#if error}<p class="error-msg" role="alert">{error}</p>{/if}{#if notice}<p role="status" class="success-msg">{notice}</p>{/if}{#if loading}<p>Đang tải…</p>{:else if !id}
+ <div class="pills">{#each [['all','Tất cả'],['working','Đang làm'],['waiting','Chờ khách'],['done','Hoàn tất']] as [k,n]}<button class="pill" aria-pressed={tab===k} onclick={()=>tab=k}>{n}</button>{/each}</div><Input hideLabel label="Tìm doanh nghiệp" placeholder="Tìm doanh nghiệp hoặc mã yêu cầu" type="search" bind:value={q}/>
+ {#each shown as x}<article class="queue-row"><div><a class="row-name" href={'#/admin/business/'+x.id}>{x.company}</a><small>{x.id}</small></div><StatusBadge>{statusName(x.status)}</StatusBadge><a href={'#/admin/business/'+x.id}>Mở yêu cầu</a></article>{:else}<p class="empty">Không có yêu cầu phù hợp.</p>{/each}
+ {:else if row}<section class="panel"><h2>{row.company}</h2><StatusBadge>{statusName(row.status)}</StatusBadge><p>{row.contact_name} · {row.email}</p><p>{row.brief}</p></section>
+ {#if isLive}<section class="panel"><h2>Tư vấn</h2>{#each detail?.consultations||[] as c}<p>{c.channel} · {c.notes} · {c.outcome}</p>{/each}<div class="form-grid"><label>Kênh<select bind:value={channel}><option value="async">Tin nhắn</option><option value="online">Trực tuyến</option><option value="offline">Trực tiếp</option></select></label><Input label="Ghi chú" bind:value={notes}/><Input label="Kết quả" bind:value={outcome}/></div><Button compact disabled={busy} onclick={()=>action('consultation')}>Lưu buổi tư vấn</Button></section>{/if}
+ <section class="panel"><h2>Đề xuất sản phẩm</h2><Input label="Tóm tắt đề xuất" bind:value={summary}/><div class="form-grid"><label>Phiên bản đang bán<select bind:value={selection}>{#each opts as o}<option value={o.id}>{o.label} · {money(o.price)}</option>{/each}</select></label><label>Số lượng<input type="number" min="1" max="99" bind:value={qty}/></label></div><Button compact variant="secondary" disabled={!opts.length} onclick={add}>Thêm vào đề xuất</Button>
+ {#each draftLines as l,i}<p>{l.option.label} × {l.qty} · {money(l.qty*l.option.price)} <button class="textlink" onclick={()=>draftLines=draftLines.filter((_,j)=>i!==j)}>Bỏ</button></p>{/each}<p>Tổng dự kiến: {money(total)}</p>
+ <Button compact disabled={busy||!draftLines.length} onclick={()=>action('proposal')}>{isLive?'Chia sẻ đề xuất':'Gửi báo giá demo'}</Button></section>
+ {#if isLive}<section class="panel"><h2>Phát hành báo giá</h2><div class="form-grid"><label>Phiên bản đề xuất<select bind:value={proposal}><option value="">Chọn đề xuất</option>{#each detail?.proposals||[] as p}<option value={p.id}>{p.summary}</option>{/each}</select></label><label>Hiệu lực đến<input type="datetime-local" bind:value={until}/></label></div><Button compact disabled={busy||!proposal} onclick={()=>action('quotation')}>Phát hành báo giá</Button>{#each detail?.quotations||[] as quote}<p>{quote.id} · {quote.status} {quote.total_vnd!=null?'· '+money(quote.total_vnd):''}</p>{/each}</section>
+ {:else if row.quote}<section class="panel"><h2>Báo giá đã phát hành</h2>{#each row.quote.items as i}<p>{i.name} × {i.quantity} · {money(i.unit_price_vnd*i.quantity)}</p>{/each}</section>{/if}
+ {:else}<p class="empty">Không tìm thấy yêu cầu.</p>{/if}</div>

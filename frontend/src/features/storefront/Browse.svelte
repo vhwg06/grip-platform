@@ -1,0 +1,69 @@
+<script lang="ts">
+  import { tick, onDestroy } from 'svelte';
+  import {ASSETS, selectProducts, type CatalogProduct, type Category, type Sort} from './catalog';
+  import { isLive } from '../../lib/api-config';
+  import { curatedSuggestions,listCatalogPage } from './repository';
+  import ProductCard from './ProductCard.svelte'; import Recommendations from './Recommendations.svelte'; import Filters from './Filters.svelte';
+  let { all, page='catalog', initialQuery='' }: {all:CatalogProduct[];page?:'catalog'|'search'|'collections';initialQuery?:string}=$props();
+  let category=$state<Category|'all'>('bench'), material=$state(''), maxPrice=$state<number|null>(null), sort=$state<Sort>('relevant'), query=$state(''), limit=$state(6);
+  let filterDialog:HTMLDialogElement, resultsEl:HTMLElement;
+  $effect(()=>{ query=initialQuery; category=page==='search'?'all':'bench'; });
+  let remote=$state<CatalogProduct[]>([]), total=$state(0),more=$state(false),remotePage=$state(0),busy=$state(false),fault=$state(''),revision=$state(0);
+  let controller:AbortController|undefined;
+  let filters=$derived({category,material,maxPrice,q:query,sort}), key=$derived(JSON.stringify(filters));
+  $effect(()=>{void revision;const f=JSON.parse(key);if(!isLive)return;controller?.abort();const ctl=new AbortController();controller=ctl;busy=true;fault='';more=false;
+    listCatalogPage(f,1,ctl.signal).then(r=>{if(!ctl.signal.aborted){remote=r.items;total=r.total;more=r.hasMore;remotePage=1}})
+    .catch(e=>{if(!ctl.signal.aborted){remote=[];total=0;fault=e instanceof Error?e.message:'Không tải được sản phẩm.'}})
+    .finally(()=>{if(!ctl.signal.aborted)busy=false});return()=>ctl.abort();});
+  onDestroy(()=>controller?.abort());
+  async function loadMore(){if(!isLive){limit+=6;return}if(busy||!more)return;const ctl=controller;if(!ctl||ctl.signal.aborted)return;
+   busy=true;fault='';try{const r=await listCatalogPage(filters,remotePage+1,ctl.signal);if(!ctl.signal.aborted){const ids=new Set(remote.map(p=>p.id));remote=[...remote,...r.items.filter(p=>!ids.has(p.id))];total=r.total;more=r.hasMore;remotePage=r.page}}catch(e){if(!ctl.signal.aborted)fault=e instanceof Error?e.message:'Không tải thêm được sản phẩm.'}finally{if(!ctl.signal.aborted)busy=false}}
+  let result=$derived(isLive?remote:selectProducts(all,filters));let visible=$derived(isLive?result:result.slice(0,limit));let count=$derived(isLive?total:result.length);
+  let title=$derived(page==='search'?'Tìm kiếm':page==='collections'?'Bộ sưu tập':category==='sofa'?'Ghế sofa':category==='all'?'Tất cả sản phẩm':'Ghế băng');
+  function reset(){category=page==='search'?'all':'bench';material='';maxPrice=null;sort='relevant';query='';limit=6}
+  async function showResults(){await tick();resultsEl?.scrollIntoView({behavior:'smooth',block:'start'});}
+  function applyReading(){category='bench';material='Vải dệt';showResults()}
+  let liveSuggestions=$state<CatalogProduct[]>([]);
+  $effect(()=>{const first=remote[0]?.slug;liveSuggestions=[];if(!isLive||!first||category!=='bench'||material||query||maxPrice)return;const ctl=new AbortController();curatedSuggestions(first,ctl.signal).then(s=>{if(!ctl.signal.aborted)liveSuggestions=s}).catch(()=>{});return()=>ctl.abort()});
+  let recommendations=$derived(isLive?liveSuggestions:all.filter(p=>p.id==='noma'||p.id==='cella'));
+</script>
+<main class="browse">
+  <nav class="crumb" aria-label="Đường dẫn"><a href="#/catalog">Khám phá</a> / {title}</nav>
+  <h1>{title}</h1>
+  {#if page==='search'}
+    <form class="search" onsubmit={(e)=>{e.preventDefault();window.location.hash='/search?q='+encodeURIComponent(query)}}><input type="search" placeholder="Tìm tên sản phẩm, chất liệu…" aria-label="Từ khóa" bind:value={query}/><button>Tìm kiếm</button></form>
+  {:else}
+    <p class="helper">Sản phẩm có thể chọn theo hoàn thiện, kích thước và quy cách.</p>
+    <div class="category-rail" aria-label="Danh mục sản phẩm">
+      {#each [{key:'bench',name:'Ghế băng',image:ASSETS.bench},{key:'sofa',name:'Ghế sofa',image:ASSETS.sofa}] as c}
+        <button class={{active:category===c.key}} aria-pressed={category===c.key} onclick={()=>{category=c.key as Category;limit=6}}><img src={c.image} alt=""/><span>{c.name}</span></button>
+      {/each}
+    </div>
+    <section class="bridge"><div class="bridge-intro"><h2>Ghế băng cho góc đọc</h2><p>Chọn chất liệu và kích thước phù hợp.</p></div><button class="scene" onclick={applyReading}><img src={ASSETS.reading} alt="Góc đọc với ghế băng bọc vải"/><strong>Góc đọc</strong><span>Xem lựa chọn</span></button></section>
+  {/if}
+  <div class="toolbar" bind:this={resultsEl}><button class="filter-btn" onclick={()=>filterDialog.showModal()}>Lọc sản phẩm <img src={ASSETS.filter} alt=""/></button>
+    <label class="sort"><span class="sr">Sắp xếp</span><select bind:value={sort}><option value="relevant">Sắp xếp</option><option value="price-asc">Giá: thấp đến cao</option><option value="price-desc">Giá: cao đến thấp</option><option value="name">Tên: A đến Z</option></select></label>
+    <p aria-live="polite">{count} sản phẩm</p>
+  </div>
+  <div class="catalog-results"><aside aria-label="Bộ lọc máy tính"><Filters bind:category bind:material bind:maxPrice {reset}/></aside>
+    <div>{#if busy && !result.length}<p class="loading" role="status">Đang tải sản phẩm…</p>{:else if fault && !result.length}<div class="empty"><p role="alert">{fault}</p><button onclick={()=>revision++}>Thử lại</button></div>{:else if result.length}<div class="grid">{#each visible as p (p.id)}<ProductCard product={p}/>{/each}</div>
+    <div class="continuation"><span>Hiển thị {visible.length} / {count}</span>{#if isLive?more:result.length>limit}<button disabled={busy} onclick={loadMore}>{busy?'Đang tải…':'Xem thêm'}</button>{/if}</div>
+    {#if fault}<p role="alert">{fault}</p>{/if}
+    {:else}<div class="empty"><h2>Chưa có sản phẩm phù hợp</h2><p>Thử chọn danh mục khác hoặc xóa bộ lọc để tiếp tục.</p><button onclick={reset}>Xem tất cả ghế băng</button></div>{/if}</div>
+  </div>
+  {#if !query && !material && !maxPrice && category==='bench'}<Recommendations items={recommendations}/>{/if}
+</main>
+<dialog class="filter-modal" bind:this={filterDialog} aria-label="Lọc sản phẩm"><button class="close" onclick={()=>filterDialog.close()} aria-label="Đóng bộ lọc">Đóng</button><Filters bind:category bind:material bind:maxPrice {reset}/><button class="apply" onclick={()=>{filterDialog.close();showResults()}}>Xem {count} sản phẩm</button></dialog>
+<style>
+.browse{color:var(--ink,#24211d);background:var(--surface,#fffdf9);padding:32px 24px 56px;max-width:1440px;margin:auto;min-height:70vh;box-sizing:border-box}
+.crumb{color:var(--muted,#6f675e);font-size:12px;font-weight:500;line-height:16px;display:block}.crumb a{color:inherit;text-decoration:none}.crumb a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{font-size:26px;line-height:34px;font-weight:600;letter-spacing:-.35px;margin:18px 0 10px}.helper{font-size:13px;line-height:17px;max-width:46ch;color:var(--muted,#6f675e)}
+.category-rail{display:flex;align-items:start;gap:12px;overflow-x:auto;min-height:136px;margin-top:16px}.category-rail button{border:1px solid transparent;box-sizing:border-box;overflow:hidden;border-radius:8px;background:var(--canvas,#f7f3ed);padding:0;cursor:pointer;width:min(148px,44%);flex:none;text-align:left}.category-rail button.active{background:#f2e5ce;border-color:#c9a75b}.category-rail button img{width:100%;height:84px;object-fit:cover;display:block}.category-rail span{font-size:13px;font-weight:500;display:block;padding:12px 2px 9px;line-height:17px}
+.bridge{margin-top:24px;padding:16px 16px 22px;background:#f1ebe3;border-radius:8px}.bridge h2{font-size:16px;line-height:21px;font-weight:600}.bridge p{margin-top:6px;color:var(--muted,#6f675e);font-size:12px;line-height:17px}.scene{display:block;isolation:isolate;position:relative;width:100%;border:0;border-radius:8px;min-height:144px;overflow:hidden;margin-top:14px;text-align:left;background:var(--subtle);cursor:pointer}.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}.scene strong{font-size:13px;position:absolute;left:16px;top:14px;color:var(--ink,#24211d)}.scene span{position:absolute;left:16px;bottom:10px;font-size:11px;color:var(--accent,#805f24);font-weight:500}
+.toolbar{border:1px solid var(--line,#d9d0c5);display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:18px 20px;min-height:104px;box-sizing:border-box}.toolbar p{font-size:13px;line-height:18px;color:var(--muted,#6f675e);grid-column:1/-1;margin-top:3px}.filter-btn,.sort select{width:100%;color:var(--ink,#24211d);background:var(--canvas,#f7f3ed);border:0;border-radius:8px;font:500 13px/18px inherit;padding:0 16px;min-height:40px;text-align:left;cursor:pointer}.filter-btn{display:flex;justify-content:space-between;align-items:center;font-size:13px}.filter-btn img{height:24px;width:24px}.sort{position:relative}.sort select{appearance:none;padding-right:32px;font-size:13px}.sort:after{content:'';width:24px;height:24px;position:absolute;right:12px;top:8px;background:url('/assets/storefront/af776cba04cfae94.png') center/24px no-repeat;pointer-events:none}.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.catalog-results{margin-top:40px}.catalog-results aside{display:none}.grid{display:grid;gap:24px}.continuation{display:flex;justify-content:space-between;align-items:center;margin-top:32px;color:var(--muted,#6f675e);font-size:12px}.continuation button,.empty button{border:0;background:none;color:var(--accent,#805f24);cursor:pointer;font-weight:600}.empty{padding:30px 0}.empty h2{font-size:18px}.empty p{font-size:14px;margin:12px 0;color:var(--muted,#6f675e)}
+.filter-modal{position:fixed;margin:auto 0 0;padding:32px 24px;border:0;border-radius:18px 18px 0 0;background:var(--surface,#fffdf9);width:100%;max-width:100vw;box-sizing:border-box;max-height:85dvh;overflow:auto;color:var(--ink,#24211d)}.filter-modal::backdrop{background:rgba(36,33,29,.35)}.close{float:right;position:relative;z-index:1;border:0;background:none;color:var(--muted);cursor:pointer;padding:4px 6px}.apply,.search button{border:0;border-radius:8px;background:var(--accent,#805f24);color:var(--surface,#fffdf9);padding:12px 18px;cursor:pointer}.apply{margin-top:24px;width:100%}.search{display:flex;gap:8px;margin:18px 0 24px}.search input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:12px;color:inherit;font:inherit}
+@media(min-width:760px){.browse{padding:36px clamp(30px,3.333vw,48px) 60px}.crumb{font-size:13px;line-height:17px}h1{font-size:34px;line-height:42px;margin:17px 0 6px}.helper{font-size:15px;line-height:20px;max-width:none}.category-rail{min-height:160px;margin-top:22px;gap:20px}.category-rail button{width:180px}.category-rail button img{height:104px}.category-rail span{padding:12px}.bridge{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:32px;align-items:start;margin-top:24px;min-height:276px;box-sizing:border-box;padding:24px 32px}.bridge-intro{padding-top:12px}.bridge h2{font-size:18px}.bridge p{font-size:14px}.scene{height:224px;margin:0}.scene strong{font-size:16px;left:24px;top:20px}.scene span{bottom:18px;background:var(--surface);padding:7px 12px;border-radius:4px;font-size:12px}
+.toolbar{display:flex;min-height:56px;align-items:center;justify-content:space-between;border-width:0 0 1px}.toolbar p{order:-1;font-size:14px;margin:0}.sort{width:auto;min-width:165px}.sort select{background:transparent}.toolbar .filter-btn{display:none}.catalog-results{display:grid;grid-template-columns:minmax(155px,16.37%) minmax(0,1fr);gap:clamp(18px,2vw,28px);margin-top:64px}.catalog-results aside{display:block;align-self:start;position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}.continuation{border-top:1px solid var(--line);padding:18px 0;margin-top:28px}.filter-modal{max-width:420px;margin:auto;border-radius:12px}.search{max-width:640px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>

@@ -1,0 +1,13 @@
+import {api} from './api';
+export interface IntakeDto {business_id:string;request_type:'planning_help'|'order_assistance';summary:string;requirements:string;budget_note:string;preferred_contact:string}
+export interface RequestDto extends IntakeDto{id:string;owner_id:string;status:string;created_at:string;updated_at:string}
+export interface Line{product_id:string;variant_id:string;sku:string;label:string;name:string;quantity:number;quoted_unit_price_vnd:number}
+export interface Quote{id:string;proposal_id:string;business_id:string;lines:Line[];total_vnd:number;status:string;valid_until:string;issued_at:string}
+export interface Detail {request:RequestDto;consultations:{id:string;channel:string;scheduled_at:string|null;outcome:string;created_at:string}[];proposals:{id:string;version:number;summary:string;lines:Line[];status:string;shared_at:string|null}[];quotations:Quote[];revisions:{id:string;note:string;created_at:string}[];handoff:null|{id:string;request_id:string;business_id:string;proposal_id:string;quotation_id:string;accepted_by:string;order_id:string|null;created_at:string}}
+const base='/business/requests';
+export const listRequests=(business:string)=>api<RequestDto[]>(base+'?business_id='+encodeURIComponent(business));
+export const createRequest=(body:IntakeDto)=>api<RequestDto>(base,'POST',body);
+export const readRequest=(id:string)=>api<Detail>(base+'/'+encodeURIComponent(id));
+export const reviseRequest=(id:string,note:string)=>api<Detail>(base+'/'+encodeURIComponent(id)+'/revisions','POST',{note});
+export const decide=(id:string,quote:string,accept:boolean)=>api<Detail>(base+'/'+encodeURIComponent(id)+'/'+(accept?'accept':'decline'),'POST',{quotation_id:quote});
+export const displayStatus=(s:string)=>({submitted:'Đã gửi',proposal_shared:'Đã chia sẻ phương án',shared:'Đã chia sẻ',purchased:'Đã mua',consulting:'Đang tư vấn',draft:'Bản nháp',proposed:'Đã có đề xuất',quoted:'Đã phát hành báo giá',quotation_issued:'Đã phát hành báo giá',revision_requested:'Đã yêu cầu điều chỉnh',issued:'Có hiệu lực',expired:'Hết hiệu lực',accepted:'Đã chấp nhận',declined:'Đã từ chối',superseded:'Đã thay thế',closed:'Đã đóng',completed:'Hoàn tất'}[s]??s);

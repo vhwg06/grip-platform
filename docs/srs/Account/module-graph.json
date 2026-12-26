@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "module": "Account",
+  "base": {
+    "id": "BASE",
+    "stateDocs": [
+      "docs/srs/Account/02-grip-account-srs.md",
+      "docs/srs/Account/03-grip-account-ui-ux-research.md"
+    ]
+  },
+  "patches": [
+    {
+      "id": "P002-membership",
+      "parent": "BASE",
+      "taskDoc": "docs/srs/Account/04-membership-reconciliation.md",
+      "stateDocs": [
+        "docs/srs/Account/04-membership-reconciliation.md"
+      ]
+    },
+    {
+      "id": "P003-business-solutions",
+      "parent": "P002-membership",
+      "taskDoc": "docs/srs/Account/05-business-solutions-reconciliation.md",
+      "stateDocs": [
+        "docs/srs/Account/05-business-solutions-reconciliation.md"
+      ]
+    }
+  ]
+}

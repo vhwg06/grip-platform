@@ -1,0 +1,518 @@
+module,use_case,kind,frame,node_id,width,height,reference,visual_acceptance
+Catalog Admin,Product management,Screen,Product list / Loaded / Desktop 1440,742:1206,1440,840,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,Screen,Product workspace / Draft ready / Desktop 1440,743:1257,1440,2240,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,Screen,Product workspace / Draft ready / Mobile 390,744:1386,390,2260,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product workspace / Draft without options / Desktop 1440,744:1460,1440,1636,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Publish readiness / Blocked / Desktop 1440,744:1504,1440,1040,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product workspace / Preview open / Desktop 1440,744:1545,1440,960,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product lifecycle / Active / Desktop 1440,757:2139,1440,1080,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product lifecycle / Discontinued / Desktop 1440,757:2162,1440,880,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product workspace / Preview resolved / Than 3 chỗ / Desktop 1440,790:39,1440,960,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,Screen,Product list / Loaded / Mobile 390,790:90,390,1120,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product workspace / Draft without options / Mobile 390,790:92,390,1790,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Publish readiness / Blocked / Mobile 390,790:93,390,1220,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product workspace / Preview open / Mobile 390,790:94,390,1200,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product lifecycle / Active / Mobile 390,790:95,390,1150,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product lifecycle / Discontinued / Mobile 390,790:96,390,1150,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product workspace / Preview resolved / Than 3 chỗ / Mobile 390,792:349,390,1200,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product workspace / Preview unavailable / Than 2 chỗ / Desktop 1440,815:953,1440,960,metadata inspected; geometry only,not visually verified
+Catalog Admin,Product management,State,Product workspace / Preview unavailable / Than 2 chỗ / Mobile 390,815:1000,390,1200,metadata inspected; geometry only,not visually verified
+Catalog Admin,Catalog reference administration,Screen,Catalog references / Loaded / Desktop 1440,756:2008,1440,980,metadata inspected; geometry only,not visually verified
+Catalog Admin,Catalog reference administration,Screen,Catalog references / Loaded / Mobile 390,790:91,390,900,metadata inspected; geometry only,not visually verified
+Catalog Admin,Promotion management,Screen,Promotions / Destination / Loaded / Desktop 1440,1057:1327,1440,1280,metadata inspected; geometry only,not visually verified
+Catalog Admin,Promotion management,Screen,Promotions / Destination / Loaded / Mobile 390,1057:1328,390,1360,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Sign in / Invalid credentials / Mobile 390,838:1443,390,760,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Account Overview / Signed in / Desktop 1440,838:1444,1440,1080,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Account Overview / Signed in / Mobile 390,838:1445,390,1240,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Saved Delivery Information / List / Desktop 1440,838:1446,1440,1000,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Saved Delivery Information / Empty / Desktop 720,838:1447,720,620,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Saved Delivery Information / Add / Desktop 720,838:1448,720,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Saved Delivery Information / Edit / Desktop 720,838:1449,720,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Saved Delivery Information / Delete confirmation / Desktop 720,838:1450,720,560,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Personal Information / Read first / Desktop 720,838:1451,720,720,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Personal Information / Edit / Desktop 720,838:1452,720,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Login & Security / Default / Desktop 720,838:1453,720,620,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Sign in / Submitting / Mobile 390,840:2074,390,760,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Saved Delivery Information / List / Mobile 390,840:2091,390,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Saved Delivery Information / Add / Mobile 390,840:2111,390,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Saved Delivery Information / Edit / Mobile 390,840:2129,390,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Saved Delivery Information / Delete confirmation / Mobile 390,840:2147,390,600,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Personal Information / Read first / Mobile 390,840:2156,390,700,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Personal Information / Edit / Mobile 390,840:2177,390,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Login & Security / Default / Mobile 390,840:2195,390,620,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Saved Delivery Information / Saving / Mobile 390,840:2228,390,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Personal Information / Saving / Mobile 390,840:2246,390,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Account Overview / No orders / Desktop 720,843:2361,1440,1080,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Account Overview / Loading / Desktop 720,843:2362,1440,1080,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Account Overview / Error / Desktop 720,843:2363,1440,1080,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Saved Delivery Information / Invalid form / Mobile 390,843:2364,390,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Saved Delivery Information / Save error / Mobile 390,843:2365,390,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Personal Information / Invalid form / Mobile 390,843:2366,390,700,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Personal Information / Save error / Mobile 390,843:2367,390,700,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Saved Delivery Information / Empty / Mobile 390,845:2541,390,620,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Account Overview / No orders / Mobile 390,845:2723,390,1180,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Account Overview / Loading / Mobile 390,845:2724,390,1180,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Account Overview / Error / Mobile 390,845:2725,390,1180,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Sign in / Invalid credentials / Desktop 1440,861:3447,1440,760,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Sign in / Submitting / Desktop 1440,861:3474,1440,760,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Saved Delivery Information / Saving / Desktop 720,861:3501,720,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Saved Delivery Information / Invalid form / Desktop 720,861:3516,720,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Saved Delivery Information / Save error / Desktop 720,861:3531,720,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Personal Information / Saving / Desktop 720,861:3546,720,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Personal Information / Invalid form / Desktop 720,861:3560,720,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Personal Information / Save error / Desktop 720,861:3574,720,780,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Business Membership / Overview / Owner / Desktop 1440,1079:20886,1440,1080,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Business Membership / Overview / Owner / Mobile 390,1079:20941,390,1300,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Business Membership / Overview / Member read-only / Mobile 390,1079:20992,390,760,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Business Membership / Invitation received / Mobile 390,1079:21009,390,700,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Business Membership / Transfer ownership / Confirmation / Desktop 720,1079:21026,720,560,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Business Membership / Remove member / Confirmation / Mobile 390,1079:21039,390,620,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Business Membership / Change member role / Confirmation / Mobile 390,1080:21183,390,720,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,State,Business Membership / Change member role / Confirmation / Desktop 720,1080:21184,720,600,metadata inspected; geometry only,not visually verified
+Account,Public account continuity,Screen,Sign in / Default / Mobile 390,840:2057,390,760,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,Screen,Customer list / Default / Desktop 1440,838:1814,1440,900,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer list / No results / Desktop 720,838:1815,720,580,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer list / Error / Desktop 720,838:1816,720,580,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,Screen,Customer detail / Overview / Desktop 1440,838:1817,1440,1040,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,Screen,Customer detail / Overview / Mobile 390,838:1818,390,1480,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Edit account info / Desktop 720,838:1819,720,760,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Disable confirmation / Desktop 720,838:1820,720,560,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Mutation error / Desktop 720,838:1821,720,520,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,Screen,Customer list / Default / Mobile 390,838:1822,390,820,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Saving / Desktop 720,841:2271,720,620,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Disabling / Desktop 720,841:2285,720,560,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Saving / Mobile 390,841:2298,390,640,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Disabling / Mobile 390,841:2311,390,560,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer list / Searching / Desktop 720,843:2368,720,580,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer list / No results / Mobile 390,845:2542,390,600,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer list / Error / Mobile 390,845:2543,390,600,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer list / Searching / Mobile 390,845:2544,390,620,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Edit account info / Mobile 390,849:2813,390,760,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Disable confirmation / Mobile 390,849:2834,390,560,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Mutation error / Mobile 390,849:2843,390,520,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Edit saved delivery / Desktop 720,856:2931,720,760,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,State,Customer detail / Edit saved delivery / Mobile 390,856:2948,390,760,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,Screen,Business list / Default / Desktop 1440,1079:21063,1440,900,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,Screen,Business list / Default / Mobile 390,1079:21093,390,820,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,Screen,Business detail / Overview / Desktop 1440,1079:21114,1440,1040,metadata inspected; geometry only,not visually verified
+Account,Customer account administration,Screen,Business detail / Overview / Mobile 390,1079:21147,390,1038,metadata inspected; geometry only,not visually verified
+Account,Admin access management,Screen,Admin Access List / Default / Desktop 1440,838:1990,1440,760,metadata inspected; geometry only,not visually verified
+Account,Admin access management,Screen,Admin Access Detail / Overview / Desktop 720,838:1991,720,780,metadata inspected; geometry only,not visually verified
+Account,Admin access management,State,Admin Access / Last privileged admin blocked / Desktop 720,838:1992,720,600,metadata inspected; geometry only,not visually verified
+Account,Admin access management,Screen,Admin Access List / Default / Mobile 390,838:1993,390,980,metadata inspected; geometry only,not visually verified
+Account,Admin access management,State,Admin Access / Changing role / Processing / Desktop 720,841:2323,720,600,metadata inspected; geometry only,not visually verified
+Account,Admin access management,Screen,Admin Access Detail / Overview / Mobile 390,845:2545,390,820,metadata inspected; geometry only,not visually verified
+Account,Admin access management,State,Admin Access / Change role / Confirmation / Desktop 720,845:2546,720,680,metadata inspected; geometry only,not visually verified
+Account,Admin access management,State,Admin Access / Remove access / Confirmation / Desktop 720,845:2547,720,600,metadata inspected; geometry only,not visually verified
+Account,Admin access management,State,Admin Access / Changing role / Processing / Mobile 390,845:2548,390,600,metadata inspected; geometry only,not visually verified
+Account,Admin access management,State,Admin Access / Last privileged admin blocked / Mobile 390,845:2549,390,600,metadata inspected; geometry only,not visually verified
+Account,Admin access management,State,Admin Access / Change role / Confirmation / Mobile 390,845:2550,390,760,metadata inspected; geometry only,not visually verified
+Account,Admin access management,State,Admin Access / Remove access / Confirmation / Mobile 390,845:2551,390,620,metadata inspected; geometry only,not visually verified
+Account,,Screen,My Orders / Projection / Desktop 1440,838:1454,1440,900,metadata inspected; geometry only,not visually verified
+Account,,Screen,My Orders / Projection / Mobile 390,840:2210,390,900,metadata inspected; geometry only,not visually verified
+Account,,State,Business Membership / Multiple businesses / Context chooser / Desktop 720,1079:20978,720,620,metadata inspected; geometry only,not visually verified
+Account,,State,Business Membership / Multiple businesses / Context chooser / Mobile 390,1109:1004,390,560,metadata inspected; geometry only,not visually verified
+Account,,Screen,Sign in / Default / Desktop 1440,838:1442,1440,760,metadata inspected; geometry only,not visually verified
+Content,Public Content discovery,Screen,Content / Ideas Hub / Default / Desktop 1440,864:3790,1440,1140,metadata inspected; geometry only,not visually verified
+Content,Public Content discovery,Screen,Content / Ideas Hub / Default / Mobile 390,864:3830,390,1540,metadata inspected; geometry only,not visually verified
+Content,Public Content discovery,State,Content / Ideas Hub / Empty / Desktop 720,864:3853,720,520,metadata inspected; geometry only,not visually verified
+Content,Public Content discovery,State,Content / Ideas Hub / Empty / Mobile 390,864:3861,390,600,metadata inspected; geometry only,not visually verified
+Content,Public Content discovery,Screen,Content / Taxonomy result / Room or topic / Desktop 1440,864:3868,1440,752,metadata inspected; geometry only,not visually verified
+Content,Public Content discovery,Screen,Content / Taxonomy result / Room or topic / Mobile 390,864:3887,390,984,metadata inspected; geometry only,not visually verified
+Content,Public reading and shopping guidance,Screen,Content / Idea Article / Standard / Desktop 1440,864:3904,1440,1260,metadata inspected; geometry only,not visually verified
+Content,Public reading and shopping guidance,Screen,Content / Idea Article / Standard / Mobile 390,864:3929,390,1400,metadata inspected; geometry only,not visually verified
+Content,Public reading and shopping guidance,State,Content / Idea Article / With product references / Desktop 1440,864:3949,1440,1314,metadata inspected; geometry only,not visually verified
+Content,Public reading and shopping guidance,State,Content / Idea Article / With product references / Mobile 390,864:3986,390,1764,metadata inspected; geometry only,not visually verified
+Content,Public reading and shopping guidance,State,Content / Idea Article / Product reference degraded / Desktop 1440,864:4012,1440,964,metadata inspected; geometry only,not visually verified
+Content,Public reading and shopping guidance,State,Content / Idea Article / Product reference degraded / Mobile 390,864:4032,390,1144,metadata inspected; geometry only,not visually verified
+Content,Public reading and shopping guidance,Screen,Content / Guide / Standard / Desktop 1440,864:4047,1440,1064,metadata inspected; geometry only,not visually verified
+Content,Public reading and shopping guidance,Screen,Content / Guide / Standard / Mobile 390,864:4073,390,1264,metadata inspected; geometry only,not visually verified
+Content,Public editorial landing,Screen,Content / Editorial Landing / Standard / Desktop 1440,864:4098,1440,1500,metadata inspected; geometry only,not visually verified
+Content,Public editorial landing,Screen,Content / Editorial Landing / Standard / Mobile 390,864:4144,390,1750,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,Screen,Content Admin / Content inventory / Default / Desktop 1440,864:4253,1440,760,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,Screen,Content Admin / Content inventory / Default / Mobile 390,864:4315,390,940,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,State,Content Admin / Content inventory / Filtered / Desktop 720,864:4345,720,560,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,State,Content Admin / Content inventory / Empty / Desktop 720,864:4359,720,560,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,State,Content Admin / Content inventory / Search no result / Mobile 390,864:4368,390,620,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,Screen,Content Admin / Featured Content / Ordered placement / Desktop 1440,864:4376,1440,960,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,Screen,Content Admin / Featured Content / Ordered placement / Mobile 390,864:4413,390,1100,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,State,Content Admin / Featured Content / Published not featured / Desktop 720,864:4174,720,600,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,State,Content Admin / Featured Content / Published not featured / Mobile 390,864:4183,390,700,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,State,Content Admin / Content inventory / Unpublished / Desktop 720,876:7550,720,560,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,State,Content Admin / Content inventory / Archived / Desktop 720,876:7571,720,560,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,State,Content Admin / Content inventory / Unpublished / Mobile 390,876:7592,390,620,metadata inspected; geometry only,not visually verified
+Content,Admin Content inventory and curation,State,Content Admin / Content inventory / Archived / Mobile 390,876:7611,390,620,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,Screen,Content Admin / Idea Article Editor / Draft / Desktop 1440,864:6118,1440,2100,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,Screen,Content Admin / Idea Article Editor / Draft / Mobile 390,864:6119,390,2500,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,Screen,Content Admin / Guide Editor / Draft / Desktop 1440,864:6120,1440,1720,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,Screen,Content Admin / Guide Editor / Draft / Mobile 390,864:6121,390,1900,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,Screen,Content Admin / Editorial Landing Editor / Draft / Desktop 1440,864:6122,1440,2180,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,Screen,Content Admin / Editorial Landing Editor / Draft / Mobile 390,864:6123,390,2300,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Published + draft changes / Desktop 720,864:6124,720,700,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Validation errors / Desktop 720,864:6125,720,700,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Catalog reference picker / Product and category / Desktop 720,864:6126,720,850,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Invalid Catalog reference warning / Desktop 720,864:6127,720,750,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Published / No changes / Desktop 720,864:7077,720,700,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,Screen,Content Admin / Create content / Type selection / Desktop 720,876:7502,720,620,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,Screen,Content Admin / Create content / Type selection / Mobile 390,876:7526,390,760,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Remove block / Confirmation / Desktop 720,879:8013,720,750,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Remove block / Confirmation / Mobile 390,879:8014,390,750,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Draft save failure / Desktop 720,882:8452,720,600,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Draft save failure / Mobile 390,882:8468,390,700,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Draft save loading / Desktop 720,882:8516,720,550,metadata inspected; geometry only,not visually verified
+Content,Admin structured authoring,State,Content Admin / Draft save loading / Mobile 390,882:8529,390,600,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,Screen,Content Admin / Preview / Draft / Desktop 1440,864:6713,1440,1500,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,Screen,Content Admin / Preview / Draft / Mobile 390,864:6714,390,1800,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Publish now / Ready / Desktop 720,864:6715,720,600,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Schedule publish / Form / Desktop 720,864:6716,720,700,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Schedule unpublish / Form / Desktop 720,864:6717,720,700,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Scheduled / Publish pending / Desktop 720,864:6718,720,650,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Scheduled action failure / Desktop 720,864:6719,720,650,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Archive confirmation / Desktop 720,864:6720,720,650,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Unpublish now / Confirmation / Desktop 720,864:6721,720,600,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Cancel schedule / Confirmation / Desktop 720,864:6722,720,600,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Publish failure / Desktop 720,882:8484,720,600,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Publish failure / Mobile 390,882:8500,390,700,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Publish loading / Desktop 720,882:8542,720,550,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Publish loading / Mobile 390,882:8555,390,600,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Schedule conflict / Invalid action order / Desktop 720,882:8568,720,700,metadata inspected; geometry only,not visually verified
+Content,Admin preview and publication lifecycle,State,Content Admin / Schedule conflict / Invalid action order / Mobile 390,882:8589,390,760,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,Screen,Public catalog / Browse / Loaded / Desktop 1440,864:4561,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,Screen,Public catalog / Browse / Loaded / Mobile 390,864:4562,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,Screen,Public catalog / Product detail / Default Variant / Desktop 1440,864:4563,1440,1800,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,Screen,Public catalog / Product detail / Default Variant / Mobile 390,864:4564,390,2600,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Product detail / Selection resolved / Automatic discount / Mobile 390,864:4565,390,2600,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Product detail / Selection resolved / Automatic discount / Desktop 1440,864:4566,1440,1800,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Product detail / Selection unavailable / Desktop 1440,867:7203,1440,1800,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Product detail / Selection unavailable / Mobile 390,867:7284,390,2600,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Filter applied / Group expanded / Desktop 1440,924:112,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Filter open / Mobile 390,924:243,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Direct add / Success / Desktop 1440,952:1600,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Direct add / Success / Mobile 390,952:1733,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Requires options / Desktop 1440,952:1803,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Requires options / Mobile 390,952:1936,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Pending / Desktop 1440,952:2006,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Pending / Mobile 390,952:2139,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Error / Desktop 1440,952:2209,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Error / Mobile 390,952:2342,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Product detail / Missing Selection / Desktop 1440,954:2902,1440,1800,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Product detail / Missing Selection / Mobile 390,954:3043,390,2640,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Product detail / Out of Stock / Desktop 1440,954:3168,1440,1800,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Product detail / Out of Stock / Mobile 390,954:3311,390,2600,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Product detail / Purchase Limit / Desktop 1440,954:3438,1440,1800,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Product detail / Purchase Limit / Mobile 390,954:3581,390,2600,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Unavailable / Desktop 1440,954:3708,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Unavailable / Mobile 390,954:3863,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Direct add / Default / Desktop 1440,957:3969,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Direct add / Default / Mobile 390,957:4127,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Direct add / Hover / Desktop 1440,957:4216,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Direct add / Hover / Mobile 390,957:4374,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Direct add / Focus / Desktop 1440,957:4463,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Product tile / Direct add / Focus / Mobile 390,957:4621,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Merchandising coverage / Authoritative Flash Sale / Desktop 1440,961:4742,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Merchandising coverage / Authoritative Flash Sale / Mobile 390,961:4897,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Promotions / Automatic discount / Desktop 1440,1057:1069,1440,2360,metadata inspected; geometry only,not visually verified
+Catalog Public,Public browse ProductModel and resolve Variant,State,Public catalog / Browse / Promotions / Automatic discount / Mobile 390,1057:1232,390,2220,metadata inspected; geometry only,not visually verified
+Catalog Public,,State,Public catalog / Product detail / Add to cart / Pending / Desktop 1440,952:874,1440,1800,metadata inspected; geometry only,not visually verified
+Catalog Public,,State,Public catalog / Product detail / Add to cart / Pending / Mobile 390,952:1003,390,2600,metadata inspected; geometry only,not visually verified
+Catalog Public,,State,Public catalog / Product detail / Add to cart / Success / Desktop 1440,952:1116,1440,1800,metadata inspected; geometry only,not visually verified
+Catalog Public,,State,Public catalog / Product detail / Add to cart / Success / Mobile 390,952:1245,390,2600,metadata inspected; geometry only,not visually verified
+Catalog Public,,State,Public catalog / Product detail / Add to cart / Error / Desktop 1440,952:1358,1440,1800,metadata inspected; geometry only,not visually verified
+Catalog Public,,State,Public catalog / Product detail / Add to cart / Error / Mobile 390,952:1487,390,2600,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Payment / Failure / Desktop 1440,864:5079,1440,860,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Payment / Failure / Mobile 390,864:5080,390,900,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Revalidation conflict / Desktop 1440,878:7644,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Revalidation conflict / Mobile 390,878:7711,390,980,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Buyer & Delivery / Invalid / Desktop 1440,878:7784,1440,1180,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Buyer & Delivery / Invalid / Mobile 390,878:7832,390,1260,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon applied / Desktop 1440,1031:445,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon applied / Mobile 390,1031:516,390,980,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon invalid / Desktop 1440,1031:571,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon invalid / Mobile 390,1031:642,390,980,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon not started / Mobile 390,1059:1725,390,980,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon not started / Desktop 1440,1059:1781,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon expired / Desktop 1440,1059:1852,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon expired / Mobile 390,1059:1923,390,980,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon minimum not met / Mobile 390,1059:1979,390,980,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon minimum not met / Desktop 1440,1059:2035,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon not applicable / Desktop 1440,1060:2138,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon not applicable / Mobile 390,1060:2212,390,980,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon usage limit reached / Desktop 1440,1060:2271,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Manage Shopping Bag / Coupon usage limit reached / Mobile 390,1060:2345,390,980,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Buyer & Delivery / Business context unavailable / Desktop 1440,1078:20781,1440,1180,metadata inspected; geometry only,not visually verified
+Checkout,Checkout / Purchase journey,State,Checkout / Buyer & Delivery / Business context unavailable / Mobile 390,1078:20826,390,1260,metadata inspected; geometry only,not visually verified
+Checkout,Checkout Admin / Find → Read,Screen,Checkout Admin / Order list / Default / Desktop 1440,864:5732,1440,760,metadata inspected; geometry only,not visually verified
+Checkout,Checkout Admin / Find → Read,Screen,Checkout Admin / Order list / Default / Mobile 390,864:5733,390,940,metadata inspected; geometry only,not visually verified
+Checkout,Checkout Admin / Find → Read,State,Checkout Admin / Order list / No results / Desktop 720,864:5856,720,560,metadata inspected; geometry only,not visually verified
+Checkout,Checkout Admin / Find → Read,State,Checkout Admin / Order list / No results / Mobile 390,864:5857,390,620,metadata inspected; geometry only,not visually verified
+Checkout,Checkout Admin / Find → Read,Screen,Checkout Admin / Order detail / Read only / Desktop 1440,864:6029,1440,1160,metadata inspected; geometry only,not visually verified
+Checkout,Checkout Admin / Find → Read,Screen,Checkout Admin / Order detail / Read only / Mobile 390,864:6030,390,1320,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Buyer & Delivery / Default / Desktop 1440,864:4868,1440,1180,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Buyer & Delivery / Default / Mobile 390,864:4872,390,1260,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Manage Shopping Bag / PurchaseHandoff accepted / Desktop 1440,1087:21261,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Manage Shopping Bag / PurchaseHandoff accepted / Mobile 390,1087:21335,390,1036,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Manage Shopping Bag / PurchaseHandoff revalidation required / Desktop 1440,1087:21391,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Manage Shopping Bag / PurchaseHandoff revalidation required / Mobile 390,1087:21462,390,1036,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Manage Shopping Bag / Loaded / Desktop 1440,864:4553,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Manage Shopping Bag / Loaded / Mobile 390,864:4554,390,980,metadata inspected; geometry only,not visually verified
+Checkout,,Screen,Checkout / Payment / Default / Desktop 1440,864:5014,1440,760,metadata inspected; geometry only,not visually verified
+Checkout,,Screen,Checkout / Payment / Default / Mobile 390,864:5015,390,920,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Buyer & Delivery / Business context selected / Desktop 1440,1077:20543,1440,1180,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Buyer & Delivery / Business context selected / Mobile 390,1077:20591,390,1260,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Review & Place Order / Business context selected / Desktop 1440,1077:20637,1440,1120,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Review & Place Order / Business context selected / Mobile 390,1077:20692,390,1312,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Order placed / Business context snapshot / Desktop 1440,1077:20749,1440,680,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Order placed / Business context snapshot / Mobile 390,1077:20762,390,620,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Payment / Business context selected / Desktop 1440,1102:274,1440,760,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Payment / Business context selected / Mobile 390,1102:307,390,920,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Review & Place Order / Ready / Desktop 1440,864:5240,1440,1120,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Review & Place Order / Ready / Mobile 390,864:5241,390,1312,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Order placed / Success / Desktop 1440,864:5500,1440,680,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Order placed / Success / Mobile 390,864:5503,390,620,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Payment / Business context selected / Terms accepted / Desktop 1440,1113:1239,1440,760,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Payment / Business context selected / Terms accepted / Mobile 390,1113:1274,390,920,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Manage Shopping Bag / Coupon entry / Desktop 1440,1030:233,1440,1080,metadata inspected; geometry only,not visually verified
+Checkout,,State,Checkout / Manage Shopping Bag / Coupon entry / Mobile 390,1030:304,390,980,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,My Orders / Empty / Desktop 720,967:5025,720,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,My Orders / Empty / Mobile 390,967:5026,390,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,Track Order / Lookup / Desktop 720,967:5027,720,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,Track Order / Lookup / Mobile 390,967:5028,390,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,Track Order / Safe failure / Desktop 720,967:5029,720,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,Track Order / Safe failure / Mobile 390,967:5030,390,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,My Orders / Loading / Desktop 720,967:5031,720,620,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,My Orders / Loading / Mobile 390,967:5032,390,620,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,My Orders / Incremental loading / Desktop 720,967:5033,720,620,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,My Orders / Incremental loading / Mobile 390,967:5034,390,620,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,My Orders / Failure / Desktop 720,968:6877,720,620,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,My Orders / Failure / Mobile 390,968:6878,390,620,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,Order Detail / Active single fulfillment / Desktop 1440,968:5275,1440,1320,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,My Orders / Loaded / Desktop 1440,967:5023,1440,900,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,Orders / Active queue / Mobile 390,968:5917,390,1060,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,Order Detail / Active single fulfillment / Mobile 390,968:5276,390,1480,metadata inspected; geometry only,not visually verified
+Order,Public Order Access / Find and re-enter,Screen,My Orders / Loaded / Mobile 390,967:5024,390,900,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Active split fulfillment / Desktop 1440,968:5277,1440,1380,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Active split fulfillment / Mobile 390,968:5278,390,1500,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / In transit / Desktop 1440,968:5279,1440,1180,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / In transit / Mobile 390,968:5280,390,1440,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Completed / Desktop 1440,968:5281,1440,1160,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Completed / Mobile 390,968:5282,390,1260,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Canceled / Desktop 1440,968:5283,1440,1180,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Canceled / Mobile 390,968:5284,390,1260,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Reschedule fulfillment / Result / Desktop 720,968:5289,720,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Reschedule fulfillment / Result / Mobile 390,968:5290,390,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order action / Stale failure / Desktop 720,968:5291,720,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order action / Stale failure / Mobile 390,968:5292,390,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Loading / Desktop 720,970:6974,720,720,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Loading / Mobile 390,970:6975,390,780,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Unavailable / Desktop 720,970:7004,720,620,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Unavailable / Mobile 390,970:7005,390,700,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Document unavailable / Desktop 720,970:7034,720,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Document unavailable / Mobile 390,970:7035,390,800,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Eligibility loading / Desktop 720,970:7074,720,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order Detail / Eligibility loading / Mobile 390,970:7075,390,820,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order action / Mutation failure / Desktop 720,973:7131,720,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order action / Mutation failure / Mobile 390,973:7132,390,800,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order action / Refresh failed after success / Desktop 720,973:7133,720,760,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Order action / Refresh failed after success / Mobile 390,973:7134,390,820,metadata inspected; geometry only,not visually verified
+Order,Public Order Detail / Understand and act,Screen,Orders / Active queue / Desktop 1440,968:5916,1440,980,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Orders / All / Desktop 1440,968:5918,1440,980,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Orders / All / Mobile 390,968:5919,390,1060,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Orders / Loading / Desktop 720,968:5920,720,620,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Orders / Loading / Mobile 390,968:5921,390,700,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Orders / No results / Desktop 720,968:5922,720,620,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Orders / No results / Mobile 390,968:5923,390,700,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order Detail / Active single fulfillment / Admin Desktop 1440,968:5924,1440,1500,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order Detail / Active single fulfillment / Admin Mobile 390,968:5925,390,1740,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order Detail / Split fulfillment / Admin Desktop 1440,968:5926,1440,1540,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order Detail / Split fulfillment / Admin Mobile 390,968:5927,390,1780,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order Detail / Completed / Admin Desktop 1440,968:5928,1440,1280,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order Detail / Completed / Admin Mobile 390,968:5929,390,1440,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order Detail / Canceled / Admin Desktop 1440,968:5930,1440,1320,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order Detail / Canceled / Admin Mobile 390,968:5931,390,1440,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Cancel order / Stale failure / Admin Desktop 720,968:5934,720,760,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Cancel order / Stale failure / Admin Mobile 390,968:5935,390,780,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Reschedule fulfillment / Result / Admin Desktop 720,968:5938,720,900,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Reschedule fulfillment / Result / Admin Mobile 390,968:5939,390,800,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order Detail / Unavailable / Admin Desktop 720,968:5940,720,620,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order Detail / Unavailable / Admin Mobile 390,968:5941,390,700,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Orders / Empty / No orders exist / Desktop 720,970:6906,720,620,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Orders / Empty / No orders exist / Mobile 390,970:6923,390,700,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Orders / Error / Load error / Desktop 720,970:6939,720,620,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Orders / Error / Load error / Mobile 390,970:6957,390,700,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order action / Mutation failure / Admin Desktop 720,973:7209,720,760,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order action / Mutation failure / Admin Mobile 390,973:7210,390,820,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order action / Refresh failed after success / Admin Desktop 720,973:7211,720,760,metadata inspected; geometry only,not visually verified
+Order,"Admin Order Operations / Find, orient, act, verify",Screen,Order action / Refresh failed after success / Admin Mobile 390,973:7212,390,820,metadata inspected; geometry only,not visually verified
+Order,,Screen,Cancel order / Confirmation / Desktop 720,968:5285,720,720,metadata inspected; geometry only,not visually verified
+Order,,Screen,Cancel order / Confirmation / Mobile 390,968:5286,390,720,metadata inspected; geometry only,not visually verified
+Order,,Screen,Reschedule fulfillment / Selection / Desktop 720,968:5287,720,860,metadata inspected; geometry only,not visually verified
+Order,,Screen,Reschedule fulfillment / Selection / Mobile 390,968:5288,390,920,metadata inspected; geometry only,not visually verified
+Order,,Screen,Cancel order / Confirmation / Admin Desktop 720,968:5932,720,940,metadata inspected; geometry only,not visually verified
+Order,,Screen,Cancel order / Confirmation / Admin Mobile 390,968:5933,390,780,metadata inspected; geometry only,not visually verified
+Order,,Screen,Reschedule fulfillment / Selection / Admin Desktop 720,968:5936,720,1040,metadata inspected; geometry only,not visually verified
+Order,,Screen,Reschedule fulfillment / Selection / Admin Mobile 390,968:5937,390,900,metadata inspected; geometry only,not visually verified
+Aftersales,Admin Aftersales / Find supported cases,Screen,Admin case search / Results / Desktop 1440,978:7879,1440,980,metadata inspected; geometry only,not visually verified
+Aftersales,Admin Aftersales / Find supported cases,Screen,Admin case search / Results / Mobile 390,978:7880,390,1120,metadata inspected; geometry only,not visually verified
+Aftersales,Admin Aftersales / Find supported cases,Screen,Admin case search / No results / Desktop 720,978:7881,720,760,metadata inspected; geometry only,not visually verified
+Aftersales,Admin Aftersales / Find supported cases,Screen,Admin case search / No results / Mobile 390,978:7882,390,900,metadata inspected; geometry only,not visually verified
+Aftersales,"Admin Aftersales / Inspect, act, and verify",Screen,Admin case detail / Supported actions / Desktop 1440,978:7977,1440,1120,metadata inspected; geometry only,not visually verified
+Aftersales,"Admin Aftersales / Inspect, act, and verify",Screen,Admin case detail / Supported actions / Mobile 390,978:8029,390,1640,metadata inspected; geometry only,not visually verified
+Aftersales,"Admin Aftersales / Inspect, act, and verify",Screen,Admin case detail / Evidence unavailable / Desktop 720,978:8073,720,760,metadata inspected; geometry only,not visually verified
+Aftersales,"Admin Aftersales / Inspect, act, and verify",Screen,Admin case detail / Evidence unavailable / Mobile 390,978:8098,390,900,metadata inspected; geometry only,not visually verified
+Aftersales,"Admin Aftersales / Inspect, act, and verify",Screen,Admin case detail / Action failure / Desktop 720,978:8120,720,760,metadata inspected; geometry only,not visually verified
+Aftersales,"Admin Aftersales / Inspect, act, and verify",Screen,Admin case detail / Action failure / Mobile 390,978:8147,390,900,metadata inspected; geometry only,not visually verified
+Aftersales,"Admin Aftersales / Inspect, act, and verify",Screen,Admin case detail / Refresh pending / Desktop 720,978:8171,720,760,metadata inspected; geometry only,not visually verified
+Aftersales,"Admin Aftersales / Inspect, act, and verify",Screen,Admin case detail / Refresh pending / Mobile 390,978:8197,390,900,metadata inspected; geometry only,not visually verified
+Aftersales,"Admin Aftersales / Inspect, act, and verify",Screen,Admin case detail / Missing-order fulfillment context / Desktop 720,983:8350,720,900,metadata inspected; geometry only,not visually verified
+Aftersales,"Admin Aftersales / Inspect, act, and verify",Screen,Admin case detail / Missing-order fulfillment context / Mobile 390,983:8351,390,1060,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Order detail / Aftersales intent entry / Desktop 1440,978:7331,1440,980,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Order detail / Aftersales intent entry / Mobile 390,978:7332,390,1120,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Prepared request and next step / Desktop 720,978:7405,720,980,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Prepared request and next step / Mobile 390,978:7406,390,1160,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Missing order item / Split delivery context / Desktop 720,978:7517,720,1080,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Missing order item / Split delivery context / Mobile 390,978:7518,390,1180,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Existing case / Backend-safe status / Desktop 720,978:7789,720,700,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Existing case / Backend-safe status / Mobile 390,978:7790,390,730,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Select eligible item and quantity / Desktop 720,978:7403,720,680,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Select eligible item and quantity / Mobile 390,978:7404,390,740,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Damaged item / Customer Service route / Desktop 720,978:7519,720,1040,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Damaged item / Customer Service route / Mobile 390,978:7520,390,1180,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Missing order item / No active delivery / Customer Service route / Desktop 720,993:9043,720,1080,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Missing order item / No active delivery / Customer Service route / Mobile 390,993:9081,390,1180,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Missing product part / Support route without parts contract / Desktop 720,978:7629,720,920,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Missing product part / Support route without parts contract / Mobile 390,978:7630,390,1050,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Quality problem / Evidence not required / Desktop 720,978:7677,720,820,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Quality problem / Evidence not required / Mobile 390,978:7678,390,820,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Warranty help / Coverage review / Desktop 720,978:7679,720,1020,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Warranty help / Coverage review / Mobile 390,978:7680,390,1160,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Stale eligibility / Desktop 720,987:8528,720,1060,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Stale eligibility / Mobile 390,987:8572,390,1160,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Ineligible / Desktop 720,987:8613,720,1060,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Ineligible / Mobile 390,987:8657,390,1160,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Submission failure / Desktop 720,987:8698,720,1060,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Submission failure / Mobile 390,987:8742,390,1160,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Reason required / Desktop 720,995:9170,720,1060,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Return item / Reason required / Mobile 390,995:9214,390,1160,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Damaged item / Stale support eligibility / Desktop 720,987:8783,720,1040,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Damaged item / Stale support eligibility / Mobile 390,987:8821,390,1180,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Damaged item / Ineligible support route / Desktop 720,987:8856,720,1040,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Damaged item / Ineligible support route / Mobile 390,987:8894,390,1180,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Damaged item / Support submission failure / Desktop 720,987:8929,720,1040,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Damaged item / Support submission failure / Mobile 390,987:8967,390,1180,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Existing case / Load failure with reference preserved / Desktop 720,978:7791,720,760,metadata inspected; geometry only,not visually verified
+Aftersales,,Screen,Existing case / Load failure with reference preserved / Mobile 390,978:7792,390,940,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Save for later / Success,1002:9606,672,120,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Save for later / Failure,1002:9609,672,144,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Save for later / Success,1002:9618,342,120,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Save for later / Failure,1002:9621,342,160,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,Screen,Saved Lists / Named list detail / Current catalog state / Desktop 1440,1001:9462,1440,1180,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,Screen,Saved Lists / Named list detail / Current catalog state / Mobile 390,1001:9463,390,1520,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,Screen,Shared list / Recipient read-only / Desktop 1440,1001:9464,1440,1020,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,Screen,Shared list / Recipient read-only / Mobile 390,1001:9465,390,1220,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Share settings / Private by default / Desktop 720,1001:9466,720,520,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Share settings / Enabled read-only / Desktop 720,1001:9467,720,520,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Share settings / Private by default / Mobile 390,1001:9468,390,620,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Share settings / Enabled read-only / Mobile 390,1001:9469,390,620,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Saved list / Unavailable item and current price / Desktop 720,1001:9470,720,560,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Saved list / Unavailable item and current price / Mobile 390,1001:9471,390,700,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Saved Lists / Empty default list / Desktop,1004:10478,720,520,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Saved Lists / Empty default list / Mobile,1004:10486,390,620,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Rename list,1004:10499,640,200,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Delete confirmation,1004:10506,640,240,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Rename list,1004:10519,350,184,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Delete confirmation,1004:10526,350,218,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Saved Lists / Create named list / Desktop 720,1004:10560,720,520,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Saved Lists / Create named list / Mobile 390,1004:10572,390,620,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Shared list / Revoked link / Desktop 720,1012:11169,720,360,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Shared list / Revoked link / Mobile 390,1012:11170,390,420,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Saved Lists / Empty named list / Desktop 720,1013:11188,720,520,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Saved Lists / Empty named list / Mobile 390,1013:11196,390,620,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Shared list / Unavailable / Desktop 720,1015:11321,720,360,metadata inspected; geometry only,not visually verified
+Engagement,Public Saved Lists / Preserve and organize purchase intent,State,Shared list / Unavailable / Mobile 390,1015:11322,390,420,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Catalog Product Detail / No published reviews / Desktop 720,1002:9844,720,480,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Catalog Product Detail / No published reviews / Mobile 390,1002:9845,390,600,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,Screen,Engagement / Write review / Default / Desktop 720,1002:9846,720,780,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,Screen,Engagement / Write review / Default / Mobile 390,1002:9847,390,920,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Engagement / Write review / Validation error / Desktop 720,1002:9848,720,900,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Engagement / Write review / Validation error / Mobile 390,1002:9849,390,1040,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Engagement / Write review / Submitting / Desktop 720,1002:9850,720,700,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Engagement / Write review / Submitting / Mobile 390,1002:9851,390,820,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Engagement / Write review / Pending confirmation / Desktop 720,1002:9852,720,540,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Engagement / Write review / Pending confirmation / Mobile 390,1002:9853,390,600,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Engagement / Write review / Eligibility unavailable / Desktop 720,1002:9854,720,540,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Engagement / Write review / Eligibility unavailable / Mobile 390,1002:9855,390,620,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,Screen,Catalog Product Detail / Full reviews / Desktop 1440,1002:9856,1440,1200,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,Screen,Catalog Product Detail / Full reviews / Mobile 390,1002:9857,390,1400,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Engagement / Write review / Submission failed / Desktop 720,1011:11129,720,780,metadata inspected; geometry only,not visually verified
+Engagement,Public Product Reviews / Read and write product evidence,State,Engagement / Write review / Submission failed / Mobile 390,1011:11149,390,920,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,Screen,Engagement Admin / Reviews / Pending queue / Desktop 1440,1003:10114,1440,900,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,Screen,Engagement Admin / Reviews / Pending queue / Mobile 390,1003:10115,390,1200,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reviews / Pending empty / Desktop 720,1003:10116,720,520,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reviews / Pending empty / Mobile 390,1003:10117,390,620,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,Screen,Engagement Admin / Review detail / Pending / Desktop 720,1003:10118,720,1080,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,Screen,Engagement Admin / Review detail / Pending / Mobile 390,1003:10119,390,1320,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reject reason / Desktop 720,1003:10120,720,900,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reject reason / Mobile 390,1003:10121,390,940,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,Screen,Engagement Admin / Review detail / Published / Desktop 720,1003:10122,720,900,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,Screen,Engagement Admin / Review detail / Published / Mobile 390,1003:10123,390,1100,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Hide confirmation / Desktop 720,1003:10124,720,950,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Hide confirmation / Mobile 390,1003:10125,390,980,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reviews / Published filter / Desktop 720,1003:10126,720,520,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reviews / Rejected filter / Desktop 720,1003:10127,720,520,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reviews / Hidden filter / Desktop 720,1003:10128,720,520,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reviews / Lifecycle audit / Desktop 720,1003:10129,720,620,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reviews / Published filter / Mobile 390,1008:10932,390,620,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reviews / Rejected filter / Mobile 390,1008:10949,390,620,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Reviews / Hidden filter / Mobile 390,1008:10967,390,620,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Moderation action failed / Desktop 720,1016:11331,720,620,metadata inspected; geometry only,not visually verified
+Engagement,Admin Review Moderation / Decide whether feedback can publish,State,Engagement Admin / Moderation action failed / Mobile 390,1016:11332,390,740,metadata inspected; geometry only,not visually verified
+Engagement,,State,Save / Signed out / Desktop,1005:10589,320,220,metadata inspected; geometry only,not visually verified
+Engagement,,State,Save / Return after auth / Desktop,1005:10596,320,220,metadata inspected; geometry only,not visually verified
+Engagement,,State,Save / Failure / Desktop,1015:11293,320,220,metadata inspected; geometry only,not visually verified
+Engagement,,State,Save / Signed out / Mobile,1005:10603,342,144,metadata inspected; geometry only,not visually verified
+Engagement,,State,Save / Return after auth / Mobile,1005:10609,342,144,metadata inspected; geometry only,not visually verified
+Engagement,,State,Save / Failure / Mobile,1015:11294,342,180,metadata inspected; geometry only,not visually verified
+Engagement,,State,Product Detail Save / Signed out / Desktop,1005:10615,320,230,metadata inspected; geometry only,not visually verified
+Engagement,,State,Product Detail Save / Return after auth / Desktop,1005:10622,320,230,metadata inspected; geometry only,not visually verified
+Engagement,,State,Product Detail Save / Failure / Desktop,1015:11295,320,230,metadata inspected; geometry only,not visually verified
+Engagement,,State,Product Detail Save / Signed out / Mobile,1005:10629,350,144,metadata inspected; geometry only,not visually verified
+Engagement,,State,Product Detail Save / Return after auth / Mobile,1005:10635,350,144,metadata inspected; geometry only,not visually verified
+Engagement,,State,Product Detail Save / Failure / Mobile,1015:11296,350,180,metadata inspected; geometry only,not visually verified
+Engagement,,Screen,Saved Lists / Hub / Default / Desktop 1440,1001:9456,1440,980,metadata inspected; geometry only,not visually verified
+Engagement,,Screen,Saved Lists / Hub / Default / Mobile 390,1001:9457,390,1120,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request list / Default / Desktop 1440,1100:4,1440,1160,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request list / Default / Mobile 390,1100:5,390,1180,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request detail / Active / Desktop 1440,1100:6,1440,1260,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request detail / Active / Mobile 390,1100:7,390,1560,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request entry / Product context / Desktop 1440,1101:192,1440,840,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request entry / Product context / Mobile 390,1101:193,390,900,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request entry / Guide context / Desktop 1440,1101:194,1440,840,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request entry / Guide context / Mobile 390,1101:195,390,900,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request intake / Default / Desktop 1440,1105:423,1440,980,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request intake / Default / Mobile 390,1105:431,390,1120,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request intake / PlanningHelp / Desktop 1440,1105:475,1440,1080,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request intake / PlanningHelp / Mobile 390,1105:510,390,1300,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request intake / OrderAssistance / Desktop 1440,1105:542,1440,1080,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request intake / OrderAssistance / Mobile 390,1105:577,390,1300,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request confirmation / Submitted / Desktop 1440,1105:609,1440,720,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions / Request confirmation / Submitted / Mobile 390,1105:625,390,760,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions Admin / Request queue / Loaded / Desktop 1440,1106:674,1440,980,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions Admin / Request queue / Loaded / Mobile 390,1106:682,390,1080,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions Admin / Proposal builder / Draft / Desktop 1440,1106:712,1440,1320,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions Admin / Proposal builder / Draft / Mobile 390,1106:720,390,1540,metadata inspected; geometry only,not visually verified
+Business Solutions,,State,Business Solutions Admin / Proposal builder / Draft saved / Desktop 1440,1106:795,1440,900,metadata inspected; geometry only,not visually verified
+Business Solutions,,State,Business Solutions Admin / Proposal builder / Draft saved / Mobile 390,1106:815,390,1000,metadata inspected; geometry only,not visually verified
+Business Solutions,,State,Business Solutions Admin / Proposal builder / Catalog selection unavailable or unpublished / Desktop 1440,1126:1586,1440,1320,metadata inspected; geometry only,not visually verified
+Business Solutions,,State,Business Solutions Admin / Proposal builder / Catalog selection unavailable or unpublished / Mobile 390,1126:1633,390,1540,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions Admin / Request queue / Waiting for customer / Desktop 1440,1143:2,1440,980,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions Admin / Request queue / Completed / Desktop 1440,1143:25,1440,980,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions Admin / Request queue / Waiting for customer / Mobile 390,1143:48,390,1080,metadata inspected; geometry only,not visually verified
+Business Solutions,,Screen,Business Solutions Admin / Request queue / Completed / Mobile 390,1143:68,390,1080,metadata inspected; geometry only,not visually verified
+Unsectioned,,State,Business Solutions Admin / Quotation issued / Desktop 1440,1166:881,1440,900,metadata inspected; geometry only,not visually verified
+Unsectioned,,Screen,Business Solutions / Request detail / Revision requested / Desktop 1440,1167:920,1440,1260,metadata inspected; geometry only,not visually verified
+Unsectioned,,Screen,Business Solutions / Request detail / Revision requested / Mobile 390,1167:974,390,1560,metadata inspected; geometry only,not visually verified
+Unsectioned,,Screen,Business Solutions / Request detail / Quotation declined / Desktop 1440,1167:1021,1440,1260,metadata inspected; geometry only,not visually verified
+Unsectioned,,Screen,Business Solutions / Request detail / Quotation declined / Mobile 390,1167:1075,390,1560,metadata inspected; geometry only,not visually verified
+Unsectioned,,Screen,Business Solutions / Request detail / Revision submitted / Desktop 1440,1167:1128,1440,1260,metadata inspected; geometry only,not visually verified
+Unsectioned,,Screen,Business Solutions / Request detail / Revision submitted / Mobile 390,1167:1185,390,1560,metadata inspected; geometry only,not visually verified
+Unsectioned,,State,Business Solutions Admin / Quotation issued / Mobile 390,1167:1248,390,1260,metadata inspected; geometry only,not visually verified

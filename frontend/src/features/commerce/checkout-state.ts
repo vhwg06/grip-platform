@@ -1,0 +1,22 @@
+import {get,writable} from 'svelte/store';
+import {cartLines,replaceCart} from './cart';
+import type {ProductSelection} from './domain';
+export type BusinessSource={businessId:string;businessName?:string;handoffId?:string;quotationRef?:string};
+export interface FulfillmentInput {zone:string;option_id:string;slot:string;assembly:boolean;assembly_consent:boolean;alternate_collector:string}
+export interface DeliveryOption {id:string;label:string;method:'delivery'|'pickup';zone:string;fee_vnd:number;assembly_vnd:number|null;slots:string[]}
+export interface Pricing {regular_merchandise_vnd:number;automatic_discount_vnd:number;coupon_discount_vnd:number;shipping_vnd:number;shipping_discount_vnd:number;total_vnd:number;coupon_error?:string|null;coupon?:{name:string;code:string}|null;lines?:{product_id:string;variant_id?:string;quantity:number;base_unit_vnd:number;effective_unit_vnd:number}[]}
+export interface QuoteSnapshot {total_vnd:number;lines:unknown[];commercial:Pricing;fulfillment:{id:string;zone:string;label:string;method:string;fee_vnd:number;slot:string;alternate_collector?:string};assembly_vnd:number;assembly_consent:boolean;business?:{business_name?:string}|null;handoff?:{quotation_ref?:string;revalidation_required?:boolean}|null}
+export interface Accepted {id:string;expires_at:string;snapshot:QuoteSnapshot}
+export const emptySelection=():FulfillmentInput=>({zone:'',option_id:'',slot:'',assembly:false,assembly_consent:false,alternate_collector:''});
+export const fulfillment=writable(emptySelection());
+export const purchaseContext=writable<BusinessSource|null>(null);
+export const couponCode=writable('');
+export const acceptedQuote=writable<Accepted|null>(null);
+export const promoSnapshot=writable<Pricing|null>(null);
+for(const dep of [cartLines,fulfillment,purchaseContext,couponCode])dep.subscribe(()=>acceptedQuote.set(null));
+export function purchaseHandoff(ctx:BusinessSource,lines:ProductSelection[],replaceConfirmed=false){
+ if(!ctx.handoffId||!ctx.businessId||!lines.length)throw Error('Chưa có báo giá được chấp nhận.');
+ if(get(cartLines).length&&!replaceConfirmed)throw Error('Cần xác nhận thay giỏ hàng hiện tại bằng sản phẩm trong báo giá.');
+ replaceCart(lines);purchaseContext.set({...ctx});couponCode.set('');fulfillment.set(emptySelection());window.location.hash='/cart';
+}
+export function clearCheckout(){acceptedQuote.set(null);purchaseContext.set(null);couponCode.set('');fulfillment.set(emptySelection());promoSnapshot.set(null);}

@@ -1,0 +1,119 @@
+//! Customer intent and verified reviews. Public projections cannot return Account contact data.
+use crate::{common::{App,Session,Staff,Result,require_member,notfound,bad,conflict,text_in,valid_id},orders::review_purchase};
+use axum::{Json,Router,Extension,extract::{State,Path,Query},routing::{get,post,patch,put},http::StatusCode};
+use serde::{Serialize,Deserialize}; use serde_json::{Value,json};
+use uuid::Uuid;use chrono::{DateTime,Utc};use sqlx::FromRow;
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Name{name:String}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Sharing{enabled:bool}
+#[derive(Deserialize,Default)]struct Selection{variant_id:Option<String>}
+#[derive(Serialize,FromRow)]struct Item{product_id:String,variant_id:String}
+#[derive(Serialize,FromRow)]struct List{id:Uuid,name:String,is_default:bool,share_ref:Option<Uuid>}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct ReviewIn{rating:i32,#[serde(default)]title:String,body:String}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Moderate{action:String,reason:Option<String>}
+#[derive(Deserialize)]struct Queue{state:Option<String>}
+#[derive(Serialize,FromRow)]struct Review{id:Uuid,product_id:String,rating:i32,title:String,body:String,state:String,submitted_at:DateTime<Utc>,published_at:Option<DateTime<Utc>>}
+pub fn customer()->Router<App>{Router::new()
+ .route("/engagement/lists",get(lists).post(create_list))
+ .route("/engagement/lists/{id}",patch(rename_list).delete(delete_list))
+ .route("/engagement/lists/{id}/share",put(share))
+ .route("/engagement/lists/{id}/items/{product}",put(add_item).delete(remove_item))
+ .route("/engagement/shared/{token}/copy",post(copy_shared))
+ .route("/engagement/products/{id}/eligibility",get(eligible))
+ .route("/engagement/products/{id}/reviews",post(submit))}
+pub fn public()->Router<App>{Router::new().route("/engagement/products/{id}/reviews",get(published)).route("/engagement/shared/{token}",get(shared))}
+pub fn staff()->Router<App>{Router::new()
+ .route("/admin/engagement/reviews",get(queue))
+ .route("/admin/engagement/reviews/{id}/moderate",post(moderate))
+ .route("/admin/engagement/reviews/{id}/history",get(history))}
+async fn get_list(app:&App,owner:Uuid,id:&str)->Result<List>{
+ if id=="default"{
+  // Lazily allocate default-list sharing metadata. Actual default product refs stay in saved_products.
+  sqlx::query("INSERT INTO engagement_lists(id,owner_id,name,is_default) VALUES($1,$2,'Đã lưu',true) ON CONFLICT DO NOTHING").bind(Uuid::new_v4()).bind(owner).execute(&app.db).await?;
+  return Ok(sqlx::query_as("SELECT id,name,is_default,share_ref FROM engagement_lists WHERE owner_id=$1 AND is_default").bind(owner).fetch_one(&app.db).await?)
+ }
+ let id=Uuid::parse_str(id).map_err(|_|notfound())?;
+ Ok(sqlx::query_as("SELECT id,name,is_default,share_ref FROM engagement_lists WHERE owner_id=$1 AND id=$2").bind(owner).bind(id).fetch_one(&app.db).await?)}
+async fn item_refs(app:&App,owner:Uuid,list:&List)->Result<Vec<Item>>{
+ if list.is_default {Ok(sqlx::query_as("SELECT product_id,'' AS variant_id FROM saved_products WHERE owner_id=$1 UNION SELECT product_id,variant_id FROM engagement_list_items WHERE list_id=$2 ORDER BY product_id,variant_id").bind(owner).bind(list.id).fetch_all(&app.db).await?)}else{
+ Ok(sqlx::query_as("SELECT product_id,variant_id FROM engagement_list_items WHERE list_id=$1 ORDER BY created_at,product_id,variant_id").bind(list.id).fetch_all(&app.db).await?)}}
+async fn lists(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Value>>{
+ let user=require_member(&s)?;let _=get_list(&a,user,"default").await?;
+ let ls:Vec<List>=sqlx::query_as("SELECT id,name,is_default,share_ref FROM engagement_lists WHERE owner_id=$1 ORDER BY is_default DESC,created_at,id").bind(user).fetch_all(&a.db).await?;
+ let mut out=vec![];for l in ls{let it=item_refs(&a,user,&l).await?;let id=if l.is_default{"default".into()}else{l.id.to_string()};
+ out.push(json!({"id":id,"name":l.name,"is_default":l.is_default,"share_ref":l.share_ref,"selections":it,
+  "items":it.iter().map(|i|i.product_id.as_str()).collect::<std::collections::BTreeSet<_>>()}));}Ok(Json(json!(out)))}
+fn validate_name(n:&str)->Result<()>{if !text_in(n,1,80)||n.trim().eq_ignore_ascii_case("Đã lưu"){Err(bad("Tên danh sách chưa hợp lệ."))}else{Ok(())}}
+async fn create_list(State(a):State<App>,Extension(s):Extension<Session>,Json(input):Json<Name>)->Result<(StatusCode,Json<List>)>{
+ let user=require_member(&s)?;validate_name(&input.name)?;
+ let mut tx=a.db.begin().await?;sqlx::query("SELECT id FROM accounts WHERE id=$1 FOR UPDATE").bind(user).fetch_one(&mut *tx).await?;
+ let count:i64=sqlx::query_scalar("SELECT count(*) FROM engagement_lists WHERE owner_id=$1 AND NOT is_default").bind(user).fetch_one(&mut *tx).await?;
+ if count>=100{return Err(bad("Đã đạt giới hạn danh sách."))}
+ let list=sqlx::query_as("INSERT INTO engagement_lists(id,owner_id,name) VALUES ($1,$2,$3) RETURNING id,name,is_default,share_ref")
+ .bind(Uuid::new_v4()).bind(user).bind(input.name.trim()).fetch_one(&mut *tx).await?;tx.commit().await?;Ok((StatusCode::CREATED,Json(list)))}
+async fn rename_list(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<String>,Json(input):Json<Name>)->Result<StatusCode>{
+ let u=require_member(&s)?;validate_name(&input.name)?;let l=get_list(&a,u,&id).await?;
+ if l.is_default{return Err(conflict("Không thể đổi tên danh sách mặc định."))}
+ sqlx::query("UPDATE engagement_lists SET name=$3 WHERE id=$1 AND owner_id=$2").bind(l.id).bind(u).bind(input.name.trim()).execute(&a.db).await?;Ok(StatusCode::NO_CONTENT)}
+async fn delete_list(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<String>)->Result<StatusCode>{
+ let u=require_member(&s)?;let l=get_list(&a,u,&id).await?;if l.is_default{return Err(conflict("Không thể xóa danh sách mặc định."))}
+ sqlx::query("DELETE FROM engagement_lists WHERE id=$1 AND owner_id=$2 AND NOT is_default").bind(l.id).bind(u).execute(&a.db).await?;Ok(StatusCode::NO_CONTENT)}
+async fn share(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<String>,Json(input):Json<Sharing>)->Result<Json<Value>>{
+ let u=require_member(&s)?;let l=get_list(&a,u,&id).await?;let token:Option<Uuid>=if input.enabled{Some(Uuid::new_v4())}else{None};
+ let t:Option<Uuid>=sqlx::query_scalar("UPDATE engagement_lists SET share_ref=CASE WHEN $3::uuid IS NULL THEN NULL ELSE coalesce(share_ref,$3) END WHERE id=$1 AND owner_id=$2 RETURNING share_ref").bind(l.id).bind(u).bind(token).fetch_one(&a.db).await?;
+ Ok(Json(json!({"share_ref":t})))}
+async fn add_item(State(a):State<App>,Extension(s):Extension<Session>,Path((id,p)):Path<(String,String)>,Query(q):Query<Selection>)->Result<StatusCode>{
+ let u=require_member(&s)?;let l=get_list(&a,u,&id).await?;let v=q.variant_id.unwrap_or_default();if !valid_id(&p)||(!v.is_empty()&&!valid_id(&v)){return Err(bad("Lựa chọn không hợp lệ."))}
+ // Read Catalog's published commerce projection, not client price or stock.
+ let ok:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_projection WHERE id=$1 AND status='published' AND ($2='' OR EXISTS(SELECT 1 FROM jsonb_array_elements(variants) v WHERE v->>'id'=$2)))")
+ .bind(&p).bind(&v).fetch_one(&a.db).await?;if !ok{return Err(notfound())}
+ if l.is_default&&v.is_empty(){
+ sqlx::query("INSERT INTO saved_products(owner_id,product_id) VALUES($1,$2) ON CONFLICT DO NOTHING").bind(u).bind(p).execute(&a.db).await?;}else{
+ sqlx::query("INSERT INTO engagement_list_items(list_id,product_id,variant_id) VALUES($1,$2,$3) ON CONFLICT DO NOTHING").bind(l.id).bind(p).bind(v).execute(&a.db).await?;}
+ Ok(StatusCode::NO_CONTENT)}
+async fn remove_item(State(a):State<App>,Extension(s):Extension<Session>,Path((id,p)):Path<(String,String)>,Query(q):Query<Selection>)->Result<StatusCode>{
+ let u=require_member(&s)?;let l=get_list(&a,u,&id).await?;
+ if l.is_default&&q.variant_id.as_deref().unwrap_or("").is_empty(){sqlx::query("DELETE FROM saved_products WHERE owner_id=$1 AND product_id=$2").bind(u).bind(p).execute(&a.db).await?;}else{
+ sqlx::query("DELETE FROM engagement_list_items WHERE list_id=$1 AND product_id=$2 AND variant_id=coalesce($3,'')").bind(l.id).bind(p).bind(q.variant_id).execute(&a.db).await?;}Ok(StatusCode::NO_CONTENT)}
+async fn shared(State(a):State<App>,Path(t):Path<Uuid>)->Result<Json<Value>>{
+ // Read the list and items in one snapshot. Return no owner/contact/internal account identifiers.
+ let row:(String,Value)=sqlx::query_as("SELECT l.name, CASE WHEN l.is_default THEN (SELECT coalesce(jsonb_agg(jsonb_build_object('product_id',sel.product_id,'variant_id',sel.variant_id) ORDER BY sel.product_id,sel.variant_id),'[]') FROM (SELECT product_id,'' AS variant_id FROM saved_products WHERE owner_id=l.owner_id UNION SELECT product_id,variant_id FROM engagement_list_items WHERE list_id=l.id) sel) ELSE (SELECT coalesce(jsonb_agg(jsonb_build_object('product_id',i.product_id,'variant_id',i.variant_id) ORDER BY i.created_at,i.product_id),'[]') FROM engagement_list_items i WHERE i.list_id=l.id) END AS items FROM engagement_lists l WHERE l.share_ref=$1").bind(t).fetch_one(&a.db).await?;
+ Ok(Json(json!({"name":row.0,"selections":row.1})))}
+async fn copy_shared(State(a):State<App>,Extension(s):Extension<Session>,Path(t):Path<Uuid>,Json(input):Json<Name>)->Result<(StatusCode,Json<Value>)>{
+ let u=require_member(&s)?;validate_name(&input.name)?;let id=Uuid::new_v4();let mut tx=a.db.begin().await?;
+ sqlx::query("SELECT id FROM accounts WHERE id=$1 FOR UPDATE").bind(u).fetch_one(&mut *tx).await?;
+ let n:i64=sqlx::query_scalar("SELECT count(*) FROM engagement_lists WHERE owner_id=$1 AND NOT is_default").bind(u).fetch_one(&mut *tx).await?;
+ if n>=100{return Err(bad("Đã đạt giới hạn danh sách."))}
+ let (src,owner,default):(Uuid,Uuid,bool)=sqlx::query_as("SELECT id,owner_id,is_default FROM engagement_lists WHERE share_ref=$1 FOR SHARE").bind(t).fetch_one(&mut *tx).await?;
+ sqlx::query("INSERT INTO engagement_lists(id,owner_id,name) VALUES($1,$2,$3)").bind(id).bind(u).bind(input.name.trim()).execute(&mut *tx).await?;
+ if default{sqlx::query("INSERT INTO engagement_list_items(list_id,product_id) SELECT $1,product_id FROM saved_products WHERE owner_id=$2").bind(id).bind(owner).execute(&mut *tx).await?;} {
+ sqlx::query("INSERT INTO engagement_list_items(list_id,product_id,variant_id) SELECT $1,product_id,variant_id FROM engagement_list_items WHERE list_id=$2").bind(id).bind(src).execute(&mut *tx).await?;}tx.commit().await?;
+ Ok((StatusCode::CREATED,Json(json!({"id":id}))))}
+async fn eligible(State(a):State<App>,Extension(s):Extension<Session>,Path(p):Path<String>)->Result<Json<Value>>{
+ let u=require_member(&s)?;let has:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM product_reviews WHERE owner_id=$1 AND product_id=$2)").bind(u).bind(&p).fetch_one(&a.db).await?;
+ let qualifies=!has&&review_purchase(&a,u,&p).await?.is_some();Ok(Json(json!({"eligible":qualifies,"already_submitted":has})))}
+async fn submit(State(a):State<App>,Extension(s):Extension<Session>,Path(p):Path<String>,Json(v):Json<ReviewIn>)->Result<(StatusCode,Json<Value>)>{
+ let u=require_member(&s)?;if !(1..=5).contains(&v.rating)||!text_in(&v.body,1,4000)||!text_in(&v.title,0,140){return Err(bad("Vui lòng chọn 1–5 sao và nhập nhận xét hợp lệ."))}
+ let order=review_purchase(&a,u,&p).await?.ok_or_else(||conflict("Chưa có đơn hàng đủ điều kiện đánh giá."))?;
+ let id=Uuid::new_v4();sqlx::query("INSERT INTO product_reviews(id,owner_id,product_id,order_id,rating,title,body) VALUES($1,$2,$3,$4,$5,$6,$7)")
+ .bind(id).bind(u).bind(p).bind(order).bind(v.rating).bind(v.title.trim()).bind(v.body.trim()).execute(&a.db).await?;Ok((StatusCode::CREATED,Json(json!({"id":id,"state":"pending"}))))}
+#[derive(Deserialize)] struct ReviewPage {offset:Option<i64>,limit:Option<i64>}
+async fn published(State(a):State<App>,Path(p):Path<String>,Query(page):Query<ReviewPage>)->Result<Json<Value>>{
+ let offset=page.offset.unwrap_or(0);let limit=page.limit.unwrap_or(20);
+ if !(0..=1_000_000).contains(&offset)||!(1..=100).contains(&limit){return Err(bad("Trang đánh giá không hợp lệ."))}
+ let rows:Vec<Review>=sqlx::query_as("SELECT id,product_id,rating,title,body,state,submitted_at,published_at FROM product_reviews WHERE product_id=$1 AND state='published' ORDER BY published_at DESC,id LIMIT $2 OFFSET $3").bind(&p).bind(limit).bind(offset).fetch_all(&a.db).await?;
+ let (count,average):(i64,Option<f64>)=sqlx::query_as("SELECT count(*),avg(rating)::float8 FROM product_reviews WHERE product_id=$1 AND state='published'").bind(p).fetch_one(&a.db).await?;
+ let public_rows:Vec<Value>=rows.into_iter().map(|r|json!({"id":r.id,"product_id":r.product_id,"rating":r.rating,"title":r.title,"body":r.body,"published_at":r.published_at,"author_display":"Khách hàng GRIP","verified_purchase":true})).collect();
+ Ok(Json(json!({"count":count,"average":average,"reviews":public_rows,"next_offset":(offset+limit<count).then_some(offset+limit)})))}
+async fn queue(State(a):State<App>,Query(q):Query<Queue>)->Result<Json<Vec<Review>>>{
+ let s=q.state.as_deref().unwrap_or("pending");if !matches!(s,"pending"|"published"|"hidden"|"rejected"){return Err(bad("Bộ lọc chưa hợp lệ."))}
+ Ok(Json(sqlx::query_as("SELECT id,product_id,rating,title,body,state,submitted_at,published_at FROM product_reviews WHERE state=$1 ORDER BY submitted_at,id LIMIT 500").bind(s).fetch_all(&a.db).await?))}
+async fn moderate(State(a):State<App>,Extension(staff):Extension<Staff>,Path(id):Path<Uuid>,Json(v):Json<Moderate>)->Result<Json<Review>>{
+ let (from,to)=match v.action.as_str(){"approve"=>("pending","published"),"reject"=>("pending","rejected"),"hide"=>("published","hidden"),_=>return Err(bad("Thao tác không hợp lệ."))};
+ let reason=if v.action=="approve"{None}else{match v.reason.as_deref(){Some(s @ ("spam"|"off_topic"|"abusive"|"private_information"))=>Some(s),_=>return Err(bad("Cần lý do kiểm duyệt hợp lệ."))}};
+ let mut tx=a.db.begin().await?;let row:Review=sqlx::query_as("UPDATE product_reviews SET state=$3,published_at=CASE WHEN $3='published' THEN now() ELSE published_at END WHERE id=$1 AND state=$2 RETURNING id,product_id,rating,title,body,state,submitted_at,published_at")
+ .bind(id).bind(from).bind(to).fetch_optional(&mut *tx).await?.ok_or_else(||conflict("Trạng thái đã thay đổi hoặc không khả dụng."))?;
+ sqlx::query("INSERT INTO review_moderation_events(review_id,actor_id,action,reason,prior_state,new_state) VALUES($1,$2,$3,$4,$5,$6)").bind(id).bind(staff.actor_id).bind(&v.action).bind(reason).bind(from).bind(to).execute(&mut *tx).await?;
+ tx.commit().await?;Ok(Json(row))}
+async fn history(State(a):State<App>,Path(id):Path<Uuid>)->Result<Json<Value>>{
+ let events:Vec<Value>=sqlx::query_scalar("SELECT jsonb_build_object('actor_id',actor_id,'action',action,'reason',reason,'prior_state',prior_state,'new_state',new_state,'acted_at',acted_at) FROM review_moderation_events WHERE review_id=$1 ORDER BY id")
+ .bind(id).fetch_all(&a.db).await?;Ok(Json(json!(events)))}

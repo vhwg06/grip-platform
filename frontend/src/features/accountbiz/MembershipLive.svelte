@@ -1,0 +1,36 @@
+<script lang="ts">
+ import { onMount } from 'svelte';import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
+ import {viewer} from './session';import {messageOf} from './api';import * as mem from './membership';
+ let businesses=$state<mem.Business[]>([]), inbox=$state<mem.Invite[]>([]), detail=$state<mem.BusinessDetail|null>(null);
+ let name=$state(''),email=$state(''),inviteRole=$state<'admin'|'member'>('member'), action=$state(''),target=$state<mem.Member|null>(null),role=$state<'admin'|'member'>('member'),err=$state(''),note=$state(''),busy=$state(false),loading=$state(true);
+ let current=$derived(detail?.business),manage=$derived(current?.status==='active'&&current.role!=='member');
+ async function load(){const [bs,inv]=await Promise.all([mem.myBusinesses(),mem.membershipsInbox()]);businesses=bs;inbox=inv;
+  const chosen=$viewer&&mem.readContext($viewer.id,bs);detail=chosen?await mem.businessDetail(chosen.id):null;}
+ async function work(fn:()=>Promise<unknown>,success='Đã cập nhật.'){if(busy)return;busy=true;err='';try{await fn();await load();action='';target=null;note=success;}catch(e){err=messageOf(e)}finally{busy=false}}
+ async function select(id:string){if(!$viewer)return;mem.chooseContext($viewer.id,id);err='';try{detail=await mem.businessDetail(id)}catch(e){err=messageOf(e)}}
+ onMount(()=>{void load().catch(e=>err=messageOf(e)).finally(()=>loading=false)});
+ function ask(key:string,m?:mem.Member){action=key;target=m??null;role=m?.role==='admin'?'member':'admin';if(key==='rename')name=current?.name??'';}
+ async function confirm(){if(!current)return;const id=current.id;if(action==='role'&&target)await work(()=>mem.changeRole(id,target!.account_id,role));
+ else if(action==='remove'&&target)await work(()=>mem.removeMember(id,target!.account_id));
+ else if(action==='transfer'&&target)await work(()=>mem.transferOwner(id,target!.account_id),'Đã chuyển quyền. Vai trò cũ được đổi thành Quản trị viên.');
+ else if(action==='deactivate')await work(()=>mem.deactivateBusiness(id),'Đã ngừng hoạt động doanh nghiệp.');}
+</script>
+<h1>Doanh nghiệp của tôi</h1>
+{#if loading}<p aria-busy="true">Đang tải thành viên…</p>{/if}
+{#if err}<p role="alert" class="warning">{err}</p>{/if}
+{#if inbox.length}<section class="panel stack"><h2>Lời mời dành cho bạn</h2>{#each inbox as i}<div class="between"><p>{i.email} · {i.role==='admin'?'Quản trị viên':'Thành viên'}</p><div class="row"><Button compact disabled={busy} onclick={()=>work(()=>mem.resolveInvitation(i.id,true),'Đã tham gia doanh nghiệp.')}>Chấp nhận</Button><Button compact variant="secondary" disabled={busy} onclick={()=>work(()=>mem.resolveInvitation(i.id,false),'Đã từ chối lời mời.')}>Từ chối</Button></div></div>{/each}</section>{/if}
+{#if businesses.filter(b=>b.status==='active').length>1}<label>Chọn doanh nghiệp<select value={current?.id??''} onchange={e=>select(e.currentTarget.value)}><option value="">Chọn ngữ cảnh</option>{#each businesses.filter(b=>b.status==='active') as b}<option value={b.id}>{b.name}</option>{/each}</select></label>{/if}
+{#if detail&&current}<article class="panel stack"><div class="between"><h2>{current.name}</h2><span class="pill">{current.role==='owner'?'Chủ sở hữu':current.role==='admin'?'Quản trị viên':'Thành viên'}</span></div><a href="#/business" class="link">Mở yêu cầu và báo giá</a>{#if manage}<button class="link" onclick={()=>ask('rename')}>Đổi tên doanh nghiệp</button>{/if}</article>
+<div class="wide"><section class="panel stack"><h3>Thành viên</h3>{#each detail.members as m}<div class="between line-item"><div><strong>{m.display_name}</strong><br/><small>{m.role==='owner'?'Chủ sở hữu':m.role==='admin'?'Quản trị viên':'Thành viên'}</small></div>{#if manage&&m.role!=='owner'}<div class="row"><button class="link" onclick={()=>ask('role',m)}>Đổi vai trò</button><button class="link" onclick={()=>ask('remove',m)}>Xóa</button>{#if current.role==='owner'}<button class="link" onclick={()=>ask('transfer',m)}>Chuyển quyền</button>{/if}</div>{/if}</div>{/each}</section>
+{#if manage}<aside class="panel stack"><h3>Lời mời đang chờ</h3>{#each detail.invitations as i}<p>{i.email} · {i.role}</p>{:else}<p class="muted">Chưa có lời mời.</p>{/each}
+<form class="stack" onsubmit={e=>{e.preventDefault();const id=current?.id;if(id)void work(()=>mem.inviteMember(id,email.trim(),inviteRole),'Đã tạo lời mời trong ứng dụng.').then(()=>{if(!err)email=''})}}><Input label="Email người nhận" type="email" required bind:value={email}/><label>Vai trò<select bind:value={inviteRole}><option value="member">Thành viên</option><option value="admin">Quản trị viên</option></select></label><Button type="submit" disabled={busy}>Mời thành viên</Button><small>Người nhận xem lời mời sau khi đăng nhập; không gửi email tự động.</small></form>
+</aside>{/if}</div>
+{#if current.role==='owner'&&current.status==='active'}<button class="link" onclick={()=>ask('deactivate')}>Ngừng hoạt động doanh nghiệp</button>{/if}
+{:else if !loading}<p class="muted">{businesses.length?'Chọn một doanh nghiệp đang hoạt động để tiếp tục.':'Chưa có hồ sơ doanh nghiệp.'}</p>{/if}
+{#if action==='rename'&&current}<form class="panel stack" onsubmit={e=>{e.preventDefault();if(current)void work(()=>mem.renameBusiness(current!.id,name.trim()))}}><Input label="Tên doanh nghiệp" required maxlength={180} bind:value={name}/><div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>action=''}>Hủy</Button></div></form>
+{:else if action==='create'}<form class="panel stack" onsubmit={e=>{e.preventDefault();void work(async()=>{const b=await mem.createBusiness(name.trim());if($viewer)mem.chooseContext($viewer.id,b.id)},'Đã tạo doanh nghiệp.')}}><Input label="Tên doanh nghiệp mới" required maxlength={180} bind:value={name}/><div class="row"><Button type="submit" disabled={busy}>Tạo doanh nghiệp</Button><Button variant="secondary" onclick={()=>action=''}>Hủy</Button></div></form>
+{:else if action}<div class="panel stack"><h3>{action==='transfer'?'Chuyển quyền sở hữu':action==='remove'?'Xóa thành viên':action==='role'?'Thay đổi vai trò':'Ngừng hoạt động doanh nghiệp'}{target?' · '+target.display_name:''}?</h3>
+{#if action==='role'}<label>Vai trò mới<select bind:value={role}><option value="admin">Quản trị viên</option><option value="member">Thành viên</option></select></label>{:else if action==='transfer'}<p>Bạn sẽ trở thành Quản trị viên sau khi chuyển quyền.</p>{:else if action==='deactivate'}<p>Không thể dùng doanh nghiệp này để đặt hàng mới.</p>{/if}
+<div class="row"><Button disabled={busy} onclick={confirm}>Xác nhận</Button><Button variant="secondary" onclick={()=>action=''}>Hủy</Button></div></div>
+{:else}<Button variant="secondary" onclick={()=>{name='';ask('create')}}>Tạo hồ sơ doanh nghiệp</Button>{/if}
+<p aria-live="polite">{note}</p>

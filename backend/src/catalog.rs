@@ -1,0 +1,59 @@
+use crate::{common::*,model::*};
+use axum::{Extension,Json,extract::{Path,Query,State},http::StatusCode};
+use redis::AsyncCommands;
+use serde::Deserialize;
+use std::collections::HashSet;
+#[derive(Deserialize,Default)] pub struct Filter{q:Option<String>,category:Option<String>}
+pub async fn products(State(a):State<App>,Query(f):Query<Filter>)->Result<Json<Vec<serde_json::Value>>>{
+ let mut r=a.cache.clone();let n:Option<u64>=r.get("grip:catalog:generation").await.unwrap_or(None);let key=format!("grip:catalog:all:{}",n.unwrap_or(0));
+ let cached:Option<String>=r.get(&key).await.unwrap_or(None);
+ let mut items=if let Some(v)=cached.and_then(|s|serde_json::from_str::<Vec<Product>>(&s).ok()){v}else{
+ let v=sqlx::query_as::<_,Product>("SELECT * FROM catalog_projection WHERE status='published' ORDER BY CASE id WHEN 'moc' THEN 0 WHEN 'noma' THEN 1 WHEN 'cella' THEN 2 ELSE 3 END, id").fetch_all(&a.db).await?;
+ if let Ok(s)=serde_json::to_string(&v){let _:redis::RedisResult<()>=r.set_ex(key,s,30).await;}v};
+ if let Some(q)=f.q{let q=q.to_lowercase();items.retain(|p|p.name.to_lowercase().contains(&q)||p.description.to_lowercase().contains(&q));}if let Some(c)=f.category{items.retain(|p|p.category==c);}Ok(Json(items.into_iter().map(shopper_projection).collect()))
+}
+fn shopper_projection(p:Product)->serde_json::Value{
+ let available=p.stock>0;let mut out=serde_json::to_value(p).unwrap();let obj=out.as_object_mut().unwrap();obj.remove("stock");obj.remove("revision");obj.insert("available".into(),available.into());if let Some(v)=obj.get_mut("variants").and_then(|v|v.as_array_mut()){
+ for item in v{if let Some(o)=item.as_object_mut(){let qty=o.remove("stock").and_then(|n|n.as_i64()).unwrap_or(0);o.insert("available".into(),(qty>0).into());}}}out}
+pub async fn product(State(a):State<App>,Path(id):Path<String>)->Result<Json<serde_json::Value>>{Ok(Json(shopper_projection(sqlx::query_as("SELECT * FROM catalog_projection WHERE (id=$1 OR slug=$1) AND status='published' ORDER BY (id=$1) DESC LIMIT 1").bind(id).fetch_one(&a.db).await?)))}
+pub async fn staff_products(State(a):State<App>)->Result<Json<Vec<Product>>>{Ok(Json(sqlx::query_as("SELECT * FROM catalog_projection ORDER BY name,id").fetch_all(&a.db).await?))}
+fn validate(p:&ProductInput)->Result<()>{
+ if !valid_id(&p.id)||!p.slug.as_ref().is_none_or(|s|valid_id(s))||!text_in(&p.name,1,160)||!text_in(&p.category,1,120)||!text_in(&p.description,0,5000)||!(0..=1_000_000_000_000).contains(&p.price_vnd)||!(0..=1000000).contains(&p.stock)||!matches!(p.status.as_str(),"draft"|"published"|"archived")||p.variants.len()>64{return Err(bad("Dữ liệu sản phẩm không hợp lệ."))}
+ if let Some(u)=&p.image{if !(u.starts_with('/')&&!u.starts_with("//")&&!u.contains('\\'))||u.len()>512{return Err(bad("Ảnh phải là đường dẫn nội bộ."))}}
+ let mut seen=HashSet::new();for v in &p.variants{if !valid_id(&v.id)||!seen.insert(&v.id)||!text_in(&v.label,1,120)||!(0..=1000000).contains(&v.stock)||v.sku.as_ref().is_some_and(|x|!text_in(x,1,120))||v.price_vnd.is_some_and(|x|!(0..=1_000_000_000_000).contains(&x)){return Err(bad("Biến thể không hợp lệ."));}}Ok(())
+}
+async fn put_product(a:&App,p:ProductInput,create:bool)->Result<Json<Product>>{
+ validate(&p)?;if create&&p.status!="draft"{return Err(bad("Sản phẩm mới phải là bản nháp."))}
+ let slug=p.slug.as_ref().unwrap_or(&p.id);let mut tx=a.db.begin().await?;
+ if create{crate::catalog_refs::assign_category(&mut tx,&p.id,p.category.trim(),true).await?;sqlx::query("INSERT INTO products(id,slug,name,category,description,price_vnd,status,image) VALUES($1,$2,$3,$4,$5,$6,$7,$8)")
+ .bind(&p.id).bind(slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(&p.status).bind(&p.image).execute(&mut *tx).await?;
+ }else{let (prev,previous_default,old_slug,version):(String,Option<String>,String,i64)=sqlx::query_as("SELECT status,default_variant_id,slug,revision FROM products WHERE id=$1 FOR UPDATE").bind(&p.id).fetch_one(&mut *tx).await?;
+ if prev=="archived" || !(prev==p.status||prev=="draft"&&p.status=="published"||prev=="published"&&p.status=="archived"){return Err(conflict("Chuyển trạng thái sản phẩm không hợp lệ."));}
+ if p.revision!=Some(version){return Err(conflict("STALE_PRODUCT_MODEL"))}
+ if prev!="draft"&&slug!=&old_slug{return Err(conflict("PRODUCT_SLUG_LOCKED"))}
+ let typed:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_model_schema WHERE product_id=$1)").bind(&p.id).fetch_one(&mut *tx).await?;
+ if typed&&!p.preserve_variants{return Err(conflict("TYPED_PRODUCT_REQUIRES_PRESERVE_VARIANTS"))}
+ if p.preserve_variants&&p.default_variant_id.as_ref().is_some_and(|d|Some(d)!=previous_default.as_ref()){return Err(conflict("DEFAULT_VARIANT_SET_VIA_VARIANT_API"))}
+ crate::catalog_refs::assign_category(&mut tx,&p.id,p.category.trim(),prev=="draft"&&p.status=="published").await?;
+ sqlx::query("UPDATE products SET revision=revision+1,slug=$2,name=$3,category=$4,description=$5,price_vnd=$6,status=$7,image=$8,default_variant_id=coalesce($9,default_variant_id) WHERE id=$1").bind(&p.id).bind(slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(&p.status).bind(&p.image).bind(p.default_variant_id.as_ref()).execute(&mut *tx).await?;}
+ // IDs and SKUs are historical identities; retire instead of deleting.
+ if !p.preserve_variants {sqlx::query("UPDATE sellable_variants SET active=false WHERE product_id=$1").bind(&p.id).execute(&mut *tx).await?;
+ for v in &p.variants{let sku=v.sku.clone().unwrap_or_else(||format!("{}-{}",p.id,v.id).to_ascii_uppercase());
+ let n=sqlx::query("INSERT INTO sellable_variants(product_id,variant_id,sku,label,price_vnd,finish,size_label,pack,active) VALUES($1,$2,$3,$4,$5,$6,$7,$8,true) ON CONFLICT(product_id,variant_id) DO UPDATE SET label=excluded.label,price_vnd=excluded.price_vnd,finish=excluded.finish,size_label=excluded.size_label,pack=excluded.pack,active=true WHERE sellable_variants.sku=excluded.sku")
+ .bind(&p.id).bind(&v.id).bind(sku).bind(&v.label).bind(v.price_vnd.unwrap_or(p.price_vnd)).bind(&v.finish).bind(&v.size).bind(&v.pack).execute(&mut *tx).await?.rows_affected();
+ if n==0{return Err(conflict("SKU của biến thể không thể thay đổi."))}
+ sqlx::query("INSERT INTO inventory VALUES($1,$2,$3) ON CONFLICT(product_id,variant_id) DO UPDATE SET qty=excluded.qty").bind(&p.id).bind(&v.id).bind(v.stock).execute(&mut *tx).await?;
+ }}if create && p.default_variant_id.is_some(){sqlx::query("UPDATE products SET default_variant_id=$2 WHERE id=$1").bind(&p.id).bind(&p.default_variant_id).execute(&mut *tx).await?;}if p.status=="published"{
+ let ready:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM products p JOIN catalog_public_ready_variants v ON (v.product_id,v.variant_id)=(p.id,p.default_variant_id) WHERE p.id=$1 AND length(trim(coalesce(p.image,'')))>0)").bind(&p.id).fetch_one(&mut *tx).await?;
+ if !ready{return Err(bad("DEFAULT_VARIANT_NOT_SALE_READY"))}}
+ let out=sqlx::query_as::<_,Product>("SELECT * FROM catalog_projection WHERE id=$1").bind(&p.id).fetch_one(&mut *tx).await?; tx.commit().await?;increment_catalog(a).await;Ok(Json(out))
+}
+pub async fn create_product(State(a):State<App>,Json(p):Json<ProductInput>)->Result<(StatusCode,Json<Product>)>{Ok((StatusCode::CREATED,put_product(&a,p,true).await?))}
+pub async fn update_product(State(a):State<App>,Path(id):Path<String>,Json(p):Json<ProductInput>)->Result<Json<Product>>{if id!=p.id{return Err(bad("ID thay đổi không hợp lệ."))}put_product(&a,p,false).await}
+pub async fn archive(State(a):State<App>,Path(id):Path<String>)->Result<StatusCode>{if sqlx::query("UPDATE products SET status='archived',revision=revision+1 WHERE id=$1 AND status='published'").bind(id).execute(&a.db).await?.rows_affected()==0{return Err(conflict("Chỉ có thể ngừng bán sản phẩm đang bán."))}increment_catalog(&a).await;Ok(StatusCode::NO_CONTENT)}
+pub async fn saved(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Vec<String>>>{Ok(Json(sqlx::query_scalar("SELECT product_id FROM saved_products WHERE owner_id=$1 ORDER BY product_id").bind(require_member(&s)?).fetch_all(&a.db).await?))}
+pub async fn save(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<String>)->Result<StatusCode>{
+ let owner=require_member(&s)?;let _:String=sqlx::query_scalar("SELECT id FROM products WHERE id=$1 AND status='published'").bind(&id).fetch_one(&a.db).await?;
+ sqlx::query("INSERT INTO saved_products VALUES($1,$2) ON CONFLICT DO NOTHING").bind(owner).bind(id).execute(&a.db).await?;Ok(StatusCode::NO_CONTENT)
+}
+pub async fn unsave(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<String>)->Result<StatusCode>{sqlx::query("DELETE FROM saved_products WHERE owner_id=$1 AND product_id=$2").bind(require_member(&s)?).bind(id).execute(&a.db).await?;Ok(StatusCode::NO_CONTENT)}

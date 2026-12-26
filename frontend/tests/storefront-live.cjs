@@ -1,0 +1,24 @@
+// Requires a fresh local test DB seeded by backend/tests/catalog_browser_seed.py, not a hosted store.
+const assert=require('node:assert/strict'), {chromium}=require('playwright');
+const path=require('node:path');const evidence=async(page,selector,name)=>{if(process.env.GRIP_EVIDENCE_DIR)await page.locator(selector).first().screenshot({path:path.join(process.env.GRIP_EVIDENCE_DIR,name+'.png')})};
+const gate=()=>{let ok;const wait=new Promise(r=>ok=r);return {wait,ok}};
+const base=(process.env.GRIP_BASE_URL||'http://127.0.0.1:5173').replace(/\/$/,'');assert.ok(['localhost','127.0.0.1'].includes(new URL(base).hostname));
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
+try {const p=await browser.newPage({viewport:{width:390,height:844}}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
+await p.goto(base+'/#/catalog');await p.locator('.catalog-card').first().waitFor();
+const a=p.locator('.catalog-card').filter({hasText:'Ghế băng Mộc'});const direct=a.getByRole('button',{name:'Thêm vào giỏ'});await direct.focus();await evidence(p,'.catalog-card','tile-direct-focus');
+await p.route('**/catalog/products/moc/resolve',r=>r.abort(),{times:1});await direct.click();await a.locator('.tile-notice').waitFor();assert.equal(await a.getByRole('link',{name:'Xem giỏ hàng'}).count(),0);await evidence(p,'.catalog-card','tile-direct-error');
+const g=gate();await p.route('**/catalog/products/moc/resolve',async r=>{await g.wait;await r.continue()},{times:1});await direct.click();
+await a.getByRole('button',{name:'Đang thêm…'}).waitFor();assert.ok(await a.getByRole('button',{name:'Đang thêm…'}).isDisabled());await evidence(p,'.catalog-card','tile-direct-pending');g.ok();
+await a.getByText('Đã thêm vào giỏ hàng.',{exact:false}).waitFor();
+await evidence(p,'.catalog-card','tile-direct-success-discount');assert.match(await a.locator('.copy strong').innerText(),/2.871.000/);assert.match(await a.locator('s').innerText(),/3.190.000/);assert.equal(await p.getByText('Flash Sale',{exact:true}).count(),0);
+await p.goto(base+'/#/products/noma');await p.getByRole('heading',{name:'Ghế băng Noma',level:1}).waitFor();await p.getByText('Gỗ tối',{exact:true}).click();
+await p.getByRole('button',{name:'Hết hàng',exact:true}).waitFor();assert.equal(await p.getByRole('button',{name:'Hết hàng',exact:true}).isDisabled(),true);
+await evidence(p,'.data','pdp-out-of-stock');await p.getByText('Gỗ tự nhiên',{exact:true}).click();await p.getByLabel('Khu vực').selectOption('HCM');await p.getByText(/Giao tiêu chuẩn · TP. Hồ Chí Minh/).waitFor();
+await p.getByLabel('Số lượng',{exact:true}).fill('100');await p.getByText(/Đã đạt giới hạn mua|Số lượng tối đa còn có thể thêm/).waitFor();assert.ok(await p.getByRole('button',{name:'Thêm vào giỏ',exact:true}).isDisabled());await evidence(p,'.data','pdp-limit');await p.getByLabel('Số lượng',{exact:true}).fill('1');await p.getByRole('button',{name:'Tăng số lượng'}).click();await p.getByRole('link',{name:'Cần mua số lượng?'}).waitFor();await p.route('**/catalog/products/noma/resolve',r=>r.abort(),{times:1});const add=p.getByRole('button',{name:'Thêm vào giỏ',exact:true});await add.click();await p.locator('.notice.error').waitFor();await evidence(p,'.data','pdp-cart-error');
+const h=gate();await p.route('**/catalog/products/noma/resolve',async r=>{await h.wait;await r.continue()},{times:1});await add.click();await p.getByRole('button',{name:'Đang thêm…',exact:true}).waitFor();await evidence(p,'.data','pdp-cart-pending');h.ok();
+await p.getByText('Đã thêm vào giỏ hàng.',{exact:false}).waitFor();
+await evidence(p,'.data','pdp-cart-success');const cart=await p.evaluate(()=>JSON.parse(localStorage.getItem('grip.commerce.v1')).cart);assert.equal(cart.length,2);assert.equal(cart.find(l=>l.id==='noma').quantity,2);assert.equal(cart.find(l=>l.id==='noma').variantId,'natural');
+await p.goto(base+'/#/search?q=cella');await p.locator('.catalog-card').first().waitFor();assert.equal(await p.locator('.catalog-card').count(),1);assert.deepEqual(errors,[]);
+console.log('PASS live browser: real automatic projection; single-SKU direct add; real no-stock disabled; delivery/pickup lookup; semantic selection+quantity; saved cart; live search.');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

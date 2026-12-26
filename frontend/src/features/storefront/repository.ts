@@ -1,0 +1,75 @@
+import { products, type CatalogProduct, type CatalogVariant, type Filters, type Offer,type TypedDim, type Info, type GalleryImage } from './catalog';
+import { isLive, apiBase } from '../../lib/api-config';
+interface Model {id:string;slug:string;default_variant_id:string;name:string;category:string;description:string;price_vnd:number;image?:string|null;variant_count:number}
+type DetailDto={fixed_values?:CatalogProduct["fixedValues"];typed_dimensions?:TypedDim[]|null;model:Model;variants:CatalogVariant[];gallery:GalleryImage[];information:Info[];related:{slug:string;name:string;reason:string}[]};
+export interface CatalogPage {items:CatalogProduct[];total:number;page:number;hasMore:boolean}
+const categoryCode = (c:string) => c==='Ghế băng'?'bench':c==='Ghế sofa'?'sofa':c;
+const relativeAsset=(p?:string|null)=>p?.startsWith('/')&&!p.startsWith('//')&&!p.includes('\\')?p:'';
+const positiveMoney=(n:unknown): n is number=>Number.isSafeInteger(n)&&Number(n)>0;
+function fromModel(m:Model):CatalogProduct{
+  if(!m||!m.id||!m.slug||!m.default_variant_id||!positiveMoney(m.price_vnd)||typeof m.name!=='string')throw Error('Dữ liệu sản phẩm không hợp lệ.');
+  
+  return {id:m.id,slug:m.slug,defaultVariantId:m.default_variant_id,name:m.name,category:categoryCode(m.category),categoryLabel:m.category,variantCount:m.variant_count,description:m.description||'',
+   price:m.price_vnd,image:relativeAsset(m.image),options:m.variant_count>1?m.variant_count+' lựa chọn':'',materials:[],finishes:[]};
+}
+async function request<T>(path:string,signal:AbortSignal,post?:unknown):Promise<T>{
+ const r=await fetch(apiBase+path,{signal,credentials:'include',method:post===undefined?'GET':'POST',headers:{Accept:'application/json',...(post===undefined?{}:{'Content-Type':'application/json'})},...(post===undefined?{}:{body:JSON.stringify(post)})});
+ if(!r.ok)throw Error(r.status===404?'Không tìm thấy sản phẩm.':'Không tải được dữ liệu (HTTP '+r.status+').');
+ return r.json() as Promise<T>;
+}
+export async function fetchOffers(items:{product_id:string;variant_id:string}[],signal:AbortSignal):Promise<Map<string,Offer>>{
+ if(!isLive||!items.length)return new Map();
+ const data=await request<{lines:{product_id:string;variant_id:string;base_unit_vnd:number;effective_unit_vnd:number;automatic?:{name:string;valid_until?:string|null}|null}[]}>('/promotions/catalog-prices',signal,{items});
+ const result=new Map<string,Offer>();
+ for(const l of data.lines){if(l.automatic&&positiveMoney(l.base_unit_vnd)&&Number.isSafeInteger(l.effective_unit_vnd)&&l.effective_unit_vnd>=0&&l.effective_unit_vnd<l.base_unit_vnd){
+  result.set(l.product_id+'|'+l.variant_id,{base:l.base_unit_vnd,effective:l.effective_unit_vnd,name:l.automatic.name,validUntil:l.automatic.valid_until});}}
+ return result;
+}
+export async function listCatalogPage(f:Filters,page:number,signal:AbortSignal):Promise<CatalogPage>{
+ const params=new URLSearchParams({page:String(page),limit:'12',sort:f.sort});
+ if(f.q.trim())params.set('q',f.q.trim());
+ if(f.category!=='all') params.set('category',f.category==='bench'?'Ghế băng':'Ghế sofa');
+ if(f.material)params.set('material',f.material);if(f.maxPrice!=null)params.set('max_price',String(f.maxPrice));
+ const result=await request<{items:Model[];total:number;page:number;has_more:boolean}>('/catalog/products?'+params,signal);
+ const rows=result.items.map(fromModel);
+ // Promotion service is independent. Its failure can never fabricate a sale or hide the base catalog.
+ try{const mapped=await fetchOffers(rows.map(p=>({product_id:p.id,variant_id:p.defaultVariantId!})),signal);for(const p of rows)p.offer=mapped.get(p.id+'|'+p.defaultVariantId);}catch(e){if(signal.aborted)throw e}
+ return {items:rows,total:result.total,page:result.page,hasMore:result.has_more};
+}
+export async function getCatalogDetail(slug:string,signal:AbortSignal):Promise<CatalogProduct|undefined>{
+ if(!isLive)return products.find(p=>p.slug===slug);
+ const d=await request<DetailDto>('/catalog/products/'+encodeURIComponent(slug),signal);const p=fromModel(d.model);
+ if(!d.variants.some(v=>v.id===p.defaultVariantId))throw Error('Sản phẩm chưa có lựa chọn mặc định hợp lệ.');
+ p.fixedValues=d.fixed_values;p.typedDimensions=d.typed_dimensions??undefined;p.variants=d.variants.map(v=>({...v,image:relativeAsset(v.image)}));p.finishes=[...new Set(p.variants.map(v=>v.finish).filter(Boolean))];
+ p.gallery=d.gallery.map(g=>({...g,path:relativeAsset(g.path)})).filter(g=>g.path);p.information=d.information;p.related=d.related;return p;
+}
+export async function checkConfiguration(slug:string,dimensions:Record<string,unknown>,signal:AbortSignal):Promise<CatalogVariant|null>{
+ const d=await request<{variant:CatalogVariant|null}>('/catalog/products/'+encodeURIComponent(slug)+'/resolve',signal,{dimensions});return d.variant;
+}
+export async function reviews(id:string,signal:AbortSignal):Promise<{count:number;average:number|null}> {
+ const d=await request<{count:number;average:number|null}>('/engagement/products/'+encodeURIComponent(id)+'/reviews',signal);
+ return {count:Math.max(0,d.count||0),average:typeof d.average==='number'?d.average:null};
+}
+/** Full catalog snapshot for saved/content pickers. Browse itself paginates on demand. */
+export async function listCatalog(signal:AbortSignal):Promise<CatalogProduct[]> {
+ if(!isLive)return products;
+ const f:Filters={category:'all',material:'',maxPrice:null,q:'',sort:'relevant'};const byId=new Map<string,CatalogProduct>();
+ for(let page=1;;page++){const r=await listCatalogPage(f,page,signal);for(const p of r.items)byId.set(p.id,p);
+  if(!r.hasMore||!r.items.length)break;}
+ return [...byId.values()];
+}
+
+export type Advisory={eligible:boolean;reason:null|'unavailable'|'out_of_stock'|'quantity_limit'|'insufficient_quantity'};
+export const advisoryMessage=(r:Advisory['reason'])=>r==='out_of_stock'?'Tạm hết hàng.':r==='quantity_limit'?'Đã đạt giới hạn mua.':r==='insufficient_quantity'?'Không đủ số lượng cho lựa chọn này.':'Lựa chọn không còn khả dụng.';
+export function cartEligibility(product_id:string,variant_id:string,requested_qty:number,signal:AbortSignal):Promise<Advisory>{
+ return isLive?request('/cart/eligibility',signal,{product_id,variant_id,requested_qty}):Promise.resolve({eligible:requested_qty<=99,reason:requested_qty>99?'quantity_limit':null});
+}
+export type FulfillmentOption={id:string;label:string;method:string;fee_vnd:number;slots:string[]};
+export function fulfillmentOptions(zone:string,signal:AbortSignal):Promise<{options:FulfillmentOption[]}>{
+ return request('/checkout/options?zone='+encodeURIComponent(zone),signal);
+}
+
+export async function curatedSuggestions(slug:string,signal:AbortSignal):Promise<CatalogProduct[]>{
+ const rows=await request<{model:Model;reason:string}[]>('/catalog/products/'+encodeURIComponent(slug)+'/recommendations',signal);
+ return rows.map(({model,reason})=>({...fromModel(model),reason}));
+}

@@ -1,0 +1,68 @@
+<script lang="ts">
+  import Icon from './Icon.svelte';
+  import badge from './assets/badge.svg';
+  let { cartCount = 0, active = '/catalog' }: { cartCount?: number; active?: string } = $props();
+  let menuOpen = $state(false);
+  let menuButton: HTMLButtonElement;
+  const primary = [
+    { href: '#/catalog', label: 'Khám phá' },
+    { href: '#/collections', label: 'Bộ sưu tập' },
+    { href: '#/content', label: 'Về GRIP' },
+  ];
+  const mobileExtra = [
+    { href: '#/account/saved', label: 'Đã lưu' }, { href: '#/account', label: 'Tài khoản' },
+    { href: '#/orders', label: 'Đơn hàng' }, { href: '#/business', label: 'Business Solutions' }
+  ];
+  function isActive(href: string) { const route = href.slice(1); return (route === '/catalog' && active === '/') || active.split('?')[0].startsWith(route); }
+  function closeMenu(focus = false) { if (!menuOpen) return; menuOpen = false; if (focus) menuButton?.focus(); }
+  function handleKey(e: KeyboardEvent) { if (e.key === 'Escape') closeMenu(true); }
+</script>
+<svelte:window onhashchange={() => closeMenu()} onkeydown={handleKey} />
+<header class="grip-header" data-figma-desktop="637:103" data-figma-mobile="637:104">
+  <div class="bar">
+    <a href="#/catalog" class="brand" aria-label="GRIP, trang chủ">GRIP</a>
+    <nav class="primary" aria-label="Điều hướng chính">{#each primary as link}
+      <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>
+    {/each}</nav>
+    <a href="#/search" class="search" aria-label="Tìm kiếm"><Icon name="search" /><span>Tìm kiếm</span></a>
+    <nav class="utility" aria-label="Tiện ích">
+      <a class="account" href="#/account" aria-label="Tài khoản"><Icon name="account" /></a>
+      <a class="saved" href="#/account/saved" aria-label="Đã lưu"><Icon name="saved" /></a>
+      <a class="cart" href="#/cart" aria-label={'Giỏ hàng' + (cartCount > 0 ? ', ' + cartCount + ' sản phẩm' : '')}>
+        <Icon name="cart" />{#if cartCount > 0}<span class="badge" style:background-image={`url("${badge}")`}>{cartCount > 9 ? '9+' : cartCount}</span>{/if}
+      </a>
+      <button bind:this={menuButton} class="toggle" type="button" aria-expanded={menuOpen} aria-controls="grip-menu" aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'} onclick={() => menuOpen = !menuOpen}>
+        <Icon name={menuOpen ? 'close' : 'menu'} />
+      </button>
+    </nav>
+  </div>
+  {#if menuOpen}
+    <nav class="drawer" id="grip-menu" aria-label="Điều hướng di động">
+      {#each [...primary,...mobileExtra] as link}
+        <a href={link.href} onclick={() => closeMenu()} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>
+      {/each}
+    </nav>
+  {/if}
+</header>
+<style>
+  .grip-header { position: relative; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar { width: min(100%, 1440px); margin: 0 auto; height: 71px; padding: 0 clamp(20px, 2.25vw,32px); display: grid; grid-template-columns: minmax(80px, 148fr) minmax(275px,510fr) minmax(160px,360fr) minmax(145px,326fr); align-items: center; }
+  a { text-decoration: none; }
+  .brand { width: fit-content; font: 700 18px/24px var(--font); }
+  .primary, .utility { display: flex; align-items: center; }
+  .primary { gap: clamp(10px, 2.5vw, 38px); font: 500 14px/20px var(--font); }
+  .primary a:nth-child(3) { margin-left: clamp(0px,1.8vw,24px); } .primary a, .drawer a { white-space: nowrap; } .primary a:hover, .drawer a:hover, a[aria-current] { color: var(--accent); }
+  .search { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 4px; height: 40px; padding: 0 14px; font: 500 13px/18px var(--font); }
+  .utility { justify-content: flex-end; gap: 4px; } .utility .saved { margin-left: clamp(0px,3.5vw,50px); }
+  .utility a,.toggle { position: relative; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+  .utility a:hover,.toggle:hover { background: var(--subtle); border-radius: 4px; }
+  .badge { position:absolute; right: 1px; top: 5px; width: 12px; height: 12px; text-align:center; font: 600 8px/12px var(--font); color: var(--surface); background-repeat:no-repeat; background-position:center; }
+  .toggle { display:none; background: transparent; border:0; padding:0; } .drawer {display:none;}
+  @media(max-width: 800px) {
+    .bar { height: 63px; display:flex; gap: 4px; padding: 0 clamp(16px,9.23077vw,36px) 0 20px; }
+    .brand {margin-right:auto;} .primary,.search span,.utility .account,.utility .saved {display:none;}
+    .search { border:0; width:40px; height:40px; justify-content:center; padding:0; } .utility {gap: 8px;} .toggle{display:inline-flex;}
+    .drawer {display:grid; position:absolute; background:var(--surface); inset:100% 0 auto 0; border-bottom:1px solid var(--line); box-shadow:0 8px 16px #24211d0d; padding:8px 20px 12px;}
+    .drawer a {padding:10px 4px; font:500 15px/24px var(--font);}
+  }
+</style>

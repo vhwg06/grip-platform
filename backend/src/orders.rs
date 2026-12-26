@@ -1,0 +1,73 @@
+use crate::{common::*,model::*};
+use axum::{Extension,Json,extract::{Path,State},http::{HeaderMap,StatusCode}};
+use serde::{Deserialize,Serialize};
+use serde_json::{json,Value};
+use std::collections::BTreeMap;
+use uuid::Uuid;
+#[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct RequestLine{product_id:String,variant_id:String,quantity:i32}
+#[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct NewOrder{items:Vec<RequestLine>,quote_id:Uuid,customer_name:String,phone:String,delivery_address:String,payment_method:String,#[serde(default)]note:String}
+#[derive(Deserialize)]pub struct NewReturn{line_id:Option<Uuid>,product_id:Option<String>,quantity:i32,reason:String}
+#[derive(Deserialize)]pub struct Change{pub status:String}
+fn query_order()->&'static str{"SELECT o.*,(o.status IN ('pending','confirmed') AND NOT EXISTS(SELECT 1 FROM order_fulfillments f WHERE f.order_id=o.id AND f.status NOT IN ('preparing','cancelled'))) AS can_cancel,
+(o.status='delivered' AND EXISTS(SELECT 1 FROM jsonb_array_elements(o.items) x WHERE (x->>'quantity')::int >
+ (SELECT coalesce(sum(r.quantity),0) FROM return_requests r WHERE r.order_id=o.id AND r.line_id=(x->>'line_id')::uuid AND r.status<>'rejected'))) AS can_return FROM orders o"}
+fn prepare(b:&NewOrder)->Result<BTreeMap<(String,String),i32>>{
+ if !text_in(&b.customer_name,1,120)||!text_in(&b.phone,6,32)||!text_in(&b.delivery_address,1,550)||!text_in(&b.note,0,1000)||b.payment_method!="cod"||b.items.is_empty()||b.items.len()>100{return Err(bad("Kiểm tra thông tin giao hàng, thanh toán và giỏ hàng."))}
+ let mut m=BTreeMap::new();for x in &b.items{if !valid_id(&x.product_id)||!valid_id(&x.variant_id)||!(1..=99).contains(&x.quantity){return Err(bad("Biến thể/số lượng không hợp lệ."));}
+ if m.insert((x.product_id.clone(),x.variant_id.clone()),x.quantity).is_some(){return Err(bad("Trùng cấu hình trong giỏ."));}}Ok(m)
+}
+pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderMap,Json(b):Json<NewOrder>)->Result<(StatusCode,Json<Order>)>{
+ let lines=prepare(&b)?;let key=h.get("idempotency-key").and_then(|v|v.to_str().ok()).filter(|s|(16..=120).contains(&s.len())&&s.bytes().all(|b|b.is_ascii_alphanumeric()||b"-_.".contains(&b))).ok_or_else(||bad("Thiếu khóa xác nhận đơn hợp lệ."))?;
+ let body=serde_json::to_value(&b).expect("typed order JSON");
+ let mut tx=a.db.begin().await?;sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))").bind(format!("{}:{key}",s.owner)).execute(&mut *tx).await?;
+ if let Some((id,input))=sqlx::query_as::<_,(Uuid,Option<Value>)>("SELECT id,request_body FROM orders WHERE owner_id=$1 AND idempotency_key=$2").bind(s.owner).bind(key).fetch_optional(&mut *tx).await?{
+ if input.as_ref()!=Some(&body){return Err(conflict("Khóa xác nhận đã dùng cho nội dung khác."));}
+ let o=sqlx::query_as::<_,Order>(&format!("{} WHERE o.id=$1",query_order())).bind(id).fetch_one(&mut *tx).await?;tx.commit().await?;return Ok((StatusCode::OK,Json(o)))}
+ let mut snapshots=vec![];
+ for ((product_id,variant_id),quantity) in lines{
+ let row=sqlx::query_as::<_,(String,String,String,String,String,String,i64,i32)>("SELECT p.name,v.sku,v.label,v.finish,v.size_label,v.pack,v.price_vnd,i.qty FROM products p JOIN sellable_variants v ON v.product_id=p.id JOIN inventory i USING(product_id,variant_id) WHERE p.id=$1 AND v.variant_id=$2 AND p.status='published' AND v.active FOR UPDATE OF p,i FOR SHARE OF v")
+ .bind(&product_id).bind(&variant_id).fetch_optional(&mut *tx).await?.ok_or_else(||conflict("Cấu hình không còn được bán."))?;
+ if row.7<quantity{return Err(conflict("Cấu hình không còn đủ số lượng."));}
+ sqlx::query("UPDATE inventory SET qty=qty-$3 WHERE product_id=$1 AND variant_id=$2").bind(&product_id).bind(&variant_id).bind(quantity).execute(&mut *tx).await?;
+ sqlx::query("UPDATE products SET revision=revision+1 WHERE id=$1").bind(&product_id).execute(&mut *tx).await?;sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=$1").bind(&product_id).execute(&mut *tx).await?;
+ snapshots.push(Line{line_id:Uuid::new_v4(),product_id,variant_id,quantity,name:row.0,sku:row.1,variant_label:row.2,finish:row.3,size:row.4,pack:row.5,unit_price_vnd:row.6});
+ }
+ let settlement=crate::commerce_quote::consume(&mut tx,&a,&s,b.quote_id,&snapshots).await?;
+ if settlement.promotion.coupon_error.is_some(){return Err(conflict("Ưu đãi cần được xác nhận lại."))}
+ let total=settlement.snapshot.get("total_vnd").and_then(Value::as_i64).filter(|v|*v>=0).ok_or_else(||conflict("Báo giá không hợp lệ."))?;
+ let handoff=settlement.snapshot.pointer("/handoff/handoff_id").and_then(Value::as_str).and_then(|x|Uuid::parse_str(x).ok());
+ let id=Uuid::new_v4();let code=format!("GR-{}",&id.simple().to_string()[..12].to_ascii_uppercase()); 
+ sqlx::query("INSERT INTO orders(id,code,owner_id,idempotency_key,status,total_vnd,items,customer_name,phone,delivery_address,payment_method,note,request_body,checkout_snapshot) VALUES($1,$2,$3,$4,'pending',$5,$6,$7,$8,$9,$10,$11,$12,$13)")
+ .bind(id).bind(code).bind(s.owner).bind(key).bind(total).bind(sqlx::types::Json(&snapshots)).bind(b.customer_name.trim()).bind(b.phone.trim()).bind(b.delivery_address.trim()).bind(b.payment_method).bind(b.note.trim()).bind(body).bind(settlement.snapshot).execute(&mut *tx).await?;
+ crate::promotions::record_order(&mut tx,id,&settlement.promotion).await?;if let Some(h)=handoff{crate::business::mark_placed(&mut tx,h,id).await?;}
+ sqlx::query("INSERT INTO order_events(order_id,status,actor) VALUES($1,'pending','customer')").bind(id).execute(&mut *tx).await?;
+ let o=sqlx::query_as::<_,Order>(&format!("{} WHERE o.id=$1",query_order())).bind(id).fetch_one(&mut *tx).await?;tx.commit().await?;increment_catalog(&a).await;Ok((StatusCode::CREATED,Json(o)))
+}
+pub async fn mine(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Vec<Order>>>{Ok(Json(sqlx::query_as(&format!("{} WHERE o.owner_id=$1 ORDER BY created_at DESC",query_order())).bind(s.owner).fetch_all(&a.db).await?))}
+pub async fn detail(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>)->Result<Json<Order>>{Ok(Json(sqlx::query_as(&format!("{} WHERE o.id=$1 AND o.owner_id=$2",query_order())).bind(id).bind(s.owner).fetch_one(&a.db).await?))}
+pub async fn staff_orders(State(a):State<App>)->Result<Json<Vec<Order>>>{Ok(Json(sqlx::query_as(&format!("{} ORDER BY created_at DESC",query_order())).fetch_all(&a.db).await?))}
+async fn transition(a:&App,id:Uuid,owner:Option<Uuid>,to:&str,actor:&str)->Result<Json<Order>>{
+ let mut tx=a.db.begin().await?;
+ let (current,lines)=sqlx::query_as::<_,(String,sqlx::types::Json<Vec<Line>>)>("SELECT status,items FROM orders WHERE id=$1 AND ($2::uuid IS NULL OR owner_id=$2) FOR UPDATE")
+ .bind(id).bind(owner).fetch_one(&mut *tx).await?;
+ if !matches!((current.as_str(),to),("pending","confirmed")|("confirmed","shipping")|("shipping","delivered")|("pending"|"confirmed","cancelled")){return Err(conflict("Trạng thái đơn hàng đã thay đổi hoặc thao tác không hợp lệ."))}
+ if to=="cancelled"{if sqlx::query_scalar::<_,String>("SELECT status FROM order_fulfillments WHERE order_id=$1 ORDER BY id FOR UPDATE").bind(id).fetch_all(&mut *tx).await?.iter().any(|s|s!="preparing" && s!="cancelled"){return Err(conflict("Đã bắt đầu thực hiện đơn; không thể huỷ."))}for line in &lines.0{sqlx::query("UPDATE products SET revision=revision+1 WHERE id=$1").bind(&line.product_id).execute(&mut *tx).await?;sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=$1").bind(&line.product_id).execute(&mut *tx).await?;sqlx::query("UPDATE inventory SET qty=qty+$3 WHERE product_id=$1 AND variant_id=$2").bind(&line.product_id).bind(&line.variant_id).bind(line.quantity).execute(&mut *tx).await?;}}
+ sqlx::query("UPDATE orders SET status=$2 WHERE id=$1").bind(id).bind(to).execute(&mut *tx).await?;sqlx::query("INSERT INTO order_events(order_id,status,actor) VALUES($1,$2,$3)").bind(id).bind(to).bind(actor).execute(&mut *tx).await?;
+ let o=sqlx::query_as(&format!("{} WHERE o.id=$1",query_order())).bind(id).fetch_one(&mut *tx).await?;tx.commit().await?;if to=="cancelled"{increment_catalog(a).await;}Ok(Json(o))
+}
+pub async fn cancel(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>)->Result<Json<Order>>{transition(&a,id,Some(s.owner),"cancelled","customer").await}
+pub async fn staff_transition(State(a):State<App>,Extension(st):Extension<Staff>,Path(id):Path<Uuid>,Json(body):Json<Change>)->Result<Json<Order>>{transition(&a,id,None,&body.status,&st.actor_id).await}
+pub async fn submit_return(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>,Json(body):Json<NewReturn>)->Result<(StatusCode,Json<Return>)>{
+ if !text_in(&body.reason,2,1000)||!(1..=99).contains(&body.quantity){return Err(bad("Vui lòng kiểm tra lý do và số lượng."))}
+ let mut tx=a.db.begin().await?;let (status,lines)=sqlx::query_as::<_,(String,sqlx::types::Json<Vec<Line>>)>("SELECT status,items FROM orders WHERE id=$1 AND owner_id=$2 FOR UPDATE")
+ .bind(id).bind(s.owner).fetch_one(&mut *tx).await?;if status!="delivered"{return Err(conflict("Đơn hàng chưa đủ điều kiện trả hàng."))}
+ let mut candidates=lines.0.iter().filter(|l|body.line_id.map_or_else(||body.product_id.as_deref()==Some(&l.product_id),|id|id==l.line_id));let line=candidates.next().ok_or_else(||bad("Dòng sản phẩm không có trong đơn."))?;if candidates.next().is_some(){return Err(bad("Vui lòng chọn đúng dòng sản phẩm."))}
+ let used:i64=sqlx::query_scalar("SELECT coalesce(sum(quantity),0) FROM return_requests WHERE order_id=$1 AND line_id=$2 AND status<>'rejected'").bind(id).bind(line.line_id).fetch_one(&mut *tx).await?;if used+body.quantity as i64>line.quantity as i64{return Err(conflict("Số lượng trả vượt số lượng đủ điều kiện."))}
+ let r=sqlx::query_as("INSERT INTO return_requests(id,order_id,product_id,line_id,quantity,reason) VALUES($1,$2,$3,$4,$5,$6) RETURNING *").bind(Uuid::new_v4()).bind(id).bind(&line.product_id).bind(line.line_id).bind(body.quantity).bind(body.reason.trim()).fetch_one(&mut *tx).await?;tx.commit().await?;Ok((StatusCode::CREATED,Json(r)))
+}
+pub async fn returns(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Vec<Return>>>{Ok(Json(sqlx::query_as("SELECT r.* FROM return_requests r JOIN orders o ON o.id=r.order_id WHERE o.owner_id=$1 ORDER BY r.created_at DESC").bind(s.owner).fetch_all(&a.db).await?))}
+pub async fn staff_returns(State(a):State<App>)->Result<Json<Vec<Return>>>{Ok(Json(sqlx::query_as("SELECT * FROM return_requests ORDER BY created_at DESC").fetch_all(&a.db).await?))}
+pub async fn update_return(State(a):State<App>,Path(id):Path<Uuid>,Json(body):Json<Change>)->Result<Json<Return>>{
+ let to=body.status;let from=match to.as_str(){"approved"|"rejected"=>"requested","received"=>"approved",_=>return Err(bad("Trạng thái yêu cầu không hợp lệ."))};
+ Ok(Json(sqlx::query_as("UPDATE return_requests SET status=$3 WHERE id=$1 AND status=$2 RETURNING *").bind(id).bind(from).bind(to).fetch_optional(&a.db).await?.ok_or_else(||conflict("Yêu cầu không đủ điều kiện thay đổi."))?))}
+pub async fn review_purchase(app:&App,owner:Uuid,product:&str)->Result<Option<Uuid>>{Ok(sqlx::query_scalar("SELECT id FROM orders WHERE owner_id=$1 AND status='delivered' AND items @> $2::jsonb ORDER BY created_at DESC LIMIT 1").bind(owner).bind(json!([{"product_id":product}])).fetch_optional(&app.db).await?)}

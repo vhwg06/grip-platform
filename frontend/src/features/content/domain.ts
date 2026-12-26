@@ -1,0 +1,68 @@
+/** Content owns editorial composition only. Prices, sellability and product state come from Catalog. */
+export type Kind = 'article'|'guide'|'landing';
+export type BlockType = 'heading'|'paragraph'|'callout'|'product'|'products'|'media'|'category'|'related'|'business';
+export type Block = {kind:BlockType; value:string; alt?:string};
+export type Doc = {slug:string; title:string; summary:string; kind:Kind; tags:string[]; blocks:Block[]; seo_title?:string; seo_description?:string};
+export type Status = 'draft'|'published'|'unpublished'|'archived';
+export type PublicItem = Doc & {id:string; featured_rank:number|null};
+export type RecordItem = PublicItem & {status:Status; revision:number; has_draft_changes:boolean; updated_at:string; publish_at:string|null; unpublish_at:string|null; schedule_error:string|null; live:Doc|null; queued:Doc|null};
+export type Mutation = 'publish'|'unpublish'|'archive';
+export const taxonomy = ['Phòng khách','Phòng ngủ','Phòng bếp','Góc làm việc','Không gian nhỏ','Sắp xếp & lưu trữ','Làm việc tại nhà'] as const;
+export const kinds:Record<Kind,string>={article:'Bài viết',guide:'Cẩm nang',landing:'Bộ chủ đề'};
+export const statuses:Record<Status,string>={draft:'Bản nháp',published:'Đã xuất bản',unpublished:'Đã ngừng xuất bản',archived:'Đã lưu trữ'};
+export const blockTypes:Record<BlockType,string>={heading:'Tiêu đề mục',paragraph:'Đoạn văn',callout:'Ghi chú',product:'Sản phẩm',products:'Nhóm sản phẩm',media:'Hình ảnh',category:'Danh mục',related:'Nội dung liên quan',business:'Giải pháp doanh nghiệp'};
+export function documentOf(i:Doc):Doc {return structuredClone({slug:i.slug,title:i.title,summary:i.summary,kind:i.kind,tags:[...i.tags],blocks:i.blocks.map(b=>({...b})),seo_title:i.seo_title??'',seo_description:i.seo_description??''});}
+export const blank=():Doc=>({slug:'',title:'',summary:'',kind:'article',tags:[],blocks:[{kind:'paragraph',value:''}],seo_title:'',seo_description:''});
+export function validDocument(d:Doc, complete:boolean, productIds?:readonly string[]):string[]{
+  const errors:string[]=[];
+  if(!d.title.trim() || d.title.length>180)errors.push('Tiêu đề phải có từ 1 đến 180 ký tự.');
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug)||d.slug.length>90)errors.push('Slug chỉ dùng chữ thường không dấu, số và dấu gạch ngang.');
+  if(!Object.hasOwn(kinds,d.kind))errors.push('Chọn loại nội dung hợp lệ.');
+  if(d.summary.length>500 || (complete&&!d.summary.trim()))errors.push('Nhập phần giới thiệu, tối đa 500 ký tự.');
+  if(d.tags.length>10 || d.tags.some(t=>!(taxonomy as readonly string[]).includes(t)))errors.push('Chủ đề không hợp lệ.');
+  if(d.blocks.length>60||complete&&!d.blocks.length)errors.push('Nội dung cần từ 1 đến 60 khối.');
+  for(const [index,b] of d.blocks.entries()){
+    if(!Object.hasOwn(blockTypes,b.kind)||b.value.length>5000||complete&&!b.value.trim())errors.push('Khối '+(index+1)+': kiểm tra nội dung.');
+    if(b.kind==='media'&&b.value&&(!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(b.value)||complete&&!b.alt?.trim()))errors.push('Hình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.');
+    if(complete&&(b.kind==='product'||b.kind==='products')&&productIds&&b.value.split(',').some(id=>!productIds.includes(id.trim())))errors.push('Khối sản phẩm tham chiếu mục không còn khả dụng.');
+    if(complete&&b.kind==='category'&&!['bench','sofa','all'].includes(b.value))errors.push('Danh mục không hợp lệ.');
+  }
+  return [...new Set(errors)];
+}
+export function publicItems(rs:RecordItem[]):PublicItem[]{
+  return rs.filter(r=>r.status==='published'&&r.live).map(r=>({...documentOf(r.live!),id:r.id,featured_rank:r.featured_rank}));
+}
+export function projectDoc(d:Doc,id:string,now:string):RecordItem{return {...documentOf(d),id,status:'draft',revision:1,updated_at:now,has_draft_changes:true,featured_rank:null,live:null,queued:null,publish_at:null,unpublish_at:null,schedule_error:null};}
+export function assertUniqueSlug(rs:RecordItem[],d:Doc,exclude?:string){if(rs.some(r=>r.id!==exclude && (r.slug===d.slug||r.live?.slug===d.slug||r.queued?.slug===d.slug)))throw Error('Slug đã thuộc về nội dung khác.');}
+export function saveDraft(current:RecordItem,d:Doc,now:string):RecordItem{
+  if(current.status==='archived')throw Error('Nội dung đã lưu trữ, không thể chỉnh sửa.');
+  const errors=validDocument(d,false);if(errors.length)throw Error(errors.join(' '));
+  return {...current,...documentOf(d),has_draft_changes:JSON.stringify(documentOf(d))!==JSON.stringify(current.live),updated_at:now,revision:current.revision+1};
+}
+export function mutate(r:RecordItem, action:Mutation,now:string,productIds:string[], source:Doc=r):RecordItem{
+  if(r.status==='archived')throw Error('Nội dung đã lưu trữ.');
+  if(action==='unpublish'&&r.status!=='published')throw Error('Chỉ ngừng xuất bản nội dung đang hiển thị.');
+  if(action==='publish'){const errors=validDocument(source,true,productIds);if(errors.length)throw Error(errors.join(' '));}
+  const live=action==='publish'?documentOf(source):null;
+  return {...r,live,status:action==='publish'?'published':action==='unpublish'?'unpublished':'archived',
+    revision:r.revision+1,updated_at:now,has_draft_changes:!live||JSON.stringify(documentOf(r))!==JSON.stringify(live),featured_rank:live?r.featured_rank:null,
+    publish_at:null,unpublish_at:null,queued:null,schedule_error:null};
+}
+export function schedule(r:RecordItem,publish_at:string|null,unpublish_at:string|null,now:string,productIds:string[]):RecordItem{
+  if(r.status==='archived')throw Error('Nội dung đã lưu trữ.');
+  for(const t of [publish_at,unpublish_at])if(t&&(!Number.isFinite(Date.parse(t))||Date.parse(t)<=Date.parse(now)))throw Error('Lịch phải nằm trong tương lai.');
+  if(publish_at&&unpublish_at&&Date.parse(publish_at)>=Date.parse(unpublish_at))throw Error('Thời điểm gỡ phải sau thời điểm xuất bản.');
+  if(unpublish_at&&!publish_at&&r.status!=='published')throw Error('Nội dung chưa xuất bản và chưa có lịch xuất bản.');
+  if(publish_at){const errors=validDocument(r,true,productIds);if(errors.length)throw Error(errors.join(' '));}
+  return {...r,publish_at,unpublish_at,queued:publish_at?documentOf(r):null,schedule_error:null,updated_at:now,revision:r.revision+1};
+}
+export function applySchedules(rs:RecordItem[],now:string,productIds:string[]):RecordItem[]{
+ return rs.map(original=>{let r=original;
+  if(r.publish_at&&Date.parse(r.publish_at)<=Date.parse(now)){const later=r.unpublish_at;try{r={...mutate(r,'publish',now,productIds,r.queued??r),unpublish_at:later};}
+   catch(e){r={...r,publish_at:null,queued:null,unpublish_at:null,schedule_error:e instanceof Error?e.message:'Không thể xuất bản theo lịch.',revision:r.revision+1};}}
+  if(r.unpublish_at&&Date.parse(r.unpublish_at)<=Date.parse(now)&&r.status==='published')r=mutate(r,'unpublish',now,productIds);
+  return r;
+ });
+}
+export function normalize(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').trim().toLocaleLowerCase('vi');}
+export function findPublic(rs:PublicItem[],q:string,tag:string,kind:string){const term=normalize(q);return rs.filter(r=>(!kind||r.kind===kind)&&(!tag||r.tags.includes(tag))&&(!term||normalize([r.title,r.summary,...r.tags].join(' ')).includes(term)));}

@@ -1,0 +1,243 @@
+//! Explicit opt-in, ordered product schema. Existing SKUs are never guessed from localized labels.
+use axum::{extract::{Path,State},Json,Router,routing::{get,post}};
+use serde::{Deserialize,Serialize};use serde_json::{json,Value};
+use sqlx::{PgConnection,Postgres,Transaction};use std::collections::{BTreeMap,BTreeSet};use uuid::Uuid;
+use crate::common::{App,Result,bad,conflict,notfound,text_in};
+type Selection=BTreeMap<String,Value>;type Tx<'a>=Transaction<'a,Postgres>;
+#[derive(Clone,Serialize,Deserialize)]pub struct Choice{pub value:Value,pub label:String,pub key:String,pub active:bool,#[serde(skip_serializing)]reference_id:Option<Uuid>}
+#[derive(Clone,Serialize)]pub struct Dim{pub definition_id:Uuid,pub code:String,pub label:String,pub role:String,pub active:bool,pub kind:String,pub values:Vec<Choice>}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct DimIn{definition_id:Uuid,role:String,values:Vec<Value>}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct SchemaIn{revision:i64,dimensions:Vec<DimIn>}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Generate{revision:i64,selected:Vec<Selection>}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Create{revision:i64,selection:Selection,sku:String,label:Option<String>}
+pub fn staff()->Router<App>{Router::new().route("/admin/products/{id}/dimensions",get(get_schema).put(set_schema))
+ .route("/admin/products/{id}/combinations/preview",post(preview)).route("/admin/products/{id}/combinations/generate",post(generate)).route("/admin/products/{id}/variants/create",post(create)).route("/admin/products/{id}/typed-variants",get(tuple_list)).route("/admin/products/{id}/typed-variants/{vid}",axum::routing::put(update_sellable))
+ .route("/admin/products/{id}/technical-definitions",get(technical_defs).put(set_technical_defs))
+ .route("/admin/products/{id}/typed-variants/{vid}/technical",get(technical_get).put(technical_set))
+ .route("/admin/products/{id}/gallery",get(gallery_get).put(gallery_set))
+ .route("/admin/products/{id}/typed-variants/{vid}/gallery",get(variant_gallery_get).put(variant_gallery_set))}
+async fn model_lock(tx:&mut Tx<'_>,pid:&str)->Result<String>{let s:Option<String>=sqlx::query_scalar("SELECT status FROM products WHERE id=$1 FOR UPDATE").bind(pid).fetch_optional(&mut **tx).await?;s.ok_or_else(notfound)}
+async fn rev(db:&mut PgConnection,pid:&str)->Result<i64>{Ok(sqlx::query_scalar("SELECT revision FROM catalog_model_schema WHERE product_id=$1").bind(pid).fetch_optional(db).await?.unwrap_or(0))}
+async fn bump(tx:&mut Tx<'_>,pid:&str)->Result<i64>{
+ sqlx::query("UPDATE products SET revision=revision+1 WHERE id=$1").bind(pid).execute(&mut **tx).await?;
+ Ok(sqlx::query_scalar("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=$1 RETURNING revision").bind(pid).fetch_one(&mut **tx).await?)}
+async fn guard(tx:&mut Tx<'_>,pid:&str,revision:i64)->Result<String>{let status=model_lock(tx,pid).await?;if status=="archived"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE"))}if rev(&mut **tx,pid).await?!=revision{return Err(conflict("STALE_PRODUCT_MODEL"))}Ok(status)}
+pub async fn schema(db:&mut PgConnection,pid:&str)->Result<Vec<Dim>>{
+ let dims=sqlx::query_as::<_,(Uuid,String,String,String,bool,String)>("SELECT md.definition_id,d.code,d.name,md.role,d.active,d.value_kind FROM catalog_model_dimensions md JOIN catalog_refs d ON d.id=md.definition_id WHERE md.product_id=$1 ORDER BY md.position,d.code").bind(pid).fetch_all(&mut *db).await?;
+ let opts=sqlx::query_as::<_,(Uuid,Value,String,String,bool,Option<Uuid>)>("SELECT o.definition_id,o.source_value,coalesce(r.name,o.label),o.option_key,coalesce(r.active,true),o.reference_id FROM catalog_dimension_options o LEFT JOIN catalog_refs r ON r.id=o.reference_id WHERE o.product_id=$1 ORDER BY o.position,o.option_key").bind(pid).fetch_all(&mut *db).await?;
+ Ok(dims.into_iter().map(|(id,code,label,role,active,kind)|Dim{definition_id:id,code,label,role,active,kind,values:opts.iter().filter(|o|o.0==id).map(|(_,value,label,key,a,r)|Choice{value:value.clone(),label:label.clone(),key:key.clone(),active:active&&*a,reference_id:*r}).collect()}).collect())
+}
+async fn get_schema(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;let _=model_lock(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;let d=schema(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"dimensions":d})))}
+fn spaced(s:&str)->String{s.split_whitespace().collect::<Vec<_>>().join(" ")}
+fn length(v:&Value)->Option<(i64,String)>{
+ let amount=v.get("amount")?;let s=amount.as_number()?.to_string();let unit=v.get("unit")?.as_str()?;let scale=match unit{"mm"=>1i64,"cm"=>10,_=>return None};let (a,b)=s.split_once('.').unwrap_or((&s,""));
+ if a.is_empty()||a.starts_with('-')||!a.bytes().all(|b|b.is_ascii_digit())||b.len()>6||!b.bytes().all(|b|b.is_ascii_digit()){return None}
+ let n=format!("{a}{b:0<6}").parse::<i64>().ok()?.checked_mul(scale)?;Some((n,format!("{s} {unit}")))
+}
+fn raw_norm(kind:&str,v:&Value)->Option<String>{match kind{
+ "number"=>Some(format!("n:{}",length(v)?.0)),"text"=>{let s=spaced(v.as_str()?);if !text_in(&s,1,160){return None}Some(format!("t:{}",s.to_lowercase()))},
+ "boolean"=>Some(format!("b:{}",v.as_bool()?)),"enum"|"master_reference"=>Some(format!("r:{}",Uuid::parse_str(v.as_str()?).ok()?)),_=>None}}
+fn find_opt<'a>(d:&'a Dim,v:&Value)->Option<&'a Choice>{let normalized=raw_norm(&d.kind,v)?;d.values.iter().find(|o|raw_norm(&d.kind,&o.value).as_deref()==Some(&normalized))}
+fn esc(s:&str)->String{s.replace('%',"%25").replace('|',"%7C").replace('=',"%3D")}
+fn exact<'a>(d:&'a[Dim],s:&Selection,allow_retired:bool)->Result<(String,Vec<(&'a Dim,&'a Choice)>)>{
+ if s.keys().any(|k|!d.iter().any(|v|v.definition_id.to_string()==*k)){return Err(bad("UNEXPECTED_DIMENSION_VALUE"))}
+ let mut tuple=Vec::new();let mut stable=Vec::new();for dim in d{let val=s.get(&dim.definition_id.to_string()).ok_or_else(||bad("MISSING_DIMENSION_VALUE"))?;let v=find_opt(dim,val).ok_or_else(||bad("INVALID_DIMENSION_VALUE"))?;
+ if !allow_retired && (!dim.active||!v.active){return Err(bad(if !dim.active{"ATTRIBUTE_DEFINITION_INACTIVE"}else if dim.kind=="enum"{"ATTRIBUTE_OPTION_INACTIVE"}else if dim.kind=="master_reference"{"MASTER_INACTIVE"}else{"INVALID_DIMENSION_VALUE"}))}stable.push((dim.code.clone(),v.key.clone()));tuple.push((dim,v))}
+ stable.sort();Ok((stable.iter().map(|(k,v)|format!("{}={}",esc(k),esc(v))).collect::<Vec<_>>().join("|"),tuple))
+}
+async fn build_choice(db:&mut PgConnection,did:Uuid,kind:&str,target:Option<&str>,v:&Value,old:&[Dim])->Result<Choice>{
+ let normalized=raw_norm(kind,v).ok_or_else(||bad("INVALID_DIMENSION_VALUE"))?;let mut refid=None;let mut key=normalized.clone();
+ let (label,active)=if kind=="enum"||kind=="master_reference"{let id=Uuid::parse_str(v.as_str().unwrap_or("")).map_err(|_|bad("INVALID_DIMENSION_VALUE"))?;
+ let (rk,code,name,parent,active):(String,String,String,Option<Uuid>,bool)=sqlx::query_as("SELECT kind,code,name,parent_id,active FROM catalog_refs WHERE id=$1 FOR SHARE").bind(id).fetch_optional(&mut *db).await?.ok_or_else(||bad("INVALID_DIMENSION_VALUE"))?;
+ if kind=="enum" && (rk!="option"||parent!=Some(did)){return Err(bad("ATTRIBUTE_OPTION_NOT_FOUND"))} if kind=="master_reference"&&Some(rk.as_str())!=target{return Err(bad("MASTER_KIND_MISMATCH"))}
+ if kind=="enum"{key=format!("e:{code}")}refid=Some(id);(name,active)
+ }else{(if kind=="number"{length(v).unwrap().1}else if kind=="boolean"{if v==&json!(true){"Có".into()}else{"Không".into()}}else{spaced(v.as_str().unwrap_or(""))},true)};
+ if !active&&!old.iter().any(|d|d.definition_id==did&&d.values.iter().any(|o|o.key==key)){return Err(bad("INVALID_DIMENSION_VALUE"))}
+ Ok(Choice{value:v.clone(),label,key,active,reference_id:refid})
+}
+async fn set_schema(State(a):State<App>,Path(pid):Path<String>,Json(req):Json<SchemaIn>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;let status=guard(&mut tx,&pid,req.revision).await?;let old=schema(&mut tx,&pid).await?;
+ if req.dimensions.len()>12{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}
+ let existing:i64=sqlx::query_scalar("SELECT count(*) FROM sellable_variants WHERE product_id=$1").bind(&pid).fetch_one(&mut *tx).await?;
+ if req.revision==0&&(existing!=0||status!="draft"){return Err(conflict("VARIANT_DIMENSION_LOCKED"))}
+ let mut ids=BTreeSet::new();let mut roles=BTreeSet::new();let mut built=Vec::new();
+ for i in &req.dimensions{if !ids.insert(i.definition_id)||i.role!="other"&&!roles.insert(i.role.clone()){return Err(bad("VARIANT_DIMENSION_DUPLICATED"))}
+ if !matches!(i.role.as_str(),"finish"|"size"|"pack"|"other")||i.values.is_empty()||i.values.len()>1000{return Err(bad("INVALID_DIMENSION_VALUE"))}
+ let (code,label,active,kind,target):(String,String,bool,String,Option<String>)=sqlx::query_as("SELECT code,name,active,value_kind,target_kind FROM catalog_refs WHERE id=$1 AND kind='definition' FOR SHARE").bind(i.definition_id).fetch_optional(&mut *tx).await?.ok_or_else(||bad("ATTRIBUTE_DEFINITION_NOT_FOUND"))?;
+ if !active&&!old.iter().any(|x|x.definition_id==i.definition_id){return Err(bad("ATTRIBUTE_DEFINITION_INACTIVE"))}
+ let fixed:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_fixed_values WHERE product_id=$1 AND definition_id=$2 UNION ALL SELECT 1 FROM catalog_technical_definitions WHERE product_id=$1 AND definition_id=$2)").bind(&pid).bind(i.definition_id).fetch_one(&mut *tx).await?;if fixed{return Err(bad("ATTRIBUTE_SCOPE_CONFLICT"))}
+ let mut values=vec![];let mut keys=BTreeSet::new();for value in &i.values{let o=build_choice(&mut tx,i.definition_id,&kind,target.as_deref(),value,&old).await?;if !keys.insert(o.key.clone()){return Err(bad("INVALID_DIMENSION_VALUE"))}values.push(o)}
+ built.push(Dim{definition_id:i.definition_id,code,label,role:i.role.clone(),active,kind,values});
+ }
+ if existing>0||status!="draft"{if old.len()!=built.len()||old.iter().any(|o|!built.iter().any(|n|n.definition_id==o.definition_id&&n.role==o.role)){return Err(conflict("VARIANT_DIMENSION_LOCKED"))}}
+ sqlx::query("INSERT INTO catalog_model_schema VALUES($1,0) ON CONFLICT DO NOTHING").bind(&pid).execute(&mut *tx).await?;
+ for d in &old{let new=built.iter().find(|b|b.definition_id==d.definition_id);for o in &d.values{if new.is_none_or(|n|!n.values.iter().any(|x|x.key==o.key)){
+ let used:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_tuple_values WHERE product_id=$1 AND definition_id=$2 AND option_key=$3)").bind(&pid).bind(d.definition_id).bind(&o.key).fetch_one(&mut *tx).await?;if used{return Err(conflict("VARIANT_DIMENSION_LOCKED"))}
+ sqlx::query("DELETE FROM catalog_dimension_options WHERE product_id=$1 AND definition_id=$2 AND option_key=$3").bind(&pid).bind(d.definition_id).bind(&o.key).execute(&mut *tx).await?;}}
+ if new.is_none(){sqlx::query("DELETE FROM catalog_model_dimensions WHERE product_id=$1 AND definition_id=$2").bind(&pid).bind(d.definition_id).execute(&mut *tx).await?;}}
+ for(pos,d)in built.iter().enumerate(){sqlx::query("INSERT INTO catalog_model_dimensions VALUES($1,$2,$3,$4) ON CONFLICT(product_id,definition_id) DO UPDATE SET role=excluded.role,position=excluded.position").bind(&pid).bind(d.definition_id).bind(&d.role).bind(pos as i32).execute(&mut *tx).await?;
+ sqlx::query("UPDATE catalog_refs SET ever_used=true WHERE id=$1 AND NOT ever_used").bind(d.definition_id).execute(&mut *tx).await?;
+ for (idx,o) in d.values.iter().enumerate(){sqlx::query("INSERT INTO catalog_dimension_options VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(product_id,definition_id,option_key) DO UPDATE SET source_value=excluded.source_value,label=excluded.label,position=excluded.position").bind(&pid).bind(d.definition_id).bind(&o.key).bind(&o.value).bind(&o.label).bind(o.reference_id).bind(idx as i32).execute(&mut *tx).await?;
+ if let Some(r)=o.reference_id{sqlx::query("UPDATE catalog_refs SET ever_used=true WHERE id=$1 AND NOT ever_used").bind(r).execute(&mut *tx).await?;}}}
+ let r=bump(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"dimensions":built})))
+}
+fn combos(d:&[Dim])->Result<(usize,Vec<Selection>)>{let mut total=1usize;for dim in d{total=total.checked_mul(dim.values.len()).filter(|n|*n<=1000).ok_or_else(||bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))?}
+ let mut rows=vec![BTreeMap::new()];for dim in d{let mut next=Vec::new();for row in rows{for o in &dim.values{let mut x=row.clone();x.insert(dim.definition_id.to_string(),o.value.clone());next.push(x)}}rows=next}Ok((total,rows))}
+async fn known(db:&mut PgConnection,pid:&str)->Result<BTreeMap<String,String>>{Ok(sqlx::query_as::<_,(String,String)>("SELECT canonical,variant_id FROM catalog_variant_tuples WHERE product_id=$1").bind(pid).fetch_all(&mut *db).await?.into_iter().collect())}
+async fn preview(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;let _=model_lock(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;if r==0{return Err(bad("VARIANT_DIMENSION_LOCKED"))}let d=schema(&mut tx,&pid).await?;let stored=known(&mut tx,&pid).await?;let(total,ss)=combos(&d)?;let mut rows=vec![];
+ for s in ss{let (k,opts)=exact(&d,&s,true)?;let status=if stored.contains_key(&k){"existing"}else if opts.iter().any(|(d,o)|!d.active||!o.active){"excluded"}else{"new"};rows.push(json!({"selection":s,"canonical":k,"status":status,"variant_id":stored.get(&k)}));}
+ tx.commit().await?;Ok(Json(json!({"revision":r,"total":total,"warning":if total>100{Some("VARIANT_COMBINATION_WARNING")}else{None},"rows":rows})))}
+async fn insert_variant(tx:&mut Tx<'_>,pid:&str,sku:Option<&str>,name:Option<&str>,key:&str,opts:&[(&Dim,&Choice)])->Result<String>{
+ let id=Uuid::new_v4().simple().to_string();let generated=format!("gr-{}",id);let sku=sku.unwrap_or(&generated).trim().to_lowercase();
+ if !text_in(&sku,1,120){return Err(bad("INVALID_SKU"))}
+ let label=name.map(str::to_owned).unwrap_or_else(||if opts.is_empty(){"Mặc định".into()}else {opts.iter().map(|(_,o)|o.label.as_str()).collect::<Vec<_>>().join(" · ").chars().take(120).collect()});
+ if !text_in(&label,1,120){return Err(bad("INVALID_DIMENSION_VALUE"))}
+ let role=|k:&str|opts.iter().find(|(d,_)|d.role==k).map(|(_,o)|o.label.as_str()).unwrap_or("");
+ // If Pack is fixed by typed reference rather than a configured group, the sale unit inherits it.
+ let fixed_pack:Option<String>=if role("pack").is_empty(){sqlx::query_scalar("SELECT r.name FROM catalog_fixed_values f JOIN catalog_refs d ON d.id=f.definition_id JOIN catalog_refs r ON r.id=f.reference_id WHERE f.product_id=$1 AND d.value_kind='master_reference' AND d.target_kind='pack' AND r.kind='pack' AND r.active ORDER BY d.position LIMIT 1").bind(pid).fetch_optional(&mut **tx).await?}else{None};
+ let pack=fixed_pack.as_deref().unwrap_or_else(||role("pack"));
+ let exists:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sellable_variants WHERE lower(trim(sku))=$1)").bind(&sku).fetch_one(&mut **tx).await?;
+ if exists{return Err(conflict("SKU_ALREADY_EXISTS"))}
+ let n=sqlx::query("INSERT INTO sellable_variants(product_id,variant_id,sku,label,price_vnd,finish,size_label,pack,active) VALUES($1,$2,$3,$4,0,$5,$6,$7,false) ON CONFLICT DO NOTHING")
+ .bind(pid).bind(&id).bind(&sku).bind(label).bind(role("finish")).bind(role("size")).bind(pack).execute(&mut **tx).await?.rows_affected();if n==0{return Err(conflict("SKU_ALREADY_EXISTS"))}
+ sqlx::query("INSERT INTO inventory VALUES($1,$2,0)").bind(pid).bind(&id).execute(&mut **tx).await?;
+ sqlx::query("INSERT INTO catalog_variant_tuples VALUES($1,$2,$3)").bind(pid).bind(&id).bind(key).execute(&mut **tx).await?;
+ for(d,o)in opts{sqlx::query("INSERT INTO catalog_tuple_values VALUES($1,$2,$3,$4)").bind(pid).bind(&id).bind(d.definition_id).bind(&o.key).execute(&mut **tx).await?;}Ok(id)
+}
+async fn generate(State(a):State<App>,Path(pid):Path<String>,Json(g):Json<Generate>)->Result<Json<Value>>{
+ if g.selected.len()>1000{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}
+ let mut tx=a.db.begin().await?;let status=model_lock(&mut tx,&pid).await?;if status=="archived"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE"))}
+ let current=rev(&mut tx,&pid).await?;if current==0||g.revision<=0{return Err(bad("VARIANT_DIMENSION_LOCKED"))}
+ let dims=schema(&mut tx,&pid).await?;let mut existing=known(&mut tx,&pid).await?;
+ if current!=g.revision&&(g.revision>current||g.selected.is_empty()||!g.selected.iter().all(|s|exact(&dims,s,true).ok().is_some_and(|(k,_)|existing.contains_key(&k)))){return Err(conflict("STALE_PRODUCT_MODEL"))}
+ let (cartesian,_)=combos(&dims)?;
+ let n_new=g.selected.iter().filter_map(|s|exact(&dims,s,false).ok().map(|v|v.0)).filter(|k|!existing.contains_key(k)).collect::<BTreeSet<_>>().len();
+ if existing.len()+n_new>500{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}
+ let mut results=vec![];let mut changed=false;
+ for (idx,s) in g.selected.iter().enumerate(){match exact(&dims,s,true){Err(e)=>results.push(json!({"index":idx,"status":"failed","error":e.1})),Ok((key,opts))=>{
+ if let Some(id)=existing.get(&key){results.push(json!({"index":idx,"status":"existing","variant_id":id}));continue}
+ if let Err(e)=exact(&dims,s,false){results.push(json!({"index":idx,"status":"failed","error":e.1}));continue}
+ let id=insert_variant(&mut tx,&pid,None,None,&key,&opts).await?;existing.insert(key,id.clone());changed=true;results.push(json!({"index":idx,"status":"created","variant_id":id}))}}}
+ let r=if changed{bump(&mut tx,&pid).await?}else{current};tx.commit().await?;Ok(Json(json!({"revision":r,"results":results,"warning":if cartesian>100{Some("VARIANT_COMBINATION_WARNING")}else{None}})))
+}
+async fn create(State(a):State<App>,Path(pid):Path<String>,Json(c):Json<Create>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;guard(&mut tx,&pid,c.revision).await?;if c.revision==0{return Err(bad("VARIANT_DIMENSION_LOCKED"))}let d=schema(&mut tx,&pid).await?;let(k,opts)=exact(&d,&c.selection,false)?;
+ let e=known(&mut tx,&pid).await?;if e.contains_key(&k){return Err(conflict("DUPLICATE_VARIANT_COMBINATION"))}if e.len()>=500{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}
+ let id=insert_variant(&mut tx,&pid,Some(&c.sku),c.label.as_deref(),&k,&opts).await?;let r=bump(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"variant_id":id,"status":"created"})))
+}
+/// Read typed tuple choices as stable source values; no historical ID is inferred from a display label.
+pub async fn public_tuples(db:&mut PgConnection,pid:&str)->Result<BTreeMap<String,Selection>>{
+ let ds=schema(db,pid).await?;let ids=sqlx::query_scalar::<_,String>("SELECT variant_id FROM catalog_typed_ready WHERE product_id=$1").bind(pid).fetch_all(&mut *db).await?;
+ let mut out:BTreeMap<String,Selection>=ids.into_iter().map(|i|(i,BTreeMap::new())).collect();
+ for (v,d,k) in sqlx::query_as::<_,(String,Uuid,String)>("SELECT variant_id,definition_id,option_key FROM catalog_tuple_values WHERE product_id=$1").bind(pid).fetch_all(&mut *db).await?{
+  if let Some(sel)=out.get_mut(&v){if let Some(o)=ds.iter().find(|x|x.definition_id==d).and_then(|x|x.values.iter().find(|o|o.key==k)){sel.insert(d.to_string(),o.value.clone());}}
+ }Ok(out)
+}
+pub fn matches_public(dims:&[Dim],sel:&Selection,stored:&Selection)->bool{match(exact(dims,sel,true),exact(dims,stored,true)){(Ok((a,_)),Ok((b,_)))=>a==b,_=>false}}
+pub fn compatible_option(dim:&Dim,a:&Value,b:&Value)->bool{find_opt(dim,a).zip(find_opt(dim,b)).is_some_and(|(a,b)|a.key==b.key)}
+
+async fn tuple_list(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;let _=model_lock(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;let tuples=public_tuples(&mut tx,&pid).await?;
+ let variants=sqlx::query_as::<_,(String,String,String,i64,bool,i32,String)>("SELECT sv.variant_id,sv.sku,sv.label,sv.price_vnd,sv.active,coalesce(i.qty,0),t.canonical FROM catalog_variant_tuples t JOIN sellable_variants sv USING(product_id,variant_id) LEFT JOIN inventory i USING(product_id,variant_id) WHERE t.product_id=$1 ORDER BY t.canonical").bind(&pid).fetch_all(&mut *tx).await?;
+ let rows=variants.into_iter().map(|(id,sku,label,price,active,qty,k)|json!({"variant_id":id,"sku":sku,"label":label,"price_vnd":price,"active":active,"stock":qty,"canonical":k,"selection":tuples.get(&id)})).collect::<Vec<_>>();tx.commit().await?;Ok(Json(json!({"revision":r,"variants":rows})))
+}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Selling{revision:i64,price_vnd:i64,active:bool,stock:i32,default_variant_id:Option<String>}
+async fn update_sellable(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json(req):Json<Selling>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;let status=guard(&mut tx,&pid,req.revision).await?;
+ if req.revision==0||!(0..=1_000_000_000_000).contains(&req.price_vnd)||!(0..=1_000_000).contains(&req.stock){return Err(bad("INVALID_VARIANT_SELLING_DATA"))}
+ let bound:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_typed_ready WHERE (product_id,variant_id)=($1,$2))").bind(&pid).bind(&vid).fetch_one(&mut *tx).await?;if !bound{return Err(notfound())}
+ sqlx::query("UPDATE sellable_variants SET price_vnd=$3,active=$4 WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).bind(req.price_vnd).bind(req.active).execute(&mut *tx).await?;
+ sqlx::query("UPDATE inventory SET qty=$3 WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).bind(req.stock).execute(&mut *tx).await?;
+ if let Some(id)=&req.default_variant_id{let ready:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_typed_ready r JOIN sellable_variants v USING(product_id,variant_id) WHERE r.product_id=$1 AND r.variant_id=$2 AND v.active AND v.price_vnd>0)").bind(&pid).bind(id).fetch_one(&mut *tx).await?;
+ if !ready{return Err(conflict("DEFAULT_VARIANT_NOT_SALE_READY"))}
+ sqlx::query("UPDATE products SET default_variant_id=$2 WHERE id=$1").bind(&pid).bind(id).execute(&mut *tx).await?;}
+ if status=="published"{let def_ready:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_public_ready_variants v JOIN products p ON (p.id,p.default_variant_id)=(v.product_id,v.variant_id) WHERE p.id=$1)").bind(&pid).fetch_one(&mut *tx).await?;if !def_ready{return Err(conflict("DEFAULT_VARIANT_NOT_SALE_READY"))}}
+ let r=bump(&mut tx,&pid).await?;tx.commit().await?;crate::common::increment_catalog(&a).await;
+ Ok(Json(json!({"revision":r,"variant_id":vid,"active":req.active,"price_vnd":req.price_vnd,"stock":req.stock})))
+}
+#[cfg(test)]
+mod tests{
+ use super::*;
+ fn d(code:&str,n:i32)->Dim{Dim{definition_id:Uuid::new_v4(),code:code.into(),label:code.into(),role:"other".into(),kind:"text".into(),active:true,
+ values:(0..n).map(|i|Choice{value:json!(format!("Choice {i}")),label:i.to_string(),key:format!("t:choice {i}"),active:true,reference_id:None}).collect()}}
+ #[test]fn typed_lengths_are_exact_and_bounded(){assert_eq!(length(&json!({"amount":1.25,"unit":"cm"})).unwrap().0,length(&json!({"amount":12.5,"unit":"mm"})).unwrap().0);assert!(length(&json!({"amount":1,"unit":"kg"})).is_none());}
+ #[test]fn typed_canonical_is_order_independent_and_escaped(){let a=d("Z",1);let b=d("A",1);let mut sel=Selection::new();sel.insert(a.definition_id.to_string(),json!("choice 0"));sel.insert(b.definition_id.to_string(),json!(" CHOICE   0 "));
+ let one=exact(&[a.clone(),b.clone()],&sel,false).map(|(k,_)|k).ok().unwrap();let two=exact(&[b,a],&sel,false).map(|(k,_)|k).ok().unwrap();assert_eq!(one,two);assert!(one.starts_with("A="));assert_ne!(esc("a|b"),esc("a%7Cb"));}
+ #[test]fn combinations_guard_cartesian_before_expansion(){for(n,m,expected)in[(10,10,100),(11,10,110),(40,25,1000)]{assert_eq!(combos(&[d("a",n),d("b",m)]).ok().unwrap().0,expected);}
+ assert!(matches!(combos(&[d("a",40),d("b",26)]),Err(e) if e.1=="VARIANT_COMBINATION_LIMIT_EXCEEDED"));}
+}
+#[derive(Deserialize)]struct TechDefs{revision:i64,definition_ids:Vec<Uuid>}
+#[derive(Deserialize)]struct TechValues{revision:i64,values:Selection}
+async fn definitions(db:&mut PgConnection,pid:&str)->Result<Vec<Value>>{
+ Ok(sqlx::query_scalar("SELECT jsonb_build_object('definition_id',d.id,'code',d.code,'label',d.name,'kind',d.value_kind,'unit',d.unit,'target_kind',d.target_kind,'active',d.active) FROM catalog_technical_definitions td JOIN catalog_refs d ON d.id=td.definition_id WHERE td.product_id=$1 ORDER BY td.position,d.code").bind(pid).fetch_all(db).await?)
+}
+async fn technical_defs(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;model_lock(&mut tx,&pid).await?;let d=definitions(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"definitions":d})))}
+async fn set_technical_defs(State(a):State<App>,Path(pid):Path<String>,Json(v):Json<TechDefs>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;let st=guard(&mut tx,&pid,v.revision).await?;if v.revision==0||v.definition_ids.len()>64||v.definition_ids.iter().collect::<BTreeSet<_>>().len()!=v.definition_ids.len(){return Err(bad("INVALID_VARIANT_TECHNICAL_VALUE"))}
+ let ids=sqlx::query_scalar::<_,Uuid>("SELECT definition_id FROM catalog_technical_definitions WHERE product_id=$1").bind(&pid).fetch_all(&mut *tx).await?;
+ for id in ids{if !v.definition_ids.contains(&id){if st!="draft"{return Err(conflict("VARIANT_DIMENSION_LOCKED"))}
+   let used:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_technical_values WHERE product_id=$1 AND definition_id=$2)").bind(&pid).bind(id).fetch_one(&mut *tx).await?;if used{return Err(conflict("ATTRIBUTE_OPTION_IN_USE"))}
+   sqlx::query("DELETE FROM catalog_technical_definitions WHERE product_id=$1 AND definition_id=$2").bind(&pid).bind(id).execute(&mut *tx).await?;}}
+ for (p,id) in v.definition_ids.iter().enumerate(){
+  let ok:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_refs WHERE id=$1 AND kind='definition' AND active)").bind(id).fetch_one(&mut *tx).await?;
+  if !ok{return Err(bad("ATTRIBUTE_DEFINITION_INACTIVE"))}
+  let in_use:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_fixed_values WHERE product_id=$1 AND definition_id=$2 UNION ALL SELECT 1 FROM catalog_model_dimensions WHERE product_id=$1 AND definition_id=$2)").bind(&pid).bind(id).fetch_one(&mut *tx).await?;
+  if in_use{return Err(bad("ATTRIBUTE_SCOPE_CONFLICT"))}
+  sqlx::query("INSERT INTO catalog_technical_definitions VALUES($1,$2,$3) ON CONFLICT(product_id,definition_id) DO UPDATE SET position=excluded.position").bind(&pid).bind(id).bind(p as i32).execute(&mut *tx).await?;
+  sqlx::query("UPDATE catalog_refs SET ever_used=true WHERE id=$1").bind(id).execute(&mut *tx).await?;
+ }let r=bump(&mut tx,&pid).await?;let d=definitions(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"definitions":d})))
+}
+async fn technical_get(State(a):State<App>,Path((pid,vid)):Path<(String,String)>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;model_lock(&mut tx,&pid).await?;let values=technical_values(&mut tx,&pid,&vid).await?;let r=rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"values":values})))}
+pub async fn technical_values(db:&mut PgConnection,pid:&str,vid:&str)->Result<Vec<Value>>{Ok(sqlx::query_scalar("SELECT jsonb_build_object('definition_id',d.id,'label',d.name,'value',tv.value,'reference_name',r.name) FROM catalog_technical_values tv JOIN catalog_refs d ON d.id=tv.definition_id JOIN catalog_technical_definitions td ON td.product_id=tv.product_id AND td.definition_id=tv.definition_id LEFT JOIN catalog_refs r ON r.id=tv.reference_id WHERE tv.product_id=$1 AND tv.variant_id=$2 ORDER BY td.position").bind(pid).bind(vid).fetch_all(db).await?)}
+async fn technical_set(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json(v):Json<TechValues>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;guard(&mut tx,&pid,v.revision).await?;
+ let bound:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_variant_tuples WHERE product_id=$1 AND variant_id=$2)").bind(&pid).bind(&vid).fetch_one(&mut *tx).await?;if !bound{return Err(notfound())}
+ let mut vals=Vec::new();for (k,value) in &v.values{let id=Uuid::parse_str(k).map_err(|_|bad("INVALID_VARIANT_TECHNICAL_VALUE"))?;
+ let t:Option<(String,Option<String>,bool)>=sqlx::query_as("SELECT d.value_kind,d.target_kind,d.active FROM catalog_technical_definitions t JOIN catalog_refs d ON d.id=t.definition_id WHERE t.product_id=$1 AND t.definition_id=$2").bind(&pid).bind(id).fetch_optional(&mut *tx).await?;
+ let (kind,target,active)=t.ok_or_else(||bad("INVALID_VARIANT_TECHNICAL_VALUE"))?;if !active{return Err(bad("ATTRIBUTE_DEFINITION_INACTIVE"))}
+ let o=build_choice(&mut tx,id,&kind,target.as_deref(),value,&[]).await?;let normalized=if kind=="number"{json!({"millimetres_scaled":length(value).unwrap().0,"scale":1000000})}else if kind=="enum"{json!(o.key.strip_prefix("e:").unwrap_or(&o.key))}else if kind=="text"{json!(o.label)}else{value.clone()};
+ vals.push((id,normalized,o.reference_id));}
+ sqlx::query("DELETE FROM catalog_technical_values WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).execute(&mut *tx).await?;
+ for (id,val,r) in vals{sqlx::query("INSERT INTO catalog_technical_values VALUES($1,$2,$3,$4,$5)").bind(&pid).bind(&vid).bind(id).bind(val).bind(r).execute(&mut *tx).await?;
+ if let Some(r)=r{sqlx::query("UPDATE catalog_refs SET ever_used=true WHERE id=$1").bind(r).execute(&mut *tx).await?;}}
+ let r=bump(&mut tx,&pid).await?;let values=technical_values(&mut tx,&pid,&vid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"values":values})))
+}
+#[derive(Serialize,Deserialize)]struct Photo{id:String,path:String,alt:String,primary_image:bool}
+#[derive(Deserialize)]struct GalleryIn{revision:i64,media:Vec<Photo>}
+#[derive(Serialize,Deserialize)]struct Assignment{media_id:String,primary_image:bool}
+#[derive(Deserialize)]struct AssignIn{revision:i64,images:Vec<Assignment>}
+async fn media_rev(db:&mut PgConnection,pid:&str)->Result<i64>{Ok(sqlx::query_scalar("SELECT revision FROM catalog_media_versions WHERE product_id=$1").bind(pid).fetch_optional(db).await?.unwrap_or(0))}
+async fn media_bump(db:&mut PgConnection,pid:&str)->Result<i64>{
+ sqlx::query("UPDATE products SET revision=revision+1 WHERE id=$1").bind(pid).execute(&mut *db).await?;
+ sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=$1").bind(pid).execute(&mut *db).await?;
+ Ok(sqlx::query_scalar("INSERT INTO catalog_media_versions VALUES($1,1) ON CONFLICT(product_id) DO UPDATE SET revision=catalog_media_versions.revision+1 RETURNING revision").bind(pid).fetch_one(db).await?)}
+async fn gallery_get(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;model_lock(&mut tx,&pid).await?;let media=sqlx::query_scalar::<_,Value>("SELECT jsonb_build_object('id',media_id,'path',path,'alt',alt,'primary_image',primary_image) FROM catalog_product_media WHERE product_id=$1 ORDER BY position").bind(&pid).fetch_all(&mut *tx).await?;let r=media_rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"media":media})))
+}
+async fn gallery_set(State(a):State<App>,Path(pid):Path<String>,Json(v):Json<GalleryIn>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;let st=model_lock(&mut tx,&pid).await?;if st=="archived"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE"))}
+ if media_rev(&mut tx,&pid).await?!=v.revision{return Err(conflict("STALE_PRODUCT_MODEL"))}
+ if v.media.len()>64||v.media.iter().map(|g|&g.id).collect::<BTreeSet<_>>().len()!=v.media.len()||v.media.iter().filter(|g|g.primary_image).count()>1{return Err(bad("INVALID_PRODUCT_MEDIA"))}
+ if st=="published"&&!v.media.iter().any(|g|g.primary_image){return Err(conflict("MISSING_PRIMARY_MEDIA"))}
+ for g in &v.media{if !crate::common::valid_id(&g.id)||!g.path.starts_with('/')||g.path.starts_with("//")||g.path.split('/').any(|p|p=="..")||g.path.contains(['\\','\0'])||g.path.len()>512||!text_in(&g.alt,0,350){return Err(bad("INVALID_PRODUCT_MEDIA"))}}
+ let existing=sqlx::query_scalar::<_,String>("SELECT media_id FROM catalog_product_media WHERE product_id=$1").bind(&pid).fetch_all(&mut *tx).await?;
+ for id in existing{if !v.media.iter().any(|g|g.id==id){sqlx::query("DELETE FROM catalog_product_media WHERE product_id=$1 AND media_id=$2").bind(&pid).bind(id).execute(&mut *tx).await?;}}
+ sqlx::query("UPDATE catalog_product_media SET position=position+1000,primary_image=false WHERE product_id=$1").bind(&pid).execute(&mut *tx).await?;
+ for (i,g) in v.media.iter().enumerate(){sqlx::query("INSERT INTO catalog_product_media VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(product_id,media_id) DO UPDATE SET path=excluded.path,alt=excluded.alt,position=excluded.position,primary_image=excluded.primary_image").bind(&pid).bind(&g.id).bind(&g.path).bind(&g.alt).bind(i as i32).bind(g.primary_image).execute(&mut *tx).await?;}
+ let primary=v.media.iter().find(|g|g.primary_image).map(|g|&g.path);
+ sqlx::query("UPDATE products SET image=$2 WHERE id=$1").bind(&pid).bind(primary).execute(&mut *tx).await?;
+ let r=media_bump(&mut tx,&pid).await?;tx.commit().await?;crate::common::increment_catalog(&a).await;Ok(Json(json!({"revision":r,"media":v.media})))
+}
+async fn variant_gallery_get(State(a):State<App>,Path((pid,vid)):Path<(String,String)>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;model_lock(&mut tx,&pid).await?;let rows=sqlx::query_scalar::<_,Value>("SELECT jsonb_build_object('media_id',media_id,'primary_image',primary_image) FROM catalog_variant_media WHERE product_id=$1 AND variant_id=$2 ORDER BY position").bind(&pid).bind(vid).fetch_all(&mut *tx).await?;let r=media_rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"images":rows})))
+}
+async fn variant_gallery_set(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json(v):Json<AssignIn>)->Result<Json<Value>>{
+ let mut tx=a.db.begin().await?;if model_lock(&mut tx,&pid).await?=="archived"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE"))}
+ if media_rev(&mut tx,&pid).await?!=v.revision{return Err(conflict("STALE_PRODUCT_MODEL"))}
+ let valid:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sellable_variants WHERE product_id=$1 AND variant_id=$2)").bind(&pid).bind(&vid).fetch_one(&mut *tx).await?;
+ if !valid||v.images.len()>64||v.images.iter().map(|x|&x.media_id).collect::<BTreeSet<_>>().len()!=v.images.len()||v.images.iter().filter(|x|x.primary_image).count()>1{return Err(bad("INVALID_VARIANT_MEDIA_ASSIGNMENT"))}
+ for x in &v.images{let owned:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_product_media WHERE product_id=$1 AND media_id=$2)").bind(&pid).bind(&x.media_id).fetch_one(&mut *tx).await?;if !owned{return Err(bad("INVALID_VARIANT_MEDIA_ASSIGNMENT"))}}
+ sqlx::query("DELETE FROM catalog_variant_media WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).execute(&mut *tx).await?;
+ for (n,x) in v.images.iter().enumerate(){sqlx::query("INSERT INTO catalog_variant_media VALUES($1,$2,$3,$4,$5)").bind(&pid).bind(&vid).bind(&x.media_id).bind(n as i32).bind(x.primary_image).execute(&mut *tx).await?;}
+ let r=media_bump(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"images":v.images})))
+}

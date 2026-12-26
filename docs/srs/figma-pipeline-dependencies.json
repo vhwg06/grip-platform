@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "grip-figma-module-pipeline",
+  "nodes": [
+    {
+      "id": "Catalog",
+      "scope": "Catalog canonical Figma module scope",
+      "dependsOn": []
+    },
+    {
+      "id": "Checkout",
+      "scope": "Checkout canonical Figma module scope",
+      "dependsOn": ["Catalog"]
+    },
+    {
+      "id": "Account",
+      "scope": "Account canonical Figma module scope",
+      "dependsOn": ["Checkout"]
+    },
+    {
+      "id": "Engagement",
+      "scope": "Engagement canonical Figma module scope",
+      "dependsOn": ["Catalog", "Checkout", "Account"]
+    },
+    {
+      "id": "Content",
+      "scope": "Content canonical Figma module scope",
+      "dependsOn": ["Catalog", "Engagement"]
+    },
+    {
+      "id": "Order",
+      "scope": "Order canonical Figma module scope",
+      "dependsOn": ["Catalog", "Checkout", "Account", "Engagement", "Content"]
+    },
+    {
+      "id": "Aftersales",
+      "scope": "Aftersales canonical Figma module scope",
+      "dependsOn": ["Order", "Account", "Content"]
+    }
+  ]
+}

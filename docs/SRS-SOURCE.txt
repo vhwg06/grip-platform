@@ -1,0 +1,2 @@
+Snapshot of test/docs/srs from https://github.com/vhwg06/grip-store
+Commit: 924e743193d7d2b0eb4e9253d05fc4c4542243db
