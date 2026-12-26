@@ -1,0 +1,41 @@
+[
+  {
+    "id": "Order:AS-10",
+    "result": "PASS",
+    "srs": "ORD-CAN-005",
+    "actual": {
+      "stale_cancel_text": "\n\nĐơn sẽ được đánh dấu đã hủy. Thao tác này không thể hoàn tác.\n\nĐơn không còn đủ điều kiện hủy.\n\nVề đơn hàng\n\nĐã bắt đầu thực hiện đơn; không thể huỷ.",
+      "order_state": "confirmed",
+      "group_status": "in_transit"
+    }
+  },
+  {
+    "id": "ORD-RSC-004",
+    "result": "FAIL",
+    "srs": "ORD-RSC-004, ORD-ACT-001",
+    "actual": {
+      "rejected_notice": true,
+      "same_slot": true,
+      "group_status": "in_transit",
+      "canonical_order_status": "confirmed",
+      "canonical_can_cancel": false,
+      "old_pending_header": true,
+      "old_cancel_control": true,
+      "reload_correct_header": false,
+      "reload_cancel_hidden": false,
+      "browser_reload_correct_header": true,
+      "browser_reload_cancel_hidden": true
+    }
+  },
+  {
+    "id": "G27-confirmation",
+    "result": "PASS",
+    "srs": "ORD-DOC-001/002",
+    "actual": {
+      "kind": "order_confirmation",
+      "total": 2560000,
+      "same_snapshot": true,
+      "note": "Xác nhận đơn hàng; không phải hóa đơn thuế hoặc chứng từ hoàn tiền."
+    }
+  }
+]
