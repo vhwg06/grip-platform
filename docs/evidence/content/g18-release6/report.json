@@ -1,0 +1,3344 @@
+{
+  "reference": "release6 acf89a0fc854db565cd49e562d9ab06cfadf5f53",
+  "clock_zone": "Asia/Bangkok",
+  "cases": {
+    "publish-only": {
+      "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+      "slug": "g18-eab2d92b9a-publish-only",
+      "title": "G18 synthetic publish-only g18-eab2d92b9a",
+      "saved": {
+        "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+        "slug": "g18-eab2d92b9a-publish-only",
+        "status": "draft",
+        "revision": 1,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "has_draft_changes": true
+      },
+      "schedule_request": {
+        "revision": 1,
+        "publish_at": "2026-12-26T11:59:00.000Z",
+        "unpublish_at": null
+      },
+      "schedule_response": {
+        "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+        "slug": "g18-eab2d92b9a-publish-only",
+        "status": "draft",
+        "revision": 2,
+        "publish_at": "2026-12-26T11:59:00Z",
+        "unpublish_at": null,
+        "schedule_error": null,
+        "has_draft_changes": true
+      },
+      "during_detail_ui": {
+        "at": "2026-12-26T18:59:06.134336+07:00",
+        "title_visible": true,
+        "unavailable": false
+      },
+      "fresh_detail_ui": true
+    },
+    "paired": {
+      "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+      "slug": "g18-eab2d92b9a-paired",
+      "title": "G18 synthetic paired g18-eab2d92b9a",
+      "saved": {
+        "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+        "slug": "g18-eab2d92b9a-paired",
+        "status": "draft",
+        "revision": 1,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "has_draft_changes": true
+      },
+      "schedule_request": {
+        "revision": 1,
+        "publish_at": "2026-12-26T11:59:00.000Z",
+        "unpublish_at": "2026-12-26T12:00:00.000Z"
+      },
+      "schedule_response": {
+        "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+        "slug": "g18-eab2d92b9a-paired",
+        "status": "draft",
+        "revision": 2,
+        "publish_at": "2026-12-26T11:59:00Z",
+        "unpublish_at": "2026-12-26T12:00:00Z",
+        "schedule_error": null,
+        "has_draft_changes": true
+      },
+      "during_detail_ui": {
+        "at": "2026-12-26T18:59:06.826924+07:00",
+        "title_visible": true,
+        "unavailable": false,
+        "image_visible": true
+      },
+      "after_detail_ui": {
+        "title_visible": false,
+        "unavailable": true
+      }
+    },
+    "canceled": {
+      "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+      "slug": "g18-eab2d92b9a-canceled",
+      "title": "G18 synthetic canceled g18-eab2d92b9a",
+      "saved": {
+        "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+        "slug": "g18-eab2d92b9a-canceled",
+        "status": "draft",
+        "revision": 1,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "has_draft_changes": true
+      },
+      "schedule_request": {
+        "revision": 1,
+        "publish_at": "2026-12-26T11:59:00.000Z",
+        "unpublish_at": null
+      },
+      "schedule_response": {
+        "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+        "slug": "g18-eab2d92b9a-canceled",
+        "status": "draft",
+        "revision": 2,
+        "publish_at": "2026-12-26T11:59:00Z",
+        "unpublish_at": null,
+        "schedule_error": null,
+        "has_draft_changes": true
+      },
+      "cancel_request": {
+        "revision": 2,
+        "publish_at": null,
+        "unpublish_at": null
+      },
+      "cancel_response": {
+        "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+        "slug": "g18-eab2d92b9a-canceled",
+        "status": "draft",
+        "revision": 3,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "has_draft_changes": true
+      },
+      "during_detail_ui": {
+        "at": "2026-12-26T18:59:07.387971+07:00",
+        "title_visible": false,
+        "unavailable": true
+      },
+      "after_detail_ui": {
+        "title_visible": false,
+        "unavailable": true
+      }
+    }
+  },
+  "samples": [
+    {
+      "at": "2026-12-26T18:57:10.649427+07:00",
+      "utc": "2026-12-26T11:57:10.649454Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 1
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:57:10 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 2
+      }
+    },
+    {
+      "at": "2026-12-26T18:57:17.428732+07:00",
+      "utc": "2026-12-26T11:57:17.428775Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 2
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:57:17 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 3
+      }
+    },
+    {
+      "at": "2026-12-26T18:57:23.853620+07:00",
+      "utc": "2026-12-26T11:57:23.853726Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 3
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:57:23 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 4
+      }
+    },
+    {
+      "at": "2026-12-26T18:57:31.013690+07:00",
+      "utc": "2026-12-26T11:57:31.013867Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 4
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:57:31 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 5
+      }
+    },
+    {
+      "at": "2026-12-26T18:57:37.110139+07:00",
+      "utc": "2026-12-26T11:57:37.110312Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 5
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:57:37 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 6
+      }
+    },
+    {
+      "at": "2026-12-26T18:57:43.423644+07:00",
+      "utc": "2026-12-26T11:57:43.423744Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 6
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:57:43 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 7
+      }
+    },
+    {
+      "at": "2026-12-26T18:57:49.626257+07:00",
+      "utc": "2026-12-26T11:57:49.626443Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 7
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:57:49 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 8
+      }
+    },
+    {
+      "at": "2026-12-26T18:57:55.579602+07:00",
+      "utc": "2026-12-26T11:57:55.582915Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 8
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:57:55 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 9
+      }
+    },
+    {
+      "at": "2026-12-26T18:58:01.904371+07:00",
+      "utc": "2026-12-26T11:58:01.904413Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 9
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:58:01 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 10
+      }
+    },
+    {
+      "at": "2026-12-26T18:58:07.905325+07:00",
+      "utc": "2026-12-26T11:58:07.905544Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 10
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:58:07 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 11
+      }
+    },
+    {
+      "at": "2026-12-26T18:58:14.218910+07:00",
+      "utc": "2026-12-26T11:58:14.218950Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 11
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:58:14 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 12
+      }
+    },
+    {
+      "at": "2026-12-26T18:58:20.229020+07:00",
+      "utc": "2026-12-26T11:58:20.229053Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 12
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:58:20 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 13
+      }
+    },
+    {
+      "at": "2026-12-26T18:58:26.448746+07:00",
+      "utc": "2026-12-26T11:58:26.448783Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 13
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:58:26 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 14
+      }
+    },
+    {
+      "at": "2026-12-26T18:58:32.476693+07:00",
+      "utc": "2026-12-26T11:58:32.476738Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 14
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:58:32 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 15
+      }
+    },
+    {
+      "at": "2026-12-26T18:58:38.573129+07:00",
+      "utc": "2026-12-26T11:58:38.573163Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 15
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:58:38 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 16
+      }
+    },
+    {
+      "at": "2026-12-26T18:58:44.790024+07:00",
+      "utc": "2026-12-26T11:58:44.790064Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 16
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:58:44 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 17
+      }
+    },
+    {
+      "at": "2026-12-26T18:58:50.853189+07:00",
+      "utc": "2026-12-26T11:58:50.853228Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 17
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:58:50 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 18
+      }
+    },
+    {
+      "at": "2026-12-26T18:58:57.286698+07:00",
+      "utc": "2026-12-26T11:58:57.286737Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 18
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [],
+        "count": 0,
+        "date": "Sat, 26 Dec 2026 11:58:57 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 404,
+          "slug": null
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "draft",
+          "revision": 2,
+          "publish_at": "2026-12-26T11:59:00Z",
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 19
+      }
+    },
+    {
+      "at": "2026-12-26T18:59:03.459556+07:00",
+      "utc": "2026-12-26T11:59:03.459871Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 19
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 2,
+        "date": "Sat, 26 Dec 2026 11:59:03 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-paired"
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": true,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 20
+      }
+    },
+    {
+      "at": "2026-12-26T18:59:12.430440+07:00",
+      "utc": "2026-12-26T11:59:12.430488Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 20
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 2,
+        "date": "Sat, 26 Dec 2026 11:59:12 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-paired"
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": true,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 21
+      }
+    },
+    {
+      "at": "2026-12-26T18:59:18.989243+07:00",
+      "utc": "2026-12-26T11:59:18.989285Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 21
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 2,
+        "date": "Sat, 26 Dec 2026 11:59:19 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-paired"
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": true,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 22
+      }
+    },
+    {
+      "at": "2026-12-26T18:59:25.404476+07:00",
+      "utc": "2026-12-26T11:59:25.405580Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 22
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 2,
+        "date": "Sat, 26 Dec 2026 11:59:25 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-paired"
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": true,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 23
+      }
+    },
+    {
+      "at": "2026-12-26T18:59:31.372419+07:00",
+      "utc": "2026-12-26T11:59:31.372457Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 23
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 2,
+        "date": "Sat, 26 Dec 2026 11:59:31 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-paired"
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": true,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 24
+      }
+    },
+    {
+      "at": "2026-12-26T18:59:38.082356+07:00",
+      "utc": "2026-12-26T11:59:38.082564Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 24
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 2,
+        "date": "Sat, 26 Dec 2026 11:59:38 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-paired"
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": true,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 25
+      }
+    },
+    {
+      "at": "2026-12-26T18:59:44.661336+07:00",
+      "utc": "2026-12-26T11:59:44.661371Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 25
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 2,
+        "date": "Sat, 26 Dec 2026 11:59:44 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-paired"
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": true,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 26
+      }
+    },
+    {
+      "at": "2026-12-26T18:59:50.872725+07:00",
+      "utc": "2026-12-26T11:59:50.872761Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 26
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 2,
+        "date": "Sat, 26 Dec 2026 11:59:50 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-paired"
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": true,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 27
+      }
+    },
+    {
+      "at": "2026-12-26T18:59:57.227956+07:00",
+      "utc": "2026-12-26T11:59:57.228071Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 27
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 2,
+        "date": "Sat, 26 Dec 2026 11:59:57 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-paired"
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": "2026-12-26T12:00:00Z",
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": true,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 28
+      }
+    },
+    {
+      "at": "2026-12-26T19:00:03.224488+07:00",
+      "utc": "2026-12-26T12:00:03.224603Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 28
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 1,
+        "date": "Sat, 26 Dec 2026 12:00:03 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "unpublished",
+          "revision": 4,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 29
+      }
+    },
+    {
+      "at": "2026-12-26T19:00:09.581363+07:00",
+      "utc": "2026-12-26T12:00:09.581719Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 29
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 1,
+        "date": "Sat, 26 Dec 2026 12:00:09 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "unpublished",
+          "revision": 4,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 30
+      }
+    },
+    {
+      "at": "2026-12-26T19:00:16.143492+07:00",
+      "utc": "2026-12-26T12:00:16.143539Z",
+      "network_before": {
+        "persist": 1,
+        "fresh": 30
+      },
+      "persistent_before": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "api_list": {
+        "status": 200,
+        "present": [
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "count": 1,
+        "date": "Sat, 26 Dec 2026 12:00:16 GMT",
+        "cache-control": "no-store"
+      },
+      "api_detail": {
+        "publish-only": {
+          "status": 200,
+          "slug": "g18-eab2d92b9a-publish-only"
+        },
+        "paired": {
+          "status": 404,
+          "slug": null
+        },
+        "canceled": {
+          "status": 404,
+          "slug": null
+        }
+      },
+      "staff": {
+        "publish-only": {
+          "id": "b110fe64-0938-4e17-9144-65d186b3637d",
+          "slug": "g18-eab2d92b9a-publish-only",
+          "status": "published",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": false
+        },
+        "paired": {
+          "id": "249a70cb-dd2f-4890-af66-313594525fdf",
+          "slug": "g18-eab2d92b9a-paired",
+          "status": "unpublished",
+          "revision": 4,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        },
+        "canceled": {
+          "id": "1aa0812c-5ca4-4250-a9b7-543ca50958f7",
+          "slug": "g18-eab2d92b9a-canceled",
+          "status": "draft",
+          "revision": 3,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "has_draft_changes": true
+        }
+      },
+      "same_url_goto": {
+        "publish-only": false,
+        "paired": false,
+        "canceled": false
+      },
+      "fresh_reload": {
+        "publish-only": true,
+        "paired": false,
+        "canceled": false
+      },
+      "network_after": {
+        "persist": 1,
+        "fresh": 31
+      }
+    }
+  ],
+  "browser_clock": {
+    "iso": "2026-12-26T11:57:05.739Z",
+    "zone": "Asia/Bangkok",
+    "offset": -420
+  },
+  "window": {
+    "start_local": "2026-12-26T18:59:00+07:00",
+    "end_local": "2026-12-26T19:00:00+07:00",
+    "start_utc": "2026-12-26T11:59:00Z",
+    "end_utc": "2026-12-26T12:00:00Z"
+  },
+  "completed": true,
+  "evaluation": {
+    "before_window": [
+      {
+        "at": "2026-12-26T18:57:10.649427+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:57:17.428732+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:57:23.853620+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:57:31.013690+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:57:37.110139+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:57:43.423644+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:57:49.626257+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:57:55.579602+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:58:01.904371+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:58:07.905325+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:58:14.218910+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:58:20.229020+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:58:26.448746+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:58:32.476693+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:58:38.573129+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:58:44.790024+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:58:50.853189+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:58:57.286698+07:00",
+        "actual_api_detail": {
+          "publish-only": 404,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [],
+        "reload_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "draft",
+          "paired": "draft",
+          "canceled": "draft"
+        }
+      }
+    ],
+    "during_window": [
+      {
+        "at": "2026-12-26T18:59:03.459556+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 200,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": true,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "published",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:59:12.430440+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 200,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": true,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "published",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:59:18.989243+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 200,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": true,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "published",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:59:25.404476+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 200,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": true,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "published",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:59:31.372419+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 200,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": true,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "published",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:59:38.082356+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 200,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": true,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "published",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:59:44.661336+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 200,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": true,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "published",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:59:50.872725+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 200,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": true,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "published",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T18:59:57.227956+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 200,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-paired",
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": true,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "published",
+          "canceled": "draft"
+        }
+      }
+    ],
+    "after_window": [
+      {
+        "at": "2026-12-26T19:00:03.224488+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "unpublished",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T19:00:09.581363+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "unpublished",
+          "canceled": "draft"
+        }
+      },
+      {
+        "at": "2026-12-26T19:00:16.143492+07:00",
+        "actual_api_detail": {
+          "publish-only": 200,
+          "paired": 404,
+          "canceled": 404
+        },
+        "listing": [
+          "g18-eab2d92b9a-publish-only"
+        ],
+        "reload_ui": {
+          "publish-only": true,
+          "paired": false,
+          "canceled": false
+        },
+        "same_url_ui": {
+          "publish-only": false,
+          "paired": false,
+          "canceled": false
+        },
+        "admin": {
+          "publish-only": "published",
+          "paired": "unpublished",
+          "canceled": "draft"
+        }
+      }
+    ]
+  }
+}
