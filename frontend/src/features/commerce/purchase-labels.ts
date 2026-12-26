@@ -17,12 +17,14 @@ export function cartUnitsLabel(lines:readonly Pick<CartLine,'quantity'|'pack'|'p
  // Stable readable order; mixed packs and individual products are never multiplied.
  return [...counts.entries()].map(([u,n])=>n+' '+u).join(' · ');
 }
+export function packCompositionLabel(pack?:string|null,details?:PackDetails|null):string{
+ return packName(pack)&&details&&Number.isInteger(details.quantity)&&details.quantity>0&&details.selling_unit&&details.base_unit?
+   '1 '+details.selling_unit+' gồm '+details.quantity+' '+details.base_unit:'';
+}
 export function describePack(pack:string|null|undefined,details?:PackDetails|null):string{
  if(pack===null||pack===undefined)return 'Không có dữ liệu quy cách trong báo giá cũ';
  const label=packName(pack);if(!label)return 'Không có quy cách đóng gói';
- if(details&&Number.isInteger(details.quantity)&&details.quantity>0&&details.selling_unit&&details.base_unit)
-   return label+' · 1 '+details.selling_unit+' gồm '+details.quantity+' '+details.base_unit;
- return label;
+ const composition=packCompositionLabel(pack,details);return composition?label+' · '+composition:label;
 }
 /** A Pack dimension may already be included in the configuration label.
  * Display the unique pack once, separately alongside its quantity. */
