@@ -1,0 +1,25 @@
+{
+  "release": "e2a9f57625d0dd3e3de080b2c1dfab11b8b5e057",
+  "cases": [
+    {
+      "case": "AFS-ADM-001 search by GR receipt",
+      "status": "PASS",
+      "actual": "['GR-A6F7ED24BE75', 'Đến nội dung chính\\nGRIP\\nSản phẩm\\nKhuyến mãi\\nBusiness Solutions\\nQA admin\\nQuản trị\\nPhiên quản trị\\nĐăng xuất\\nSản phẩm\\nDanh mục & thuộc tính\\nKhuyến mãi\\nĐơn hàng\\nCheckout\\nHậu mãi\\nBusiness Solutions\\nKhách hàng\\nDoanh nghiệp\\nĐánh giá\\nNội dung\\nQuyền truy cập\\n← Sản phẩm\\nHậu mãi\\n\\nTìm hồ sơ bằng mã yêu cầu hoặc mã đơn hàng.\\n\\nĐã cập nhật trạng thái.\\n\\nTìm kiếm\\nLọc trạng thái\\nTất cả trạng thái\\nĐã tiếp nhận\\n1 kết quả\\nGR-A6F7ED24BE75\\nQA synthetic return\\nĐã tiếp nhận\\nXem chi tiết']"
+    },
+    {
+      "case": "human-readable source order in return detail",
+      "status": "PASS",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Hậu mãi\nHồ sơ hậu mãi · GR-A6F7ED24BE75\n\nTìm hồ sơ bằng mã yêu cầu hoặc mã đơn hàng.\n\nĐã cập nhật trạng thái.\n\nThông tin hồ sơ\nĐã tiếp nhận\n\nĐơn hàng: GR-A6F7ED24BE75\n\nLý do: QA synthetic return\n\nThời gian: 18:07:15 26/12/2026\n\nSản phẩm từ đơn hàng\n\nGhế băng Mộc · Gỗ tự nhiên\n\nTrạng thái giao nhận của đơn: Đã giao\n\nThao tác\nĐã duyệtĐã từ chối"
+    },
+    {
+      "case": "return approved canonical",
+      "status": "PASS",
+      "actual": "[{'line_id': '8877d632-e386-4b48-9db9-6e3f19a29413', 'id': '59cc2330-1185-4b10-a84d-1f4e8f23b49f', 'order_id': 'a6f7ed24-be75-424d-a743-f09e96fb607e', 'reason': 'QA synthetic return', 'product_id': 'moc', 'quantity': 1, 'status': 'approved', 'created_at': '2026-12-26T11:07:15.388494Z'}]"
+    },
+    {
+      "case": "mobile aftersales search by GR receipt",
+      "status": "PASS",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nHậu mãi\n\nTìm hồ sơ bằng mã yêu cầu hoặc mã đơn hàng.\n\nĐã cập nhật trạng thái.\n\nTìm kiếm\nLọc trạng thái\nTất cả trạng thái\nĐã duyệt\n1 kết quả\nGR-A6F7ED24BE75\nQA synthetic return\nĐã duyệt\nXem chi tiết"
+    }
+  ]
+}
