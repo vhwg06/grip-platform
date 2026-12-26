@@ -1,0 +1,414 @@
+{
+  "build": "c77dfa8019f375379ccb747024e72a135740a651",
+  "cases": [
+    {
+      "id": "BULK-003-mixed",
+      "srs": "SC-GREEN-BULK-003",
+      "result": "PASS",
+      "expected": "default guard per-item semantic; other item inactivates without rollback",
+      "actual": {
+        "results": [
+          {
+            "status": 409,
+            "error": "DEFAULT_VARIANT_NOT_SALE_READY"
+          },
+          {
+            "status": 200,
+            "error": null
+          }
+        ],
+        "inactive_after": 1
+      }
+    },
+    {
+      "id": "BULK-003-last",
+      "srs": "SC-GREEN-BULK-003",
+      "result": "PASS",
+      "expected": "last sale-ready variant fails semantic VARIANT_NOT_SALE_READY, remaining active unchanged",
+      "actual": {
+        "http": 409,
+        "error": "VARIANT_NOT_SALE_READY",
+        "active_remaining": 1
+      }
+    },
+    {
+      "id": "BULK-004-valid",
+      "srs": "SC-GREEN-BULK-004",
+      "result": "PASS",
+      "expected": "two selected variants accept active Pack via UI",
+      "actual": {
+        "writes": [
+          {
+            "path": "/admin/products/qa-r7-bulk/typed-variants/573ff68b1b814ec5acb51f93379406b8/pack",
+            "data": {
+              "revision": 8,
+              "pack_id": "7a624038-3ea8-422a-a243-0516db3ebd0a"
+            },
+            "status": 200,
+            "response": {
+              "pack": "QA Box",
+              "pack_id": "7a624038-3ea8-422a-a243-0516db3ebd0a",
+              "revision": 9,
+              "variant_id": "573ff68b1b814ec5acb51f93379406b8"
+            }
+          },
+          {
+            "path": "/admin/products/qa-r7-bulk/typed-variants/85a13357cdab4f3a916b4bb9d76abf56/pack",
+            "data": {
+              "revision": 9,
+              "pack_id": "7a624038-3ea8-422a-a243-0516db3ebd0a"
+            },
+            "status": 200,
+            "response": {
+              "pack": "QA Box",
+              "pack_id": "7a624038-3ea8-422a-a243-0516db3ebd0a",
+              "revision": 10,
+              "variant_id": "85a13357cdab4f3a916b4bb9d76abf56"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "BULK-004-inactive",
+      "srs": "SC-GREEN-BULK-004",
+      "result": "PASS",
+      "expected": "inactive Pack fails semantic and valid prior assignments remain",
+      "actual": {
+        "http": 422,
+        "error": "MASTER_INACTIVE",
+        "fixture_active": false
+      }
+    },
+    {
+      "id": "BULK-004-kind",
+      "srs": "SC-GREEN-BULK-004",
+      "result": "PASS",
+      "expected": "material is not a Pack and fails semantic",
+      "actual": {
+        "http": 422,
+        "error": "MASTER_KIND_MISMATCH"
+      }
+    },
+    {
+      "id": "BULK-005-valid",
+      "srs": "SC-GREEN-BULK-005",
+      "result": "PASS",
+      "expected": "two selected variants assign own gallery image",
+      "actual": {
+        "writes": [
+          {
+            "path": "/admin/products/qa-r7-bulk/typed-variants/573ff68b1b814ec5acb51f93379406b8/gallery",
+            "data": {
+              "revision": 1,
+              "images": [
+                {
+                  "media_id": "77368c2b-32c8-431b-b7eb-351571d0f49c",
+                  "primary_image": true
+                }
+              ]
+            },
+            "status": 200,
+            "response": {
+              "images": [
+                {
+                  "media_id": "77368c2b-32c8-431b-b7eb-351571d0f49c",
+                  "primary_image": true
+                }
+              ],
+              "previous_schema_revision": 10,
+              "revision": 2,
+              "schema_revision": 11
+            }
+          },
+          {
+            "path": "/admin/products/qa-r7-bulk/typed-variants/85a13357cdab4f3a916b4bb9d76abf56/gallery",
+            "data": {
+              "revision": 2,
+              "images": [
+                {
+                  "media_id": "77368c2b-32c8-431b-b7eb-351571d0f49c",
+                  "primary_image": true
+                }
+              ]
+            },
+            "status": 200,
+            "response": {
+              "images": [
+                {
+                  "media_id": "77368c2b-32c8-431b-b7eb-351571d0f49c",
+                  "primary_image": true
+                }
+              ],
+              "previous_schema_revision": 11,
+              "revision": 3,
+              "schema_revision": 12
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/admin/session",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/dimensions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-bulk/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-bulk/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/gallery",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/gallery",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/573ff68b1b814ec5acb51f93379406b8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/85a13357cdab4f3a916b4bb9d76abf56",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/38aa76a0d5544ea28d86d111de0a6530",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-other/dimensions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-other/combinations/preview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-other/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r7-other/combinations/generate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-other/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-other/gallery",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-other/gallery",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-other/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-other/typed-variants/89c85e62a4ff40c695982d1f4d87883d",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-other",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/38aa76a0d5544ea28d86d111de0a6530",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/573ff68b1b814ec5acb51f93379406b8",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/573ff68b1b814ec5acb51f93379406b8/pack",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r7-bulk/typed-variants",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r7-bulk/typed-variants/573ff68b1b814ec5acb51f93379406b8/pack",
+      "status": 422
+    }
+  ]
+}
