@@ -1,0 +1,170 @@
+CASE [1440, 'G36 eligible cancellation canonical canceled', 'PASS', 'API status cancelled']
+CASE [1440, 'G36 stale cancellation not applied', 'FAIL', 'delivered']
+G36-eligible-after http://127.0.0.1:5193/#/orders/[synthetic-id] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Đơn hàng của tôi
+CHI TIẾT ĐƠN HÀNG
+GR-1BF1507CC1BA
+
+Ngày đặt: 27 thg 12, 2026
+
+Trạng thái đơn hàng
+Đã hủy
+Nhóm giao nhận
+Nhóm 1 · Giao hàng
+Giao tiêu chuẩn · TP. Hồ Chí Minh
+Đã hủy
+
+Lịch hiện tại: 2026-12-29
+
+Ghế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1
+Lịch sử nhóm
+Lịch sử đơn hàng
+Tải lại thông tin
+Tải xác nhận đơn hàng (.json)
+Không phải hóa đơn thuế hoặc chứng từ thanh toán.
+Sản phẩm đã mua
+Ghế băng Mộc
+Gỗ tự nhiên
+Số lượng: 1 · 3.190.000 ₫/sp
+SKU: MOC-NATURAL
+3.190.000 ₫
+Thông tin giao hàng
+
+QA Cancel Eligible
+
+17 QA Avenue
+
+0901234567
+
+Tóm tắt đơn hàng
+Giá sản phẩm
+3.190.000 ₫
+Ưu đãi sản phẩm
+−0 ₫
+Giao nhận
+80.000 ₫
+Tổng đơn hàng
+3.270.000 ₫
+Thanh toán
+Khi nhận hàng
+Hỗ trợ sau mua
+CONTROLS [['BUTTON', 'button', 'Tải lại thông tin', None], ['BUTTON', 'button', 'Tải xác nhận đơn hàng (.json)', None]]
+G36-staff-after-transition http://127.0.0.1:5193/#/admin/orders/[synthetic-id] Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Đơn hàng
+GR-AF1ADE47B6EF
+
+Theo dõi và xử lý đơn hàng.
+
+Đã cập nhật trạng thái.
+
+Chi tiết đơn hàng
+Đã giao
+Người mua
+
+QA Cancel Stale · 0901234567
+
+27 QA Avenue
+
+Ghi chú: Người nhận: QA Cancel Stale
+
+Thời gian: 15:00:41 27/12/2026
+
+Ghế băng Mộc × 1 · 3.190.000 ₫
+Gỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm
+
+Giao nhận đã chọn
+
+Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-29
+
+Tổng hợp tại thời điểm đặt hàng
+
+Tiền sản phẩm: 3.190.000 ₫
+
+Giao nhận: 80.000 ₫
+
+Phương thức đã chọn: Thanh toán khi nhận
+
+Tổng thanh toán: 3.270.000 ₫
+
+Thao tác
+
+Không có thao tác ở trạng thái này.
+
+Nhóm giao nhận
+Nhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh
+Hoàn thành
+
+Lịch hẹn: 2026-12-29
+
+Ghế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1
+
+Lịch sử nhóm
+Lịch sử đơn hàng
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None]]
+G36-stale-submit-response http://127.0.0.1:5193/#/orders/[synthetic-id]/cancel Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Đơn hàng của tôi
+Hủy đơn hàng?
+
+GR-AF1ADE47B6EF
+
+Điều gì sẽ xảy ra?
+
+Đơn sẽ được đánh dấu đã hủy. Thao tác này không thể hoàn tác.
+
+Đơn không còn đủ điều kiện hủy.
+
+Về đơn hàng
+
+Trạng thái đơn hàng đã thay đổi hoặc thao tác không hợp lệ.
+CONTROLS []
+G36-stale-canonical-current http://127.0.0.1:5193/#/orders/[synthetic-id]/cancel Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Đơn hàng của tôi
+Hủy đơn hàng?
+
+GR-AF1ADE47B6EF
+
+Điều gì sẽ xảy ra?
+
+Đơn sẽ được đánh dấu đã hủy. Thao tác này không thể hoàn tác.
+
+Đơn không còn đủ điều kiện hủy.
+
+Về đơn hàng
+CONTROLS []
+
+QA interpretation: actual eligible order API status cancelled. Stale order after real staff delivery stays delivered; explicit no-longer-eligible and state-changed refusal, no submit controls after canonical reload on cancellation route. Old check incorrectly matched title Hủy đơn hàng? instead of actionable control; not a product failure.
