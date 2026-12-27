@@ -1,0 +1,35 @@
+# Consolidated acceptance handoff — R11, R12, R13 separated
+
+Canonical spec `vhwg06/grip-store@924e743193d7d2b0eb4e9253d05fc4c4542243db`. Only independently authored QA reports reviewed here; no source, runtime, developer tests, DB/cache, Figma access or new product actions.
+
+## Latest verified actual evidence delta
+
+| Candidate | Scope | Direct independent result and limits |
+|---|---|---|
+| R11 `a26d27a558f338d0ff183c30c9e1de257328d463` | U-N02 | **11 scoped PASS**. All five adopted V1 effects covered across R11 lanes: prior same-R11 order-percent quote; actual extended fixed order, free shipping, fixed product, percent product, applicable cap/clamp and scope/stacking. Actual normalized code duplicate ordinary UI rejection and single stored projection; normalized customer code evaluated, replace one coupon. No placement/redemption/history retest in R11. `qa/release11-commerce-extended@d4387a96e83d9828bf0bdb2318dbfa6e60d2a6f4:qa-evidence/release11/commerce-extended/REPORT.md`; prior order-percent `qa/release11-commerce@664d55e6078aea80ad1bd146f2b34d9286fcfa4d` separate. |
+| R11 same | U-N04 | **PARTIAL** in same Commerce final: actual existing two preparing groups, primary pending, exact SKU/qty/total; COD separate method, no false completion. No mixed-complete, terminal or payment state observation on that candidate by this lane. |
+| R12 `14ff433ae5c65e62aafd6a1f41cb2c6da01fa176` | U-N04 | **PASS_SCOPED** actual existing synthetic split, staff normal state confirmations then one complete/one preparing customer primary remains confirmed; after both complete primary delivered, original SKU/qty/schedules retained and no staff terminal action; COD still distinct and no claim paid just from delivery. Actual canonical own API delivered/cod/6.46m. Provider/settlement/refund status not exposed in sampled response, conditional and not tested. `qa/release12-aftersales-extended@35facc3a4c49f489578b2d67ad7e93ae3b5b0a20:qa-evidence/release12/aftersales-extended/FINAL.md`. |
+| R12 same | G41/U-N10 | **28 scoped PASS**, previous named-empty fixture limitation closed. Actual owner assignment exact Dark or Natural to named list while default retained, duplicate idempotent, rename preserves selection; populated shared exact variant recipient read-only at 390/1440, ordinary named-list recipient copy, original revoke fresh source unavailable and copy survives reload. Earlier async load/form harness corrected, no product failure. No unrelated Engagement or history/placement claim. `qa/release12-engagement@176a28ceea14ed74c9ed68c92b2ade98ca3e3c48:qa-evidence/release12/engagement/REPORT.md`. |
+| R12 same | VIS-R11-SUP-320 | **PASS/CLOSED** targeted actual visual scope from previous report, 8/8 stage/width fit,16/16 text ranges, keyboard/header; no broad test or independent original Figma matching. |
+| R13 `62817142841b09a52be9623484fde964145579b5` | Staff membership locale | Narrow UI localization fix and unchanged backend reported by release coordinator; **independent R13 admin result pending**. No source or developer tests read to establish change, no inherited direct R13 pass. |
+
+R11 per-case `catalog-62-final.csv` remains **60 strict PASS /1 PARTIAL /1 BLOCKED**, no exact failure, 61 observable PASS only if qualified MODEL007 accepted. R12 and R13 do not inherit that count as same-candidate direct evidence. R10 final core transaction, aftersales and account results remain historic. U-N counts and supplemental UI/API observations overlap canonical IDs and cannot form a larger denominator or percent. No 100% SRS/Figma claim.
+
+## Acceptance issues: authority decisions versus ordinary QA
+
+**Priority A — real external/authority gates (do not repeatedly request or bypass)**
+
+1. **Original Figma references:** 516 of 517 full-frame originals unavailable; one previous nonmatching full reference and two header/component refs separate. Full exact comparison fundamentally blocked pending authorized original source access when available. No repeat quota/export attempt or invented pixel parity.
+2. **G38 canceled-only/delivered review eligibility and G46 final Content publication** specific previously Guardian-denied steps remain blocked. Only continued action through the appropriate explicit approval mechanism if actually offered and authorized; never reassign, redirect, retry around a denial, or manufacture prerequisite. Existing allowed tests are not substitutes for denied exact steps.
+3. **MODEL007 literal physical nonpersistence:** observed derived readiness/structured blockers/failed publish/no percentage exposure passes; black-box cannot prove the physical storage clause. Owner decides whether observable acceptance is sufficient (qualified 61 observable) or exact physical guarantee remains open. No code/storage inspection or assumption authorized.
+4. **MODEL016 exact invalid zero-price Default prerequisite:** legitimate ordinary guard rejects creation of that prerequisite, protects current valid state. Owner decides whether to formally accept equivalent first-boundary prevention or retain exact later Given blocked; no forcing invalid state or unapproved canonical spec amendment.
+5. **Conditional contract:** clarify only if product-specific warranty/return period, proof/inspection, real provider exceptions, settlement/refund/payment state/document rules actually adopted. If absent, record conditional/unverified rather than fabricate universal policy/provider states. Actual local confirmation and COD method are independently evidenced, not proof of financial/provider success.
+
+**Priority B — ordinary remaining actual QA, not an authority request by default**
+
+- Pin a single new release and execute allowed direct current regression; R13 locale retest pending; later acceptance may explicitly document a change-impact policy but should not mislabel old QA as current.
+- Complete normal current transaction recovery on merchandise replacement/removal, last stock/slot and one-use/redemption/history if legitimate current fixtures and approval exist. R10 historical core checks pass; R11 effect matrix scoped passes, R12 split terminal scoped passes; current R13 end-to-end not demonstrated. Do not conflate with G38 denied action.
+- Remaining adopted SRS ordinary gaps: invitation natural expiry/historical membership-role change, populated moderation and review aggregates/paging subject to exact existing authorized fixture and no denied action, positive published editorial discovery/CTA and active merchandising states only in lawful existing fixture, product and order list continuation/mixed paging, responsive actual zoom/AT and full UI state/route inventory. R12 named-list assignment/revoke and split terminal are now scoped verified (not still untested), no broad claim.
+- Provider, tax/payment/receipt, policy and visual conditional gates remain separate; coordinate independent actual QA on available valid fixtures only. A denied or unavailable fixture is not a product defect or proof of PASS.
+
+This is a handoff snapshot. No further actions initiated by QA consolidation. Preserve exact version and tests/limits when reporting to user.
