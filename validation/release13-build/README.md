@@ -1,0 +1,5 @@
+# R13 frozen build provenance
+
+Exact private candidate 62817142841b09a52be9623484fde964145579b5, tree 1a89cd9472d0e8376080d67a1ae7baf972cd98d7, 480 tracked files, 374 local required runtime/test/scoped blobs SHA and mode verified. Exact unchanged 55 backend build inputs, reused R11/R12 API 58c53a6ec733bcccd898f9d48ae5423a60a4ad99c64cf6b92718aa85f1df8cf9 and provision 5dcb4e6ea2971a45a18341220982528c108225fb755a4cc25fcb586ca74568ab. R13 frontend aggregate SHA256 0af0766ffbd40a08fcb2295cada09150acbd247a14699cc9df499bfabb234a10.
+
+Actual integrated FE49/49, Svelte0/0/live build; real membership staff browser 390/1440 and prior AccountBiz HTTP acceptance passed. Actual frozen static member fixture via normal authorized product create/invite/accept and inactive organization, named staff login, localized owner/admin/member and active/inactive list/detail, raw enums unchanged and business Admin not internal Staff, readonly projection, both widths passed. No DB/cache/admin bootstrap secrets in QA child. Existing R10–R12 runtimes preserved. Independent QA separate, main unchanged. No external contact or Figma exports.
