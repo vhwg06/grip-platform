@@ -1,0 +1,76 @@
+[
+  {
+    "id": "EXT-GENERATION-INCLUSIVE-PREVIEW-LIMITS",
+    "status": "PASS",
+    "detail": {
+      "at_100": {
+        "total": 100,
+        "length": 100,
+        "warning": null,
+        "persisted": 0
+      },
+      "at_1000": {
+        "total": 1000,
+        "length": 1000,
+        "warning": "VARIANT_COMBINATION_WARNING",
+        "persisted": 0
+      }
+    }
+  },
+  {
+    "id": "EXT-MANUAL-CREATE-INCLUSIVE-500",
+    "status": "PASS",
+    "detail": {
+      "preview_count": 513,
+      "manual_first": [
+        200,
+        {
+          "revision": 2,
+          "status": "created",
+          "variant_id": "a18110509c584daa96945139897ea40a"
+        }
+      ],
+      "sibling_count_after_first": 1,
+      "batches": [
+        {
+          "created": 100,
+          "items": 100
+        },
+        {
+          "created": 100,
+          "items": 100
+        },
+        {
+          "created": 100,
+          "items": 100
+        },
+        {
+          "created": 100,
+          "items": 100
+        },
+        {
+          "created": 98,
+          "items": 98
+        }
+      ],
+      "prior_count": 499,
+      "manual_500": [
+        200,
+        {
+          "revision": 8,
+          "status": "created",
+          "variant_id": "ce598901b7c549e39c4b76e1a2cdf9fb"
+        }
+      ],
+      "at_limit_count": 500,
+      "manual_501": [
+        422,
+        {
+          "error": "VARIANT_COMBINATION_LIMIT_EXCEEDED"
+        }
+      ],
+      "final_count": 500,
+      "same_final": true
+    }
+  }
+]
