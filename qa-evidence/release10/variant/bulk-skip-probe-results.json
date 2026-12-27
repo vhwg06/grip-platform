@@ -1,0 +1,213 @@
+[
+  {
+    "id": "SC-GREEN-BULK-002",
+    "status": "PARTIAL",
+    "detail": {
+      "canonical_given": "Select one eligible and one ineligible variant for the requested price; results updated/skipped/failed",
+      "extra_legitimate_probe": "Included a third inactive variant whose price already equals request (no-op), then repeated same UI batch",
+      "before": {
+        "revision": 11,
+        "variants": [
+          {
+            "active": false,
+            "canonical": "vqa-bulk-color=t:blue",
+            "label": "Blue",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 120000,
+            "selection": {
+              "5e20eacb-3cd6-4532-939f-00e0fe2c2f83": "Blue"
+            },
+            "sku": "r10-bulk-skip-blue",
+            "stock": 3,
+            "variant_id": "0f93ca8e4fc14fcab725be8295e754b4"
+          },
+          {
+            "active": false,
+            "canonical": "vqa-bulk-color=t:green",
+            "label": "Green",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 0,
+            "selection": {
+              "5e20eacb-3cd6-4532-939f-00e0fe2c2f83": "Green"
+            },
+            "sku": "r10-bulk-skip-green",
+            "stock": 3,
+            "variant_id": "fd9002ad7f68481c83db4d506afa140f"
+          },
+          {
+            "active": true,
+            "canonical": "vqa-bulk-color=t:red",
+            "label": "Red",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 120000,
+            "selection": {
+              "5e20eacb-3cd6-4532-939f-00e0fe2c2f83": "Red"
+            },
+            "sku": "r10-bulk-skip-red",
+            "stock": 3,
+            "variant_id": "3bf4cce29fe44b91b1eb692e02cb26f5"
+          }
+        ]
+      },
+      "after": {
+        "revision": 13,
+        "variants": [
+          {
+            "active": false,
+            "canonical": "vqa-bulk-color=t:blue",
+            "label": "Blue",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 0,
+            "selection": {
+              "5e20eacb-3cd6-4532-939f-00e0fe2c2f83": "Blue"
+            },
+            "sku": "r10-bulk-skip-blue",
+            "stock": 3,
+            "variant_id": "0f93ca8e4fc14fcab725be8295e754b4"
+          },
+          {
+            "active": false,
+            "canonical": "vqa-bulk-color=t:green",
+            "label": "Green",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 0,
+            "selection": {
+              "5e20eacb-3cd6-4532-939f-00e0fe2c2f83": "Green"
+            },
+            "sku": "r10-bulk-skip-green",
+            "stock": 3,
+            "variant_id": "fd9002ad7f68481c83db4d506afa140f"
+          },
+          {
+            "active": true,
+            "canonical": "vqa-bulk-color=t:red",
+            "label": "Red",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 120000,
+            "selection": {
+              "5e20eacb-3cd6-4532-939f-00e0fe2c2f83": "Red"
+            },
+            "sku": "r10-bulk-skip-red",
+            "stock": 3,
+            "variant_id": "3bf4cce29fe44b91b1eb692e02cb26f5"
+          }
+        ]
+      },
+      "final": {
+        "revision": 15,
+        "variants": [
+          {
+            "active": false,
+            "canonical": "vqa-bulk-color=t:blue",
+            "label": "Blue",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 0,
+            "selection": {
+              "5e20eacb-3cd6-4532-939f-00e0fe2c2f83": "Blue"
+            },
+            "sku": "r10-bulk-skip-blue",
+            "stock": 3,
+            "variant_id": "0f93ca8e4fc14fcab725be8295e754b4"
+          },
+          {
+            "active": false,
+            "canonical": "vqa-bulk-color=t:green",
+            "label": "Green",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 0,
+            "selection": {
+              "5e20eacb-3cd6-4532-939f-00e0fe2c2f83": "Green"
+            },
+            "sku": "r10-bulk-skip-green",
+            "stock": 3,
+            "variant_id": "fd9002ad7f68481c83db4d506afa140f"
+          },
+          {
+            "active": true,
+            "canonical": "vqa-bulk-color=t:red",
+            "label": "Red",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 120000,
+            "selection": {
+              "5e20eacb-3cd6-4532-939f-00e0fe2c2f83": "Red"
+            },
+            "sku": "r10-bulk-skip-red",
+            "stock": 3,
+            "variant_id": "3bf4cce29fe44b91b1eb692e02cb26f5"
+          }
+        ]
+      },
+      "mixed": [
+        {
+          "path": "/admin/products/r10-bulk-skip/typed-variants/0f93ca8e4fc14fcab725be8295e754b4",
+          "http": 200,
+          "error": null,
+          "status": null,
+          "revision": 12
+        },
+        {
+          "path": "/admin/products/r10-bulk-skip/typed-variants/fd9002ad7f68481c83db4d506afa140f",
+          "http": 200,
+          "error": null,
+          "status": null,
+          "revision": 13
+        },
+        {
+          "path": "/admin/products/r10-bulk-skip/typed-variants/3bf4cce29fe44b91b1eb692e02cb26f5",
+          "http": 409,
+          "error": "VARIANT_NOT_SALE_READY",
+          "status": null,
+          "revision": null
+        }
+      ],
+      "repeated": [
+        {
+          "path": "/admin/products/r10-bulk-skip/typed-variants/0f93ca8e4fc14fcab725be8295e754b4",
+          "http": 200,
+          "error": null,
+          "status": null,
+          "revision": 14
+        },
+        {
+          "path": "/admin/products/r10-bulk-skip/typed-variants/fd9002ad7f68481c83db4d506afa140f",
+          "http": 200,
+          "error": null,
+          "status": null,
+          "revision": 15
+        },
+        {
+          "path": "/admin/products/r10-bulk-skip/typed-variants/3bf4cce29fe44b91b1eb692e02cb26f5",
+          "http": 409,
+          "error": "VARIANT_NOT_SALE_READY",
+          "status": null,
+          "revision": null
+        }
+      ],
+      "visible_result_rows": [
+        [
+          "1. Đã cập nhật r10-bulk-skip-blue",
+          "2. Đã cập nhật r10-bulk-skip-green",
+          "3. Thất bại r10-bulk-skip-red VARIANT_NOT_SALE_READY"
+        ],
+        [
+          "1. Đã cập nhật r10-bulk-skip-blue",
+          "2. Đã cập nhật r10-bulk-skip-green",
+          "3. Thất bại r10-bulk-skip-red VARIANT_NOT_SALE_READY"
+        ]
+      ],
+      "mixed_ui": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nr10-bulk-skip\n\nKhông gian làm việc sản phẩm\n\nĐang bán\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nNhãn trưng bày\n\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\n\nĐã xử lý từng dòng; xem kết quả.\n\nBulk Color\nRed · Blue · Green\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nKết quả từng phiên bản (3)\n\n1. Đã cập nhật r10-bulk-skip-blue\n\n2. Đã cập nhật r10-bulk-skip-green\n\n3. Thất bại r10-bulk-skip-red VARIANT_NOT_SALE_READY\n\nĐịnh nghĩa kỹ thuật\n\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\n\nBulk Color Lưu thuộc tính kỹ thuật\nPhiên bản đã lưu\nBlue\n\nSKU: r10-bulk-skip-blue\n\nChưa kích hoạt\n\n0 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nGreen\n\nSKU: r10-bulk-skip-green\n\nChưa kích hoạt\n\n0 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nRed\n\nSKU: r10-bulk-skip-red\n\nHoạt động\n\n120.000 ₫ · Mặc định\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\nĐường dẫn ảnh 1\nChú thích\nẢnh chính\n↑\n↓\nBỏ ảnh\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nBulk Color\nLưu thuộc tính\nQuản lý danh mục\nĐăng bán\n\nĐang bán\n\nLưu thay đổi\nXem trước\nVòng đời\n\nNgừng kinh doanh là trạng thái cuối cùng.\n\nNgừng kinh doanh",
+      "repeated_ui": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nr10-bulk-skip\n\nKhông gian làm việc sản phẩm\n\nĐang bán\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nNhãn trưng bày\n\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\n\nĐã xử lý từng dòng; xem kết quả.\n\nBulk Color\nRed · Blue · Green\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nKết quả từng phiên bản (3)\n\n1. Đã cập nhật r10-bulk-skip-blue\n\n2. Đã cập nhật r10-bulk-skip-green\n\n3. Thất bại r10-bulk-skip-red VARIANT_NOT_SALE_READY\n\nĐịnh nghĩa kỹ thuật\n\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\n\nBulk Color Lưu thuộc tính kỹ thuật\nPhiên bản đã lưu\nBlue\n\nSKU: r10-bulk-skip-blue\n\nChưa kích hoạt\n\n0 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nGreen\n\nSKU: r10-bulk-skip-green\n\nChưa kích hoạt\n\n0 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nRed\n\nSKU: r10-bulk-skip-red\n\nHoạt động\n\n120.000 ₫ · Mặc định\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\nĐường dẫn ảnh 1\nChú thích\nẢnh chính\n↑\n↓\nBỏ ảnh\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nBulk Color\nLưu thuộc tính\nQuản lý danh mục\nĐăng bán\n\nĐang bán\n\nLưu thay đổi\nXem trước\nVòng đời\n\nNgừng kinh doanh là trạng thái cuối cùng.\n\nNgừng kinh doanh",
+      "skipped_observed": false,
+      "limit": "No definitive skipped trigger defined by canonical BDD; unchanged eligible price is a legitimate probe, not assumed normative trigger."
+    }
+  }
+]
