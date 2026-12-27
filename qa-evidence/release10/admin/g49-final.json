@@ -1,0 +1,437 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "cases": [
+    {
+      "case": "G49 schedule both canonical times and private before due",
+      "status": "PASS",
+      "expected": "actual future publish/unpublish in visible timezone and initially nonpublic",
+      "actual": "{'id': 'fd94b9d4-6d5f-4d0f-a45e-0d782aebd47f', 'slug': 'qa-g49-natural', 'title': 'QA G49 Scheduled', 'summary': 'QA natural scheduled content', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA body'}], 'seo_title': '', 'seo_description': '', 'status': 'draft', 'revision': 2, 'has_draft_changes': True, 'featured_rank': None, 'publish_at': '2026-12-27T08:04:00Z', 'unpublish_at': '2026-12-27T08:05:00Z', 'schedule_error': None, 'updated_at': '2026-12-27T08:02:21.587854Z'}"
+    },
+    {
+      "case": "G49 cancel pending no implicit publication",
+      "status": "FAIL",
+      "expected": "explicitly canceled schedule with no implicit state change",
+      "actual": "[{'id': '9288e0b0-6140-43ca-96ce-07b717342d60', 'slug': 'qa-g49-cancel', 'title': 'QA G49 Cancel Pending', 'summary': 'QA natural scheduled content', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA body'}], 'seo_title': '', 'seo_description': '', 'status': 'draft', 'revision': 2, 'has_draft_changes': True, 'featured_rank': None, 'publish_at': '2026-12-27T08:04:00Z', 'unpublish_at': None, 'schedule_error': None, 'updated_at': '2026-12-27T08:02:24.413045Z'}, {'id': '9288e0b0-6140-43ca-96ce-07b717342d60', 'slug': 'qa-g49-cancel', 'title': 'QA G49 Cancel Pending', 'summary': 'QA natural scheduled content', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA body'}], 'seo_title': '', 'seo_description': '', 'status': 'draft', 'revision': 2, 'has_draft_changes': True, 'featured_rank': None, 'publish_at': '2026-12-27T08:04:00Z', 'unpublish_at': None, 'schedule_error': None, 'updated_at': '2026-12-27T08:02:24.413045Z'}]"
+    },
+    {
+      "case": "G49 actual natural scheduled publish",
+      "status": "PASS",
+      "expected": "private before deadline, actual live after successful due; no early publish",
+      "actual": "['2026-12-27T08:04:01.049861+00:00', '2026-12-27T08:04:00+00:00', [{'time': '2026-12-27T08:02:26.044366+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:28.057684+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:30.081659+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:32.097310+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:34.110116+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:36.125367+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:38.137189+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:40.147146+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:42.169767+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:44.198890+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:46.221196+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:48.256610+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:50.290742+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:52.310157+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:54.334692+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:56.369077+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:02:58.397791+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:00.425642+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:02.435470+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:04.445786+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:06.460970+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:08.475692+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:10.490250+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:12.505522+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:14.514755+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:16.533059+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:18.555319+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:20.573244+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:22.586757+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:24.625538+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:26.643484+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:28.660770+00:00', 'public': False, 'canceled_public': False}, {'time': '2026-12-27T08:03:30.676182+00:00', 'public': False, 'canceled_public': Fals"
+    },
+    {
+      "case": "G49 actual natural scheduled unpublish",
+      "status": "PASS",
+      "expected": "remains public until then, actual due canonical Unpublished",
+      "actual": "{'gone': '2026-12-27T08:05:01.672129+00:00', 'due': '2026-12-27T08:05:00+00:00', 'canonical': {'id': 'fd94b9d4-6d5f-4d0f-a45e-0d782aebd47f', 'slug': 'qa-g49-natural', 'title': 'QA G49 Scheduled', 'summary': 'QA natural scheduled content', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA body'}], 'seo_title': '', 'seo_description': '', 'status': 'unpublished', 'revision': 4, 'has_draft_changes': True, 'featured_rank': None, 'publish_at': None, 'unpublish_at': None, 'schedule_error': None, 'updated_at': '2026-12-27T08:05:01.678467Z'}}"
+    },
+    {
+      "case": "G49 canceled action never executes at old deadline",
+      "status": "FAIL",
+      "expected": "canceled item remains private draft past original scheduled time",
+      "actual": "{'id': '9288e0b0-6140-43ca-96ce-07b717342d60', 'slug': 'qa-g49-cancel', 'title': 'QA G49 Cancel Pending', 'summary': 'QA natural scheduled content', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA body'}], 'seo_title': '', 'seo_description': '', 'status': 'published', 'revision': 3, 'has_draft_changes': False, 'featured_rank': None, 'publish_at': None, 'unpublish_at': None, 'schedule_error': None, 'updated_at': '2026-12-27T08:04:01.058123Z'}"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g49-natural\",\"title\":\"QA G49 Scheduled\",\"summary\":\"QA natural scheduled content\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA body\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "fd94b9d4-6d5f-4d0f-a45e-0d782aebd47f",
+        "slug": "qa-g49-natural",
+        "title": "QA G49 Scheduled",
+        "summary": "QA natural scheduled content",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T08:02:17.568513Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g49-cancel\",\"title\":\"QA G49 Cancel Pending\",\"summary\":\"QA natural scheduled content\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA body\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "9288e0b0-6140-43ca-96ce-07b717342d60",
+        "slug": "qa-g49-cancel",
+        "title": "QA G49 Cancel Pending",
+        "summary": "QA natural scheduled content",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T08:02:19.344806Z"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/fd94b9d4-6d5f-4d0f-a45e-0d782aebd47f/schedule",
+      "status": 200,
+      "payload": "{\"revision\":1,\"publish_at\":\"2026-12-27T08:04:00.000Z\",\"unpublish_at\":\"2026-12-27T08:05:00.000Z\"}",
+      "response": {
+        "id": "fd94b9d4-6d5f-4d0f-a45e-0d782aebd47f",
+        "slug": "qa-g49-natural",
+        "title": "QA G49 Scheduled",
+        "summary": "QA natural scheduled content",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 2,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": "2026-12-27T08:04:00Z",
+        "unpublish_at": "2026-12-27T08:05:00Z",
+        "schedule_error": null,
+        "updated_at": "2026-12-27T08:02:21.587854Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "fd94b9d4-6d5f-4d0f-a45e-0d782aebd47f",
+          "slug": "qa-g49-natural",
+          "title": "QA G49 Scheduled",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 2,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": "2026-12-27T08:04:00Z",
+          "unpublish_at": "2026-12-27T08:05:00Z",
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:02:21.587854Z"
+        },
+        {
+          "id": "9288e0b0-6140-43ca-96ce-07b717342d60",
+          "slug": "qa-g49-cancel",
+          "title": "QA G49 Cancel Pending",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 1,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:02:19.344806Z"
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/9288e0b0-6140-43ca-96ce-07b717342d60/schedule",
+      "status": 200,
+      "payload": "{\"revision\":1,\"publish_at\":\"2026-12-27T08:04:00.000Z\",\"unpublish_at\":null}",
+      "response": {
+        "id": "9288e0b0-6140-43ca-96ce-07b717342d60",
+        "slug": "qa-g49-cancel",
+        "title": "QA G49 Cancel Pending",
+        "summary": "QA natural scheduled content",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 2,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": "2026-12-27T08:04:00Z",
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T08:02:24.413045Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "9288e0b0-6140-43ca-96ce-07b717342d60",
+          "slug": "qa-g49-cancel",
+          "title": "QA G49 Cancel Pending",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 2,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": "2026-12-27T08:04:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:02:24.413045Z"
+        },
+        {
+          "id": "fd94b9d4-6d5f-4d0f-a45e-0d782aebd47f",
+          "slug": "qa-g49-natural",
+          "title": "QA G49 Scheduled",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 2,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": "2026-12-27T08:04:00Z",
+          "unpublish_at": "2026-12-27T08:05:00Z",
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:02:21.587854Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "9288e0b0-6140-43ca-96ce-07b717342d60",
+          "slug": "qa-g49-cancel",
+          "title": "QA G49 Cancel Pending",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 2,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": "2026-12-27T08:04:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:02:24.413045Z"
+        },
+        {
+          "id": "fd94b9d4-6d5f-4d0f-a45e-0d782aebd47f",
+          "slug": "qa-g49-natural",
+          "title": "QA G49 Scheduled",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 2,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": "2026-12-27T08:04:00Z",
+          "unpublish_at": "2026-12-27T08:05:00Z",
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:02:21.587854Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "fd94b9d4-6d5f-4d0f-a45e-0d782aebd47f",
+          "slug": "qa-g49-natural",
+          "title": "QA G49 Scheduled",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "unpublished",
+          "revision": 4,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:05:01.678467Z"
+        },
+        {
+          "id": "9288e0b0-6140-43ca-96ce-07b717342d60",
+          "slug": "qa-g49-cancel",
+          "title": "QA G49 Cancel Pending",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 3,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:04:01.058123Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "fd94b9d4-6d5f-4d0f-a45e-0d782aebd47f",
+          "slug": "qa-g49-natural",
+          "title": "QA G49 Scheduled",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "unpublished",
+          "revision": 4,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:05:01.678467Z"
+        },
+        {
+          "id": "9288e0b0-6140-43ca-96ce-07b717342d60",
+          "slug": "qa-g49-cancel",
+          "title": "QA G49 Cancel Pending",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 3,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:04:01.058123Z"
+        }
+      ]
+    }
+  ]
+}
