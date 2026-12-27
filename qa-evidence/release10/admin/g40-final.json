@@ -1,0 +1,43 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "cases": [
+    {
+      "case": "G40 authorized moderator actual queue",
+      "status": "PASS",
+      "expected": "authorized staff sees moderation queue",
+      "actual": "{'ui': 'Đến nội dung chính\\nGRIP\\nSản phẩm\\nKhuyến mãi\\nBusiness Solutions\\nQA admin\\nQuản trị\\nPhiên quản trị\\nĐăng xuất\\nSản phẩm\\nDanh mục & thuộc tính\\nKhuyến mãi\\nĐơn hàng\\nCheckout\\nHậu mãi\\nBusiness Solutions\\nKhách hàng\\nDoanh nghiệp\\nĐánh giá\\nNội dung\\nQuyền truy cập\\n← Sản phẩm\\nKiểm duyệt đánh giá\\nChờ duyệt\\nĐã đăng\\nĐã từ chối\\nĐã ẩn\\nTìm kiếm\\nSố sao\\nMọi mức sao\\n1 sao\\n2 sao\\n3 sao\\n4 sao\\n5 sao\\nTừ ngày\\nĐến ngày\\nLọc đánh giá\\n\\nKhông có đánh giá phù hợp.\\n\\nTrang trước\\nTrang sau', 'HTTP': 200}"
+    },
+    {
+      "case": "G40 queue filter supported controls",
+      "status": "PASS",
+      "expected": "observed human-search and filter controls, actual populated filter behavior conditional fixture",
+      "actual": "[[['INPUT', 'search', 'Tìm kiếm', '', '', None], ['SELECT', 'select-one', 'Số sao\\nMọi mức sao\\n1 sao\\n2 sao\\n3 sao\\n4 sao\\n5 sao', 'Mọi mức sao1 sao2 sao3 sao4 sao5 sao', '', None], ['INPUT', 'date', 'Từ ngày', '', '', None], ['INPUT', 'date', 'Đến ngày', '', '', None]], []]"
+    },
+    {
+      "case": "G40 ordinary support moderation denial",
+      "status": "PASS",
+      "expected": "no ordinary support review moderation; actual HTTP403",
+      "actual": "{'status': 403, 'ui': 'Đến nội dung chính\\nGRIP\\nKhách hàng\\nQA support\\nHỗ trợ\\nPhiên quản trị\\nĐăng xuất\\nKhách hàng\\nKhông có quyền truy cập\\n\\nNhân viên hỗ trợ chỉ được xem hồ sơ khách hàng.\\n\\nXem khách hàng'}"
+    },
+    {
+      "case": "G40 no private list admin navigation in observed surface",
+      "status": "PASS",
+      "expected": "normal moderation/admin UI does not include Saved List browsing affordance",
+      "actual": "['Đến nội dung chính', 'GRIP', 'Sản phẩm', 'Khuyến mãi', 'Business Solutions', 'Đăng xuất', 'Sản phẩm', 'Danh mục & thuộc tính', 'Khuyến mãi', 'Đơn hàng', 'Checkout', 'Hậu mãi', 'Business Solutions', 'Khách hàng', 'Doanh nghiệp', 'Đánh giá', 'Nội dung', 'Quyền truy cập', '← Sản phẩm', 'Chờ duyệt', 'Đã đăng', 'Đã từ chối', 'Đã ẩn', 'Lọc đánh giá', 'Trang trước', 'Trang sau']"
+    },
+    {
+      "case": "G40 populated moderation context and privacy",
+      "status": "BLOCKED",
+      "expected": "authorized decision-relevant seed review required for product/status/context filters, no rewrite, public contact privacy; no workaround G38",
+      "actual": "{'queue_response': [], 'no_hidden_route_probed': True}"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "GET",
+      "path": "/admin/engagement/reviews?state=pending&limit=100&offset=0",
+      "status": 200,
+      "response": []
+    }
+  ]
+}
