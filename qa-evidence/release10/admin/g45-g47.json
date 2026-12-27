@@ -1,0 +1,408 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "cases": [
+    {
+      "case": "G45 three actual semantic type/taxonomy admin authoring",
+      "status": "PASS",
+      "expected": "Article, Guide, Landing each supported typed with controlled distinct tags and actual public eligible data",
+      "actual": "[{'id': '652b4e38-a867-4c49-b30f-62b0bf31dc41', 'slug': 'qa-g45-landing', 'title': 'QA G45 Landing', 'summary': 'QA controlled topic content', 'kind': 'landing', 'tags': ['Góc làm việc'], 'blocks': [{'kind': 'paragraph', 'value': 'QA body landing'}], 'seo_title': '', 'seo_description': '', 'featured_rank': None}, {'id': 'daeddff4-78bb-4e2e-9bdc-b3dce33e3aa0', 'slug': 'qa-g45-guide', 'title': 'QA G45 Guide', 'summary': 'QA controlled topic content', 'kind': 'guide', 'tags': ['Không gian nhỏ', 'Phòng khách'], 'blocks': [{'kind': 'paragraph', 'value': 'QA body guide'}], 'seo_title': '', 'seo_description': '', 'featured_rank': None}, {'id': 'fe4b5281-3c79-4176-bea5-c587ba0ab46e', 'slug': 'qa-g45-article', 'title': 'QA G45 Article', 'summary': 'QA controlled topic content', 'kind': 'article', 'tags': ['Phòng bếp'], 'blocks': [{'kind': 'paragraph', 'value': 'QA body article'}], 'seo_title': '', 'seo_description': '', 'featured_rank': None}]"
+    },
+    {
+      "case": "G45 taxonomy change does not mutate semantic type",
+      "status": "PASS",
+      "expected": "change topic, same Guide type",
+      "actual": "{'id': 'daeddff4-78bb-4e2e-9bdc-b3dce33e3aa0', 'slug': 'qa-g45-guide', 'title': 'QA G45 Guide', 'summary': 'QA controlled topic content', 'kind': 'guide', 'tags': ['Phòng khách', 'Phòng ngủ'], 'blocks': [{'kind': 'paragraph', 'value': 'QA body guide'}], 'seo_title': '', 'seo_description': '', 'featured_rank': None}"
+    },
+    {
+      "case": "G47 curation ordinary draft omitted as candidate",
+      "status": "PASS",
+      "expected": "curation choices include published, not ordinary private draft",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\nNội dung nổi bật\n\nXếp thứ tự các mục đã xuất bản tại trang Ý tưởng. Mục có số nhỏ hơn sẽ hiển thị trước.\n\nVị trí\nĐang nổi bật\nĐã xuất bản, chưa nổi bật\nTất cả đã xuất bản\nNội dung\tVị trí\tThao tác\nQA G45 Article\t\nThứ tự QA G45 Article\n\tLưu vị trí\nQA G45 Guide\t\nThứ tự QA G45 Guide\n\tLưu vị trí\nQA G45 Landing\t\nThứ tự QA G45 Landing\n\tLưu vị trí"
+    },
+    {
+      "case": "G45 and G47 curation-role",
+      "status": "BLOCKED",
+      "expected": "Required full scenario",
+      "actual": "Locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"QA G45 Article\", exact=True).first.locator(\"xpath=ancestor::tr[1]\").get_by_role(\"button\", name=re.compile(r\"Nổi bật|Thêm vào|Lưu\", re.IGNORECASE)).first\n    - locator resolved to <button disabled type=\"button\" class=\"button secondary compact svelte-1xy79dh\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    8 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 500ms\n"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g45-article\",\"title\":\"QA G45 Article\",\"summary\":\"QA controlled topic content\",\"kind\":\"article\",\"tags\":[\"Phòng bếp\"],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA body article\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "fe4b5281-3c79-4176-bea5-c587ba0ab46e",
+        "slug": "qa-g45-article",
+        "title": "QA G45 Article",
+        "summary": "QA controlled topic content",
+        "kind": "article",
+        "tags": [
+          "Phòng bếp"
+        ],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body article"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:59:29.045573Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content/fe4b5281-3c79-4176-bea5-c587ba0ab46e/publish",
+      "status": 200,
+      "payload": "{\"revision\":1}",
+      "response": {
+        "id": "fe4b5281-3c79-4176-bea5-c587ba0ab46e",
+        "slug": "qa-g45-article",
+        "title": "QA G45 Article",
+        "summary": "QA controlled topic content",
+        "kind": "article",
+        "tags": [
+          "Phòng bếp"
+        ],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body article"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "published",
+        "revision": 2,
+        "has_draft_changes": false,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:59:31.203944Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g45-guide\",\"title\":\"QA G45 Guide\",\"summary\":\"QA controlled topic content\",\"kind\":\"guide\",\"tags\":[\"Không gian nhỏ\",\"Phòng khách\"],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA body guide\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "daeddff4-78bb-4e2e-9bdc-b3dce33e3aa0",
+        "slug": "qa-g45-guide",
+        "title": "QA G45 Guide",
+        "summary": "QA controlled topic content",
+        "kind": "guide",
+        "tags": [
+          "Không gian nhỏ",
+          "Phòng khách"
+        ],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body guide"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:59:33.046451Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content/daeddff4-78bb-4e2e-9bdc-b3dce33e3aa0/publish",
+      "status": 200,
+      "payload": "{\"revision\":1}",
+      "response": {
+        "id": "daeddff4-78bb-4e2e-9bdc-b3dce33e3aa0",
+        "slug": "qa-g45-guide",
+        "title": "QA G45 Guide",
+        "summary": "QA controlled topic content",
+        "kind": "guide",
+        "tags": [
+          "Không gian nhỏ",
+          "Phòng khách"
+        ],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body guide"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "published",
+        "revision": 2,
+        "has_draft_changes": false,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:59:35.036743Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g45-landing\",\"title\":\"QA G45 Landing\",\"summary\":\"QA controlled topic content\",\"kind\":\"landing\",\"tags\":[\"Góc làm việc\"],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA body landing\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "652b4e38-a867-4c49-b30f-62b0bf31dc41",
+        "slug": "qa-g45-landing",
+        "title": "QA G45 Landing",
+        "summary": "QA controlled topic content",
+        "kind": "landing",
+        "tags": [
+          "Góc làm việc"
+        ],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body landing"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:59:36.802525Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content/652b4e38-a867-4c49-b30f-62b0bf31dc41/publish",
+      "status": 200,
+      "payload": "{\"revision\":1}",
+      "response": {
+        "id": "652b4e38-a867-4c49-b30f-62b0bf31dc41",
+        "slug": "qa-g45-landing",
+        "title": "QA G45 Landing",
+        "summary": "QA controlled topic content",
+        "kind": "landing",
+        "tags": [
+          "Góc làm việc"
+        ],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body landing"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "published",
+        "revision": 2,
+        "has_draft_changes": false,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:59:38.792860Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "652b4e38-a867-4c49-b30f-62b0bf31dc41",
+          "slug": "qa-g45-landing",
+          "title": "QA G45 Landing",
+          "summary": "QA controlled topic content",
+          "kind": "landing",
+          "tags": [
+            "Góc làm việc"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body landing"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 2,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T07:59:38.792860Z"
+        },
+        {
+          "id": "daeddff4-78bb-4e2e-9bdc-b3dce33e3aa0",
+          "slug": "qa-g45-guide",
+          "title": "QA G45 Guide",
+          "summary": "QA controlled topic content",
+          "kind": "guide",
+          "tags": [
+            "Không gian nhỏ",
+            "Phòng khách"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body guide"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 2,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T07:59:35.036743Z"
+        },
+        {
+          "id": "fe4b5281-3c79-4176-bea5-c587ba0ab46e",
+          "slug": "qa-g45-article",
+          "title": "QA G45 Article",
+          "summary": "QA controlled topic content",
+          "kind": "article",
+          "tags": [
+            "Phòng bếp"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body article"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 2,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T07:59:31.203944Z"
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/daeddff4-78bb-4e2e-9bdc-b3dce33e3aa0",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g45-guide\",\"title\":\"QA G45 Guide\",\"summary\":\"QA controlled topic content\",\"kind\":\"guide\",\"tags\":[\"Phòng khách\",\"Phòng ngủ\"],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA body guide\"}],\"seo_title\":\"\",\"seo_description\":\"\",\"revision\":2}",
+      "response": {
+        "id": "daeddff4-78bb-4e2e-9bdc-b3dce33e3aa0",
+        "slug": "qa-g45-guide",
+        "title": "QA G45 Guide",
+        "summary": "QA controlled topic content",
+        "kind": "guide",
+        "tags": [
+          "Phòng khách",
+          "Phòng ngủ"
+        ],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body guide"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "published",
+        "revision": 3,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:59:40.556142Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content/daeddff4-78bb-4e2e-9bdc-b3dce33e3aa0/publish",
+      "status": 200,
+      "payload": "{\"revision\":3}",
+      "response": {
+        "id": "daeddff4-78bb-4e2e-9bdc-b3dce33e3aa0",
+        "slug": "qa-g45-guide",
+        "title": "QA G45 Guide",
+        "summary": "QA controlled topic content",
+        "kind": "guide",
+        "tags": [
+          "Phòng khách",
+          "Phòng ngủ"
+        ],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body guide"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "published",
+        "revision": 4,
+        "has_draft_changes": false,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:59:42.037691Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g47-curation-draft\",\"title\":\"QA G47 Private Curation\",\"summary\":\"QA controlled topic content\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA body article\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "8fc40434-cc58-4257-9649-1b9066ed3002",
+        "slug": "qa-g47-curation-draft",
+        "title": "QA G47 Private Curation",
+        "summary": "QA controlled topic content",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body article"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:59:43.816529Z"
+      }
+    }
+  ]
+}
