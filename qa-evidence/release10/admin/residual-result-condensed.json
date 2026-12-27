@@ -1,0 +1,791 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "cases": [
+    {
+      "case": "MODEL004 observable commercial vs authored data",
+      "status": "PASS",
+      "expected": "stock-only supported commerce edit changes stock without touching authored content, references, dimensions/gallery/default/identity",
+      "actual": "[(200, {'active': True, 'price_vnd': 115000, 'revision': 5, 'stock': 2, 'variant_id': '21c5b1aa13f34578972192b193a9250e'}), {'active': True, 'canonical': 'r10-residual-size=e:r10-residual-m', 'label': 'QA M', 'pack': 'QA residual Pack', 'pack_details': {'base_unit': 'piece', 'name': 'QA residual Pack', 'quantity': 3, 'reference_id': 'e96b0999-b574-4998-9c05-549f3235cd50', 'selling_unit': 'box'}, 'price_vnd': 115000, 'selection': {'bfa802c1-62e5-4967-9f7f-3920e9cf84e4': 'a017bdbf-1b32-44ae-aaa3-4061dbc256e9'}, 'sku': 'gr-21c5b1aa13f34578972192b193a9250e', 'stock': 4, 'variant_id': '21c5b1aa13f34578972192b193a9250e'}, {'active': True, 'canonical': 'r10-residual-size=e:r10-residual-m', 'label': 'QA M', 'pack': 'QA residual Pack', 'pack_details': {'base_unit': 'piece', 'name': 'QA residual Pack', 'quantity': 3, 'reference_id': 'e96b0999-b574-4998-9c05-549f3235cd50', 'selling_unit': 'box'}, 'price_vnd': 115000, 'selection': {'bfa802c1-62e5-4967-9f7f-3920e9cf84e4': 'a017bdbf-1b32-44ae-aaa3-4061dbc256e9'}, 'sku': 'gr-21c5b1aa13f34578972192b193a9250e', 'stock': 2, 'variant_id': '21c5b1aa13f34578972192b193a9250e'}, True]"
+    },
+    {
+      "case": "MODEL004 public operational fields",
+      "status": "PASS",
+      "expected": "Section 22: list/detail/resolve exclude operational fields; direct normal observed public resolver contract",
+      "actual": "{'status': 200, 'list_match': 1, 'operational_fields': {'list_product': [], 'detail': [], 'resolve': []}, 'admin_aggregate_stock': 2}"
+    },
+    {
+      "case": "MODEL004 exact residual warranty",
+      "status": "PARTIAL",
+      "expected": "Explicit ProductModel warranty summary authoring field/operation and full internal operational ownership not assumed",
+      "actual": "Visible matching authoring controls []; public expanded content Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Đơn hàng của tôi\nYêu cầu sau mua\n\nTra cứu yêu cầu liên quan đến đơn đã mua.\n\nChưa có yêu cầu\n\nMở một đơn hàng để xem hỗ trợ và điều kiện trả sản phẩm.\n\nXem đơn hàng; exposed keys {'admin_aggregate': ['category', 'default_variant_id', 'description', 'id', 'image', 'name', 'price_vnd', 'revision', 'slug', 'status', 'stock', 'variants'], 'admin_typed_variant': ['active', 'canonical', 'label', 'pack', 'pack_details', 'price_vnd', 'selection', 'sku', 'stock', 'variant_id'], 'public_top': ['dimensions', 'fixed_values', 'gallery', 'information', 'model', 'related', 'typed_dimensions', 'variants'], 'public_model': ['category', 'default_variant_id', 'description', 'id', 'image', 'merchandising', 'name', 'price_vnd', 'slug', 'variant_count'], 'public_variant': ['finish', 'id', 'image', 'label', 'pack', 'pack_details', 'price_vnd', 'size', 'sku', 'technical', 'typed_selection']}"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r10-residual-model004",
+        "name": "QA Warranty Boundary Model",
+        "slug": "qa-r10-residual-model004",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r10-residual-model004",
+        "slug": "qa-r10-residual-model004",
+        "name": "QA Warranty Boundary Model",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r10-residual-size",
+        "name": "QA residual size",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+        "kind": "definition",
+        "code": "r10-residual-size",
+        "name": "QA residual size",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "r10-residual-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9",
+        "kind": "option",
+        "code": "r10-residual-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r10-residual-length",
+        "name": "QA residual length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0,
+        "unit_family": "length"
+      },
+      "response": {
+        "id": "dbe3a526-272a-4314-b412-d5595547bdee",
+        "kind": "definition",
+        "code": "r10-residual-length",
+        "name": "QA residual length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "unit_family": "length",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "pack",
+        "code": "r10-residual-pack",
+        "name": "QA residual Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 3,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "e96b0999-b574-4998-9c05-549f3235cd50",
+        "kind": "pack",
+        "code": "r10-residual-pack",
+        "name": "QA residual Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 3,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r10-residual-pack-def",
+        "name": "QA fixed Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "target_kind": "pack",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+        "kind": "definition",
+        "code": "r10-residual-pack-def",
+        "name": "QA fixed Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "pack",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r10-residual-model004",
+      "status": 200,
+      "payload": {
+        "id": "qa-r10-residual-model004",
+        "name": "QA Warranty Boundary Model",
+        "slug": "qa-r10-residual-model004",
+        "description": "QA catalog description before stock change",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "revision": 1,
+        "default_variant_id": null,
+        "image": null,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 2,
+        "default_variant_id": null,
+        "id": "qa-r10-residual-model004",
+        "slug": "qa-r10-residual-model004",
+        "name": "QA Warranty Boundary Model",
+        "category": "Ghế băng",
+        "description": "QA catalog description before stock change",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r10-residual-model004/fixed-values/246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+      "status": 200,
+      "payload": {
+        "value": "e96b0999-b574-4998-9c05-549f3235cd50",
+        "revision": 2
+      },
+      "response": {
+        "definition_id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+        "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+        "revision": 3,
+        "value": "e96b0999-b574-4998-9c05-549f3235cd50"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r10-residual-model004/fixed-values/dbe3a526-272a-4314-b412-d5595547bdee",
+      "status": 200,
+      "payload": {
+        "value": {
+          "amount": 200,
+          "unit": "mm"
+        },
+        "revision": 3
+      },
+      "response": {
+        "definition_id": "dbe3a526-272a-4314-b412-d5595547bdee",
+        "reference_id": null,
+        "revision": 4,
+        "value": {
+          "mm": 200
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r10-residual-model004/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+            "role": "size",
+            "values": [
+              "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "r10-residual-size",
+            "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+            "kind": "enum",
+            "label": "QA residual size",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:r10-residual-m",
+                "label": "QA M",
+                "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r10-residual-model004/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "r10-residual-size=e:r10-residual-m",
+            "selection": {
+              "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r10-residual-model004/combinations/generate",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "selected": [
+          {
+            "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+          }
+        ]
+      },
+      "response": {
+        "results": [
+          {
+            "index": 0,
+            "status": "created",
+            "variant_id": "21c5b1aa13f34578972192b193a9250e"
+          }
+        ],
+        "revision": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r10-residual-model004/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "883f4e3c-2719-483d-b145-85de84305274",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA photo",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "883f4e3c-2719-483d-b145-85de84305274",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 2,
+        "revision": 1,
+        "schema_revision": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r10-residual-model004/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "r10-residual-size=e:r10-residual-m",
+            "selection": {
+              "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+            },
+            "status": "existing",
+            "variant_id": "21c5b1aa13f34578972192b193a9250e"
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r10-residual-model004/typed-variants/21c5b1aa13f34578972192b193a9250e",
+      "status": 200,
+      "payload": {
+        "revision": 3,
+        "price_vnd": 115000,
+        "stock": 4,
+        "active": true,
+        "default_variant_id": "21c5b1aa13f34578972192b193a9250e"
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 115000,
+        "revision": 4,
+        "stock": 4,
+        "variant_id": "21c5b1aa13f34578972192b193a9250e"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r10-residual-model004",
+      "status": 200,
+      "payload": {
+        "id": "qa-r10-residual-model004",
+        "name": "QA Warranty Boundary Model",
+        "slug": "qa-r10-residual-model004",
+        "description": "QA catalog description before stock change",
+        "category": "Ghế băng",
+        "status": "published",
+        "price_vnd": 115000,
+        "stock": 4,
+        "revision": 8,
+        "default_variant_id": "21c5b1aa13f34578972192b193a9250e",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "revision": 9,
+        "default_variant_id": "21c5b1aa13f34578972192b193a9250e",
+        "id": "qa-r10-residual-model004",
+        "slug": "qa-r10-residual-model004",
+        "name": "QA Warranty Boundary Model",
+        "category": "Ghế băng",
+        "description": "QA catalog description before stock change",
+        "price_vnd": 115000,
+        "stock": 4,
+        "status": "published",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "21c5b1aa13f34578972192b193a9250e",
+            "label": "QA M",
+            "stock": 4,
+            "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+            "finish": "",
+            "size": "QA M",
+            "pack": "QA residual Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "QA residual Pack",
+              "quantity": 3,
+              "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+              "selling_unit": "box"
+            },
+            "price_vnd": 115000
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r10-residual-model004/fixed-values",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "active": true,
+          "definition_id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+          "label": "QA fixed Pack",
+          "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+          "reference_name": "QA residual Pack",
+          "value": "e96b0999-b574-4998-9c05-549f3235cd50"
+        },
+        {
+          "active": true,
+          "definition_id": "dbe3a526-272a-4314-b412-d5595547bdee",
+          "label": "QA residual length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r10-residual-model004/dimensions",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "r10-residual-size",
+            "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+            "kind": "enum",
+            "label": "QA residual size",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:r10-residual-m",
+                "label": "QA M",
+                "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+              }
+            ]
+          }
+        ],
+        "revision": 4
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r10-residual-model004/gallery",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "883f4e3c-2719-483d-b145-85de84305274",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r10-residual-model004/typed-variants",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "revision": 4,
+        "variants": [
+          {
+            "active": true,
+            "canonical": "r10-residual-size=e:r10-residual-m",
+            "label": "QA M",
+            "pack": "QA residual Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "QA residual Pack",
+              "quantity": 3,
+              "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+              "selling_unit": "box"
+            },
+            "price_vnd": 115000,
+            "selection": {
+              "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+            },
+            "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+            "stock": 4,
+            "variant_id": "21c5b1aa13f34578972192b193a9250e"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r10-residual-model004/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 4,
+        "rows": [
+          {
+            "canonical": "r10-residual-size=e:r10-residual-m",
+            "selection": {
+              "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+            },
+            "status": "existing",
+            "variant_id": "21c5b1aa13f34578972192b193a9250e"
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r10-residual-model004/typed-variants/21c5b1aa13f34578972192b193a9250e",
+      "status": 200,
+      "payload": {
+        "revision": 4,
+        "price_vnd": 115000,
+        "stock": 2,
+        "active": true
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 115000,
+        "revision": 5,
+        "stock": 2,
+        "variant_id": "21c5b1aa13f34578972192b193a9250e"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r10-residual-model004/fixed-values",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "active": true,
+          "definition_id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+          "label": "QA fixed Pack",
+          "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+          "reference_name": "QA residual Pack",
+          "value": "e96b0999-b574-4998-9c05-549f3235cd50"
+        },
+        {
+          "active": true,
+          "definition_id": "dbe3a526-272a-4314-b412-d5595547bdee",
+          "label": "QA residual length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r10-residual-model004/dimensions",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "r10-residual-size",
+            "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+            "kind": "enum",
+            "label": "QA residual size",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:r10-residual-m",
+                "label": "QA M",
+                "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+              }
+            ]
+          }
+        ],
+        "revision": 5
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r10-residual-model004/gallery",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "883f4e3c-2719-483d-b145-85de84305274",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r10-residual-model004/typed-variants",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "revision": 5,
+        "variants": [
+          {
+            "active": true,
+            "canonical": "r10-residual-size=e:r10-residual-m",
+            "label": "QA M",
+            "pack": "QA residual Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "QA residual Pack",
+              "quantity": 3,
+              "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+              "selling_unit": "box"
+            },
+            "price_vnd": 115000,
+            "selection": {
+              "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+            },
+            "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+            "stock": 2,
+            "variant_id": "21c5b1aa13f34578972192b193a9250e"
+          }
+        ]
+      }
+    }
+  ]
+}
