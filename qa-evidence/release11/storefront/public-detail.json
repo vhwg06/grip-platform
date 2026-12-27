@@ -1,0 +1,142 @@
+{
+  "fixed_values": [
+    {
+      "definition_id": "ad807aef-57a0-442b-b1b2-177965c2e4f2",
+      "label": "QA Fixed",
+      "reference_name": null,
+      "value": "QA fixed label"
+    }
+  ],
+  "typed_dimensions": [
+    {
+      "definition_id": "ab1818c2-dcd1-4821-ae6e-99ad7726c73c",
+      "code": "qa_color",
+      "label": "QA Color",
+      "role": "finish",
+      "active": true,
+      "kind": "enum",
+      "values": [
+        {
+          "value": "807059e7-6acc-4636-af5a-955de15332e3",
+          "label": "Blue",
+          "key": "e:blue",
+          "active": true
+        },
+        {
+          "value": "ec050775-b8ff-4412-a9fa-c5584b768163",
+          "label": "Red",
+          "key": "e:red",
+          "active": true
+        }
+      ]
+    },
+    {
+      "definition_id": "31c5704f-c945-416d-8c1a-25e4b6877d8b",
+      "code": "qa_size",
+      "label": "QA Size",
+      "role": "size",
+      "active": true,
+      "kind": "number",
+      "values": [
+        {
+          "value": {
+            "amount": 200,
+            "unit": "mm"
+          },
+          "label": "200 mm",
+          "key": "n:200000000",
+          "active": true
+        },
+        {
+          "value": {
+            "amount": 300,
+            "unit": "mm"
+          },
+          "label": "300 mm",
+          "key": "n:300000000",
+          "active": true
+        }
+      ]
+    }
+  ],
+  "model": {
+    "id": "grip-handle-a",
+    "slug": "grip-handle-a",
+    "name": "GRIP Handle QA",
+    "description": "Sản phẩm tổng hợp QA",
+    "category": "Ghế băng",
+    "default_variant_id": "e0d5b864e5f34be183b544e32664cde7",
+    "image": "/assets/storefront/21a9cbcb40e42432.webp",
+    "price_vnd": 180000,
+    "variant_count": 2,
+    "merchandising": null,
+    "warranty_summary": null
+  },
+  "variants": [
+    {
+      "id": "e0d5b864e5f34be183b544e32664cde7",
+      "sku": "qa-red200",
+      "label": "Red · 200 mm",
+      "price_vnd": 180000,
+      "finish": "Red",
+      "size": "200 mm",
+      "pack": "",
+      "pack_details": null,
+      "image": "/assets/storefront/d17bb3947f042c85.webp",
+      "typed_selection": {
+        "31c5704f-c945-416d-8c1a-25e4b6877d8b": {
+          "amount": 200,
+          "unit": "mm"
+        },
+        "ab1818c2-dcd1-4821-ae6e-99ad7726c73c": "ec050775-b8ff-4412-a9fa-c5584b768163"
+      },
+      "technical": [
+        {
+          "definition_id": "72e59750-7dd0-44c8-a3e6-e4b8cc8e7c40",
+          "label": "QA Technical",
+          "reference_name": null,
+          "value": {
+            "millimetres_scaled": 260000000,
+            "scale": 1000000
+          }
+        }
+      ]
+    },
+    {
+      "id": "7b66d8a0ca1a4dc6b6251f4f39f69a32",
+      "sku": "qa-blue300",
+      "label": "Blue · 300 mm",
+      "price_vnd": 100000,
+      "finish": "Blue",
+      "size": "300 mm",
+      "pack": "",
+      "pack_details": null,
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "typed_selection": {
+        "31c5704f-c945-416d-8c1a-25e4b6877d8b": {
+          "amount": 300,
+          "unit": "mm"
+        },
+        "ab1818c2-dcd1-4821-ae6e-99ad7726c73c": "807059e7-6acc-4636-af5a-955de15332e3"
+      },
+      "technical": []
+    }
+  ],
+  "dimensions": [],
+  "gallery": [
+    {
+      "id": "3c1988b8-4f4d-4768-a863-291bd9e081fb",
+      "path": "/assets/storefront/21a9cbcb40e42432.webp",
+      "alt": "QA model",
+      "primary_image": true
+    },
+    {
+      "id": "46c730e2-c4f2-457c-b426-6350ba3e3240",
+      "path": "/assets/storefront/d17bb3947f042c85.webp",
+      "alt": "QA red variant",
+      "primary_image": false
+    }
+  ],
+  "information": [],
+  "related": []
+}
