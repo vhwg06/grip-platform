@@ -1,0 +1,43 @@
+{
+  "candidate": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "scope": "G42 ENG-CART-001/002/003 and AS-10",
+  "repro": "Guest MOC-DARK qty2 at 1440, Save for later triggers login, real login resumes to empty cart; saved Mộc dark. 390 independent synthetic customer, after one existing Noma saved, add MOC-DARK qty2 to cart (6,380,000), browser goes offline immediately before normal Save for later click; failure explicitly announced, exact dark qty2 total retained; back online saved list still only Noma, retry cart save succeeds and removes line only then; saved list exactly Mộc dark and Noma dark. No real server fault injection. Browser offline transport failure, not HTTP backend rejection. Price terms not frozen: saved UI states current prices/availability (prior R10 Pack current read probe); not retested current price mutation in this slice.",
+  "cases": [
+    {
+      "id": "G42-guest-return",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nĐã lưu lựa chọn để mua sau. Đã lưu\n\nGiỏ hàng đang trống\n\nThêm sản phẩm để bắt đầu mua sắm.\n\nKhám phá sản phẩm"
+    },
+    {
+      "id": "G42-save-failure-retains",
+      "status": "INVALID_HARNESS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nXem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nĐã lưu lựa chọn để mua sau. Đã lưu\n\nGiỏ hàng đang trống\n\nThêm sản phẩm để bắt đầu mua sắm.\n\nKhám phá sản phẩm",
+      "note": "Browser targeted route did not intercept; real save succeeded. NOT product failure. Superseded by actual offline failure below."
+    },
+    {
+      "id": "G42-offline-failure-retains",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\n2\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n2 sản phẩm\nTạm tính\n6.380.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n6.380.000 ₫\n\nChưa lưu được lựa chọn. Giỏ hàng vẫn được giữ nguyên. Đã lưu\n\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\n2 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+    },
+    {
+      "id": "G42-no-fake-save",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\n2\nĐã lưu\n\nGiá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.\n\nTạo danh sách\nDanh sách của tôi\nĐã lưu · 1\nĐã lưu\n1 lựa chọn\nChia sẻ\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\nBiến thể: Gỗ tối\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+    },
+    {
+      "id": "G42-retry",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nĐã lưu lựa chọn để mua sau. Đã lưu\n\nGiỏ hàng đang trống\n\nThêm sản phẩm để bắt đầu mua sắm.\n\nKhám phá sản phẩm"
+    },
+    {
+      "id": "G42-retry-exactly-once",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nĐã lưu\n\nGiá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.\n\nTạo danh sách\nDanh sách của tôi\nĐã lưu · 2\nĐã lưu\n2 lựa chọn\nChia sẻ\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\nBiến thể: Gỗ tối\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\nBiến thể: Gỗ tối\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+    }
+  ],
+  "screenshot_files": [
+    "g42-offline-failure.png",
+    "g42-recovered.png",
+    "g42-guest-return.png"
+  ]
+}
