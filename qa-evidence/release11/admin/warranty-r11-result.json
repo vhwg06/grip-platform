@@ -1,0 +1,1369 @@
+{
+  "release": "a26d27a558f338d0ff183c30c9e1de257328d463",
+  "cases": [
+    {
+      "case": "G51 optional omission",
+      "status": "PASS",
+      "expected": "Omitted warranty is absent/null and UI empty",
+      "actual": "None"
+    },
+    {
+      "case": "G51 UI author draft warranty",
+      "status": "PASS",
+      "expected": "Normal authoring saves exact description and warranty summary",
+      "actual": "{'description': 'QA description R11 catalog authoring', 'summary': 'QA bảo hành 24 tháng cho cấu kiện sản phẩm.', 'status': 'draft'}"
+    },
+    {
+      "case": "MODEL004 canonical length",
+      "status": "PASS",
+      "expected": "Equivalent 200 mm / 20 cm canonical mm 200",
+      "actual": "{'before': {'active': True, 'definition_id': '99f0568a-8191-4485-8568-04ab76afddaf', 'label': 'QA R11 length', 'reference_id': None, 'reference_name': None, 'value': {'mm': 200}}, 'after': {'active': True, 'definition_id': '99f0568a-8191-4485-8568-04ab76afddaf', 'label': 'QA R11 length', 'reference_id': None, 'reference_name': None, 'value': {'mm': 200}}}"
+    },
+    {
+      "case": "MODEL004 incompatible unit",
+      "status": "PASS",
+      "expected": "422 INVALID_LENGTH_UNIT; prior state preserved",
+      "actual": "(422, {'error': 'INVALID_LENGTH_UNIT'})"
+    },
+    {
+      "case": "MODEL004 fixed Pack and warranty remain",
+      "status": "PASS",
+      "expected": "Fixed Pack reference and warranty coexist",
+      "actual": "{'fixed_values': [{'active': True, 'definition_id': '21c9648b-4c5e-42ec-8583-4627ad7d3d10', 'label': 'QA R11 fixed Pack', 'reference_id': '875fe887-3914-4001-b1dd-81e80af65e7a', 'reference_name': 'QA R11 Pack', 'value': '875fe887-3914-4001-b1dd-81e80af65e7a'}, {'active': True, 'definition_id': '99f0568a-8191-4485-8568-04ab76afddaf', 'label': 'QA R11 length', 'reference_id': None, 'reference_name': None, 'value': {'mm': 200}}], 'summary': 'QA bảo hành 24 tháng cho cấu kiện sản phẩm.'}"
+    },
+    {
+      "case": "G51 authorized actual preview",
+      "status": "PASS",
+      "expected": "Draft saved warranty in authorized product preview",
+      "actual": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n\nĐã lưu QA Warranty R11.\n\n← Sản phẩm\nQA Warranty R11\n\nKhông gian làm việc sản phẩm\n\nBản nháp\nThông tin cơ bản\nTên sản phẩm\n\nCó thể lưu bản nháp chưa có tên nếu nhập đường dẫn riêng và chọn danh mục đang hoạt động.\n\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nTóm tắt bảo hành\nNội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.\nNhãn trưng bày\n\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\n\nMô hình chưa cấu hình tổ hợp có kiểu dữ liệu.\n\nBắt đầu cấu hình phiên bản\nPhiên bản\n\n0 phiên bản\n\nThêm phiên bản\n\nChưa có phiên bản. Thêm phiên bản để thiết lập giá bán.\n\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\n\nChưa có thư viện ảnh riêng.\n\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nLưu thuộc tính\nQuản lý danh mục\nThông tin từ dịch vụ thương mại\n\nGiá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.\n\nGiá cơ sở (₫)\nTồn kho tổng\nĐăng bán\n\nBản nháp\n\nPhiên bản mặc định\nChưa chọn\n\nLưu thay đổi để kiểm tra điều kiện đăng bán.\n\nLưu thay đổi\nĐóng xem trước\nXem trước cửa hàng\nĐóng xem trước\n\nDữ liệu xem trước không thay đổi trạng thái đăng bán.\n\nQA Warranty R11\n\nGhế băng\n\nQA description R11 catalog authoring\n\nTóm tắt bảo hành\n\nQA bảo hành 24 tháng cho cấu kiện sản phẩm.\n\nQA R11 size\nChọn\nQA M\n115.000 ₫\n\nSKU: gr-040ad950815548f7ba7fff73cfc2fdc9\n\nQA M\n\nQA R11 length: {\"mm\":200}\n\nQA R11 fixed Pack: QA R11 Pack\n\nĐiều kiện đăng bán\nChưa sẵn sàng đăng bán\n\n5/8 điều kiện đạt · 3 mục cần xử lý\n\nCác mục cần hoàn thiện\nẢnh chính\n\nThêm ảnh chính của sản phẩm.\n\nMISSING_PRIMARY_MEDIA\nĐi đến mục cần sửa\nPhiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa\nPhiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa\n\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n\nKiểm tra lại\nVòng đời\n\nĐăng bán chỉ khi đủ điều kiện.\n\nĐăng bán"
+    },
+    {
+      "case": "G51 draft private",
+      "status": "PASS",
+      "expected": "Anonymous draft product not exposed",
+      "actual": "404"
+    },
+    {
+      "case": "G51 normal publication",
+      "status": "PASS",
+      "expected": "Ordinary product publication when ready",
+      "actual": "published"
+    },
+    {
+      "case": "G51 public warranty API/UI",
+      "status": "PASS",
+      "expected": "Published product warranty visible on public UI and API",
+      "actual": "{'public': {'fixed_values': [{'definition_id': '99f0568a-8191-4485-8568-04ab76afddaf', 'label': 'QA R11 length', 'reference_name': None, 'value': {'mm': 200}}, {'definition_id': '21c9648b-4c5e-42ec-8583-4627ad7d3d10', 'label': 'QA R11 fixed Pack', 'reference_name': 'QA R11 Pack', 'value': '875fe887-3914-4001-b1dd-81e80af65e7a'}], 'typed_dimensions': [{'definition_id': '2c7b6c9a-baa3-42c8-89ba-3353f5390400', 'code': 'r11-qa-size', 'label': 'QA R11 size', 'role': 'size', 'active': True, 'kind': 'enum', 'values': [{'value': 'bb63cf27-8385-4137-a514-e0b322b809a4', 'label': 'QA M', 'key': 'e:r11-qa-m', 'active': True}]}], 'model': {'id': 'qa-r11-model004', 'slug': 'qa-r11-model004', 'name': 'QA Warranty R11', 'description': 'QA description R11 catalog authoring', 'category': 'Ghế băng', 'default_variant_id': '040ad950815548f7ba7fff73cfc2fdc9', 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'price_vnd': 115000, 'variant_count': 1, 'merchandising': None, 'warranty_summary': 'QA bảo hành 24 tháng cho cấu kiện sản phẩm.'}, 'variants': [{'id': '040ad950815548f7ba7fff73cfc2fdc9', 'sku': 'gr-040ad950815548f7ba7fff73cfc2fdc9', 'label': 'QA M', 'price_vnd': 115000, 'finish': '', 'size': 'QA M', 'pack': 'QA R11 Pack', 'pack_details': {'base_unit': 'piece', 'name': 'QA R11 Pack', 'quantity': 3, 'reference_id': '875fe887-3914-4001-b1dd-81e80af65e7a', 'selling_unit': 'box'}, 'image': '/assets/storefront/21a9cbcb40e42432.webp', 'typed_selection': {'2c7b6c9a-baa3-42c8-89ba-3353f5390400': 'bb63cf27-8385-4137-a514-e0b322b809a4'}, 'technical': []}], 'dimensions': [], 'gallery': [{'id': '0ed0e0d6-9ee3-4962-865a-8c854ff86c11', 'path': '/assets/storefront/21a9cbcb40e42432.webp', 'alt': 'QA photo', 'primary_image': True}], 'information': [], 'related': []}, 'text': 'Đến nội dung chính\\nGRIP\\nKhám phá\\nBộ sưu tập\\nVề GRIP\\nTìm kiếm\\nKhám phá / Ghế băng / QA Warranty R11\\nQA Warranty R11\\n\\nQA description R11 catalog authoring\\n\\n115.000₫\\n\\nQA R11 size\\nQA M\\nLựa chọn hiện tại\\n\\nQA M\\n\\nMã sản phẩm: gr-040ad950815548f7ba7fff73cfc2fdc9\\nGiao hàng và nhận tại điểm\\nKhu vực \\nChọn tỉnh thành\\nTP. Hồ Chí Minh\\nHà Nội\\nTỉnh thành khác\\nPhí và lịch được xác nhận lại khi thanh toán.\\nSố lượng\\n−\\n+\\n\\nSố lượng là box: 1 box × QA R11 Pack (3 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\\n\\nThêm vào giỏ\\nLưu sản phẩm\\nHỗ trợ sau mua và đổi trả\\nThông tin sản phẩm\\nChi tiết sản phẩm\\n\\nQA description R11 catalog authoring\\n\\nĐặc điểm sản phẩm\\nTóm tắt bảo hành\\n\\nQA bảo hành 24 tháng cho cấu kiện sản phẩm.\\n\\nĐánh giá của khách hàng\\n\\nChưa có đánh giá được hiển thị.\\n\\nXem tất cả đánh giá'}"
+    },
+    {
+      "case": "MODEL004 observable commercial vs authored data",
+      "status": "PASS",
+      "expected": "Stock-only supported commerce edit changes stock without touching authored content/warranty, references, dimensions/gallery/default/identity",
+      "actual": "{'stock_before': 4, 'stock_after': 2, 'unchanged': True}"
+    },
+    {
+      "case": "MODEL004 public operational fields",
+      "status": "PASS",
+      "expected": "List/detail/resolve no operational fields",
+      "actual": "{'list_match': 1, 'resolve': 200, 'leaks': {'list_product': [], 'detail': [], 'resolve': []}, 'admin_aggregate_stock': 2}"
+    },
+    {
+      "case": "G51 optional clear",
+      "status": "PASS",
+      "expected": "Clear optional summary without losing description or other content",
+      "actual": "{'admin_summary': None, 'description': 'QA description R11 catalog authoring', 'public_summary': None, 'visible_old_summary': False}"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-r11-model004",
+        "name": "QA Warranty R11",
+        "slug": "qa-r11-model004",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-r11-model004",
+        "slug": "qa-r11-model004",
+        "name": "QA Warranty R11",
+        "category": "Ghế băng",
+        "description": "",
+        "warranty_summary": null,
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 1,
+          "default_variant_id": null,
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "",
+          "warranty_summary": null,
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 1,
+          "default_variant_id": null,
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "",
+          "warranty_summary": null,
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004",
+      "status": 200,
+      "payload": "{\"id\":\"qa-r11-model004\",\"name\":\"QA Warranty R11\",\"slug\":\"qa-r11-model004\",\"description\":\"QA description R11 catalog authoring\",\"warranty_summary\":\"QA bảo hành 24 tháng cho cấu kiện sản phẩm.\",\"category\":\"Ghế băng\",\"status\":\"draft\",\"price_vnd\":0,\"stock\":0,\"revision\":1,\"preserve_variants\":false,\"variants\":[]}",
+      "response": {
+        "revision": 2,
+        "default_variant_id": null,
+        "id": "qa-r11-model004",
+        "slug": "qa-r11-model004",
+        "name": "QA Warranty R11",
+        "category": "Ghế băng",
+        "description": "QA description R11 catalog authoring",
+        "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 2,
+          "default_variant_id": null,
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r11-qa-size",
+        "name": "QA R11 size",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "2c7b6c9a-baa3-42c8-89ba-3353f5390400",
+        "kind": "definition",
+        "code": "r11-qa-size",
+        "name": "QA R11 size",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "r11-qa-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "2c7b6c9a-baa3-42c8-89ba-3353f5390400",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "bb63cf27-8385-4137-a514-e0b322b809a4",
+        "kind": "option",
+        "code": "r11-qa-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "2c7b6c9a-baa3-42c8-89ba-3353f5390400",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r11-qa-length",
+        "name": "QA R11 length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0,
+        "unit_family": "length"
+      },
+      "response": {
+        "id": "99f0568a-8191-4485-8568-04ab76afddaf",
+        "kind": "definition",
+        "code": "r11-qa-length",
+        "name": "QA R11 length",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "number",
+        "unit": "mm",
+        "unit_family": "length",
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "pack",
+        "code": "r11-qa-pack",
+        "name": "QA R11 Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 3,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+        "kind": "pack",
+        "code": "r11-qa-pack",
+        "name": "QA R11 Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 3,
+        "base_unit": "piece",
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "r11-qa-pack-def",
+        "name": "QA R11 fixed Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "target_kind": "pack",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "21c9648b-4c5e-42ec-8583-4627ad7d3d10",
+        "kind": "definition",
+        "code": "r11-qa-pack-def",
+        "name": "QA R11 fixed Pack",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "master_reference",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": "pack",
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 2,
+          "default_variant_id": null,
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004/fixed-values/21c9648b-4c5e-42ec-8583-4627ad7d3d10",
+      "status": 200,
+      "payload": {
+        "value": "875fe887-3914-4001-b1dd-81e80af65e7a",
+        "revision": 2
+      },
+      "response": {
+        "definition_id": "21c9648b-4c5e-42ec-8583-4627ad7d3d10",
+        "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+        "revision": 3,
+        "value": "875fe887-3914-4001-b1dd-81e80af65e7a"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 3,
+          "default_variant_id": null,
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004/fixed-values/99f0568a-8191-4485-8568-04ab76afddaf",
+      "status": 200,
+      "payload": {
+        "value": {
+          "amount": 200,
+          "unit": "mm"
+        },
+        "revision": 3
+      },
+      "response": {
+        "definition_id": "99f0568a-8191-4485-8568-04ab76afddaf",
+        "reference_id": null,
+        "revision": 4,
+        "value": {
+          "mm": 200
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/fixed-values",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "active": true,
+          "definition_id": "21c9648b-4c5e-42ec-8583-4627ad7d3d10",
+          "label": "QA R11 fixed Pack",
+          "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+          "reference_name": "QA R11 Pack",
+          "value": "875fe887-3914-4001-b1dd-81e80af65e7a"
+        },
+        {
+          "active": true,
+          "definition_id": "99f0568a-8191-4485-8568-04ab76afddaf",
+          "label": "QA R11 length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 4,
+          "default_variant_id": null,
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004/fixed-values/99f0568a-8191-4485-8568-04ab76afddaf",
+      "status": 200,
+      "payload": {
+        "value": {
+          "amount": 20,
+          "unit": "cm"
+        },
+        "revision": 4
+      },
+      "response": {
+        "definition_id": "99f0568a-8191-4485-8568-04ab76afddaf",
+        "reference_id": null,
+        "revision": 5,
+        "value": {
+          "mm": 200
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/fixed-values",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "active": true,
+          "definition_id": "21c9648b-4c5e-42ec-8583-4627ad7d3d10",
+          "label": "QA R11 fixed Pack",
+          "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+          "reference_name": "QA R11 Pack",
+          "value": "875fe887-3914-4001-b1dd-81e80af65e7a"
+        },
+        {
+          "active": true,
+          "definition_id": "99f0568a-8191-4485-8568-04ab76afddaf",
+          "label": "QA R11 length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/fixed-values",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "active": true,
+          "definition_id": "21c9648b-4c5e-42ec-8583-4627ad7d3d10",
+          "label": "QA R11 fixed Pack",
+          "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+          "reference_name": "QA R11 Pack",
+          "value": "875fe887-3914-4001-b1dd-81e80af65e7a"
+        },
+        {
+          "active": true,
+          "definition_id": "99f0568a-8191-4485-8568-04ab76afddaf",
+          "label": "QA R11 length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 5,
+          "default_variant_id": null,
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004/fixed-values/99f0568a-8191-4485-8568-04ab76afddaf",
+      "status": 422,
+      "payload": {
+        "value": {
+          "amount": 1,
+          "unit": "kg"
+        },
+        "revision": 5
+      },
+      "response": {
+        "error": "INVALID_LENGTH_UNIT"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/fixed-values",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "active": true,
+          "definition_id": "21c9648b-4c5e-42ec-8583-4627ad7d3d10",
+          "label": "QA R11 fixed Pack",
+          "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+          "reference_name": "QA R11 Pack",
+          "value": "875fe887-3914-4001-b1dd-81e80af65e7a"
+        },
+        {
+          "active": true,
+          "definition_id": "99f0568a-8191-4485-8568-04ab76afddaf",
+          "label": "QA R11 length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 5,
+          "default_variant_id": null,
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 5,
+          "default_variant_id": null,
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+          "price_vnd": 0,
+          "stock": 0,
+          "status": "draft",
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "2c7b6c9a-baa3-42c8-89ba-3353f5390400",
+            "role": "size",
+            "values": [
+              "bb63cf27-8385-4137-a514-e0b322b809a4"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "r11-qa-size",
+            "definition_id": "2c7b6c9a-baa3-42c8-89ba-3353f5390400",
+            "kind": "enum",
+            "label": "QA R11 size",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:r11-qa-m",
+                "label": "QA M",
+                "value": "bb63cf27-8385-4137-a514-e0b322b809a4"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r11-model004/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "r11-qa-size=e:r11-qa-m",
+            "selection": {
+              "2c7b6c9a-baa3-42c8-89ba-3353f5390400": "bb63cf27-8385-4137-a514-e0b322b809a4"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r11-model004/combinations/generate",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "selected": [
+          {
+            "2c7b6c9a-baa3-42c8-89ba-3353f5390400": "bb63cf27-8385-4137-a514-e0b322b809a4"
+          }
+        ]
+      },
+      "response": {
+        "results": [
+          {
+            "index": 0,
+            "status": "created",
+            "variant_id": "040ad950815548f7ba7fff73cfc2fdc9"
+          }
+        ],
+        "revision": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "0ed0e0d6-9ee3-4962-865a-8c854ff86c11",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA photo",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "0ed0e0d6-9ee3-4962-865a-8c854ff86c11",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 2,
+        "revision": 1,
+        "schema_revision": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r11-model004/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "r11-qa-size=e:r11-qa-m",
+            "selection": {
+              "2c7b6c9a-baa3-42c8-89ba-3353f5390400": "bb63cf27-8385-4137-a514-e0b322b809a4"
+            },
+            "status": "existing",
+            "variant_id": "040ad950815548f7ba7fff73cfc2fdc9"
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004/typed-variants/040ad950815548f7ba7fff73cfc2fdc9",
+      "status": 200,
+      "payload": {
+        "revision": 3,
+        "price_vnd": 115000,
+        "stock": 4,
+        "active": true,
+        "default_variant_id": "040ad950815548f7ba7fff73cfc2fdc9"
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 115000,
+        "revision": 4,
+        "stock": 4,
+        "variant_id": "040ad950815548f7ba7fff73cfc2fdc9"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004",
+      "status": 200,
+      "payload": "{\"id\":\"qa-r11-model004\",\"name\":\"QA Warranty R11\",\"slug\":\"qa-r11-model004\",\"description\":\"QA description R11 catalog authoring\",\"warranty_summary\":\"QA bảo hành 24 tháng cho cấu kiện sản phẩm.\",\"category\":\"Ghế băng\",\"status\":\"published\",\"price_vnd\":115000,\"stock\":4,\"revision\":9,\"preserve_variants\":true,\"default_variant_id\":\"040ad950815548f7ba7fff73cfc2fdc9\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[]}",
+      "response": {
+        "revision": 10,
+        "default_variant_id": "040ad950815548f7ba7fff73cfc2fdc9",
+        "id": "qa-r11-model004",
+        "slug": "qa-r11-model004",
+        "name": "QA Warranty R11",
+        "category": "Ghế băng",
+        "description": "QA description R11 catalog authoring",
+        "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+        "price_vnd": 115000,
+        "stock": 4,
+        "status": "published",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "040ad950815548f7ba7fff73cfc2fdc9",
+            "label": "QA M",
+            "stock": 4,
+            "sku": "gr-040ad950815548f7ba7fff73cfc2fdc9",
+            "finish": "",
+            "size": "QA M",
+            "pack": "QA R11 Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "QA R11 Pack",
+              "quantity": 3,
+              "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+              "selling_unit": "box"
+            },
+            "price_vnd": 115000
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 10,
+          "default_variant_id": "040ad950815548f7ba7fff73cfc2fdc9",
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+          "price_vnd": 115000,
+          "stock": 4,
+          "status": "published",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "variants": [
+            {
+              "id": "040ad950815548f7ba7fff73cfc2fdc9",
+              "label": "QA M",
+              "stock": 4,
+              "sku": "gr-040ad950815548f7ba7fff73cfc2fdc9",
+              "finish": "",
+              "size": "QA M",
+              "pack": "QA R11 Pack",
+              "pack_details": {
+                "base_unit": "piece",
+                "name": "QA R11 Pack",
+                "quantity": 3,
+                "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+                "selling_unit": "box"
+              },
+              "price_vnd": 115000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 10,
+          "default_variant_id": "040ad950815548f7ba7fff73cfc2fdc9",
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+          "price_vnd": 115000,
+          "stock": 4,
+          "status": "published",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "variants": [
+            {
+              "id": "040ad950815548f7ba7fff73cfc2fdc9",
+              "label": "QA M",
+              "stock": 4,
+              "sku": "gr-040ad950815548f7ba7fff73cfc2fdc9",
+              "finish": "",
+              "size": "QA M",
+              "pack": "QA R11 Pack",
+              "pack_details": {
+                "base_unit": "piece",
+                "name": "QA R11 Pack",
+                "quantity": 3,
+                "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+                "selling_unit": "box"
+              },
+              "price_vnd": 115000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/fixed-values",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "active": true,
+          "definition_id": "21c9648b-4c5e-42ec-8583-4627ad7d3d10",
+          "label": "QA R11 fixed Pack",
+          "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+          "reference_name": "QA R11 Pack",
+          "value": "875fe887-3914-4001-b1dd-81e80af65e7a"
+        },
+        {
+          "active": true,
+          "definition_id": "99f0568a-8191-4485-8568-04ab76afddaf",
+          "label": "QA R11 length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/dimensions",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "r11-qa-size",
+            "definition_id": "2c7b6c9a-baa3-42c8-89ba-3353f5390400",
+            "kind": "enum",
+            "label": "QA R11 size",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:r11-qa-m",
+                "label": "QA M",
+                "value": "bb63cf27-8385-4137-a514-e0b322b809a4"
+              }
+            ]
+          }
+        ],
+        "revision": 4
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/gallery",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "0ed0e0d6-9ee3-4962-865a-8c854ff86c11",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/typed-variants",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "revision": 4,
+        "variants": [
+          {
+            "active": true,
+            "canonical": "r11-qa-size=e:r11-qa-m",
+            "label": "QA M",
+            "pack": "QA R11 Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "QA R11 Pack",
+              "quantity": 3,
+              "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+              "selling_unit": "box"
+            },
+            "price_vnd": 115000,
+            "selection": {
+              "2c7b6c9a-baa3-42c8-89ba-3353f5390400": "bb63cf27-8385-4137-a514-e0b322b809a4"
+            },
+            "sku": "gr-040ad950815548f7ba7fff73cfc2fdc9",
+            "stock": 4,
+            "variant_id": "040ad950815548f7ba7fff73cfc2fdc9"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-r11-model004/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 4,
+        "rows": [
+          {
+            "canonical": "r11-qa-size=e:r11-qa-m",
+            "selection": {
+              "2c7b6c9a-baa3-42c8-89ba-3353f5390400": "bb63cf27-8385-4137-a514-e0b322b809a4"
+            },
+            "status": "existing",
+            "variant_id": "040ad950815548f7ba7fff73cfc2fdc9"
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004/typed-variants/040ad950815548f7ba7fff73cfc2fdc9",
+      "status": 200,
+      "payload": {
+        "revision": 4,
+        "price_vnd": 115000,
+        "stock": 2,
+        "active": true
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 115000,
+        "revision": 5,
+        "stock": 2,
+        "variant_id": "040ad950815548f7ba7fff73cfc2fdc9"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 11,
+          "default_variant_id": "040ad950815548f7ba7fff73cfc2fdc9",
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": "QA bảo hành 24 tháng cho cấu kiện sản phẩm.",
+          "price_vnd": 115000,
+          "stock": 2,
+          "status": "published",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "variants": [
+            {
+              "id": "040ad950815548f7ba7fff73cfc2fdc9",
+              "label": "QA M",
+              "stock": 2,
+              "sku": "gr-040ad950815548f7ba7fff73cfc2fdc9",
+              "finish": "",
+              "size": "QA M",
+              "pack": "QA R11 Pack",
+              "pack_details": {
+                "base_unit": "piece",
+                "name": "QA R11 Pack",
+                "quantity": 3,
+                "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+                "selling_unit": "box"
+              },
+              "price_vnd": 115000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/fixed-values",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "active": true,
+          "definition_id": "21c9648b-4c5e-42ec-8583-4627ad7d3d10",
+          "label": "QA R11 fixed Pack",
+          "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+          "reference_name": "QA R11 Pack",
+          "value": "875fe887-3914-4001-b1dd-81e80af65e7a"
+        },
+        {
+          "active": true,
+          "definition_id": "99f0568a-8191-4485-8568-04ab76afddaf",
+          "label": "QA R11 length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/dimensions",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "r11-qa-size",
+            "definition_id": "2c7b6c9a-baa3-42c8-89ba-3353f5390400",
+            "kind": "enum",
+            "label": "QA R11 size",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:r11-qa-m",
+                "label": "QA M",
+                "value": "bb63cf27-8385-4137-a514-e0b322b809a4"
+              }
+            ]
+          }
+        ],
+        "revision": 5
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/gallery",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "0ed0e0d6-9ee3-4962-865a-8c854ff86c11",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products/qa-r11-model004/typed-variants",
+      "status": 200,
+      "payload": null,
+      "response": {
+        "revision": 5,
+        "variants": [
+          {
+            "active": true,
+            "canonical": "r11-qa-size=e:r11-qa-m",
+            "label": "QA M",
+            "pack": "QA R11 Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "QA R11 Pack",
+              "quantity": 3,
+              "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+              "selling_unit": "box"
+            },
+            "price_vnd": 115000,
+            "selection": {
+              "2c7b6c9a-baa3-42c8-89ba-3353f5390400": "bb63cf27-8385-4137-a514-e0b322b809a4"
+            },
+            "sku": "gr-040ad950815548f7ba7fff73cfc2fdc9",
+            "stock": 2,
+            "variant_id": "040ad950815548f7ba7fff73cfc2fdc9"
+          }
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-r11-model004",
+      "status": 200,
+      "payload": "{\"id\":\"qa-r11-model004\",\"name\":\"QA Warranty R11\",\"slug\":\"qa-r11-model004\",\"description\":\"QA description R11 catalog authoring\",\"warranty_summary\":\"\",\"category\":\"Ghế băng\",\"status\":\"published\",\"price_vnd\":115000,\"stock\":2,\"revision\":11,\"preserve_variants\":true,\"default_variant_id\":\"040ad950815548f7ba7fff73cfc2fdc9\",\"image\":\"/assets/storefront/21a9cbcb40e42432.webp\",\"variants\":[]}",
+      "response": {
+        "revision": 12,
+        "default_variant_id": "040ad950815548f7ba7fff73cfc2fdc9",
+        "id": "qa-r11-model004",
+        "slug": "qa-r11-model004",
+        "name": "QA Warranty R11",
+        "category": "Ghế băng",
+        "description": "QA description R11 catalog authoring",
+        "warranty_summary": null,
+        "price_vnd": 115000,
+        "stock": 2,
+        "status": "published",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "040ad950815548f7ba7fff73cfc2fdc9",
+            "label": "QA M",
+            "stock": 2,
+            "sku": "gr-040ad950815548f7ba7fff73cfc2fdc9",
+            "finish": "",
+            "size": "QA M",
+            "pack": "QA R11 Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "QA R11 Pack",
+              "quantity": 3,
+              "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+              "selling_unit": "box"
+            },
+            "price_vnd": 115000
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/products",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "revision": 12,
+          "default_variant_id": "040ad950815548f7ba7fff73cfc2fdc9",
+          "id": "qa-r11-model004",
+          "slug": "qa-r11-model004",
+          "name": "QA Warranty R11",
+          "category": "Ghế băng",
+          "description": "QA description R11 catalog authoring",
+          "warranty_summary": null,
+          "price_vnd": 115000,
+          "stock": 2,
+          "status": "published",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "variants": [
+            {
+              "id": "040ad950815548f7ba7fff73cfc2fdc9",
+              "label": "QA M",
+              "stock": 2,
+              "sku": "gr-040ad950815548f7ba7fff73cfc2fdc9",
+              "finish": "",
+              "size": "QA M",
+              "pack": "QA R11 Pack",
+              "pack_details": {
+                "base_unit": "piece",
+                "name": "QA R11 Pack",
+                "quantity": 3,
+                "reference_id": "875fe887-3914-4001-b1dd-81e80af65e7a",
+                "selling_unit": "box"
+              },
+              "price_vnd": 115000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
