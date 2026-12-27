@@ -1,0 +1,14 @@
+# R13 independent targeted Membership Admin black-box acceptance
+
+Exact frozen release `62817142841b09a52be9623484fde964145579b5`, tree `1a89cd9472d0e8376080d67a1ae7baf972cd98d7`, actual release-owner-provisioned isolated members fixture. Canonical Membership MEM-04 §§4/5/11; MEM-03 as relevant to ordinary account route separation. Only existing synthetic fixture normal UI/API. No implementation/source/dev tests/database/cache/launcher internals. No invitation, external message, order, transaction, or business-state mutation.
+
+**16 PASS / 2 BLOCKED. No confirmed defect within exercised scope.**
+
+- Staff business list on 1440 and 390: QA Three Member Studio, three members, Vietnamese `Hoạt động`; actual document scrollWidth equals viewport. Exact business-name search, nonmatch `Không có doanh nghiệp phù hợp.`, and recovery all work on both widths.
+- Staff business detail on 1440 and 390: active `Hoạt động`, named `QA Customer · Chủ sở hữu`, `QA Other Customer · Quản trị viên`, `QA Third Customer · Thành viên`. Explicit `Hồ sơ doanh nghiệp và thành viên · chỉ đọc`. Only actual logout button; no membership edit form, invitation, unrestricted role or deactivation control. No horizontal overflow.
+- Actual normal staff API list and detail readbacks canonical business status `active`, member roles `owner`, `admin`, `member` (no translation of API enums). Current existing fixture contains exactly one active business.
+- All three existing synthetic ordinary named accounts signed in through real account UI. Each has own business account card and membership context with correct localized role. Ordinary Member sees no invitation, role-change, remove or ownership transfer action; the Owner/Admin surfaces' presentation was observed but no mutation performed. Each ordinary account separately navigated to internal staff membership UI, got separate staff login, and observed normal list/detail read requests returned 401. Membership role does not confer internal GRIP role.
+- **Inactive business status BLOCKED**: existing fixture only active; no existing inactive record. A separate synthetic create/deactivate proposal was denied by review because initial authorized scope was existing fixtures only; no action taken or retried. Do not infer inactive localization PASS.
+- **Member status BLOCKED**: detail DTO members contain only account_id, display_name, role, not status. Business status and member roles confirmed, separate member lifecycle label not claimed.
+
+Files: `members-r13.py`, `members-r13-result.json` contain actual current-run expected/actual assertions and observed read-only safe synthetic API responses. Local screenshots are supplemental; no exact Figma acceptance. This is targeted validation only, not universal Membership or whole-release acceptance.
