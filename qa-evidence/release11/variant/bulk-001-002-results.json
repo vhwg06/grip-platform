@@ -1,0 +1,246 @@
+[
+  {
+    "id": "SC-GREEN-BULK-001",
+    "status": "PASS",
+    "detail": {
+      "batch": {
+        "writes": [
+          {
+            "path": "/admin/products/r11-bulk-price/typed-variants/d894c99cf8c34286a516ee9db90861e3",
+            "http": 200,
+            "payload": {
+              "revision": 8,
+              "price_vnd": 400000,
+              "stock": 3,
+              "active": true
+            },
+            "response": {
+              "active": true,
+              "price_vnd": 400000,
+              "revision": 9,
+              "stock": 3,
+              "variant_id": "d894c99cf8c34286a516ee9db90861e3"
+            }
+          },
+          {
+            "path": "/admin/products/r11-bulk-price/typed-variants/8a3b5f3d78504121bfefc4eaa3031ca1",
+            "http": 200,
+            "payload": {
+              "revision": 9,
+              "price_vnd": 400000,
+              "stock": 3,
+              "active": true
+            },
+            "response": {
+              "active": true,
+              "price_vnd": 400000,
+              "revision": 10,
+              "stock": 3,
+              "variant_id": "8a3b5f3d78504121bfefc4eaa3031ca1"
+            }
+          },
+          {
+            "path": "/admin/products/r11-bulk-price/typed-variants/9fceb5b0c62c4b20a53aa91885da3305",
+            "http": 200,
+            "payload": {
+              "revision": 10,
+              "price_vnd": 400000,
+              "stock": 3,
+              "active": true
+            },
+            "response": {
+              "active": true,
+              "price_vnd": 400000,
+              "revision": 11,
+              "stock": 3,
+              "variant_id": "9fceb5b0c62c4b20a53aa91885da3305"
+            }
+          }
+        ],
+        "ui": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nr11-bulk-price\n\nKhông gian làm việc sản phẩm\n\nĐang bán\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nTóm tắt bảo hành\nNội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.\nNhãn trưng bày\n\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\n\nĐã xử lý từng dòng; xem kết quả.\n\nBulk Color\nRed · Blue · Green\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nKết quả từng phiên bản (3)\nĐã cập nhật (3)\n\n1. Đã cập nhật r11-bulk-price-blue\n\n2. Đã cập nhật r11-bulk-price-green\n\n3. Đã cập nhật r11-bulk-price-red\n\nBỏ qua (0)\n\nKhông có mục.\n\nThất bại (0)\n\nKhông có mục.\n\nĐịnh nghĩa kỹ thuật\n\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\n\nBulk Color Lưu thuộc tính kỹ thuật\nPhiên bản đã lưu\nBlue\n\nSKU: r11-bulk-price-blue\n\nHoạt động\n\n400.000 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nGreen\n\nSKU: r11-bulk-price-green\n\nHoạt động\n\n400.000 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nRed\n\nSKU: r11-bulk-price-red\n\nHoạt động\n\n400.000 ₫ · Mặc định\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\nĐường dẫn ảnh 1\nChú thích\nẢnh chính\n↑\n↓\nBỏ ảnh\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nBulk Color\nLưu thuộc tính\nQuản lý danh mục\nĐăng bán\n\nĐang bán\n\nLưu thay đổi\nXem trước\nVòng đời\n\nNgừng kinh doanh là trạng thái cuối cùng.\n\nNgừng kinh doanh",
+        "enabled": true,
+        "input_valid": true,
+        "headings": [
+          "r11-bulk-price",
+          "Thông tin cơ bản",
+          "Nhãn trưng bày",
+          "Nhóm và tổ hợp phiên bản",
+          "Đã cập nhật (3)",
+          "Bỏ qua (0)",
+          "Thất bại (0)",
+          "Định nghĩa kỹ thuật",
+          "Phiên bản đã lưu",
+          "Ảnh chính",
+          "Thư viện ảnh sản phẩm",
+          "Thuộc tính cố định",
+          "Đăng bán",
+          "Vòng đời"
+        ],
+        "result_lines": [
+          "Kết quả từng phiên bản (3)",
+          "Đã cập nhật (3)",
+          "1. Đã cập nhật r11-bulk-price-blue",
+          "2. Đã cập nhật r11-bulk-price-green",
+          "3. Đã cập nhật r11-bulk-price-red",
+          "Bỏ qua (0)",
+          "Thất bại (0)"
+        ]
+      },
+      "readback": [
+        {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:blue",
+          "label": "Blue",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 400000,
+          "selection": {
+            "e3ebd2dc-9e25-459f-88e1-c72ecf778131": "Blue"
+          },
+          "sku": "r11-bulk-price-blue",
+          "stock": 3,
+          "variant_id": "d894c99cf8c34286a516ee9db90861e3"
+        },
+        {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:green",
+          "label": "Green",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 400000,
+          "selection": {
+            "e3ebd2dc-9e25-459f-88e1-c72ecf778131": "Green"
+          },
+          "sku": "r11-bulk-price-green",
+          "stock": 3,
+          "variant_id": "8a3b5f3d78504121bfefc4eaa3031ca1"
+        },
+        {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:red",
+          "label": "Red",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 400000,
+          "selection": {
+            "e3ebd2dc-9e25-459f-88e1-c72ecf778131": "Red"
+          },
+          "sku": "r11-bulk-price-red",
+          "stock": 3,
+          "variant_id": "9fceb5b0c62c4b20a53aa91885da3305"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-BULK-002",
+    "status": "PASS",
+    "detail": {
+      "batch": {
+        "writes": [
+          {
+            "path": "/admin/products/r11-bulk-mixed/typed-variants/90ec10e835284df69a03546f5bb19bbf",
+            "http": 200,
+            "payload": {
+              "revision": 10,
+              "price_vnd": 0,
+              "stock": 3,
+              "active": false
+            },
+            "response": {
+              "active": false,
+              "price_vnd": 0,
+              "revision": 11,
+              "stock": 3,
+              "variant_id": "90ec10e835284df69a03546f5bb19bbf"
+            }
+          },
+          {
+            "path": "/admin/products/r11-bulk-mixed/typed-variants/e81e4491dbc344f985fae7a9de580f1e",
+            "http": 409,
+            "payload": {
+              "revision": 11,
+              "price_vnd": 0,
+              "stock": 3,
+              "active": true
+            },
+            "response": {
+              "error": "VARIANT_NOT_SALE_READY"
+            }
+          }
+        ],
+        "ui": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nr11-bulk-mixed\n\nKhông gian làm việc sản phẩm\n\nĐang bán\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nTóm tắt bảo hành\nNội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.\nNhãn trưng bày\n\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\n\nĐã xử lý từng dòng; xem kết quả.\n\nBulk Color\nRed · Blue · Green\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nKết quả từng phiên bản (2)\nĐã cập nhật (1)\n\n1. Đã cập nhật r11-bulk-mixed-blue\n\nBỏ qua (0)\n\nKhông có mục.\n\nThất bại (1)\n\n2. Thất bại r11-bulk-mixed-red VARIANT_NOT_SALE_READY\n\nĐịnh nghĩa kỹ thuật\n\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\n\nBulk Color Lưu thuộc tính kỹ thuật\nPhiên bản đã lưu\nBlue\n\nSKU: r11-bulk-mixed-blue\n\nChưa kích hoạt\n\n0 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nGreen\n\nSKU: r11-bulk-mixed-green\n\nChưa kích hoạt\n\n120.000 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nRed\n\nSKU: r11-bulk-mixed-red\n\nHoạt động\n\n120.000 ₫ · Mặc định\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\nĐường dẫn ảnh 1\nChú thích\nẢnh chính\n↑\n↓\nBỏ ảnh\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nBulk Color\nLưu thuộc tính\nQuản lý danh mục\nĐăng bán\n\nĐang bán\n\nLưu thay đổi\nXem trước\nVòng đời\n\nNgừng kinh doanh là trạng thái cuối cùng.\n\nNgừng kinh doanh",
+        "enabled": true,
+        "input_valid": true,
+        "headings": [
+          "r11-bulk-mixed",
+          "Thông tin cơ bản",
+          "Nhãn trưng bày",
+          "Nhóm và tổ hợp phiên bản",
+          "Đã cập nhật (1)",
+          "Bỏ qua (0)",
+          "Thất bại (1)",
+          "Định nghĩa kỹ thuật",
+          "Phiên bản đã lưu",
+          "Ảnh chính",
+          "Thư viện ảnh sản phẩm",
+          "Thuộc tính cố định",
+          "Đăng bán",
+          "Vòng đời"
+        ],
+        "result_lines": [
+          "Kết quả từng phiên bản (2)",
+          "Đã cập nhật (1)",
+          "1. Đã cập nhật r11-bulk-mixed-blue",
+          "Bỏ qua (0)",
+          "Thất bại (1)",
+          "2. Thất bại r11-bulk-mixed-red VARIANT_NOT_SALE_READY"
+        ]
+      },
+      "readback": {
+        "90ec10e835284df69a03546f5bb19bbf": {
+          "active": false,
+          "canonical": "vqa-bulk-color=t:blue",
+          "label": "Blue",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "e3ebd2dc-9e25-459f-88e1-c72ecf778131": "Blue"
+          },
+          "sku": "r11-bulk-mixed-blue",
+          "stock": 3,
+          "variant_id": "90ec10e835284df69a03546f5bb19bbf"
+        },
+        "a01c65618cf149f09b1dd94c7396e5cb": {
+          "active": false,
+          "canonical": "vqa-bulk-color=t:green",
+          "label": "Green",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "e3ebd2dc-9e25-459f-88e1-c72ecf778131": "Green"
+          },
+          "sku": "r11-bulk-mixed-green",
+          "stock": 3,
+          "variant_id": "a01c65618cf149f09b1dd94c7396e5cb"
+        },
+        "e81e4491dbc344f985fae7a9de580f1e": {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:red",
+          "label": "Red",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "e3ebd2dc-9e25-459f-88e1-c72ecf778131": "Red"
+          },
+          "sku": "r11-bulk-mixed-red",
+          "stock": 3,
+          "variant_id": "e81e4491dbc344f985fae7a9de580f1e"
+        }
+      }
+    }
+  }
+]
