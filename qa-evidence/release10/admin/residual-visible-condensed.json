@@ -1,0 +1,1684 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "admin": {
+    "route": "admin/products/qa-r10-residual-model004",
+    "controls": [
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Đến nội dung chính",
+        "href": "#grip-main"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "GRIP, quản trị sản phẩm",
+        "href": "#/admin/products"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Sản phẩm",
+        "href": "#/admin/products"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Khuyến mãi",
+        "href": "#/admin/promotions"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Business Solutions",
+        "href": "#/admin/business"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "label": "Đăng xuất",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Sản phẩm",
+        "href": "#/admin/products"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Danh mục & thuộc tính",
+        "href": "#/admin/references"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Khuyến mãi",
+        "href": "#/admin/promotions"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Đơn hàng",
+        "href": "#/admin/orders"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Checkout",
+        "href": "#/admin/checkout"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Hậu mãi",
+        "href": "#/admin/aftersales"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Business Solutions",
+        "href": "#/admin/business"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Khách hàng",
+        "href": "#/admin/customers"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Doanh nghiệp",
+        "href": "#/admin/membership"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Đánh giá",
+        "href": "#/admin/reviews"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Nội dung",
+        "href": "#/admin/content"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Quyền truy cập",
+        "href": "#/admin/access"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "← Sản phẩm",
+        "href": "#/admin/products"
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "label": "Tên sản phẩm",
+        "href": null
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "label": "Danh mục\nChọn danh mục\nGhế băng",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "label": "Đường dẫn",
+        "href": null
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "label": "Mô tả",
+        "href": null
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "label": "Nhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu nhãn",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Thêm giá trị",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Bỏ nhóm",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Thêm nhóm",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Xem trước tổ hợp",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "label": "QA fixed Pack",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "label": "QA residual length",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "label": "QA residual size",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu thuộc tính kỹ thuật",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "label": "Chọn phiên bản",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Chỉnh sửa phiên bản",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Thuộc tính kỹ thuật & ảnh",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "label": "Đường dẫn ảnh nội bộ",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "label": "Đường dẫn ảnh 1",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "label": "Chú thích",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Ảnh chính",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "↑",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "↓",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Bỏ ảnh",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Thêm ảnh",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu thư viện ảnh",
+        "href": null
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "label": "Định nghĩa thuộc tính\nChọn thuộc tính\nQA fixed Pack\nQA residual length\nQA residual size",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu thuộc tính",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Quản lý danh mục",
+        "href": "#/admin/references"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "label": "Lưu thay đổi",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Xem trước",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Ngừng kinh doanh",
+        "href": null
+      }
+    ],
+    "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nQA Warranty Boundary Model\n\nKhông gian làm việc sản phẩm\n\nĐang bán\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nNhãn trưng bày\n\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\nQA residual size\nQA M\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nĐịnh nghĩa kỹ thuật\n\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\n\nQA fixed Pack\nQA residual length\nQA residual size Lưu thuộc tính kỹ thuật\nPhiên bản đã lưu\nQA M\n\nSKU: gr-21c5b1aa13f34578972192b193a9250e\n\nHoạt động\n\nQuy cách bán: QA residual Pack\n\n115.000 ₫ · Mặc định\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\nĐường dẫn ảnh 1\nChú thích\nẢnh chính\n↑\n↓\nBỏ ảnh\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nQA fixed Pack: QA residual Pack\n\nQA residual length: 200 mm\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nQA fixed Pack\nQA residual length\nQA residual size\nLưu thuộc tính\nQuản lý danh mục\nĐăng bán\n\nĐang bán\n\nLưu thay đổi\nXem trước\nVòng đời\n\nNgừng kinh doanh là trạng thái cuối cùng.\n\nNgừng kinh doanh",
+    "observed": [
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/merchandising",
+        "status": 200,
+        "response": {
+          "revision": 9,
+          "status": null
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/fixed-values",
+        "status": 200,
+        "response": [
+          {
+            "active": true,
+            "definition_id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+            "label": "QA fixed Pack",
+            "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+            "reference_name": "QA residual Pack",
+            "value": "e96b0999-b574-4998-9c05-549f3235cd50"
+          },
+          {
+            "active": true,
+            "definition_id": "dbe3a526-272a-4314-b412-d5595547bdee",
+            "label": "QA residual length",
+            "reference_id": null,
+            "reference_name": null,
+            "value": {
+              "mm": 200
+            }
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/dimensions",
+        "status": 200,
+        "response": {
+          "dimensions": [
+            {
+              "active": true,
+              "code": "r10-residual-size",
+              "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+              "kind": "enum",
+              "label": "QA residual size",
+              "role": "size",
+              "values": [
+                {
+                  "active": true,
+                  "key": "e:r10-residual-m",
+                  "label": "QA M",
+                  "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+                }
+              ]
+            }
+          ],
+          "revision": 4
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/gallery",
+        "status": 200,
+        "response": {
+          "media": [
+            {
+              "alt": "QA photo",
+              "id": "883f4e3c-2719-483d-b145-85de84305274",
+              "path": "/assets/storefront/21a9cbcb40e42432.webp",
+              "primary_image": true
+            }
+          ],
+          "revision": 1
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/gallery",
+        "status": 200,
+        "response": {
+          "media": [
+            {
+              "alt": "QA photo",
+              "id": "883f4e3c-2719-483d-b145-85de84305274",
+              "path": "/assets/storefront/21a9cbcb40e42432.webp",
+              "primary_image": true
+            }
+          ],
+          "revision": 1
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/typed-variants",
+        "status": 200,
+        "response": {
+          "revision": 4,
+          "variants": [
+            {
+              "active": true,
+              "canonical": "r10-residual-size=e:r10-residual-m",
+              "label": "QA M",
+              "pack": "QA residual Pack",
+              "pack_details": {
+                "base_unit": "piece",
+                "name": "QA residual Pack",
+                "quantity": 3,
+                "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+                "selling_unit": "box"
+              },
+              "price_vnd": 115000,
+              "selection": {
+                "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+              },
+              "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+              "stock": 4,
+              "variant_id": "21c5b1aa13f34578972192b193a9250e"
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/readiness",
+        "status": 200,
+        "response": {
+          "ready": true,
+          "passed_count": 8,
+          "total_count": 8,
+          "blockers": [],
+          "warnings": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/readiness",
+        "status": 200,
+        "response": {
+          "ready": true,
+          "passed_count": 8,
+          "total_count": 8,
+          "blockers": [],
+          "warnings": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/fixed-values",
+        "status": 200,
+        "response": [
+          {
+            "active": true,
+            "definition_id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+            "label": "QA fixed Pack",
+            "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+            "reference_name": "QA residual Pack",
+            "value": "e96b0999-b574-4998-9c05-549f3235cd50"
+          },
+          {
+            "active": true,
+            "definition_id": "dbe3a526-272a-4314-b412-d5595547bdee",
+            "label": "QA residual length",
+            "reference_id": null,
+            "reference_name": null,
+            "value": {
+              "mm": 200
+            }
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/gallery",
+        "status": 200,
+        "response": {
+          "media": [
+            {
+              "alt": "QA photo",
+              "id": "883f4e3c-2719-483d-b145-85de84305274",
+              "path": "/assets/storefront/21a9cbcb40e42432.webp",
+              "primary_image": true
+            }
+          ],
+          "revision": 1
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/dimensions",
+        "status": 200,
+        "response": {
+          "dimensions": [
+            {
+              "active": true,
+              "code": "r10-residual-size",
+              "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+              "kind": "enum",
+              "label": "QA residual size",
+              "role": "size",
+              "values": [
+                {
+                  "active": true,
+                  "key": "e:r10-residual-m",
+                  "label": "QA M",
+                  "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+                }
+              ]
+            }
+          ],
+          "revision": 4
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/merchandising",
+        "status": 200,
+        "response": {
+          "revision": 9,
+          "status": null
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/gallery",
+        "status": 200,
+        "response": {
+          "media": [
+            {
+              "alt": "QA photo",
+              "id": "883f4e3c-2719-483d-b145-85de84305274",
+              "path": "/assets/storefront/21a9cbcb40e42432.webp",
+              "primary_image": true
+            }
+          ],
+          "revision": 1
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/readiness",
+        "status": 200,
+        "response": {
+          "ready": true,
+          "passed_count": 8,
+          "total_count": 8,
+          "blockers": [],
+          "warnings": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/typed-variants",
+        "status": 200,
+        "response": {
+          "revision": 4,
+          "variants": [
+            {
+              "active": true,
+              "canonical": "r10-residual-size=e:r10-residual-m",
+              "label": "QA M",
+              "pack": "QA residual Pack",
+              "pack_details": {
+                "base_unit": "piece",
+                "name": "QA residual Pack",
+                "quantity": 3,
+                "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+                "selling_unit": "box"
+              },
+              "price_vnd": 115000,
+              "selection": {
+                "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+              },
+              "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+              "stock": 4,
+              "variant_id": "21c5b1aa13f34578972192b193a9250e"
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/admin/products/qa-r10-residual-model004/technical-definitions",
+        "status": 200,
+        "response": {
+          "definitions": [],
+          "revision": 4
+        }
+      }
+    ],
+    "expanded_controls": [
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Đến nội dung chính",
+        "href": "#grip-main"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "GRIP, quản trị sản phẩm",
+        "href": "#/admin/products"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Sản phẩm",
+        "href": "#/admin/products"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Khuyến mãi",
+        "href": "#/admin/promotions"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Business Solutions",
+        "href": "#/admin/business"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "label": "Đăng xuất",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Sản phẩm",
+        "href": "#/admin/products"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Danh mục & thuộc tính",
+        "href": "#/admin/references"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Khuyến mãi",
+        "href": "#/admin/promotions"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Đơn hàng",
+        "href": "#/admin/orders"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Checkout",
+        "href": "#/admin/checkout"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Hậu mãi",
+        "href": "#/admin/aftersales"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Business Solutions",
+        "href": "#/admin/business"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Khách hàng",
+        "href": "#/admin/customers"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Doanh nghiệp",
+        "href": "#/admin/membership"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Đánh giá",
+        "href": "#/admin/reviews"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Nội dung",
+        "href": "#/admin/content"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Quyền truy cập",
+        "href": "#/admin/access"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "← Sản phẩm",
+        "href": "#/admin/products"
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "label": "Tên sản phẩm",
+        "href": null
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "label": "Danh mục\nChọn danh mục\nGhế băng",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "label": "Đường dẫn",
+        "href": null
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "label": "Mô tả",
+        "href": null
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "label": "Nhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu nhãn",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Thêm giá trị",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Bỏ nhóm",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Thêm nhóm",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Xem trước tổ hợp",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "label": "QA fixed Pack",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "label": "QA residual length",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "label": "QA residual size",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu thuộc tính kỹ thuật",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "label": "Chọn phiên bản",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Chỉnh sửa phiên bản",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Thu gọn",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu thuộc tính kỹ thuật",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "label": "QA photo",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu thư viện ảnh",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "label": "Đường dẫn ảnh nội bộ",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "label": "Đường dẫn ảnh 1",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "label": "Chú thích",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Ảnh chính",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "↑",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "↓",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Bỏ ảnh",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Thêm ảnh",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu thư viện ảnh",
+        "href": null
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "label": "Định nghĩa thuộc tính\nChọn thuộc tính\nQA fixed Pack\nQA residual length\nQA residual size",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu thuộc tính",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Quản lý danh mục",
+        "href": "#/admin/references"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "label": "Lưu thay đổi",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Xem trước",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Ngừng kinh doanh",
+        "href": null
+      }
+    ],
+    "expanded_text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nQA Warranty Boundary Model\n\nKhông gian làm việc sản phẩm\n\nĐang bán\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nNhãn trưng bày\n\nKhông phải khuyến mãi hay giá giảm. Hiển thị nhãn đã chọn trên thẻ sản phẩm.\n\nNhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy\nLưu nhãn\nNhóm và tổ hợp phiên bản\nQA residual size\nQA M\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nĐịnh nghĩa kỹ thuật\n\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\n\nQA fixed Pack\nQA residual length\nQA residual size Lưu thuộc tính kỹ thuật\nPhiên bản đã lưu\nQA M\n\nSKU: gr-21c5b1aa13f34578972192b193a9250e\n\nHoạt động\n\nQuy cách bán: QA residual Pack\n\n115.000 ₫ · Mặc định\n\nChọn phiên bảnChỉnh sửa phiên bản\nThu gọn\nThuộc tính kỹ thuật phiên bản\n\nChưa có định nghĩa kỹ thuật.\n\nLưu thuộc tính kỹ thuật\nẢnh phiên bản\n\nChọn ảnh từ thư viện sản phẩm. Nếu không có ảnh riêng, giao diện dùng ảnh sản phẩm.\n\nQA photo\nLưu thư viện ảnh\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\nĐường dẫn ảnh 1\nChú thích\nẢnh chính\n↑\n↓\nBỏ ảnh\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nQA fixed Pack: QA residual Pack\n\nQA residual length: 200 mm\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nQA fixed Pack\nQA residual length\nQA residual size\nLưu thuộc tính\nQuản lý danh mục\nĐăng bán\n\nĐang bán\n\nLưu thay đổi\nXem trước\nVòng đời\n\nNgừng kinh doanh là trạng thái cuối cùng.\n\nNgừng kinh doanh"
+  },
+  "public": {
+    "route": "products/qa-r10-residual-model004",
+    "controls": [
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Đến nội dung chính",
+        "href": "#grip-main"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "GRIP, trang chủ",
+        "href": "#/catalog"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Khám phá",
+        "href": "#/catalog"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Bộ sưu tập",
+        "href": "#/collections"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Về GRIP",
+        "href": "#/content"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Tìm kiếm",
+        "href": "#/search"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Tài khoản",
+        "href": "#/account"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Đã lưu",
+        "href": "#/account/saved"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Giỏ hàng",
+        "href": "#/cart"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Khám phá",
+        "href": "#/catalog"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Ghế băng",
+        "href": "#/catalog?category=bench"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "label": "Xem ảnh: QA photo",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "radio",
+        "label": "QA M",
+        "href": null
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "label": "Khu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "label": "Giảm số lượng",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "label": "Số lượng",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "label": "Tăng số lượng",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Thêm vào giỏ",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Lưu sản phẩm",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Hỗ trợ sau mua và đổi trả",
+        "href": "#/aftersales"
+      },
+      {
+        "tag": "A",
+        "type": "",
+        "label": "Xem tất cả đánh giá",
+        "href": "#/engagement/reviews?product=qa-r10-residual-model004"
+      }
+    ],
+    "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / QA Warranty Boundary Model\nQA Warranty Boundary Model\n\nQA catalog description before stock change\n\n115.000₫\n\nQA residual size\nQA M\nLựa chọn hiện tại\n\nQA M\n\nMã sản phẩm: gr-21c5b1aa13f34578972192b193a9250e\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × QA residual Pack (3 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nQA catalog description before stock change\n\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá",
+    "observed": [
+      {
+        "method": "GET",
+        "path": "/catalog/products/qa-r10-residual-model004",
+        "status": 200,
+        "response": {
+          "fixed_values": [
+            {
+              "definition_id": "dbe3a526-272a-4314-b412-d5595547bdee",
+              "label": "QA residual length",
+              "reference_name": null,
+              "value": {
+                "mm": 200
+              }
+            },
+            {
+              "definition_id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+              "label": "QA fixed Pack",
+              "reference_name": "QA residual Pack",
+              "value": "e96b0999-b574-4998-9c05-549f3235cd50"
+            }
+          ],
+          "typed_dimensions": [
+            {
+              "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+              "code": "r10-residual-size",
+              "label": "QA residual size",
+              "role": "size",
+              "active": true,
+              "kind": "enum",
+              "values": [
+                {
+                  "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9",
+                  "label": "QA M",
+                  "key": "e:r10-residual-m",
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "model": {
+            "id": "qa-r10-residual-model004",
+            "slug": "qa-r10-residual-model004",
+            "name": "QA Warranty Boundary Model",
+            "description": "QA catalog description before stock change",
+            "category": "Ghế băng",
+            "default_variant_id": "21c5b1aa13f34578972192b193a9250e",
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "price_vnd": 115000,
+            "variant_count": 1,
+            "merchandising": null
+          },
+          "variants": [
+            {
+              "id": "21c5b1aa13f34578972192b193a9250e",
+              "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+              "label": "QA M",
+              "price_vnd": 115000,
+              "finish": "",
+              "size": "QA M",
+              "pack": "QA residual Pack",
+              "pack_details": {
+                "base_unit": "piece",
+                "name": "QA residual Pack",
+                "quantity": 3,
+                "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+                "selling_unit": "box"
+              },
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "typed_selection": {
+                "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+              },
+              "technical": []
+            }
+          ],
+          "dimensions": [],
+          "gallery": [
+            {
+              "id": "883f4e3c-2719-483d-b145-85de84305274",
+              "path": "/assets/storefront/21a9cbcb40e42432.webp",
+              "alt": "QA photo",
+              "primary_image": true
+            }
+          ],
+          "information": [],
+          "related": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/engagement/products/qa-r10-residual-model004/reviews",
+        "status": 200,
+        "response": {
+          "average": null,
+          "count": 0,
+          "next_offset": null,
+          "reviews": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/catalog/products/qa-r10-residual-model004/recommendations",
+        "status": 200,
+        "response": "QA omitted unrelated recommendations"
+      }
+    ],
+    "expanded_text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Đơn hàng của tôi\nYêu cầu sau mua\n\nTra cứu yêu cầu liên quan đến đơn đã mua.\n\nChưa có yêu cầu\n\nMở một đơn hàng để xem hỗ trợ và điều kiện trả sản phẩm.\n\nXem đơn hàng"
+  },
+  "state_keys": {
+    "admin_aggregate": [
+      "category",
+      "default_variant_id",
+      "description",
+      "id",
+      "image",
+      "name",
+      "price_vnd",
+      "revision",
+      "slug",
+      "status",
+      "stock",
+      "variants"
+    ],
+    "admin_typed_variant": [
+      "active",
+      "canonical",
+      "label",
+      "pack",
+      "pack_details",
+      "price_vnd",
+      "selection",
+      "sku",
+      "stock",
+      "variant_id"
+    ],
+    "public_top": [
+      "dimensions",
+      "fixed_values",
+      "gallery",
+      "information",
+      "model",
+      "related",
+      "typed_dimensions",
+      "variants"
+    ],
+    "public_model": [
+      "category",
+      "default_variant_id",
+      "description",
+      "id",
+      "image",
+      "merchandising",
+      "name",
+      "price_vnd",
+      "slug",
+      "variant_count"
+    ],
+    "public_variant": [
+      "finish",
+      "id",
+      "image",
+      "label",
+      "pack",
+      "pack_details",
+      "price_vnd",
+      "size",
+      "sku",
+      "technical",
+      "typed_selection"
+    ]
+  },
+  "before": {
+    "aggregate": {
+      "revision": 9,
+      "default_variant_id": "21c5b1aa13f34578972192b193a9250e",
+      "id": "qa-r10-residual-model004",
+      "slug": "qa-r10-residual-model004",
+      "name": "QA Warranty Boundary Model",
+      "category": "Ghế băng",
+      "description": "QA catalog description before stock change",
+      "price_vnd": 115000,
+      "stock": 4,
+      "status": "published",
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "variants": [
+        {
+          "id": "21c5b1aa13f34578972192b193a9250e",
+          "label": "QA M",
+          "stock": 4,
+          "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+          "finish": "",
+          "size": "QA M",
+          "pack": "QA residual Pack",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "QA residual Pack",
+            "quantity": 3,
+            "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+            "selling_unit": "box"
+          },
+          "price_vnd": 115000
+        }
+      ]
+    },
+    "fixed_values": [
+      {
+        "active": true,
+        "definition_id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+        "label": "QA fixed Pack",
+        "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+        "reference_name": "QA residual Pack",
+        "value": "e96b0999-b574-4998-9c05-549f3235cd50"
+      },
+      {
+        "active": true,
+        "definition_id": "dbe3a526-272a-4314-b412-d5595547bdee",
+        "label": "QA residual length",
+        "reference_id": null,
+        "reference_name": null,
+        "value": {
+          "mm": 200
+        }
+      }
+    ],
+    "dimensions": {
+      "dimensions": [
+        {
+          "active": true,
+          "code": "r10-residual-size",
+          "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+          "kind": "enum",
+          "label": "QA residual size",
+          "role": "size",
+          "values": [
+            {
+              "active": true,
+              "key": "e:r10-residual-m",
+              "label": "QA M",
+              "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+            }
+          ]
+        }
+      ],
+      "revision": 4
+    },
+    "gallery": {
+      "media": [
+        {
+          "alt": "QA photo",
+          "id": "883f4e3c-2719-483d-b145-85de84305274",
+          "path": "/assets/storefront/21a9cbcb40e42432.webp",
+          "primary_image": true
+        }
+      ],
+      "revision": 1
+    },
+    "variants": {
+      "revision": 4,
+      "variants": [
+        {
+          "active": true,
+          "canonical": "r10-residual-size=e:r10-residual-m",
+          "label": "QA M",
+          "pack": "QA residual Pack",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "QA residual Pack",
+            "quantity": 3,
+            "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+            "selling_unit": "box"
+          },
+          "price_vnd": 115000,
+          "selection": {
+            "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+          },
+          "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+          "stock": 4,
+          "variant_id": "21c5b1aa13f34578972192b193a9250e"
+        }
+      ]
+    },
+    "public": {
+      "fixed_values": [
+        {
+          "definition_id": "dbe3a526-272a-4314-b412-d5595547bdee",
+          "label": "QA residual length",
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        },
+        {
+          "definition_id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+          "label": "QA fixed Pack",
+          "reference_name": "QA residual Pack",
+          "value": "e96b0999-b574-4998-9c05-549f3235cd50"
+        }
+      ],
+      "typed_dimensions": [
+        {
+          "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+          "code": "r10-residual-size",
+          "label": "QA residual size",
+          "role": "size",
+          "active": true,
+          "kind": "enum",
+          "values": [
+            {
+              "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9",
+              "label": "QA M",
+              "key": "e:r10-residual-m",
+              "active": true
+            }
+          ]
+        }
+      ],
+      "model": {
+        "id": "qa-r10-residual-model004",
+        "slug": "qa-r10-residual-model004",
+        "name": "QA Warranty Boundary Model",
+        "description": "QA catalog description before stock change",
+        "category": "Ghế băng",
+        "default_variant_id": "21c5b1aa13f34578972192b193a9250e",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "price_vnd": 115000,
+        "variant_count": 1,
+        "merchandising": null
+      },
+      "variants": [
+        {
+          "id": "21c5b1aa13f34578972192b193a9250e",
+          "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+          "label": "QA M",
+          "price_vnd": 115000,
+          "finish": "",
+          "size": "QA M",
+          "pack": "QA residual Pack",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "QA residual Pack",
+            "quantity": 3,
+            "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+            "selling_unit": "box"
+          },
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "typed_selection": {
+            "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+          },
+          "technical": []
+        }
+      ],
+      "dimensions": [],
+      "gallery": [
+        {
+          "id": "883f4e3c-2719-483d-b145-85de84305274",
+          "path": "/assets/storefront/21a9cbcb40e42432.webp",
+          "alt": "QA photo",
+          "primary_image": true
+        }
+      ],
+      "information": [],
+      "related": []
+    }
+  },
+  "after": {
+    "aggregate": {
+      "revision": 10,
+      "default_variant_id": "21c5b1aa13f34578972192b193a9250e",
+      "id": "qa-r10-residual-model004",
+      "slug": "qa-r10-residual-model004",
+      "name": "QA Warranty Boundary Model",
+      "category": "Ghế băng",
+      "description": "QA catalog description before stock change",
+      "price_vnd": 115000,
+      "stock": 2,
+      "status": "published",
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "variants": [
+        {
+          "id": "21c5b1aa13f34578972192b193a9250e",
+          "label": "QA M",
+          "stock": 2,
+          "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+          "finish": "",
+          "size": "QA M",
+          "pack": "QA residual Pack",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "QA residual Pack",
+            "quantity": 3,
+            "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+            "selling_unit": "box"
+          },
+          "price_vnd": 115000
+        }
+      ]
+    },
+    "fixed_values": [
+      {
+        "active": true,
+        "definition_id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+        "label": "QA fixed Pack",
+        "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+        "reference_name": "QA residual Pack",
+        "value": "e96b0999-b574-4998-9c05-549f3235cd50"
+      },
+      {
+        "active": true,
+        "definition_id": "dbe3a526-272a-4314-b412-d5595547bdee",
+        "label": "QA residual length",
+        "reference_id": null,
+        "reference_name": null,
+        "value": {
+          "mm": 200
+        }
+      }
+    ],
+    "dimensions": {
+      "dimensions": [
+        {
+          "active": true,
+          "code": "r10-residual-size",
+          "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+          "kind": "enum",
+          "label": "QA residual size",
+          "role": "size",
+          "values": [
+            {
+              "active": true,
+              "key": "e:r10-residual-m",
+              "label": "QA M",
+              "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+            }
+          ]
+        }
+      ],
+      "revision": 5
+    },
+    "gallery": {
+      "media": [
+        {
+          "alt": "QA photo",
+          "id": "883f4e3c-2719-483d-b145-85de84305274",
+          "path": "/assets/storefront/21a9cbcb40e42432.webp",
+          "primary_image": true
+        }
+      ],
+      "revision": 1
+    },
+    "variants": {
+      "revision": 5,
+      "variants": [
+        {
+          "active": true,
+          "canonical": "r10-residual-size=e:r10-residual-m",
+          "label": "QA M",
+          "pack": "QA residual Pack",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "QA residual Pack",
+            "quantity": 3,
+            "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+            "selling_unit": "box"
+          },
+          "price_vnd": 115000,
+          "selection": {
+            "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+          },
+          "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+          "stock": 2,
+          "variant_id": "21c5b1aa13f34578972192b193a9250e"
+        }
+      ]
+    },
+    "public": {
+      "fixed_values": [
+        {
+          "definition_id": "dbe3a526-272a-4314-b412-d5595547bdee",
+          "label": "QA residual length",
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        },
+        {
+          "definition_id": "246c979d-d16a-4a6f-a7b3-fa14b10f28e2",
+          "label": "QA fixed Pack",
+          "reference_name": "QA residual Pack",
+          "value": "e96b0999-b574-4998-9c05-549f3235cd50"
+        }
+      ],
+      "typed_dimensions": [
+        {
+          "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+          "code": "r10-residual-size",
+          "label": "QA residual size",
+          "role": "size",
+          "active": true,
+          "kind": "enum",
+          "values": [
+            {
+              "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9",
+              "label": "QA M",
+              "key": "e:r10-residual-m",
+              "active": true
+            }
+          ]
+        }
+      ],
+      "model": {
+        "id": "qa-r10-residual-model004",
+        "slug": "qa-r10-residual-model004",
+        "name": "QA Warranty Boundary Model",
+        "description": "QA catalog description before stock change",
+        "category": "Ghế băng",
+        "default_variant_id": "21c5b1aa13f34578972192b193a9250e",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "price_vnd": 115000,
+        "variant_count": 1,
+        "merchandising": null
+      },
+      "variants": [
+        {
+          "id": "21c5b1aa13f34578972192b193a9250e",
+          "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+          "label": "QA M",
+          "price_vnd": 115000,
+          "finish": "",
+          "size": "QA M",
+          "pack": "QA residual Pack",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "QA residual Pack",
+            "quantity": 3,
+            "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+            "selling_unit": "box"
+          },
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "typed_selection": {
+            "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+          },
+          "technical": []
+        }
+      ],
+      "dimensions": [],
+      "gallery": [
+        {
+          "id": "883f4e3c-2719-483d-b145-85de84305274",
+          "path": "/assets/storefront/21a9cbcb40e42432.webp",
+          "alt": "QA photo",
+          "primary_image": true
+        }
+      ],
+      "information": [],
+      "related": []
+    }
+  },
+  "warranty_related_admin_controls": [],
+  "observe_content_separation": true,
+  "public_list_product": [
+    {
+      "id": "qa-r10-residual-model004",
+      "slug": "qa-r10-residual-model004",
+      "name": "QA Warranty Boundary Model",
+      "description": "QA catalog description before stock change",
+      "category": "Ghế băng",
+      "default_variant_id": "21c5b1aa13f34578972192b193a9250e",
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "price_vnd": 115000,
+      "variant_count": 1,
+      "merchandising": null
+    }
+  ],
+  "public_resolution": {
+    "variant": {
+      "id": "21c5b1aa13f34578972192b193a9250e",
+      "sku": "gr-21c5b1aa13f34578972192b193a9250e",
+      "label": "QA M",
+      "price_vnd": 115000,
+      "finish": "",
+      "size": "QA M",
+      "pack": "QA residual Pack",
+      "pack_details": {
+        "base_unit": "piece",
+        "name": "QA residual Pack",
+        "quantity": 3,
+        "reference_id": "e96b0999-b574-4998-9c05-549f3235cd50",
+        "selling_unit": "box"
+      },
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "typed_selection": {
+        "bfa802c1-62e5-4967-9f7f-3920e9cf84e4": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9"
+      },
+      "technical": []
+    },
+    "compatible": [],
+    "typed_compatible": [
+      {
+        "definition_id": "bfa802c1-62e5-4967-9f7f-3920e9cf84e4",
+        "code": "r10-residual-size",
+        "label": "QA residual size",
+        "role": "size",
+        "active": true,
+        "kind": "enum",
+        "values": [
+          {
+            "value": "a017bdbf-1b32-44ae-aaa3-4061dbc256e9",
+            "label": "QA M",
+            "key": "e:r10-residual-m",
+            "active": true
+          }
+        ]
+      }
+    ]
+  },
+  "public_operational_field_paths": {
+    "list_product": [],
+    "detail": [],
+    "resolve": []
+  }
+}
