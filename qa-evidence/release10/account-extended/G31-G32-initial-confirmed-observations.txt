@@ -1,0 +1,46 @@
+CASE [390, 'ACC-PUB-001 wrong credential stays signed out', 'PASS', '']
+CASE [390, 'G32 valid login own account', 'PASS', '']
+CASE [390, 'ACC-SEC-002 no credential rendered', 'PASS', '']
+CASE [390, 'ACC-PUB-002 sign out current session invalid', 'PASS', '']
+CASE [390, 'ACC-SEC-001 changed credential fresh works', 'PASS', '']
+CASE [390, 'ACC-ADM-CUS-005 authorized disable persisted', 'PASS', '']
+CASE [1440, 'G31 initial no saved entries', 'PASS', '']
+CASE [1440, 'ACC-CHK-005 no saved address fresh checkout usable', 'PASS', '']
+CASE [1440, 'G31 checkout no saved address actual placement', 'PASS', '']
+CASE [1440, 'G31 checkout did not implicitly save address', 'PASS', '']
+CASE [1440, 'ACC-CHK-002 A default prefill', 'PASS', '']
+
+Tóm tắt đơn hàng
+1 sản phẩm
+Ghế băng Mộc× 1
+3.190.000 ₫
+Tạm tính
+3.190.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+3.190.000 ₫
+Thông tin người mua
+Họ tên
+Email (không bắt buộc)
+Số điện thoại
+Giao/nhận hàng
+Chọn địa chỉ đã lưu
+Nhập mới
+QA Address A (Mặc định) · 101 QA Default A
+QA Address B · 202 QA Selected B
+
+Thay địa chỉ và người nhận trong đơn này bằng thông tin đã lưu?
+
+Dùng địa chỉ này · Giữ thông tin hiện tại
+Đã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.
+Khu vực nhận hàng
+Chọn khu vực
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Người nhận (nếu khác người mua)
+Địa chỉ giao hàng
+Ghi chú (không bắt buộc)
+Tiếp tục thanh toán
+CONTROLS [['INPUT', 'text', '', 'Họ tên'], ['INPUT', 'email', '', 'Email (không bắt buộc)'], ['INPUT', 'tel', '', 'Số điện thoại'], ['SELECT', 'select-one', 'Nhập mới\nQA Address A (Mặc định) · 101 QA Default ', 'Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · 101 Q'], ['BUTTON', 'button', 'Dùng địa chỉ này', None], ['BUTTON', 'button', 'Giữ thông tin hiện tại', None], ['SELECT', 'select-one', 'Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khá', 'Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh t'], ['INPUT', 'text', '', 'Người nhận (nếu khác người mua)'], ['INPUT', 'text', '', 'Địa chỉ giao hàng'], ['TEXTAREA', 'textarea', '', 'Ghi chú (không bắt buộc)'], ['BUTTON', 'submit', 'Tiếp tục thanh toán', None]]
