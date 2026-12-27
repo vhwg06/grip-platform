@@ -1,0 +1,324 @@
+{
+  "account": {
+    "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nTài khoản của tôi\n\nThông tin và hoạt động của bạn tại GRIP.\n\nXin chào, QA Customer\nĐơn hàng gần đây\nGR-EE3CBF8FEF4D\n27/12/2026 · 6.460.000₫ · pending\nXem chi tiết\nXem đơn hàng của tôi\nĐã lưu\n0 lựa chọn trong danh sách\nMở danh sách\nThông tin giao hàng\n\nChưa có địa chỉ hiển thị.\n\nQuản lý địa chỉ\nThông tin cá nhân\n\nQA Customer\n\n[synthetic-address]\nQuản lý\nDoanh nghiệp\nChưa có doanh nghiệp đang hoạt động.\nQuản lý doanh nghiệp\nYêu cầu tư vấn và báo giá",
+    "links": [
+      [
+        "Đến nội dung chính",
+        "#grip-main"
+      ],
+      [
+        "GRIP",
+        "#/catalog"
+      ],
+      [
+        "Khám phá",
+        "#/catalog"
+      ],
+      [
+        "Bộ sưu tập",
+        "#/collections"
+      ],
+      [
+        "Về GRIP",
+        "#/content"
+      ],
+      [
+        "Tìm kiếm",
+        "#/search"
+      ],
+      [
+        "",
+        "#/account"
+      ],
+      [
+        "",
+        "#/account/saved"
+      ],
+      [
+        "",
+        "#/cart"
+      ],
+      [
+        "Tổng quan",
+        "#/account"
+      ],
+      [
+        "Đơn hàng",
+        "#/orders"
+      ],
+      [
+        "Thông tin giao hàng",
+        "#/account/delivery"
+      ],
+      [
+        "Đã lưu",
+        "#/account/saved"
+      ],
+      [
+        "Thông tin cá nhân",
+        "#/account/personal"
+      ],
+      [
+        "Đăng nhập & bảo mật",
+        "#/account/security"
+      ],
+      [
+        "Doanh nghiệp",
+        "#/account/membership"
+      ],
+      [
+        "Xem chi tiết",
+        "#/orders/ee3cbf8f-ef4d-4069-98ab-0e3f32a09bfe"
+      ],
+      [
+        "Xem đơn hàng của tôi",
+        "#/orders"
+      ],
+      [
+        "Mở danh sách",
+        "#/account/saved"
+      ],
+      [
+        "Quản lý địa chỉ",
+        "#/account/delivery"
+      ],
+      [
+        "Quản lý",
+        "#/account/personal"
+      ],
+      [
+        "Quản lý doanh nghiệp",
+        "#/account/membership"
+      ],
+      [
+        "Yêu cầu tư vấn và báo giá",
+        "#/business"
+      ]
+    ],
+    "buttons": [
+      "Đăng xuất"
+    ]
+  },
+  "admin-orders": {
+    "text": "Phiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nĐơn hàng\n\nTheo dõi và xử lý đơn hàng.\n\nTìm kiếm\nLọc trạng thái\nTất cả trạng thái\nChờ xác nhận\n1 kết quả\nGR-EE3CBF8FEF4D\nQA Split Fixture\nChờ xác nhận\nXem chi tiết",
+    "links": [
+      [
+        "Đến nội dung chính",
+        "#grip-main"
+      ],
+      [
+        "GRIP",
+        "#/admin/products"
+      ],
+      [
+        "Sản phẩm",
+        "#/admin/products"
+      ],
+      [
+        "Khuyến mãi",
+        "#/admin/promotions"
+      ],
+      [
+        "Business Solutions",
+        "#/admin/business"
+      ],
+      [
+        "Sản phẩm",
+        "#/admin/products"
+      ],
+      [
+        "Danh mục & thuộc tính",
+        "#/admin/references"
+      ],
+      [
+        "Khuyến mãi",
+        "#/admin/promotions"
+      ],
+      [
+        "Đơn hàng",
+        "#/admin/orders"
+      ],
+      [
+        "Checkout",
+        "#/admin/checkout"
+      ],
+      [
+        "Hậu mãi",
+        "#/admin/aftersales"
+      ],
+      [
+        "Business Solutions",
+        "#/admin/business"
+      ],
+      [
+        "Khách hàng",
+        "#/admin/customers"
+      ],
+      [
+        "Doanh nghiệp",
+        "#/admin/membership"
+      ],
+      [
+        "Đánh giá",
+        "#/admin/reviews"
+      ],
+      [
+        "Nội dung",
+        "#/admin/content"
+      ],
+      [
+        "Quyền truy cập",
+        "#/admin/access"
+      ],
+      [
+        "← Sản phẩm",
+        "#/admin/products"
+      ],
+      [
+        "GR-EE3CBF8FEF4D",
+        "#/admin/orders/ee3cbf8f-ef4d-4069-98ab-0e3f32a09bfe"
+      ],
+      [
+        "Xem chi tiết",
+        "#/admin/orders/ee3cbf8f-ef4d-4069-98ab-0e3f32a09bfe"
+      ]
+    ],
+    "buttons": [
+      "Đăng xuất"
+    ]
+  },
+  "customer-orders": {
+    "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nDanh sách đơn hàng\nĐơn hàng · 27 thg 12, 2026\nGR-EE3CBF8FEF4D\n\nGhế băng Mộc · Ghế băng Mộc\n\nTrạng thái\nChờ xác nhận\nTổng cộng\n6.460.000 ₫\nXem đơn →\nYêu cầu sau mua",
+    "links": [
+      [
+        "Đến nội dung chính",
+        "#grip-main"
+      ],
+      [
+        "GRIP",
+        "#/catalog"
+      ],
+      [
+        "Khám phá",
+        "#/catalog"
+      ],
+      [
+        "Bộ sưu tập",
+        "#/collections"
+      ],
+      [
+        "Về GRIP",
+        "#/content"
+      ],
+      [
+        "Tìm kiếm",
+        "#/search"
+      ],
+      [
+        "",
+        "#/account"
+      ],
+      [
+        "",
+        "#/account/saved"
+      ],
+      [
+        "",
+        "#/cart"
+      ],
+      [
+        "Tra cứu đơn hàng",
+        "#/orders/track"
+      ],
+      [
+        "Xem đơn →",
+        "#/orders/ee3cbf8f-ef4d-4069-98ab-0e3f32a09bfe"
+      ],
+      [
+        "Yêu cầu sau mua",
+        "#/aftersales"
+      ]
+    ],
+    "buttons": []
+  },
+  "admin-cases": {
+    "text": "Phiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nHậu mãi\n\nTìm hồ sơ bằng mã yêu cầu hoặc mã đơn hàng.\n\nTìm kiếm\nLọc trạng thái\nTất cả trạng thái\n0 kết quả\nChưa có dữ liệu",
+    "links": [
+      [
+        "Đến nội dung chính",
+        "#grip-main"
+      ],
+      [
+        "GRIP",
+        "#/admin/products"
+      ],
+      [
+        "Sản phẩm",
+        "#/admin/products"
+      ],
+      [
+        "Khuyến mãi",
+        "#/admin/promotions"
+      ],
+      [
+        "Business Solutions",
+        "#/admin/business"
+      ],
+      [
+        "Sản phẩm",
+        "#/admin/products"
+      ],
+      [
+        "Danh mục & thuộc tính",
+        "#/admin/references"
+      ],
+      [
+        "Khuyến mãi",
+        "#/admin/promotions"
+      ],
+      [
+        "Đơn hàng",
+        "#/admin/orders"
+      ],
+      [
+        "Checkout",
+        "#/admin/checkout"
+      ],
+      [
+        "Hậu mãi",
+        "#/admin/aftersales"
+      ],
+      [
+        "Business Solutions",
+        "#/admin/business"
+      ],
+      [
+        "Khách hàng",
+        "#/admin/customers"
+      ],
+      [
+        "Doanh nghiệp",
+        "#/admin/membership"
+      ],
+      [
+        "Đánh giá",
+        "#/admin/reviews"
+      ],
+      [
+        "Nội dung",
+        "#/admin/content"
+      ],
+      [
+        "Quyền truy cập",
+        "#/admin/access"
+      ],
+      [
+        "← Sản phẩm",
+        "#/admin/products"
+      ]
+    ],
+    "buttons": [
+      "Đăng xuất"
+    ]
+  }
+}
