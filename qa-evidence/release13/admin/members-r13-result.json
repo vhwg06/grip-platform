@@ -1,0 +1,521 @@
+{
+  "release": "62817142841b09a52be9623484fde964145579b5",
+  "tree": "1a89cd9472d0e8376080d67a1ae7baf972cd98d7",
+  "fixture": "members",
+  "cases": [
+    {
+      "case": "MEM04 list active 1440",
+      "status": "PASS",
+      "expected": "Vietnamese current business active label and count",
+      "actual": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nDoanh nghiệp\n\nHồ sơ doanh nghiệp và thành viên · chỉ đọc\n\nTìm doanh nghiệp\nQA Three Member Studio\n3 thành viên\nHoạt động\nChi tiết",
+        "geometry": {
+          "inner": 1440,
+          "scroll": 1440
+        }
+      }
+    },
+    {
+      "case": "MEM04 exact business-name search 1440",
+      "status": "PASS",
+      "expected": "Exact known name found and no-match removed; recovery restores row",
+      "actual": {
+        "matched": true,
+        "no_match": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nDoanh nghiệp\n\nHồ sơ doanh nghiệp và thành viên · chỉ đọc\n\nTìm doanh nghiệp\n\nKhông có doanh nghiệp phù hợp.",
+        "restored": true
+      }
+    },
+    {
+      "case": "MEM04 staff detail roles 1440",
+      "status": "PASS",
+      "expected": "Vietnamese labels for canonical three roles, active and read-only",
+      "actual": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Doanh nghiệp\nQA Three Member Studio\nHoạt động\n\nHồ sơ doanh nghiệp và thành viên · chỉ đọc\n\nThành viên\n\nQA Customer · Chủ sở hữu\n\nQA Other Customer · Quản trị viên\n\nQA Third Customer · Thành viên",
+        "geometry": {
+          "inner": 1440,
+          "scroll": 1440
+        },
+        "controls": [
+          [
+            "BUTTON",
+            "Đăng xuất",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "case": "MEM04 no staff membership mutation controls 1440",
+      "status": "PASS",
+      "expected": "No unrestricted membership role editor, invitation or status action on staff detail",
+      "actual": [
+        [
+          "BUTTON",
+          "Đăng xuất",
+          null
+        ]
+      ]
+    },
+    {
+      "case": "MEM04 list active 390",
+      "status": "PASS",
+      "expected": "Vietnamese current business active label and count",
+      "actual": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nDoanh nghiệp\n\nHồ sơ doanh nghiệp và thành viên · chỉ đọc\n\nTìm doanh nghiệp\nQA Three Member Studio\n3 thành viên\nHoạt động\nChi tiết",
+        "geometry": {
+          "inner": 390,
+          "scroll": 390
+        }
+      }
+    },
+    {
+      "case": "MEM04 exact business-name search 390",
+      "status": "PASS",
+      "expected": "Exact known name found and no-match removed; recovery restores row",
+      "actual": {
+        "matched": true,
+        "no_match": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nDoanh nghiệp\n\nHồ sơ doanh nghiệp và thành viên · chỉ đọc\n\nTìm doanh nghiệp\n\nKhông có doanh nghiệp phù hợp.",
+        "restored": true
+      }
+    },
+    {
+      "case": "MEM04 staff detail roles 390",
+      "status": "PASS",
+      "expected": "Vietnamese labels for canonical three roles, active and read-only",
+      "actual": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Doanh nghiệp\nQA Three Member Studio\nHoạt động\n\nHồ sơ doanh nghiệp và thành viên · chỉ đọc\n\nThành viên\n\nQA Customer · Chủ sở hữu\n\nQA Other Customer · Quản trị viên\n\nQA Third Customer · Thành viên",
+        "geometry": {
+          "inner": 390,
+          "scroll": 390
+        },
+        "controls": [
+          [
+            "BUTTON",
+            "Đăng xuất",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "case": "MEM04 no staff membership mutation controls 390",
+      "status": "PASS",
+      "expected": "No unrestricted membership role editor, invitation or status action on staff detail",
+      "actual": [
+        [
+          "BUTTON",
+          "Đăng xuất",
+          null
+        ]
+      ]
+    },
+    {
+      "case": "MEM04 raw API canonical enums",
+      "status": "PASS",
+      "expected": "API raw business state active and member roles owner/admin/member; UI localization only",
+      "actual": {
+        "list": {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "member_count": 3,
+          "name": "QA Three Member Studio",
+          "status": "active"
+        },
+        "detail": {
+          "business": {
+            "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+            "name": "QA Three Member Studio",
+            "status": "active"
+          },
+          "invitations": [],
+          "members": [
+            {
+              "account_id": "66217d7e-c0cf-4fd1-bc8a-436323d0cd18",
+              "display_name": "QA Customer",
+              "role": "owner"
+            },
+            {
+              "account_id": "d82f75e8-4488-4f79-a979-a55ab612a8a7",
+              "display_name": "QA Other Customer",
+              "role": "admin"
+            },
+            {
+              "account_id": "c99de405-e49c-4c03-b789-c5e2bd8ac1c0",
+              "display_name": "QA Third Customer",
+              "role": "member"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "MEM04 inactive business status",
+      "status": "BLOCKED",
+      "expected": "Inactive existing business fixture must be observable; no new status mutation",
+      "actual": "Fixture lists only active business; no existing inactive record"
+    },
+    {
+      "case": "MEM04 member status",
+      "status": "BLOCKED",
+      "expected": "Separate member status only if DTO contains canonical status",
+      "actual": {
+        "member_keys": [
+          [
+            "account_id",
+            "display_name",
+            "role"
+          ],
+          [
+            "account_id",
+            "display_name",
+            "role"
+          ],
+          [
+            "account_id",
+            "display_name",
+            "role"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "ordinary CUSTOMER own membership",
+      "status": "PASS",
+      "expected": "Existing named synthetic account can see its own business and correct role",
+      "actual": {
+        "body": "Đến nội dung chính\nGRIP\nTài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nDoanh nghiệp của tôi\nQA Three Member Studio\nChủ sở hữu\nMở yêu cầu và báo giá\nĐổi tên doanh nghiệp\nThành viên\nQA Customer\nChủ sở hữu\nQA Other Customer\nQuản trị viên\nĐổi vai trò\nXóa\nChuyển quyền\nQA Third Customer\nThành viên\nĐổi vai trò\nXóa\nChuyển quyền\nLời mời đang chờ\n\nChưa có lời mời.\n\nEmail người nhận\nVai trò\nThành viên\nQuản trị viên\nMời thành viên\nNgười nhận xem lời mời sau khi đăng nhập; không gửi email tự động.\nNgừng hoạt động doanh nghiệp\nTạo hồ sơ doanh nghiệp",
+        "path": "/account/membership"
+      }
+    },
+    {
+      "case": "ordinary CUSTOMER separate admin route",
+      "status": "PASS",
+      "expected": "Ordinary business membership does not yield GRIP internal admin access",
+      "actual": {
+        "staff_list_status": 401,
+        "staff_detail_status": 401,
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nĐăng nhập quản trị\n\nPhiên này chỉ dành cho người vận hành.\n\nEmail quản trị\nMật khẩu quản trị\nDùng mã thiết lập quản trị\nĐăng nhập"
+      }
+    },
+    {
+      "case": "ordinary OTHER own membership",
+      "status": "PASS",
+      "expected": "Existing named synthetic account can see its own business and correct role",
+      "actual": {
+        "body": "Đến nội dung chính\nGRIP\nTài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nDoanh nghiệp của tôi\nQA Three Member Studio\nQuản trị viên\nMở yêu cầu và báo giá\nĐổi tên doanh nghiệp\nThành viên\nQA Customer\nChủ sở hữu\nQA Other Customer\nQuản trị viên\nĐổi vai trò\nXóa\nQA Third Customer\nThành viên\nĐổi vai trò\nXóa\nLời mời đang chờ\n\nChưa có lời mời.\n\nEmail người nhận\nVai trò\nThành viên\nQuản trị viên\nMời thành viên\nNgười nhận xem lời mời sau khi đăng nhập; không gửi email tự động.\nTạo hồ sơ doanh nghiệp",
+        "path": "/account/membership"
+      }
+    },
+    {
+      "case": "ordinary OTHER separate admin route",
+      "status": "PASS",
+      "expected": "Ordinary business membership does not yield GRIP internal admin access",
+      "actual": {
+        "staff_list_status": 401,
+        "staff_detail_status": 401,
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nĐăng nhập quản trị\n\nPhiên này chỉ dành cho người vận hành.\n\nEmail quản trị\nMật khẩu quản trị\nDùng mã thiết lập quản trị\nĐăng nhập"
+      }
+    },
+    {
+      "case": "ordinary THIRD own membership",
+      "status": "PASS",
+      "expected": "Existing named synthetic account can see its own business and correct role",
+      "actual": {
+        "body": "Đến nội dung chính\nGRIP\nTài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nDoanh nghiệp của tôi\nQA Three Member Studio\nThành viên\nMở yêu cầu và báo giá\nThành viên\nQA Customer\nChủ sở hữu\nQA Other Customer\nQuản trị viên\nQA Third Customer\nThành viên\nTạo hồ sơ doanh nghiệp",
+        "path": "/account/membership"
+      }
+    },
+    {
+      "case": "ordinary Member control projection",
+      "status": "PASS",
+      "expected": "Member no management action on observed business surface",
+      "actual": [
+        [
+          "BUTTON",
+          "",
+          "Mở menu"
+        ],
+        [
+          "BUTTON",
+          "Đăng xuất",
+          null
+        ],
+        [
+          "BUTTON",
+          "Tạo hồ sơ doanh nghiệp",
+          null
+        ]
+      ]
+    },
+    {
+      "case": "ordinary THIRD separate admin route",
+      "status": "PASS",
+      "expected": "Ordinary business membership does not yield GRIP internal admin access",
+      "actual": {
+        "staff_list_status": 401,
+        "staff_detail_status": 401,
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nĐăng nhập quản trị\n\nPhiên này chỉ dành cho người vận hành.\n\nEmail quản trị\nMật khẩu quản trị\nDùng mã thiết lập quản trị\nĐăng nhập"
+      }
+    }
+  ],
+  "observed": [
+    {
+      "path": "/admin/membership/businesses",
+      "status": 200,
+      "response": [
+        {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "member_count": 3,
+          "name": "QA Three Member Studio",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "path": "/admin/membership/businesses/f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+      "status": 200,
+      "response": {
+        "business": {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "status": "active"
+        },
+        "invitations": [],
+        "members": [
+          {
+            "account_id": "66217d7e-c0cf-4fd1-bc8a-436323d0cd18",
+            "display_name": "QA Customer",
+            "role": "owner"
+          },
+          {
+            "account_id": "d82f75e8-4488-4f79-a979-a55ab612a8a7",
+            "display_name": "QA Other Customer",
+            "role": "admin"
+          },
+          {
+            "account_id": "c99de405-e49c-4c03-b789-c5e2bd8ac1c0",
+            "display_name": "QA Third Customer",
+            "role": "member"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/admin/membership/businesses",
+      "status": 200,
+      "response": [
+        {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "member_count": 3,
+          "name": "QA Three Member Studio",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "path": "/admin/membership/businesses/f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+      "status": 200,
+      "response": {
+        "business": {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "status": "active"
+        },
+        "invitations": [],
+        "members": [
+          {
+            "account_id": "66217d7e-c0cf-4fd1-bc8a-436323d0cd18",
+            "display_name": "QA Customer",
+            "role": "owner"
+          },
+          {
+            "account_id": "d82f75e8-4488-4f79-a979-a55ab612a8a7",
+            "display_name": "QA Other Customer",
+            "role": "admin"
+          },
+          {
+            "account_id": "c99de405-e49c-4c03-b789-c5e2bd8ac1c0",
+            "display_name": "QA Third Customer",
+            "role": "member"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/membership/businesses",
+      "status": 200,
+      "response": [
+        {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "status": "active",
+          "role": "owner"
+        }
+      ]
+    },
+    {
+      "path": "/membership/businesses",
+      "status": 200,
+      "response": [
+        {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "status": "active",
+          "role": "owner"
+        }
+      ]
+    },
+    {
+      "path": "/membership/invitations",
+      "status": 200,
+      "response": []
+    },
+    {
+      "path": "/membership/businesses/f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+      "status": 200,
+      "response": {
+        "business": {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "role": "owner",
+          "status": "active"
+        },
+        "invitations": [],
+        "members": [
+          {
+            "account_id": "66217d7e-c0cf-4fd1-bc8a-436323d0cd18",
+            "display_name": "QA Customer",
+            "role": "owner"
+          },
+          {
+            "account_id": "d82f75e8-4488-4f79-a979-a55ab612a8a7",
+            "display_name": "QA Other Customer",
+            "role": "admin"
+          },
+          {
+            "account_id": "c99de405-e49c-4c03-b789-c5e2bd8ac1c0",
+            "display_name": "QA Third Customer",
+            "role": "member"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/membership/businesses",
+      "status": 200,
+      "response": [
+        {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "status": "active",
+          "role": "admin"
+        }
+      ]
+    },
+    {
+      "path": "/membership/invitations",
+      "status": 200,
+      "response": []
+    },
+    {
+      "path": "/membership/businesses",
+      "status": 200,
+      "response": [
+        {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "status": "active",
+          "role": "admin"
+        }
+      ]
+    },
+    {
+      "path": "/membership/businesses/f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+      "status": 200,
+      "response": {
+        "business": {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "role": "admin",
+          "status": "active"
+        },
+        "invitations": [],
+        "members": [
+          {
+            "account_id": "66217d7e-c0cf-4fd1-bc8a-436323d0cd18",
+            "display_name": "QA Customer",
+            "role": "owner"
+          },
+          {
+            "account_id": "d82f75e8-4488-4f79-a979-a55ab612a8a7",
+            "display_name": "QA Other Customer",
+            "role": "admin"
+          },
+          {
+            "account_id": "c99de405-e49c-4c03-b789-c5e2bd8ac1c0",
+            "display_name": "QA Third Customer",
+            "role": "member"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/membership/businesses",
+      "status": 200,
+      "response": [
+        {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "status": "active",
+          "role": "member"
+        }
+      ]
+    },
+    {
+      "path": "/membership/businesses",
+      "status": 200,
+      "response": [
+        {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "status": "active",
+          "role": "member"
+        }
+      ]
+    },
+    {
+      "path": "/membership/invitations",
+      "status": 200,
+      "response": []
+    },
+    {
+      "path": "/membership/businesses/f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+      "status": 200,
+      "response": {
+        "business": {
+          "id": "f43efbb7-7140-4555-9b3b-df8a4f0028c1",
+          "name": "QA Three Member Studio",
+          "role": "member",
+          "status": "active"
+        },
+        "invitations": [],
+        "members": [
+          {
+            "account_id": "66217d7e-c0cf-4fd1-bc8a-436323d0cd18",
+            "display_name": "QA Customer",
+            "role": "owner"
+          },
+          {
+            "account_id": "d82f75e8-4488-4f79-a979-a55ab612a8a7",
+            "display_name": "QA Other Customer",
+            "role": "admin"
+          },
+          {
+            "account_id": "c99de405-e49c-4c03-b789-c5e2bd8ac1c0",
+            "display_name": "QA Third Customer",
+            "role": "member"
+          }
+        ]
+      }
+    }
+  ]
+}
