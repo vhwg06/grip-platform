@@ -5,9 +5,11 @@ use uuid::Uuid;
 #[derive(Clone,Debug,Serialize,Deserialize)]
 pub struct Variant { pub id:String,pub label:String,pub stock:i32,#[serde(default)] pub sku:Option<String>,#[serde(default)] pub finish:String,#[serde(default)] pub size:String,#[serde(default)] pub pack:String,#[serde(default)] pub pack_details:Option<serde_json::Value>,#[serde(default)] pub price_vnd:Option<i64> }
 #[derive(Clone,Debug,Serialize,Deserialize,FromRow)]
-pub struct Product {pub revision:i64,pub default_variant_id:Option<String>,pub id:String,pub slug:String,pub name:String,pub category:String,pub description:String,pub price_vnd:i64,pub stock:i32,pub status:String,pub image:Option<String>,pub variants:Json<Vec<Variant>>}
+pub struct Product {pub revision:i64,pub default_variant_id:Option<String>,pub id:String,pub slug:String,pub name:String,pub category:String,pub description:String,#[serde(default)] pub warranty_summary:Option<String>,pub price_vnd:i64,pub stock:i32,pub status:String,pub image:Option<String>,pub variants:Json<Vec<Variant>>}
+// Distinguish an omitted optional field (preserve) from an explicit null (clear).
+fn nullable_text<'de,D:serde::Deserializer<'de>>(d:D)->Result<Option<Option<String>>,D::Error>{Option::<String>::deserialize(d).map(Some)}
 #[derive(Deserialize)]
-pub struct ProductInput {#[serde(default)]pub preserve_variants:bool,pub revision:Option<i64>,pub default_variant_id:Option<String>,pub id:String, pub slug:Option<String>,pub name:String,pub category:String,#[serde(default)] pub description:String,pub price_vnd:i64,pub stock:i32,pub status:String,pub image:Option<String>,#[serde(default)]pub variants:Vec<Variant>}
+pub struct ProductInput {#[serde(default)]pub preserve_variants:bool,pub revision:Option<i64>,pub default_variant_id:Option<String>,pub id:String, pub slug:Option<String>,pub name:String,pub category:String,#[serde(default)] pub description:String,#[serde(default,deserialize_with="nullable_text")] pub warranty_summary:Option<Option<String>>,pub price_vnd:i64,pub stock:i32,pub status:String,pub image:Option<String>,#[serde(default)]pub variants:Vec<Variant>}
 #[derive(Debug,Clone,Serialize,Deserialize,FromRow)]
 pub struct Profile {pub id:Uuid,pub email:String,pub display_name:String}
 #[derive(Clone,Serialize,Deserialize)]

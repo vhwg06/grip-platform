@@ -20,6 +20,7 @@ pub async fn product(State(a):State<App>,Path(id):Path<String>)->Result<Json<ser
 pub async fn staff_products(State(a):State<App>)->Result<Json<Vec<Product>>>{Ok(Json(sqlx::query_as("SELECT * FROM catalog_projection ORDER BY name,id").fetch_all(&a.db).await?))}
 fn validate(p:&ProductInput)->Result<()>{
  if !valid_id(&p.id)||!p.slug.as_ref().is_none_or(|s|valid_id(s))||!text_in(&p.name,0,160)||!text_in(&p.category,1,120)||!text_in(&p.description,0,5000)||!(0..=1_000_000_000_000).contains(&p.price_vnd)||!(0..=1000000).contains(&p.stock)||!matches!(p.status.as_str(),"draft"|"published"|"archived")||p.variants.len()>64{return Err(bad("Dữ liệu sản phẩm không hợp lệ."))}
+ if p.warranty_summary.as_ref().and_then(|s|s.as_deref()).is_some_and(|s|!text_in(s,0,2000)){return Err(bad("INVALID_WARRANTY_SUMMARY"))}
  if let Some(u)=&p.image{if !(u.starts_with('/')&&!u.starts_with("//")&&!u.contains('\\'))||u.len()>512{return Err(bad("Ảnh phải là đường dẫn nội bộ."))}}
  let mut seen=HashSet::new();for v in &p.variants{if !valid_id(&v.id)||!seen.insert(&v.id)||!text_in(&v.label,1,120)||!(0..=1000000).contains(&v.stock)||v.sku.as_ref().is_some_and(|x|!text_in(x,1,120))||v.price_vnd.is_some_and(|x|!(0..=1_000_000_000_000).contains(&x)){return Err(bad("Biến thể không hợp lệ."));}}Ok(())
 }
@@ -55,9 +56,11 @@ async fn generated_slug(tx:&mut sqlx::Transaction<'_,sqlx::Postgres>,name:&str)-
 }
 async fn put_product(a:&App,p:ProductInput,create:bool)->std::result::Result<Json<Product>,ProductWriteError>{
  validate(&p)?;if create&&p.status!="draft"{return Err(conflict("INVALID_PRODUCT_LIFECYCLE_TRANSITION").into())}
+ let warranty_supplied=p.warranty_summary.is_some();
+ let warranty=p.warranty_summary.as_ref().and_then(|s|s.as_deref()).map(str::trim).filter(|s|!s.is_empty());
  let mut tx=a.db.begin().await?;let mut publishing=false;
- if create{let slug=if let Some(raw)=p.slug.as_deref(){checked_slug(raw)?}else{generated_slug(&mut tx,&p.name).await?};crate::catalog_refs::assign_category(&mut tx,&p.id,p.category.trim(),true).await?;sqlx::query("INSERT INTO products(id,slug,name,category,description,price_vnd,status,image) VALUES($1,$2,$3,$4,$5,$6,$7,$8)")
- .bind(&p.id).bind(&slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(&p.status).bind(&p.image).execute(&mut *tx).await?;
+ if create{let slug=if let Some(raw)=p.slug.as_deref(){checked_slug(raw)?}else{generated_slug(&mut tx,&p.name).await?};crate::catalog_refs::assign_category(&mut tx,&p.id,p.category.trim(),true).await?;sqlx::query("INSERT INTO products(id,slug,name,category,description,price_vnd,status,image,warranty_summary) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)")
+ .bind(&p.id).bind(&slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(&p.status).bind(&p.image).bind(warranty).execute(&mut *tx).await?;
  }else{let (prev,previous_default,old_slug,version):(String,Option<String>,String,i64)=sqlx::query_as("SELECT status,default_variant_id,slug,revision FROM products WHERE id=$1 FOR UPDATE").bind(&p.id).fetch_optional(&mut *tx).await?.ok_or(Error(StatusCode::NOT_FOUND,"PRODUCT_MODEL_NOT_FOUND"))?;
  if p.status=="archived"&&prev=="draft"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE").into())}
  if prev!="draft"&&!text_in(&p.name,1,160){return Err(bad("MISSING_NAME").into())}
@@ -69,7 +72,7 @@ async fn put_product(a:&App,p:ProductInput,create:bool)->std::result::Result<Jso
  if typed&&!p.preserve_variants{return Err(conflict("TYPED_PRODUCT_REQUIRES_PRESERVE_VARIANTS").into())}
  if p.preserve_variants&&p.default_variant_id.as_ref().is_some_and(|d|Some(d)!=previous_default.as_ref()){return Err(conflict("DEFAULT_VARIANT_SET_VIA_VARIANT_API").into())}
  publishing=prev=="draft"&&p.status=="published";crate::catalog_refs::assign_category(&mut tx,&p.id,p.category.trim(),false).await?;let save_status=if publishing{"draft"}else{p.status.as_str()};
- sqlx::query("UPDATE products SET revision=revision+1,slug=$2,name=$3,category=$4,description=$5,price_vnd=$6,status=$7,image=$8,default_variant_id=coalesce($9,default_variant_id) WHERE id=$1").bind(&p.id).bind(&slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(save_status).bind(&p.image).bind(p.default_variant_id.as_ref()).execute(&mut *tx).await?;}
+ sqlx::query("UPDATE products SET revision=revision+1,slug=$2,name=$3,category=$4,description=$5,price_vnd=$6,status=$7,image=$8,default_variant_id=coalesce($9,default_variant_id),warranty_summary=CASE WHEN $10 THEN $11 ELSE warranty_summary END WHERE id=$1").bind(&p.id).bind(&slug).bind(p.name.trim()).bind(p.category.trim()).bind(p.description.trim()).bind(p.price_vnd).bind(save_status).bind(&p.image).bind(p.default_variant_id.as_ref()).bind(warranty_supplied).bind(warranty).execute(&mut *tx).await?;}
  // IDs and SKUs are historical identities; retire instead of deleting.
  if !p.preserve_variants {sqlx::query("UPDATE sellable_variants SET active=false WHERE product_id=$1").bind(&p.id).execute(&mut *tx).await?;
  for v in &p.variants{let sku=v.sku.clone().unwrap_or_else(||format!("{}-{}",p.id,v.id).to_ascii_uppercase());
