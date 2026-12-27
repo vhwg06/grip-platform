@@ -1,0 +1,46 @@
+CASE [390, 'ORD-PUB-ACC-004 own reference contact typo no private detail', 'PASS', '']
+G34_CORRECT_LOOKUP_HTTP 200 orders/lookup
+CASE [390, 'ORD-PUB-ACC-002 own guest correct contact recovered', 'PASS', '']
+G34-guest-lookup-controls http://127.0.0.1:5193/#/orders/track Đến nội dung chính
+GRIP
+← Đơn hàng của tôi
+Tra cứu đơn hàng
+
+Nhập mã đơn và số điện thoại đã dùng khi đặt. Kết quả chỉ cho phép xem.
+
+Mã đơn hàng
+Số điện thoại đặt hàng
+Tra cứu
+CONTROLS [['BUTTON', 'button', '', None], ['INPUT', 'text', '', 'Mã đơn hàng'], ['INPUT', 'tel', '', 'Số điện thoại đặt hàng'], ['BUTTON', 'submit', 'Tra cứu', None]]
+G34-lookup-own-typo http://127.0.0.1:5193/#/orders/track Đến nội dung chính
+GRIP
+← Đơn hàng của tôi
+Tra cứu đơn hàng
+
+Nhập mã đơn và số điện thoại đã dùng khi đặt. Kết quả chỉ cho phép xem.
+
+Mã đơn hàng
+Số điện thoại đặt hàng
+Tra cứu
+
+Không tìm thấy.
+CONTROLS [['BUTTON', 'button', '', None], ['INPUT', 'text', '', 'Mã đơn hàng'], ['INPUT', 'tel', '', 'Số điện thoại đặt hàng'], ['BUTTON', 'submit', 'Tra cứu', None]]
+G34-lookup-correct http://127.0.0.1:5193/#/orders/track Đến nội dung chính
+GRIP
+← Đơn hàng của tôi
+Tra cứu đơn hàng
+
+Nhập mã đơn và số điện thoại đã dùng khi đặt. Kết quả chỉ cho phép xem.
+
+Mã đơn hàng
+Số điện thoại đặt hàng
+Tra cứu
+[synthetic-own-reference]
+
+27 thg 12, 2026 · Chờ xác nhận
+
+Ghế băng Mộc · Gỗ tự nhiên × 1
+3.270.000 ₫
+Nhóm giao nhận
+Giao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-29 · Đang chuẩn bị
+CONTROLS [['BUTTON', 'button', '', None], ['INPUT', 'text', '', 'Mã đơn hàng'], ['INPUT', 'tel', '', 'Số điện thoại đặt hàng'], ['BUTTON', 'submit', 'Tra cứu', None]]
