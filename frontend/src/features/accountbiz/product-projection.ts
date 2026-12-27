@@ -1,6 +1,7 @@
 import {api, ApiError} from './api';
 import type {CatalogProduct} from '../storefront/catalog';
-type ProductDto = {id:string;slug:string;name:string;price_vnd:number;description:string;category:string;image:string|null;default_variant_id:string;variants:{id:string;label:string;price_vnd:number;available:boolean;image?:string}[]};
+import type {PackDetails} from '../commerce/domain';
+type ProductDto = {id:string;slug:string;name:string;price_vnd:number;description:string;category:string;image:string|null;default_variant_id:string;variants:{id:string;label:string;price_vnd:number;available:boolean;image?:string;pack?:string|null;pack_details?:PackDetails|null}[]};
 const localAsset=(source:string|undefined|null)=>source?.startsWith('/')&&!source.startsWith('//')&&!source.includes('\\')?source:'';
 export type SavedProduct = Pick<CatalogProduct,'id'|'name'|'price'|'description'|'image'> & {slug:string;variants:ProductDto['variants'];defaultVariantId:string};
 // Request only products actually visible in this saved list. A 404 is unavailable,

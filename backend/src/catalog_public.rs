@@ -9,7 +9,7 @@ use crate::common::{App, Result, bad, notfound, conflict, valid_id};
 
 #[derive(Clone,Serialize,FromRow)]
 struct Model { id:String, slug:String, name:String, description:String, category:String, default_variant_id:String,
-  image:Option<String>, price_vnd:i64, variant_count:i64, merchandising:Option<String> }
+  image:Option<String>, price_vnd:i64, variant_count:i64, merchandising:Option<String>, warranty_summary:Option<String> }
 #[derive(Clone,Serialize,FromRow)]
 struct Variant { id:String, sku:String, label:String, price_vnd:i64, finish:String,size:String,pack:String, #[sqlx(default)] pack_details:Option<Value>, image:Option<String>, #[sqlx(default)] typed_selection:Option<Value>, #[sqlx(default)] technical:Option<Value> }
 #[derive(Serialize,FromRow)]struct Media { id:String,path:String,alt:String,primary_image:bool }
@@ -24,7 +24,7 @@ struct Variant { id:String, sku:String, label:String, price_vnd:i64, finish:Stri
 #[derive(Serialize)]struct Resolution{variant:Option<Variant>,compatible:Vec<Dimension>,typed_compatible:Option<Vec<typed::Dim>>}
 const KEYS:[(&str,&str);3]=[("finish","Hoàn thiện"),("size","Kích thước"),("pack","Quy cách")];
 const FROM:&str = " FROM products p JOIN catalog_public_ready_variants dv ON (dv.product_id,dv.variant_id)=(p.id,p.default_variant_id) AND dv.active AND dv.price_vnd>0 WHERE p.status='published' ";
-const FIELDS:&str = "p.id,p.slug,p.name,p.description,p.category,p.default_variant_id,dv.price_vnd,p.merchandising,
+const FIELDS:&str = "p.id,p.slug,p.name,p.description,p.category,p.default_variant_id,dv.price_vnd,p.merchandising,p.warranty_summary,
   COALESCE((SELECT m.path FROM catalog_product_media m WHERE m.product_id=p.id AND m.primary_image),p.image) AS image,
   (SELECT COUNT(*) FROM catalog_public_ready_variants v WHERE v.product_id=p.id AND v.active AND v.price_vnd>0
   ) AS variant_count";
@@ -166,7 +166,7 @@ async fn resolve(State(app):State<App>,Path(slug):Path<String>,Json(selection):J
 /// Explicit null for a missing/invalid default; no implicit cheapest or first choice.
 pub async fn preview(State(a):State<App>,Path(id):Path<String>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY").execute(&mut *tx).await?;
- let model:Value=sqlx::query_scalar("SELECT jsonb_build_object('id',p.id,'slug',p.slug,'name',p.name,'category',p.category,'description',p.description,'image',coalesce((SELECT path FROM catalog_product_media WHERE product_id=p.id AND primary_image),p.image),'default_variant_id',p.default_variant_id,'status',p.status,'merchandising',p.merchandising) FROM products p WHERE p.id=$1").bind(&id).fetch_one(&mut *tx).await?;
+ let model:Value=sqlx::query_scalar("SELECT jsonb_build_object('id',p.id,'slug',p.slug,'name',p.name,'category',p.category,'description',p.description,'warranty_summary',p.warranty_summary,'image',coalesce((SELECT path FROM catalog_product_media WHERE product_id=p.id AND primary_image),p.image),'default_variant_id',p.default_variant_id,'status',p.status,'merchandising',p.merchandising) FROM products p WHERE p.id=$1").bind(&id).fetch_one(&mut *tx).await?;
  let image=model["image"].as_str();let default=model["default_variant_id"].as_str();
  let mut vs=sqlx::query_as::<_,Variant>("SELECT v.variant_id AS id,v.sku,v.label,v.price_vnd,v.finish,v.size_label AS size,v.pack,v.pack_details,COALESCE((SELECT im.path FROM catalog_variant_media vm JOIN catalog_product_media im USING(product_id,media_id) WHERE (vm.product_id,vm.variant_id)=(v.product_id,v.variant_id) AND vm.primary_image),$3::text) AS image
  FROM catalog_current_variants v WHERE v.product_id=$1 AND v.active AND v.price_vnd>0 AND (NOT EXISTS(SELECT 1 FROM catalog_model_schema s WHERE s.product_id=v.product_id) OR EXISTS(SELECT 1 FROM catalog_typed_ready r WHERE (r.product_id,r.variant_id)=(v.product_id,v.variant_id))) ORDER BY coalesce(v.variant_id=$2,false) DESC,v.variant_id")
