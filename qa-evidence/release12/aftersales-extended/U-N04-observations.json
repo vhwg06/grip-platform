@@ -1,0 +1,927 @@
+{
+  "candidate": "14ff433ae5c65e62aafd6a1f41cb2c6da01fa176",
+  "observations": {
+    "customer_initial": {
+      "text": "← Đơn hàng của tôi\nCHI TIẾT ĐƠN HÀNG\nGR-3D3270C49936\n\nNgày đặt: 27 thg 12, 2026\n\nTrạng thái đơn hàng\nChờ xác nhận\nNhóm giao nhận\nNhóm 1 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hiện tại: 2026-12-29\n\nGhế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1\nLịch sử nhóm\nĐổi lịch giao nhận\nNhóm 2 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hiện tại: 2026-12-29\n\nGhế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\nLịch sử nhóm\nĐổi lịch giao nhận\nLịch sử đơn hàng\nTải lại thông tin\nTải xác nhận đơn hàng (.json)\nKhông phải hóa đơn thuế hoặc chứng từ thanh toán.\nSản phẩm đã mua\nGhế băng Mộc\nGỗ tối\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-DARK\n3.190.000 ₫\nGhế băng Mộc\nGỗ tự nhiên\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-NATURAL\n3.190.000 ₫\nThông tin giao hàng\n\nQA Split Fixture\n\nSynthetic QA address\n\n0900000011\n\nTóm tắt đơn hàng\nGiá sản phẩm\n6.380.000 ₫\nƯu đãi sản phẩm\n−0 ₫\nGiao nhận\n80.000 ₫\nTổng đơn hàng\n6.460.000 ₫\nThanh toán\nKhi nhận hàng\nHỗ trợ sau mua\nHủy đơn hàng",
+      "controls": [
+        [
+          "A",
+          "← Đơn hàng của tôi"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "BUTTON",
+          "Đổi lịch giao nhận"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "BUTTON",
+          "Đổi lịch giao nhận"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử đơn hàng"
+        ],
+        [
+          "BUTTON",
+          "Tải lại thông tin"
+        ],
+        [
+          "BUTTON",
+          "Tải xác nhận đơn hàng (.json)"
+        ],
+        [
+          "A",
+          "Hỗ trợ sau mua"
+        ],
+        [
+          "A",
+          "Hủy đơn hàng"
+        ]
+      ]
+    },
+    "staff_initial": {
+      "text": "Phiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\nGR-3D3270C49936\n\nTheo dõi và xử lý đơn hàng.\n\nChi tiết đơn hàng\nChờ xác nhận\nNgười mua\n\nQA Split Fixture · 0900000011\n\nSynthetic QA address\n\nThời gian: 15:31:17 27/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-29\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 6.380.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 6.460.000 ₫\n\nThao tác\nĐã xác nhậnHủy đơn hàng\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-29\n\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nNhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-29\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nLịch sử đơn hàng",
+      "controls": [
+        [
+          "BUTTON",
+          "Đăng xuất"
+        ],
+        [
+          "A",
+          "Sản phẩm"
+        ],
+        [
+          "A",
+          "Danh mục & thuộc tính"
+        ],
+        [
+          "A",
+          "Khuyến mãi"
+        ],
+        [
+          "A",
+          "Đơn hàng"
+        ],
+        [
+          "A",
+          "Checkout"
+        ],
+        [
+          "A",
+          "Hậu mãi"
+        ],
+        [
+          "A",
+          "Business Solutions"
+        ],
+        [
+          "A",
+          "Khách hàng"
+        ],
+        [
+          "A",
+          "Doanh nghiệp"
+        ],
+        [
+          "A",
+          "Đánh giá"
+        ],
+        [
+          "A",
+          "Nội dung"
+        ],
+        [
+          "A",
+          "Quyền truy cập"
+        ],
+        [
+          "A",
+          "← Đơn hàng"
+        ],
+        [
+          "BUTTON",
+          "Đã xác nhận"
+        ],
+        [
+          "BUTTON",
+          "Hủy đơn hàng"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "BUTTON",
+          "Đổi lịch giao nhận"
+        ],
+        [
+          "BUTTON",
+          "Đang vận chuyển"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "BUTTON",
+          "Đổi lịch giao nhận"
+        ],
+        [
+          "BUTTON",
+          "Đang vận chuyển"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử đơn hàng"
+        ]
+      ]
+    },
+    "group1_start_confirmation": {
+      "text": "Phiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\nGR-3D3270C49936\n\nTheo dõi và xử lý đơn hàng.\n\nĐã cập nhật trạng thái.\n\nChi tiết đơn hàng\nĐã xác nhận\nNgười mua\n\nQA Split Fixture · 0900000011\n\nSynthetic QA address\n\nThời gian: 15:31:17 27/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-29\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 6.380.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 6.460.000 ₫\n\nThao tác\nĐang giaoHủy đơn hàng\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-29\n\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nXác nhận: Đang vận chuyển\nXác nhận\nHủy\nNhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-29\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nLịch sử đơn hàng",
+      "controls": [
+        [
+          "BUTTON",
+          "Đăng xuất"
+        ],
+        [
+          "A",
+          "Sản phẩm"
+        ],
+        [
+          "A",
+          "Danh mục & thuộc tính"
+        ],
+        [
+          "A",
+          "Khuyến mãi"
+        ],
+        [
+          "A",
+          "Đơn hàng"
+        ],
+        [
+          "A",
+          "Checkout"
+        ],
+        [
+          "A",
+          "Hậu mãi"
+        ],
+        [
+          "A",
+          "Business Solutions"
+        ],
+        [
+          "A",
+          "Khách hàng"
+        ],
+        [
+          "A",
+          "Doanh nghiệp"
+        ],
+        [
+          "A",
+          "Đánh giá"
+        ],
+        [
+          "A",
+          "Nội dung"
+        ],
+        [
+          "A",
+          "Quyền truy cập"
+        ],
+        [
+          "A",
+          "← Đơn hàng"
+        ],
+        [
+          "BUTTON",
+          "Đang giao"
+        ],
+        [
+          "BUTTON",
+          "Hủy đơn hàng"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "BUTTON",
+          "Đổi lịch giao nhận"
+        ],
+        [
+          "BUTTON",
+          "Đang vận chuyển"
+        ],
+        [
+          "BUTTON",
+          "Xác nhận"
+        ],
+        [
+          "BUTTON",
+          "Hủy"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "BUTTON",
+          "Đổi lịch giao nhận"
+        ],
+        [
+          "BUTTON",
+          "Đang vận chuyển"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử đơn hàng"
+        ]
+      ]
+    },
+    "staff_first_transit": {
+      "text": "Phiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\nGR-3D3270C49936\n\nTheo dõi và xử lý đơn hàng.\n\nĐã cập nhật trạng thái.\n\nChi tiết đơn hàng\nĐã xác nhận\nNgười mua\n\nQA Split Fixture · 0900000011\n\nSynthetic QA address\n\nThời gian: 15:31:17 27/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-29\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 6.380.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 6.460.000 ₫\n\nThao tác\nĐang giao\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang vận chuyển\n\nLịch hẹn: 2026-12-29\n\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n\nLịch sử nhóm\nHoàn thành\nNhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-29\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nLịch sử đơn hàng",
+      "controls": [
+        [
+          "BUTTON",
+          "Đăng xuất"
+        ],
+        [
+          "A",
+          "Sản phẩm"
+        ],
+        [
+          "A",
+          "Danh mục & thuộc tính"
+        ],
+        [
+          "A",
+          "Khuyến mãi"
+        ],
+        [
+          "A",
+          "Đơn hàng"
+        ],
+        [
+          "A",
+          "Checkout"
+        ],
+        [
+          "A",
+          "Hậu mãi"
+        ],
+        [
+          "A",
+          "Business Solutions"
+        ],
+        [
+          "A",
+          "Khách hàng"
+        ],
+        [
+          "A",
+          "Doanh nghiệp"
+        ],
+        [
+          "A",
+          "Đánh giá"
+        ],
+        [
+          "A",
+          "Nội dung"
+        ],
+        [
+          "A",
+          "Quyền truy cập"
+        ],
+        [
+          "A",
+          "← Đơn hàng"
+        ],
+        [
+          "BUTTON",
+          "Đang giao"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "BUTTON",
+          "Hoàn thành"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "BUTTON",
+          "Đổi lịch giao nhận"
+        ],
+        [
+          "BUTTON",
+          "Đang vận chuyển"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử đơn hàng"
+        ]
+      ]
+    },
+    "staff_partial": {
+      "text": "Phiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\nGR-3D3270C49936\n\nTheo dõi và xử lý đơn hàng.\n\nĐã cập nhật trạng thái.\n\nChi tiết đơn hàng\nĐã xác nhận\nNgười mua\n\nQA Split Fixture · 0900000011\n\nSynthetic QA address\n\nThời gian: 15:31:17 27/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-29\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 6.380.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 6.460.000 ₫\n\nThao tác\nĐang giao\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nHoàn thành\n\nLịch hẹn: 2026-12-29\n\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n\nLịch sử nhóm\nNhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-29\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nLịch sử đơn hàng",
+      "controls": [
+        [
+          "BUTTON",
+          "Đăng xuất"
+        ],
+        [
+          "A",
+          "Sản phẩm"
+        ],
+        [
+          "A",
+          "Danh mục & thuộc tính"
+        ],
+        [
+          "A",
+          "Khuyến mãi"
+        ],
+        [
+          "A",
+          "Đơn hàng"
+        ],
+        [
+          "A",
+          "Checkout"
+        ],
+        [
+          "A",
+          "Hậu mãi"
+        ],
+        [
+          "A",
+          "Business Solutions"
+        ],
+        [
+          "A",
+          "Khách hàng"
+        ],
+        [
+          "A",
+          "Doanh nghiệp"
+        ],
+        [
+          "A",
+          "Đánh giá"
+        ],
+        [
+          "A",
+          "Nội dung"
+        ],
+        [
+          "A",
+          "Quyền truy cập"
+        ],
+        [
+          "A",
+          "← Đơn hàng"
+        ],
+        [
+          "BUTTON",
+          "Đang giao"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "BUTTON",
+          "Đổi lịch giao nhận"
+        ],
+        [
+          "BUTTON",
+          "Đang vận chuyển"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử đơn hàng"
+        ]
+      ]
+    },
+    "customer_partial": {
+      "text": "← Đơn hàng của tôi\nCHI TIẾT ĐƠN HÀNG\nGR-3D3270C49936\n\nNgày đặt: 27 thg 12, 2026\n\nTrạng thái đơn hàng\nĐã xác nhận\nNhóm giao nhận\nNhóm 1 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐã hoàn thành\n\nLịch hiện tại: 2026-12-29\n\nGhế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1\nLịch sử nhóm\nNhóm 2 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hiện tại: 2026-12-29\n\nGhế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\nLịch sử nhóm\nĐổi lịch giao nhận\nLịch sử đơn hàng\nTải lại thông tin\nTải xác nhận đơn hàng (.json)\nKhông phải hóa đơn thuế hoặc chứng từ thanh toán.\nSản phẩm đã mua\nGhế băng Mộc\nGỗ tối\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-DARK\n3.190.000 ₫\nGhế băng Mộc\nGỗ tự nhiên\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-NATURAL\n3.190.000 ₫\nThông tin giao hàng\n\nQA Split Fixture\n\nSynthetic QA address\n\n0900000011\n\nTóm tắt đơn hàng\nGiá sản phẩm\n6.380.000 ₫\nƯu đãi sản phẩm\n−0 ₫\nGiao nhận\n80.000 ₫\nTổng đơn hàng\n6.460.000 ₫\nThanh toán\nKhi nhận hàng\nHỗ trợ sau mua",
+      "controls": [
+        [
+          "A",
+          "← Đơn hàng của tôi"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "BUTTON",
+          "Đổi lịch giao nhận"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử đơn hàng"
+        ],
+        [
+          "BUTTON",
+          "Tải lại thông tin"
+        ],
+        [
+          "BUTTON",
+          "Tải xác nhận đơn hàng (.json)"
+        ],
+        [
+          "A",
+          "Hỗ trợ sau mua"
+        ]
+      ]
+    },
+    "staff_all_groups_final": {
+      "text": "Phiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\nGR-3D3270C49936\n\nTheo dõi và xử lý đơn hàng.\n\nChi tiết đơn hàng\nĐã giao\nNgười mua\n\nQA Split Fixture · 0900000011\n\nSynthetic QA address\n\nThời gian: 15:31:17 27/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tự nhiên · SKU MOC-NATURAL · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-29\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 6.380.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 6.460.000 ₫\n\nThao tác\n\nKhông có thao tác ở trạng thái này.\n\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nHoàn thành\n\nLịch hẹn: 2026-12-29\n\nGhế băng Mộc · Gỗ tự nhiên · SKU MOC-NATURAL × 1\n\nLịch sử nhóm\nNhóm 2 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nHoàn thành\n\nLịch hẹn: 2026-12-29\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nLịch sử đơn hàng",
+      "controls": [
+        [
+          "BUTTON",
+          "Đăng xuất"
+        ],
+        [
+          "A",
+          "Sản phẩm"
+        ],
+        [
+          "A",
+          "Danh mục & thuộc tính"
+        ],
+        [
+          "A",
+          "Khuyến mãi"
+        ],
+        [
+          "A",
+          "Đơn hàng"
+        ],
+        [
+          "A",
+          "Checkout"
+        ],
+        [
+          "A",
+          "Hậu mãi"
+        ],
+        [
+          "A",
+          "Business Solutions"
+        ],
+        [
+          "A",
+          "Khách hàng"
+        ],
+        [
+          "A",
+          "Doanh nghiệp"
+        ],
+        [
+          "A",
+          "Đánh giá"
+        ],
+        [
+          "A",
+          "Nội dung"
+        ],
+        [
+          "A",
+          "Quyền truy cập"
+        ],
+        [
+          "A",
+          "← Đơn hàng"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử đơn hàng"
+        ]
+      ]
+    },
+    "customer_all_groups_final": {
+      "text": "← Đơn hàng của tôi\nCHI TIẾT ĐƠN HÀNG\nGR-3D3270C49936\n\nNgày đặt: 27 thg 12, 2026\n\nTrạng thái đơn hàng\nĐã giao\nNhóm giao nhận\nNhóm 1 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐã hoàn thành\n\nLịch hiện tại: 2026-12-29\n\nGhế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1\nLịch sử nhóm\nNhóm 2 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐã hoàn thành\n\nLịch hiện tại: 2026-12-29\n\nGhế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\nLịch sử nhóm\nLịch sử đơn hàng\nTải lại thông tin\nTải xác nhận đơn hàng (.json)\nKhông phải hóa đơn thuế hoặc chứng từ thanh toán.\nSản phẩm đã mua\nGhế băng Mộc\nGỗ tối\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-DARK\n3.190.000 ₫\nGhế băng Mộc\nGỗ tự nhiên\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-NATURAL\n3.190.000 ₫\nThông tin giao hàng\n\nQA Split Fixture\n\nSynthetic QA address\n\n0900000011\n\nTóm tắt đơn hàng\nGiá sản phẩm\n6.380.000 ₫\nƯu đãi sản phẩm\n−0 ₫\nGiao nhận\n80.000 ₫\nTổng đơn hàng\n6.460.000 ₫\nThanh toán\nKhi nhận hàng\nHỗ trợ sau mua",
+      "controls": [
+        [
+          "A",
+          "← Đơn hàng của tôi"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử đơn hàng"
+        ],
+        [
+          "BUTTON",
+          "Tải lại thông tin"
+        ],
+        [
+          "BUTTON",
+          "Tải xác nhận đơn hàng (.json)"
+        ],
+        [
+          "A",
+          "Hỗ trợ sau mua"
+        ]
+      ]
+    },
+    "final_public_payment_projection": {
+      "status": "delivered",
+      "total_vnd": 6460000,
+      "payment_method": "cod"
+    },
+    "final_confirmed": {
+      "text": "← Đơn hàng của tôi\nCHI TIẾT ĐƠN HÀNG\nGR-3D3270C49936\n\nNgày đặt: 27 thg 12, 2026\n\nTrạng thái đơn hàng\nĐã giao\nNhóm giao nhận\nNhóm 1 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐã hoàn thành\n\nLịch hiện tại: 2026-12-29\n\nGhế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1\nLịch sử nhóm\nNhóm 2 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐã hoàn thành\n\nLịch hiện tại: 2026-12-29\n\nGhế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\nLịch sử nhóm\nLịch sử đơn hàng\nTải lại thông tin\nTải xác nhận đơn hàng (.json)\nKhông phải hóa đơn thuế hoặc chứng từ thanh toán.\nSản phẩm đã mua\nGhế băng Mộc\nGỗ tối\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-DARK\n3.190.000 ₫\nGhế băng Mộc\nGỗ tự nhiên\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-NATURAL\n3.190.000 ₫\nThông tin giao hàng\n\nQA Split Fixture\n\nSynthetic QA address\n\n0900000011\n\nTóm tắt đơn hàng\nGiá sản phẩm\n6.380.000 ₫\nƯu đãi sản phẩm\n−0 ₫\nGiao nhận\n80.000 ₫\nTổng đơn hàng\n6.460.000 ₫\nThanh toán\nKhi nhận hàng\nHỗ trợ sau mua",
+      "controls": [
+        [
+          "A",
+          "← Đơn hàng của tôi"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử nhóm"
+        ],
+        [
+          "SUMMARY",
+          "Lịch sử đơn hàng"
+        ],
+        [
+          "BUTTON",
+          "Tải lại thông tin"
+        ],
+        [
+          "BUTTON",
+          "Tải xác nhận đơn hàng (.json)"
+        ],
+        [
+          "A",
+          "Hỗ trợ sau mua"
+        ]
+      ]
+    }
+  },
+  "trace": [
+    [
+      "CUSTOMER",
+      "GET",
+      401,
+      "me"
+    ],
+    [
+      "CUSTOMER",
+      "POST",
+      200,
+      "auth/login"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "membership/businesses"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "saved"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "me/addresses"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "saved"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "engagement/lists"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "me/profile"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders/3d3270c4-9936-4fce-bff0-36d36773a604"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders/3d3270c4-9936-4fce-bff0-36d36773a604"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "STAFF",
+      "GET",
+      401,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "GET",
+      401,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "GET",
+      401,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "POST",
+      204,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/products"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/readiness/products"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "STAFF",
+      "PATCH",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "STAFF",
+      "POST",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillments/bf256db6-310f-4e57-90e7-265fddfa9208/transition"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "STAFF",
+      "POST",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillments/bf256db6-310f-4e57-90e7-265fddfa9208/transition"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders/3d3270c4-9936-4fce-bff0-36d36773a604"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders/3d3270c4-9936-4fce-bff0-36d36773a604"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "STAFF",
+      "POST",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillments/a8cd02fe-4c20-4b20-aa48-ffb1b9152af4/transition"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "STAFF",
+      "POST",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillments/a8cd02fe-4c20-4b20-aa48-ffb1b9152af4/transition"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/session"
+    ],
+    [
+      "STAFF",
+      "GET",
+      200,
+      "admin/orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders/3d3270c4-9936-4fce-bff0-36d36773a604"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders/3d3270c4-9936-4fce-bff0-36d36773a604"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders/3d3270c4-9936-4fce-bff0-36d36773a604/fulfillment"
+    ],
+    [
+      "CUSTOMER",
+      "GET",
+      200,
+      "orders/3d3270c4-9936-4fce-bff0-36d36773a604"
+    ]
+  ]
+}
