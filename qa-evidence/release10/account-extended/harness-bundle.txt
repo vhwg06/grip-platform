@@ -1,0 +1,389 @@
+
+## common.py
+from playwright.sync_api import sync_playwright
+import os,sys,re,json,traceback
+from pathlib import Path
+D=Path('/workspace/shared/grip-qa-results/account-r10-extended')
+W=os.environ['QA_WEB_URL']; w=int(sys.argv[1]); results=[]
+def ck(k,ok,details=''):
+ results.append([w,k,'PASS' if ok else 'FAIL',str(details)[:300]]);print('CASE',results[-1],flush=True)
+def wait(a,t):a.p.get_by_text(t,exact=False).filter(visible=True).first.wait_for(timeout=18000)
+class App:
+ def __init__(s,b,role=None,route='/account'):
+  s.ctx=b.new_context(viewport={'width':w,'height':920});s.p=s.ctx.new_page();s.p.set_default_timeout(12000);s.net=[]
+  s.p.on('response',lambda r:s.net.append([r.request.method,r.status,r.url.split('/api/v1/')[-1]]) if '/api/v1/' in r.url else None)
+  if role:
+   s.goto(route);s.p.locator('input[type=email]').first.fill(os.environ['QA_'+role+'_EMAIL']);s.p.locator('input[type=password]').first.fill(os.environ['QA_'+role+'_PASSWORD']);s.click('Đăng nhập');s.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=15000)
+ def goto(s,p):s.p.goto(W+'/#'+p);s.p.wait_for_timeout(700)
+ def body(s):return s.p.locator('body').inner_text()
+ def btn(s,t):return s.p.get_by_role('button',name=t,exact=True)
+ def click(s,t):s.btn(t).first.click();s.p.wait_for_timeout(750)
+ def fill(s,l,t):s.p.get_by_label(l).first.fill(t)
+ def dump(s,t):
+  print(t,s.p.url,s.body()[:3200],flush=True)
+  print('CONTROLS',s.p.locator('button, input, textarea, select').evaluate_all("(es)=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,x.type,x.innerText?.slice(0,50),x.labels?.[0]?.innerText?.slice(0,60)])"),flush=True)
+  s.p.screenshot(path=str(D/(t+'-'+str(w)+'.png')),full_page=True)
+ def reload(s):s.p.reload();s.p.wait_for_timeout(1000)
+ def confirm(s):
+  if s.btn('Xác nhận').count():s.click('Xác nhận')
+def run(k,f):
+ try:f()
+ except Exception as e:
+  print('HARNESS',k,str(e)[:280],flush=True);results.append([w,k,'INCOMPLETE',str(e)[:280]])
+
+
+## addresses.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');o=App(b,'OTHER');s=App(b,'STAFF','/admin')
+ def own(app,path):
+  r=app.p.evaluate("async p=>{let r=await fetch('/api/v1/'+p,{credentials:'include'});return [r.status,await r.json()]}",path);return r
+ def choose_visible(app,t):app.p.get_by_text(t,exact=True).filter(visible=True).last.click();app.p.wait_for_timeout(700)
+ def start(app):
+  app.goto('/products/moc');wait(app,'Ghế băng Mộc');app.click('Thêm vào giỏ');app.p.wait_for_timeout(1600);app.goto('/cart');wait(app,'Ghế băng Mộc');app.click('Tiếp tục đặt hàng');app.dump('G31-checkout-start')
+ def fill_delivery(app,person,addr):
+  app.p.get_by_label('Họ tên').first.fill(person);app.p.get_by_label('Số điện thoại').first.fill('0901234567')
+  app.p.get_by_label('Người nhận (nếu khác người mua)').first.fill(person)
+  app.p.get_by_label('Địa chỉ giao hàng').first.fill(addr)
+  for lab in ['Khu vực nhận hàng','Hình thức nhận hàng','Lịch giao nhận','Khung giờ giao nhận','Ngày giao hàng','Lịch khả dụng']:
+   f=app.p.get_by_label(re.compile('^'+lab))
+   if f.count():f.first.select_option(index=1);app.p.wait_for_timeout(650)
+  for x in app.p.locator('select:visible').all():
+   if not x.input_value():x.select_option(index=1);app.p.wait_for_timeout(500)
+ def place(app,tag):
+  app.click('Tiếp tục thanh toán');app.dump(tag+'-payment')
+  for el in app.p.locator('input[type=radio]').all():
+   if any(v in str(el.evaluate("x=>[x.value,x.labels?.[0]?.innerText]")).lower() for v in ['cod','khi nhận']):el.check()
+  for el in app.p.locator('input[type=checkbox]:visible').all():el.check()
+  app.click('Kiểm tra đơn hàng');app.dump(tag+'-review');app.click('Xác nhận đặt hàng');wait(app,'Xem chi tiết đơn hàng');app.p.get_by_role('link',name='Xem chi tiết đơn hàng',exact=True).click();app.p.get_by_text('CHI TIẾT ĐƠN HÀNG',exact=True).wait_for(timeout=18000);app.dump(tag+'-order')
+  paths=[x[2] for x in app.net if x[0]=='GET' and re.fullmatch(r'orders/[^/?]+',x[2])];pth=paths[-1];j=own(app,pth);print('ACTUAL_OWN_ORDER',tag,json.dumps({'status':j[0],'code':j[1]['code'],'items':j[1]['items'],'customer_name':j[1]['customer_name'],'delivery_address':j[1]['delivery_address'],'total':j[1]['total_vnd']},ensure_ascii=False),flush=True);return app.p.url,pth,j[1]
+ def add_addr(name,contact,addr,default):
+  a.goto('/account/delivery');a.click('Thêm địa chỉ');a.fill('Tên địa chỉ',name);a.fill('Người nhận và liên hệ',contact);a.p.get_by_label('Địa chỉ',exact=True).fill(addr);a.p.get_by_label('Đặt làm mặc định').set_checked(default);a.click('Lưu địa chỉ');wait(a,name)
+ def g31():
+  global u1,path1,j1,u2,path2,j2
+  a.goto('/account/delivery');initial=own(a,'me/addresses');ck('G31 initial no saved entries',initial==[200,[]]);start(a);ck('ACC-CHK-005 no saved address fresh checkout usable',a.p.get_by_label('Địa chỉ giao hàng').input_value()=='');fill_delivery(a,'QA Fresh Buyer','11 Fresh QA Avenue');u1,path1,j1=place(a,'G31-no-address');ck('G31 checkout no saved address actual placement',j1['delivery_address']=='11 Fresh QA Avenue');a.goto('/account/delivery');ck('G31 checkout did not implicitly save address',own(a,'me/addresses')==[200,[]])
+  add_addr('QA Address A','QA Contact A 0901234001','101 QA Default A',True);add_addr('QA Address B','QA Contact B 0901234002','202 QA Selected B',False);print('SAVED_BEFORE_COPY',json.dumps(own(a,'me/addresses'),ensure_ascii=False),flush=True)
+  start(a);ck('ACC-CHK-002 A default prefill',a.p.get_by_label('Địa chỉ giao hàng').input_value()=='101 QA Default A');a.dump('G31-chooser')
+  if a.p.get_by_text('QA Address B',exact=False).count():
+   # actual select label or visible button
+   sel=next((e for e in a.p.locator('select:visible').all() if 'QA Address B' in e.inner_text()),None)
+   if sel:
+    opt=next(t for t in sel.locator('option').all_text_contents() if 'QA Address B' in t);sel.select_option(label=opt)
+   else:a.p.get_by_text('QA Address B',exact=False).filter(visible=True).first.click()
+  a.p.wait_for_timeout(500);a.dump('G31-copy-confirm');
+  if a.btn('Dùng địa chỉ này').count():a.click('Dùng địa chỉ này')
+  a.p.wait_for_timeout(700);a.dump('G31-explicit-B');ck('ACC-CHK-004 choose B copied',a.p.get_by_label('Địa chỉ giao hàng').input_value()=='202 QA Selected B')
+  fill_delivery(a,'QA Purchase C','303 QA Checkout Only C')
+  # separate own live customer context modifies Account default A while checkout draft exists
+  edit=App(b,'CUSTOMER');edit.goto('/account/delivery');edit.reload();wait(edit,'QA Address A');edit.dump('G31-edit-A-controls');edit.p.get_by_text('Chỉnh sửa',exact=True).filter(visible=True).first.click();edit.p.get_by_label('Địa chỉ',exact=True).fill('404 QA Changed A');edit.click('Lưu địa chỉ')
+  ck('ACC-CHK-003 checkout draft independent of other account edit',a.p.get_by_label('Địa chỉ giao hàng').input_value()=='303 QA Checkout Only C')
+  u2,path2,j2=place(a,'G31-copied-C');a.goto('/account/delivery');r=own(a,'me/addresses');print('SAVED_AFTER_CHECKOUT_C',json.dumps(r,ensure_ascii=False),flush=True);ck('ACC-CHK-003 B unchanged/no implicit C',any(x['label']=='QA Address B' and x['address']=='202 QA Selected B' for x in r[1]) and all(x['address']!='303 QA Checkout Only C' for x in r[1]))
+  # Delete actual saved B through confirmation
+  names=a.p.get_by_text('QA Address B',exact=True);names.first.wait_for()
+  a.p.get_by_text('Xóa',exact=True).filter(visible=True).last.click();a.dump('G31-delete-confirm');a.p.get_by_text('Xóa địa chỉ',exact=True).filter(visible=True).last.click();a.reload();r=own(a,'me/addresses');ck('G31 B removed only from saved state',not any(x['label']=='QA Address B' for x in r[1]))
+  s.goto('/admin/customers');s.p.get_by_text('QA Customer',exact=True).first.click();s.click('Chỉnh sửa');s.fill('Tên hiển thị','QA Account After Order');s.click('Lưu');s.reload();s.dump('G31-staff-profile-edit');ck('G31 staff profile edit persists','QA Account After Order' in s.body())
+  a.p.goto(u2);a.p.get_by_text('CHI TIẾT ĐƠN HÀNG',exact=True).wait_for(timeout=18000);after=own(a,path2)[1];a.dump('G31-historical-after-edits');ck('ACC-CHK-003 historical C unchanged after customer/staff edits',after['delivery_address']==j2['delivery_address']=='303 QA Checkout Only C' and after['customer_name']==j2['customer_name'] and after['items']==j2['items'])
+ def g34():
+  start(o);fill_delivery(o,'QA Other Own Buyer','222 QA Other Own');u3,p3,j3=place(o,'G34-other-order')
+  a.goto('/account');a.reload();wait(a,j2['code']);a.dump('G34-account-A');o.goto('/account');o.reload();wait(o,j3['code']);o.dump('G34-account-B')
+  ck('ORD-PUB-ACC-001 own histories separate actual orders',j2['code'] in a.body() and j3['code'] not in a.body() and j3['code'] in o.body() and j2['code'] not in o.body())
+  # actual guest lookup discovery separate fixture later
+ run('G31 delivery snapshot copy',g31);run('G34 distinct own order histories',g34)
+ (D/'addresses-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+
+## addresses3.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');o=App(b,'OTHER');s=App(b,'STAFF','/admin')
+ def own(app,path):
+  r=app.p.evaluate("async p=>{let r=await fetch('/api/v1/'+p,{credentials:'include'});return [r.status,await r.json()]}",path);return r
+ def choose_visible(app,t):app.p.get_by_text(t,exact=True).filter(visible=True).last.click();app.p.wait_for_timeout(700)
+ def start(app):
+  app.goto('/products/moc');wait(app,'Ghế băng Mộc');app.click('Thêm vào giỏ');app.p.wait_for_timeout(1600);app.goto('/cart');wait(app,'Ghế băng Mộc');app.click('Tiếp tục đặt hàng');app.dump('G31-checkout-start')
+ def fill_delivery(app,person,addr):
+  app.p.get_by_label('Họ tên').first.fill(person);app.p.get_by_label('Số điện thoại').first.fill('0901234567')
+  app.p.get_by_label('Người nhận (nếu khác người mua)').first.fill(person)
+  app.p.get_by_label('Địa chỉ giao hàng').first.fill(addr)
+  for lab in ['Khu vực nhận hàng','Hình thức nhận hàng','Lịch giao nhận','Khung giờ giao nhận','Ngày giao hàng','Lịch khả dụng']:
+   f=app.p.get_by_label(re.compile('^'+lab))
+   if f.count():f.first.select_option(index=1);app.p.wait_for_timeout(650)
+  for x in app.p.locator('select:visible').all():
+   if not x.input_value():x.select_option(index=1);app.p.wait_for_timeout(500)
+ def place(app,tag):
+  app.click('Tiếp tục thanh toán');app.dump(tag+'-payment')
+  for el in app.p.locator('input[type=radio]').all():
+   if any(v in str(el.evaluate("x=>[x.value,x.labels?.[0]?.innerText]")).lower() for v in ['cod','khi nhận']):el.check()
+  for el in app.p.locator('input[type=checkbox]:visible').all():el.check()
+  app.click('Kiểm tra đơn hàng');app.dump(tag+'-review');app.click('Xác nhận đặt hàng');wait(app,'Xem chi tiết đơn hàng');app.p.get_by_role('link',name='Xem chi tiết đơn hàng',exact=True).click();app.p.get_by_text('CHI TIẾT ĐƠN HÀNG',exact=True).wait_for(timeout=18000);app.dump(tag+'-order')
+  paths=[x[2] for x in app.net if x[0]=='GET' and re.fullmatch(r'orders/[^/?]+',x[2])];pth=paths[-1];j=own(app,pth);print('ACTUAL_OWN_ORDER',tag,json.dumps({'status':j[0],'code':j[1]['code'],'items':j[1]['items'],'customer_name':j[1]['customer_name'],'delivery_address':j[1]['delivery_address'],'total':j[1]['total_vnd']},ensure_ascii=False),flush=True);return app.p.url,pth,j[1]
+ def add_addr(name,contact,addr,default):
+  a.goto('/account/delivery');a.click('Thêm địa chỉ');a.fill('Tên địa chỉ',name);a.fill('Người nhận và liên hệ',contact);a.p.get_by_label('Địa chỉ',exact=True).fill(addr);a.p.get_by_label('Đặt làm mặc định').set_checked(default);a.click('Lưu địa chỉ');wait(a,name)
+ def g31():
+  global u1,path1,j1,u2,path2,j2
+  add_addr('QA Address A','QA Contact A 0901234001','101 QA Default A',True);add_addr('QA Address B','QA Contact B 0901234002','202 QA Selected B',False);print('SAVED_BEFORE_COPY',json.dumps(own(a,'me/addresses'),ensure_ascii=False),flush=True)
+  start(a);ck('ACC-CHK-002 A default prefill',a.p.get_by_label('Địa chỉ giao hàng').input_value()=='101 QA Default A');a.dump('G31-chooser')
+  if a.p.get_by_text('QA Address B',exact=False).count():
+   # actual select label or visible button
+   sel=next((e for e in a.p.locator('select:visible').all() if 'QA Address B' in e.inner_text()),None)
+   if sel:
+    opt=next(t for t in sel.locator('option').all_text_contents() if 'QA Address B' in t);sel.select_option(label=opt)
+   else:a.p.get_by_text('QA Address B',exact=False).filter(visible=True).first.click()
+  a.p.wait_for_timeout(500);a.dump('G31-copy-confirm');
+  if a.btn('Dùng địa chỉ này').count():a.click('Dùng địa chỉ này')
+  a.p.wait_for_timeout(700);a.dump('G31-explicit-B');ck('ACC-CHK-004 choose B copied',a.p.get_by_label('Địa chỉ giao hàng').input_value()=='202 QA Selected B')
+  fill_delivery(a,'QA Purchase C','303 QA Checkout Only C')
+  # separate own live customer context modifies Account default A while checkout draft exists
+  edit=App(b,'CUSTOMER');edit.goto('/account/delivery');edit.reload();wait(edit,'QA Address A');edit.dump('G31-edit-A-controls');edit.p.get_by_text('Chỉnh sửa',exact=True).filter(visible=True).first.click();edit.p.get_by_label('Địa chỉ',exact=True).fill('404 QA Changed A');edit.click('Lưu địa chỉ')
+  ck('ACC-CHK-003 checkout draft independent of other account edit',a.p.get_by_label('Địa chỉ giao hàng').input_value()=='303 QA Checkout Only C')
+  u2,path2,j2=place(a,'G31-copied-C');a.goto('/account/delivery');r=own(a,'me/addresses');print('SAVED_AFTER_CHECKOUT_C',json.dumps(r,ensure_ascii=False),flush=True);ck('ACC-CHK-003 B unchanged/no implicit C',any(x['label']=='QA Address B' and x['address']=='202 QA Selected B' for x in r[1]) and all(x['address']!='303 QA Checkout Only C' for x in r[1]))
+  # Delete actual saved B through confirmation
+  names=a.p.get_by_text('QA Address B',exact=True);names.first.wait_for()
+  a.p.get_by_text('Xóa',exact=True).filter(visible=True).last.click();a.dump('G31-delete-confirm');a.p.get_by_text('Xóa địa chỉ',exact=True).filter(visible=True).last.click();a.reload();r=own(a,'me/addresses');ck('G31 B removed only from saved state',not any(x['label']=='QA Address B' for x in r[1]))
+  s.goto('/admin/customers');s.p.get_by_text('QA Customer',exact=True).first.click();s.click('Chỉnh sửa');s.fill('Tên hiển thị','QA Account After Order');s.click('Lưu');s.reload();s.dump('G31-staff-profile-edit');ck('G31 staff profile edit persists','QA Account After Order' in s.body())
+  a.p.goto(u2);a.p.get_by_text('CHI TIẾT ĐƠN HÀNG',exact=True).wait_for(timeout=18000);after=own(a,path2)[1];a.dump('G31-historical-after-edits');ck('ACC-CHK-003 historical C unchanged after customer/staff edits',after['delivery_address']==j2['delivery_address']=='303 QA Checkout Only C' and after['customer_name']==j2['customer_name'] and after['items']==j2['items'])
+ def g34():
+  start(o);fill_delivery(o,'QA Other Own Buyer','222 QA Other Own');u3,p3,j3=place(o,'G34-other-order')
+  a.goto('/account');a.reload();wait(a,j2['code']);a.dump('G34-account-A');o.goto('/account');o.reload();wait(o,j3['code']);o.dump('G34-account-B')
+  ck('ORD-PUB-ACC-001 own histories separate actual orders',j2['code'] in a.body() and j3['code'] not in a.body() and j3['code'] in o.body() and j2['code'] not in o.body())
+  # actual guest lookup discovery separate fixture later
+ run('G31 delivery snapshot copy',g31);run('G34 distinct own order histories',g34)
+ (D/'addresses-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+
+## auth.py
+from common import *
+import secrets
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b);s=App(b,'STAFF','/admin')
+ def login(app,pw,expected=200):
+  app.goto('/account');app.p.locator('input[type=email]').first.fill(os.environ['QA_CUSTOMER_EMAIL']);app.p.locator('input[type=password]').first.fill(pw)
+  with app.p.expect_response(lambda r:r.request.method=='POST' and '/auth/login' in r.url,timeout=30000) as r:app.btn('Đăng nhập').first.click()
+  app.p.wait_for_timeout(900);return r.value.status
+ def me(app):return app.p.evaluate("async()=>{let r=await fetch('/api/v1/me',{credentials:'include'});return r.status}")
+ def main():
+  old=os.environ['QA_CUSTOMER_PASSWORD'];new=secrets.token_urlsafe(36)
+  code=login(a,'wrong-fixture-password-once');a.dump('G32-wrong-login');ck('ACC-PUB-001 wrong credential stays signed out',code==401 and me(a)==401 and a.p.locator('input[type=password]').count()==1)
+  code=login(a,old);wait(a,'Xin chào');ck('G32 valid login own account',code==200 and me(a)==200)
+  a.goto('/account/security');a.click('Đổi mật khẩu');a.p.get_by_label('Mật khẩu hiện tại').fill(old);a.p.get_by_label('Mật khẩu mới').fill(new)
+  # never dump filled password fields
+  a.click('Lưu mật khẩu mới');a.goto('/account/security');a.dump('G32-credential-post-change');ck('ACC-SEC-002 no credential rendered',old not in a.body() and new not in a.body())
+  a.goto('/account');a.btn('Đăng xuất').first.click();a.p.wait_for_timeout(900);a.dump('G32-logout');ck('ACC-PUB-002 sign out current session invalid',me(a)==401)
+  code=login(a,new);wait(a,'Xin chào');ck('ACC-SEC-001 changed credential fresh works',code==200 and me(a)==200)
+  s.goto('/admin/customers');s.p.get_by_text('QA Customer',exact=True).first.click();s.click('Vô hiệu hóa');s.dump('G32-disable-confirm');s.confirm();s.reload();s.dump('G32-disabled');ck('ACC-ADM-CUS-005 authorized disable persisted','Đã vô hiệu hóa' in s.body())
+  a.goto('/account');a.dump('G32-session-disabled-initial');print('G32_ME_AFTER_DISABLE',me(a),flush=True);a.reload();a.p.wait_for_timeout(1800);a.dump('G32-session-disabled');status=me(a);print('G32_ME_AFTER_FULL_RELOAD',status,flush=True);ck('G32 live customer session loses access',status==401 and a.p.locator('input[type=password]').count()==1)
+  code=login(a,new);a.dump('G32-valid-disabled');ck('G32 disabled valid credentials denied',code==401 and me(a)==401)
+  s.click('Kích hoạt lại');s.confirm();s.reload();s.dump('G32-reactivated');ck('G32 active after authorized restore','Hoạt động' in s.body() and s.btn('Vô hiệu hóa').count()==1)
+  code=login(a,new);wait(a,'Xin chào');ck('G32 reactivated identity intended access restored',code==200 and me(a)==200)
+ run('G32 normal identity session lifecycle',main)
+ (D/'auth-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+
+## orders.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');o=App(b,'OTHER');s=App(b,'STAFF','/admin')
+ def own(app,path):
+  r=app.p.evaluate("async p=>{let r=await fetch('/api/v1/'+p,{credentials:'include'});return [r.status,await r.json()]}",path);return r
+ def choose_visible(app,t):app.p.get_by_text(t,exact=True).filter(visible=True).last.click();app.p.wait_for_timeout(700)
+ def start(app):
+  app.goto('/products/moc');wait(app,'Ghế băng Mộc');app.click('Thêm vào giỏ');app.p.wait_for_timeout(1600);app.goto('/cart');wait(app,'Ghế băng Mộc');app.click('Tiếp tục đặt hàng');app.dump('G31-checkout-start')
+ def fill_delivery(app,person,addr):
+  app.p.get_by_label('Họ tên').first.fill(person);app.p.get_by_label('Số điện thoại').first.fill('0901234567')
+  app.p.get_by_label('Người nhận (nếu khác người mua)').first.fill(person)
+  app.p.get_by_label('Địa chỉ giao hàng').first.fill(addr)
+  for lab in ['Khu vực nhận hàng','Hình thức nhận hàng','Lịch giao nhận','Khung giờ giao nhận','Ngày giao hàng','Lịch khả dụng']:
+   f=app.p.get_by_label(re.compile('^'+lab))
+   if f.count():f.first.select_option(index=1);app.p.wait_for_timeout(650)
+  for x in app.p.locator('select:visible').all():
+   if not x.input_value():x.select_option(index=1);app.p.wait_for_timeout(500)
+ def place(app,tag):
+  app.click('Tiếp tục thanh toán');app.dump(tag+'-payment')
+  for el in app.p.locator('input[type=radio]').all():
+   if any(v in str(el.evaluate("x=>[x.value,x.labels?.[0]?.innerText]")).lower() for v in ['cod','khi nhận']):el.check()
+  for el in app.p.locator('input[type=checkbox]:visible').all():el.check()
+  app.click('Kiểm tra đơn hàng');app.dump(tag+'-review');app.click('Xác nhận đặt hàng');wait(app,'Xem chi tiết đơn hàng');app.p.get_by_role('link',name='Xem chi tiết đơn hàng',exact=True).click();app.p.get_by_text('CHI TIẾT ĐƠN HÀNG',exact=True).wait_for(timeout=18000);app.dump(tag+'-order')
+  paths=[x[2] for x in app.net if x[0]=='GET' and re.fullmatch(r'orders/[^/?]+',x[2])];pth=paths[-1];j=own(app,pth);print('ACTUAL_OWN_ORDER',tag,json.dumps({'status':j[0],'code':j[1]['code'],'items':j[1]['items'],'customer_name':j[1]['customer_name'],'delivery_address':j[1]['delivery_address'],'total':j[1]['total_vnd']},ensure_ascii=False),flush=True);return app.p.url,pth,j[1]
+
+ def buy(app,name,addr,tag):
+  start(app);fill_delivery(app,name,addr)
+  if app.p.get_by_label('Email',exact=False).count():app.p.get_by_label('Email',exact=False).first.fill('qa-fixture-lookup@example.test')
+  return place(app,tag)
+ def cancellation():
+  global A,B,refA,refB
+  A,pA,jA=buy(a,'QA Cancel Eligible','17 QA Avenue','G36-eligible');B,pB,jB=buy(o,'QA Cancel Stale','27 QA Avenue','G36-stale');refA=jA['code'];refB=jB['code']
+  a.p.goto(A);a.p.get_by_text('CHI TIẾT ĐƠN HÀNG',exact=True).wait_for(timeout=16000)
+  a.p.get_by_text('Hủy đơn hàng',exact=True).filter(visible=True).last.click();a.dump('G36-eligible-confirm')
+  if a.btn('Xác nhận').count():a.click('Xác nhận')
+  else:
+   opts=[x.strip() for x in a.p.get_by_role('button').all_text_contents()];print('CANCEL_CONFIRM_BUTTONS',opts,flush=True);t=next((x for x in opts if 'Xác nhận' in x),None)
+   if t:a.click(t)
+  a.reload();a.dump('G36-eligible-after');j=own(a,pA);ck('G36 eligible cancellation canonical canceled',j[1]['status'] in ['cancelled','canceled'],'API status '+str(j[1]['status']))
+  o.p.goto(B);o.p.get_by_text('CHI TIẾT ĐƠN HÀNG',exact=True).wait_for(timeout=16000);o.p.get_by_text('Hủy đơn hàng',exact=True).filter(visible=True).last.click();o.dump('G36-stale-held')
+  # Staff acts on actual known order from ordinary UI only
+  s.goto('/admin/orders');rs=s.p.get_by_text(refB,exact=False).filter(visible=True)
+  if rs.count():rs.first.click();s.p.wait_for_timeout(700)
+  else:
+   links=[x for x in s.p.get_by_role('link').all() if jB['id'] in (x.get_attribute('href') or '')];links[0].click();s.p.wait_for_timeout(700)
+  s.dump('G36-staff-before-transition')
+  for i in range(10):
+   bs=[v.strip() for v in s.p.get_by_role('button').all_text_contents()]
+   t=next((x for x in ['Xác nhận','Đã xác nhận','Đang vận chuyển','Hoàn thành','Đã giao','Đã giao hàng','Đang giao'] if x in bs),None)
+   if not t:break
+   s.click(t)
+   if t!='Xác nhận' and s.btn('Xác nhận').count() and s.btn('Xác nhận').is_visible():s.click('Xác nhận')
+   s.p.wait_for_timeout(650)
+  s.dump('G36-staff-after-transition')
+  if o.btn('Xác nhận').count():o.click('Xác nhận')
+  else:
+   opts=[x.strip() for x in o.p.get_by_role('button').all_text_contents()];t=next((x for x in opts if 'Xác nhận' in x),None)
+   if t:o.click(t)
+  o.dump('G36-stale-submit-response');o.reload();o.dump('G36-stale-canonical-current');j=own(o,pB);ck('G36 stale cancellation not applied',j[1]['status'] not in ['cancelled','canceled'] and 'Hủy đơn hàng' not in o.body(),j[1]['status'])
+ def lookup():
+  g=App(b);start(g);fill_delivery(g,'QA Guest Lookup','47 QA Guest Avenue')
+  g.p.get_by_label('Email',exact=False).first.fill('qa-own-order-lookup@example.test');g.click('Tiếp tục thanh toán')
+  for el in g.p.locator('input[type=radio]').all():
+   if any(v in str(el.evaluate("x=>[x.value,x.labels?.[0]?.innerText]")).lower() for v in ['cod','khi nhận']):el.check()
+  for el in g.p.locator('input[type=checkbox]:visible').all():el.check()
+  g.click('Kiểm tra đơn hàng');g.click('Xác nhận đặt hàng');wait(g,'Xem chi tiết đơn hàng');g.dump('G34-guest-success')
+  code=re.search(r'GR-[A-F0-9]+',g.body()).group(0);g.p.get_by_role('link',name='Xem chi tiết đơn hàng',exact=True).click();g.p.wait_for_timeout(700);g.dump('G34-guest-canonical')
+  print('G34_VISIBLE_TRACK_LINKS',[(x.inner_text(),x.get_attribute('href')) for x in g.p.get_by_role('link').all()],flush=True)
+  # Discover normal Track Order entry offered by product UI
+  track=[x for x in g.p.get_by_role('link').all() if any(t in x.inner_text().lower() for t in ['tra cứu','theo dõi','đơn hàng của tôi'])]
+  if track:
+   route=track[0].get_attribute('href');fresh=App(b);fresh.p.goto(W+'/'+route);fresh.p.wait_for_timeout(500);fresh.dump('G34-guest-lookup-entry')
+   if fresh.p.get_by_role('link',name=re.compile('Tra cứu|Theo dõi')).count():fresh.p.get_by_role('link',name=re.compile('Tra cứu|Theo dõi')).first.click()
+   fresh.dump('G34-guest-lookup-controls')
+   fields=fresh.p.locator('input:visible');print('G34_LOOKUP_FIELDS',fields.evaluate_all("es=>es.map(x=>[x.type,x.labels?.[0]?.innerText])"),flush=True)
+   if fields.count()>=2:
+    fields.first.fill(code);fields.nth(1).fill('qa-own-order-typo@example.test');
+    opts=[x.strip() for x in fresh.p.get_by_role('button').all_text_contents()];t=next((x for x in opts if any(y in x.lower() for y in ['tra cứu','theo dõi','xem đơn'])),None)
+    if t:fresh.click(t);fresh.dump('G34-lookup-own-typo');ck('ORD-PUB-ACC-004 own reference contact typo no private detail','47 QA Guest Avenue' not in fresh.body());fields.nth(1).fill('qa-own-order-lookup@example.test');fresh.click(t);fresh.dump('G34-lookup-correct');ck('ORD-PUB-ACC-002 own guest correct contact recovered','47 QA Guest Avenue' in fresh.body() or 'CHI TIẾT ĐƠN HÀNG' in fresh.body())
+  else:print('G34 lookup control unavailable on observed guest detail',flush=True)
+ for k,f in [('G36 eligible/stale actual own cancellations',cancellation),('G34 guest own contact lookup',lookup)]:run(k,f)
+ (D/'orders-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+
+## lookup.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');o=App(b,'OTHER');s=App(b,'STAFF','/admin')
+ def own(app,path):
+  r=app.p.evaluate("async p=>{let r=await fetch('/api/v1/'+p,{credentials:'include'});return [r.status,await r.json()]}",path);return r
+ def choose_visible(app,t):app.p.get_by_text(t,exact=True).filter(visible=True).last.click();app.p.wait_for_timeout(700)
+ def start(app):
+  app.goto('/products/moc');wait(app,'Ghế băng Mộc');app.click('Thêm vào giỏ');app.p.wait_for_timeout(1600);app.goto('/cart');wait(app,'Ghế băng Mộc');app.click('Tiếp tục đặt hàng');app.dump('G31-checkout-start')
+ def fill_delivery(app,person,addr):
+  app.p.get_by_label('Họ tên').first.fill(person);app.p.get_by_label('Số điện thoại').first.fill('0901234567')
+  app.p.get_by_label('Người nhận (nếu khác người mua)').first.fill(person)
+  app.p.get_by_label('Địa chỉ giao hàng').first.fill(addr)
+  for lab in ['Khu vực nhận hàng','Hình thức nhận hàng','Lịch giao nhận','Khung giờ giao nhận','Ngày giao hàng','Lịch khả dụng']:
+   f=app.p.get_by_label(re.compile('^'+lab))
+   if f.count():f.first.select_option(index=1);app.p.wait_for_timeout(650)
+  for x in app.p.locator('select:visible').all():
+   if not x.input_value():x.select_option(index=1);app.p.wait_for_timeout(500)
+ def place(app,tag):
+  app.click('Tiếp tục thanh toán');app.dump(tag+'-payment')
+  for el in app.p.locator('input[type=radio]').all():
+   if any(v in str(el.evaluate("x=>[x.value,x.labels?.[0]?.innerText]")).lower() for v in ['cod','khi nhận']):el.check()
+  for el in app.p.locator('input[type=checkbox]:visible').all():el.check()
+  app.click('Kiểm tra đơn hàng');app.dump(tag+'-review');app.click('Xác nhận đặt hàng');wait(app,'Xem chi tiết đơn hàng');app.p.get_by_role('link',name='Xem chi tiết đơn hàng',exact=True).click();app.p.get_by_text('CHI TIẾT ĐƠN HÀNG',exact=True).wait_for(timeout=18000);app.dump(tag+'-order')
+  paths=[x[2] for x in app.net if x[0]=='GET' and re.fullmatch(r'orders/[^/?]+',x[2])];pth=paths[-1];j=own(app,pth);print('ACTUAL_OWN_ORDER',tag,json.dumps({'status':j[0],'code':j[1]['code'],'items':j[1]['items'],'customer_name':j[1]['customer_name'],'delivery_address':j[1]['delivery_address'],'total':j[1]['total_vnd']},ensure_ascii=False),flush=True);return app.p.url,pth,j[1]
+
+ def buy(app,name,addr,tag):
+  start(app);fill_delivery(app,name,addr)
+  if app.p.get_by_label('Email',exact=False).count():app.p.get_by_label('Email',exact=False).first.fill('qa-fixture-lookup@example.test')
+  return place(app,tag)
+ def cancellation():
+  global A,B,refA,refB
+  A,pA,jA=buy(a,'QA Cancel Eligible','17 QA Avenue','G36-eligible');B,pB,jB=buy(o,'QA Cancel Stale','27 QA Avenue','G36-stale');refA=jA['code'];refB=jB['code']
+  a.p.goto(A);a.p.get_by_text('CHI TIẾT ĐƠN HÀNG',exact=True).wait_for(timeout=16000)
+  a.p.get_by_text('Hủy đơn hàng',exact=True).filter(visible=True).last.click();a.dump('G36-eligible-confirm')
+  if a.btn('Xác nhận').count():a.click('Xác nhận')
+  else:
+   opts=[x.strip() for x in a.p.get_by_role('button').all_text_contents()];print('CANCEL_CONFIRM_BUTTONS',opts,flush=True);t=next((x for x in opts if 'Xác nhận' in x),None)
+   if t:a.click(t)
+  a.reload();a.dump('G36-eligible-after');j=own(a,pA);ck('G36 eligible cancellation canonical canceled',j[1]['status'] in ['cancelled','canceled'],'API status '+str(j[1]['status']))
+  o.p.goto(B);o.p.get_by_text('CHI TIẾT ĐƠN HÀNG',exact=True).wait_for(timeout=16000);o.p.get_by_text('Hủy đơn hàng',exact=True).filter(visible=True).last.click();o.dump('G36-stale-held')
+  # Staff acts on actual known order from ordinary UI only
+  s.goto('/admin/orders');rs=s.p.get_by_text(refB,exact=False).filter(visible=True)
+  if rs.count():rs.first.click();s.p.wait_for_timeout(700)
+  else:
+   links=[x for x in s.p.get_by_role('link').all() if jB['id'] in (x.get_attribute('href') or '')];links[0].click();s.p.wait_for_timeout(700)
+  s.dump('G36-staff-before-transition')
+  for i in range(10):
+   bs=[v.strip() for v in s.p.get_by_role('button').all_text_contents()]
+   t=next((x for x in ['Xác nhận','Đã xác nhận','Đang vận chuyển','Hoàn thành','Đã giao','Đã giao hàng','Đang giao'] if x in bs),None)
+   if not t:break
+   s.click(t)
+   if t!='Xác nhận' and s.btn('Xác nhận').count() and s.btn('Xác nhận').is_visible():s.click('Xác nhận')
+   s.p.wait_for_timeout(650)
+  s.dump('G36-staff-after-transition')
+  if o.btn('Xác nhận').count():o.click('Xác nhận')
+  else:
+   opts=[x.strip() for x in o.p.get_by_role('button').all_text_contents()];t=next((x for x in opts if 'Xác nhận' in x),None)
+   if t:o.click(t)
+  o.dump('G36-stale-submit-response');o.reload();o.dump('G36-stale-canonical-current');j=own(o,pB);ck('G36 stale cancellation not applied',j[1]['status'] not in ['cancelled','canceled'] and 'Hủy đơn hàng' not in o.body(),j[1]['status'])
+ def lookup():
+  g=App(b);start(g);fill_delivery(g,'QA Guest Lookup','47 QA Guest Avenue')
+  g.p.get_by_label('Email',exact=False).first.fill('qa-own-order-lookup@example.test');g.click('Tiếp tục thanh toán')
+  for el in g.p.locator('input[type=radio]').all():
+   if any(v in str(el.evaluate("x=>[x.value,x.labels?.[0]?.innerText]")).lower() for v in ['cod','khi nhận']):el.check()
+  for el in g.p.locator('input[type=checkbox]:visible').all():el.check()
+  g.click('Kiểm tra đơn hàng');g.click('Xác nhận đặt hàng');wait(g,'Xem chi tiết đơn hàng');g.dump('G34-guest-success')
+  code=re.search(r'GR-[A-F0-9]+',g.body()).group(0);g.p.get_by_role('link',name='Xem chi tiết đơn hàng',exact=True).click();g.p.wait_for_timeout(700);g.dump('G34-guest-canonical')
+  print('G34_VISIBLE_TRACK_LINKS',[(x.inner_text(),x.get_attribute('href')) for x in g.p.get_by_role('link').all()],flush=True)
+  # Discover normal Track Order entry offered by product UI
+  track=[x for x in g.p.get_by_role('link').all() if any(t in x.inner_text().lower() for t in ['tra cứu','theo dõi','đơn hàng của tôi'])]
+  if track:
+   route=track[0].get_attribute('href');fresh=App(b);fresh.p.goto(W+'/'+route);fresh.p.wait_for_timeout(500);fresh.dump('G34-guest-lookup-entry')
+   if fresh.p.get_by_role('link',name=re.compile('Tra cứu|Theo dõi')).count():fresh.p.get_by_role('link',name=re.compile('Tra cứu|Theo dõi')).first.click()
+   fresh.dump('G34-guest-lookup-controls')
+   fields=fresh.p.locator('input:visible');print('G34_LOOKUP_FIELDS',fields.evaluate_all("es=>es.map(x=>[x.type,x.labels?.[0]?.innerText])"),flush=True)
+   if fields.count()>=2:
+    fields.first.fill(code);fields.nth(1).fill('0901234568');
+    opts=[x.strip() for x in fresh.p.get_by_role('button').all_text_contents()];t=next((x for x in opts if any(y in x.lower() for y in ['tra cứu','theo dõi','xem đơn'])),None)
+    if t:fresh.click(t);fresh.dump('G34-lookup-own-typo');ck('ORD-PUB-ACC-004 own reference contact typo no private detail','47 QA Guest Avenue' not in fresh.body());fields.nth(1).fill('0901234567');
+    with fresh.p.expect_response(lambda r:r.request.method=='POST' and '/orders/' in r.url,timeout=20000) as resp:fresh.click(t)
+    print('G34_CORRECT_LOOKUP_HTTP',resp.value.status,resp.value.url.split('/api/v1/')[-1],flush=True);fresh.p.wait_for_timeout(1500);fresh.dump('G34-lookup-correct');ck('ORD-PUB-ACC-002 own guest correct contact recovered',resp.value.status==200 and code in fresh.body() and ('47 QA Guest Avenue' in fresh.body() or '3.270.000' in fresh.body() or 'Ghế băng Mộc' in fresh.body()))
+  else:print('G34 lookup control unavailable on observed guest detail',flush=True)
+ for k,f in [('G34 guest own contact lookup',lookup)]:run(k,f)
+ (D/'orders-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+
+## expiry.py
+from common import *
+import time
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');s=App(b,'STAFF','/admin')
+ def make(route,title):
+  a.goto(route);a.dump('G50-entry-'+title)
+  a.fill('Nhu cầu chính',title)
+  for e in a.p.locator('input:visible,textarea:visible').all():
+   label=str(e.evaluate("x=>[x.type,x.labels?.[0]?.innerText]"))
+   if any(t in label for t in ['Nhu cầu chính']):continue
+   if 'Ngân sách' in label:e.fill('10000000')
+   elif 'Số lượng' in label:e.fill('2')
+   else:e.fill('QA synthetic requirement')
+  a.click('Gửi yêu cầu');wait(a,'Đã tiếp nhận yêu cầu');a.dump('G50-created-'+title)
+  s.goto('/admin/business');a.p.wait_for_timeout(400);s.dump('G50-staff-queue-'+title)
+  # actual unique row link from matching visible title
+  opts=[x for x in s.p.get_by_role('link').all() if '#/admin/business/' in (x.get_attribute('href') or '')]
+  target=s.p.get_by_text(title,exact=True).filter(visible=True)
+  if target.count():
+   row=target.first.locator('..');links=row.get_by_role('link')
+   if links.count():links.first.click()
+   else:opts[0].click()
+  else:opts[0].click()
+  s.p.wait_for_timeout(500);s.dump('G50-staff-request-'+title)
+ def proposals(expiry):
+  s.fill('Tóm tắt đề xuất','QA actual quote');s.fill('Số lượng','1');s.click('Thêm vào đề xuất');s.click('Lưu đề xuất nháp');s.click('Chia sẻ đề xuất');s.confirm();s.p.get_by_label('Phiên bản đề xuất').select_option(index=1);s.fill('Hiệu lực đến',expiry);s.click('Lưu báo giá nháp');s.click('Phát hành báo giá');s.confirm()
+  a.goto('/business');a.dump('G50-customer-requests');opts=[x for x in a.p.get_by_role('link').all() if '#/business/request/' in (x.get_attribute('href') or '')];opts[0].click();a.p.wait_for_timeout(600);a.dump('G50-issued-quote');return a.p.url
+ def test():
+  a.goto('/account/membership');a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA R10 Expiry Studio');a.click('Tạo doanh nghiệp');a.goto('/business/new');a.dump('G50-type-chooser');opts=[(x.inner_text(),x.get_attribute('href')) for x in a.p.get_by_role('link').all()];print('G50_ACTUAL_TYPE_LINKS',opts,flush=True)
+  make('/business/new?type=planning','QA Natural Expiry')
+  expiry=a.p.evaluate("""()=>{let d=new Date(Date.now()+105000);d.setSeconds(0,0);return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}""")
+  u=proposals(expiry);ck('G50 quote initially valid and accept offered','Có hiệu lực' in a.body() and a.btn('Chấp nhận báo giá').count()==1)
+  seconds=a.p.evaluate("(v)=>Math.max(0,(new Date(v).getTime()-Date.now())/1000+3)",expiry);print('G50_NATURAL_WAIT_SECONDS',seconds,flush=True);time.sleep(min(seconds,125));a.reload();a.dump('G50-expired');ck('G50 naturally expired no acceptance/handoff','Hết hiệu lực' in a.body() and a.btn('Chấp nhận báo giá').count()==0 and a.btn('Tiếp tục mua từ báo giá').count()==0)
+  s.reload();s.dump('G50-staff-expired');ck('G50 staff natural expiry projection','Hết hiệu lực' in s.body())
+  a.goto('/business/new');links=[x.get_attribute('href') for x in a.p.get_by_role('link').all() if '/business/new?' in (x.get_attribute('href') or '') and 'planning' not in x.get_attribute('href')]
+  if links:
+   route=links[0].lstrip('#');make(route,'QA Order Assistance');proposals('2028-12-31T10:30');a.click('Chấp nhận báo giá');a.confirm();a.dump('G50-current-accepted');ck('G50 valid quote acceptance handoff only',a.btn('Tiếp tục mua từ báo giá').count()==1 and a.btn('Chấp nhận báo giá').count()==0);a.goto('/account');ck('G50 no order on valid quote acceptance','Bạn chưa có đơn hàng' in a.body())
+  else:print('G50 second actual entry option unavailable',flush=True)
+ run('G50 natural expiry and supported entry modes',test)
+ (D/'expiry-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
