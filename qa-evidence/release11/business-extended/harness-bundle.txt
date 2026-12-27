@@ -1,0 +1,165 @@
+## common.py
+from playwright.sync_api import sync_playwright
+import os,sys,re,json,traceback
+from pathlib import Path
+D=Path('/workspace/shared/grip-qa-results/account-r11-business')
+W=os.environ['QA_WEB_URL']; w=int(sys.argv[1]); results=[]
+def ck(k,ok,details=''):
+ results.append([w,k,'PASS' if ok else 'FAIL',str(details)[:300]]);print('CASE',results[-1],flush=True)
+def wait(a,t):a.p.get_by_text(t,exact=False).filter(visible=True).first.wait_for(timeout=18000)
+class App:
+ def __init__(s,b,role=None,route='/account'):
+  s.ctx=b.new_context(viewport={'width':w,'height':920});s.p=s.ctx.new_page();s.p.set_default_timeout(12000);s.net=[]
+  s.p.on('response',lambda r:s.net.append([r.request.method,r.status,r.url.split('/api/v1/')[-1]]) if '/api/v1/' in r.url else None)
+  if role:
+   s.goto(route);s.p.locator('input[type=email]').first.fill(os.environ['QA_'+role+'_EMAIL']);s.p.locator('input[type=password]').first.fill(os.environ['QA_'+role+'_PASSWORD']);s.click('Đăng nhập');s.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=15000)
+ def goto(s,p):s.p.goto(W+'/#'+p);s.p.wait_for_timeout(700)
+ def body(s):return s.p.locator('body').inner_text()
+ def btn(s,t):return s.p.get_by_role('button',name=t,exact=True)
+ def click(s,t):s.btn(t).first.click();s.p.wait_for_timeout(750)
+ def fill(s,l,t):s.p.get_by_label(l).first.fill(t)
+ def dump(s,t):
+  print(t,s.p.url,s.body()[:3200],flush=True)
+  print('CONTROLS',s.p.locator('button, input, textarea, select').evaluate_all("(es)=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,x.type,x.innerText?.slice(0,50),x.labels?.[0]?.innerText?.slice(0,60)])"),flush=True)
+  s.p.screenshot(path=str(D/(t+'-'+str(w)+'.png')),full_page=True)
+ def reload(s):s.p.reload();s.p.wait_for_timeout(1000)
+ def confirm(s):
+  if s.btn('Xác nhận').count():s.click('Xác nhận')
+def run(k,f):
+ try:f()
+ except Exception as e:
+  print('HARNESS',k,str(e)[:280],flush=True);results.append([w,k,'INCOMPLETE',str(e)[:280]])
+
+## business.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');o=App(b,'OTHER');m=App(b,'THIRD');s=App(b,'STAFF','/admin')
+ def links(x):return [(e.inner_text(),e.get_attribute('href')) for e in x.p.get_by_role('link').all() if e.is_visible()]
+ def visible_click(x,t):x.p.get_by_text(t,exact=True).filter(visible=True).first.click();x.p.wait_for_timeout(700)
+ def get_own(x,pattern):
+  paths=[q[2] for q in x.net if q[0]=='GET' and re.fullmatch(pattern,q[2])]
+  if not paths:return None
+  return x.p.evaluate("async p=>{const r=await fetch('/api/v1/'+p,{credentials:'include'});return [r.status,await r.json()]}",paths[-1])
+ def members():
+  for tag,u in [('owner',a),('admin',o),('member',m)]:
+   u.goto('/account/membership');u.dump('membership-'+tag);print('MEM_LINKS',tag,links(u),flush=True)
+   j=get_own(u,r'membership/businesses')
+   print('MEM_OWN_RESPONSE',tag, None if not j else [j[0],[{k:v for k,v in z.items() if k in ('name','role','status','business_name','business_role')} for z in (j[1] if isinstance(j[1],list) else j[1].get('businesses',[]))]],flush=True)
+  ck('U-N06 sole active business visible without global chooser', 'Doanh nghiệp' in a.body() and len([x for x in links(a) if 'business' in str(x[1])])<=4)
+  # account business create through observed UI only
+  if a.btn('Tạo hồ sơ doanh nghiệp').count():
+   a.click('Tạo hồ sơ doanh nghiệp')
+  elif a.btn('Tạo doanh nghiệp').count():
+   a.click('Tạo doanh nghiệp')
+  else:
+   print('NO SECOND BUSINESS CREATE BUTTON',flush=True);return
+  a.fill('Tên doanh nghiệp mới','QA Second Business');a.click('Tạo doanh nghiệp');a.reload();a.dump('multiple-business-account')
+  ck('U-N06 existing first and newly created second selectable business','QA Second Business' in a.body())
+ def request():
+  a.goto('/business/new?type=planning');a.dump('business-entry'); print('ENTRY_LINKS',links(a),flush=True)
+  for k,v in [('Nhu cầu chính','QA R11 Consultation Decline'),('Yêu cầu chi tiết','QA requirement dimensions 2m x 3m'),('Không gian / mục đích sử dụng','QA layout consultation'),('Số lượng / quy mô','2'),('Ngân sách dự kiến','9000000'),('Liên hệ ưu tiên','In-app synthetic only')]:a.fill(k,v)
+  print('BUSINESS_CHOOSERS',a.p.locator('select:visible').evaluate_all("es=>es.map(x=>[x.labels?.[0]?.innerText,Array.from(x.options).map(y=>y.text)])"),flush=True)
+  selects=a.p.locator('select:visible')
+  for el in selects.all():
+   opts=el.locator('option').all_text_contents()
+   if any('QA Second Business' in z for z in opts):el.select_option(label=next(z for z in opts if 'QA Second Business' in z));ck('U-N06 contextual explicit second business selected for request', True)
+  a.click('Gửi yêu cầu');wait(a,'Đã tiếp nhận yêu cầu');a.dump('business-created')
+  s.goto('/admin/business');s.dump('operator-queue');opts=[e for e in s.p.get_by_role('link').all() if '#/admin/business/' in (e.get_attribute('href') or '')];opts[0].click();s.p.wait_for_timeout(800);s.dump('operator-request-before');print('OPERATOR_LINKS',links(s),flush=True)
+  ck('U-N05 persisted customer measurements quantity budget in staff workspace','QA requirement dimensions 2m x 3m' in s.body() and 'QA layout consultation' in s.body() and ('9000000' in s.body() or '9.000.000' in s.body()) and '2' in s.body())
+  # exact documented consultation fields and actual visible choices
+  controls=s.p.locator('input:visible,textarea:visible,select:visible').evaluate_all("es=>es.map(x=>[x.tagName,x.type,x.labels?.[0]?.innerText, x.tagName==='SELECT'?Array.from(x.options).map(o=>o.text):null])");print('CONSULT_CONTROLS',controls,flush=True)
+  # fill only controls explicitly tied to consultation
+  candidates=s.p.locator('select:visible').all()
+  for el in candidates:
+   opts=el.locator('option').all_text_contents();match=next((x for x in opts if 'không đồng thời' in x.lower() or 'trực tuyến' in x.lower()),None)
+   if match:el.select_option(label=match);print('CONSULT_CHANNEL',match,flush=True);break
+  for el in s.p.locator('input:visible,textarea:visible').all():
+   label=str(el.evaluate("e=>e.labels?.[0]?.innerText||''")).lower()
+   if ('ghi chú' in label and 'tư vấn' in label) or ('trao đổi' in label and 'ghi chú' in label):el.fill('QA consultation measured 2m x 3m')
+   if 'kết quả' in label and 'tư vấn' in label:el.fill('QA consultation outcome: confirm two benches')
+  # actual observed save consultation button
+  c=[e for e in s.p.get_by_role('button').all() if e.is_visible() and 'tư vấn' in e.inner_text().lower()]
+  print('CONSULT_BUTTONS',[e.inner_text() for e in c],flush=True)
+  save=next((e for e in c if 'lưu' in e.inner_text().lower() or 'ghi' in e.inner_text().lower()),None)
+  if save:
+   save.click();s.p.wait_for_timeout(700);s.reload();s.dump('operator-consult-after')
+   ck('U-N05 persisted consultation note/outcome','QA consultation measured 2m x 3m' in s.body() and 'QA consultation outcome' in s.body())
+  else:print('CONSULTATION_SAVE_NOT_ESTABLISHED',flush=True)
+  # issue actual ordinary quotation and decline as customer; no order placement.
+  s.fill('Tóm tắt đề xuất','QA consultation proposal');s.fill('Số lượng','1');s.click('Thêm vào đề xuất');s.click('Lưu đề xuất nháp');s.click('Chia sẻ đề xuất');s.confirm();s.p.get_by_label('Phiên bản đề xuất').select_option(index=1);s.fill('Hiệu lực đến','2028-12-31T10:30');s.click('Lưu báo giá nháp');s.click('Phát hành báo giá');s.confirm()
+  a.goto('/account');a.dump('account-continuity');print('ACCOUNT_LINKS',links(a),flush=True)
+  bs=[e for e in a.p.get_by_role('link').all() if e.is_visible() and any(k in e.inner_text().lower() for k in ['yêu cầu','báo giá'])]
+  if not bs:
+   a.goto('/account/membership');a.dump('account-membership-continuity');print('MEMBERSHIP_CONTINUITY_LINKS',links(a),flush=True)
+   bs=[e for e in a.p.get_by_role('link').all() if e.is_visible() and any(k in e.inner_text().lower() for k in ['yêu cầu','báo giá'])]
+  if bs:bs[0].click();a.p.wait_for_timeout(700);a.dump('account-link-business');ck('U-N07 Account continuity enters canonical Business Solutions','/business' in a.p.url)
+  else:a.goto('/business')
+  a.dump('customer-requests');opts=[e for e in a.p.get_by_role('link').all() if '#/business/request/' in (e.get_attribute('href') or '')];opts[0].click();wait(a,'Chấp nhận báo giá');a.dump('customer-issued');ck('U-N07 canonical request detail entered','QA R11 Consultation Decline' in a.body() and 'Chấp nhận báo giá' in a.body())
+  declines=[e for e in a.p.get_by_role('button').all() if e.is_visible() and 'từ chối' in e.inner_text().lower()];print('DECLINE_CONTROLS',[e.inner_text() for e in declines],flush=True)
+  if declines:
+   declines[0].click();a.p.wait_for_timeout(700);a.dump('customer-decline-form')
+   for el in a.p.locator('textarea:visible').all():el.fill('QA decline choosing alternate setup')
+   a.confirm();a.reload();a.dump('customer-decline-after');s.reload();s.dump('operator-decline-after')
+   ck('U-N05 ordinary declined not accepted or handoff','Đã từ chối' in a.body() and a.btn('Chấp nhận báo giá').count()==0 and a.btn('Tiếp tục mua từ báo giá').count()==0)
+   ck('U-N05 staff shows declined outcome','Đã từ chối' in s.body())
+  else:print('DECLINE_NOT_OFFERED',flush=True)
+ def staff_directory():
+  s.goto('/admin');print('ADMIN_NAV',links(s),flush=True)
+  choices=[e for e in s.p.get_by_role('link').all() if e.is_visible() and any(x in e.inner_text().lower() for x in ['thành viên','doanh nghiệp'])]
+  if choices:choices[0].click();s.p.wait_for_timeout(600);s.dump('staff-business-directory');print('STAFF_DIRECTORY_LINKS',links(s),flush=True)
+  else:print('STAFF_DIRECTORY_NOT_ESTABLISHED',flush=True)
+ run('U-N06 membership and multiple contexts',members)
+ run('U-N05/07 consultation and decline and continuity',request)
+ run('U-N06 staff internal member directory',staff_directory)
+ (D/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+## business-consult.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');o=App(b,'OTHER');m=App(b,'THIRD');s=App(b,'STAFF','/admin')
+ def membership():
+  a.goto('/account/membership');o.goto('/account/membership');m.goto('/account/membership')
+  ck('U-N06 owner ordinary management and admin manage non-owner; member read-only',a.btn('Mời thành viên').count()==1 and o.btn('Mời thành viên').count()==1 and m.btn('Mời thành viên').count()==0 and m.btn('Đổi vai trò').count()==0 and m.btn('Xóa').count()==0)
+  # UI explicitly confirms no external email; use reserved non-deliverable synthetic address only.
+  ck('U-N06 explicit local invite only, no automatic email', 'không gửi email tự động' in a.body())
+  if 'không gửi email tự động' not in a.body():
+   print('INVITE_BLOCKED_NO_INAPP_ASSURANCE',flush=True);return
+  target='qa-r11-pending@example.invalid';a.fill('Email người nhận',target)
+  a.click('Mời thành viên');a.dump('local-invite-first')
+  ck('U-N06 one in-app pending invite created',a.body().lower().count(target)==1)
+  a.fill('Email người nhận',target.upper());a.click('Mời thành viên');a.dump('local-invite-duplicate')
+  txt=a.body().lower();print('DUPLICATE_LOCAL_PENDING_COUNT',txt.count(target),flush=True)
+  a.reload();a.dump('local-invite-reload')
+  ck('U-N06 normalized repeated invitation single persisted pending record',a.body().lower().count(target)==1)
+  # verify separate internal read-only operator view
+  s.goto('/admin/membership');s.p.get_by_role('link',name='QA Three Member Studio',exact=True).click();s.p.wait_for_timeout(800);s.dump('staff-business-detail')
+  ck('U-N06 staff read-only directory shows distinct synthetic members and owner/admin/member roles',all(x in s.body() for x in ['QA Customer','QA Other Customer','QA Third Customer']) and (all(x in s.body().lower() for x in ['owner','admin','member']) or all(x in s.body() for x in ['Chủ sở hữu','Quản trị viên','Thành viên'])) and s.btn('Mời thành viên').count()==0 and s.btn('Đổi vai trò').count()==0)
+  a.goto('/account/membership');ck('U-N06 staff operator not a customer business member','QA admin' not in a.body())
+ def consultation():
+  a.goto('/business/new?type=planning');a.dump('sole-context-new-request')
+  print('SOLE_CONTEXT_SELECTS',a.p.locator('select:visible').count(),flush=True)
+  for k,v in [('Nhu cầu chính','QA R11 Mobile Consultation'),('Yêu cầu chi tiết','QA measurement 2m x 3m'),('Không gian / mục đích sử dụng','QA lobby'),('Số lượng / quy mô','2'),('Ngân sách dự kiến','9000000'),('Liên hệ ưu tiên','In-app synthetic only')]:a.fill(k,v)
+  a.click('Gửi yêu cầu');wait(a,'Đã tiếp nhận yêu cầu');a.dump('consult-created')
+  s.goto('/admin/business');s.p.get_by_role('link',name='Mở yêu cầu',exact=True).first.click();wait(s,'QA R11 Mobile Consultation')
+  s.p.get_by_label('Kênh').select_option(label='Trực tuyến');s.fill('Ghi chú','QA consultation measured 2m x 3m');s.fill('Kết quả','QA consultation outcome: confirm two benches')
+  with s.p.expect_response(lambda r:'/api/v1/' in r.url and r.request.method=='POST') as posted:s.click('Lưu buổi tư vấn')
+  print('CONSULT_POST',posted.value.status,posted.value.url.split('/api/v1/')[-1],flush=True);s.p.wait_for_timeout(700);s.dump('consult-save-response');s.reload();s.dump('consult-reload')
+  ck('U-N05 persisted ordinary channel note and outcome after staff reload', 'Trực tuyến' in s.body() and 'QA consultation measured 2m x 3m' in s.body() and 'QA consultation outcome: confirm two benches' in s.body())
+  # separate canonical request view reached from real account continuity
+  a.goto('/account');a.p.get_by_role('link',name='Yêu cầu tư vấn và báo giá',exact=True).click();a.p.wait_for_timeout(700);a.p.get_by_role('link').filter(has_text='QA R11 Mobile Consultation').first.count()
+  link=[e for e in a.p.get_by_role('link').all() if '#/business/request/' in (e.get_attribute('href') or '')][0];link.click();wait(a,'QA R11 Mobile Consultation');a.dump('consult-customer-request')
+  ck('U-N07 mobile Account continuity canonical business request', '/business/request/' in a.p.url and 'QA R11 Mobile Consultation' in a.body())
+  paths=[x[2] for x in a.net if x[0]=='GET' and re.fullmatch(r'business/requests/[^/?]+',x[2])]
+  if paths:
+   j=a.p.evaluate("async p=>{let r=await fetch('/api/v1/'+p,{credentials:'include'});return [r.status,await r.json()]}",paths[-1])
+   def pick(v):
+    out=[]
+    if isinstance(v,dict):
+     if 'channel' in v and ('notes' in v or 'outcome' in v):out.append({k:v[k] for k in ['channel','notes','outcome'] if k in v})
+     for z in v.values():out+=pick(z)
+    elif isinstance(v,list):
+     for z in v:out+=pick(z)
+    return out
+   print('CUSTOMER_CONSULTATION_PROJECTION',j[0],json.dumps(pick(j[1]),ensure_ascii=False),flush=True)
+ run('U-N06 ordinary membership and local invitation dedup',membership)
+ run('U-N05 real consultation and U-N07 mobile continuity',consultation)
+ (D/'consult-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
