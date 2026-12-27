@@ -1,0 +1,514 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "cases": [
+    {
+      "case": "G49 actual confirmed cancellation",
+      "status": "PASS",
+      "expected": "pending schedule removed without publishing",
+      "actual": "[{'id': '2c5492b0-6331-46dc-90d8-de4cbce94969', 'slug': 'qa-g49-confirm-cancel', 'title': 'QA G49 Confirm Cancel', 'summary': 'QA calm cancel', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA content'}], 'seo_title': '', 'seo_description': '', 'status': 'draft', 'revision': 2, 'has_draft_changes': True, 'featured_rank': None, 'publish_at': '2026-12-27T08:10:00Z', 'unpublish_at': None, 'schedule_error': None, 'updated_at': '2026-12-27T08:08:44.528798Z'}, {'id': '2c5492b0-6331-46dc-90d8-de4cbce94969', 'slug': 'qa-g49-confirm-cancel', 'title': 'QA G49 Confirm Cancel', 'summary': 'QA calm cancel', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA content'}], 'seo_title': '', 'seo_description': '', 'status': 'draft', 'revision': 3, 'has_draft_changes': True, 'featured_rank': None, 'publish_at': None, 'unpublish_at': None, 'schedule_error': None, 'updated_at': '2026-12-27T08:08:46.422498Z'}]"
+    },
+    {
+      "case": "G49 canceled action not executed after natural old deadline",
+      "status": "PASS",
+      "expected": "no lifecycle event even past original due",
+      "actual": "{'old_due': '2026-12-27T08:10:00+00:00', 'now': '2026-12-27T08:10:13.554571+00:00', 'row': {'id': '2c5492b0-6331-46dc-90d8-de4cbce94969', 'slug': 'qa-g49-confirm-cancel', 'title': 'QA G49 Confirm Cancel', 'summary': 'QA calm cancel', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA content'}], 'seo_title': '', 'seo_description': '', 'status': 'draft', 'revision': 3, 'has_draft_changes': True, 'featured_rank': None, 'publish_at': None, 'unpublish_at': None, 'schedule_error': None, 'updated_at': '2026-12-27T08:08:46.422498Z'}, 'samples': [{'time': '2026-12-27T08:08:47.475733+00:00', 'public': False}, {'time': '2026-12-27T08:08:49.569874+00:00', 'public': False}, {'time': '2026-12-27T08:08:51.604194+00:00', 'public': False}, {'time': '2026-12-27T08:08:53.655423+00:00', 'public': False}, {'time': '2026-12-27T08:08:55.727748+00:00', 'public': False}, {'time': '2026-12-27T08:08:57.762470+00:00', 'public': False}, {'time': '2026-12-27T08:08:59.840907+00:00', 'public': False}, {'time': '2026-12-27T08:09:01.856455+00:00', 'public': False}, {'time': '2026-12-27T08:09:03.890462+00:00', 'public': False}, {'time': '2026-12-27T08:09:05.912042+00:00', 'public': False}, {'time': '2026-12-27T08:09:07.960248+00:00', 'public': False}, {'time': '2026-12-27T08:09:10.274892+00:00', 'public': False}, {'time': '2026-12-27T08:09:12.288805+00:00', 'public': False}, {'time': '2026-12-27T08:09:14.328303+00:00', 'public': False}, {'time': '2026-12-27T08:09:16.366708+00:00', 'public': False}, {'time': '2026-12-27T08:09:18.399931+00:00', 'public': False}, {'time': '2026-12-27T08:09:20.418738+00:00', 'public': False}, {'time': '2026-12-27T08:09:22.444865+00:00', 'public': False}, {'time': '2026-12-27T08:09:24.473786+00:00', 'public': False}, {'time': '2026-12-27T08:09:26.498248+00:00', 'public': False}, {'time': '2026-12-27T08:09:28.517618+00:00', 'public': False}, {'time': '2026-12-27T08:09:30.535079+00:00', 'public': False}, {'time': '2026-12-27T08:09:32.560270+00:00', 'public': False}, {'time': '2026-12-27T08:09:34.581142+00:00', 'public': False}, {'time': '2026-12-27T08:09:36.615202+00:00', 'public': False}, {'time': '2026-12-27T08:09:38.651389+00:00', 'public': False}, {'time': '2026-12-27T08:09:40.864988+00:00', 'public': False}, {'time': '2026-12-27T08:09:43.033469+00:00', 'public': False}, {'time': '2026-12-27T08:09:45.052040+00:00', 'public': False}, {'time': '2026-12-27T08:09:47.077317+00:00', 'public': False}, {'time': '2026-12-27T08:09:49.091535+00:00', 'public': False}, {'time': '2026-12-27T08:09:51.112772+00:00', 'public': False}, {'time': '2026-12-27T08:09:53.126154+00:00', 'public': False}, {'time': '2026-12-27T08:09:55.144676+00:00', 'public': False}, {'time': '2026-12-27T08:09:57.171865+00:00', 'public': False}, {'time': '2026-12-27T08:09:59.209604+00:00', 'public': False}, {'time': '2026-12-27T08:10:01.238741+00:00', 'public': False}, {'time': '2026-12-27T08:10:03.269024+00:00', 'public': False}, {'time': '2026-12-27T08:10:05.29114"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g49-confirm-cancel\",\"title\":\"QA G49 Confirm Cancel\",\"summary\":\"QA calm cancel\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA content\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "2c5492b0-6331-46dc-90d8-de4cbce94969",
+        "slug": "qa-g49-confirm-cancel",
+        "title": "QA G49 Confirm Cancel",
+        "summary": "QA calm cancel",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA content"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T08:08:43.064315Z"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/2c5492b0-6331-46dc-90d8-de4cbce94969/schedule",
+      "status": 200,
+      "payload": "{\"revision\":1,\"publish_at\":\"2026-12-27T08:10:00.000Z\",\"unpublish_at\":null}",
+      "response": {
+        "id": "2c5492b0-6331-46dc-90d8-de4cbce94969",
+        "slug": "qa-g49-confirm-cancel",
+        "title": "QA G49 Confirm Cancel",
+        "summary": "QA calm cancel",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA content"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 2,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": "2026-12-27T08:10:00Z",
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T08:08:44.528798Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "2c5492b0-6331-46dc-90d8-de4cbce94969",
+          "slug": "qa-g49-confirm-cancel",
+          "title": "QA G49 Confirm Cancel",
+          "summary": "QA calm cancel",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA content"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 2,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": "2026-12-27T08:10:00Z",
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:44.528798Z"
+        },
+        {
+          "id": "fb1ce973-4709-4b6e-8e3f-0dea31979a1a",
+          "slug": "qa-g45-article",
+          "title": "QA G45 Article",
+          "summary": "QA controlled topic content",
+          "kind": "article",
+          "tags": [
+            "Phòng bếp"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body article"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "unpublished",
+          "revision": 4,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:34.642753Z"
+        },
+        {
+          "id": "0c481acd-b572-49ee-90b7-afb72d0bc3f0",
+          "slug": "qa-g47-curation-draft",
+          "title": "QA G47 Private Curation",
+          "summary": "QA controlled topic content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body article"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 1,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:28.288488Z"
+        },
+        {
+          "id": "fd97d782-cd40-401b-8a75-11268ccde26b",
+          "slug": "qa-g45-guide",
+          "title": "QA G45 Guide",
+          "summary": "QA controlled topic content",
+          "kind": "guide",
+          "tags": [
+            "Phòng khách",
+            "Phòng ngủ"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body guide"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 4,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:26.016629Z"
+        },
+        {
+          "id": "394489c7-59a2-4ce3-adf2-733a0b37a429",
+          "slug": "qa-g45-landing",
+          "title": "QA G45 Landing",
+          "summary": "QA controlled topic content",
+          "kind": "landing",
+          "tags": [
+            "Góc làm việc"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body landing"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 2,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:22.127636Z"
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/2c5492b0-6331-46dc-90d8-de4cbce94969/schedule",
+      "status": 200,
+      "payload": "{\"revision\":2,\"publish_at\":null,\"unpublish_at\":null}",
+      "response": {
+        "id": "2c5492b0-6331-46dc-90d8-de4cbce94969",
+        "slug": "qa-g49-confirm-cancel",
+        "title": "QA G49 Confirm Cancel",
+        "summary": "QA calm cancel",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA content"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 3,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T08:08:46.422498Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "2c5492b0-6331-46dc-90d8-de4cbce94969",
+          "slug": "qa-g49-confirm-cancel",
+          "title": "QA G49 Confirm Cancel",
+          "summary": "QA calm cancel",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA content"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 3,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:46.422498Z"
+        },
+        {
+          "id": "fb1ce973-4709-4b6e-8e3f-0dea31979a1a",
+          "slug": "qa-g45-article",
+          "title": "QA G45 Article",
+          "summary": "QA controlled topic content",
+          "kind": "article",
+          "tags": [
+            "Phòng bếp"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body article"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "unpublished",
+          "revision": 4,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:34.642753Z"
+        },
+        {
+          "id": "0c481acd-b572-49ee-90b7-afb72d0bc3f0",
+          "slug": "qa-g47-curation-draft",
+          "title": "QA G47 Private Curation",
+          "summary": "QA controlled topic content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body article"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 1,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:28.288488Z"
+        },
+        {
+          "id": "fd97d782-cd40-401b-8a75-11268ccde26b",
+          "slug": "qa-g45-guide",
+          "title": "QA G45 Guide",
+          "summary": "QA controlled topic content",
+          "kind": "guide",
+          "tags": [
+            "Phòng khách",
+            "Phòng ngủ"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body guide"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 4,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:26.016629Z"
+        },
+        {
+          "id": "394489c7-59a2-4ce3-adf2-733a0b37a429",
+          "slug": "qa-g45-landing",
+          "title": "QA G45 Landing",
+          "summary": "QA controlled topic content",
+          "kind": "landing",
+          "tags": [
+            "Góc làm việc"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body landing"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 2,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:22.127636Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "2c5492b0-6331-46dc-90d8-de4cbce94969",
+          "slug": "qa-g49-confirm-cancel",
+          "title": "QA G49 Confirm Cancel",
+          "summary": "QA calm cancel",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA content"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 3,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:46.422498Z"
+        },
+        {
+          "id": "fb1ce973-4709-4b6e-8e3f-0dea31979a1a",
+          "slug": "qa-g45-article",
+          "title": "QA G45 Article",
+          "summary": "QA controlled topic content",
+          "kind": "article",
+          "tags": [
+            "Phòng bếp"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body article"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "unpublished",
+          "revision": 4,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:34.642753Z"
+        },
+        {
+          "id": "0c481acd-b572-49ee-90b7-afb72d0bc3f0",
+          "slug": "qa-g47-curation-draft",
+          "title": "QA G47 Private Curation",
+          "summary": "QA controlled topic content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body article"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 1,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:28.288488Z"
+        },
+        {
+          "id": "fd97d782-cd40-401b-8a75-11268ccde26b",
+          "slug": "qa-g45-guide",
+          "title": "QA G45 Guide",
+          "summary": "QA controlled topic content",
+          "kind": "guide",
+          "tags": [
+            "Phòng khách",
+            "Phòng ngủ"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body guide"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 4,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:26.016629Z"
+        },
+        {
+          "id": "394489c7-59a2-4ce3-adf2-733a0b37a429",
+          "slug": "qa-g45-landing",
+          "title": "QA G45 Landing",
+          "summary": "QA controlled topic content",
+          "kind": "landing",
+          "tags": [
+            "Góc làm việc"
+          ],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body landing"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 2,
+          "has_draft_changes": false,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:08:22.127636Z"
+        }
+      ]
+    }
+  ]
+}
