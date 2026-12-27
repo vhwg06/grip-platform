@@ -1,0 +1,129 @@
+[
+  {
+    "id": "SC-GREEN-PREVIEW-001",
+    "status": "PASS",
+    "observed": {
+      "draft": {
+        "category": "Ghế băng",
+        "default_variant_id": "e0d5b864e5f34be183b544e32664cde7",
+        "description": "Sản phẩm tổng hợp QA",
+        "id": "grip-handle-a",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "merchandising": null,
+        "name": "GRIP Handle QA",
+        "price_vnd": 180000,
+        "slug": "grip-handle-a",
+        "status": "draft",
+        "variant_count": 2,
+        "warranty_summary": null
+      },
+      "public_ids": [
+        "moc",
+        "noma",
+        "cella"
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-PREVIEW-002",
+    "status": "PASS",
+    "observed": "draft-preview.json"
+  },
+  {
+    "id": "SC-GREEN-PREVIEW-003",
+    "status": "PASS",
+    "observed": {
+      "finish": "Red",
+      "id": "e0d5b864e5f34be183b544e32664cde7",
+      "image": "/assets/storefront/d17bb3947f042c85.webp",
+      "label": "Red · 200 mm",
+      "pack": "",
+      "pack_details": null,
+      "price_vnd": 180000,
+      "size": "200 mm",
+      "sku": "qa-red200",
+      "technical": [
+        {
+          "definition_id": "72e59750-7dd0-44c8-a3e6-e4b8cc8e7c40",
+          "label": "QA Technical",
+          "reference_name": null,
+          "value": {
+            "millimetres_scaled": 250000000,
+            "scale": 1000000
+          }
+        }
+      ],
+      "typed_selection": {
+        "31c5704f-c945-416d-8c1a-25e4b6877d8b": {
+          "amount": 200,
+          "unit": "mm"
+        },
+        "ab1818c2-dcd1-4821-ae6e-99ad7726c73c": "ec050775-b8ff-4412-a9fa-c5584b768163"
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-PREVIEW-004",
+    "status": "PASS",
+    "observed": {
+      "before": {
+        "finish": "Red",
+        "id": "e0d5b864e5f34be183b544e32664cde7",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "label": "Red · 200 mm",
+        "pack": "",
+        "pack_details": null,
+        "price_vnd": 180000,
+        "size": "200 mm",
+        "sku": "qa-red200",
+        "technical": [
+          {
+            "definition_id": "72e59750-7dd0-44c8-a3e6-e4b8cc8e7c40",
+            "label": "QA Technical",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 250000000,
+              "scale": 1000000
+            }
+          }
+        ],
+        "typed_selection": {
+          "31c5704f-c945-416d-8c1a-25e4b6877d8b": {
+            "amount": 200,
+            "unit": "mm"
+          },
+          "ab1818c2-dcd1-4821-ae6e-99ad7726c73c": "ec050775-b8ff-4412-a9fa-c5584b768163"
+        }
+      },
+      "after": {
+        "finish": "Red",
+        "id": "e0d5b864e5f34be183b544e32664cde7",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "label": "Red · 200 mm",
+        "pack": "",
+        "pack_details": null,
+        "price_vnd": 180000,
+        "size": "200 mm",
+        "sku": "qa-red200",
+        "technical": [
+          {
+            "definition_id": "72e59750-7dd0-44c8-a3e6-e4b8cc8e7c40",
+            "label": "QA Technical",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 260000000,
+              "scale": 1000000
+            }
+          }
+        ],
+        "typed_selection": {
+          "31c5704f-c945-416d-8c1a-25e4b6877d8b": {
+            "amount": 200,
+            "unit": "mm"
+          },
+          "ab1818c2-dcd1-4821-ae6e-99ad7726c73c": "ec050775-b8ff-4412-a9fa-c5584b768163"
+        }
+      }
+    }
+  }
+]
