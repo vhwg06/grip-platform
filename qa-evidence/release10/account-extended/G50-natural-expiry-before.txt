@@ -1,0 +1,50 @@
+G50_ACTUAL_TYPE_LINKS [('Đến nội dung chính', '#grip-main'), ('GRIP', '#/catalog'), ('', '#/search'), ('', '#/cart'), ('← Danh sách yêu cầu', '#/business'), ('Chọn loại này', '#/business/new?type=planning'), ('Chọn loại này', '#/business/new?type=order')]
+CASE [390, 'G50 quote initially valid and accept offered', 'PASS', '']
+G50_NATURAL_WAIT_SECONDS 75.714
+G50-type-chooser http://127.0.0.1:5193/#/business/new Đến nội dung chính
+GRIP
+← Danh sách yêu cầu
+Tạo yêu cầu tư vấn
+Doanh nghiệp đang hoạt động
+QA R10 Expiry Studio
+Tư vấn không gian
+Chọn loại này
+Hỗ trợ đơn hàng
+Chọn loại này
+Yêu cầu tư vấn không phải đơn đặt hàng.
+CONTROLS [['BUTTON', 'button', '', None]]
+G50-issued-quote http://127.0.0.1:5193/#/business/request/[synthetic-id] Đến nội dung chính
+GRIP
+← Danh sách yêu cầu
+QA Natural Expiry
+Đã phát hành báo giá
+Doanh nghiệp
+QA R10 Expiry Studio
+Tư vấn không gian
+Nội dung yêu cầu
+
+QA synthetic requirement
+Không gian / sản phẩm: QA synthetic requirement
+Quy mô: 2
+
+10000000
+QA synthetic requirement
+Phương án đã chia sẻ
+Phiên bản 1
+Đã chia sẻ
+
+QA actual quote
+
+Ghế băng Cella · Gỗ tối × 1
+27/12/2026
+Báo giá
+Có hiệu lực
+Ghế băng Cella · Gỗ tối × 1
+3.190.000₫
+Tổng báo giá
+3.190.000₫
+Hiệu lực đến 15:04:00 27/12/2026. Quy cách, giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.
+Chấp nhận báo giá
+Từ chối báo giá
+Yêu cầu điều chỉnh
+CONTROLS [['BUTTON', 'button', '', None], ['BUTTON', 'button', 'Chấp nhận báo giá', None], ['BUTTON', 'button', 'Từ chối báo giá', None], ['BUTTON', 'button', 'Yêu cầu điều chỉnh', None]]
