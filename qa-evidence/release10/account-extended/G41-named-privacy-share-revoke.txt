@@ -1,0 +1,109 @@
+CASE [1440, 'G41 named rename owner persisted', 'PASS', '']
+CASE [1440, 'ENG-SHR-001 private by default', 'PASS', '']
+G41 named list item not established via observed save action; preserve empty-list lifecycle and separate default list independent item.
+CASE [1440, 'ENG-SHR-002/003 shared named list read-only recipient', 'PASS', '']
+CASE [1440, 'G41 recipient independent exact selection pre-revoke', 'PASS', '']
+CASE [1440, 'G41 owner named list survives revoke', 'PASS', '']
+CASE [1440, 'ENG-SHR-006 revoked link no named list in fresh visitor', 'PASS', '']
+CASE [1440, 'G41 prior recipient can no longer see revoked named list', 'PASS', '']
+CASE [1440, 'G41 recipient independent saved SKU remains after revoke', 'PASS', '']
+G41-private-panel http://127.0.0.1:5193/#/saved?list=[synthetic-id] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 0
+QA renamed source · 0
+QA renamed source
+0 lựa chọn
+Chia sẻ
+Đổi tên
+Xóa danh sách
+Cài đặt chia sẻ
+
+Danh sách riêng tư. Chưa ai xem được bằng liên kết.
+
+Bật chia sẻ chỉ đọc
+Đóng
+
+Danh sách trống. Khám phá danh mục
+
+Đã lưu thay đổi.
+CONTROLS [['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'submit', 'Đổi tên', None], ['BUTTON', 'submit', 'Xóa danh sách', None], ['BUTTON', 'button', 'Bật chia sẻ chỉ đọc', None], ['BUTTON', 'button', 'Đóng', None]]
+G41-recipient-readonly http://127.0.0.1:5193/#/saved?share=[redacted-synthetic-token]sưu tập
+Về GRIP
+Tìm kiếm
+Danh sách được chia sẻ
+
+Người nhận chỉ xem được các sản phẩm trong danh sách.
+
+QA renamed source
+0 lựa chọn
+Sao chép danh sách
+
+Danh sách trống. Khám phá danh mục
+CONTROLS [['BUTTON', 'button', 'Sao chép danh sách', None]]
+G41-owner-after-revoke http://127.0.0.1:5193/#/saved?list=[synthetic-id] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 1
+QA renamed source · 0
+QA renamed source
+0 lựa chọn
+Chia sẻ
+Đổi tên
+Xóa danh sách
+
+Danh sách trống. Khám phá danh mục
+CONTROLS [['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'submit', 'Đổi tên', None], ['BUTTON', 'submit', 'Xóa danh sách', None]]
+G41-revoked-fresh http://127.0.0.1:5193/#/saved?share=[redacted-synthetic-token]sưu tập
+Về GRIP
+Tìm kiếm
+Danh sách được chia sẻ
+
+Người nhận chỉ xem được các sản phẩm trong danh sách.
+
+Không tìm thấy danh sách được chia sẻ. Liên kết có thể đã thu hồi.
+CONTROLS []
+G41-recipient-own-after http://127.0.0.1:5193/#/account/saved Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Đã lưu
+
+Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.
+
+Tạo danh sách
+Danh sách của tôi
+Đã lưu · 1
+Đã lưu
+1 lựa chọn
+Chia sẻ
+Ghế băng Mộc
+
+Ghế băng gỗ tự nhiên.
+
+3.190.000₫
+Biến thể: Gỗ tối
+Xem chi tiết và lựa chọn
+Thêm vào giỏ hàng
+Xóa khỏi danh sách
+CONTROLS [['BUTTON', 'button', 'Tạo danh sách', None], ['BUTTON', 'submit', 'Chia sẻ', None], ['BUTTON', 'button', 'Thêm vào giỏ hàng', None], ['BUTTON', 'submit', 'Xóa khỏi danh sách', None]]
