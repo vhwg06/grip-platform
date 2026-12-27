@@ -1,0 +1,725 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "cases": [
+    {
+      "case": "G47 ordinary draft remains private",
+      "status": "PASS",
+      "expected": "saved draft absent public listing",
+      "actual": "{'id': '83f915d2-7e38-45bc-9ad7-37c8af156aee', 'slug': 'qa-g47-article', 'title': 'QA editor first title', 'summary': 'QA G47 preview', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA article working body'}, {'kind': 'product', 'value': 'qa-g47-catalog'}], 'seo_title': '', 'seo_description': '', 'status': 'draft', 'revision': 1, 'has_draft_changes': True, 'featured_rank': None, 'publish_at': None, 'unpublish_at': None, 'schedule_error': None, 'updated_at': '2026-12-27T07:57:50.751422Z'}"
+    },
+    {
+      "case": "G47 preview guest denial",
+      "status": "PASS",
+      "expected": "authorized editor sees saved draft, same ordinary route anonymous denied",
+      "actual": "['Đến nội dung chính\\nGRIP\\nSản phẩm\\nKhuyến mãi\\nBusiness Solutions\\nQA admin\\nQuản trị\\n\\nĐã lưu bản nháp.\\n\\n← Quay lại bản nháp\\nÝ tưởng/Bài viết\\n\\nBản xem trước riêng tư · Chưa thay đổi trang công khai\\n\\nBài viết\\n\\nQA editor first title\\n\\nQA G47 preview\\n\\nQA article working body\\n\\nQA G47 Catalog Card\\n\\n123.000₫\\nThêm vào giỏ', 'Đến nội dung chính\\nGRIP\\nSản phẩm\\nKhuyến mãi\\nBusiness Solutions\\nQuản trị nội dung\\n\\nVui lòng đăng nhập.\\n\\nĐăng nhập quản trị Kiểm tra lại']"
+    },
+    {
+      "case": "G47 preview current Catalog projection",
+      "status": "PASS",
+      "expected": "draft preview renders actual current Catalog price without editing content",
+      "actual": "['Đến nội dung chính\\nGRIP\\nSản phẩm\\nKhuyến mãi\\nBusiness Solutions\\nQA admin\\nQuản trị\\n\\nĐã lưu bản nháp.\\n\\n← Quay lại bản nháp\\nÝ tưởng/Bài viết\\n\\nBản xem trước riêng tư · Chưa thay đổi trang công khai\\n\\nBài viết\\n\\nQA editor first title\\n\\nQA G47 preview\\n\\nQA article working body\\n\\nQA G47 Catalog Card\\n\\n123.000₫\\nThêm vào giỏ', 'Đến nội dung chính\\nGRIP\\nSản phẩm\\nKhuyến mãi\\nBusiness Solutions\\nQA admin\\nQuản trị\\n← Quay lại bản nháp\\nÝ tưởng/Bài viết\\n\\nBản xem trước riêng tư · Chưa thay đổi trang công khai\\n\\nBài viết\\n\\nQA editor first title\\n\\nQA G47 preview\\n\\nQA article working body\\n\\nQA G47 Catalog Card\\n\\n157.000₫\\nThêm vào giỏ']"
+    },
+    {
+      "case": "G47 initial publication",
+      "status": "PASS",
+      "expected": "authorized explicit publish public",
+      "actual": "{'id': '83f915d2-7e38-45bc-9ad7-37c8af156aee', 'slug': 'qa-g47-article', 'title': 'QA editor first title', 'summary': 'QA G47 preview', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA article working body'}, {'kind': 'product', 'value': 'qa-g47-catalog'}], 'seo_title': '', 'seo_description': '', 'featured_rank': None}"
+    },
+    {
+      "case": "G47 working revision private",
+      "status": "PASS",
+      "expected": "saving published working revision does not alter public title",
+      "actual": "{'id': '83f915d2-7e38-45bc-9ad7-37c8af156aee', 'slug': 'qa-g47-article', 'title': 'QA editor first title', 'summary': 'QA G47 preview', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA article working body'}, {'kind': 'product', 'value': 'qa-g47-catalog'}], 'seo_title': '', 'seo_description': '', 'featured_rank': None}"
+    },
+    {
+      "case": "G47 unauthorized support publish rejected",
+      "status": "PASS",
+      "expected": "support ordinary role no CMS read/preview/publish, original public unchanged",
+      "actual": "{'read': 403, 'edit': 403, 'publish': 403, 'body': '{\"error\":\"Tài khoản hỗ trợ chỉ có quyền xem khách hàng.\"}', 'ui': 'Đến nội dung chính\\nGRIP\\nKhách hàng\\nQA support\\nHỗ trợ\\nQuản trị nội dung\\n\\nTài khoản hỗ trợ chỉ có quyền xem khách hàng.\\n\\nĐăng nhập quản trị Kiểm tra lại'}"
+    },
+    {
+      "case": "G47 authorized republish working revision",
+      "status": "PASS",
+      "expected": "authorized Publish exposes working changes",
+      "actual": "{'id': '83f915d2-7e38-45bc-9ad7-37c8af156aee', 'slug': 'qa-g47-article', 'title': 'QA editor second title PRIVATE', 'summary': 'QA G47 preview', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA article working body'}, {'kind': 'product', 'value': 'qa-g47-catalog'}], 'seo_title': '', 'seo_description': '', 'featured_rank': None}"
+    },
+    {
+      "case": "G47 unpublish editable nonpublic",
+      "status": "PASS",
+      "expected": "unpublished retains editable record but removed from public",
+      "actual": "[{'id': '83f915d2-7e38-45bc-9ad7-37c8af156aee', 'slug': 'qa-g47-article', 'title': 'QA editor second title PRIVATE', 'summary': 'QA G47 preview', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA article working body'}, {'kind': 'product', 'value': 'qa-g47-catalog'}], 'seo_title': '', 'seo_description': '', 'status': 'unpublished', 'revision': 5, 'has_draft_changes': True, 'featured_rank': None, 'publish_at': None, 'unpublish_at': None, 'schedule_error': None, 'updated_at': '2026-12-27T07:58:04.244248Z'}]"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/products",
+      "status": 201,
+      "payload": {
+        "id": "qa-g47-catalog",
+        "name": "QA G47 Catalog Card",
+        "slug": "qa-g47-catalog",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "draft",
+        "price_vnd": 0,
+        "stock": 0,
+        "preserve_variants": false,
+        "variants": []
+      },
+      "response": {
+        "revision": 1,
+        "default_variant_id": null,
+        "id": "qa-g47-catalog",
+        "slug": "qa-g47-catalog",
+        "name": "QA G47 Catalog Card",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 0,
+        "stock": 0,
+        "status": "draft",
+        "image": null,
+        "variants": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "definition",
+        "code": "g47-size",
+        "name": "QA G47 Size",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "bee9f599-f9cf-485b-b701-98bba48fa77e",
+        "kind": "definition",
+        "code": "g47-size",
+        "name": "QA G47 Size",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "enum",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/references",
+      "status": 200,
+      "payload": {
+        "id": "",
+        "kind": "option",
+        "code": "g47-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "bee9f599-f9cf-485b-b701-98bba48fa77e",
+        "value_kind": null,
+        "unit": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 0
+      },
+      "response": {
+        "id": "74da245f-df71-4b1c-8bff-0bb3ba7ea9cd",
+        "kind": "option",
+        "code": "g47-m",
+        "name": "QA M",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": "bee9f599-f9cf-485b-b701-98bba48fa77e",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": false,
+        "revision": 1
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-g47-catalog/dimensions",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "dimensions": [
+          {
+            "definition_id": "bee9f599-f9cf-485b-b701-98bba48fa77e",
+            "role": "size",
+            "values": [
+              "74da245f-df71-4b1c-8bff-0bb3ba7ea9cd"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "dimensions": [
+          {
+            "active": true,
+            "code": "g47-size",
+            "definition_id": "bee9f599-f9cf-485b-b701-98bba48fa77e",
+            "kind": "enum",
+            "label": "QA G47 Size",
+            "role": "size",
+            "values": [
+              {
+                "active": true,
+                "key": "e:g47-m",
+                "label": "QA M",
+                "value": "74da245f-df71-4b1c-8bff-0bb3ba7ea9cd"
+              }
+            ]
+          }
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-g47-catalog/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "g47-size=e:g47-m",
+            "selection": {
+              "bee9f599-f9cf-485b-b701-98bba48fa77e": "74da245f-df71-4b1c-8bff-0bb3ba7ea9cd"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-g47-catalog/combinations/generate",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "selected": [
+          {
+            "bee9f599-f9cf-485b-b701-98bba48fa77e": "74da245f-df71-4b1c-8bff-0bb3ba7ea9cd"
+          }
+        ]
+      },
+      "response": {
+        "results": [
+          {
+            "index": 0,
+            "status": "created",
+            "variant_id": "4026f2a7e0184540bcf086bc3a7b34ae"
+          }
+        ],
+        "revision": 2,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-g47-catalog/gallery",
+      "status": 200,
+      "payload": {
+        "revision": 0,
+        "media": [
+          {
+            "id": "6fdb6d7f-8c94-41a3-896a-993f55fa6897",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "QA photo",
+            "primary_image": true
+          }
+        ]
+      },
+      "response": {
+        "media": [
+          {
+            "alt": "QA photo",
+            "id": "6fdb6d7f-8c94-41a3-896a-993f55fa6897",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 2,
+        "revision": 1,
+        "schema_revision": 3
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-g47-catalog/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "g47-size=e:g47-m",
+            "selection": {
+              "bee9f599-f9cf-485b-b701-98bba48fa77e": "74da245f-df71-4b1c-8bff-0bb3ba7ea9cd"
+            },
+            "status": "existing",
+            "variant_id": "4026f2a7e0184540bcf086bc3a7b34ae"
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-g47-catalog/typed-variants/4026f2a7e0184540bcf086bc3a7b34ae",
+      "status": 200,
+      "payload": {
+        "revision": 3,
+        "price_vnd": 123000,
+        "stock": 4,
+        "active": true,
+        "default_variant_id": "4026f2a7e0184540bcf086bc3a7b34ae"
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 123000,
+        "revision": 4,
+        "stock": 4,
+        "variant_id": "4026f2a7e0184540bcf086bc3a7b34ae"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-g47-catalog",
+      "status": 200,
+      "payload": {
+        "id": "qa-g47-catalog",
+        "name": "QA G47 Catalog Card",
+        "slug": "qa-g47-catalog",
+        "description": "",
+        "category": "Ghế băng",
+        "status": "published",
+        "price_vnd": 123000,
+        "stock": 4,
+        "revision": 5,
+        "default_variant_id": "4026f2a7e0184540bcf086bc3a7b34ae",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "preserve_variants": true,
+        "variants": []
+      },
+      "response": {
+        "revision": 6,
+        "default_variant_id": "4026f2a7e0184540bcf086bc3a7b34ae",
+        "id": "qa-g47-catalog",
+        "slug": "qa-g47-catalog",
+        "name": "QA G47 Catalog Card",
+        "category": "Ghế băng",
+        "description": "",
+        "price_vnd": 123000,
+        "stock": 4,
+        "status": "published",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "variants": [
+          {
+            "id": "4026f2a7e0184540bcf086bc3a7b34ae",
+            "label": "QA M",
+            "stock": 4,
+            "sku": "gr-4026f2a7e0184540bcf086bc3a7b34ae",
+            "finish": "",
+            "size": "QA M",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 123000
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g47-article\",\"title\":\"QA editor first title\",\"summary\":\"QA G47 preview\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA article working body\"},{\"kind\":\"product\",\"value\":\"qa-g47-catalog\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "83f915d2-7e38-45bc-9ad7-37c8af156aee",
+        "slug": "qa-g47-article",
+        "title": "QA editor first title",
+        "summary": "QA G47 preview",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA article working body"
+          },
+          {
+            "kind": "product",
+            "value": "qa-g47-catalog"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:57:50.751422Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "83f915d2-7e38-45bc-9ad7-37c8af156aee",
+          "slug": "qa-g47-article",
+          "title": "QA editor first title",
+          "summary": "QA G47 preview",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA article working body"
+            },
+            {
+              "kind": "product",
+              "value": "qa-g47-catalog"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 1,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T07:57:50.751422Z"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/admin/products/qa-g47-catalog/combinations/preview",
+      "status": 200,
+      "payload": {},
+      "response": {
+        "revision": 4,
+        "rows": [
+          {
+            "canonical": "g47-size=e:g47-m",
+            "selection": {
+              "bee9f599-f9cf-485b-b701-98bba48fa77e": "74da245f-df71-4b1c-8bff-0bb3ba7ea9cd"
+            },
+            "status": "existing",
+            "variant_id": "4026f2a7e0184540bcf086bc3a7b34ae"
+          }
+        ],
+        "total": 1,
+        "warning": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/products/qa-g47-catalog/typed-variants/4026f2a7e0184540bcf086bc3a7b34ae",
+      "status": 200,
+      "payload": {
+        "revision": 4,
+        "price_vnd": 157000,
+        "stock": 4,
+        "active": true
+      },
+      "response": {
+        "active": true,
+        "price_vnd": 157000,
+        "revision": 5,
+        "stock": 4,
+        "variant_id": "4026f2a7e0184540bcf086bc3a7b34ae"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content/83f915d2-7e38-45bc-9ad7-37c8af156aee/publish",
+      "status": 200,
+      "payload": "{\"revision\":1}",
+      "response": {
+        "id": "83f915d2-7e38-45bc-9ad7-37c8af156aee",
+        "slug": "qa-g47-article",
+        "title": "QA editor first title",
+        "summary": "QA G47 preview",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA article working body"
+          },
+          {
+            "kind": "product",
+            "value": "qa-g47-catalog"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "published",
+        "revision": 2,
+        "has_draft_changes": false,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:57:56.432324Z"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/83f915d2-7e38-45bc-9ad7-37c8af156aee",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g47-article\",\"title\":\"QA editor second title PRIVATE\",\"summary\":\"QA G47 preview\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA article working body\"},{\"kind\":\"product\",\"value\":\"qa-g47-catalog\"}],\"seo_title\":\"\",\"seo_description\":\"\",\"revision\":2}",
+      "response": {
+        "id": "83f915d2-7e38-45bc-9ad7-37c8af156aee",
+        "slug": "qa-g47-article",
+        "title": "QA editor second title PRIVATE",
+        "summary": "QA G47 preview",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA article working body"
+          },
+          {
+            "kind": "product",
+            "value": "qa-g47-catalog"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "published",
+        "revision": 3,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:57:57.228561Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "83f915d2-7e38-45bc-9ad7-37c8af156aee",
+          "slug": "qa-g47-article",
+          "title": "QA editor second title PRIVATE",
+          "summary": "QA G47 preview",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA article working body"
+            },
+            {
+              "kind": "product",
+              "value": "qa-g47-catalog"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "published",
+          "revision": 3,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T07:57:57.228561Z"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content/83f915d2-7e38-45bc-9ad7-37c8af156aee/publish",
+      "status": 200,
+      "payload": "{\"revision\":3}",
+      "response": {
+        "id": "83f915d2-7e38-45bc-9ad7-37c8af156aee",
+        "slug": "qa-g47-article",
+        "title": "QA editor second title PRIVATE",
+        "summary": "QA G47 preview",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA article working body"
+          },
+          {
+            "kind": "product",
+            "value": "qa-g47-catalog"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "published",
+        "revision": 4,
+        "has_draft_changes": false,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:58:02.728004Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content/83f915d2-7e38-45bc-9ad7-37c8af156aee/unpublish",
+      "status": 200,
+      "payload": "{\"revision\":4}",
+      "response": {
+        "id": "83f915d2-7e38-45bc-9ad7-37c8af156aee",
+        "slug": "qa-g47-article",
+        "title": "QA editor second title PRIVATE",
+        "summary": "QA G47 preview",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA article working body"
+          },
+          {
+            "kind": "product",
+            "value": "qa-g47-catalog"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "unpublished",
+        "revision": 5,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T07:58:04.244248Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "83f915d2-7e38-45bc-9ad7-37c8af156aee",
+          "slug": "qa-g47-article",
+          "title": "QA editor second title PRIVATE",
+          "summary": "QA G47 preview",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA article working body"
+            },
+            {
+              "kind": "product",
+              "value": "qa-g47-catalog"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "unpublished",
+          "revision": 5,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T07:58:04.244248Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "83f915d2-7e38-45bc-9ad7-37c8af156aee",
+          "slug": "qa-g47-article",
+          "title": "QA editor second title PRIVATE",
+          "summary": "QA G47 preview",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA article working body"
+            },
+            {
+              "kind": "product",
+              "value": "qa-g47-catalog"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "unpublished",
+          "revision": 5,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T07:58:04.244248Z"
+        }
+      ]
+    }
+  ]
+}
