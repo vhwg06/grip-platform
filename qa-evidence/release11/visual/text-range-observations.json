@@ -1,0 +1,148 @@
+{
+  "candidate": "a26d27a558f338d0ff183c30c9e1de257328d463",
+  "layoutBaseline": [
+    {
+      "stage": "typed-with-gallery-before-bulk",
+      "w": 320,
+      "sw": 333,
+      "overflow": []
+    }
+  ],
+  "samples": [
+    {
+      "w": 320,
+      "sw": 333,
+      "title": "QA R11 Media Visual · GRIP",
+      "overflowTextRanges": [
+        {
+          "text": "1. Đã tạo gr-678741fd8ac0435487546eed7a7c8ca6",
+          "parent": "P",
+          "box": [
+            37,
+            325,
+            477,
+            498
+          ],
+          "pbox": [
+            37,
+            283
+          ],
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "wordBreak": "normal",
+          "overflowWrap": "normal"
+        },
+        {
+          "text": "2. Đã tạo gr-75e8eed605c3496bb631e7649e7b883a",
+          "parent": "P",
+          "box": [
+            37,
+            333,
+            541,
+            562
+          ],
+          "pbox": [
+            37,
+            283
+          ],
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "wordBreak": "normal",
+          "overflowWrap": "normal"
+        }
+      ],
+      "overflowElements": [],
+      "h1": [
+        "QA R11 Media Visual"
+      ],
+      "offscreen": [],
+      "main": 1,
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "title": "QA R11 Media Visual · GRIP",
+      "overflowTextRanges": [],
+      "overflowElements": [],
+      "h1": [
+        "QA R11 Media Visual"
+      ],
+      "offscreen": [],
+      "main": 1,
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "text-range-320.png",
+      "pixels": [
+        333,
+        7691
+      ],
+      "sha256": "f6682ba495e70242bf62c68de0aa60c6d38cab15faffb3bac6f8039c508ac8c3",
+      "bytes": 468830
+    },
+    {
+      "file": "text-range-390.png",
+      "pixels": [
+        390,
+        7171
+      ],
+      "sha256": "4a38eabd9cbaa4da97fc083cdea52d4a73dea76f767cbfec3f50a15c62bcbbe7",
+      "bytes": 472306
+    },
+    {
+      "file": "header-tab-320.png",
+      "pixels": [
+        320,
+        844
+      ],
+      "sha256": "814e30a14cc6a5f673ef3173883cf7ca8ac0c5bbf1017f5744acf0d4fcca4514",
+      "bytes": 37424
+    },
+    {
+      "file": "header-tab-390.png",
+      "pixels": [
+        390,
+        844
+      ],
+      "sha256": "1a69a93db763744f4bdc8e99f34a6cab106126c990d93c3d109cf73f9a36e159",
+      "bytes": 37065
+    },
+    {
+      "file": "initial-320.png",
+      "pixels": [
+        340,
+        7691
+      ],
+      "sha256": "e1ddeb35ba7f63b99c9fe3a689b7ae3c1c5445ebffe9021c1bbe485448e63097",
+      "bytes": 470615
+    },
+    {
+      "file": "initial-390.png",
+      "pixels": [
+        390,
+        7171
+      ],
+      "sha256": "98928fcc6853598ab609da51781bce189ed6120c8c1aca0a8b0d8650781c2269",
+      "bytes": 473548
+    }
+  ]
+}
