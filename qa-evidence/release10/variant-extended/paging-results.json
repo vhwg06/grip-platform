@@ -1,0 +1,197 @@
+[
+  {
+    "id": "EXT-PUBLIC-MULTIPAGE-TIES",
+    "status": "PASS",
+    "detail": {
+      "actual_pages": [
+        {
+          "items": [
+            {
+              "id": "r10-ext-page-00",
+              "slug": "r10-ext-page-00",
+              "name": "Equal QA Display Name",
+              "description": "Synthetic page tie fixture",
+              "category": "QA Paging Category",
+              "default_variant_id": "4eb34af06049496baae36cd7a5c4c050",
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "price_vnd": 120000,
+              "variant_count": 2,
+              "merchandising": null
+            },
+            {
+              "id": "r10-ext-page-01",
+              "slug": "r10-ext-page-01",
+              "name": "Equal QA Display Name",
+              "description": "Synthetic page tie fixture",
+              "category": "QA Paging Category",
+              "default_variant_id": "a9766788573e4e6c8bb47f0cc85531be",
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "price_vnd": 120000,
+              "variant_count": 2,
+              "merchandising": null
+            }
+          ],
+          "total": 4,
+          "page": 1,
+          "limit": 2,
+          "has_more": true
+        },
+        {
+          "items": [
+            {
+              "id": "r10-ext-page-02",
+              "slug": "r10-ext-page-02",
+              "name": "Equal QA Display Name",
+              "description": "Synthetic page tie fixture",
+              "category": "QA Paging Category",
+              "default_variant_id": "3354b690cd0b4b299a3075b7387dedce",
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "price_vnd": 120000,
+              "variant_count": 2,
+              "merchandising": null
+            },
+            {
+              "id": "r10-ext-page-03",
+              "slug": "r10-ext-page-03",
+              "name": "Equal QA Display Name",
+              "description": "Synthetic page tie fixture",
+              "category": "QA Paging Category",
+              "default_variant_id": "1d94b84accd94d649172e786162e6600",
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "price_vnd": 120000,
+              "variant_count": 2,
+              "merchandising": null
+            }
+          ],
+          "total": 4,
+          "page": 2,
+          "limit": 2,
+          "has_more": false
+        },
+        {
+          "items": [],
+          "total": 4,
+          "page": 3,
+          "limit": 2,
+          "has_more": false
+        }
+      ],
+      "repeat_pages": [
+        {
+          "items": [
+            {
+              "id": "r10-ext-page-00",
+              "slug": "r10-ext-page-00",
+              "name": "Equal QA Display Name",
+              "description": "Synthetic page tie fixture",
+              "category": "QA Paging Category",
+              "default_variant_id": "4eb34af06049496baae36cd7a5c4c050",
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "price_vnd": 120000,
+              "variant_count": 2,
+              "merchandising": null
+            },
+            {
+              "id": "r10-ext-page-01",
+              "slug": "r10-ext-page-01",
+              "name": "Equal QA Display Name",
+              "description": "Synthetic page tie fixture",
+              "category": "QA Paging Category",
+              "default_variant_id": "a9766788573e4e6c8bb47f0cc85531be",
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "price_vnd": 120000,
+              "variant_count": 2,
+              "merchandising": null
+            }
+          ],
+          "total": 4,
+          "page": 1,
+          "limit": 2,
+          "has_more": true
+        },
+        {
+          "items": [
+            {
+              "id": "r10-ext-page-02",
+              "slug": "r10-ext-page-02",
+              "name": "Equal QA Display Name",
+              "description": "Synthetic page tie fixture",
+              "category": "QA Paging Category",
+              "default_variant_id": "3354b690cd0b4b299a3075b7387dedce",
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "price_vnd": 120000,
+              "variant_count": 2,
+              "merchandising": null
+            },
+            {
+              "id": "r10-ext-page-03",
+              "slug": "r10-ext-page-03",
+              "name": "Equal QA Display Name",
+              "description": "Synthetic page tie fixture",
+              "category": "QA Paging Category",
+              "default_variant_id": "1d94b84accd94d649172e786162e6600",
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "price_vnd": 120000,
+              "variant_count": 2,
+              "merchandising": null
+            }
+          ],
+          "total": 4,
+          "page": 2,
+          "limit": 2,
+          "has_more": false
+        },
+        {
+          "items": [],
+          "total": 4,
+          "page": 3,
+          "limit": 2,
+          "has_more": false
+        }
+      ],
+      "expected_active": [
+        "r10-ext-page-00",
+        "r10-ext-page-01",
+        "r10-ext-page-02",
+        "r10-ext-page-03"
+      ],
+      "variant_ids": [
+        "4eb34af06049496baae36cd7a5c4c050",
+        "ca85f5d74cb7462fab78855db9a6003e",
+        "a9766788573e4e6c8bb47f0cc85531be",
+        "9c727292f41646a0838ada9c818126fe",
+        "3354b690cd0b4b299a3075b7387dedce",
+        "32f4e820cdb44474af2329739713012c",
+        "1d94b84accd94d649172e786162e6600",
+        "e4bae58e78274d8197da4c0362fe390c",
+        "66cc158883ee4fa8963b0fbbd03f0604",
+        "68825ef845284248920e443e2e88d5ab"
+      ],
+      "distinct_active_details": [
+        {
+          "slug": "r10-ext-page-00",
+          "http": 200,
+          "id": "r10-ext-page-00"
+        },
+        {
+          "slug": "r10-ext-page-01",
+          "http": 200,
+          "id": "r10-ext-page-01"
+        },
+        {
+          "slug": "r10-ext-page-02",
+          "http": 200,
+          "id": "r10-ext-page-02"
+        },
+        {
+          "slug": "r10-ext-page-03",
+          "http": 200,
+          "id": "r10-ext-page-03"
+        }
+      ],
+      "draft_status": 404,
+      "archived_status": 404,
+      "stable": true
+    }
+  }
+]
