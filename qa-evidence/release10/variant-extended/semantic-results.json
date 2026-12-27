@@ -1,0 +1,1459 @@
+[
+  {
+    "id": "EXT-TYPED-BOOLEAN",
+    "status": "PASS",
+    "detail": {
+      "preview": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "vqa-ext-boolean=b:true|vqa-ext-enum=e:vqa-ext-oak",
+            "selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": true
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-ext-boolean=b:true|vqa-ext-enum=e:vqa-ext-ash",
+            "selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "d5166c67-0c80-4c3a-9276-cca1f8b62624",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": true
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-ext-boolean=b:false|vqa-ext-enum=e:vqa-ext-oak",
+            "selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": false
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-ext-boolean=b:false|vqa-ext-enum=e:vqa-ext-ash",
+            "selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "d5166c67-0c80-4c3a-9276-cca1f8b62624",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": false
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      },
+      "invalid": [
+        422,
+        {
+          "error": "INVALID_DIMENSION_VALUE"
+        }
+      ],
+      "duplicate": [
+        409,
+        {
+          "error": "DUPLICATE_VARIANT_COMBINATION"
+        }
+      ],
+      "before": {
+        "revision": 3,
+        "variants": [
+          {
+            "active": false,
+            "canonical": "vqa-ext-boolean=b:false|vqa-ext-enum=e:vqa-ext-oak",
+            "label": "Không · Oak",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 0,
+            "selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": false
+            },
+            "sku": "ext-bool-no",
+            "stock": 0,
+            "variant_id": "d370b96dc22a4509afcf257f65fccd14"
+          },
+          {
+            "active": false,
+            "canonical": "vqa-ext-boolean=b:true|vqa-ext-enum=e:vqa-ext-oak",
+            "label": "Có · Oak",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 0,
+            "selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": true
+            },
+            "sku": "ext-bool-yes",
+            "stock": 0,
+            "variant_id": "2e93cdf17b0a4d578024eba9ae717734"
+          }
+        ]
+      },
+      "after_invalid": {
+        "revision": 3,
+        "variants": [
+          {
+            "active": false,
+            "canonical": "vqa-ext-boolean=b:false|vqa-ext-enum=e:vqa-ext-oak",
+            "label": "Không · Oak",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 0,
+            "selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": false
+            },
+            "sku": "ext-bool-no",
+            "stock": 0,
+            "variant_id": "d370b96dc22a4509afcf257f65fccd14"
+          },
+          {
+            "active": false,
+            "canonical": "vqa-ext-boolean=b:true|vqa-ext-enum=e:vqa-ext-oak",
+            "label": "Có · Oak",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 0,
+            "selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": true
+            },
+            "sku": "ext-bool-yes",
+            "stock": 0,
+            "variant_id": "2e93cdf17b0a4d578024eba9ae717734"
+          }
+        ]
+      },
+      "public_before": {
+        "fixed_values": [],
+        "typed_dimensions": [
+          {
+            "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+            "code": "vqa-ext-boolean",
+            "label": "Ext Reversible",
+            "role": "other",
+            "active": true,
+            "kind": "boolean",
+            "values": [
+              {
+                "value": true,
+                "label": "Có",
+                "key": "b:true",
+                "active": true
+              },
+              {
+                "value": false,
+                "label": "Không",
+                "key": "b:false",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "781768b9-e890-4e80-9478-42bd2866089f",
+            "code": "vqa-ext-enum",
+            "label": "Ext Finish",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+                "label": "Oak",
+                "key": "e:vqa-ext-oak",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "r10-ext-boolean",
+          "slug": "r10-ext-boolean",
+          "name": "r10-ext-boolean",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "2e93cdf17b0a4d578024eba9ae717734",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 120000,
+          "variant_count": 2,
+          "merchandising": null
+        },
+        "variants": [
+          {
+            "id": "2e93cdf17b0a4d578024eba9ae717734",
+            "sku": "ext-bool-yes",
+            "label": "Có · Oak",
+            "price_vnd": 120000,
+            "finish": "Oak",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": true
+            },
+            "technical": []
+          },
+          {
+            "id": "d370b96dc22a4509afcf257f65fccd14",
+            "sku": "ext-bool-no",
+            "label": "Không · Oak",
+            "price_vnd": 130000,
+            "finish": "Oak",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": false
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "2a2a7d3e-012b-4b29-9a6c-fbf4d784e74e",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "option_rename": {
+        "id": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+        "kind": "option",
+        "code": "vqa-ext-oak",
+        "name": "Oak Display Revised",
+        "description": "",
+        "position": 5,
+        "active": true,
+        "parent_id": "781768b9-e890-4e80-9478-42bd2866089f",
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      },
+      "definition_rename": {
+        "id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+        "kind": "definition",
+        "code": "vqa-ext-boolean",
+        "name": "Ext Reversible Revised",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": "boolean",
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": null,
+        "quantity": null,
+        "base_unit": null,
+        "ever_used": true,
+        "revision": 2
+      },
+      "public_after": {
+        "fixed_values": [],
+        "typed_dimensions": [
+          {
+            "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+            "code": "vqa-ext-boolean",
+            "label": "Ext Reversible Revised",
+            "role": "other",
+            "active": true,
+            "kind": "boolean",
+            "values": [
+              {
+                "value": true,
+                "label": "Có",
+                "key": "b:true",
+                "active": true
+              },
+              {
+                "value": false,
+                "label": "Không",
+                "key": "b:false",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "781768b9-e890-4e80-9478-42bd2866089f",
+            "code": "vqa-ext-enum",
+            "label": "Ext Finish",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+                "label": "Oak Display Revised",
+                "key": "e:vqa-ext-oak",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "r10-ext-boolean",
+          "slug": "r10-ext-boolean",
+          "name": "r10-ext-boolean",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "2e93cdf17b0a4d578024eba9ae717734",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 120000,
+          "variant_count": 2,
+          "merchandising": null
+        },
+        "variants": [
+          {
+            "id": "2e93cdf17b0a4d578024eba9ae717734",
+            "sku": "ext-bool-yes",
+            "label": "Có · Oak",
+            "price_vnd": 120000,
+            "finish": "Oak",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": true
+            },
+            "technical": []
+          },
+          {
+            "id": "d370b96dc22a4509afcf257f65fccd14",
+            "sku": "ext-bool-no",
+            "label": "Không · Oak",
+            "price_vnd": 130000,
+            "finish": "Oak",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": false
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "2a2a7d3e-012b-4b29-9a6c-fbf4d784e74e",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "resolve_before": [
+        [
+          200,
+          {
+            "variant": {
+              "id": "2e93cdf17b0a4d578024eba9ae717734",
+              "sku": "ext-bool-yes",
+              "label": "Có · Oak",
+              "price_vnd": 120000,
+              "finish": "Oak",
+              "size": "",
+              "pack": "",
+              "pack_details": null,
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "typed_selection": {
+                "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+                "eda874ff-7615-4a45-be37-22192fe6a9a0": true
+              },
+              "technical": []
+            },
+            "compatible": [],
+            "typed_compatible": [
+              {
+                "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+                "code": "vqa-ext-boolean",
+                "label": "Ext Reversible",
+                "role": "other",
+                "active": true,
+                "kind": "boolean",
+                "values": [
+                  {
+                    "value": true,
+                    "label": "Có",
+                    "key": "b:true",
+                    "active": true
+                  },
+                  {
+                    "value": false,
+                    "label": "Không",
+                    "key": "b:false",
+                    "active": true
+                  }
+                ]
+              },
+              {
+                "definition_id": "781768b9-e890-4e80-9478-42bd2866089f",
+                "code": "vqa-ext-enum",
+                "label": "Ext Finish",
+                "role": "finish",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+                    "label": "Oak",
+                    "key": "e:vqa-ext-oak",
+                    "active": true
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          200,
+          {
+            "variant": {
+              "id": "d370b96dc22a4509afcf257f65fccd14",
+              "sku": "ext-bool-no",
+              "label": "Không · Oak",
+              "price_vnd": 130000,
+              "finish": "Oak",
+              "size": "",
+              "pack": "",
+              "pack_details": null,
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "typed_selection": {
+                "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+                "eda874ff-7615-4a45-be37-22192fe6a9a0": false
+              },
+              "technical": []
+            },
+            "compatible": [],
+            "typed_compatible": [
+              {
+                "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+                "code": "vqa-ext-boolean",
+                "label": "Ext Reversible",
+                "role": "other",
+                "active": true,
+                "kind": "boolean",
+                "values": [
+                  {
+                    "value": true,
+                    "label": "Có",
+                    "key": "b:true",
+                    "active": true
+                  },
+                  {
+                    "value": false,
+                    "label": "Không",
+                    "key": "b:false",
+                    "active": true
+                  }
+                ]
+              },
+              {
+                "definition_id": "781768b9-e890-4e80-9478-42bd2866089f",
+                "code": "vqa-ext-enum",
+                "label": "Ext Finish",
+                "role": "finish",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+                    "label": "Oak",
+                    "key": "e:vqa-ext-oak",
+                    "active": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "resolve_after": [
+        [
+          200,
+          {
+            "variant": {
+              "id": "2e93cdf17b0a4d578024eba9ae717734",
+              "sku": "ext-bool-yes",
+              "label": "Có · Oak",
+              "price_vnd": 120000,
+              "finish": "Oak",
+              "size": "",
+              "pack": "",
+              "pack_details": null,
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "typed_selection": {
+                "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+                "eda874ff-7615-4a45-be37-22192fe6a9a0": true
+              },
+              "technical": []
+            },
+            "compatible": [],
+            "typed_compatible": [
+              {
+                "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+                "code": "vqa-ext-boolean",
+                "label": "Ext Reversible Revised",
+                "role": "other",
+                "active": true,
+                "kind": "boolean",
+                "values": [
+                  {
+                    "value": true,
+                    "label": "Có",
+                    "key": "b:true",
+                    "active": true
+                  },
+                  {
+                    "value": false,
+                    "label": "Không",
+                    "key": "b:false",
+                    "active": true
+                  }
+                ]
+              },
+              {
+                "definition_id": "781768b9-e890-4e80-9478-42bd2866089f",
+                "code": "vqa-ext-enum",
+                "label": "Ext Finish",
+                "role": "finish",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+                    "label": "Oak Display Revised",
+                    "key": "e:vqa-ext-oak",
+                    "active": true
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          200,
+          {
+            "variant": {
+              "id": "d370b96dc22a4509afcf257f65fccd14",
+              "sku": "ext-bool-no",
+              "label": "Không · Oak",
+              "price_vnd": 130000,
+              "finish": "Oak",
+              "size": "",
+              "pack": "",
+              "pack_details": null,
+              "image": "/assets/storefront/21a9cbcb40e42432.webp",
+              "typed_selection": {
+                "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+                "eda874ff-7615-4a45-be37-22192fe6a9a0": false
+              },
+              "technical": []
+            },
+            "compatible": [],
+            "typed_compatible": [
+              {
+                "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+                "code": "vqa-ext-boolean",
+                "label": "Ext Reversible Revised",
+                "role": "other",
+                "active": true,
+                "kind": "boolean",
+                "values": [
+                  {
+                    "value": true,
+                    "label": "Có",
+                    "key": "b:true",
+                    "active": true
+                  },
+                  {
+                    "value": false,
+                    "label": "Không",
+                    "key": "b:false",
+                    "active": true
+                  }
+                ]
+              },
+              {
+                "definition_id": "781768b9-e890-4e80-9478-42bd2866089f",
+                "code": "vqa-ext-enum",
+                "label": "Ext Finish",
+                "role": "finish",
+                "active": true,
+                "kind": "enum",
+                "values": [
+                  {
+                    "value": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+                    "label": "Oak Display Revised",
+                    "key": "e:vqa-ext-oak",
+                    "active": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "latest": {
+        "revision": 6,
+        "variants": [
+          {
+            "active": true,
+            "canonical": "vqa-ext-boolean=b:false|vqa-ext-enum=e:vqa-ext-oak",
+            "label": "Không · Oak",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 130000,
+            "selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": false
+            },
+            "sku": "ext-bool-no",
+            "stock": 4,
+            "variant_id": "d370b96dc22a4509afcf257f65fccd14"
+          },
+          {
+            "active": true,
+            "canonical": "vqa-ext-boolean=b:true|vqa-ext-enum=e:vqa-ext-oak",
+            "label": "Có · Oak",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 120000,
+            "selection": {
+              "781768b9-e890-4e80-9478-42bd2866089f": "eb322ecc-d54f-40e1-8a4f-a0abfe456ce0",
+              "eda874ff-7615-4a45-be37-22192fe6a9a0": true
+            },
+            "sku": "ext-bool-yes",
+            "stock": 4,
+            "variant_id": "2e93cdf17b0a4d578024eba9ae717734"
+          }
+        ]
+      },
+      "stable": true
+    }
+  },
+  {
+    "id": "EXT-AUTHORED-NO-STATE",
+    "status": "PASS",
+    "detail": {
+      "fixed_first": [
+        {
+          "active": true,
+          "definition_id": "7e4dd61a-a3a9-44cc-8397-bff059436b22",
+          "label": "Ext Length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        },
+        {
+          "active": true,
+          "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+          "label": "Ext Reversible Revised",
+          "reference_id": null,
+          "reference_name": null,
+          "value": false
+        }
+      ],
+      "fixed_equivalent": [
+        {
+          "active": true,
+          "definition_id": "7e4dd61a-a3a9-44cc-8397-bff059436b22",
+          "label": "Ext Length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        },
+        {
+          "active": true,
+          "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+          "label": "Ext Reversible Revised",
+          "reference_id": null,
+          "reference_name": null,
+          "value": false
+        }
+      ],
+      "rejected_unit": [
+        422,
+        {
+          "error": "INVALID_LENGTH_UNIT"
+        }
+      ],
+      "fixed_after_invalid": [
+        {
+          "active": true,
+          "definition_id": "7e4dd61a-a3a9-44cc-8397-bff059436b22",
+          "label": "Ext Length",
+          "reference_id": null,
+          "reference_name": null,
+          "value": {
+            "mm": 200
+          }
+        },
+        {
+          "active": true,
+          "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+          "label": "Ext Reversible Revised",
+          "reference_id": null,
+          "reference_name": null,
+          "value": false
+        }
+      ],
+      "revisions": [
+        5,
+        5
+      ],
+      "technical_write": {
+        "revision": 8,
+        "values": [
+          {
+            "definition_id": "30e35cb3-f74a-497d-a81c-52e84aeb815c",
+            "label": "Ext Technical Boolean",
+            "reference_name": null,
+            "value": true
+          }
+        ]
+      },
+      "technical_invalid": [
+        422,
+        {
+          "error": "INVALID_DIMENSION_VALUE"
+        }
+      ],
+      "technical_read": {
+        "revision": 8,
+        "values": [
+          {
+            "definition_id": "30e35cb3-f74a-497d-a81c-52e84aeb815c",
+            "label": "Ext Technical Boolean",
+            "reference_name": null,
+            "value": true
+          }
+        ]
+      },
+      "public": {
+        "fixed_values": [
+          {
+            "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+            "label": "Ext Reversible Revised",
+            "reference_name": null,
+            "value": false
+          },
+          {
+            "definition_id": "7e4dd61a-a3a9-44cc-8397-bff059436b22",
+            "label": "Ext Length",
+            "reference_name": null,
+            "value": {
+              "mm": 200
+            }
+          },
+          {
+            "definition_id": "d91e4a22-3398-4bb4-a2c3-7290bcd9d0b2",
+            "label": "Ext Pack Ref",
+            "reference_name": "Ext QA Pack",
+            "value": "f146c3b0-dd01-497f-bd92-46a3edf95cc2"
+          }
+        ],
+        "typed_dimensions": [
+          {
+            "definition_id": "020d916e-f405-4708-86bd-f48f8993b5d4",
+            "code": "vqa-ext-color",
+            "label": "Ext Color",
+            "role": "finish",
+            "active": true,
+            "kind": "text",
+            "values": [
+              {
+                "value": "black",
+                "label": "black",
+                "key": "t:black",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "r10-ext-authored",
+          "slug": "r10-ext-authored",
+          "name": "r10-ext-authored",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "43991cfd361d4f3fbb851a51e2135118",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 125000,
+          "variant_count": 1,
+          "merchandising": null
+        },
+        "variants": [
+          {
+            "id": "43991cfd361d4f3fbb851a51e2135118",
+            "sku": "ext-authored-black",
+            "label": "black",
+            "price_vnd": 125000,
+            "finish": "black",
+            "size": "",
+            "pack": "Ext QA Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Ext QA Pack",
+              "quantity": 4,
+              "reference_id": "f146c3b0-dd01-497f-bd92-46a3edf95cc2",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "black"
+            },
+            "technical": [
+              {
+                "definition_id": "30e35cb3-f74a-497d-a81c-52e84aeb815c",
+                "label": "Ext Technical Boolean",
+                "reference_name": null,
+                "value": true
+              }
+            ]
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "3cfcf43b-e5c8-4548-8835-f082c16e681c",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "listing": {
+        "id": "r10-ext-authored",
+        "slug": "r10-ext-authored",
+        "name": "r10-ext-authored",
+        "description": "Variant QA",
+        "category": "Ghế băng",
+        "default_variant_id": "43991cfd361d4f3fbb851a51e2135118",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "price_vnd": 125000,
+        "variant_count": 1,
+        "merchandising": null
+      },
+      "resolution": [
+        200,
+        {
+          "variant": {
+            "id": "43991cfd361d4f3fbb851a51e2135118",
+            "sku": "ext-authored-black",
+            "label": "black",
+            "price_vnd": 125000,
+            "finish": "black",
+            "size": "",
+            "pack": "Ext QA Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Ext QA Pack",
+              "quantity": 4,
+              "reference_id": "f146c3b0-dd01-497f-bd92-46a3edf95cc2",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "black"
+            },
+            "technical": [
+              {
+                "definition_id": "30e35cb3-f74a-497d-a81c-52e84aeb815c",
+                "label": "Ext Technical Boolean",
+                "reference_name": null,
+                "value": true
+              }
+            ]
+          },
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "020d916e-f405-4708-86bd-f48f8993b5d4",
+              "code": "vqa-ext-color",
+              "label": "Ext Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "preview": {
+        "default_variant": {
+          "finish": "black",
+          "id": "43991cfd361d4f3fbb851a51e2135118",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "label": "black",
+          "pack": "Ext QA Pack",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "Ext QA Pack",
+            "quantity": 4,
+            "reference_id": "f146c3b0-dd01-497f-bd92-46a3edf95cc2",
+            "selling_unit": "box"
+          },
+          "price_vnd": 125000,
+          "size": "",
+          "sku": "ext-authored-black",
+          "technical": [
+            {
+              "definition_id": "30e35cb3-f74a-497d-a81c-52e84aeb815c",
+              "label": "Ext Technical Boolean",
+              "reference_name": null,
+              "value": true
+            }
+          ],
+          "typed_selection": {
+            "020d916e-f405-4708-86bd-f48f8993b5d4": "black"
+          }
+        },
+        "dimensions": [],
+        "fixed_values": [
+          {
+            "definition_id": "eda874ff-7615-4a45-be37-22192fe6a9a0",
+            "label": "Ext Reversible Revised",
+            "reference_name": null,
+            "value": false
+          },
+          {
+            "definition_id": "7e4dd61a-a3a9-44cc-8397-bff059436b22",
+            "label": "Ext Length",
+            "reference_name": null,
+            "value": {
+              "mm": 200
+            }
+          },
+          {
+            "definition_id": "d91e4a22-3398-4bb4-a2c3-7290bcd9d0b2",
+            "label": "Ext Pack Ref",
+            "reference_name": "Ext QA Pack",
+            "value": "f146c3b0-dd01-497f-bd92-46a3edf95cc2"
+          }
+        ],
+        "gallery": [
+          {
+            "alt": "VQA one",
+            "id": "3cfcf43b-e5c8-4548-8835-f082c16e681c",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "primary_image": true
+          }
+        ],
+        "information": [],
+        "model": {
+          "category": "Ghế băng",
+          "default_variant_id": "43991cfd361d4f3fbb851a51e2135118",
+          "description": "Variant QA",
+          "id": "r10-ext-authored",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "merchandising": null,
+          "name": "r10-ext-authored",
+          "price_vnd": 125000,
+          "slug": "r10-ext-authored",
+          "status": "draft",
+          "variant_count": 1
+        },
+        "related": [],
+        "typed_dimensions": [
+          {
+            "active": true,
+            "code": "vqa-ext-color",
+            "definition_id": "020d916e-f405-4708-86bd-f48f8993b5d4",
+            "kind": "text",
+            "label": "Ext Color",
+            "role": "finish",
+            "values": [
+              {
+                "active": true,
+                "key": "t:black",
+                "label": "black",
+                "value": "black"
+              }
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "finish": "black",
+            "id": "43991cfd361d4f3fbb851a51e2135118",
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "label": "black",
+            "pack": "Ext QA Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "Ext QA Pack",
+              "quantity": 4,
+              "reference_id": "f146c3b0-dd01-497f-bd92-46a3edf95cc2",
+              "selling_unit": "box"
+            },
+            "price_vnd": 125000,
+            "size": "",
+            "sku": "ext-authored-black",
+            "technical": [
+              {
+                "definition_id": "30e35cb3-f74a-497d-a81c-52e84aeb815c",
+                "label": "Ext Technical Boolean",
+                "reference_name": null,
+                "value": true
+              }
+            ],
+            "typed_selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "black"
+            }
+          }
+        ]
+      },
+      "operational_keys": {
+        "public": [],
+        "listing": [],
+        "resolve": [],
+        "draft_preview": []
+      },
+      "scope": "No warranty tested; full MODEL004 remains existing partial."
+    }
+  },
+  {
+    "id": "EXT-STALE-VARIANT",
+    "status": "PASS",
+    "detail": {
+      "original": {
+        "revision": 4,
+        "variants": [
+          {
+            "active": true,
+            "canonical": "vqa-ext-color=t:black",
+            "label": "black",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 120000,
+            "selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "black"
+            },
+            "sku": "ext-stale-black",
+            "stock": 4,
+            "variant_id": "5cf494efbc8b4931983ef650e2e7f8a3"
+          }
+        ]
+      },
+      "first": [
+        200,
+        {
+          "active": true,
+          "price_vnd": 170000,
+          "revision": 5,
+          "stock": 4,
+          "variant_id": "5cf494efbc8b4931983ef650e2e7f8a3"
+        }
+      ],
+      "stale": [
+        409,
+        {
+          "error": "STALE_PRODUCT_MODEL"
+        }
+      ],
+      "after": {
+        "revision": 5,
+        "variants": [
+          {
+            "active": true,
+            "canonical": "vqa-ext-color=t:black",
+            "label": "black",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 170000,
+            "selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "black"
+            },
+            "sku": "ext-stale-black",
+            "stock": 4,
+            "variant_id": "5cf494efbc8b4931983ef650e2e7f8a3"
+          }
+        ]
+      },
+      "final": {
+        "revision": 5,
+        "variants": [
+          {
+            "active": true,
+            "canonical": "vqa-ext-color=t:black",
+            "label": "black",
+            "pack": "",
+            "pack_details": null,
+            "price_vnd": 170000,
+            "selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "black"
+            },
+            "sku": "ext-stale-black",
+            "stock": 4,
+            "variant_id": "5cf494efbc8b4931983ef650e2e7f8a3"
+          }
+        ]
+      },
+      "public": [
+        {
+          "id": "5cf494efbc8b4931983ef650e2e7f8a3",
+          "sku": "ext-stale-black",
+          "label": "black",
+          "price_vnd": 170000,
+          "finish": "black",
+          "size": "",
+          "pack": "",
+          "pack_details": null,
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "typed_selection": {
+            "020d916e-f405-4708-86bd-f48f8993b5d4": "black"
+          },
+          "technical": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "EXT-MEDIA-NO-PRIMARY-FALLBACK",
+    "status": "PASS",
+    "detail": {
+      "images": [
+        {
+          "alt": "Model primary image",
+          "id": "e5426973-9b10-4402-810c-94414c4fd007",
+          "path": "/assets/storefront/21a9cbcb40e42432.webp",
+          "primary_image": true
+        },
+        {
+          "alt": "Variant secondary image",
+          "id": "62159caf-2933-4649-9f26-b65450f3c7f9",
+          "path": "/assets/storefront/d17bb3947f042c85.webp",
+          "primary_image": false
+        }
+      ],
+      "without_primary_write": {
+        "images": [
+          {
+            "media_id": "62159caf-2933-4649-9f26-b65450f3c7f9",
+            "primary_image": false
+          }
+        ],
+        "previous_schema_revision": 6,
+        "revision": 2,
+        "schema_revision": 7
+      },
+      "fallback": [
+        200,
+        {
+          "variant": {
+            "id": "4b17ddcd066d46a8923ff44f2c49bb13",
+            "sku": "ext-media-red",
+            "label": "red",
+            "price_vnd": 120000,
+            "finish": "red",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "red"
+            },
+            "technical": []
+          },
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "020d916e-f405-4708-86bd-f48f8993b5d4",
+              "code": "vqa-ext-color",
+              "label": "Ext Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                },
+                {
+                  "value": "red",
+                  "label": "red",
+                  "key": "t:red",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "public_without_primary": {
+        "fixed_values": [],
+        "typed_dimensions": [
+          {
+            "definition_id": "020d916e-f405-4708-86bd-f48f8993b5d4",
+            "code": "vqa-ext-color",
+            "label": "Ext Color",
+            "role": "finish",
+            "active": true,
+            "kind": "text",
+            "values": [
+              {
+                "value": "black",
+                "label": "black",
+                "key": "t:black",
+                "active": true
+              },
+              {
+                "value": "red",
+                "label": "red",
+                "key": "t:red",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "r10-ext-media",
+          "slug": "r10-ext-media",
+          "name": "r10-ext-media",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "a5ac658bf1e34a3a8cbf4b9742fd5e08",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 120000,
+          "variant_count": 2,
+          "merchandising": null
+        },
+        "variants": [
+          {
+            "id": "a5ac658bf1e34a3a8cbf4b9742fd5e08",
+            "sku": "ext-media-black",
+            "label": "black",
+            "price_vnd": 120000,
+            "finish": "black",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "black"
+            },
+            "technical": []
+          },
+          {
+            "id": "4b17ddcd066d46a8923ff44f2c49bb13",
+            "sku": "ext-media-red",
+            "label": "red",
+            "price_vnd": 120000,
+            "finish": "red",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "red"
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "e5426973-9b10-4402-810c-94414c4fd007",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "Model primary image",
+            "primary_image": true
+          },
+          {
+            "id": "62159caf-2933-4649-9f26-b65450f3c7f9",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "alt": "Variant secondary image",
+            "primary_image": false
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "primary_write": {
+        "images": [
+          {
+            "media_id": "62159caf-2933-4649-9f26-b65450f3c7f9",
+            "primary_image": true
+          }
+        ],
+        "previous_schema_revision": 7,
+        "revision": 3,
+        "schema_revision": 8
+      },
+      "primary_resolve": [
+        200,
+        {
+          "variant": {
+            "id": "4b17ddcd066d46a8923ff44f2c49bb13",
+            "sku": "ext-media-red",
+            "label": "red",
+            "price_vnd": 120000,
+            "finish": "red",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/d17bb3947f042c85.webp",
+            "typed_selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "red"
+            },
+            "technical": []
+          },
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "020d916e-f405-4708-86bd-f48f8993b5d4",
+              "code": "vqa-ext-color",
+              "label": "Ext Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                },
+                {
+                  "value": "red",
+                  "label": "red",
+                  "key": "t:red",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "public_with_primary": {
+        "fixed_values": [],
+        "typed_dimensions": [
+          {
+            "definition_id": "020d916e-f405-4708-86bd-f48f8993b5d4",
+            "code": "vqa-ext-color",
+            "label": "Ext Color",
+            "role": "finish",
+            "active": true,
+            "kind": "text",
+            "values": [
+              {
+                "value": "black",
+                "label": "black",
+                "key": "t:black",
+                "active": true
+              },
+              {
+                "value": "red",
+                "label": "red",
+                "key": "t:red",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "r10-ext-media",
+          "slug": "r10-ext-media",
+          "name": "r10-ext-media",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "a5ac658bf1e34a3a8cbf4b9742fd5e08",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 120000,
+          "variant_count": 2,
+          "merchandising": null
+        },
+        "variants": [
+          {
+            "id": "a5ac658bf1e34a3a8cbf4b9742fd5e08",
+            "sku": "ext-media-black",
+            "label": "black",
+            "price_vnd": 120000,
+            "finish": "black",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "black"
+            },
+            "technical": []
+          },
+          {
+            "id": "4b17ddcd066d46a8923ff44f2c49bb13",
+            "sku": "ext-media-red",
+            "label": "red",
+            "price_vnd": 120000,
+            "finish": "red",
+            "size": "",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/d17bb3947f042c85.webp",
+            "typed_selection": {
+              "020d916e-f405-4708-86bd-f48f8993b5d4": "red"
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "e5426973-9b10-4402-810c-94414c4fd007",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "Model primary image",
+            "primary_image": true
+          },
+          {
+            "id": "62159caf-2933-4649-9f26-b65450f3c7f9",
+            "path": "/assets/storefront/d17bb3947f042c85.webp",
+            "alt": "Variant secondary image",
+            "primary_image": false
+          }
+        ],
+        "information": [],
+        "related": []
+      }
+    }
+  }
+]
