@@ -1,0 +1,165 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "cases": [
+    {
+      "case": "G49 schedule both canonical times and private before due",
+      "status": "PASS",
+      "expected": "actual future publish/unpublish in visible timezone and initially nonpublic",
+      "actual": "{'id': 'b7760445-e976-4aa0-8fed-cf3fa92ba8cc', 'slug': 'qa-g49-natural', 'title': 'QA G49 Scheduled', 'summary': 'QA natural scheduled content', 'kind': 'article', 'tags': [], 'blocks': [{'kind': 'paragraph', 'value': 'QA body'}], 'seo_title': '', 'seo_description': '', 'status': 'draft', 'revision': 2, 'has_draft_changes': True, 'featured_rank': None, 'publish_at': '2026-12-27T08:02:00Z', 'unpublish_at': '2026-12-27T08:03:00Z', 'schedule_error': None, 'updated_at': '2026-12-27T08:00:50.308132Z'}"
+    },
+    {
+      "case": "G49 natural scheduling",
+      "status": "BLOCKED",
+      "expected": "Required full scenario",
+      "actual": "Locator.fill: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=datetime-local]\").first\n    - locator resolved to <input type=\"datetime-local\" class=\"svelte-1bp65nd\"/>\n    - fill(\"2026-12-27T15:02\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    8 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 500ms\n"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g49-natural\",\"title\":\"QA G49 Scheduled\",\"summary\":\"QA natural scheduled content\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA body\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "b7760445-e976-4aa0-8fed-cf3fa92ba8cc",
+        "slug": "qa-g49-natural",
+        "title": "QA G49 Scheduled",
+        "summary": "QA natural scheduled content",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T08:00:46.359446Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": "{\"slug\":\"qa-g49-cancel\",\"title\":\"QA G49 Cancel Pending\",\"summary\":\"QA natural scheduled content\",\"kind\":\"article\",\"tags\":[],\"blocks\":[{\"kind\":\"paragraph\",\"value\":\"QA body\"}],\"seo_title\":\"\",\"seo_description\":\"\"}",
+      "response": {
+        "id": "c4706e96-9c7a-4c91-b034-2c77acd94f60",
+        "slug": "qa-g49-cancel",
+        "title": "QA G49 Cancel Pending",
+        "summary": "QA natural scheduled content",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 1,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": null,
+        "unpublish_at": null,
+        "schedule_error": null,
+        "updated_at": "2026-12-27T08:00:48.144434Z"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/content/b7760445-e976-4aa0-8fed-cf3fa92ba8cc/schedule",
+      "status": 200,
+      "payload": "{\"revision\":1,\"publish_at\":\"2026-12-27T08:02:00.000Z\",\"unpublish_at\":\"2026-12-27T08:03:00.000Z\"}",
+      "response": {
+        "id": "b7760445-e976-4aa0-8fed-cf3fa92ba8cc",
+        "slug": "qa-g49-natural",
+        "title": "QA G49 Scheduled",
+        "summary": "QA natural scheduled content",
+        "kind": "article",
+        "tags": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "value": "QA body"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "status": "draft",
+        "revision": 2,
+        "has_draft_changes": true,
+        "featured_rank": null,
+        "publish_at": "2026-12-27T08:02:00Z",
+        "unpublish_at": "2026-12-27T08:03:00Z",
+        "schedule_error": null,
+        "updated_at": "2026-12-27T08:00:50.308132Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/content",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "b7760445-e976-4aa0-8fed-cf3fa92ba8cc",
+          "slug": "qa-g49-natural",
+          "title": "QA G49 Scheduled",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 2,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": "2026-12-27T08:02:00Z",
+          "unpublish_at": "2026-12-27T08:03:00Z",
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:00:50.308132Z"
+        },
+        {
+          "id": "c4706e96-9c7a-4c91-b034-2c77acd94f60",
+          "slug": "qa-g49-cancel",
+          "title": "QA G49 Cancel Pending",
+          "summary": "QA natural scheduled content",
+          "kind": "article",
+          "tags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "value": "QA body"
+            }
+          ],
+          "seo_title": "",
+          "seo_description": "",
+          "status": "draft",
+          "revision": 1,
+          "has_draft_changes": true,
+          "featured_rank": null,
+          "publish_at": null,
+          "unpublish_at": null,
+          "schedule_error": null,
+          "updated_at": "2026-12-27T08:00:48.144434Z"
+        }
+      ]
+    }
+  ]
+}
