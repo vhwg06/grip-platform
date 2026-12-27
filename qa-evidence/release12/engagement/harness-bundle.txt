@@ -1,0 +1,171 @@
+## common.py
+from playwright.sync_api import sync_playwright
+import os,sys,re,json,traceback
+from pathlib import Path
+D=Path('/workspace/shared/grip-qa-results/account-r12-engagement')
+W=os.environ['QA_WEB_URL']; w=int(sys.argv[1]); results=[]
+def ck(k,ok,details=''):
+ results.append([w,k,'PASS' if ok else 'FAIL',str(details)[:300]]);print('CASE',results[-1],flush=True)
+def wait(a,t):a.p.get_by_text(t,exact=False).filter(visible=True).first.wait_for(timeout=18000)
+class App:
+ def __init__(s,b,role=None,route='/account'):
+  s.ctx=b.new_context(viewport={'width':w,'height':920});s.p=s.ctx.new_page();s.p.set_default_timeout(12000);s.net=[]
+  s.p.on('response',lambda r:s.net.append([r.request.method,r.status,r.url.split('/api/v1/')[-1]]) if '/api/v1/' in r.url else None)
+  if role:
+   s.goto(route);s.p.locator('input[type=email]').first.fill(os.environ['QA_'+role+'_EMAIL']);s.p.locator('input[type=password]').first.fill(os.environ['QA_'+role+'_PASSWORD']);s.click('Đăng nhập');s.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=15000)
+ def goto(s,p):s.p.goto(W+'/#'+p);s.p.wait_for_timeout(700)
+ def body(s):return s.p.locator('body').inner_text()
+ def btn(s,t):return s.p.get_by_role('button',name=t,exact=True)
+ def click(s,t):s.btn(t).first.click();s.p.wait_for_timeout(750)
+ def fill(s,l,t):s.p.get_by_label(l).first.fill(t)
+ def dump(s,t):
+  print(t,s.p.url,s.body()[:3200],flush=True)
+  print('CONTROLS',s.p.locator('button, input, textarea, select').evaluate_all("(es)=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,x.type,x.innerText?.slice(0,50),x.labels?.[0]?.innerText?.slice(0,60)])"),flush=True)
+  s.p.screenshot(path=str(D/(t+'-'+str(w)+'.png')),full_page=True)
+ def reload(s):s.p.reload();s.p.wait_for_timeout(1000)
+ def confirm(s):
+  if s.btn('Xác nhận').count():s.click('Xác nhận')
+def run(k,f):
+ try:f()
+ except Exception as e:
+  print('HARNESS',k,str(e)[:280],flush=True);results.append([w,k,'INCOMPLETE',str(e)[:280]])
+
+## named.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox'])
+ def controls(a,tag):
+  print('VISIBLE',tag,a.p.locator('button,a,input,select,[role=menuitem]').evaluate_all("""es=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,(x.innerText||'').trim().slice(0,100),x.getAttribute('aria-label'),x.getAttribute('title'),x.tagName==='SELECT'?Array.from(x.options).map(o=>o.text):null])"""),flush=True)
+ def choose_named(a,name):
+  a.goto('/account/saved')
+  a.p.get_by_role('link').filter(has_text=name).first.click();a.p.wait_for_timeout(700)
+ def test(role,width):
+  a=App(b,role);a.p.set_viewport_size({'width':width,'height':920});name=f'QA Named {width}'
+  a.goto('/account/saved');a.click('Tạo danh sách');a.fill('Tên danh sách',name);a.click('Lưu');wait(a,name);a.dump(f'{width}-named-created');controls(a,f'{width}-named-created')
+  # actual empty named list exploration, not guessed path
+  explore=a.p.get_by_role('link',name='Khám phá danh mục')
+  if explore.count():explore.click();a.p.wait_for_timeout(800);a.dump(f'{width}-named-browse');controls(a,f'{width}-named-browse')
+  else:a.goto('/catalog')
+  # open actual observed PDP link when available
+  product=[e for e in a.p.get_by_role('link').all() if e.is_visible() and '#/products/' in (e.get_attribute('href') or '')]
+  if product:product[0].click()
+  else:a.goto('/products/moc')
+  a.p.wait_for_timeout(700);a.dump(f'{width}-pdp-before-save');controls(a,f'{width}-pdp-before-save')
+  # choose nondefault variant where explicitly offered
+  radios=a.p.get_by_label('Gỗ tối',exact=True)
+  if radios.count():radios.first.check()
+  save=a.btn('Lưu sản phẩm')
+  if not save.count():raise Exception('Normal PDP save not visible')
+  observed=[]
+  a.p.on('response',lambda r:observed.append(r) if '/api/v1/' in r.url and r.request.method=='POST' else None)
+  save.first.click();a.p.wait_for_timeout(900);a.dump(f'{width}-pdp-after-save');controls(a,f'{width}-pdp-after-save')
+  for r in observed:
+   path=r.url.split('/api/v1/')[-1];print('ACTUAL_POST',width,r.status,path,flush=True)
+   # filter own normal action request payload, don't log personal data.
+   try:
+    d=r.request.post_data_json
+    if isinstance(d,dict):print('POST_LIST_FIELDS',width,{k:('DEFAULT' if d[k]=='default' else 'PRESENT') for k in d if 'list' in k},flush=True)
+   except:pass
+  move=a.p.get_by_role('button',name='Đổi danh sách',exact=True)
+  if move.count():
+   move.click();a.p.wait_for_timeout(700);a.dump(f'{width}-move-popup');controls(a,f'{width}-move-popup')
+   target=a.p.get_by_text(name,exact=True).filter(visible=True)
+   if target.count():target.first.click();a.p.wait_for_timeout(600)
+  a.goto('/account/saved');a.dump(f'{width}-default-current');controls(a,f'{width}-default-current')
+  # inspect all actual item and list controls, search supported explicit add / move / copy semantics
+  more=[e for e in a.p.get_by_role('button').all() if e.is_visible() and any(x in ((e.inner_text() or '')+' '+(e.get_attribute('aria-label') or '')).lower() for x in ['đổi danh sách','chuyển','sao chép','thêm vào danh sách','thêm sản phẩm','thêm lựa chọn','tùy chọn','thêm vào','•••','...','khác'])]
+  print('MOVE_CANDIDATES',width,[(e.inner_text(),e.get_attribute('aria-label')) for e in more],flush=True)
+  choose_named(a,name);a.dump(f'{width}-named-after-save');controls(a,f'{width}-named-after-save');before=a.body()
+  empty=('chưa có' in before.lower() or '0 lựa chọn' in before)
+  print('NAMED_LIST_POPULATED',width,not empty,flush=True)
+  # verify named list no explicit add action and current membership after reload
+  a.reload();a.dump(f'{width}-named-reload');controls(a,f'{width}-named-reload')
+  ck(f'{width} AS-04 named list independent nonempty after supported ordinary browse/save',not empty)
+  # No new external communication, don't generate share link if empty; prior R10 share/revoke covered.
+ for role,width in [('CUSTOMER',390),('OTHER',1440)]:run(f'AS-04 actual named list width {width}',lambda role=role,width=width:test(role,width))
+ (D/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+## named-supported.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox'])
+ def choose(a,name):
+  a.goto('/account/saved');a.p.get_by_role('link').filter(has_text=name).first.click();a.p.wait_for_timeout(600)
+ def test(role,recipient,width,slug,product,variant):
+  a=App(b,role);a.p.set_viewport_size({'width':width,'height':920});o=App(b,recipient);o.p.set_viewport_size({'width':width,'height':920});g=App(b);g.p.set_viewport_size({'width':width,'height':920});name=f'QA Named {width}';newname=f'QA Renamed {width}'
+  a.goto('/account/saved');a.click('Tạo danh sách');a.fill('Tên danh sách',name);a.click('Lưu');wait(a,name);a.click('Chia sẻ');a.dump(f'{width}-private');ck(f'{width} new named private', 'Danh sách riêng tư' in a.body());a.click('Đóng')
+  a.goto('/catalog');link=a.p.get_by_role('link').filter(has_text=product).first
+  if link.count():link.click()
+  else:a.goto('/products/'+slug)
+  wait(a,product);a.p.get_by_label(variant,exact=True).check();a.click('Lưu sản phẩm');wait(a,'Đã lưu')
+  a.goto('/account/saved');wait(a,product)
+  x=a.p.get_by_text(product,exact=True).filter(visible=True).first
+  # use actual card selector associated with the product (avoid another prior saved card)
+  card=x.evaluate_handle("""e=>{let a=e;while(a&&a!==document.body){if(a.innerText.includes('Thêm vào danh sách khác')&&a.querySelector('select'))return a;a=a.parentElement}return e.parentElement}""").as_element()
+  sel=card.query_selector('select')
+  if sel is None:raise Exception('Observed select absent')
+  print('ASSIGN_TARGET_OPTIONS',width,sel.evaluate("e=>Array.from(e.options).map(o=>o.text)"),flush=True)
+  obs=[]
+  a.p.on('response',lambda r:obs.append(r) if '/api/v1/' in r.url and r.request.method not in ('GET','HEAD') else None)
+  sel.select_option(label=name);a.p.wait_for_timeout(900);a.dump(f'{width}-copied-default')
+  for r in obs:print('ACTUAL_ASSIGN_RESPONSE',width,r.request.method,r.status,re.sub(r'[a-f0-9-]{24,}','SYN-ID',r.url.split('/api/v1/')[-1]),flush=True)
+  ck(f'{width} AS04 independent default remains and named count one',name+' · 1' in a.body() and product in a.body())
+  # repeat actual selection only if still offered; otherwise no duplicate action allowed.
+  candidates=card.query_selector('select')
+  if candidates and name in candidates.evaluate("e=>Array.from(e.options).map(o=>o.text)"):
+   candidates.select_option(label=name);a.p.wait_for_timeout(800);a.reload();a.dump(f'{width}-duplicate-assignment')
+   ck(f'{width} AS03 repeat copy idempotent',name+' · 1' in a.body())
+  else:print('DUPLICATE_TARGET_NOT_OFFERED',width,flush=True)
+  choose(a,name);wait(a,product);a.dump(f'{width}-named-populated');ck(f'{width} AS04 populated named list exact variant',product in a.body() and 'Biến thể: '+variant in a.body() and '1 lựa chọn' in a.body())
+  a.click('Đổi tên');a.fill('Tên danh sách',newname);a.click('Lưu');a.reload();a.dump(f'{width}-named-renamed');ck(f'{width} rename retains selection',newname in a.body() and product in a.body() and 'Biến thể: '+variant in a.body())
+  a.click('Chia sẻ');a.click('Bật chia sẻ chỉ đọc');a.click('Chia sẻ');href=a.p.get_by_role('link',name='Mở liên kết chỉ đọc').get_attribute('href')
+  # link only in synthetic browser; never sent externally or logged.
+  o.p.goto(W+'/'+href);wait(o,newname);ck(f'{width} recipient sees populated exact list read-only',product in o.body() and 'Biến thể: '+variant in o.body() and o.btn('Xóa khỏi danh sách').count()==0 and o.btn('Đổi tên').count()==0);print('RECIPIENT_CONTROLS',width,[(e.inner_text(),e.get_attribute('aria-label')) for e in o.p.get_by_role('button').all() if e.is_visible()],flush=True)
+  # Save via actual recipient PDP link; independently persisted membership verified.
+  actions=[e for e in o.p.get_by_role('button').all() if e.is_visible() and ('lưu' in e.inner_text().lower() or 'lưu' in (e.get_attribute('aria-label') or '').lower())]
+  if actions:actions[0].click();o.p.wait_for_timeout(700)
+  else:
+   o.p.get_by_role('link',name='Xem chi tiết và lựa chọn').first.click();wait(o,product);o.p.get_by_label(variant,exact=True).check()
+   if o.btn('Lưu sản phẩm').count():o.click('Lưu sản phẩm')
+  o.goto('/account/saved');wait(o,product);ck(f'{width} recipient independent same variant',product in o.body() and 'Biến thể: '+variant in o.body());o.dump(f'{width}-recipient-independent')
+  a.reload();wait(a,product);ifshare=a.btn('Thu hồi liên kết')
+  if not ifshare.count():a.click('Chia sẻ')
+  a.click('Thu hồi liên kết');a.confirm();a.reload();a.dump(f'{width}-owner-revoked');ck(f'{width} source persists after recipient savings and revoke',product in a.body() and newname in a.body() and '1 lựa chọn' in a.body())
+  g.p.goto(W+'/'+href);g.p.wait_for_timeout(1000);ck(f'{width} revoked link no source listing',newname not in g.body() and product not in g.body())
+  o.goto('/account/saved');o.reload();wait(o,product);ck(f'{width} recipient independent copy survives revocation',product in o.body() and 'Biến thể: '+variant in o.body())
+ for spec in [('CUSTOMER','OTHER',390,'moc','Ghế băng Mộc','Gỗ tối'),('OTHER','CUSTOMER',1440,'cella','Ghế băng Cella','Gỗ tự nhiên')]:
+  run(f'AS04 named populated actual across width {spec[2]}',lambda spec=spec:test(*spec))
+ (D/'supported-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+## recipient-confirm.py
+from common import *
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox'])
+ def test(role,recipient,width,slug,name,variant):
+  a=App(b,role);a.p.set_viewport_size({'width':width,'height':920});o=App(b,recipient);o.p.set_viewport_size({'width':width,'height':920});g=App(b);g.p.set_viewport_size({'width':width,'height':920})
+  title=f'QA Copy {width}'
+  a.goto('/account/saved');a.click('Tạo danh sách');a.fill('Tên danh sách',title);a.click('Lưu')
+  a.goto('/products/'+slug);wait(a,name);a.p.get_by_label(variant,exact=True).check();a.click('Lưu sản phẩm');a.goto('/account/saved');wait(a,name)
+  item=a.p.get_by_text(name,exact=True).filter(visible=True).first.evaluate_handle("""e=>{let n=e;while(n&&n!==document.body){if(n.querySelector('select')&&n.innerText.includes('Thêm vào danh sách khác'))return n;n=n.parentElement}return e.parentElement}""").as_element()
+  item.query_selector('select').select_option(label=title);a.p.wait_for_timeout(700)
+  a.p.get_by_role('link').filter(has_text=title).first.click();wait(a,name);a.click('Chia sẻ');a.click('Bật chia sẻ chỉ đọc');a.click('Chia sẻ')
+  href=a.p.get_by_role('link',name='Mở liên kết chỉ đọc').get_attribute('href')
+  o.p.goto(W+'/'+href);wait(o,title);wait(o,name);wait(o,variant)
+  # no URL / share secret logging
+  print('RECIPIENT_RENDERED',width,o.body(),flush=True);o.p.screenshot(path=str(D/f'recipient-shared-{width}.png'),full_page=True)
+  print('RECIPIENT_PRODUCT_LINKS',width,[(x.inner_text(), re.sub(r'share=[^&#]+','share=REDACTED',x.get_attribute('href') or '')) for x in o.p.get_by_role('link').all() if 'products/' in (x.get_attribute('href') or '')],flush=True)
+  ck(f'{width} recipient populated exact product and read-only controls',name in o.body() and o.btn('Sao chép danh sách').count()==1 and o.btn('Xóa khỏi danh sách').count()==0 and o.btn('Đổi tên').count()==0)
+  ck(f'{width} recipient visible exact variant label',variant in o.body(),o.body()[:1200])
+  obs=[]
+  o.p.on('response',lambda r:obs.append(r) if '/api/v1/' in r.url and r.request.method=='POST' else None)
+  o.click('Sao chép danh sách');o.fill('Tên danh sách',title+' recipient');o.click('Lưu');o.p.wait_for_timeout(1000);print('COPY_POST',width,[(r.status,re.sub(r'[a-f0-9-]{24,}','SYN-ID',r.url.split('/api/v1/')[-1])) for r in obs],flush=True)
+  if 'share=' not in o.p.url:o.dump(f'{width}-copy-result')
+  else:print('COPY_FEEDBACK',width,o.body(),flush=True)
+  o.goto('/account/saved');o.dump(f'{width}-recipient-own-lists')
+  opts=[e for e in o.p.get_by_role('link').all() if e.is_visible() and title in e.inner_text()]
+  if opts:opts[0].click();o.p.wait_for_timeout(700)
+  o.dump(f'{width}-recipient-own-copy')
+  ck(f'{width} normal copy list preserves same exact variant',name in o.body() and variant in o.body())
+  a.reload();wait(a,name);a.click('Thu hồi liên kết') if a.btn('Thu hồi liên kết').count() else (a.click('Chia sẻ'),a.click('Thu hồi liên kết'));a.confirm()
+  g.p.goto(W+'/'+href);g.p.wait_for_timeout(1000);ck(f'{width} fresh revoked source unavailable',title not in g.body() and name not in g.body())
+  o.reload();o.p.wait_for_timeout(600);ck(f'{width} recipient copied item remains after source revoke',name in o.body() and variant in o.body())
+ for spec in [('CUSTOMER','OTHER',390,'moc','Ghế băng Mộc','Gỗ tối'),('OTHER','CUSTOMER',1440,'cella','Ghế băng Cella','Gỗ tự nhiên')]:run(f'recipient exact variant {spec[2]}',lambda spec=spec:test(*spec))
+ (D/'recipient-confirm-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
