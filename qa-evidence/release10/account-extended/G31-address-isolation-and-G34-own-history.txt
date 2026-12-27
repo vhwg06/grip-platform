@@ -1,0 +1,207 @@
+SAVED_BEFORE_COPY [200, [{"id": "[synthetic-1]", "label": "QA Address A", "contact": "QA Contact A 0901234001", "address": "101 QA Default A", "primary": true}, {"id": "[synthetic-2]", "label": "QA Address B", "contact": "QA Contact B 0901234002", "address": "202 QA Selected B", "primary": false}]]
+CASE [1440, 'ACC-CHK-002 A default prefill', 'PASS', '']
+CASE [1440, 'ACC-CHK-004 choose B copied', 'PASS', '']
+CASE [1440, 'ACC-CHK-003 checkout draft independent of other account edit', 'PASS', '']
+ACTUAL_OWN_ORDER G31-copied-C {"status": 200, "code": "[synthetic-3]", "items": [{"line_id": "[synthetic-4]", "variant_id": "natural", "sku": "MOC-NATURAL", "variant_label": "Gỗ tự nhiên", "finish": "Gỗ tự nhiên", "size": "", "pack": "", "product_id": "moc", "name": "Ghế băng Mộc", "quantity": 1, "unit_price_vnd": 3190000}], "customer_name": "QA Purchase C", "delivery_address": "303 QA Checkout Only C", "total": 3270000}
+SAVED_AFTER_CHECKOUT_C [200, [{"id": "[synthetic-1]", "label": "QA Address A", "contact": "QA Contact A 0901234001", "address": "404 QA Changed A", "primary": true}, {"id": "[synthetic-2]", "label": "QA Address B", "contact": "QA Contact B 0901234002", "address": "202 QA Selected B", "primary": false}]]
+CASE [1440, 'ACC-CHK-003 B unchanged/no implicit C', 'PASS', '']
+CASE [1440, 'G31 B removed only from saved state', 'PASS', '']
+CASE [1440, 'G31 staff profile edit persists', 'PASS', '']
+CASE [1440, 'ACC-CHK-003 historical C unchanged after customer/staff edits', 'PASS', '']
+ACTUAL_OWN_ORDER G34-other-order {"status": 200, "code": "[synthetic-5]", "items": [{"line_id": "[synthetic-6]", "variant_id": "natural", "sku": "MOC-NATURAL", "variant_label": "Gỗ tự nhiên", "finish": "Gỗ tự nhiên", "size": "", "pack": "", "product_id": "moc", "name": "Ghế băng Mộc", "quantity": 1, "unit_price_vnd": 3190000}], "customer_name": "QA Other Own Buyer", "delivery_address": "222 QA Other Own", "total": 3270000}
+CASE [1440, 'ORD-PUB-ACC-001 own histories separate actual orders', 'PASS', '']
+G31-copy-confirm http://127.0.0.1:5193/#/checkout Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+1
+Xem đơn
+Người mua & giao hàng
+Thanh toán
+Kiểm tra & đặt
+Thông tin người mua & giao hàng
+
+Điền thông tin liên hệ và địa chỉ giao hàng.
+
+Tóm tắt đơn hàng
+1 sản phẩm
+Ghế băng Mộc× 1
+3.190.000 ₫
+Tạm tính
+3.190.000 ₫
+Giao/nhận hàng
+Tính sau khi chọn dịch vụ
+Tạm tính
+3.190.000 ₫
+Thông tin người mua
+Họ tên
+Email (không bắt buộc)
+Số điện thoại
+Giao/nhận hàng
+Chọn địa chỉ đã lưu
+Nhập mới
+QA Address A (Mặc định) · 101 QA Default A
+QA Address B · 202 QA Selected B
+
+Thay địa chỉ và người nhận trong đơn này bằng thông tin đã lưu?
+
+Dùng địa chỉ này · Giữ thông tin hiện tại
+Đã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.
+Khu vực nhận hàng
+Chọn khu vực
+TP. Hồ Chí Minh
+Hà Nội
+Tỉnh thành khác
+Người nhận (nếu khác người mua)
+Địa chỉ giao hàng
+Ghi chú (không bắt buộc)
+Tiếp tục thanh toán
+CONTROLS [['INPUT', 'text', '', 'Họ tên'], ['INPUT', 'email', '', 'Email (không bắt buộc)'], ['INPUT', 'tel', '', 'Số điện thoại'], ['SELECT', 'select-one', 'Nhập mới\nQA Address A (Mặc định) · 101 QA Default ', 'Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · 101 Q'], ['BUTTON', 'button', 'Dùng địa chỉ này', None], ['BUTTON', 'button', 'Giữ thông tin hiện tại', None], ['SELECT', 'select-one', 'Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khá', 'Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh t'], ['INPUT', 'text', '', 'Người nhận (nếu khác người mua)'], ['INPUT', 'text', '', 'Địa chỉ giao hàng'], ['TEXTAREA', 'textarea', '', 'Ghi chú (không bắt buộc)'], ['BUTTON', 'submit', 'Tiếp tục thanh toán', None]]
+G31-historical-after-edits http://127.0.0.1:5193/#/orders/[synthetic-7] Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+← Đơn hàng của tôi
+CHI TIẾT ĐƠN HÀNG
+[synthetic-3]
+
+Ngày đặt: 27 thg 12, 2026
+
+Trạng thái đơn hàng
+Chờ xác nhận
+Nhóm giao nhận
+Nhóm 1 · Giao hàng
+Giao tiêu chuẩn · TP. Hồ Chí Minh
+Đang chuẩn bị
+
+Lịch hiện tại: 2026-12-29
+
+Ghế băng Mộc · Gỗ tự nhiên · SKU: MOC-NATURAL × 1
+Lịch sử nhóm
+Đổi lịch giao nhận
+Lịch sử đơn hàng
+Tải lại thông tin
+Tải xác nhận đơn hàng (.json)
+Không phải hóa đơn thuế hoặc chứng từ thanh toán.
+Sản phẩm đã mua
+Ghế băng Mộc
+Gỗ tự nhiên
+Số lượng: 1 · 3.190.000 ₫/sp
+SKU: MOC-NATURAL
+3.190.000 ₫
+Thông tin giao hàng
+
+QA Purchase C
+
+303 QA Checkout Only C
+
+0901234567
+
+Tóm tắt đơn hàng
+Giá sản phẩm
+3.190.000 ₫
+Ưu đãi sản phẩm
+−0 ₫
+Giao nhận
+80.000 ₫
+Tổng đơn hàng
+3.270.000 ₫
+Thanh toán
+Khi nhận hàng
+Hỗ trợ sau mua
+Hủy đơn hàng
+CONTROLS [['BUTTON', 'button', 'Đổi lịch giao nhận', None], ['BUTTON', 'button', 'Tải lại thông tin', None], ['BUTTON', 'button', 'Tải xác nhận đơn hàng (.json)', None]]
+G34-account-A http://127.0.0.1:5193/#/account Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Tài khoản của tôi
+
+Thông tin và hoạt động của bạn tại GRIP.
+
+Xin chào, QA Account After Order
+Đơn hàng gần đây
+[synthetic-3]
+27/12/2026 · 3.270.000₫ · pending
+Xem chi tiết
+Xem đơn hàng của tôi
+Đã lưu
+0 lựa chọn trong danh sách
+Mở danh sách
+Thông tin giao hàng
+QA Address A
+QA Contact A 0901234001
+
+404 QA Changed A
+
+Quản lý địa chỉ
+Thông tin cá nhân
+
+QA Account After Order
+
+qa-customer@example.test
+Quản lý
+Doanh nghiệp
+Chưa có doanh nghiệp đang hoạt động.
+Quản lý doanh nghiệp
+Yêu cầu tư vấn và báo giá
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None]]
+G34-account-B http://127.0.0.1:5193/#/account Đến nội dung chính
+GRIP
+Khám phá
+Bộ sưu tập
+Về GRIP
+Tìm kiếm
+Tài khoản của tôi
+Tổng quan
+Đơn hàng
+Thông tin giao hàng
+Đã lưu
+Thông tin cá nhân
+Đăng nhập & bảo mật
+Doanh nghiệp
+Đăng xuất
+Tài khoản của tôi
+
+Thông tin và hoạt động của bạn tại GRIP.
+
+Xin chào, QA Other Customer
+Đơn hàng gần đây
+[synthetic-5]
+27/12/2026 · 3.270.000₫ · pending
+Xem chi tiết
+Xem đơn hàng của tôi
+Đã lưu
+0 lựa chọn trong danh sách
+Mở danh sách
+Thông tin giao hàng
+
+Chưa có địa chỉ hiển thị.
+
+Quản lý địa chỉ
+Thông tin cá nhân
+
+QA Other Customer
+
+qa-other@example.test
+Quản lý
+Doanh nghiệp
+Chưa có doanh nghiệp đang hoạt động.
+Quản lý doanh nghiệp
+Yêu cầu tư vấn và báo giá
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None]]
