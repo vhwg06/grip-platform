@@ -1,0 +1,405 @@
+{
+  "candidate": "a26d27a558f338d0ff183c30c9e1de257328d463",
+  "cases": [
+    {
+      "id": "U-N16-desktop-rail",
+      "status": "PASS",
+      "observed": [
+        {
+          "txt": "Ghế băng",
+          "press": "true",
+          "box": {
+            "x": 47.984375,
+            "y": 232,
+            "width": 180,
+            "height": 147,
+            "top": 232,
+            "right": 227.984375,
+            "bottom": 379,
+            "left": 47.984375
+          },
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "border": "1px solid rgb(201, 167, 91)"
+        },
+        {
+          "txt": "Ghế sofa",
+          "press": "false",
+          "box": {
+            "x": 247.984375,
+            "y": 232,
+            "width": 180,
+            "height": 147,
+            "top": 232,
+            "right": 427.984375,
+            "bottom": 379,
+            "left": 247.984375
+          },
+          "image": "/assets/storefront/a81868cecbf82b71.webp",
+          "border": "1px solid rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "U-N16-baseline-cards",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 3 / 3\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+    },
+    {
+      "id": "U-N16-category-empty",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế sofa\nGhế sofa\n\nChọn ghế sofa phù hợp không gian sống và nhu cầu thư giãn.\n\nGhế băng\nGhế sofa\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n0 sản phẩm\n\nBộ lọc\nXóa bộ lọc\nDanh mục\nChất liệu\nGiá\nChưa có sản phẩm phù hợp\n\nThử chọn danh mục khác hoặc xóa bộ lọc để tiếp tục.\n\nXóa bộ lọc"
+    },
+    {
+      "id": "U-N16-filter-selected",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n1 sản phẩm\n\nBộ lọc\nXóa bộ lọc\nDanh mục\nChất liệu\nGiá · 1\nTất cả\nĐến 2.500.000₫\nĐến 3.200.000₫\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 1 / 1"
+    },
+    {
+      "id": "U-N16-clear-group",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nTất cả\nĐến 2.500.000₫\nĐến 3.200.000₫\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 3 / 3\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+    },
+    {
+      "id": "U-N16-sort",
+      "status": "PASS",
+      "observed": [
+        "Ghế băng Noma",
+        "Ghế băng Cella",
+        "Ghế băng Mộc"
+      ]
+    },
+    {
+      "id": "U-N16-mobile-reflow",
+      "status": "PASS",
+      "observed": {
+        "geom": {
+          "width": 390,
+          "scroll": 390,
+          "headings": [
+            [
+              "H1",
+              "Ghế băng"
+            ],
+            [
+              "H2",
+              "Ghế băng cho góc đọc"
+            ],
+            [
+              "H2",
+              "Bộ lọc"
+            ],
+            [
+              "H3",
+              "Ghế băng Mộc"
+            ],
+            [
+              "H3",
+              "Ghế băng Noma"
+            ],
+            [
+              "H3",
+              "Ghế băng Cella"
+            ],
+            [
+              "H2",
+              "Gợi ý theo lựa chọn của bạn"
+            ],
+            [
+              "H2",
+              "Bộ lọc"
+            ]
+          ],
+          "img": [
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              146,
+              84,
+              true
+            ],
+            [
+              "",
+              146,
+              84,
+              true
+            ],
+            [
+              "Góc đọc với ghế băng bọc vải",
+              310,
+              144,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "Ghế băng Mộc",
+              342,
+              170,
+              true
+            ],
+            [
+              "Ghế băng Noma",
+              342,
+              170,
+              true
+            ],
+            [
+              "Ghế băng Cella",
+              342,
+              170,
+              true
+            ],
+            [
+              "Ghế băng Noma",
+              112,
+              112,
+              true
+            ],
+            [
+              "Ghế băng Cella",
+              112,
+              112,
+              true
+            ]
+          ],
+          "detail": [
+            [
+              false,
+              "Danh mục"
+            ],
+            [
+              false,
+              "Chất liệu"
+            ],
+            [
+              false,
+              "Giá"
+            ],
+            [
+              false,
+              "Danh mục"
+            ],
+            [
+              false,
+              "Chất liệu"
+            ],
+            [
+              false,
+              "Giá"
+            ]
+          ]
+        },
+        "body": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 3 / 3\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+      }
+    },
+    {
+      "id": "U-N16-mobile-filter-apply",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n1 sản phẩm\n\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 1 / 1"
+    },
+    {
+      "id": "U-N16-mobile-clear-all",
+      "status": "PASS",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 3 / 3\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+        "focus": "Lọc sản phẩm"
+      }
+    },
+    {
+      "id": "U-N18-filter-focus",
+      "status": "INVALID_HARNESS",
+      "observed": {
+        "tabs": [
+          {
+            "inside": false,
+            "name": "Danh mục"
+          },
+          {
+            "inside": false,
+            "name": "Chất liệu"
+          },
+          {
+            "inside": false,
+            "name": "Giá"
+          },
+          {
+            "inside": false,
+            "name": ""
+          },
+          {
+            "inside": false,
+            "name": ""
+          },
+          {
+            "inside": false,
+            "name": ""
+          },
+          {
+            "inside": false,
+            "name": "Xem 3 sản phẩm"
+          },
+          {
+            "inside": false,
+            "name": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 3 / 3\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫\nĐóng\nBộ lọc\nDanh mục\nChất liệu\nGiá\nTất cả\nĐến 2.500.000₫\nĐến 3.200.000₫\nXem 3 sản phẩm"
+          },
+          {
+            "inside": false,
+            "name": "Đóng bộ lọc"
+          },
+          {
+            "inside": false,
+            "name": "Danh mục"
+          },
+          {
+            "inside": false,
+            "name": "Chất liệu"
+          },
+          {
+            "inside": false,
+            "name": "Giá"
+          },
+          {
+            "inside": false,
+            "name": ""
+          },
+          {
+            "inside": false,
+            "name": ""
+          }
+        ],
+        "returned": "Lọc sản phẩm"
+      },
+      "note": "Native <dialog> has implicit role, initial explicit role selector missed it. Corrected actual modal tab checks pass."
+    },
+    {
+      "id": "U-N18-filter-focus-corrected",
+      "status": "PASS",
+      "observed": {
+        "tabs": [
+          {
+            "inside": true,
+            "tag": "SUMMARY",
+            "name": "Danh mục"
+          },
+          {
+            "inside": true,
+            "tag": "SUMMARY",
+            "name": "Chất liệu"
+          },
+          {
+            "inside": true,
+            "tag": "SUMMARY",
+            "name": "Giá"
+          },
+          {
+            "inside": true,
+            "tag": "BUTTON",
+            "name": "Xem 3 sản phẩm"
+          },
+          {
+            "inside": false,
+            "tag": "BODY",
+            "name": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo "
+          },
+          {
+            "inside": true,
+            "tag": "BUTTON",
+            "name": "Đóng bộ lọc"
+          },
+          {
+            "inside": true,
+            "tag": "SUMMARY",
+            "name": "Danh mục"
+          },
+          {
+            "inside": true,
+            "tag": "SUMMARY",
+            "name": "Chất liệu"
+          },
+          {
+            "inside": true,
+            "tag": "SUMMARY",
+            "name": "Giá"
+          },
+          {
+            "inside": true,
+            "tag": "BUTTON",
+            "name": "Xem 3 sản phẩm"
+          },
+          {
+            "inside": false,
+            "tag": "BODY",
+            "name": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo "
+          },
+          {
+            "inside": true,
+            "tag": "BUTTON",
+            "name": "Đóng bộ lọc"
+          },
+          {
+            "inside": true,
+            "tag": "SUMMARY",
+            "name": "Danh mục"
+          },
+          {
+            "inside": true,
+            "tag": "SUMMARY",
+            "name": "Chất liệu"
+          },
+          {
+            "inside": true,
+            "tag": "SUMMARY",
+            "name": "Giá"
+          }
+        ],
+        "returned": "Lọc sản phẩm"
+      }
+    },
+    {
+      "id": "U-N15-selection-and-fulfillment",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tối\n\nMã sản phẩm: MOC-DARK\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGiao hàng: Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000₫ · Từ 29/12/2026\nNhận tại điểm: Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0₫ · Từ 28/12/2026\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+    },
+    {
+      "id": "U-N15-purchase-limit-warning",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tối\n\nMã sản phẩm: MOC-DARK\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGiao hàng: Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000₫ · Từ 29/12/2026\nNhận tại điểm: Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0₫ · Từ 28/12/2026\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhông đủ số lượng cho lựa chọn này.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+    },
+    {
+      "id": "U-N15-limit-recovery",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tối\n\nMã sản phẩm: MOC-DARK\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGiao hàng: Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000₫ · Từ 29/12/2026\nNhận tại điểm: Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0₫ · Từ 28/12/2026\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+    },
+    {
+      "id": "U-N15-distinct-configuration-cart",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\n3\nXem đơn\nNgười mua & giao hàng\nGiỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.\n\nTóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n9.570.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n9.570.000 ₫\nSản phẩm\nGhế băng Mộc\nGỗ tối\nXóaLưu để mua sau\n−\n2\n+\n6.380.000 ₫\nGhế băng Mộc\nGỗ tự nhiên\nXóaLưu để mua sau\n−\n1\n+\n3.190.000 ₫\n\n3 sản phẩm trong giỏ hàng\n\nMã khuyến mãi\nTiếp tục đặt hàng"
+    },
+    {
+      "id": "U-N15-desktop-warning",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tối\n\nMã sản phẩm: MOC-DARK\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhông đủ số lượng cho lựa chọn này.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+    }
+  ]
+}
