@@ -1,0 +1,1016 @@
+{
+  "candidate": "14ff433ae5c65e62aafd6a1f41cb2c6da01fa176",
+  "layoutBaseline": [
+    {
+      "stage": "typed-with-gallery-before-bulk",
+      "w": 320,
+      "sw": 320,
+      "overflow": []
+    }
+  ],
+  "outcomes": [
+    {
+      "w": 320,
+      "sw": 320,
+      "title": "QA R12 Media Visual · GRIP",
+      "lines": [
+        {
+          "text": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "bounds": [
+            37,
+            283,
+            -1078,
+            -1006
+          ],
+          "ranges": [
+            [
+              37,
+              124,
+              -1077,
+              -1056
+            ],
+            [
+              37,
+              276,
+              -1053,
+              -1032
+            ],
+            [
+              37,
+              95,
+              -1029,
+              -1008
+            ]
+          ],
+          "wrap": "anywhere",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        },
+        {
+          "text": "2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "bounds": [
+            37,
+            283,
+            -990,
+            -918
+          ],
+          "ranges": [
+            [
+              37,
+              128,
+              -989,
+              -968
+            ],
+            [
+              37,
+              276,
+              -965,
+              -944
+            ],
+            [
+              37,
+              71,
+              -941,
+              -920
+            ]
+          ],
+          "wrap": "anywhere",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        }
+      ],
+      "stage": "before-bulk",
+      "main": 1,
+      "outcomeAX": [
+        "    - text: Kết quả từng phiên bản (2)",
+        "    - paragraph: 1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+        "    - paragraph: 2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16"
+      ],
+      "selectedText": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c\n\n",
+      "collapse": {
+        "openAfterEnter": false,
+        "outcomeVisible": false,
+        "focus": {
+          "active": true,
+          "outline": "rgb(128, 95, 36) solid 2px",
+          "focusVisible": true
+        }
+      },
+      "reopen": {
+        "open": true,
+        "outcomeVisible": true
+      }
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "title": "QA R12 Media Visual · GRIP",
+      "lines": [
+        {
+          "text": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "bounds": [
+            37,
+            353,
+            262,
+            310
+          ],
+          "ranges": [
+            [
+              37,
+              124,
+              263,
+              284
+            ],
+            [
+              37,
+              334,
+              287,
+              308
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        },
+        {
+          "text": "2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "bounds": [
+            37,
+            353,
+            326,
+            374
+          ],
+          "ranges": [
+            [
+              37,
+              128,
+              327,
+              348
+            ],
+            [
+              37,
+              310,
+              351,
+              372
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        }
+      ],
+      "stage": "before-bulk",
+      "main": 1,
+      "outcomeAX": [
+        "    - text: Kết quả từng phiên bản (2)",
+        "    - paragraph: 1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+        "    - paragraph: 2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16"
+      ],
+      "selectedText": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c\n\n",
+      "collapse": {
+        "openAfterEnter": false,
+        "outcomeVisible": false,
+        "focus": {
+          "active": true,
+          "outline": "rgb(128, 95, 36) solid 2px",
+          "focusVisible": true
+        }
+      },
+      "reopen": {
+        "open": true,
+        "outcomeVisible": true
+      }
+    },
+    {
+      "w": 768,
+      "sw": 768,
+      "title": "QA R12 Media Visual · GRIP",
+      "lines": [
+        {
+          "text": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "bounds": [
+            50.59375,
+            473.40625,
+            26,
+            50
+          ],
+          "ranges": [
+            [
+              50.59375,
+              434.59375,
+              27,
+              48
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        },
+        {
+          "text": "2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "bounds": [
+            50.59375,
+            473.40625,
+            66,
+            90
+          ],
+          "ranges": [
+            [
+              50.59375,
+              414.59375,
+              67,
+              88
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        }
+      ],
+      "stage": "before-bulk",
+      "main": 1,
+      "outcomeAX": [
+        "    - text: Kết quả từng phiên bản (2)",
+        "    - paragraph: 1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+        "    - paragraph: 2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16"
+      ],
+      "selectedText": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c\n\n",
+      "collapse": {
+        "openAfterEnter": false,
+        "outcomeVisible": false,
+        "focus": {
+          "active": true,
+          "outline": "rgb(128, 95, 36) solid 2px",
+          "focusVisible": true
+        }
+      },
+      "reopen": {
+        "open": true,
+        "outcomeVisible": true
+      }
+    },
+    {
+      "w": 1440,
+      "sw": 1440,
+      "title": "QA R12 Media Visual · GRIP",
+      "lines": [
+        {
+          "text": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "bounds": [
+            72.984375,
+            965.859375,
+            -134,
+            -110
+          ],
+          "ranges": [
+            [
+              72.984375,
+              456.984375,
+              -133,
+              -112
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        },
+        {
+          "text": "2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "bounds": [
+            72.984375,
+            965.859375,
+            -94,
+            -70
+          ],
+          "ranges": [
+            [
+              72.984375,
+              436.984375,
+              -93,
+              -72
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        }
+      ],
+      "stage": "before-bulk",
+      "main": 1,
+      "outcomeAX": [
+        "    - text: Kết quả từng phiên bản (2)",
+        "    - paragraph: 1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+        "    - paragraph: 2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16"
+      ],
+      "selectedText": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c\n\n",
+      "collapse": {
+        "openAfterEnter": false,
+        "outcomeVisible": false,
+        "focus": {
+          "active": true,
+          "outline": "rgb(128, 95, 36) solid 2px",
+          "focusVisible": true
+        }
+      },
+      "reopen": {
+        "open": true,
+        "outcomeVisible": true
+      }
+    },
+    {
+      "w": 320,
+      "sw": 320,
+      "title": "QA R12 Media Visual · GRIP",
+      "lines": [
+        {
+          "text": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "bounds": [
+            37,
+            283,
+            452,
+            524
+          ],
+          "ranges": [
+            [
+              37,
+              124,
+              453,
+              474
+            ],
+            [
+              37,
+              276,
+              477,
+              498
+            ],
+            [
+              37,
+              95,
+              501,
+              522
+            ]
+          ],
+          "wrap": "anywhere",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        },
+        {
+          "text": "2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "bounds": [
+            37,
+            283,
+            540,
+            612
+          ],
+          "ranges": [
+            [
+              37,
+              128,
+              541,
+              562
+            ],
+            [
+              37,
+              276,
+              565,
+              586
+            ],
+            [
+              37,
+              71,
+              589,
+              610
+            ]
+          ],
+          "wrap": "anywhere",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        }
+      ],
+      "stage": "bulk-selected",
+      "main": 1,
+      "outcomeAX": [
+        "    - text: Kết quả từng phiên bản (2)",
+        "    - paragraph: 1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+        "    - paragraph: 2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16"
+      ],
+      "selectedText": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c\n\n",
+      "collapse": {
+        "openAfterEnter": false,
+        "outcomeVisible": false,
+        "focus": {
+          "active": true,
+          "outline": "rgb(128, 95, 36) solid 2px",
+          "focusVisible": true
+        }
+      },
+      "reopen": {
+        "open": true,
+        "outcomeVisible": true
+      }
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "title": "QA R12 Media Visual · GRIP",
+      "lines": [
+        {
+          "text": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "bounds": [
+            37,
+            353,
+            -457,
+            -409
+          ],
+          "ranges": [
+            [
+              37,
+              124,
+              -456,
+              -435
+            ],
+            [
+              37,
+              334,
+              -432,
+              -411
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        },
+        {
+          "text": "2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "bounds": [
+            37,
+            353,
+            -393,
+            -345
+          ],
+          "ranges": [
+            [
+              37,
+              128,
+              -392,
+              -371
+            ],
+            [
+              37,
+              310,
+              -368,
+              -347
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        }
+      ],
+      "stage": "bulk-selected",
+      "main": 1,
+      "outcomeAX": [
+        "    - text: Kết quả từng phiên bản (2)",
+        "    - paragraph: 1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+        "    - paragraph: 2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16"
+      ],
+      "selectedText": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c\n\n",
+      "collapse": {
+        "openAfterEnter": false,
+        "outcomeVisible": false,
+        "focus": {
+          "active": true,
+          "outline": "rgb(128, 95, 36) solid 2px",
+          "focusVisible": true
+        }
+      },
+      "reopen": {
+        "open": true,
+        "outcomeVisible": true
+      }
+    },
+    {
+      "w": 768,
+      "sw": 768,
+      "title": "QA R12 Media Visual · GRIP",
+      "lines": [
+        {
+          "text": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "bounds": [
+            50.59375,
+            473.40625,
+            -669,
+            -645
+          ],
+          "ranges": [
+            [
+              50.59375,
+              434.59375,
+              -668,
+              -647
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        },
+        {
+          "text": "2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "bounds": [
+            50.59375,
+            473.40625,
+            -629,
+            -605
+          ],
+          "ranges": [
+            [
+              50.59375,
+              414.59375,
+              -628,
+              -607
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        }
+      ],
+      "stage": "bulk-selected",
+      "main": 1,
+      "outcomeAX": [
+        "    - text: Kết quả từng phiên bản (2)",
+        "    - paragraph: 1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+        "    - paragraph: 2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16"
+      ],
+      "selectedText": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c\n\n",
+      "collapse": {
+        "openAfterEnter": false,
+        "outcomeVisible": false,
+        "focus": {
+          "active": true,
+          "outline": "rgb(128, 95, 36) solid 2px",
+          "focusVisible": true
+        }
+      },
+      "reopen": {
+        "open": true,
+        "outcomeVisible": true
+      }
+    },
+    {
+      "w": 1440,
+      "sw": 1440,
+      "title": "QA R12 Media Visual · GRIP",
+      "lines": [
+        {
+          "text": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "bounds": [
+            72.984375,
+            965.859375,
+            -448,
+            -424
+          ],
+          "ranges": [
+            [
+              72.984375,
+              456.984375,
+              -447,
+              -426
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        },
+        {
+          "text": "2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "bounds": [
+            72.984375,
+            965.859375,
+            -408,
+            -384
+          ],
+          "ranges": [
+            [
+              72.984375,
+              436.984375,
+              -407,
+              -386
+            ]
+          ],
+          "wrap": "normal",
+          "break": "normal",
+          "userSelect": "auto",
+          "within": true
+        }
+      ],
+      "stage": "bulk-selected",
+      "main": 1,
+      "outcomeAX": [
+        "    - text: Kết quả từng phiên bản (2)",
+        "    - paragraph: 1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+        "    - paragraph: 2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16"
+      ],
+      "selectedText": "1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c\n\n",
+      "collapse": {
+        "openAfterEnter": false,
+        "outcomeVisible": false,
+        "focus": {
+          "active": true,
+          "outline": "rgb(128, 95, 36) solid 2px",
+          "focusVisible": true
+        }
+      },
+      "reopen": {
+        "open": true,
+        "outcomeVisible": true
+      }
+    }
+  ],
+  "header": [
+    {
+      "w": 320,
+      "sw": 320,
+      "text": "Business Solutions",
+      "rect": [
+        164,
+        270,
+        52,
+        70
+      ],
+      "outline": "rgb(128, 95, 36) solid 2px",
+      "focusVisible": true,
+      "hitWithin": true,
+      "route": "/admin/business"
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "text": "Business Solutions",
+      "rect": [
+        222,
+        328,
+        23,
+        41
+      ],
+      "outline": "rgb(128, 95, 36) solid 2px",
+      "focusVisible": true,
+      "hitWithin": true,
+      "route": "/admin/business"
+    }
+  ],
+  "galleryPaths": [
+    "/assets/storefront/21a9cbcb40e42432.webp",
+    "/assets/storefront/d17bb3947f042c85.webp"
+  ],
+  "bulkSamples": [
+    {
+      "w": 320,
+      "sw": 320,
+      "main": 1,
+      "h1": [
+        "QA R12 Media Visual"
+      ],
+      "title": "QA R12 Media Visual · GRIP",
+      "overflowTextRanges": [],
+      "overflowElements": [],
+      "offscreen": [],
+      "fieldset": [
+        {
+          "legend": "gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "rect": [
+            53,
+            1305.5,
+            214,
+            476
+          ],
+          "cw": 212,
+          "sw": 212,
+          "text": "gr-ac6ec431640f4254af7380beeb0bcb9c\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 2\nQA image 1\n↑\n↓\nQA image 2\n↑\n↓"
+        },
+        {
+          "legend": "gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "rect": [
+            53,
+            1793.5,
+            214,
+            383
+          ],
+          "cw": 212,
+          "sw": 212,
+          "text": "gr-4d27cde6a7e147bf9f6ca1797ea7cb16\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 1\n↑\n↓"
+        }
+      ],
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "main": 1,
+      "h1": [
+        "QA R12 Media Visual"
+      ],
+      "title": "QA R12 Media Visual · GRIP",
+      "overflowTextRanges": [],
+      "overflowElements": [],
+      "offscreen": [],
+      "fieldset": [
+        {
+          "legend": "gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "rect": [
+            53,
+            1155.5,
+            284,
+            452
+          ],
+          "cw": 282,
+          "sw": 282,
+          "text": "gr-ac6ec431640f4254af7380beeb0bcb9c\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 2\nQA image 1\n↑\n↓\nQA image 2\n↑\n↓"
+        },
+        {
+          "legend": "gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "rect": [
+            53,
+            1619.5,
+            284,
+            359
+          ],
+          "cw": 282,
+          "sw": 282,
+          "text": "gr-4d27cde6a7e147bf9f6ca1797ea7cb16\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 1\n↑\n↓"
+        }
+      ],
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    },
+    {
+      "w": 768,
+      "sw": 768,
+      "main": 1,
+      "h1": [
+        "QA R12 Media Visual"
+      ],
+      "title": "QA R12 Media Visual · GRIP",
+      "overflowTextRanges": [],
+      "overflowElements": [],
+      "offscreen": [],
+      "fieldset": [
+        {
+          "legend": "gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "rect": [
+            66.59375,
+            1062,
+            390.8125,
+            370
+          ],
+          "cw": 389,
+          "sw": 389,
+          "text": "gr-ac6ec431640f4254af7380beeb0bcb9c\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 2\nQA image 1\n↑\n↓\nQA image 2\n↑\n↓"
+        },
+        {
+          "legend": "gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "rect": [
+            66.59375,
+            1444,
+            390.8125,
+            296
+          ],
+          "cw": 389,
+          "sw": 389,
+          "text": "gr-4d27cde6a7e147bf9f6ca1797ea7cb16\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 1\n↑\n↓"
+        }
+      ],
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    },
+    {
+      "w": 1440,
+      "sw": 1440,
+      "main": 1,
+      "h1": [
+        "QA R12 Media Visual"
+      ],
+      "title": "QA R12 Media Visual · GRIP",
+      "overflowTextRanges": [],
+      "overflowElements": [],
+      "offscreen": [],
+      "fieldset": [
+        {
+          "legend": "gr-ac6ec431640f4254af7380beeb0bcb9c",
+          "rect": [
+            88.984375,
+            1014,
+            860.875,
+            370
+          ],
+          "cw": 859,
+          "sw": 859,
+          "text": "gr-ac6ec431640f4254af7380beeb0bcb9c\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 2\nQA image 1\n↑\n↓\nQA image 2\n↑\n↓"
+        },
+        {
+          "legend": "gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+          "rect": [
+            88.984375,
+            1396,
+            860.875,
+            296
+          ],
+          "cw": 859,
+          "sw": 859,
+          "text": "gr-4d27cde6a7e147bf9f6ca1797ea7cb16\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 1\n↑\n↓"
+        }
+      ],
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    }
+  ],
+  "configuredOverrideAccessibleLines": [
+    "    - text: Kết quả từng phiên bản (2)",
+    "    - paragraph: 1. Đã tạo gr-ac6ec431640f4254af7380beeb0bcb9c",
+    "    - paragraph: 2. Đã tạo gr-4d27cde6a7e147bf9f6ca1797ea7cb16",
+    "  - checkbox \"QA image 1\"",
+    "  - text: QA image 1",
+    "  - checkbox \"QA image 2\"",
+    "  - text: QA image 2 Ảnh chính",
+    "  - group \"gr-ac6ec431640f4254af7380beeb0bcb9c\":",
+    "    - checkbox \"Gán ảnh riêng cho phiên bản\" [checked]",
+    "    - text: Gán ảnh riêng cho phiên bản",
+    "    - checkbox \"QA image 1\" [checked]",
+    "    - text: QA image 1",
+    "    - checkbox \"QA image 2\" [checked]",
+    "    - text: QA image 2 Ảnh chính riêng",
+    "    - combobox \"Ảnh chính riêng\":",
+    "      - option \"QA image 1\"",
+    "      - option \"QA image 2\" [selected]",
+    "    - text: QA image 1",
+    "    - text: QA image 2",
+    "  - group \"gr-4d27cde6a7e147bf9f6ca1797ea7cb16\":",
+    "    - checkbox \"Gán ảnh riêng cho phiên bản\" [checked]",
+    "    - text: Gán ảnh riêng cho phiên bản",
+    "    - checkbox \"QA image 1\" [checked]",
+    "    - text: QA image 1",
+    "    - checkbox \"QA image 2\"",
+    "    - text: QA image 2 Ảnh chính riêng",
+    "    - combobox \"Ảnh chính riêng\":",
+    "      - option \"QA image 1\" [selected]",
+    "    - text: QA image 1",
+    "    - img \"QA image 1\"",
+    "    - textbox \"Chú thích\": QA image 1",
+    "    - img \"QA image 2\"",
+    "    - textbox \"Chú thích\": QA image 2"
+  ],
+  "screenshots": [
+    {
+      "file": "outcome-before-bulk-1440.png",
+      "dimensions": [
+        1440,
+        4182
+      ],
+      "sha256": "6f260a3c06b5a12e197fe0c5704fd5ff5b97d054a94ee073fbe65a9f88710b4c",
+      "bytes": 448544
+    },
+    {
+      "file": "outcome-before-bulk-320.png",
+      "dimensions": [
+        320,
+        6442
+      ],
+      "sha256": "a4e4a69af75eeffc359c8a2be7cf034105c1d23c4e5177095d1464778b728fe1",
+      "bytes": 412379
+    },
+    {
+      "file": "outcome-before-bulk-390.png",
+      "dimensions": [
+        390,
+        5922
+      ],
+      "sha256": "e2af5f2cd924e9dbefdcbef20b68707ec4936ffdb99fbec8f1d52c158f71ca62",
+      "bytes": 412890
+    },
+    {
+      "file": "outcome-before-bulk-768.png",
+      "dimensions": [
+        768,
+        4444
+      ],
+      "sha256": "94b04eb2166ca79d6d63953d10b905c3c5005b1ed96c5b8e256ed3188320606e",
+      "bytes": 442600
+    },
+    {
+      "file": "outcome-bulk-selected-1440.png",
+      "dimensions": [
+        1440,
+        5214
+      ],
+      "sha256": "8f18ad483a1626e744ad936915ecd0cbca2a2c843ada20edb5ca5be8508d0a8b",
+      "bytes": 513088
+    },
+    {
+      "file": "outcome-bulk-selected-320.png",
+      "dimensions": [
+        320,
+        7739
+      ],
+      "sha256": "447534e4ddd902c561073bf1da6cdd8514a11817a451b07829eea764d4b96ca5",
+      "bytes": 466597
+    },
+    {
+      "file": "outcome-bulk-selected-390.png",
+      "dimensions": [
+        390,
+        7147
+      ],
+      "sha256": "571b4768beb081c2df648a5d74726314220bdd0a363e33bde06d8d81631c191c",
+      "bytes": 472320
+    },
+    {
+      "file": "outcome-bulk-selected-768.png",
+      "dimensions": [
+        768,
+        5500
+      ],
+      "sha256": "7075a6ef8d9eb247ab282f339cf6508cb52dbd43bc6e7f8e9590c17e5b90ffb8",
+      "bytes": 505443
+    },
+    {
+      "file": "text-range-1440.png",
+      "dimensions": [
+        1440,
+        5214
+      ],
+      "sha256": "51aa2afa102f0dac27ae746aa8132b53706952693d445661f3174435195ea902",
+      "bytes": 513130
+    },
+    {
+      "file": "text-range-320.png",
+      "dimensions": [
+        320,
+        7739
+      ],
+      "sha256": "33656bd2eae55130e0c7e4bf38bca12e7582d74ee88eb3fef7972985af48a31f",
+      "bytes": 466842
+    },
+    {
+      "file": "text-range-390.png",
+      "dimensions": [
+        390,
+        7147
+      ],
+      "sha256": "445cae741c896f927af5e9b1baf11807ee6c03bf8cc5a573f2c1e4bfeb4c86e3",
+      "bytes": 472346
+    },
+    {
+      "file": "text-range-768.png",
+      "dimensions": [
+        768,
+        5500
+      ],
+      "sha256": "544aa3ccd384cde3e15bcea5675b1e989b69c4a72cc0499fdc70cb99de5d963b",
+      "bytes": 505507
+    }
+  ]
+}
