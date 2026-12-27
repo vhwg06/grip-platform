@@ -1,0 +1,5 @@
+# R12 frozen build provenance
+
+Exact private candidate 14ff433ae5c65e62aafd6a1f41cb2c6da01fa176, tree da520adfe7f9fc1350726cfdc6b4c44a4b22dd07, 478 tracked files, 372 local runtime/test/scoped blob SHA/mode verified. R11 backend unchanged, all55 build inputs verified, reused exact API 58c53a6ec733bcccd898f9d48ae5423a60a4ad99c64cf6b92718aa85f1df8cf9 and provision 5dcb4e6ea2971a45a18341220982528c108225fb755a4cc25fcb586ca74568ab. R12 frontend aggregate SHA256 fe80fd3acb2bf8bb773ee346cf24f44f201417fa02244aa052418f6afddc85cb.
+
+Actual developer 49/49 FE, Svelte0/0/live build; four scoped/adjacent actual browser suites and targeted HTTP2/2 passed. Actual production-static smoke with named synthetic staff at 320/390/768/1440 before and after genuine generated SKU results and bulk selection passed, all document scroll widths equal viewport; 320 text range max274 inside paragraph x37..283, other widths normal wrap, full SKU and native keyboard disclosure. No QA child DB/Redis/bootstrap credentials. R10/R11 runtime preserved. Independent black-box QA still separate. Main unchanged, no real payment or Figma export.
