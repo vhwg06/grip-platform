@@ -1,0 +1,82 @@
+{
+  "candidate": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "scope_verdicts": {
+    "G38": "BLOCKED exact: final synthetic checkout confirmation denied by Guardian. No order placed. Ordinary no-purchase login returns to review page, ineligibility explained, no submission form. Canceled-only and delivered comparison not executed.",
+    "G39": "PARTIAL: PDP and public all-reviews no-published-review state, never 0/5, exact ordinary no-purchase eligibility via login. Aggregation with published/pending/hidden reviews, verified marker, paging and privacy require pre-provisioned eligible reviews; absent in isolated runtime.",
+    "G45": "PARTIAL: existing public hub empty; editor exposes Bài viết, Cẩm nang, Bộ chủ đề, room/topic controls; authored private Guide. Cannot establish public typed discovery without allowed published fixtures.",
+    "G46": "PARTIAL: actual structured editor add 5 semantic blocks, name-based canonical product picker, reorder & persist, correct preview heading order + informative alt + product link and category CTA. Missing image alt gives normal explanatory validation and disabled Publish. Corrected alt enables Publish. Public draft not available. Final Publish denied, no publication occurred; public rendered article and prior publication immutability remaining.",
+    "G48": "PARTIAL: actual admin search by slug, type/status/taxonomy intersection returns one correct draft; published filter excludes it; public content and global search excludes draft. Private SEO input saved, no public SEO/slug uniqueness or positive published discovery/guide/landing CTA proof. Existing public hub had no published seed; cannot publish due Guardian."
+  },
+  "cases": [
+    {
+      "id": "G46-invalid-alt-blocked",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nBản nháp\n\nQA Zinnia Guide\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nTiêu đề SEO\nMô tả SEO\nLưu bản nháp\nXuất bản\nBản nháp\nHình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "G46-order-reload",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nBản nháp\n\nQA Zinnia Guide\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "G46-preview-order-media",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Quay lại bản nháp\nÝ tưởng/Cẩm nang\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nCẩm nang\n\nQA Zinnia Guide\n\nQA hướng dẫn chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →"
+    },
+    {
+      "id": "G45-empty-seed",
+      "status": "OBSERVED",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\nChưa có nội dung phù hợp. Thử một phòng hoặc chủ đề khác."
+    },
+    {
+      "id": "G46-private-draft-no-public",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nNội dung không khả dụng\nTrở lại Ý tưởng"
+    },
+    {
+      "id": "G48-global-search-draft-excluded",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Tìm kiếm\nTìm kiếm\nTìm kiếm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n0 sản phẩm\n\nBộ lọc\nXóa bộ lọc\nDanh mục\nChất liệu\nGiá\nChưa có sản phẩm phù hợp\n\nThử chọn danh mục khác hoặc xóa bộ lọc để tiếp tục.\n\nXóa bộ lọc"
+    },
+    {
+      "id": "G48-content-search-draft-excluded",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n0 kết quả\nXóa bộ lọc\n\nChưa có nội dung phù hợp. Thử một phòng hoặc chủ đề khác."
+    },
+    {
+      "id": "G39-PDP-empty-ratings",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tự nhiên\n\nMã sản phẩm: MOC-NATURAL\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá"
+    },
+    {
+      "id": "G39-public-review-list-empty",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nĐăng nhập để kiểm tra quyền đánh giá"
+    },
+    {
+      "id": "G38-no-purchase-baseline",
+      "status": "OBSERVED",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nTài khoản GRIP\n\nQuản lý đơn hàng và thông tin của bạn.\n\nThông tin tài khoản ở một nơi.\nĐơn hàng\nThông tin giao hàng\nThông tin cá nhân\n← Quay lại\nĐăng nhập\nEmail\nMật khẩu\nHiện\nĐang xử lý…"
+    },
+    {
+      "id": "G48-admin-search-filter-match",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n1 nội dung\n\nTiêu đề\tLoại\tTrạng thái\tLịch\tCập nhật\nQA Zinnia Guide\nqa-zinnia-guide\n\tCẩm nang\tBản nháp\t—\t27/12/2026"
+    },
+    {
+      "id": "G48-admin-search-filter-exclude",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n0 nội dung\n\nKhông tìm thấy nội dung phù hợp."
+    },
+    {
+      "id": "G38-no-purchase-settled",
+      "status": "OBSERVED",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá."
+    }
+  ],
+  "screenshot_files": [
+    "g46-invalid-alt.png",
+    "g46-preview.png",
+    "g38-no-purchase-settled.png"
+  ]
+}
