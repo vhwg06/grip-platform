@@ -1,0 +1,4390 @@
+{
+  "candidate": "a26d27a558f338d0ff183c30c9e1de257328d463",
+  "layoutBaseline": [
+    {
+      "stage": "typed-with-gallery-before-bulk",
+      "w": 320,
+      "sw": 340,
+      "overflow": []
+    }
+  ],
+  "galleryPaths": [
+    "/assets/storefront/21a9cbcb40e42432.webp",
+    "/assets/storefront/d17bb3947f042c85.webp"
+  ],
+  "network": [
+    {
+      "path": "http://127.0.0.1:5207/api/v1/admin/products/qa-r11-media-visual/typed-variants/bulk-media",
+      "method": "POST",
+      "status": 200,
+      "images": []
+    },
+    {
+      "path": "http://127.0.0.1:5207/api/v1/admin/products/qa-r11-media-visual/typed-variants/edc00946f5344f5f8421c158eb921d56/gallery",
+      "method": "GET",
+      "status": 200,
+      "images": [
+        {
+          "id": "d5caa279-5604-4ef8-96ba-fa26d3178040",
+          "primary": false
+        },
+        {
+          "id": "968e1c15-f448-4d4f-a949-05c4711137b8",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "path": "http://127.0.0.1:5207/api/v1/admin/products/qa-r11-media-visual/typed-variants/f9062d41639d4803bb0950589aacc87e/gallery",
+      "method": "GET",
+      "status": 200,
+      "images": [
+        {
+          "id": "d5caa279-5604-4ef8-96ba-fa26d3178040",
+          "primary": true
+        }
+      ]
+    }
+  ],
+  "headerKeyboard": [
+    {
+      "w": 320,
+      "sw": 320,
+      "tag": "A",
+      "text": "Business Solutions",
+      "rect": [
+        164,
+        270,
+        52,
+        70
+      ],
+      "outline": "rgb(128, 95, 36) solid 2px",
+      "focusVisible": true,
+      "hit": "Business Solutions",
+      "hitWithin": true,
+      "title": "Đơn hàng · GRIP",
+      "enterRoute": "/admin/business",
+      "enterTitle": "Business Solutions · GRIP"
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "tag": "A",
+      "text": "Business Solutions",
+      "rect": [
+        222,
+        328,
+        23,
+        41
+      ],
+      "outline": "rgb(128, 95, 36) solid 2px",
+      "focusVisible": true,
+      "hit": "Business Solutions",
+      "hitWithin": true,
+      "title": "Đơn hàng · GRIP",
+      "enterRoute": "/admin/business",
+      "enterTitle": "Business Solutions · GRIP"
+    }
+  ],
+  "samples": [
+    {
+      "w": 320,
+      "sw": 340,
+      "title": "QA R11 Media Visual · GRIP",
+      "overflowElements": [],
+      "h1": [
+        "QA R11 Media Visual"
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "Đăng xuất",
+          "box": [
+            226,
+            -1669,
+            74,
+            20
+          ],
+          "cw": 74,
+          "sw": 74,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Tên sản phẩm",
+          "box": [
+            37,
+            -1017,
+            246,
+            52
+          ],
+          "cw": 212,
+          "sw": 212,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Danh mục\nChọn danh mục\nGhế băng",
+          "box": [
+            37,
+            -813,
+            246,
+            49
+          ],
+          "cw": 244,
+          "sw": 244,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn",
+          "box": [
+            37,
+            -724,
+            246,
+            52
+          ],
+          "cw": 212,
+          "sw": 212,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Nhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy",
+          "box": [
+            37,
+            -103,
+            246,
+            49
+          ],
+          "cw": 244,
+          "sw": 244,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu nhãn",
+          "box": [
+            37,
+            -54,
+            93.609375,
+            40
+          ],
+          "cw": 92,
+          "sw": 92,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm giá trị",
+          "box": [
+            159.59375,
+            176,
+            107.40625,
+            40
+          ],
+          "cw": 105,
+          "sw": 105,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ nhóm",
+          "box": [
+            53,
+            271,
+            94.59375,
+            40
+          ],
+          "cw": 93,
+          "sw": 93,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm nhóm",
+          "box": [
+            37,
+            328,
+            108.8125,
+            40
+          ],
+          "cw": 107,
+          "sw": 107,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Xem trước tổ hợp",
+          "box": [
+            37,
+            380,
+            142.203125,
+            40
+          ],
+          "cw": 140,
+          "sw": 140,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA R11 Media Size",
+          "box": [
+            58,
+            766.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thuộc tính kỹ thuật",
+          "box": [
+            54,
+            786.5,
+            181.609375,
+            40
+          ],
+          "cw": 180,
+          "sw": 180,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Thao tác\nGiá bán\nKích hoạt\nNgừng dùng\nGán ảnh từ thư viện\nGán quy cách bán",
+          "box": [
+            53,
+            943.5,
+            214,
+            49
+          ],
+          "cw": 212,
+          "sw": 212,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            57,
+            1115.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            57,
+            1145.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính\nKhông chọn",
+          "box": [
+            53,
+            1196.5,
+            214,
+            49
+          ],
+          "cw": 212,
+          "sw": 212,
+          "disabled": false
+        },
+        {
+          "tag": "FIELDSET",
+          "name": "gr-edc00946f5344f5f8421c158eb921d56",
+          "box": [
+            53,
+            1257.5,
+            214,
+            476
+          ],
+          "cw": 212,
+          "sw": 212,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Gán ảnh riêng cho phiên bản",
+          "box": [
+            68,
+            1348.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            68,
+            1402.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            68,
+            1432.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính riêng\nKhông chọn\nQA image 1\nQA image 2",
+          "box": [
+            64,
+            1483.5,
+            192,
+            49
+          ],
+          "cw": 190,
+          "sw": 190,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            72,
+            1576.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            127.203125,
+            1576.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            72,
+            1669.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            127.203125,
+            1669.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "FIELDSET",
+          "name": "gr-f9062d41639d4803bb0950589aacc87e",
+          "box": [
+            53,
+            1745.5,
+            214,
+            383
+          ],
+          "cw": 212,
+          "sw": 212,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Gán ảnh riêng cho phiên bản",
+          "box": [
+            68,
+            1836.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            68,
+            1890.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            68,
+            1920.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính riêng\nKhông chọn\nQA image 1",
+          "box": [
+            64,
+            1971.5,
+            192,
+            49
+          ],
+          "cw": 190,
+          "sw": 190,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            72,
+            2064.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            127.203125,
+            2064.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Áp dụng cho 2 phiên bản",
+          "box": [
+            53,
+            2128.5,
+            190.609375,
+            40
+          ],
+          "cw": 189,
+          "sw": 189,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chọn phiên bản",
+          "box": [
+            56,
+            2421,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Chỉnh sửa phiên bản",
+          "box": [
+            52,
+            2441,
+            161.8125,
+            40
+          ],
+          "cw": 160,
+          "sw": 160,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thuộc tính kỹ thuật & ảnh",
+          "box": [
+            52,
+            2481,
+            194,
+            40
+          ],
+          "cw": 192,
+          "sw": 192,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chọn phiên bản",
+          "box": [
+            56,
+            2772.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Chỉnh sửa phiên bản",
+          "box": [
+            52,
+            2792.5,
+            161.8125,
+            40
+          ],
+          "cw": 160,
+          "sw": 160,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thuộc tính kỹ thuật & ảnh",
+          "box": [
+            52,
+            2832.5,
+            194,
+            40
+          ],
+          "cw": 192,
+          "sw": 192,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh nội bộ",
+          "box": [
+            37,
+            3007.5,
+            246,
+            50
+          ],
+          "cw": 212,
+          "sw": 335,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh 1",
+          "box": [
+            52,
+            3622.5,
+            216,
+            50
+          ],
+          "cw": 182,
+          "sw": 335,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chú thích",
+          "box": [
+            52,
+            3696.5,
+            216,
+            50
+          ],
+          "cw": 182,
+          "sw": 182,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Ảnh chính",
+          "box": [
+            52,
+            3746.5,
+            97.8125,
+            40
+          ],
+          "cw": 96,
+          "sw": 96,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            161.8125,
+            3746.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            217.015625,
+            3746.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ ảnh",
+          "box": [
+            52,
+            3798.5,
+            78.203125,
+            40
+          ],
+          "cw": 76,
+          "sw": 76,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh 2",
+          "box": [
+            52,
+            4100.5,
+            216,
+            50
+          ],
+          "cw": 182,
+          "sw": 331,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chú thích",
+          "box": [
+            52,
+            4174.5,
+            216,
+            50
+          ],
+          "cw": 182,
+          "sw": 182,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Đặt ảnh chính",
+          "box": [
+            52,
+            4224.5,
+            120.609375,
+            40
+          ],
+          "cw": 119,
+          "sw": 119,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            184.609375,
+            4224.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            52,
+            4276.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ ảnh",
+          "box": [
+            107.203125,
+            4276.5,
+            78.203125,
+            40
+          ],
+          "cw": 76,
+          "sw": 76,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm ảnh",
+          "box": [
+            37,
+            4347.5,
+            95.609375,
+            40
+          ],
+          "cw": 94,
+          "sw": 94,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thư viện ảnh",
+          "box": [
+            37,
+            4387.5,
+            139.203125,
+            40
+          ],
+          "cw": 137,
+          "sw": 137,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Định nghĩa thuộc tính\nChọn thuộc tính\nQA R11 Media Size",
+          "box": [
+            37,
+            4571.5,
+            246,
+            49
+          ],
+          "cw": 244,
+          "sw": 244,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thuộc tính",
+          "box": [
+            37,
+            4636.5,
+            126.8125,
+            40
+          ],
+          "cw": 125,
+          "sw": 125,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thay đổi",
+          "box": [
+            37,
+            4856.5,
+            128.40625,
+            48
+          ],
+          "cw": 126,
+          "sw": 126,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Xem trước",
+          "box": [
+            37,
+            4916.5,
+            113.8125,
+            48
+          ],
+          "cw": 112,
+          "sw": 112,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sửa Phiên bản sẵn sàng bán",
+          "box": [
+            52,
+            5346.5,
+            118,
+            18
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sửa Phiên bản mặc định",
+          "box": [
+            52,
+            5516.5,
+            118,
+            18
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Kiểm tra lại",
+          "box": [
+            37,
+            5649.5,
+            104.40625,
+            40
+          ],
+          "cw": 102,
+          "sw": 102,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Đăng bán",
+          "box": [
+            37,
+            5825.5,
+            93.609375,
+            40
+          ],
+          "cw": 92,
+          "sw": 92,
+          "disabled": true
+        }
+      ],
+      "fieldset": [
+        {
+          "legend": "gr-edc00946f5344f5f8421c158eb921d56",
+          "rect": [
+            53,
+            1257.5,
+            214,
+            476
+          ],
+          "cw": 212,
+          "sw": 212,
+          "text": "gr-edc00946f5344f5f8421c158eb921d56\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 2\nQA image 1\n↑\n↓\nQA image 2\n↑\n↓"
+        },
+        {
+          "legend": "gr-f9062d41639d4803bb0950589aacc87e",
+          "rect": [
+            53,
+            1745.5,
+            214,
+            383
+          ],
+          "cw": 212,
+          "sw": 212,
+          "text": "gr-f9062d41639d4803bb0950589aacc87e\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 1\n↑\n↓"
+        }
+      ],
+      "offscreen": [],
+      "main": 1,
+      "roleStatus": [
+        "Đã lưu QA R11 Media Visual.",
+        "Đã tạo các phiên bản; xem kết quả bên dưới.",
+        "Đã lưu ảnh."
+      ],
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    },
+    {
+      "w": 390,
+      "sw": 390,
+      "title": "QA R11 Media Visual · GRIP",
+      "overflowElements": [],
+      "h1": [
+        "QA R11 Media Visual"
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "Đăng xuất",
+          "box": [
+            296,
+            -2336,
+            74,
+            20
+          ],
+          "cw": 74,
+          "sw": 74,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Tên sản phẩm",
+          "box": [
+            37,
+            -1760,
+            316,
+            52
+          ],
+          "cw": 282,
+          "sw": 282,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Danh mục\nChọn danh mục\nGhế băng",
+          "box": [
+            37,
+            -1556,
+            316,
+            49
+          ],
+          "cw": 314,
+          "sw": 314,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn",
+          "box": [
+            37,
+            -1467,
+            316,
+            52
+          ],
+          "cw": 282,
+          "sw": 282,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Nhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy",
+          "box": [
+            37,
+            -888,
+            316,
+            49
+          ],
+          "cw": 314,
+          "sw": 314,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu nhãn",
+          "box": [
+            37,
+            -839,
+            93.609375,
+            40
+          ],
+          "cw": 92,
+          "sw": 92,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm giá trị",
+          "box": [
+            229.59375,
+            -639,
+            107.40625,
+            40
+          ],
+          "cw": 105,
+          "sw": 105,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ nhóm",
+          "box": [
+            53,
+            -586,
+            164.59375,
+            40
+          ],
+          "cw": 163,
+          "sw": 163,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm nhóm",
+          "box": [
+            37,
+            -529,
+            108.8125,
+            40
+          ],
+          "cw": 107,
+          "sw": 107,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Xem trước tổ hợp",
+          "box": [
+            157.8125,
+            -529,
+            142.203125,
+            40
+          ],
+          "cw": 140,
+          "sw": 140,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA R11 Media Size",
+          "box": [
+            58,
+            -166.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thuộc tính kỹ thuật",
+          "box": [
+            54,
+            -146.5,
+            181.609375,
+            40
+          ],
+          "cw": 180,
+          "sw": 180,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Thao tác\nGiá bán\nKích hoạt\nNgừng dùng\nGán ảnh từ thư viện\nGán quy cách bán",
+          "box": [
+            53,
+            10.5,
+            284,
+            49
+          ],
+          "cw": 282,
+          "sw": 282,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            57,
+            158.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            57,
+            188.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính\nKhông chọn",
+          "box": [
+            53,
+            239.5,
+            284,
+            49
+          ],
+          "cw": 282,
+          "sw": 282,
+          "disabled": false
+        },
+        {
+          "tag": "FIELDSET",
+          "name": "gr-edc00946f5344f5f8421c158eb921d56",
+          "box": [
+            53,
+            300.5,
+            284,
+            452
+          ],
+          "cw": 282,
+          "sw": 282,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Gán ảnh riêng cho phiên bản",
+          "box": [
+            68,
+            391.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            68,
+            421.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            68,
+            451.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính riêng\nKhông chọn\nQA image 1\nQA image 2",
+          "box": [
+            64,
+            502.5,
+            262,
+            49
+          ],
+          "cw": 260,
+          "sw": 260,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            72,
+            595.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            127.203125,
+            595.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            72,
+            688.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            127.203125,
+            688.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "FIELDSET",
+          "name": "gr-f9062d41639d4803bb0950589aacc87e",
+          "box": [
+            53,
+            764.5,
+            284,
+            359
+          ],
+          "cw": 282,
+          "sw": 282,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Gán ảnh riêng cho phiên bản",
+          "box": [
+            68,
+            855.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            68,
+            885.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            68,
+            915.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính riêng\nKhông chọn\nQA image 1",
+          "box": [
+            64,
+            966.5,
+            262,
+            49
+          ],
+          "cw": 260,
+          "sw": 260,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            72,
+            1059.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            127.203125,
+            1059.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Áp dụng cho 2 phiên bản",
+          "box": [
+            53,
+            1123.5,
+            190.609375,
+            40
+          ],
+          "cw": 189,
+          "sw": 189,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chọn phiên bản",
+          "box": [
+            56,
+            1416,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Chỉnh sửa phiên bản",
+          "box": [
+            52,
+            1436,
+            161.8125,
+            40
+          ],
+          "cw": 160,
+          "sw": 160,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thuộc tính kỹ thuật & ảnh",
+          "box": [
+            52,
+            1476,
+            194,
+            40
+          ],
+          "cw": 192,
+          "sw": 192,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chọn phiên bản",
+          "box": [
+            56,
+            1767.5,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Chỉnh sửa phiên bản",
+          "box": [
+            52,
+            1787.5,
+            161.8125,
+            40
+          ],
+          "cw": 160,
+          "sw": 160,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thuộc tính kỹ thuật & ảnh",
+          "box": [
+            52,
+            1827.5,
+            194,
+            40
+          ],
+          "cw": 192,
+          "sw": 192,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh nội bộ",
+          "box": [
+            37,
+            2002.5,
+            316,
+            50
+          ],
+          "cw": 282,
+          "sw": 335,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh 1",
+          "box": [
+            52,
+            2617.5,
+            286,
+            50
+          ],
+          "cw": 252,
+          "sw": 335,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chú thích",
+          "box": [
+            52,
+            2691.5,
+            286,
+            50
+          ],
+          "cw": 252,
+          "sw": 252,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Ảnh chính",
+          "box": [
+            52,
+            2741.5,
+            97.8125,
+            40
+          ],
+          "cw": 96,
+          "sw": 96,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            161.8125,
+            2741.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            217.015625,
+            2741.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ ảnh",
+          "box": [
+            52,
+            2793.5,
+            78.203125,
+            40
+          ],
+          "cw": 76,
+          "sw": 76,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh 2",
+          "box": [
+            52,
+            3095.5,
+            286,
+            50
+          ],
+          "cw": 252,
+          "sw": 331,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chú thích",
+          "box": [
+            52,
+            3169.5,
+            286,
+            50
+          ],
+          "cw": 252,
+          "sw": 252,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Đặt ảnh chính",
+          "box": [
+            52,
+            3219.5,
+            120.609375,
+            40
+          ],
+          "cw": 119,
+          "sw": 119,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            184.609375,
+            3219.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            239.8125,
+            3219.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ ảnh",
+          "box": [
+            52,
+            3271.5,
+            78.203125,
+            40
+          ],
+          "cw": 76,
+          "sw": 76,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm ảnh",
+          "box": [
+            37,
+            3342.5,
+            95.609375,
+            40
+          ],
+          "cw": 94,
+          "sw": 94,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thư viện ảnh",
+          "box": [
+            37,
+            3382.5,
+            139.203125,
+            40
+          ],
+          "cw": 137,
+          "sw": 137,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Định nghĩa thuộc tính\nChọn thuộc tính\nQA R11 Media Size",
+          "box": [
+            37,
+            3566.5,
+            316,
+            49
+          ],
+          "cw": 314,
+          "sw": 314,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thuộc tính",
+          "box": [
+            37,
+            3631.5,
+            126.8125,
+            40
+          ],
+          "cw": 125,
+          "sw": 125,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thay đổi",
+          "box": [
+            37,
+            3815.5,
+            128.40625,
+            48
+          ],
+          "cw": 126,
+          "sw": 126,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Xem trước",
+          "box": [
+            177.40625,
+            3815.5,
+            113.8125,
+            48
+          ],
+          "cw": 112,
+          "sw": 112,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sửa Phiên bản sẵn sàng bán",
+          "box": [
+            52,
+            4197.5,
+            118,
+            18
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sửa Phiên bản mặc định",
+          "box": [
+            52,
+            4367.5,
+            118,
+            18
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Kiểm tra lại",
+          "box": [
+            37,
+            4476.5,
+            104.40625,
+            40
+          ],
+          "cw": 102,
+          "sw": 102,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Đăng bán",
+          "box": [
+            37,
+            4652.5,
+            93.609375,
+            40
+          ],
+          "cw": 92,
+          "sw": 92,
+          "disabled": true
+        }
+      ],
+      "fieldset": [
+        {
+          "legend": "gr-edc00946f5344f5f8421c158eb921d56",
+          "rect": [
+            53,
+            300.5,
+            284,
+            452
+          ],
+          "cw": 282,
+          "sw": 282,
+          "text": "gr-edc00946f5344f5f8421c158eb921d56\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 2\nQA image 1\n↑\n↓\nQA image 2\n↑\n↓"
+        },
+        {
+          "legend": "gr-f9062d41639d4803bb0950589aacc87e",
+          "rect": [
+            53,
+            764.5,
+            284,
+            359
+          ],
+          "cw": 282,
+          "sw": 282,
+          "text": "gr-f9062d41639d4803bb0950589aacc87e\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 1\n↑\n↓"
+        }
+      ],
+      "offscreen": [],
+      "main": 1,
+      "roleStatus": [
+        "Đã lưu QA R11 Media Visual.",
+        "Đã tạo các phiên bản; xem kết quả bên dưới.",
+        "Đã lưu ảnh."
+      ],
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    },
+    {
+      "w": 720,
+      "sw": 720,
+      "title": "QA R11 Media Visual · GRIP",
+      "overflowElements": [],
+      "h1": [
+        "QA R11 Media Visual"
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "Đăng xuất",
+          "box": [
+            626,
+            -2072,
+            74,
+            20
+          ],
+          "cw": 74,
+          "sw": 74,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Tên sản phẩm",
+          "box": [
+            37,
+            -1572,
+            646,
+            52
+          ],
+          "cw": 612,
+          "sw": 612,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Danh mục\nChọn danh mục\nGhế băng",
+          "box": [
+            37,
+            -1392,
+            646,
+            49
+          ],
+          "cw": 644,
+          "sw": 644,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn",
+          "box": [
+            37,
+            -1303,
+            646,
+            52
+          ],
+          "cw": 612,
+          "sw": 612,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Nhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy",
+          "box": [
+            37,
+            -766,
+            646,
+            49
+          ],
+          "cw": 644,
+          "sw": 644,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu nhãn",
+          "box": [
+            37,
+            -717,
+            93.609375,
+            40
+          ],
+          "cw": 92,
+          "sw": 92,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm giá trị",
+          "box": [
+            559.59375,
+            -541,
+            107.40625,
+            40
+          ],
+          "cw": 105,
+          "sw": 105,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ nhóm",
+          "box": [
+            53,
+            -488,
+            494.59375,
+            40
+          ],
+          "cw": 493,
+          "sw": 493,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm nhóm",
+          "box": [
+            37,
+            -431,
+            108.8125,
+            40
+          ],
+          "cw": 107,
+          "sw": 107,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Xem trước tổ hợp",
+          "box": [
+            157.8125,
+            -431,
+            142.203125,
+            40
+          ],
+          "cw": 140,
+          "sw": 140,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA R11 Media Size",
+          "box": [
+            58,
+            -135,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thuộc tính kỹ thuật",
+          "box": [
+            221,
+            -146,
+            181.609375,
+            40
+          ],
+          "cw": 180,
+          "sw": 180,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Thao tác\nGiá bán\nKích hoạt\nNgừng dùng\nGán ảnh từ thư viện\nGán quy cách bán",
+          "box": [
+            53,
+            11,
+            614,
+            49
+          ],
+          "cw": 612,
+          "sw": 612,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            57,
+            111,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            57,
+            141,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính\nKhông chọn",
+          "box": [
+            53,
+            192,
+            614,
+            49
+          ],
+          "cw": 612,
+          "sw": 612,
+          "disabled": false
+        },
+        {
+          "tag": "FIELDSET",
+          "name": "gr-edc00946f5344f5f8421c158eb921d56",
+          "box": [
+            53,
+            253,
+            614,
+            370
+          ],
+          "cw": 612,
+          "sw": 612,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Gán ảnh riêng cho phiên bản",
+          "box": [
+            70,
+            298,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            70,
+            328,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            70,
+            358,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính riêng\nKhông chọn\nQA image 1\nQA image 2",
+          "box": [
+            66,
+            409,
+            588,
+            49
+          ],
+          "cw": 586,
+          "sw": 586,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            547.59375,
+            470,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            602.796875,
+            470,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            547.59375,
+            544,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            602.796875,
+            544,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "FIELDSET",
+          "name": "gr-f9062d41639d4803bb0950589aacc87e",
+          "box": [
+            53,
+            635,
+            614,
+            296
+          ],
+          "cw": 612,
+          "sw": 612,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Gán ảnh riêng cho phiên bản",
+          "box": [
+            70,
+            680,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            70,
+            710,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            70,
+            740,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính riêng\nKhông chọn\nQA image 1",
+          "box": [
+            66,
+            791,
+            588,
+            49
+          ],
+          "cw": 586,
+          "sw": 586,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            547.59375,
+            852,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            602.796875,
+            852,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Áp dụng cho 2 phiên bản",
+          "box": [
+            53,
+            931,
+            190.609375,
+            40
+          ],
+          "cw": 189,
+          "sw": 189,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chọn phiên bản",
+          "box": [
+            56,
+            1149,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Chỉnh sửa phiên bản",
+          "box": [
+            195,
+            1138,
+            161.8125,
+            40
+          ],
+          "cw": 160,
+          "sw": 160,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thuộc tính kỹ thuật & ảnh",
+          "box": [
+            52,
+            1178,
+            194,
+            40
+          ],
+          "cw": 192,
+          "sw": 192,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chọn phiên bản",
+          "box": [
+            56,
+            1395,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Chỉnh sửa phiên bản",
+          "box": [
+            195,
+            1384,
+            161.8125,
+            40
+          ],
+          "cw": 160,
+          "sw": 160,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thuộc tính kỹ thuật & ảnh",
+          "box": [
+            52,
+            1424,
+            194,
+            40
+          ],
+          "cw": 192,
+          "sw": 192,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh nội bộ",
+          "box": [
+            37,
+            1599,
+            646,
+            50
+          ],
+          "cw": 612,
+          "sw": 612,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh 1",
+          "box": [
+            52,
+            2214,
+            616,
+            50
+          ],
+          "cw": 582,
+          "sw": 582,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chú thích",
+          "box": [
+            52,
+            2288,
+            616,
+            50
+          ],
+          "cw": 582,
+          "sw": 582,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Ảnh chính",
+          "box": [
+            52,
+            2338,
+            97.8125,
+            40
+          ],
+          "cw": 96,
+          "sw": 96,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            161.8125,
+            2338,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            217.015625,
+            2338,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ ảnh",
+          "box": [
+            272.21875,
+            2338,
+            78.203125,
+            40
+          ],
+          "cw": 76,
+          "sw": 76,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh 2",
+          "box": [
+            52,
+            2640,
+            616,
+            50
+          ],
+          "cw": 582,
+          "sw": 582,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chú thích",
+          "box": [
+            52,
+            2714,
+            616,
+            50
+          ],
+          "cw": 582,
+          "sw": 582,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Đặt ảnh chính",
+          "box": [
+            52,
+            2764,
+            120.609375,
+            40
+          ],
+          "cw": 119,
+          "sw": 119,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            184.609375,
+            2764,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            239.8125,
+            2764,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ ảnh",
+          "box": [
+            295.015625,
+            2764,
+            78.203125,
+            40
+          ],
+          "cw": 76,
+          "sw": 76,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm ảnh",
+          "box": [
+            37,
+            2835,
+            95.609375,
+            40
+          ],
+          "cw": 94,
+          "sw": 94,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thư viện ảnh",
+          "box": [
+            37,
+            2875,
+            139.203125,
+            40
+          ],
+          "cw": 137,
+          "sw": 137,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Định nghĩa thuộc tính\nChọn thuộc tính\nQA R11 Media Size",
+          "box": [
+            37,
+            3059,
+            646,
+            49
+          ],
+          "cw": 644,
+          "sw": 644,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thuộc tính",
+          "box": [
+            37,
+            3124,
+            126.8125,
+            40
+          ],
+          "cw": 125,
+          "sw": 125,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thay đổi",
+          "box": [
+            37,
+            3308,
+            128.40625,
+            48
+          ],
+          "cw": 126,
+          "sw": 126,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Xem trước",
+          "box": [
+            177.40625,
+            3308,
+            113.8125,
+            48
+          ],
+          "cw": 112,
+          "sw": 112,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sửa Phiên bản sẵn sàng bán",
+          "box": [
+            52,
+            3666,
+            118,
+            18
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sửa Phiên bản mặc định",
+          "box": [
+            52,
+            3812,
+            118,
+            18
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Kiểm tra lại",
+          "box": [
+            37,
+            3897,
+            104.40625,
+            40
+          ],
+          "cw": 102,
+          "sw": 102,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Đăng bán",
+          "box": [
+            37,
+            4073,
+            93.609375,
+            40
+          ],
+          "cw": 92,
+          "sw": 92,
+          "disabled": true
+        }
+      ],
+      "fieldset": [
+        {
+          "legend": "gr-edc00946f5344f5f8421c158eb921d56",
+          "rect": [
+            53,
+            253,
+            614,
+            370
+          ],
+          "cw": 612,
+          "sw": 612,
+          "text": "gr-edc00946f5344f5f8421c158eb921d56\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 2\nQA image 1\n↑\n↓\nQA image 2\n↑\n↓"
+        },
+        {
+          "legend": "gr-f9062d41639d4803bb0950589aacc87e",
+          "rect": [
+            53,
+            635,
+            614,
+            296
+          ],
+          "cw": 612,
+          "sw": 612,
+          "text": "gr-f9062d41639d4803bb0950589aacc87e\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 1\n↑\n↓"
+        }
+      ],
+      "offscreen": [],
+      "main": 1,
+      "roleStatus": [
+        "Đã lưu QA R11 Media Visual.",
+        "Đã tạo các phiên bản; xem kết quả bên dưới.",
+        "Đã lưu ảnh."
+      ],
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    },
+    {
+      "w": 768,
+      "sw": 768,
+      "title": "QA R11 Media Visual · GRIP",
+      "overflowElements": [],
+      "h1": [
+        "QA R11 Media Visual"
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "Đăng xuất",
+          "box": [
+            674,
+            -2072,
+            74,
+            20
+          ],
+          "cw": 74,
+          "sw": 74,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Tên sản phẩm",
+          "box": [
+            50.59375,
+            -1554,
+            203.40625,
+            52
+          ],
+          "cw": 169,
+          "sw": 169,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Danh mục\nChọn danh mục\nGhế băng",
+          "box": [
+            50.59375,
+            -1438.5,
+            203.40625,
+            50.5
+          ],
+          "cw": 201,
+          "sw": 201,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn",
+          "box": [
+            270,
+            -1440,
+            203.40625,
+            52
+          ],
+          "cw": 169,
+          "sw": 169,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Nhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy",
+          "box": [
+            50.59375,
+            -845,
+            422.8125,
+            49
+          ],
+          "cw": 421,
+          "sw": 421,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu nhãn",
+          "box": [
+            50.59375,
+            -796,
+            93.609375,
+            40
+          ],
+          "cw": 92,
+          "sw": 92,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm giá trị",
+          "box": [
+            230,
+            -592.5,
+            120,
+            40
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ nhóm",
+          "box": [
+            366,
+            -592.5,
+            91.40625,
+            40
+          ],
+          "cw": 89,
+          "sw": 89,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm nhóm",
+          "box": [
+            50.59375,
+            -524,
+            108.8125,
+            40
+          ],
+          "cw": 107,
+          "sw": 107,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Xem trước tổ hợp",
+          "box": [
+            171.40625,
+            -524,
+            142.203125,
+            40
+          ],
+          "cw": 140,
+          "sw": 140,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA R11 Media Size",
+          "box": [
+            79.59375,
+            -220,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thuộc tính kỹ thuật",
+          "box": [
+            242.59375,
+            -231,
+            181.609375,
+            40
+          ],
+          "cw": 180,
+          "sw": 180,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Thao tác\nGiá bán\nKích hoạt\nNgừng dùng\nGán ảnh từ thư viện\nGán quy cách bán",
+          "box": [
+            66.59375,
+            -66,
+            390.8125,
+            49
+          ],
+          "cw": 389,
+          "sw": 389,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            70.59375,
+            58,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            70.59375,
+            88,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính\nKhông chọn",
+          "box": [
+            66.59375,
+            139,
+            390.8125,
+            49
+          ],
+          "cw": 389,
+          "sw": 389,
+          "disabled": false
+        },
+        {
+          "tag": "FIELDSET",
+          "name": "gr-edc00946f5344f5f8421c158eb921d56",
+          "box": [
+            66.59375,
+            200,
+            390.8125,
+            370
+          ],
+          "cw": 389,
+          "sw": 389,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Gán ảnh riêng cho phiên bản",
+          "box": [
+            83.59375,
+            245,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            83.59375,
+            275,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            83.59375,
+            305,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính riêng\nKhông chọn\nQA image 1\nQA image 2",
+          "box": [
+            79.59375,
+            356,
+            364.8125,
+            49
+          ],
+          "cw": 363,
+          "sw": 363,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            338,
+            423.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            393.203125,
+            423.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            338,
+            497.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            393.203125,
+            497.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "FIELDSET",
+          "name": "gr-f9062d41639d4803bb0950589aacc87e",
+          "box": [
+            66.59375,
+            582,
+            390.8125,
+            296
+          ],
+          "cw": 389,
+          "sw": 389,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Gán ảnh riêng cho phiên bản",
+          "box": [
+            83.59375,
+            627,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            83.59375,
+            657,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            83.59375,
+            687,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính riêng\nKhông chọn\nQA image 1",
+          "box": [
+            79.59375,
+            738,
+            364.8125,
+            49
+          ],
+          "cw": 363,
+          "sw": 363,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            338,
+            805.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            393.203125,
+            805.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Áp dụng cho 2 phiên bản",
+          "box": [
+            66.59375,
+            878,
+            190.609375,
+            40
+          ],
+          "cw": 189,
+          "sw": 189,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chọn phiên bản",
+          "box": [
+            69.59375,
+            1144,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Chỉnh sửa phiên bản",
+          "box": [
+            208.59375,
+            1133,
+            161.8125,
+            40
+          ],
+          "cw": 160,
+          "sw": 160,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thuộc tính kỹ thuật & ảnh",
+          "box": [
+            65.59375,
+            1173,
+            194,
+            40
+          ],
+          "cw": 192,
+          "sw": 192,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chọn phiên bản",
+          "box": [
+            69.59375,
+            1438,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Chỉnh sửa phiên bản",
+          "box": [
+            208.59375,
+            1427,
+            161.8125,
+            40
+          ],
+          "cw": 160,
+          "sw": 160,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thuộc tính kỹ thuật & ảnh",
+          "box": [
+            65.59375,
+            1467,
+            194,
+            40
+          ],
+          "cw": 192,
+          "sw": 192,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh nội bộ",
+          "box": [
+            50.59375,
+            1658,
+            422.8125,
+            50
+          ],
+          "cw": 389,
+          "sw": 389,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh 1",
+          "box": [
+            65.59375,
+            2289,
+            392.8125,
+            50
+          ],
+          "cw": 359,
+          "sw": 359,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chú thích",
+          "box": [
+            65.59375,
+            2363,
+            392.8125,
+            50
+          ],
+          "cw": 359,
+          "sw": 359,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Ảnh chính",
+          "box": [
+            65.59375,
+            2413,
+            97.8125,
+            40
+          ],
+          "cw": 96,
+          "sw": 96,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            175.40625,
+            2413,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            230.609375,
+            2413,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ ảnh",
+          "box": [
+            285.8125,
+            2413,
+            78.203125,
+            40
+          ],
+          "cw": 76,
+          "sw": 76,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh 2",
+          "box": [
+            65.59375,
+            2715,
+            392.8125,
+            50
+          ],
+          "cw": 359,
+          "sw": 359,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chú thích",
+          "box": [
+            65.59375,
+            2789,
+            392.8125,
+            50
+          ],
+          "cw": 359,
+          "sw": 359,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Đặt ảnh chính",
+          "box": [
+            65.59375,
+            2839,
+            120.609375,
+            40
+          ],
+          "cw": 119,
+          "sw": 119,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            198.203125,
+            2839,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            253.40625,
+            2839,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ ảnh",
+          "box": [
+            308.609375,
+            2839,
+            78.203125,
+            40
+          ],
+          "cw": 76,
+          "sw": 76,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm ảnh",
+          "box": [
+            50.59375,
+            2910,
+            95.609375,
+            40
+          ],
+          "cw": 94,
+          "sw": 94,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thư viện ảnh",
+          "box": [
+            50.59375,
+            2950,
+            139.203125,
+            40
+          ],
+          "cw": 137,
+          "sw": 137,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Định nghĩa thuộc tính\nChọn thuộc tính\nQA R11 Media Size",
+          "box": [
+            50.59375,
+            3150,
+            203.40625,
+            49
+          ],
+          "cw": 201,
+          "sw": 201,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thuộc tính",
+          "box": [
+            50.59375,
+            3215,
+            126.8125,
+            40
+          ],
+          "cw": 125,
+          "sw": 125,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thay đổi",
+          "box": [
+            547.40625,
+            -1560,
+            128.40625,
+            48
+          ],
+          "cw": 126,
+          "sw": 126,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Xem trước",
+          "box": [
+            547.40625,
+            -1500,
+            113.8125,
+            48
+          ],
+          "cw": 112,
+          "sw": 112,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sửa Phiên bản sẵn sàng bán",
+          "box": [
+            562.40625,
+            -934,
+            118,
+            18
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sửa Phiên bản mặc định",
+          "box": [
+            562.40625,
+            -698,
+            118,
+            18
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Kiểm tra lại",
+          "box": [
+            547.40625,
+            -541,
+            104.40625,
+            40
+          ],
+          "cw": 102,
+          "sw": 102,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Đăng bán",
+          "box": [
+            547.40625,
+            -325,
+            93.609375,
+            40
+          ],
+          "cw": 92,
+          "sw": 92,
+          "disabled": true
+        }
+      ],
+      "fieldset": [
+        {
+          "legend": "gr-edc00946f5344f5f8421c158eb921d56",
+          "rect": [
+            66.59375,
+            200,
+            390.8125,
+            370
+          ],
+          "cw": 389,
+          "sw": 389,
+          "text": "gr-edc00946f5344f5f8421c158eb921d56\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 2\nQA image 1\n↑\n↓\nQA image 2\n↑\n↓"
+        },
+        {
+          "legend": "gr-f9062d41639d4803bb0950589aacc87e",
+          "rect": [
+            66.59375,
+            582,
+            390.8125,
+            296
+          ],
+          "cw": 389,
+          "sw": 389,
+          "text": "gr-f9062d41639d4803bb0950589aacc87e\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 1\n↑\n↓"
+        }
+      ],
+      "offscreen": [],
+      "main": 1,
+      "roleStatus": [
+        "Đã lưu QA R11 Media Visual.",
+        "Đã tạo các phiên bản; xem kết quả bên dưới.",
+        "Đã lưu ảnh."
+      ],
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    },
+    {
+      "w": 1440,
+      "sw": 1440,
+      "title": "QA R11 Media Visual · GRIP",
+      "overflowElements": [],
+      "h1": [
+        "QA R11 Media Visual"
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "Đăng xuất",
+          "box": [
+            1346,
+            -2072,
+            74,
+            20
+          ],
+          "cw": 74,
+          "sw": 74,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Tên sản phẩm",
+          "box": [
+            72.984375,
+            -1614,
+            438.4375,
+            52
+          ],
+          "cw": 404,
+          "sw": 404,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Danh mục\nChọn danh mục\nGhế băng",
+          "box": [
+            72.984375,
+            -1520.5,
+            438.4375,
+            50.5
+          ],
+          "cw": 436,
+          "sw": 436,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn",
+          "box": [
+            527.421875,
+            -1522,
+            438.4375,
+            52
+          ],
+          "cw": 404,
+          "sw": 404,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Nhãn\nKhông có nhãn\nMới\nNổi bật\nBán chạy",
+          "box": [
+            72.984375,
+            -969,
+            892.875,
+            49
+          ],
+          "cw": 891,
+          "sw": 891,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu nhãn",
+          "box": [
+            72.984375,
+            -920,
+            93.609375,
+            40
+          ],
+          "cw": 92,
+          "sw": 92,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm giá trị",
+          "box": [
+            722.453125,
+            -725.5,
+            120,
+            40
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ nhóm",
+          "box": [
+            858.453125,
+            -725.5,
+            91.40625,
+            40
+          ],
+          "cw": 89,
+          "sw": 89,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm nhóm",
+          "box": [
+            72.984375,
+            -666,
+            108.8125,
+            40
+          ],
+          "cw": 107,
+          "sw": 107,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Xem trước tổ hợp",
+          "box": [
+            193.796875,
+            -666,
+            142.203125,
+            40
+          ],
+          "cw": 140,
+          "sw": 140,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA R11 Media Size",
+          "box": [
+            101.984375,
+            -386,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thuộc tính kỹ thuật",
+          "box": [
+            264.984375,
+            -397,
+            181.609375,
+            40
+          ],
+          "cw": 180,
+          "sw": 180,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Thao tác\nGiá bán\nKích hoạt\nNgừng dùng\nGán ảnh từ thư viện\nGán quy cách bán",
+          "box": [
+            88.984375,
+            -232,
+            860.875,
+            49
+          ],
+          "cw": 859,
+          "sw": 859,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            92.984375,
+            -132,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            92.984375,
+            -102,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính\nKhông chọn",
+          "box": [
+            88.984375,
+            -51,
+            860.875,
+            49
+          ],
+          "cw": 859,
+          "sw": 859,
+          "disabled": false
+        },
+        {
+          "tag": "FIELDSET",
+          "name": "gr-edc00946f5344f5f8421c158eb921d56",
+          "box": [
+            88.984375,
+            10,
+            860.875,
+            370
+          ],
+          "cw": 859,
+          "sw": 859,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Gán ảnh riêng cho phiên bản",
+          "box": [
+            105.984375,
+            55,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            105.984375,
+            85,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            105.984375,
+            115,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính riêng\nKhông chọn\nQA image 1\nQA image 2",
+          "box": [
+            101.984375,
+            166,
+            834.875,
+            49
+          ],
+          "cw": 833,
+          "sw": 833,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            830.453125,
+            233.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            885.65625,
+            233.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            830.453125,
+            307.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            885.65625,
+            307.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "FIELDSET",
+          "name": "gr-f9062d41639d4803bb0950589aacc87e",
+          "box": [
+            88.984375,
+            392,
+            860.875,
+            296
+          ],
+          "cw": 859,
+          "sw": 859,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Gán ảnh riêng cho phiên bản",
+          "box": [
+            105.984375,
+            437,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 1",
+          "box": [
+            105.984375,
+            467,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "QA image 2",
+          "box": [
+            105.984375,
+            497,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Ảnh chính riêng\nKhông chọn\nQA image 1",
+          "box": [
+            101.984375,
+            548,
+            834.875,
+            49
+          ],
+          "cw": 833,
+          "sw": 833,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            830.453125,
+            615.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            885.65625,
+            615.5,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Áp dụng cho 2 phiên bản",
+          "box": [
+            88.984375,
+            688,
+            190.609375,
+            40
+          ],
+          "cw": 189,
+          "sw": 189,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chọn phiên bản",
+          "box": [
+            91.984375,
+            906,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Chỉnh sửa phiên bản",
+          "box": [
+            230.984375,
+            895,
+            161.8125,
+            40
+          ],
+          "cw": 160,
+          "sw": 160,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thuộc tính kỹ thuật & ảnh",
+          "box": [
+            87.984375,
+            935,
+            194,
+            40
+          ],
+          "cw": 192,
+          "sw": 192,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chọn phiên bản",
+          "box": [
+            91.984375,
+            1152,
+            13,
+            13
+          ],
+          "cw": 13,
+          "sw": 13,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Chỉnh sửa phiên bản",
+          "box": [
+            230.984375,
+            1141,
+            161.8125,
+            40
+          ],
+          "cw": 160,
+          "sw": 160,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thuộc tính kỹ thuật & ảnh",
+          "box": [
+            87.984375,
+            1181,
+            194,
+            40
+          ],
+          "cw": 192,
+          "sw": 192,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh nội bộ",
+          "box": [
+            72.984375,
+            1372,
+            892.875,
+            50
+          ],
+          "cw": 859,
+          "sw": 859,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh 1",
+          "box": [
+            87.984375,
+            2003,
+            862.875,
+            50
+          ],
+          "cw": 829,
+          "sw": 829,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chú thích",
+          "box": [
+            87.984375,
+            2077,
+            862.875,
+            50
+          ],
+          "cw": 829,
+          "sw": 829,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Ảnh chính",
+          "box": [
+            87.984375,
+            2127,
+            97.8125,
+            40
+          ],
+          "cw": 96,
+          "sw": 96,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            197.796875,
+            2127,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            253,
+            2127,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ ảnh",
+          "box": [
+            308.203125,
+            2127,
+            78.203125,
+            40
+          ],
+          "cw": 76,
+          "sw": 76,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Đường dẫn ảnh 2",
+          "box": [
+            87.984375,
+            2429,
+            862.875,
+            50
+          ],
+          "cw": 829,
+          "sw": 829,
+          "disabled": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "Chú thích",
+          "box": [
+            87.984375,
+            2503,
+            862.875,
+            50
+          ],
+          "cw": 829,
+          "sw": 829,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Đặt ảnh chính",
+          "box": [
+            87.984375,
+            2553,
+            120.609375,
+            40
+          ],
+          "cw": 119,
+          "sw": 119,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↑",
+          "box": [
+            220.59375,
+            2553,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "↓",
+          "box": [
+            275.796875,
+            2553,
+            43.203125,
+            40
+          ],
+          "cw": 41,
+          "sw": 41,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Bỏ ảnh",
+          "box": [
+            331,
+            2553,
+            78.203125,
+            40
+          ],
+          "cw": 76,
+          "sw": 76,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Thêm ảnh",
+          "box": [
+            72.984375,
+            2624,
+            95.609375,
+            40
+          ],
+          "cw": 94,
+          "sw": 94,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thư viện ảnh",
+          "box": [
+            72.984375,
+            2664,
+            139.203125,
+            40
+          ],
+          "cw": 137,
+          "sw": 137,
+          "disabled": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "Định nghĩa thuộc tính\nChọn thuộc tính\nQA R11 Media Size",
+          "box": [
+            72.984375,
+            2864,
+            438.4375,
+            49
+          ],
+          "cw": 436,
+          "sw": 436,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thuộc tính",
+          "box": [
+            72.984375,
+            2929,
+            126.8125,
+            40
+          ],
+          "cw": 125,
+          "sw": 125,
+          "disabled": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Lưu thay đổi",
+          "box": [
+            1039.859375,
+            -1598,
+            128.40625,
+            48
+          ],
+          "cw": 126,
+          "sw": 126,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Xem trước",
+          "box": [
+            1180.265625,
+            -1598,
+            113.8125,
+            48
+          ],
+          "cw": 112,
+          "sw": 112,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sửa Phiên bản sẵn sàng bán",
+          "box": [
+            1054.859375,
+            -1200,
+            118,
+            18
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sửa Phiên bản mặc định",
+          "box": [
+            1054.859375,
+            -1030,
+            118,
+            18
+          ],
+          "cw": 118,
+          "sw": 118,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Kiểm tra lại",
+          "box": [
+            1039.859375,
+            -921,
+            104.40625,
+            40
+          ],
+          "cw": 102,
+          "sw": 102,
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Đăng bán",
+          "box": [
+            1039.859375,
+            -729,
+            93.609375,
+            40
+          ],
+          "cw": 92,
+          "sw": 92,
+          "disabled": true
+        }
+      ],
+      "fieldset": [
+        {
+          "legend": "gr-edc00946f5344f5f8421c158eb921d56",
+          "rect": [
+            88.984375,
+            10,
+            860.875,
+            370
+          ],
+          "cw": 859,
+          "sw": 859,
+          "text": "gr-edc00946f5344f5f8421c158eb921d56\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 2\nQA image 1\n↑\n↓\nQA image 2\n↑\n↓"
+        },
+        {
+          "legend": "gr-f9062d41639d4803bb0950589aacc87e",
+          "rect": [
+            88.984375,
+            392,
+            860.875,
+            296
+          ],
+          "cw": 859,
+          "sw": 859,
+          "text": "gr-f9062d41639d4803bb0950589aacc87e\nGán ảnh riêng cho phiên bản\nQA image 1\nQA image 2\nẢnh chính riêng\nKhông chọn\nQA image 1\nQA image 1\n↑\n↓"
+        }
+      ],
+      "offscreen": [],
+      "main": 1,
+      "roleStatus": [
+        "Đã lưu QA R11 Media Visual.",
+        "Đã tạo các phiên bản; xem kết quả bên dưới.",
+        "Đã lưu ảnh."
+      ],
+      "tabAfterOverride": {
+        "tag": "INPUT",
+        "text": "",
+        "labels": [
+          "QA image 1"
+        ],
+        "outline": "rgb(128, 95, 36) solid 2px",
+        "focusVisible": true
+      }
+    }
+  ],
+  "rowUI": {
+    "row-gallery-0": "heading \"Ảnh phiên bản\" [level=3]\n    - paragraph: Chọn ảnh từ thư viện sản phẩm. Nếu không có ảnh riêng, giao diện dùng ảnh sản phẩm.\n    - checkbox \"QA image 1\" [checked]\n    - text: QA image 1\n    - checkbox \"QA image 2\" [checked]\n    - text: QA image 2 QA image 1\n    - button \"Đặt ảnh chính\"\n    - button \"↑\" [disabled]\n    - button \"↓\"\n    - text: QA image 2\n    - button \"Ảnh chính\"\n    - button \"↑\"\n    - button \"↓\" [disabled]\n    - button \"Lưu thư viện ảnh\"\n  - article:\n    - text: QA Media B\n    - paragraph: \"SKU: gr-f9062d41639d4803bb0950589aacc87e\"\n    - text: Chưa kích hoạt\n    - paragraph: 0 ₫\n    - checkbox \"Chọn phiên bản\"\n    - text: Chọn phiên bản\n    - button \"Chỉnh sửa phiên bản\"\n    - button \"Thuộc tính kỹ thuật & ảnh\"\n  - heading \"Ảnh chính\" [level=2]\n  - text: Đường dẫn ảnh nội bộ\n  - textbox \"Đường dẫn ảnh nội bộ\": /assets/storefront/21a9cbcb40e42432.webp\n  - img \"Ảnh sản phẩm\"\n  - heading \"Thư viện ảnh sản phẩm\" [level=3]\n  - article:\n    - img \"QA image 1\"\n    - text: Đường dẫn ảnh 1\n    - textbox \"Đường dẫn ảnh 1\": /assets/storefront/21a9cbcb40e42432.webp\n    - text: Chú thích\n    - textbox \"Chú thích\": QA image 1\n    - button \"Ảnh chính\"\n    - button \"↑\" [disabled]\n    - button \"↓\"\n    - button \"Bỏ ảnh\"\n  - article:\n    - img \"QA image 2\"\n    - text: Đường",
+    "row-gallery-1": "heading \"Ảnh phiên bản\" [level=3]\n    - paragraph: Chọn ảnh từ thư viện sản phẩm. Nếu không có ảnh riêng, giao diện dùng ảnh sản phẩm.\n    - checkbox \"QA image 1\" [checked]\n    - text: QA image 1\n    - checkbox \"QA image 2\"\n    - text: QA image 2 QA image 1\n    - button \"Ảnh chính\"\n    - button \"↑\" [disabled]\n    - button \"↓\" [disabled]\n    - button \"Lưu thư viện ảnh\"\n  - heading \"Ảnh chính\" [level=2]\n  - text: Đường dẫn ảnh nội bộ\n  - textbox \"Đường dẫn ảnh nội bộ\": /assets/storefront/21a9cbcb40e42432.webp\n  - img \"Ảnh sản phẩm\"\n  - heading \"Thư viện ảnh sản phẩm\" [level=3]\n  - article:\n    - img \"QA image 1\"\n    - text: Đường dẫn ảnh 1\n    - textbox \"Đường dẫn ảnh 1\": /assets/storefront/21a9cbcb40e42432.webp\n    - text: Chú thích\n    - textbox \"Chú thích\": QA image 1\n    - button \"Ảnh chính\"\n    - button \"↑\" [disabled]\n    - button \"↓\"\n    - button \"Bỏ ảnh\"\n  - article:\n    - img \"QA image 2\"\n    - text: Đường dẫn ảnh 2\n    - textbox \"Đường dẫn ảnh 2\": /assets/storefront/d17bb3947f042c85.webp\n    - text: Chú thích\n    - textbox \"Chú thích\": QA image 2\n    - button \"Đặt ảnh chính\"\n    - button \"↑\"\n    - button \"↓\" [disabled]\n    - button \"Bỏ ảnh\"\n  - button \"Thêm ảnh\"\n  - button \"Lưu thư viện ảnh\"\n  - heading \"Thuộc tính cố định\" [level=2]\n  - paragraph: Chưa thiết lập thuộc tín"
+  }
+}
