@@ -1,0 +1,66 @@
+CASE [390, 'ACC-PUB-001 wrong credential stays signed out', 'PASS', '']
+CASE [390, 'G32 valid login own account', 'PASS', '']
+CASE [390, 'ACC-SEC-002 no credential rendered', 'PASS', '']
+CASE [390, 'ACC-PUB-002 sign out current session invalid', 'PASS', '']
+CASE [390, 'ACC-SEC-001 changed credential fresh works', 'PASS', '']
+CASE [390, 'ACC-ADM-CUS-005 authorized disable persisted', 'PASS', '']
+G32_ME_AFTER_DISABLE 401
+G32_ME_AFTER_FULL_RELOAD 401
+CASE [390, 'G32 live customer session loses access', 'PASS', '']
+CASE [390, 'G32 disabled valid credentials denied', 'PASS', '']
+CASE [390, 'G32 active after authorized restore', 'PASS', '']
+CASE [390, 'G32 reactivated identity intended access restored', 'PASS', '']
+G32-session-disabled http://127.0.0.1:5193/#/account Đến nội dung chính
+GRIP
+Đăng nhập
+Email
+Mật khẩu
+Hiện
+Đăng nhập
+CONTROLS [['BUTTON', 'button', '', None], ['INPUT', 'email', '', 'Email'], ['INPUT', 'password', '', 'Mật khẩu'], ['BUTTON', 'button', 'Hiện', None], ['BUTTON', 'submit', 'Đăng nhập', None]]
+G32-valid-disabled http://127.0.0.1:5193/#/account Đến nội dung chính
+GRIP
+Đăng nhập
+Email
+Mật khẩu
+Hiện
+
+Email hoặc mật khẩu chưa đúng.
+
+Đăng nhập
+CONTROLS [['BUTTON', 'button', '', None], ['INPUT', 'email', '', 'Email'], ['INPUT', 'password', '', 'Mật khẩu'], ['BUTTON', 'button', 'Hiện', None], ['BUTTON', 'submit', 'Đăng nhập', None]]
+G32-reactivated http://127.0.0.1:5193/#/admin/customers/2e27cc77-30b0-4691-bcb8-43c9c8c99c04 Đến nội dung chính
+GRIP
+Sản phẩm
+Khuyến mãi
+Business Solutions
+QA admin
+Quản trị
+Phiên quản trị
+Đăng xuất
+Sản phẩm
+Danh mục & thuộc tính
+Khuyến mãi
+Đơn hàng
+Checkout
+Hậu mãi
+Business Solutions
+Khách hàng
+Doanh nghiệp
+Đánh giá
+Nội dung
+Quyền truy cập
+← Khách hàng
+QA Customer
+Thông tin tài khoản
+
+qa-customer@example.test · Hoạt động
+
+Chưa có số điện thoại.
+
+Chỉnh sửa
+Vô hiệu hóa
+Địa chỉ giao hàng đã lưu
+
+Chưa có địa chỉ.
+CONTROLS [['BUTTON', 'submit', 'Đăng xuất', None], ['BUTTON', 'button', 'Chỉnh sửa', None], ['BUTTON', 'button', 'Vô hiệu hóa', None]]
