@@ -1,0 +1,359 @@
+{
+  "release": "93c9d53cd81ba9113e43922ea4b4cefa4a54a074",
+  "cases": [
+    {
+      "case": "G33 separate admin/customer surface",
+      "status": "PASS",
+      "expected": "actual distinct account directories, no shared rows",
+      "actual": "[[{'id': 'ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6', 'email': 'qa-admin@example.test', 'display_name': 'QA admin', 'role': 'admin', 'active': True, 'revision': 1}, {'id': '70c0febe-b0d3-4b95-b561-7fac048061c7', 'email': 'qa-support@example.test', 'display_name': 'QA support', 'role': 'support', 'active': True, 'revision': 1}], [{'display_name': 'QA Customer', 'email': 'qa-customer@example.test', 'id': '7b934459-e6b8-4205-bc12-edeeb067d44a', 'phone': '', 'status': 'active'}, {'display_name': 'QA Other Customer', 'email': 'qa-other@example.test', 'id': 'ded2c2d1-a9cd-475b-b9a6-b5d2b4e10efc', 'phone': '', 'status': 'active'}]]"
+    },
+    {
+      "case": "G33 actual separate staff provisioning",
+      "status": "PASS",
+      "expected": "new synthetic staff support record",
+      "actual": "{'id': '04fe9d59-382a-4a45-abfd-9558f6135b51', 'email': 'qa-g33-secondary@example.invalid', 'display_name': 'QA G33 Secondary', 'role': 'support', 'active': True, 'revision': 1}"
+    },
+    {
+      "case": "G33 real new staff session",
+      "status": "PASS",
+      "expected": "new provisioned support can sign in with own credentials",
+      "actual": "200"
+    },
+    {
+      "case": "G33 ordinary supported role promotion",
+      "status": "PASS",
+      "expected": "secondary role now privileged",
+      "actual": "{'id': '04fe9d59-382a-4a45-abfd-9558f6135b51', 'email': 'qa-g33-secondary@example.invalid', 'display_name': 'QA G33 Secondary', 'role': 'admin', 'active': True, 'revision': 2}"
+    },
+    {
+      "case": "G33 non-final staff revoke",
+      "status": "PASS",
+      "expected": "ordinary non-final staff state revoked",
+      "actual": "{'id': '04fe9d59-382a-4a45-abfd-9558f6135b51', 'email': 'qa-g33-secondary@example.invalid', 'display_name': 'QA G33 Secondary', 'role': 'support', 'active': False, 'revision': 4}"
+    },
+    {
+      "case": "G33 final privileged demotion denied",
+      "status": "PASS",
+      "expected": "ordinary final-admin role removal refusal, last privileged principal preserved",
+      "actual": "[{'method': 'PATCH', 'path': '/admin/staff-principals/ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6', 'status': 409, 'payload': {'revision': 1, 'display_name': 'QA admin', 'role': 'support', 'active': True}, 'response': {'error': 'LAST_ACTIVE_ADMIN'}}, 'Đến nội dung chính\\nGRIP\\nSản phẩm\\nKhuyến mãi\\nBusiness Solutions\\nQA admin\\nQuản trị\\nPhiên quản trị\\nĐăng xuất\\nSản phẩm\\nDanh mục & thuộc tính\\nKhuyến mãi\\nĐơn hàng\\nCheckout\\nHậu mãi\\nBusiness Solutions\\nKhách hàng\\nDoanh nghiệp\\nĐánh giá\\nNội dung\\nQuyền truy cập\\n← Quyền truy cập\\nQA admin\\n\\nTài khoản vận hành riêng với khách hàng. Quyền và trạng thái do máy chủ kiểm tra.\\n\\nKhông thể thay đổi quyền của quản trị viên cuối cùng (LAST_ACTIVE_ADMIN). Tải lại\\n\\nĐã lưu quyền truy cập.\\n\\nTên hiển thị\\nEmail\\nVai trò\\nQuản trị\\nHỗ trợ\\nQuyền truy cập\\nHoạt động\\nĐã thu hồi\\n\\nHỗ trợ chỉ xem hồ sơ khách hàng. Đổi vai trò hoặc thu hồi quyền có thể kết thúc phiên đang đăng nhập. Không thể thu hồi quyền quản trị cuối cùng.\\n\\nLưu thay đổi\\nLịch sử quyền truy cập\\n\\nCấp quyền · 15:07:36 27/12/2026\\nops', [{'id': '04fe9d59-382a-4a45-abfd-9558f6135b51', 'email': 'qa-g33-secondary@example.invalid', 'display_name': 'QA G33 Secondary', 'role': 'support', 'active': False, 'revision': 4}, {'id': 'ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6', 'email': 'qa-admin@example.test', 'display_name': 'QA admin', 'role': 'admin', 'active': True, 'revision': 1}, {'id': '70c0febe-b0d3-4b95-b561-7fac048061c7', 'email': 'qa-support@example.test', 'display_name': 'QA support', 'role': 'support', 'active': True, 'revision': 1}]]"
+    },
+    {
+      "case": "G33 final privileged revoke denied",
+      "status": "PASS",
+      "expected": "last-admin revoke refused and preserved",
+      "actual": "[{'method': 'PATCH', 'path': '/admin/staff-principals/ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6', 'status': 409, 'payload': {'revision': 1, 'display_name': 'QA admin', 'role': 'admin', 'active': False}, 'response': {'error': 'LAST_ACTIVE_ADMIN'}}, 'Đến nội dung chính\\nGRIP\\nSản phẩm\\nKhuyến mãi\\nBusiness Solutions\\nQA admin\\nQuản trị\\nPhiên quản trị\\nĐăng xuất\\nSản phẩm\\nDanh mục & thuộc tính\\nKhuyến mãi\\nĐơn hàng\\nCheckout\\nHậu mãi\\nBusiness Solutions\\nKhách hàng\\nDoanh nghiệp\\nĐánh giá\\nNội dung\\nQuyền truy cập\\n← Quyền truy cập\\nQA admin\\n\\nTài khoản vận hành riêng với khách hàng. Quyền và trạng thái do máy chủ kiểm tra.\\n\\nKhông thể thay đổi quyền của quản trị viên cuối cùng (LAST_ACTIVE_ADMIN). Tải lại\\n\\nTên hiển thị\\nEmail\\nVai trò\\nQuản trị\\nHỗ trợ\\nQuyền truy cập\\nHoạt động\\nĐã thu hồi\\n\\nHỗ trợ chỉ xem hồ sơ khách hàng. Đổi vai trò hoặc thu hồi quyền có thể kết thúc phiên đang đăng nhập. Không thể thu hồi quyền quản trị cuối cùng.\\n\\nLưu thay đổi\\nLịch sử quyền truy cập\\n\\nCấp quyền · 15:07:36 27/12/2026\\nops', [{'id': '04fe9d59-382a-4a45-abfd-9558f6135b51', 'email': 'qa-g33-secondary@example.invalid', 'display_name': 'QA G33 Secondary', 'role': 'support', 'active': False, 'revision': 4}, {'id': 'ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6', 'email': 'qa-admin@example.test', 'display_name': 'QA admin', 'role': 'admin', 'active': True, 'revision': 1}, {'id': '70c0febe-b0d3-4b95-b561-7fac048061c7', 'email': 'qa-support@example.test', 'display_name': 'QA support', 'role': 'support', 'active': True, 'revision': 1}]]"
+    }
+  ],
+  "evidence": [
+    {
+      "method": "GET",
+      "path": "/admin/staff-principals",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6",
+          "email": "qa-admin@example.test",
+          "display_name": "QA admin",
+          "role": "admin",
+          "active": true,
+          "revision": 1
+        },
+        {
+          "id": "70c0febe-b0d3-4b95-b561-7fac048061c7",
+          "email": "qa-support@example.test",
+          "display_name": "QA support",
+          "role": "support",
+          "active": true,
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin/accounts",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "display_name": "QA Customer",
+          "email": "qa-customer@example.test",
+          "id": "7b934459-e6b8-4205-bc12-edeeb067d44a",
+          "phone": "",
+          "status": "active"
+        },
+        {
+          "display_name": "QA Other Customer",
+          "email": "qa-other@example.test",
+          "id": "ded2c2d1-a9cd-475b-b9a6-b5d2b4e10efc",
+          "phone": "",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/admin/staff-principals",
+      "status": 201,
+      "payload": {
+        "email": "qa-g33-secondary@example.invalid",
+        "display_name": "QA G33 Secondary",
+        "role": "support",
+        "password": "[redacted]"
+      },
+      "response": {
+        "id": "04fe9d59-382a-4a45-abfd-9558f6135b51",
+        "email": "qa-g33-secondary@example.invalid",
+        "display_name": "QA G33 Secondary",
+        "role": "support",
+        "active": true,
+        "revision": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/staff-principals",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "04fe9d59-382a-4a45-abfd-9558f6135b51",
+          "email": "qa-g33-secondary@example.invalid",
+          "display_name": "QA G33 Secondary",
+          "role": "support",
+          "active": true,
+          "revision": 1
+        },
+        {
+          "id": "ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6",
+          "email": "qa-admin@example.test",
+          "display_name": "QA admin",
+          "role": "admin",
+          "active": true,
+          "revision": 1
+        },
+        {
+          "id": "70c0febe-b0d3-4b95-b561-7fac048061c7",
+          "email": "qa-support@example.test",
+          "display_name": "QA support",
+          "role": "support",
+          "active": true,
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/staff-principals/04fe9d59-382a-4a45-abfd-9558f6135b51",
+      "status": 200,
+      "payload": {
+        "revision": 1,
+        "display_name": "QA G33 Secondary",
+        "role": "admin",
+        "active": true
+      },
+      "response": {
+        "id": "04fe9d59-382a-4a45-abfd-9558f6135b51",
+        "email": "qa-g33-secondary@example.invalid",
+        "display_name": "QA G33 Secondary",
+        "role": "admin",
+        "active": true,
+        "revision": 2
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/staff-principals",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "04fe9d59-382a-4a45-abfd-9558f6135b51",
+          "email": "qa-g33-secondary@example.invalid",
+          "display_name": "QA G33 Secondary",
+          "role": "admin",
+          "active": true,
+          "revision": 2
+        },
+        {
+          "id": "ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6",
+          "email": "qa-admin@example.test",
+          "display_name": "QA admin",
+          "role": "admin",
+          "active": true,
+          "revision": 1
+        },
+        {
+          "id": "70c0febe-b0d3-4b95-b561-7fac048061c7",
+          "email": "qa-support@example.test",
+          "display_name": "QA support",
+          "role": "support",
+          "active": true,
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/staff-principals/04fe9d59-382a-4a45-abfd-9558f6135b51",
+      "status": 200,
+      "payload": {
+        "revision": 2,
+        "display_name": "QA G33 Secondary",
+        "role": "support",
+        "active": true
+      },
+      "response": {
+        "id": "04fe9d59-382a-4a45-abfd-9558f6135b51",
+        "email": "qa-g33-secondary@example.invalid",
+        "display_name": "QA G33 Secondary",
+        "role": "support",
+        "active": true,
+        "revision": 3
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/staff-principals/04fe9d59-382a-4a45-abfd-9558f6135b51",
+      "status": 200,
+      "payload": {
+        "revision": 3,
+        "display_name": "QA G33 Secondary",
+        "role": "support",
+        "active": false
+      },
+      "response": {
+        "id": "04fe9d59-382a-4a45-abfd-9558f6135b51",
+        "email": "qa-g33-secondary@example.invalid",
+        "display_name": "QA G33 Secondary",
+        "role": "support",
+        "active": false,
+        "revision": 4
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/staff-principals",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "04fe9d59-382a-4a45-abfd-9558f6135b51",
+          "email": "qa-g33-secondary@example.invalid",
+          "display_name": "QA G33 Secondary",
+          "role": "support",
+          "active": false,
+          "revision": 4
+        },
+        {
+          "id": "ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6",
+          "email": "qa-admin@example.test",
+          "display_name": "QA admin",
+          "role": "admin",
+          "active": true,
+          "revision": 1
+        },
+        {
+          "id": "70c0febe-b0d3-4b95-b561-7fac048061c7",
+          "email": "qa-support@example.test",
+          "display_name": "QA support",
+          "role": "support",
+          "active": true,
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/staff-principals/ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6",
+      "status": 409,
+      "payload": {
+        "revision": 1,
+        "display_name": "QA admin",
+        "role": "support",
+        "active": true
+      },
+      "response": {
+        "error": "LAST_ACTIVE_ADMIN"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/staff-principals",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "04fe9d59-382a-4a45-abfd-9558f6135b51",
+          "email": "qa-g33-secondary@example.invalid",
+          "display_name": "QA G33 Secondary",
+          "role": "support",
+          "active": false,
+          "revision": 4
+        },
+        {
+          "id": "ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6",
+          "email": "qa-admin@example.test",
+          "display_name": "QA admin",
+          "role": "admin",
+          "active": true,
+          "revision": 1
+        },
+        {
+          "id": "70c0febe-b0d3-4b95-b561-7fac048061c7",
+          "email": "qa-support@example.test",
+          "display_name": "QA support",
+          "role": "support",
+          "active": true,
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/staff-principals/ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6",
+      "status": 409,
+      "payload": {
+        "revision": 1,
+        "display_name": "QA admin",
+        "role": "admin",
+        "active": false
+      },
+      "response": {
+        "error": "LAST_ACTIVE_ADMIN"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/admin/staff-principals",
+      "status": 200,
+      "payload": null,
+      "response": [
+        {
+          "id": "04fe9d59-382a-4a45-abfd-9558f6135b51",
+          "email": "qa-g33-secondary@example.invalid",
+          "display_name": "QA G33 Secondary",
+          "role": "support",
+          "active": false,
+          "revision": 4
+        },
+        {
+          "id": "ab22a16f-1680-47b3-9cd5-7b3a04fcf0a6",
+          "email": "qa-admin@example.test",
+          "display_name": "QA admin",
+          "role": "admin",
+          "active": true,
+          "revision": 1
+        },
+        {
+          "id": "70c0febe-b0d3-4b95-b561-7fac048061c7",
+          "email": "qa-support@example.test",
+          "display_name": "QA support",
+          "role": "support",
+          "active": true,
+          "revision": 1
+        }
+      ]
+    }
+  ]
+}
