@@ -1,6 +1,6 @@
 import { products, type CatalogProduct, type CatalogVariant, type Filters, type Offer,type TypedDim, type Info, type GalleryImage } from './catalog';
 import { isLive, apiBase } from '../../lib/api-config';
-interface Model {id:string;slug:string;default_variant_id:string;name:string;category:string;description:string;price_vnd:number;image?:string|null;variant_count:number;merchandising?:CatalogProduct["merchandising"]}
+interface Model {id:string;slug:string;default_variant_id:string;name:string;category:string;description:string;warranty_summary?:string|null;price_vnd:number;image?:string|null;variant_count:number;merchandising?:CatalogProduct["merchandising"]}
 type DetailDto={fixed_values?:CatalogProduct["fixedValues"];typed_dimensions?:TypedDim[]|null;model:Model;variants:CatalogVariant[];gallery:GalleryImage[];information:Info[];related:{slug:string;name:string;reason:string}[]};
 export interface CatalogPage {items:CatalogProduct[];total:number;page:number;hasMore:boolean}
 export const categoryCode = (c:string) => c==='Ghế băng'?'bench':c==='Ghế sofa'?'sofa':c;
@@ -11,7 +11,7 @@ const positiveMoney=(n:unknown): n is number=>Number.isSafeInteger(n)&&Number(n)
 function fromModel(m:Model):CatalogProduct{
   if(!m||!m.id||!m.slug||!m.default_variant_id||!positiveMoney(m.price_vnd)||typeof m.name!=='string')throw Error('Dữ liệu sản phẩm không hợp lệ.');
   
-  return {id:m.id,slug:m.slug,defaultVariantId:m.default_variant_id,name:m.name,category:categoryCode(m.category),merchandising:m.merchandising,categoryLabel:m.category,variantCount:m.variant_count,description:m.description||'',
+  return {id:m.id,slug:m.slug,defaultVariantId:m.default_variant_id,name:m.name,category:categoryCode(m.category),merchandising:m.merchandising,categoryLabel:m.category,variantCount:m.variant_count,description:m.description||'',warrantySummary:m.warranty_summary??null,
    price:m.price_vnd,image:relativeAsset(m.image),options:m.variant_count>1?m.variant_count+' lựa chọn':'',materials:[],finishes:[]};
 }
 async function request<T>(path:string,signal:AbortSignal,post?:unknown):Promise<T>{
