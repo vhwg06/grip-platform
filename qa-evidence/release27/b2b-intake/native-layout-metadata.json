@@ -1,0 +1,895 @@
+{
+  "actual-membership-context": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nTài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nDoanh nghiệp của tôi\n\nChưa có hồ sơ doanh nghiệp.\n\nTạo hồ sơ doanh nghiệp",
+  "actual-membership-buttons": [
+    "Đăng xuất",
+    "Tạo hồ sơ doanh nghiệp"
+  ],
+  "purpose-visible-1440-planning": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nQuay lại yêu cầu\nBắt đầu yêu cầu\n\nChọn cách GRIP hỗ trợ bạn.\n\nBắt đầu với nhu cầu của bạn\n\nBạn vẫn có thể bổ sung nhu cầu cụ thể ở bước tiếp theo.\n\nLên phương án\n\nTư vấn sản phẩm và không gian phù hợp.\n\nChọn cách này\nHỗ trợ đặt hàng\n\nBạn đã biết tương đối mình cần mua gì.\n\nChọn cách này\nMột quy trình chung\n\nHai nhu cầu cùng đi vào Business Solutions, nơi GRIP giữ yêu cầu, phương án và báo giá.\n\nYêu cầu tư vấn không phải đơn đặt hàng.",
+  "1440-planning": {
+    "node": "1105:475",
+    "panel": {
+      "x": 64,
+      "y": 236,
+      "w": 832,
+      "h": 700
+    },
+    "layout": {
+      "viewport": [
+        1440,
+        1080
+      ],
+      "scroll": [
+        1440,
+        1080
+      ],
+      "subtitle": {
+        "x": 64,
+        "y": 181,
+        "w": 1312,
+        "h": 24,
+        "text": "Cho GRIP biết nhu cầu để bắt đầu tư vấn.",
+        "lineHeight": "24px",
+        "lines": [
+          {
+            "x": 64,
+            "y": 182,
+            "w": 301,
+            "h": 21
+          }
+        ]
+      }
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "label": "Nhu cầu chính",
+        "required": true,
+        "disabled": false,
+        "x": 105,
+        "y": 370,
+        "w": 750,
+        "h": 28,
+        "scrollWidth": 750,
+        "clientWidth": 750
+      },
+      {
+        "tag": "INPUT",
+        "label": "Không gian / mục đích sử dụng",
+        "required": false,
+        "disabled": false,
+        "x": 105,
+        "y": 458,
+        "w": 351,
+        "h": 28,
+        "scrollWidth": 351,
+        "clientWidth": 351
+      },
+      {
+        "tag": "INPUT",
+        "label": "Số lượng / quy mô",
+        "required": false,
+        "disabled": false,
+        "x": 504,
+        "y": 458,
+        "w": 351,
+        "h": 28,
+        "scrollWidth": 351,
+        "clientWidth": 351
+      },
+      {
+        "tag": "INPUT",
+        "label": "Ngân sách dự kiến",
+        "required": false,
+        "disabled": false,
+        "x": 105,
+        "y": 546,
+        "w": 351,
+        "h": 28,
+        "scrollWidth": 351,
+        "clientWidth": 351
+      },
+      {
+        "tag": "TEXTAREA",
+        "label": "Yêu cầu chi tiết",
+        "required": true,
+        "disabled": false,
+        "x": 504,
+        "y": 546,
+        "w": 351,
+        "h": 65,
+        "scrollWidth": 351,
+        "clientWidth": 351
+      },
+      {
+        "tag": "INPUT",
+        "label": "Liên hệ ưu tiên",
+        "required": false,
+        "disabled": false,
+        "x": 105,
+        "y": 671,
+        "w": 750,
+        "h": 28,
+        "scrollWidth": 750,
+        "clientWidth": 750
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Gửi yêu cầu",
+        "required": false,
+        "disabled": false,
+        "x": 89,
+        "y": 754,
+        "w": 196,
+        "h": 44,
+        "scrollWidth": 194,
+        "clientWidth": 194
+      }
+    ]
+  },
+  "1440-planning-full": {
+    "sha256": "0af0d20ae4b5eb9884fff895c3bac39c487404e4f6e5013052ab2fa97901fb0b",
+    "viewport": {
+      "width": 1440,
+      "height": 1080
+    },
+    "scrollWidth": 1440
+  },
+  "1440-planning-native": {
+    "sha256": "0af0d20ae4b5eb9884fff895c3bac39c487404e4f6e5013052ab2fa97901fb0b",
+    "viewport": [
+      1440,
+      1080
+    ]
+  },
+  "purpose-visible-1440-order": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nQuay lại yêu cầu\nBắt đầu yêu cầu\n\nChọn cách GRIP hỗ trợ bạn.\n\nBắt đầu với nhu cầu của bạn\n\nBạn vẫn có thể bổ sung nhu cầu cụ thể ở bước tiếp theo.\n\nLên phương án\n\nTư vấn sản phẩm và không gian phù hợp.\n\nChọn cách này\nHỗ trợ đặt hàng\n\nBạn đã biết tương đối mình cần mua gì.\n\nChọn cách này\nMột quy trình chung\n\nHai nhu cầu cùng đi vào Business Solutions, nơi GRIP giữ yêu cầu, phương án và báo giá.\n\nYêu cầu tư vấn không phải đơn đặt hàng.",
+  "1440-order": {
+    "node": "1105:542",
+    "panel": {
+      "x": 64,
+      "y": 236,
+      "w": 832,
+      "h": 700
+    },
+    "layout": {
+      "viewport": [
+        1440,
+        1080
+      ],
+      "scroll": [
+        1440,
+        1080
+      ],
+      "subtitle": {
+        "x": 64,
+        "y": 181,
+        "w": 1312,
+        "h": 24,
+        "text": "Cho GRIP biết bạn đang muốn hoàn thiện đơn hàng nào.",
+        "lineHeight": "24px",
+        "lines": [
+          {
+            "x": 64,
+            "y": 182,
+            "w": 409,
+            "h": 21
+          }
+        ]
+      }
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "label": "Nhu cầu chính",
+        "required": true,
+        "disabled": false,
+        "x": 105,
+        "y": 370,
+        "w": 750,
+        "h": 28,
+        "scrollWidth": 750,
+        "clientWidth": 750
+      },
+      {
+        "tag": "INPUT",
+        "label": "Sản phẩm quan tâm",
+        "required": false,
+        "disabled": false,
+        "x": 105,
+        "y": 458,
+        "w": 351,
+        "h": 28,
+        "scrollWidth": 351,
+        "clientWidth": 351
+      },
+      {
+        "tag": "INPUT",
+        "label": "Số lượng / quy mô",
+        "required": false,
+        "disabled": false,
+        "x": 504,
+        "y": 458,
+        "w": 351,
+        "h": 28,
+        "scrollWidth": 351,
+        "clientWidth": 351
+      },
+      {
+        "tag": "INPUT",
+        "label": "Ngân sách dự kiến",
+        "required": false,
+        "disabled": false,
+        "x": 105,
+        "y": 546,
+        "w": 351,
+        "h": 28,
+        "scrollWidth": 351,
+        "clientWidth": 351
+      },
+      {
+        "tag": "TEXTAREA",
+        "label": "Yêu cầu chi tiết",
+        "required": true,
+        "disabled": false,
+        "x": 504,
+        "y": 546,
+        "w": 351,
+        "h": 65,
+        "scrollWidth": 351,
+        "clientWidth": 351
+      },
+      {
+        "tag": "INPUT",
+        "label": "Liên hệ ưu tiên",
+        "required": false,
+        "disabled": false,
+        "x": 105,
+        "y": 671,
+        "w": 750,
+        "h": 28,
+        "scrollWidth": 750,
+        "clientWidth": 750
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Gửi yêu cầu",
+        "required": false,
+        "disabled": false,
+        "x": 89,
+        "y": 754,
+        "w": 196,
+        "h": 44,
+        "scrollWidth": 194,
+        "clientWidth": 194
+      }
+    ]
+  },
+  "1440-order-full": {
+    "sha256": "52566e040e98ec5a66e9208a08117e14c207c5df25aadb3e1c5292d6c95aa6a1",
+    "viewport": {
+      "width": 1440,
+      "height": 1080
+    },
+    "scrollWidth": 1440
+  },
+  "1440-order-native": {
+    "sha256": "52566e040e98ec5a66e9208a08117e14c207c5df25aadb3e1c5292d6c95aa6a1",
+    "viewport": [
+      1440,
+      1080
+    ]
+  },
+  "purpose-visible-390-planning": "Đến nội dung chính\nGRIP\nQuay lại yêu cầu\nBắt đầu yêu cầu\n\nChọn cách GRIP hỗ trợ bạn.\n\nBắt đầu với nhu cầu của bạn\n\nBạn vẫn có thể bổ sung nhu cầu cụ thể ở bước tiếp theo.\n\nLên phương án\n\nTư vấn sản phẩm và không gian phù hợp.\n\nChọn\nHỗ trợ đặt hàng\n\nBạn đã biết tương đối mình cần mua gì.\n\nChọn\nMột quy trình chung\n\nMô tả nhu cầu để GRIP chuẩn bị phương án phù hợp.\n\nYêu cầu tư vấn không phải đơn đặt hàng.",
+  "390-planning": {
+    "node": "1105:510",
+    "panel": {
+      "x": 24,
+      "y": 236,
+      "w": 342,
+      "h": 680
+    },
+    "layout": {
+      "viewport": [
+        390,
+        1300
+      ],
+      "scroll": [
+        390,
+        1300
+      ],
+      "subtitle": {
+        "x": 24,
+        "y": 172,
+        "w": 342,
+        "h": 20,
+        "text": "Cho GRIP biết nhu cầu để bắt đầu tư vấn.",
+        "lineHeight": "20px",
+        "lines": [
+          {
+            "x": 24,
+            "y": 172,
+            "w": 288,
+            "h": 19
+          }
+        ]
+      }
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Mở menu",
+        "required": false,
+        "disabled": false,
+        "x": 314,
+        "y": 11.5,
+        "w": 40,
+        "h": 40,
+        "scrollWidth": 40,
+        "clientWidth": 40
+      },
+      {
+        "tag": "INPUT",
+        "label": "Nhu cầu chính",
+        "required": true,
+        "disabled": false,
+        "x": 59,
+        "y": 363,
+        "w": 272,
+        "h": 28,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "INPUT",
+        "label": "Không gian / mục đích sử dụng",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 445,
+        "w": 272,
+        "h": 28,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "INPUT",
+        "label": "Số lượng / quy mô",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 527,
+        "w": 272,
+        "h": 28,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "INPUT",
+        "label": "Ngân sách dự kiến",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 609,
+        "w": 272,
+        "h": 28,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "TEXTAREA",
+        "label": "Yêu cầu chi tiết",
+        "required": true,
+        "disabled": false,
+        "x": 59,
+        "y": 689,
+        "w": 272,
+        "h": 58,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "INPUT",
+        "label": "Liên hệ ưu tiên",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 799,
+        "w": 272,
+        "h": 28,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Gửi yêu cầu",
+        "required": false,
+        "disabled": false,
+        "x": 44,
+        "y": 852,
+        "w": 302,
+        "h": 44,
+        "scrollWidth": 300,
+        "clientWidth": 300
+      }
+    ]
+  },
+  "390-planning-full": {
+    "sha256": "9c1c0a76d92e2699bb7012129544c9995f455f5b8b4f6f12acd9125bca59db09",
+    "viewport": {
+      "width": 390,
+      "height": 1300
+    },
+    "scrollWidth": 390
+  },
+  "390-planning-native": {
+    "sha256": "9c1c0a76d92e2699bb7012129544c9995f455f5b8b4f6f12acd9125bca59db09",
+    "viewport": [
+      390,
+      1300
+    ]
+  },
+  "purpose-visible-390-order": "Đến nội dung chính\nGRIP\nQuay lại yêu cầu\nBắt đầu yêu cầu\n\nChọn cách GRIP hỗ trợ bạn.\n\nBắt đầu với nhu cầu của bạn\n\nBạn vẫn có thể bổ sung nhu cầu cụ thể ở bước tiếp theo.\n\nLên phương án\n\nTư vấn sản phẩm và không gian phù hợp.\n\nChọn\nHỗ trợ đặt hàng\n\nBạn đã biết tương đối mình cần mua gì.\n\nChọn\nMột quy trình chung\n\nMô tả nhu cầu để GRIP chuẩn bị phương án phù hợp.\n\nYêu cầu tư vấn không phải đơn đặt hàng.",
+  "390-order": {
+    "node": "1105:577",
+    "panel": {
+      "x": 24,
+      "y": 236,
+      "w": 342,
+      "h": 680
+    },
+    "layout": {
+      "viewport": [
+        390,
+        1300
+      ],
+      "scroll": [
+        390,
+        1300
+      ],
+      "subtitle": {
+        "x": 24,
+        "y": 172,
+        "w": 342,
+        "h": 40,
+        "text": "Cho GRIP biết bạn đang muốn hoàn thiện đơn hàng nào.",
+        "lineHeight": "20px",
+        "lines": [
+          {
+            "x": 24,
+            "y": 172,
+            "w": 322,
+            "h": 19
+          },
+          {
+            "x": 24,
+            "y": 192,
+            "w": 68,
+            "h": 19
+          }
+        ]
+      }
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Mở menu",
+        "required": false,
+        "disabled": false,
+        "x": 314,
+        "y": 11.5,
+        "w": 40,
+        "h": 40,
+        "scrollWidth": 40,
+        "clientWidth": 40
+      },
+      {
+        "tag": "INPUT",
+        "label": "Nhu cầu chính",
+        "required": true,
+        "disabled": false,
+        "x": 59,
+        "y": 363,
+        "w": 272,
+        "h": 28,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "INPUT",
+        "label": "Sản phẩm quan tâm",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 445,
+        "w": 272,
+        "h": 28,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "INPUT",
+        "label": "Số lượng / quy mô",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 527,
+        "w": 272,
+        "h": 28,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "INPUT",
+        "label": "Ngân sách dự kiến",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 609,
+        "w": 272,
+        "h": 28,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "TEXTAREA",
+        "label": "Yêu cầu chi tiết",
+        "required": true,
+        "disabled": false,
+        "x": 59,
+        "y": 689,
+        "w": 272,
+        "h": 58,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "INPUT",
+        "label": "Liên hệ ưu tiên",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 799,
+        "w": 272,
+        "h": 28,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Gửi yêu cầu",
+        "required": false,
+        "disabled": false,
+        "x": 44,
+        "y": 852,
+        "w": 302,
+        "h": 44,
+        "scrollWidth": 300,
+        "clientWidth": 300
+      }
+    ]
+  },
+  "390-order-full": {
+    "sha256": "c0f3ba51c257ca4fd8c284c7b047bf41e084e5e9f77a78abe70b8dd4257a8629",
+    "viewport": {
+      "width": 390,
+      "height": 1300
+    },
+    "scrollWidth": 390
+  },
+  "390-order-native": {
+    "sha256": "c0f3ba51c257ca4fd8c284c7b047bf41e084e5e9f77a78abe70b8dd4257a8629",
+    "viewport": [
+      390,
+      1300
+    ]
+  },
+  "purpose-visible-320-planning": "Đến nội dung chính\nGRIP\nQuay lại yêu cầu\nBắt đầu yêu cầu\n\nChọn cách GRIP hỗ trợ bạn.\n\nBắt đầu với nhu cầu của bạn\n\nBạn vẫn có thể bổ sung nhu cầu cụ thể ở bước tiếp theo.\n\nLên phương án\n\nTư vấn sản phẩm và không gian phù hợp.\n\nChọn\nHỗ trợ đặt hàng\n\nBạn đã biết tương đối mình cần mua gì.\n\nChọn\nMột quy trình chung\n\nMô tả nhu cầu để GRIP chuẩn bị phương án phù hợp.\n\nYêu cầu tư vấn không phải đơn đặt hàng.",
+  "320-planning": {
+    "node": "no-source-planning",
+    "panel": {
+      "x": 24,
+      "y": 236,
+      "w": 272,
+      "h": 700
+    },
+    "layout": {
+      "viewport": [
+        320,
+        900
+      ],
+      "scroll": [
+        320,
+        1268
+      ],
+      "subtitle": {
+        "x": 24,
+        "y": 172,
+        "w": 272,
+        "h": 40,
+        "text": "Cho GRIP biết nhu cầu để bắt đầu tư vấn.",
+        "lineHeight": "20px",
+        "lines": [
+          {
+            "x": 24,
+            "y": 172,
+            "w": 256,
+            "h": 19
+          },
+          {
+            "x": 24,
+            "y": 192,
+            "w": 28,
+            "h": 19
+          }
+        ]
+      }
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Mở menu",
+        "required": false,
+        "disabled": false,
+        "x": 250.46875,
+        "y": 11.5,
+        "w": 40,
+        "h": 40,
+        "scrollWidth": 40,
+        "clientWidth": 40
+      },
+      {
+        "tag": "INPUT",
+        "label": "Nhu cầu chính",
+        "required": true,
+        "disabled": false,
+        "x": 59,
+        "y": 383,
+        "w": 202,
+        "h": 28,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "Không gian / mục đích sử dụng",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 465,
+        "w": 202,
+        "h": 28,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "Số lượng / quy mô",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 547,
+        "w": 202,
+        "h": 28,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "Ngân sách dự kiến",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 629,
+        "w": 202,
+        "h": 28,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "TEXTAREA",
+        "label": "Yêu cầu chi tiết",
+        "required": true,
+        "disabled": false,
+        "x": 59,
+        "y": 709,
+        "w": 202,
+        "h": 58,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "Liên hệ ưu tiên",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 819,
+        "w": 202,
+        "h": 28,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Gửi yêu cầu",
+        "required": false,
+        "disabled": false,
+        "x": 44,
+        "y": 872,
+        "w": 232,
+        "h": 44,
+        "scrollWidth": 230,
+        "clientWidth": 230
+      }
+    ]
+  },
+  "320-planning-full": {
+    "sha256": "b69b9933f42aabbd82f07f83a65d44d10ed9f0342bcf3d907eff84b602e5487b",
+    "viewport": {
+      "width": 320,
+      "height": 900
+    },
+    "scrollWidth": 320
+  },
+  "320-planning-native": {
+    "sha256": "c82ae2d3a6dfa9afa10e5798ba362340b654f4bec54e37a922854951beb61511",
+    "viewport": [
+      320,
+      900
+    ]
+  },
+  "purpose-visible-320-order": "Đến nội dung chính\nGRIP\nQuay lại yêu cầu\nBắt đầu yêu cầu\n\nChọn cách GRIP hỗ trợ bạn.\n\nBắt đầu với nhu cầu của bạn\n\nBạn vẫn có thể bổ sung nhu cầu cụ thể ở bước tiếp theo.\n\nLên phương án\n\nTư vấn sản phẩm và không gian phù hợp.\n\nChọn\nHỗ trợ đặt hàng\n\nBạn đã biết tương đối mình cần mua gì.\n\nChọn\nMột quy trình chung\n\nMô tả nhu cầu để GRIP chuẩn bị phương án phù hợp.\n\nYêu cầu tư vấn không phải đơn đặt hàng.",
+  "320-order": {
+    "node": "no-source-order",
+    "panel": {
+      "x": 24,
+      "y": 236,
+      "w": 272,
+      "h": 700
+    },
+    "layout": {
+      "viewport": [
+        320,
+        900
+      ],
+      "scroll": [
+        320,
+        1268
+      ],
+      "subtitle": {
+        "x": 24,
+        "y": 172,
+        "w": 272,
+        "h": 40,
+        "text": "Cho GRIP biết bạn đang muốn hoàn thiện đơn hàng nào.",
+        "lineHeight": "20px",
+        "lines": [
+          {
+            "x": 24,
+            "y": 172,
+            "w": 251,
+            "h": 19
+          },
+          {
+            "x": 24,
+            "y": 192,
+            "w": 139,
+            "h": 19
+          }
+        ]
+      }
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Mở menu",
+        "required": false,
+        "disabled": false,
+        "x": 250.46875,
+        "y": 11.5,
+        "w": 40,
+        "h": 40,
+        "scrollWidth": 40,
+        "clientWidth": 40
+      },
+      {
+        "tag": "INPUT",
+        "label": "Nhu cầu chính",
+        "required": true,
+        "disabled": false,
+        "x": 59,
+        "y": 383,
+        "w": 202,
+        "h": 28,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "Sản phẩm quan tâm",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 465,
+        "w": 202,
+        "h": 28,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "Số lượng / quy mô",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 547,
+        "w": 202,
+        "h": 28,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "Ngân sách dự kiến",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 629,
+        "w": 202,
+        "h": 28,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "TEXTAREA",
+        "label": "Yêu cầu chi tiết",
+        "required": true,
+        "disabled": false,
+        "x": 59,
+        "y": 709,
+        "w": 202,
+        "h": 58,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "Liên hệ ưu tiên",
+        "required": false,
+        "disabled": false,
+        "x": 59,
+        "y": 819,
+        "w": 202,
+        "h": 28,
+        "scrollWidth": 202,
+        "clientWidth": 202
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Gửi yêu cầu",
+        "required": false,
+        "disabled": false,
+        "x": 44,
+        "y": 872,
+        "w": 232,
+        "h": 44,
+        "scrollWidth": 230,
+        "clientWidth": 230
+      }
+    ]
+  },
+  "320-order-full": {
+    "sha256": "835cca1d14e31a0245cf990b224c2d255c483b13600f8b78e2f582809dbc184c",
+    "viewport": {
+      "width": 320,
+      "height": 900
+    },
+    "scrollWidth": 320
+  },
+  "320-order-native": {
+    "sha256": "6089c1cc81e9396c0cdd63319af035d8b427d6a1793d5e82fa00a25eb7e6079f",
+    "viewport": [
+      320,
+      900
+    ]
+  }
+}
