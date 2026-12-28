@@ -52,4 +52,5 @@
 :global(.admin-page:has(.order-operation-focused)),.cancel-focused{max-width:720px!important;padding:24px 64px 80px!important;background:var(--surface)}
 :global(.admin-mode:has(~.admin-page.cancel-focused)),:global(.admin-navigation:has(~.admin-page.cancel-focused)),:global(.admin-mode:has(~.admin-page .order-operation-focused)),:global(.admin-navigation:has(~.admin-page .order-operation-focused)),.cancel-focused>.page-head{display:none!important}
 @media(max-width:600px){:global(.admin-page:has(.order-operation-focused)),.cancel-focused{padding:24px 24px 60px!important}}
+:global(.admin-page:has(.order-result-focused)>.error-msg){display:none!important}
 </style>

@@ -9,8 +9,8 @@
  const date=(iso:string)=>{const d=new Date(iso);return Number.isNaN(d.getTime())?iso:d.toLocaleString('vi-VN')};
  $effect(()=>{if(heading)void tick().then(()=>{heading?.focus({preventScroll:true});heading?.closest('.result')?.scrollIntoView({block:'start'});});});
 </script>
-<section class={["result",{stale:kind==='stale'}]} aria-label="Kết quả đổi lịch giao nhận">
- <button class="text-button" type="button" onclick={openOrder}>Quay lại đơn hàng</button>
+<section class={["result",{stale:kind==='stale'}]} aria-label="Kết quả đổi lịch giao nhận" aria-busy={loading}>
+ <button class="text-button" type="button" disabled={kind==='success'&&loading} onclick={openOrder}>Quay lại đơn hàng</button>
  {#if kind==='success'}
   <div class="result-card">
    <h1 tabindex="-1" bind:this={heading} aria-live="polite">Đã cập nhật lịch giao</h1>
@@ -18,8 +18,9 @@
    {#if acceptedDate}<p class="new-date">Lịch mới: {fulfillmentDate(acceptedDate)}</p>{/if}
    <p class="muted">{verified?'Đã đọc lại trạng thái mới nhất sau khi cập nhật.':loading?'Đang đọc lại trạng thái mới nhất…':'Lệnh đã thành công, chưa xác nhận được trạng thái mới nhất.'}</p>
    {#if verified}<p class="success-text">Đơn: {orderStatus}{#if label} · {ordinal}: {label}{/if}</p>{#if current?.slot&&current.slot!==acceptedDate}<p>Lịch hiện tại: {fulfillmentDate(current.slot)}</p>{/if}{/if}
+   {#if !verified&&!loading&&message}<p role="alert" class="readback-error">{message} Hãy thử tải lại trước khi mở đơn hàng.</p>{/if}
    {#if !verified&&!loading}<button type="button" class="neutral" onclick={retry}>Tải lại trạng thái</button>{/if}
-   <div class="actions"><button type="button" class="primary" onclick={openOrder}>Mở đơn hàng</button>{#if openList}<button class="neutral" type="button" onclick={openList}>Quay lại danh sách</button>{/if}</div>
+   <div class="actions"><button type="button" class="primary" onclick={openOrder} disabled={loading}>Mở đơn hàng</button>{#if openList}<button class="neutral" type="button" onclick={openList}>Quay lại danh sách</button>{/if}</div>
    <small>Cập nhật chỉ áp dụng cho {ordinal}.</small>
   </div>
   <section class="activity"><h2>Lịch sử đổi lịch</h2><p>Lịch cũ: {fulfillmentDate(oldDate)}</p>{#if acceptedDate}<p class="accent">Lịch mới: {fulfillmentDate(acceptedDate)}</p>{/if}
@@ -43,6 +44,6 @@
  {/if}
 </section>
 <style>
-.result{width:100%;max-width:592px;margin:0 auto;min-width:0;overflow-wrap:anywhere;scroll-margin-top:70px;color:var(--ink)}.result h1{font-size:24px;line-height:1.3;letter-spacing:-.3px;margin:0 0 12px}.result h2{font-size:18px;line-height:1.3;margin:0 0 16px}.result p{margin:0 0 16px;font-size:14px}.result-card,.warning,.current,.activity{border-radius:14px;padding:24px;margin:16px 0 28px}.result-card{background:var(--surface);border:1px solid var(--line);min-height:380px}.result-card h1,.success-text{color:#27674d}.reference,.accent{color:var(--accent)}.result-card .new-date{margin-top:28px;font-size:16px;font-weight:600}.result-card small,.activity p,.muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0}.result-card .actions{margin-top:44px}.result button{font:var(--label);cursor:pointer;padding:0 16px;min-height:44px;max-width:100%;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}.result .text-button{background:none;color:var(--accent);padding:0;border:0;min-height:28px;text-align:left}.result .primary{background:var(--accent);color:white;border-color:transparent}.activity,.current{background:#f0ebe4}.activity{max-width:400px}.activity ol{padding-left:18px;margin:0;font-size:13px;color:var(--muted)}.warning{background:#f3e5e0;min-height:210px}.warning small,.warning-note{color:#a83d33}.warning h1{margin-top:10px}.warning .warning-note{margin-top:24px}.current p{margin:6px 0 0}.stale .actions{margin-top:20px}
+.result{width:100%;max-width:592px;margin:0 auto;min-width:0;overflow-wrap:anywhere;scroll-margin-top:70px;color:var(--ink)}.result h1{font-size:24px;line-height:1.3;letter-spacing:-.3px;margin:0 0 12px}.result h2{font-size:18px;line-height:1.3;margin:0 0 16px}.result p{margin:0 0 16px;font-size:14px}.result-card,.warning,.current,.activity{border-radius:14px;padding:24px;margin:16px 0 28px}.result-card{background:var(--surface);border:1px solid var(--line);min-height:380px}.result-card h1,.success-text{color:#27674d}.reference,.accent{color:var(--accent)}.result-card .new-date{margin-top:28px;font-size:16px;font-weight:600}.result-card small,.activity p,.muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0}.result-card .actions{margin-top:44px}.result button{font:var(--label);cursor:pointer;padding:0 16px;min-height:44px;max-width:100%;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}.result .text-button{background:none;color:var(--accent);padding:0;border:0;min-height:28px;text-align:left}.result button:disabled{opacity:.55;cursor:not-allowed}.readback-error{color:#a83d33}.result .primary{background:var(--accent);color:white;border-color:transparent}.activity,.current{background:#f0ebe4}.activity{max-width:400px}.activity ol{padding-left:18px;margin:0;font-size:13px;color:var(--muted)}.warning{background:#f3e5e0;min-height:210px}.warning small,.warning-note{color:#a83d33}.warning h1{margin-top:10px}.warning .warning-note{margin-top:24px}.current p{margin:6px 0 0}.stale .actions{margin-top:20px}
 @media(max-width:600px){.result-card,.warning,.current,.activity{padding:20px;margin:12px 0 24px}.result h1{font-size:22px}.result-card{min-height:0}.result-card .actions{margin-top:32px;align-items:flex-start;flex-direction:column}.warning{min-height:200px}.result .actions{gap:8px}.result button{min-height:40px}}
 </style>
