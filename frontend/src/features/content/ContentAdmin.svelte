@@ -194,7 +194,12 @@
    {#each visible as row (row.id)}<tr><td><a href={url(row.id)}>{row.title}</a><small>{row.slug}</small></td><td>{kinds[row.kind]}</td><td><StatusBadge tone={row.status==='published'?'success':'neutral'}>{statuses[row.status]}</StatusBadge>{#if row.status==='published'&&row.has_draft_changes}<small>Có bản nháp mới</small>{/if}</td><td class={row.publish_at||row.unpublish_at?'has-schedule':'muted'}>{scheduleText(row)}</td><td>{new Date(row.updated_at).toLocaleDateString('vi-VN')}</td><td><a class="open-link" href={url(row.id)} aria-label={'Mở '+row.title}>Mở</a></td></tr>{/each}
    </tbody></table></div>
    <ul class="mobile-cards inventory-cards">{#each visible as row (row.id)}<li><div class="mobile-card-main"><a class="item-title" href={url(row.id)}>{row.title}</a><small>{kinds[row.kind]}</small><div><StatusBadge tone={row.status==='published'?'success':'neutral'}>{statuses[row.status]}</StatusBadge></div>{#if row.status==='published'&&row.has_draft_changes}<small>Có bản nháp mới</small>{/if}{#if row.publish_at||row.unpublish_at}<small class="has-schedule">{scheduleText(row)}</small>{/if}</div><a class="open-link" href={url(row.id)} aria-label={'Mở '+row.title}>Mở</a></li>{/each}</ul>
-  {:else}<section class="inventory-empty"><h2>{query.trim()||typeFilter||tagFilter||statusFilter!=='active'?'Không tìm thấy nội dung phù hợp.':'Chưa có nội dung nào'}</h2><p>{query.trim()||typeFilter||tagFilter||statusFilter!=='active'?'Thử từ khóa khác hoặc xóa bộ lọc.':'Bắt đầu từ một nhu cầu của khách hàng.'}</p>{#if query.trim()||typeFilter||tagFilter||statusFilter!=='active'}<Button variant="secondary" onclick={()=>{query='';typeFilter='';tagFilter='';statusFilter='active';}}>Xóa bộ lọc</Button>{:else}<a class="primary" href={url('new')}>Chọn loại nội dung</a>{/if}</section>{/if}
+  {:else if query.trim()||typeFilter||tagFilter||statusFilter!=='active'}<section class="inventory-empty"><h2>Không tìm thấy nội dung phù hợp.</h2><p>Thử từ khóa khác hoặc xóa bộ lọc.</p><Button variant="secondary" onclick={()=>{query='';typeFilter='';tagFilter='';statusFilter='active';}}>Xóa bộ lọc</Button></section>
+  {:else}<section class="inventory-empty inventory-initial"><h2>Chưa có nội dung nào</h2><p>Bài viết ý tưởng · Hướng dẫn · Trang biên tập</p>
+   <div class="inventory-empty-message"><strong>Bắt đầu từ một nhu cầu của khách hàng</strong><p>Sau đó thêm cấu trúc, media và tham chiếu Catalog khi cần.</p></div>
+   <a class="primary" href={url('new')}>Chọn loại nội dung</a>
+   <small>Không tạo nội dung bằng template kỹ thuật.</small>
+  </section>{/if}
   <div class="inventory-footer"><p class="inventory-note">Trạng thái xuất bản và lịch tương lai được hiển thị riêng. Nội dung đã lưu trữ không xuất hiện trong danh sách mặc định.</p>
   <details class="taxonomy-settings"><summary>Quản lý phân loại</summary><p>Chủ đề đã duyệt: {tags.join(' · ')}</p><Input label="Tên phân loại mới" bind:value={tagName} maxlength={80}/><Button compact variant="secondary" disabled={working||!tagName.trim()} onclick={createTag}>Thêm phân loại</Button></details></div>
  {:else if typeChoosing}
@@ -311,4 +316,24 @@
  @media(max-width:800px){.cms:has(.editor-workspace){padding:0 16px 32px}.editor-toolbar{margin:0 -16px 20px;padding:10px 16px;gap:8px}.editor-actions{gap:6px}.editor-actions :global(.button),.toolbar-link{padding:6px 10px;min-height:38px}.editor{grid-template-columns:minmax(0,1fr);gap:16px}.editor-main{background:var(--canvas);padding:16px}.editor-main h1{font:600 22px/28px var(--font)}.editor-meta{grid-template-columns:minmax(0,1fr);gap:12px}.block{min-height:144px;padding:14px;scroll-margin-top:160px}.block-moves,.block-footer{gap:3px}.block-moves button,.block-footer button{padding:7px;min-height:34px}.editor-settings{background:var(--canvas);padding:16px;gap:14px}.version-state{padding:16px}.version-grid{grid-template-columns:1fr;gap:12px}.version-card{min-height:0}.version-state h2{font:600 20px/26px var(--font)}.taxonomy-summary{min-height:68px}.editor-actions .toolbar-link{font-size:12px}}
   .operation-progress,.operation-error,.projection-warning{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;background:var(--subtle);color:var(--ink);font:400 14px/20px var(--font)}.operation-progress{display:flex;align-items:center;gap:10px}.progress-dot{width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:progress-spin .8s linear infinite;flex-shrink:0}@keyframes progress-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.progress-dot{animation:none}}.operation-error{background:#f8e9e6;border-color:#edd0c9;color:var(--danger)}.operation-error h2{font:600 18px/24px var(--font);margin:0 0 8px}.operation-error p,.projection-warning p{margin:0 0 12px;overflow-wrap:anywhere}.recovery-actions{display:flex;gap:8px;flex-wrap:wrap}.projection-warning{background:#f0e9df;color:var(--ink)}.schedule-state{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.schedule-state b{font:var(--label);color:var(--accent)}.schedule-state p{margin:8px 0 0}.schedule-state small{color:var(--muted);font:var(--label);margin:8px 0}.schedule-state :global(.button){align-self:start}
   @media(max-width:800px){.editor,.filters{grid-template-columns:1fr}.titlebar{align-items:flex-start;flex-wrap:wrap;gap:8px}.cms{padding-top:20px}}
+ /* Corroborated composite component states, not a full-shell pixel reference. */
+ .inventory-empty.inventory-initial{box-sizing:border-box;max-width:720px;min-height:560px;padding:43px 31px 36px;background:var(--surface);display:flex;flex-direction:column;align-items:flex-start}
+ .inventory-empty.inventory-initial h2{font:600 22px/28px var(--font);margin:0 0 8px}
+ .inventory-empty.inventory-initial>p{margin:0;color:var(--muted);font:400 14px/20px var(--font)}
+ .inventory-empty-message{box-sizing:border-box;width:100%;min-height:148px;border-radius:12px;background:var(--subtle);padding:24px;display:grid;align-content:center;gap:10px;margin:46px 0 0}
+ .inventory-empty-message strong{font:600 16px/22px var(--font)}.inventory-empty-message p{margin:0;color:var(--muted);font:400 13px/19px var(--font)}
+ .inventory-empty.inventory-initial>a.primary{margin-top:50px;min-height:40px;background:var(--ink);color:var(--surface);padding:8px 16px}
+ .inventory-empty.inventory-initial>small{margin:30px 0 0;font:400 12px/18px var(--font);color:var(--muted)}
+ .type-chooser{padding:23px}.type-chooser h1{font:600 23px/30px var(--font);margin:0 0 4px}
+ .type-chooser>.muted{font:400 14px/20px var(--font);margin:0 0 28px}
+ .type-chooser .type-card{min-height:110px}.type-chooser .inventory-note{margin:10px 0 0;color:var(--accent)}
+ @media(max-width:480px){
+  .inventory-empty.inventory-initial{padding:32px 23px;min-height:0}.inventory-empty-message{margin-top:32px;padding:16px}
+  .inventory-empty.inventory-initial>a.primary{margin-top:34px}
+  .type-chooser{padding:15px;margin-inline:-8px}
+  .type-chooser .type-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:150px;gap:12px;padding:15px}
+  .type-chooser .type-card>span{margin-left:15px;margin-bottom:6px}
+  .type-chooser>.muted{font:400 13px/19px var(--font)}
+  .type-chooser .inventory-note{margin-top:18px}
+ }
 </style>
