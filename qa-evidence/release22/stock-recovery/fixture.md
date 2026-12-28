@@ -1,0 +1,3 @@
+# R22 synthetic stock fixture
+
+Frozen 3426ea3a0c592a0b0bce924401239c155f278faa and isolated local app. Actual staff authorized sign-in and normal supported Catalog API workflow from previously observed independent QA: definition, draft product, finish dimension, two explicit typed variants, gallery, active price/stock and publish. Final successful publish200 and typed list200 confirm QA-R22-ONE ("Limited", stock1, 120000 VND, active, default) and QA-R22-ALT ("Alternate", stock10, 130000 VND, active), same published synthetic model. No production catalog or real inventory changed. No private credentials or IDs retained. Race and recovery separate.
