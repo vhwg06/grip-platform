@@ -1,0 +1,12 @@
+# R35 independent valid guest authentication — scoped PASS
+
+Frozen exact `33e888e8049f4cdae6386c75ac2c6025c84be3bc`, standard opaque local R35 runtime and canonical Account spec. Browser at 390×844 and 1440×900, ordinary valid sandbox customer credentials injected by launcher only. No actual real users, invalid password attempts, password reset/register, identity probing, checkout/order/Save/review/contact/production/outbound. No implementation/source/dev tests/direct DB/Redis/launcher inspection. No credentials, personal identity or screenshot with personal data archived.
+
+## Actual results
+
+- **ACC-PUB-001 valid/contextual success PASS_SCOPED.** Mobile guest from actual menu Đã lưu enters protected #/account/saved, blank sign-in form. Valid synthetic login returns same exact Saved route, visible actual owner Saved/list sections, no login gate; reload maintains session. Desktop guest actual Account header icon opens #/account, same blank gate, valid synthetic login returns exact /account and renders owner greeting/task hub. Actual Mở danh sách link opens owner #/account/saved, reload maintains owner session. No invalid credential or Checkout sign-in tested, no inference about those clauses.
+- **ACC-PUB-003 owner overview PASS_SCOPED.** Both viewport paths render Account task hub, owner greeting and logout; observed mobile destination links to own orders, delivery, Saved, personal info, security, membership. Did not mutate or inspect unrelated records.
+- **ACC-PUB-002 sign-out/protected gate PASS_SCOPED.** Both actual logout clicks return #/account/sign-in, owner greeting and logout absent, sign-in gate visible. Fresh #/account/saved and reload both gate, prior own list heading unavailable; desktop fresh/reloaded #/account also gate without prior owner greeting. Anonymous browsing still works: mobile explicit back returns #/catalog with 3 genuine product links, desktop explicit back plus ordinary product link navigates real Mộc PDP with its visible purchase control (not invoked) and no login gate. Other modules’ session rules remain untested.
+- 16 raw observed records including 5 explicitly labelled PASS checkpoints, scope passes with no confirmed failure or blocker. Exact current candidate only, no inherited coverage and no 100% claim.
+
+Evidence actual-observations.json sanitized DOM state booleans, route paths, public navigation headings. No full private account screenshots or credential/identity data. Runtime disposable shutdown.
