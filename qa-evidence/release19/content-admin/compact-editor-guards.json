@@ -1,0 +1,1223 @@
+{
+  "candidate": "7a6f10bc3a5ea617c6674c16b3dd775b4a81e341",
+  "runtimePort": 5281,
+  "filenameNote": "Inherited QA screenshot helper uses r18 suffix; all screenshots captured in storefront-r19-content-admin folder against R19 runner.",
+  "cases": [
+    {
+      "id": "864:4359",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Actual empty inventory before creating local fixtures",
+        "screenshot": "864-4359-r18-live.png",
+        "sha256": "92f9a3d80ff72950bd67bdb470eadf7fcc03c42ecb2a97133a96f8133969575b",
+        "source_reference_sha256": "d1d9b987451b98ea4ed55cd3a59c407ce154c363fa1fbf86e4fea45f66dc12e0",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 720,
+          "h": 560,
+          "sw": 720,
+          "sh": 767,
+          "headings": [
+            [
+              "H1",
+              "Nội dung",
+              [
+                24,
+                88,
+                672,
+                32
+              ]
+            ],
+            [
+              "H2",
+              "Chưa có nội dung nào",
+              [
+                53,
+                433,
+                614,
+                30
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "Tạo nội dung",
+              "#/admin/content/new"
+            ],
+            [
+              "Nội dung nổi bật",
+              "#/admin/content/featured"
+            ],
+            [
+              "Chọn loại nội dung",
+              "#/admin/content/new"
+            ]
+          ],
+          "title": "Nội dung · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung\n\nTạo, chỉnh sửa và đưa nội dung hữu ích lên cửa hàng.\n\nTạo nội dung\nNội dung nổi bật\nTìm theo tiêu đề hoặc slug\nLọc theo loại, trạng thái, chủ đề\n\n0 nội dung\n\nChưa có nội dung nào\n\nBắt đầu từ một nhu cầu của khách hàng.\n\nChọn loại nội dung\n\nTrạng thái xuất bản và lịch tương lai được hiển thị riêng. Nội dung đã lưu trữ không xuất hiện trong danh sách mặc định.\n\nQuản lý phân loại"
+        }
+      }
+    },
+    {
+      "id": "876:7502",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Actual type chooser",
+        "screenshot": "876-7502-r18-live.png",
+        "sha256": "5bbf46746ccbdfe9b427ca001c07f4a4a0d188fabd1000c114eff448a11479c1",
+        "source_reference_sha256": "f11b363044fb2df1848749a52b287b59385323e42810d1168abfed46422d80d6",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 720,
+          "h": 620,
+          "sw": 720,
+          "sh": 700,
+          "headings": [
+            [
+              "H1",
+              "Chọn loại nội dung",
+              [
+                41,
+                145,
+                638,
+                30
+              ]
+            ],
+            [
+              "H2",
+              "Bài viết ý tưởng",
+              [
+                56,
+                264.5,
+                272,
+                22
+              ]
+            ],
+            [
+              "H2",
+              "Hướng dẫn",
+              [
+                56,
+                384.5,
+                265,
+                22
+              ]
+            ],
+            [
+              "H2",
+              "Trang biên tập",
+              [
+                56,
+                504.5,
+                326,
+                22
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "Nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Hủy",
+              "#/admin/content"
+            ],
+            [
+              "Bài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn",
+              "#/admin/content/new?kind=article"
+            ],
+            [
+              "Hướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn",
+              "#/admin/content/new?kind=guide"
+            ],
+            [
+              "Trang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn",
+              "#/admin/content/new?kind=landing"
+            ]
+          ],
+          "title": "Chọn loại nội dung · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung / Tạo mới\nHủy\nChọn loại nội dung\n\nChọn một kiểu để mở trình biên tập phù hợp.\n\nBài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn\nHướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn\nTrang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn\n\nNổi bật là curation riêng, không phải loại nội dung."
+        }
+      }
+    },
+    {
+      "id": "876:7526",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Actual mobile type chooser",
+        "screenshot": "876-7526-r18-live.png",
+        "sha256": "7dbe2e2a894c5738e12834994c598ab306c3eea5b20139a339346bf774c76f0d",
+        "source_reference_sha256": "979cb2e42d58d0b7b86e7c6371948ea8869019605c2350d29edadf504432a4fb",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 390,
+          "h": 760,
+          "sw": 390,
+          "sh": 761,
+          "headings": [
+            [
+              "H1",
+              "Chọn loại nội dung",
+              [
+                41,
+                146,
+                308,
+                30
+              ]
+            ],
+            [
+              "H2",
+              "Bài viết ý tưởng",
+              [
+                56,
+                256,
+                230.078125,
+                22
+              ]
+            ],
+            [
+              "H2",
+              "Hướng dẫn",
+              [
+                56,
+                376,
+                229.421875,
+                22
+              ]
+            ],
+            [
+              "H2",
+              "Trang biên tập",
+              [
+                56,
+                496,
+                234.28125,
+                22
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "Nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Hủy",
+              "#/admin/content"
+            ],
+            [
+              "Bài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn",
+              "#/admin/content/new?kind=article"
+            ],
+            [
+              "Hướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn",
+              "#/admin/content/new?kind=guide"
+            ],
+            [
+              "Trang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn",
+              "#/admin/content/new?kind=landing"
+            ]
+          ],
+          "title": "Chọn loại nội dung · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung / Tạo mới\nHủy\nChọn loại nội dung\n\nChọn một kiểu để mở trình biên tập phù hợp.\n\nBài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn\nHướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn\nTrang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn\n\nNổi bật là curation riêng, không phải loại nội dung."
+        }
+      }
+    },
+    {
+      "id": "block-keyboard-reorder",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "headings": "ại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\nNội dung\nXóa\nThu gọn\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\n\nLưu bản nháp để xem trước và xuất bản.",
+        "active": [
+          "BUTTON",
+          "Thu gọn khối 1",
+          "Thu gọn"
+        ],
+        "open_count": 1,
+        "active_value": "Chọn cấu hình phù hợp"
+      }
+    },
+    {
+      "id": "864:6126",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Normal searchable product picker and selected current product",
+        "screenshot": "864-6126-r18-live.png",
+        "sha256": "d4b9c58cff9916f70f8d8f3e3a61abfe3631be2994e0647f0b4324ea9fd43040",
+        "source_reference_sha256": "9daef9057c0145f8d0d2d9d45d2fd4926f13a9708614b92a45a910e376006edc",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 720,
+          "h": 850,
+          "sw": 720,
+          "sh": 2540,
+          "headings": [
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                160,
+                654,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                729,
+                654,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                1723,
+                654,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                1779,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2021,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2149,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                2397,
+                618,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nLưu bản nháp\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nThiếu mô tả thay thế\n\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\nLọc sản phẩm theo tên\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nXóa\nThu gọn\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\n\nLưu bản nháp để xem trước và xuất bản."
+        }
+      }
+    },
+    {
+      "id": "864:6118",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Five block compact article whole layout",
+        "screenshot": "864-6118-r18-live.png",
+        "sha256": "c8e5cb939131f3ec5c67d841be8164d8a45ee3b324aea301e44785effc614b4e",
+        "source_reference_sha256": "b8d83daaac81d694787e534cea89b62f8d7cb679c81507f2cfbe3276cf97b068",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 1440,
+          "h": 2100,
+          "sw": 1440,
+          "sh": 2100,
+          "headings": [
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                49,
+                174,
+                854.265625,
+                30
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                49,
+                664,
+                854.265625,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                977.265625,
+                174,
+                413.734375,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                995.265625,
+                234,
+                377.734375,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                995.265625,
+                512,
+                377.734375,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                995.265625,
+                669,
+                377.734375,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                995.265625,
+                921,
+                377.734375,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nLưu bản nháp\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nThiếu mô tả thay thế\n\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\nDanh mục\nTất cả sản phẩm\nGhế băng\nXóa\nThu gọn\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\n\nLưu bản nháp để xem trước và xuất bản."
+        }
+      }
+    },
+    {
+      "id": "864:6119",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Five block compact article mobile",
+        "screenshot": "864-6119-r18-live.png",
+        "sha256": "15ab023156d3e3b2f2efdfe106fcf14e9af7b71fdcc2c5829b48888ae5ed8748",
+        "source_reference_sha256": "942eb3fd010b56dc990e24b277bbfd68d8e0c2b15a01cf4a7c70a544ffcb0bc1",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 390,
+          "h": 2500,
+          "sw": 390,
+          "sh": 2803,
+          "headings": [
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                187,
+                324,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                776,
+                324,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                1880,
+                324,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                1936,
+                288,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2210,
+                288,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2388,
+                288,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                2636,
+                288,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nLưu bản nháp\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nThiếu mô tả thay thế\n\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\nDanh mục\nTất cả sản phẩm\nGhế băng\nXóa\nThu gọn\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\n\nLưu bản nháp để xem trước và xuất bản."
+        }
+      }
+    },
+    {
+      "id": "missing-alt-guard",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "publish_enabled": false,
+        "text_end": "ác loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nBản nháp\n\nBản nháp chưa hiển thị công khai.\n\nChưa sẵn sàng xuất bản\nHình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.\nLên lịch\nLưu trữ nội dung"
+      }
+    },
+    {
+      "id": "864:6125",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Missing-alt validation, actual Save Draft allowed and Publish disabled",
+        "screenshot": "864-6125-r18-live.png",
+        "sha256": "cd158055440ca53cd6db598e9c9667ae5a5f137e1bf94e6d0ae6569f39fff58c",
+        "source_reference_sha256": "4b7cb0c0498763dc0ba5ab84a224ee6780de91259b42748718e976227093cc2b",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 720,
+          "h": 700,
+          "sw": 720,
+          "sh": 2937,
+          "headings": [
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                266,
+                654,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                835,
+                654,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                1856,
+                654,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                1912,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2186,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2314,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                2562,
+                618,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Xem trước bản đã lưu →",
+              "#/admin/content/[synthetic-id]/preview"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nThiếu mô tả thay thế\n\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nBản nháp\n\nBản nháp chưa hiển thị công khai.\n\nChưa sẵn sàng xuất bản\nHình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.\nLên lịch\nLưu trữ nội dung"
+        }
+      }
+    },
+    {
+      "id": "blank-catalog-guard",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "publish_enabled": false,
+        "text_end": "\nSửa\n4. Sản phẩm\nLên\nXuống\n\nChưa chọn sản phẩm\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nBản nháp\n\nBản nháp chưa hiển thị công khai.\n\nChưa sẵn sàng xuất bản\nKhối 4: kiểm tra nội dung.\nKhối sản phẩm tham chiếu mục không còn khả dụng.\nLên lịch\nLưu trữ nội dung"
+      }
+    },
+    {
+      "id": "864:6127",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Invalid blank product guard partial analogue, not a deactivated reference",
+        "screenshot": "864-6127-r18-live.png",
+        "sha256": "8bfbb879170d2fa7e31dbdb44ba2b51565e27b9e174417e729be31371ed47b85",
+        "source_reference_sha256": "8aa85a4d81b6f1ddacb873aa308d5bc41c75f81734feb260d8fe9a57b84aa883",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 720,
+          "h": 750,
+          "sw": 720,
+          "sh": 2987,
+          "headings": [
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                266,
+                654,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                835,
+                654,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                1887,
+                654,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                1943,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2217,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2345,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                2593,
+                618,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Xem trước bản đã lưu →",
+              "#/admin/content/[synthetic-id]/preview"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nẢnh ghế thử nghiệm QA\n\nVăn bản thay thế · Ảnh ghế thử nghiệm QA\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nChưa chọn sản phẩm\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nBản nháp\n\nBản nháp chưa hiển thị công khai.\n\nChưa sẵn sàng xuất bản\nKhối 4: kiểm tra nội dung.\nKhối sản phẩm tham chiếu mục không còn khả dụng.\nLên lịch\nLưu trữ nội dung"
+        }
+      }
+    },
+    {
+      "id": "valid-category-and-product-ready",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "publish_enabled": true,
+        "text_end": " hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nẢnh ghế thử nghiệm QA\n\nVăn bản thay thế · Ảnh ghế thử nghiệm QA\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nBản nháp\n\nBản nháp chưa hiển thị công khai.\n\nĐủ điều kiện xuất bản bản đã lưu.\n\nLên lịch\nLưu trữ nội dung"
+      }
+    },
+    {
+      "id": "864:6713",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Actual staff private saved draft preview",
+        "screenshot": "864-6713-r18-live.png",
+        "sha256": "0f6543c915dbb6ac04666e4904e2500244c0c6ce0608c786340b56f191b42978",
+        "source_reference_sha256": "f237e02c7c1ee86b352e7857218e0d751fd3d585f474489c918727947c355b1f",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 1440,
+          "h": 1500,
+          "sw": 1440,
+          "sh": 1708,
+          "headings": [
+            [
+              "H1",
+              "QA R19 Article",
+              [
+                114,
+                363,
+                572,
+                38
+              ]
+            ],
+            [
+              "H2",
+              "Chọn cấu hình phù hợp",
+              [
+                114,
+                533,
+                683,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Sản phẩm trong câu chuyện",
+              [
+                114,
+                797,
+                1212,
+                28
+              ]
+            ],
+            [
+              "H3",
+              "Ghế băng Mộc",
+              [
+                130,
+                1135.875,
+                614.65625,
+                20
+              ]
+            ],
+            [
+              "H2",
+              "Tiếp tục chọn sản phẩm",
+              [
+                836.65625,
+                960,
+                251,
+                28
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "Ảnh ghế thử nghiệm QA",
+              true,
+              [
+                845,
+                533,
+                480.984375,
+                220
+              ]
+            ],
+            [
+              "Ghế băng Mộc",
+              true,
+              [
+                130,
+                897,
+                614.65625,
+                226.875
+              ]
+            ]
+          ],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Quay lại bản nháp",
+              "#/admin/content/[synthetic-id]"
+            ],
+            [
+              "Ý tưởng",
+              "#/content"
+            ],
+            [
+              "Phòng bếp",
+              "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+            ],
+            [
+              "Phòng bếp",
+              "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+            ],
+            [
+              "Ghế băng Mộc",
+              "#/products/moc"
+            ],
+            [
+              "Xem chi tiết",
+              "#/products/moc"
+            ],
+            [
+              "Khám phá ghế băng →",
+              "#/catalog?category=bench"
+            ]
+          ],
+          "title": "QA R19 Article · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Quay lại bản nháp\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nÝ tưởng/Phòng bếp\nQA R19 Article\n\nNội dung QA riêng biệt\n\nPhòng bếp\nChọn cấu hình phù hợp\n\nĐo không gian trước khi chọn ghế.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá ghế băng →"
+        }
+      }
+    },
+    {
+      "id": "864:6714",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Same private draft preview mobile",
+        "screenshot": "864-6714-r18-live.png",
+        "sha256": "fbb887cd1777cb519631a6cfd4381b552f4fa7e6138dcd2daada3841fee2a8a6",
+        "source_reference_sha256": "956fe07ede16f8f1643895bb142384f1d0c43a90e7cd952cd4168675173ecfd2",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 390,
+          "h": 1800,
+          "sw": 390,
+          "sh": 1965,
+          "headings": [
+            [
+              "H1",
+              "QA R19 Article",
+              [
+                48,
+                363,
+                294,
+                34
+              ]
+            ],
+            [
+              "H2",
+              "Chọn cấu hình phù hợp",
+              [
+                48,
+                510,
+                294,
+                25
+              ]
+            ],
+            [
+              "H2",
+              "Sản phẩm trong câu chuyện",
+              [
+                48,
+                774,
+                294,
+                25
+              ]
+            ],
+            [
+              "H3",
+              "Ghế băng Mộc",
+              [
+                64,
+                995.703125,
+                262,
+                20
+              ]
+            ],
+            [
+              "H2",
+              "Tiếp tục chọn sản phẩm",
+              [
+                68,
+                1210.203125,
+                213,
+                25
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "Ảnh ghế thử nghiệm QA",
+              true,
+              [
+                48,
+                590,
+                294,
+                152
+              ]
+            ],
+            [
+              "Ghế băng Mộc",
+              true,
+              [
+                64,
+                887,
+                262,
+                96.703125
+              ]
+            ]
+          ],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Quay lại bản nháp",
+              "#/admin/content/[synthetic-id]"
+            ],
+            [
+              "Ý tưởng",
+              "#/content"
+            ],
+            [
+              "Phòng bếp",
+              "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+            ],
+            [
+              "Phòng bếp",
+              "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+            ],
+            [
+              "Ghế băng Mộc",
+              "#/products/moc"
+            ],
+            [
+              "Xem chi tiết",
+              "#/products/moc"
+            ],
+            [
+              "Khám phá ghế băng →",
+              "#/catalog?category=bench"
+            ]
+          ],
+          "title": "QA R19 Article · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Quay lại bản nháp\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nÝ tưởng/Phòng bếp\nQA R19 Article\n\nNội dung QA riêng biệt\n\nPhòng bếp\nChọn cấu hình phù hợp\n\nĐo không gian trước khi chọn ghế.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá ghế băng →"
+        }
+      }
+    }
+  ]
+}
