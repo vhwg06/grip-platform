@@ -1,12 +1,12 @@
 <script lang="ts">
  import {contentApi} from './repository';
- import {findPublic,kinds,taxonomy,type PublicItem,type Kind} from './domain';
+ import {findPublic,kinds,taxonomy,type CategoryOption,type PublicItem,type Kind} from './domain';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
  import Reading from './Reading.svelte';
  import ContentAdmin from './ContentAdmin.svelte';
  let {path}:{path:string}=$props();
- let tags=$state<string[]>([...taxonomy]),items=$state<PublicItem[]>([]),products=$state<CatalogProduct[]>([]),busy=$state(true),error=$state(''),refresh=$state(0);
+ let tags=$state<string[]>([...taxonomy]),items=$state<PublicItem[]>([]),products=$state<CatalogProduct[]>([]),categories=$state<CategoryOption[]>([]),busy=$state(true),error=$state(''),refresh=$state(0);
  let isAdmin=$derived(path.startsWith('/admin/content'));
  let u=$derived(new URL(path,'https://grip.invalid'));
  let slug=$derived(u.pathname.startsWith('/content/')?u.pathname.slice(9):'');
@@ -17,7 +17,7 @@
  function filter(key:string,value:string){const params=new URLSearchParams(u.search);if(value)params.set(key,value);else params.delete(key);location.hash='/content'+(params.size?'?'+params.toString():'');}
  function search(e:SubmitEvent){e.preventDefault();filter('q',String(new FormData(e.currentTarget as HTMLFormElement).get('q')??''));}
  $effect(()=>{const staff=isAdmin;const _retry=refresh;const _currentSlug=slug;if(staff)return;const ac=new AbortController();busy=true;error='';
-  Promise.all([contentApi.public(ac.signal),listCatalog(ac.signal).catch(()=>[] as CatalogProduct[]),contentApi.taxonomy(ac.signal)]).then(([news,goods,terms])=>{if(!ac.signal.aborted){items=news;products=goods;tags=terms;}})
+  Promise.all([contentApi.public(ac.signal),listCatalog(ac.signal).catch(()=>[] as CatalogProduct[]),contentApi.taxonomy(ac.signal),contentApi.categories(ac.signal).catch(()=>[] as CategoryOption[])]).then(([news,goods,terms,opts])=>{if(!ac.signal.aborted){items=news;products=goods;tags=terms;categories=opts;}})
   .catch(e=>{if(!ac.signal.aborted)error=e instanceof Error?e.message:'Không tải được nội dung.';}).finally(()=>{if(!ac.signal.aborted)busy=false;});
   return()=>ac.abort();});
 </script>
@@ -26,7 +26,7 @@
 {:else if busy}<div class="hub"><p role="status">Đang tải nội dung…</p></div>
 {:else if error}<div class="hub"><h1>Chưa tải được nội dung</h1><p role="alert">{error}</p><button onclick={()=>refresh++}>Thử lại</button></div>
 {:else if slug}
- {#if doc}<div><Reading {doc} {items} {products}/></div>{:else}<div class="hub"><h1>Nội dung không khả dụng</h1><a href="#/content">Trở lại Ý tưởng</a></div>{/if}
+ {#if doc}<div><Reading {doc} {items} {products} {categories}/></div>{:else}<div class="hub"><h1>Nội dung không khả dụng</h1><a href="#/content">Trở lại Ý tưởng</a></div>{/if}
 {:else}
  <div class="hub">
  <h1>Ý tưởng và cẩm nang</h1>

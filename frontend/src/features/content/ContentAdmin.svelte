@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount} from 'svelte';
  import {contentApi,ContentError,type StaffItem} from './repository';
- import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,type Doc,type Kind,type BlockType,type Mutation,type PublicItem} from './domain';
+ import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,type CategoryOption,type Doc,type Kind,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
@@ -9,21 +9,21 @@
  import Reading from './Reading.svelte';
  let {path}:{path:string}=$props();
  let placementFilter=$state('featured'),placementRanks=$state<Record<string,number|undefined>>({});
- let data=$state<StaffItem[]>([]),published=$state<PublicItem[]>([]),catalog=$state<CatalogProduct[]>([]),waiting=$state(true),working=$state(false),error=$state(''),message=$state(''),unauthorized=$state(false);
+ let data=$state<StaffItem[]>([]),published=$state<PublicItem[]>([]),catalog=$state<CatalogProduct[]>([]),categories=$state<CategoryOption[]>([]),waiting=$state(true),working=$state(false),error=$state(''),message=$state(''),unauthorized=$state(false);
  let tagName=$state(''),tags=$state<string[]>([...taxonomy]),pickerQuery=$state(''),query=$state(''),typeFilter=$state(''),statusFilter=$state('active'),tagFilter=$state(''),draft=$state<Doc>(blank()),currentId=$state(''),revision=$state(0);
  let pubTime=$state(''),offTime=$state(''),rank=$state<number|undefined>(undefined),action=$state<Mutation|null>(null),newBlock=$state<BlockType>('paragraph'),removing=$state<number|null>(null),cancelSchedule=$state(false);
  const segments=$derived(path.split('?')[0].split('/').filter(Boolean)),id=$derived(segments[2]||''),preview=$derived(segments[3]==='preview'),source=$derived(data.find(x=>x.id===id));
  const creating=$derived(id==='new'),curation=$derived(id==='featured'),editing=$derived(!!id&&!preview&&!curation);
  let visible=$derived(data.filter(r=>(statusFilter==='active'?r.status!=='archived':!statusFilter||r.status===statusFilter)&&(!typeFilter||r.kind===typeFilter)&&(!tagFilter||r.tags.includes(tagFilter))&&(r.title+' '+r.slug).toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi'))));
  const curated=$derived(data.filter(r=>r.status==='published'&&(placementFilter==='all'||(placementFilter==='featured'?(r.featured_rank!==null):(r.featured_rank===null)))).sort((a,b)=>(a.featured_rank??Infinity)-(b.featured_rank??Infinity)||a.title.localeCompare(b.title,'vi')));
- let productIds=$derived(catalog.map(p=>p.id)),issues=$derived(validDocument(draft,true,productIds,tags)),pickerProducts=$derived(catalog.filter(p=>p.name.toLocaleLowerCase('vi').includes(pickerQuery.toLocaleLowerCase('vi'))));
+ let productIds=$derived(catalog.map(p=>p.id)),issues=$derived([...validDocument(draft,true,productIds,tags),...draft.blocks.flatMap((b,i)=>b.kind==='category'&&b.value!=='all'&&!resolveCategory(b.value,categories)?['Khối '+(i+1)+': Danh mục tham chiếu không còn khả dụng. Chọn danh mục khác.']:[])]),pickerProducts=$derived(catalog.filter(p=>p.name.toLocaleLowerCase('vi').includes(pickerQuery.toLocaleLowerCase('vi'))));
  function setError(e:unknown){error=e instanceof Error?e.message:'Không thể hoàn tất thao tác.';unauthorized=e instanceof ContentError&&(e.status===401||e.status===403);}
  function localTime(iso:string|null){if(!iso)return '';const d=new Date(iso);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
  function reset(s?:StaffItem){draft=s?documentOf(s):blank();currentId=s?.id??'new';revision=s?.revision??0;rank=s?.featured_rank??undefined;pubTime=localTime(s?.publish_at??null);offTime=localTime(s?.unpublish_at??null);action=null;removing=null;cancelSchedule=false;}
  function url(id:string,suffix=''){return '#/admin/content/'+encodeURIComponent(id)+suffix;}
  let epoch=0;
  async function load(){const ticket=++epoch;waiting=true;error='';unauthorized=false;
-  try{const [a,b,c,t]=await Promise.all([contentApi.inventory(),contentApi.public(),listCatalog(new AbortController().signal),contentApi.taxonomy()]);if(ticket!==epoch)return;data=a;published=b;catalog=c;tags=t;}
+  try{const [a,b,c,t,opts]=await Promise.all([contentApi.inventory(),contentApi.public(),listCatalog(new AbortController().signal),contentApi.taxonomy(),contentApi.categories()]);if(ticket!==epoch)return;data=a;published=b;catalog=c;tags=t;categories=opts;}
   catch(e){if(ticket===epoch)setError(e);}finally{if(ticket===epoch)waiting=false;}}
  onMount(()=>{void load();return()=>{epoch++;};});
  $effect(()=>{if(waiting)return;const key=id;if(creating&&currentId!=='new')reset();else if(source&&currentId!==source.id)reset(source);else if(!key&&currentId)currentId='';});
@@ -67,7 +67,7 @@
    <td>{[row.publish_at?'Đăng: '+new Date(row.publish_at).toLocaleString('vi-VN'):'',row.unpublish_at?'Gỡ: '+new Date(row.unpublish_at).toLocaleString('vi-VN'):''].filter(Boolean).join(' · ')||'—'}</td><td>{new Date(row.updated_at).toLocaleDateString('vi-VN')}</td></tr>{/each}
   </tbody></table></div>{:else}<p>Không tìm thấy nội dung phù hợp.</p>{/if}
  {:else if preview&&source}
-  <a class="back" href={url(id)}>← Quay lại bản nháp</a><Reading doc={source} items={published} products={catalog} preview />
+  <a class="back" href={url(id)}>← Quay lại bản nháp</a><Reading doc={source} items={published} products={catalog} {categories} preview />
  {:else if editing&&(creating||source)}
   <a class="back" href="#/admin/content">← Kho nội dung</a>
   <div class="titlebar"><div><p class="kicker">{creating?'NỘI DUNG MỚI':statuses[source!.status]}</p><h1>{creating?'Tạo nội dung':source!.title}</h1></div>
@@ -88,7 +88,7 @@
      {#if b.kind==='product'}<label>Sản phẩm<select bind:value={b.value}><option value="">Chọn sản phẩm</option>{#each catalog.filter(p=>p.id===b.value||pickerProducts.some(x=>x.id===p.id)) as p}<option value={p.id}>{p.name}</option>{/each}</select></label>
      {:else if b.kind==='products'}<div class="tags">{#each catalog.filter(p=>b.value.split(',').includes(p.id)||pickerProducts.some(x=>x.id===p.id)) as p}<label><input type="checkbox" checked={b.value.split(',').includes(p.id)} onchange={()=>toggleProduct(i,p.id)}/>{p.name}</label>{/each}</div>
      {:else if b.kind==='related'}<label>Nội dung liên quan<select bind:value={b.value}><option value="">Chọn nội dung</option>{#each published.filter(r=>r.id!==id) as other}<option value={other.id}>{other.title}</option>{/each}</select></label>
-     {:else if b.kind==='category'}<label>Danh mục<select bind:value={b.value}><option value="all">Tất cả sản phẩm</option>{#each [...new Set(catalog.map(p=>p.category))] as c}<option value={c}>{c==='bench'?'Ghế băng':c==='sofa'?'Ghế sofa':c}</option>{/each}</select></label>
+     {:else if b.kind==='category'}<label>Danh mục<select bind:value={b.value}><option value="all">Tất cả sản phẩm</option>{#if b.value!=='all'&&!resolveCategory(b.value,categories)}<option value={b.value} disabled>Danh mục không khả dụng ({b.value})</option>{/if}{#each categories as c (c.key)}<option value={b.value===c.label?c.label:c.key}>{c.label}</option>{/each}</select></label>
      {:else if b.kind==='media'}{#if isLive}<label>Ảnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)<input type="file" accept="image/png,image/jpeg,image/webp" onchange={e=>uploadImage(i,e)} disabled={working}/></label>{/if}<Input label="Tài nguyên ảnh" bind:value={b.value}/><Input label="Mô tả thay thế" value={b.alt??''} oninput={e=>b.alt=e.currentTarget.value}/>
      {:else}<label>Nội dung<textarea bind:value={b.value} maxlength={5000} rows={b.kind==='paragraph'?4:2}></textarea></label>{/if}
     </div>{/each}

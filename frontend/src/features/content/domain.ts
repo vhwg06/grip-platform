@@ -6,6 +6,8 @@ export type Doc = {slug:string; title:string; summary:string; kind:Kind; tags:st
 export type Status = 'draft'|'published'|'unpublished'|'archived';
 export type PublicItem = Doc & {id:string; featured_rank:number|null};
 export type RecordItem = PublicItem & {status:Status; revision:number; has_draft_changes:boolean; updated_at:string; publish_at:string|null; unpublish_at:string|null; schedule_error:string|null; live:Doc|null; queued:Doc|null};
+export type CategoryOption={key:string;label:string};
+export const resolveCategory=(value:string,options:readonly CategoryOption[])=>options.find(c=>c.key===value)??options.find(c=>c.label===value);
 export type Mutation = 'publish'|'unpublish'|'archive';
 export const taxonomy = ['Phòng khách','Phòng ngủ','Phòng bếp','Góc làm việc','Không gian nhỏ','Sắp xếp & lưu trữ','Làm việc tại nhà'] as const;
 export const kinds:Record<Kind,string>={article:'Bài viết',guide:'Cẩm nang',landing:'Bộ chủ đề'};
