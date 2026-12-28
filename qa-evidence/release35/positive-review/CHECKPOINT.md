@@ -1,0 +1,9 @@
+# R35 local positive Review prerequisite checkpoint
+
+Frozen 33e888e8049f4cdae6386c75ac2c6025c84be3bc. Explicitly scoped user-authorized disposable application-local synthetic personal COD review workflow. Developer verified standard isolated app no live payment/carrier/mail/provider/webhook/outbound implementation; independent browser loopback-only guard observed zero nonloopback attempts; no OS firewall certification. QA actual normal UI/API only, no implementation/dev tests/DB/cache/launcher internals/source transfer. No production, actual real payment/shipment, review/order beyond authorized one, membership, refunds or external effects.
+
+- Ordinary own fake signed-in baseline Mộc review ineligible; public guest count0 average:null reviews[] next_offset:null and honest empty.
+- Actual ordinary Mộc Dark selected, one cart line, local sample HCM pickup fee0 to deliberately avoid carrier shipment, fake buyer/contact only, selected offered date, COD option, visible consent and review total3.190.000VND. Exactly one deliberate visible Đặt hàng click, ordinary actual POST /orders201 and receipt “Đặt hàng thành công”; not retried. Subsequent staff normal orders list exactly one synthetic target, detail exact MOC-DARK qty1, COD method, fee0.
+- Actual local staff confirmation PATCH200 from pending→confirmed, pickup group normal Sẵn sàng nhận POST200 then Hoàn thành POST200. Order header Đã giao, group Hoàn thành; no real fulfillment/carrier or payment action, no cancellation/refund, no other order change.
+- Same ordinary owner returns normal Mộc review route; now actual enabled “Viết đánh giá” appears, public aggregate remains count0/null. Positive eligible prerequisite actual current verified, no review submitted yet at checkpoint.
+- No new user identities or raw private identifiers in report, no screenshot/source bytes or credentials transferred. No global Order/Checkout/replay or SRS/Figma claim.
