@@ -13,10 +13,10 @@ with sync_playwright() as pw:
     assert user.post('auth/login',data=auth).ok
     orders_before=user.get('orders').json()
     br=pw.chromium.launch(executable_path=os.environ.get('BROWSER_PATH') or os.environ.get('GRIP_CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox'])
-    for width in (390,1440):
+    for width,height in ((390,600),(720,560),(1440,900)):
         keep=user.post('me/addresses',data={'label':'Giữ '+str(width),'contact':'Synthetic only','address':'Local fixture A','primary':False}).json()
         target=user.post('me/addresses',data={'label':'Văn phòng '+str(width),'contact':'Synthetic only','address':'Local fixture B','primary':True}).json()
-        p=br.new_page(viewport={'width':width,'height':900});p.set_default_timeout(12000);errors=[];deletes=[]
+        p=br.new_page(viewport={'width':width,'height':height});p.set_default_timeout(12000);errors=[];deletes=[]
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.on('request',lambda r:deletes.append(r.url) if r.method=='DELETE' and '/me/addresses/' in r.url else None)
         p.goto(web+'/#/account/delivery')
@@ -29,8 +29,20 @@ with sync_playwright() as pw:
         expect(dialog).to_be_visible();assert dialog.evaluate('e=>e.matches(\':modal\')')
         expect(dialog).to_contain_text(target['label']);expect(dialog).to_contain_text('Đơn hàng đã tạo sẽ không thay đổi.')
         cancel=dialog.get_by_role('button',name='Hủy',exact=True);delete=dialog.get_by_role('button',name='Xóa thông tin',exact=True)
-        expect(cancel).to_be_focused();expect(delete).to_have_css('background-color','rgb(163, 57, 44)')
-        assert dialog.bounding_box()['width']<=width-47
+        expect(cancel).to_be_focused();expect(delete).to_have_css('background-color','rgb(166, 61, 50)')
+        box=dialog.bounding_box();cb=cancel.bounding_box();rb=delete.bounding_box()
+        def near(actual,expected):assert abs(actual-expected)<=1,(actual,expected)
+        near(box['width'],342 if width==390 else 624)
+        near(box['height'],400 if width==390 else 472)
+        near(box['x'],(width-box['width'])/2);near(box['y'],(height-box['height'])/2)
+        assert dialog.evaluate("e=>getComputedStyle(e,'::backdrop').backgroundColor")=='rgb(36, 33, 29)'
+        if width==390:
+            near(rb['x']-box['x'],24);near(rb['y']-box['y'],346);near(rb['width'],294);near(rb['height'],48)
+            near(cb['x'],rb['x']);near(cb['y']+cb['height']+8,rb['y'])
+        else:
+            near(cb['x']-box['x'],272);near(rb['x']-box['x'],432)
+            near(cb['y']-box['y'],334);near(rb['y'],cb['y']);near(cb['width'],140);near(rb['width'],144)
+            near(rb['height'],44);near(cb['height'],44)
         p.keyboard.press('Tab');expect(delete).to_be_focused()
         p.keyboard.press('Shift+Tab');expect(cancel).to_be_focused()
         p.keyboard.press('Escape');expect(dialog).to_have_count(0);expect(opener).to_be_focused()
@@ -43,5 +55,5 @@ with sync_playwright() as pw:
         assert deletes==[web+'/api/v1/me/addresses/'+target['id']] and user.get('orders').json()==orders_before
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth') and not errors
         p.close()
-        print(f'PASS address {width}: exact target, native modal, red action, future/historical impact, focus trap and Escape/cancel restore, one delete only, no new default or history change',flush=True)
+        print(f'PASS address {width}×{height}: source-native card/actions/scrim geometry, exact target, native modal, red action, future/historical impact, focus trap and Escape/cancel restore, one delete only, no new default or history change',flush=True)
     br.close();user.dispose()
