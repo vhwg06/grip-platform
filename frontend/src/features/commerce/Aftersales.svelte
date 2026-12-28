@@ -2,6 +2,7 @@
   import type {ApiOrder, ApiReturn, ApiCase, FulfillmentView, OrderService} from './api';
   import {orders,afterSaleRequests,submitMockAfterSale} from './cart';
   import {statusLabel,toView,toRequest,navigate,dateText,errText} from './order-view';
+  import AftersalesEntry from './AftersalesEntry.svelte';
   import Button from '../../lib/foundation/Button.svelte';
   import StatusBadge from '../../lib/foundation/StatusBadge.svelte';
   let {api,path}:{api:OrderService|null;path:string}=$props();
@@ -9,7 +10,7 @@
   let liveOrders=$state<ApiOrder[]>([]),liveCases=$state<ApiReturn[]>([]),pending=$state(false),busy=$state(false),error=$state(''),failure=$state(''),nonce=$state(0);
   let supportCases=$state<ApiCase[]>([]),fulfill=$state<FulfillmentView|null>(null);
   let refreshRequired=$state(false);
-  let selected=$state(0),quantity=$state(1),reason=$state(''),intent=$state('return');
+  let selected=$state(0),quantity=$state(1),reason=$state('');
   const availableOrders=$derived(api?liveOrders:$orders.map(toView));const returns=$derived(api?liveCases:$afterSaleRequests.map(toRequest));
   const cases=$derived([...returns.map(r=>({...r,intent:'return',next_step:''})),...supportCases.map(r=>({...r,reason:r.description}))].sort((a,b)=>b.created_at.localeCompare(a.created_at)));
   const order=$derived(availableOrders.find(o=>o.id===orderId));const item=$derived(order?.items[selected]);
@@ -17,7 +18,8 @@
   const cardOrder=$derived(availableOrders.find(o=>o.id===card?.order_id));const cardItem=$derived(cardOrder?.items.find(l=>l.line_id===card?.line_id));
   const activeGroups=$derived((fulfill?.groups||[]).filter(g=>g.allocations.some(a=>a.line_id===item?.line_id)&&!['completed','cancelled'].includes(g.status)));
   const intents=[['return','Trả sản phẩm'],['damaged','Sản phẩm hư hỏng'],['missing','Thiếu sản phẩm trong đơn'],['part','Thiếu bộ phận sản phẩm'],['quality','Vấn đề chất lượng'],['warranty','Trợ giúp bảo hành']];
-  $effect(()=>{void path;selected=0;quantity=1;reason='';intent='return';failure='';});
+  const intent=$derived(intents.some(i=>i[0]===bits[3])?bits[3]:'');
+  $effect(()=>{void path;selected=0;quantity=1;reason='';failure='';});
   $effect(()=>{const id=orderId;void nonce;error='';refreshRequired=false;if(!api)return;let active=true;pending=true;
     Promise.all([id?api.detail(id).then(o=>[o]):api.list(),api.returns(),api.cases(),id?api.fulfillment(id):Promise.resolve(null)]).then(([o,c,k,f])=>{if(active){liveOrders=o;liveCases=c;supportCases=k;fulfill=f}}).catch(e=>{if(active)error=errText(e)}).finally(()=>{if(active)pending=false});return ()=>{active=false};
   });
@@ -32,17 +34,16 @@
     }catch(e){failure=errText(e);if(api){try{liveOrders=[await api.detail(order.id)];liveCases=await api.returns();supportCases=await api.cases()}catch{refreshRequired=true;}}}finally{busy=false;}
   }
 </script>
-<div class="gr-commerce narrow">
-  <a class="back" href={order?'#/orders/'+encodeURIComponent(order.id):'#/orders'}>← {order?'Quay về đơn hàng':'Đơn hàng của tôi'}</a>
+<div class={["gr-commerce",{narrow:!creating||!!intent}]}>
+  {#if creating&&intent&&order}<a class="back" href={'#/aftersales/new/'+encodeURIComponent(order.id)}>Hỗ trợ sau mua</a>{:else}<a class="back" href={order?'#/orders/'+encodeURIComponent(order.id):'#/orders'}>← {order?'Quay về đơn hàng':'Đơn hàng của tôi'}</a>{/if}
   {#if pending}<h1>Đang tải yêu cầu…</h1>
   {:else if error}<h1>Chưa tải được thông tin</h1>{#if caseId}<p>Mã yêu cầu: {caseId}</p>{/if}<p class="error" role="alert">{error}</p><Button onclick={()=>nonce++}>Thử lại</Button>
   {:else if creating}
-    <h1>Hỗ trợ sau mua</h1>
     {#if !order}<div class="empty"><h2>Không tìm thấy đơn hàng</h2><a href="#/orders">Chọn đơn hàng</a></div>
+    {:else if !intent}<AftersalesEntry {order}/>
     {:else}
-      <p class="muted">Đơn hàng {order.code||order.id} · {dateText(order.created_at)}</p>
+      <h1>{intents.find(i=>i[0]===intent)?.[1]}</h1><p class="muted">Đơn hàng {order.code||order.id} · {dateText(order.created_at)}</p>
       <form class="stack" onsubmit={send}>
-        <label class="field">Bạn cần hỗ trợ điều gì?<select bind:value={intent}>{#each intents as i}<option value={i[0]}>{i[1]}</option>{/each}</select></label>
         {#if intent!=='return'&&!api}
           <div class="panel"><h2>{intents.find(i=>i[0]===intent)?.[1]}</h2><p>Đối chiếu thông tin sản phẩm và giữ lại mã đơn {order.code||order.id} khi liên hệ bộ phận chăm sóc khách hàng.</p><p class="muted">Hệ thống hiện chưa tiếp nhận trực tuyến loại yêu cầu này. Chưa có yêu cầu nào được gửi.</p></div>
         {:else if intent==='return'&&!order.can_return}
