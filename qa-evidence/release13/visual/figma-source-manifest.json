@@ -1,0 +1,18 @@
+{
+  "source": "Official Figma MCP get_screenshot; GRIP Website Design",
+  "file_key": "r97OCOJfsB5eZ6ja7M6M2P",
+  "node_id": "1031:445",
+  "name": "Checkout Coupon Applied Desktop",
+  "natural_dimensions": [
+    1440,
+    1080
+  ],
+  "png_dimensions": [
+    1440,
+    1080
+  ],
+  "bytes": 105738,
+  "sha256": "5b813d3b28af3e05ade1118e95c2bd56eb159638d50443efc4366c1c5b29a676",
+  "archive_name": "1031-445__Checkout_Coupon_Applied_Desktop.png",
+  "remaining_attempts": "1031:571 returned Starter plan tool call limit; stopped, remaining 1031:516, 1031:642, 864:5856 not attempted. One additional original only, no parity claim."
+}
