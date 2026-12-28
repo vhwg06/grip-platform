@@ -28,17 +28,41 @@ fn query_order()->&'static str{"SELECT o.*,(o.status IN ('pending','confirmed') 
 (o.status='delivered' AND EXISTS(SELECT 1 FROM jsonb_array_elements(o.items) x WHERE (x->>'quantity')::int >
  (SELECT coalesce(sum(r.quantity),0) FROM return_requests r WHERE r.order_id=o.id AND r.line_id=(x->>'line_id')::uuid AND r.status<>'rejected'))) AS can_return FROM orders o"}
 fn prepare(b:&NewOrder)->Result<BTreeMap<(String,String),i32>>{
+ // Keep the prior structural guard for recognizing an identical historical
+ // request. The new phone validity check below gates ALL new transactions.
  if !text_in(&b.customer_name,1,120)||!text_in(&b.phone,6,32)||!text_in(&b.delivery_address,0,550)||!text_in(&b.note,0,1000)||!matches!(b.payment_method.as_str(),"cod"|"sandbox") || (b.payment_method=="cod"&&b.payment_attempt_id.is_some())||b.items.is_empty()||b.items.len()>100{return Err(bad("Kiểm tra thông tin giao hàng, thanh toán và giỏ hàng."))}
  let mut m=BTreeMap::new();for x in &b.items{if !valid_id(&x.product_id)||!valid_id(&x.variant_id)||!(1..=99).contains(&x.quantity){return Err(bad("Biến thể/số lượng không hợp lệ."));}
  if m.insert((x.product_id.clone(),x.variant_id.clone()),x.quantity).is_some(){return Err(bad("Trùng cấu hình trong giỏ."));}}Ok(m)
+}
+fn validate_new_buyer_phone(phone:&str)->Result<()>{
+ if buyer_phone_valid(phone){Ok(())}else{Err(bad("Số điện thoại cần có từ 7 đến 18 chữ số, tối đa 24 ký tự, chỉ dùng chữ số, dấu cách hoặc dấu +."))}
+}
+fn replay_id(existing:Option<(Uuid,Option<Value>)>,body:&Value)->Result<Option<Uuid>>{
+ match existing{
+  None=>Ok(None),
+  Some((id,input)) if input.as_ref()==Some(body)=>Ok(Some(id)),
+  Some(_)=>Err(conflict("Khóa xác nhận đã dùng cho nội dung khác.")),
+ }
 }
 pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderMap,Json(mut b):Json<NewOrder>)->Result<(StatusCode,Json<Order>)>{
  b.customer_email=captured_email(b.customer_email.as_deref())?;
  let lines=prepare(&b)?;let key=h.get("idempotency-key").and_then(|v|v.to_str().ok()).filter(|s|(16..=120).contains(&s.len())&&s.bytes().all(|b|b.is_ascii_alphanumeric()||b"-_.".contains(&b))).ok_or_else(||bad("Thiếu khóa xác nhận đơn hợp lệ."))?;
  let body=serde_json::to_value(&b).expect("typed order JSON");
+ if let Err(invalid)=validate_new_buyer_phone(&b.phone){
+  // A previously accepted historical request may contain a now-invalid
+  // phone. Preserve exact identical idempotent replay without a transaction,
+  // write, stock/slot mutation or reconstructed snapshot. Owner/key and
+  // exact stored input remain required; any new invalid order is refused.
+  let existing=sqlx::query_as::<_,(Uuid,Option<Value>)>("SELECT id,request_body FROM orders WHERE owner_id=$1 AND idempotency_key=$2").bind(s.owner).bind(key).fetch_optional(&a.db).await?;
+  if let Some(id)=replay_id(existing,&body)?{
+   let o=sqlx::query_as::<_,Order>(&format!("{} WHERE o.id=$1 AND o.owner_id=$2",query_order())).bind(id).bind(s.owner).fetch_one(&a.db).await?;
+   return Ok((StatusCode::OK,Json(o)))
+  }
+  return Err(invalid)
+ }
  let mut tx=a.db.begin().await?;sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))").bind(format!("{}:{key}",s.owner)).execute(&mut *tx).await?;
- if let Some((id,input))=sqlx::query_as::<_,(Uuid,Option<Value>)>("SELECT id,request_body FROM orders WHERE owner_id=$1 AND idempotency_key=$2").bind(s.owner).bind(key).fetch_optional(&mut *tx).await?{
- if input.as_ref()!=Some(&body){return Err(conflict("Khóa xác nhận đã dùng cho nội dung khác."));}
+ let existing=sqlx::query_as::<_,(Uuid,Option<Value>)>("SELECT id,request_body FROM orders WHERE owner_id=$1 AND idempotency_key=$2").bind(s.owner).bind(key).fetch_optional(&mut *tx).await?;
+ if let Some(id)=replay_id(existing,&body)?{
  let o=sqlx::query_as::<_,Order>(&format!("{} WHERE o.id=$1",query_order())).bind(id).fetch_one(&mut *tx).await?;tx.commit().await?;return Ok((StatusCode::OK,Json(o)))}
  let mut snapshots=vec![];
  for ((product_id,variant_id),quantity) in lines{
@@ -181,4 +205,33 @@ mod email_snapshot_tests {
   let b:NewOrder=serde_json::from_value(raw.clone()).unwrap();
   assert_eq!(serde_json::to_value(b).unwrap(),raw);
  }
+}
+
+#[cfg(test)]
+mod buyer_phone_prepare_tests {
+ use super::*;
+ #[test]fn new_contact_guard_rejects_invalid_without_any_transaction(){
+  // Pure dummy DTO only; never invokes place, a database, or any order endpoint.
+  let mut raw=json!({"items":[{"product_id":"dummy","variant_id":"dummy","quantity":1}],"quote_id":"00000000-0000-0000-0000-000000000001","customer_name":"Synthetic QA","phone":"+84 900 123 456","payment_method":"cod"});
+  let good:NewOrder=serde_json::from_value(raw.clone()).unwrap();
+  assert_eq!(prepare(&good).ok().unwrap().len(),1);
+  assert!(validate_new_buyer_phone(&good.phone).is_ok());
+  assert_eq!(good.phone,"+84 900 123 456");
+  let body=serde_json::to_value(&good).unwrap();assert_eq!(body["phone"],raw["phone"]);
+  for value in ["090123","   +   ","1234567spam","1234567890123456789"]{
+   raw["phone"]=json!(value);let bad:NewOrder=serde_json::from_value(raw.clone()).unwrap();
+   let err=validate_new_buyer_phone(&bad.phone).err().expect("reject invalid new contact before transaction");
+   assert_eq!(err.0,StatusCode::UNPROCESSABLE_ENTITY);
+  }
+ }
+ #[test]fn identical_legacy_replay_only_pure_comparison(){
+  let id=Uuid::from_u128(42);
+  let old=json!({"phone":"090123","note":"dummy"});let changed=json!({"phone":"090123","note":"different"});
+  assert!(validate_new_buyer_phone("090123").is_err());
+  assert_eq!(replay_id(None,&old).ok().unwrap(),None);
+  assert_eq!(replay_id(Some((id,Some(old.clone()))),&old).ok().unwrap(),Some(id));
+  assert_eq!(replay_id(Some((id,Some(old))),&changed).err().unwrap().0,StatusCode::CONFLICT);
+  assert_eq!(replay_id(Some((id,None)),&changed).err().unwrap().0,StatusCode::CONFLICT);
+ }
+
 }

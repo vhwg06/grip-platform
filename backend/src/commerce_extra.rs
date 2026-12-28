@@ -16,10 +16,9 @@ type Tx<'a>=sqlx::Transaction<'a,sqlx::Postgres>;
 #[derive(Deserialize)]struct NewCase{line_id:Uuid,quantity:i32,intent:String,description:String}
 #[derive(Deserialize)]struct CaseUpdate{status:String,next_step:Option<String>}
 #[derive(Serialize,FromRow)]struct Case{id:Uuid,order_id:Uuid,line_id:Uuid,quantity:i32,intent:String,description:String,status:String,next_step:Option<String>,created_at:DateTime<Utc>,updated_at:DateTime<Utc>}
-fn digits(s:&str)->String{s.chars().filter(char::is_ascii_digit).collect()}
 async fn lookup(State(a):State<App>,Extension(s):Extension<Session>,Json(i):Json<Lookup>)->Result<Json<Value>>{
  limit(&a,format!("grip:lookup:{}",s.owner),8,300).await?;
- let phone=digits(&i.phone);if !text_in(&i.reference,5,32)||!(7..=18).contains(&phone.len()){return Err(notfound())}
+ let phone=lookup_phone_digits(&i.phone).ok_or_else(notfound)?;if !text_in(&i.reference,5,32){return Err(notfound())}
  let reference=i.reference.trim().to_uppercase();if !reference.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'-'){return Err(notfound())}
  limit(&a,format!("grip:lookup-ref:{reference}"),30,300).await?;
  let v:Option<Value>=sqlx::query_scalar("SELECT jsonb_build_object('code',code,'status',status,'created_at',created_at,'total_vnd',total_vnd,'items',(SELECT jsonb_agg(jsonb_build_object('name',item->>'name','quantity',item->'quantity','variant_label',item->>'variant_label')) FROM jsonb_array_elements(items) item),'fulfillment_groups',(SELECT coalesce(jsonb_agg(jsonb_build_object('label',s.label,'method',s.method,'slot',f.slot,'status',f.status) ORDER BY f.created_at),'[]'::jsonb) FROM order_fulfillments f JOIN fulfillment_services s ON s.id=f.service_id WHERE f.order_id=orders.id)) FROM orders WHERE code=$1 AND regexp_replace(phone,'[^0-9]','','g')=$2")
