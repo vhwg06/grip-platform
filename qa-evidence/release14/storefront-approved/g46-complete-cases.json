@@ -1,0 +1,613 @@
+{
+  "candidate": "14bc230ab7f3fca270db276daf8b34639a7e3c96",
+  "scope_verdicts": {
+    "G46": "PASS scoped exact R13 defect and ordinary canonical block authoring/edit/reorder/remove, invalid media/product and previous published revision preservation. Deactivated category branch not assessable via current supported picker without extra public product fixture; no bypass.",
+    "G45": "PARTIAL article taxonomy and type positive/negative only; guide and landing missing",
+    "G48": "PARTIAL article normal public discovery search and SEO title/description, canonical CTA; other types/global search not tested"
+  },
+  "cases": [
+    {
+      "id": "G46-invalid-alt",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nBản nháp\n\nQA R14 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nTiêu đề SEO\nMô tả SEO\nLưu bản nháp\nXuất bản\nBản nháp\nHình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "G46-reorder-persist",
+      "status": "PASS",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nBản nháp\n\nQA R14 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung",
+        "category_options": [
+          [
+            "all",
+            "Tất cả sản phẩm",
+            false
+          ],
+          [
+            "bench",
+            "Ghế băng",
+            true
+          ]
+        ],
+        "public_categories": [
+          "Ghế băng"
+        ]
+      }
+    },
+    {
+      "id": "G46-preview-exact",
+      "status": "PASS",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Quay lại bản nháp\nÝ tưởng/Bài viết\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nBài viết\n\nQA R14 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →",
+        "links": [
+          [
+            "",
+            "#/products/moc"
+          ],
+          [
+            "Ghế băng Mộc",
+            "#/products/moc"
+          ],
+          [
+            "Khám phá ghế băng →",
+            "#/catalog?category=bench"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "G46-private-draft",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nNội dung không khả dụng\nTrở lại Ý tưởng"
+    },
+    {
+      "id": "G46-valid-category-publish-r14",
+      "status": "PASS",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R14 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung",
+        "responses": [
+          {
+            "url": "http://127.0.0.1:5231/api/v1/admin/content/dc3453c7-1669-4bdb-910c-ec941fa6f719/publish",
+            "status": 200,
+            "body": {
+              "id": "dc3453c7-1669-4bdb-910c-ec941fa6f719",
+              "slug": "qa-r14-zinnia",
+              "title": "QA R14 Zinnia Article",
+              "summary": "QA bài viết chọn ghế",
+              "kind": "article",
+              "tags": [
+                "Phòng bếp"
+              ],
+              "blocks": [
+                {
+                  "kind": "heading",
+                  "value": "QA bước đo và chọn"
+                },
+                {
+                  "kind": "paragraph",
+                  "value": "QA bước 1 đo không gian."
+                },
+                {
+                  "kind": "media",
+                  "value": "/assets/storefront/21a9cbcb40e42432.webp",
+                  "alt": "Ghế băng mẫu minh họa QA R14"
+                },
+                {
+                  "kind": "product",
+                  "value": "moc"
+                },
+                {
+                  "kind": "category",
+                  "value": "bench"
+                }
+              ],
+              "seo_title": "QA R14 Zinnia SEO",
+              "seo_description": "QA bài viết SEO mô tả",
+              "status": "published",
+              "revision": 3,
+              "has_draft_changes": false,
+              "featured_rank": null,
+              "publish_at": null,
+              "unpublish_at": null,
+              "schedule_error": null,
+              "updated_at": "2026-12-28T02:10:48.350433Z"
+            }
+          },
+          {
+            "url": "http://127.0.0.1:5231/api/v1/admin/content/dc3453c7-1669-4bdb-910c-ec941fa6f719",
+            "status": 200,
+            "body": {
+              "id": "dc3453c7-1669-4bdb-910c-ec941fa6f719",
+              "slug": "qa-r14-zinnia",
+              "title": "QA R14 Zinnia Article",
+              "summary": "QA bài viết chọn ghế",
+              "kind": "article",
+              "tags": [
+                "Phòng bếp"
+              ],
+              "blocks": [
+                {
+                  "kind": "heading",
+                  "value": "QA revised heading private only"
+                },
+                {
+                  "kind": "paragraph",
+                  "value": "QA bước 1 đo không gian."
+                },
+                {
+                  "kind": "media",
+                  "value": "/assets/storefront/21a9cbcb40e42432.webp",
+                  "alt": ""
+                },
+                {
+                  "kind": "product",
+                  "value": ""
+                },
+                {
+                  "kind": "category",
+                  "value": "bench"
+                }
+              ],
+              "seo_title": "QA R14 Zinnia SEO",
+              "seo_description": "QA bài viết SEO mô tả",
+              "status": "published",
+              "revision": 4,
+              "has_draft_changes": true,
+              "featured_rank": null,
+              "publish_at": null,
+              "unpublish_at": null,
+              "schedule_error": null,
+              "updated_at": "2026-12-28T02:12:15.244887Z"
+            }
+          },
+          {
+            "url": "http://127.0.0.1:5231/api/v1/admin/references",
+            "status": 200,
+            "body": {
+              "id": "3e3487df-a620-45db-b3f2-f0e2a049fded",
+              "kind": "category",
+              "code": "qa_r14_cms_category",
+              "name": "QA R14 CMS category",
+              "description": "",
+              "position": 0,
+              "active": true,
+              "parent_id": null,
+              "value_kind": null,
+              "unit": null,
+              "unit_family": null,
+              "target_kind": null,
+              "swatch": null,
+              "selling_unit": null,
+              "quantity": null,
+              "base_unit": null,
+              "ever_used": false,
+              "revision": 1
+            }
+          },
+          {
+            "url": "http://127.0.0.1:5231/api/v1/promotions/catalog-prices",
+            "status": 200,
+            "body": {
+              "lines": [
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 3190000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 3190000,
+                  "product_id": "moc",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                },
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 2480000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 2480000,
+                  "product_id": "noma",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                },
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 3190000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 3190000,
+                  "product_id": "cella",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                }
+              ]
+            }
+          },
+          {
+            "url": "http://127.0.0.1:5231/api/v1/admin/content/dc3453c7-1669-4bdb-910c-ec941fa6f719",
+            "status": 200,
+            "body": {
+              "id": "dc3453c7-1669-4bdb-910c-ec941fa6f719",
+              "slug": "qa-r14-zinnia",
+              "title": "QA R14 Zinnia Article",
+              "summary": "QA bài viết chọn ghế",
+              "kind": "article",
+              "tags": [
+                "Phòng bếp"
+              ],
+              "blocks": [
+                {
+                  "kind": "heading",
+                  "value": "QA bước đo và chọn"
+                },
+                {
+                  "kind": "paragraph",
+                  "value": "QA bước 1 đo không gian."
+                },
+                {
+                  "kind": "media",
+                  "value": "/assets/storefront/21a9cbcb40e42432.webp",
+                  "alt": "Ghế băng mẫu minh họa QA R14"
+                },
+                {
+                  "kind": "product",
+                  "value": "moc"
+                },
+                {
+                  "kind": "category",
+                  "value": "bench"
+                },
+                {
+                  "kind": "callout",
+                  "value": ""
+                }
+              ],
+              "seo_title": "QA R14 Zinnia SEO",
+              "seo_description": "QA bài viết SEO mô tả",
+              "status": "published",
+              "revision": 5,
+              "has_draft_changes": true,
+              "featured_rank": null,
+              "publish_at": null,
+              "unpublish_at": null,
+              "schedule_error": null,
+              "updated_at": "2026-12-28T02:13:11.456655Z"
+            }
+          },
+          {
+            "url": "http://127.0.0.1:5231/api/v1/promotions/catalog-prices",
+            "status": 200,
+            "body": {
+              "lines": [
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 3190000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 3190000,
+                  "product_id": "moc",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                },
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 2480000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 2480000,
+                  "product_id": "noma",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                },
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 3190000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 3190000,
+                  "product_id": "cella",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                }
+              ]
+            }
+          },
+          {
+            "url": "http://127.0.0.1:5231/api/v1/admin/content/dc3453c7-1669-4bdb-910c-ec941fa6f719",
+            "status": 200,
+            "body": {
+              "id": "dc3453c7-1669-4bdb-910c-ec941fa6f719",
+              "slug": "qa-r14-zinnia",
+              "title": "QA R14 Zinnia Article",
+              "summary": "QA bài viết chọn ghế",
+              "kind": "article",
+              "tags": [
+                "Phòng bếp"
+              ],
+              "blocks": [
+                {
+                  "kind": "heading",
+                  "value": "QA bước đo và chọn"
+                },
+                {
+                  "kind": "paragraph",
+                  "value": "QA bước 1 đo không gian."
+                },
+                {
+                  "kind": "media",
+                  "value": "/assets/storefront/21a9cbcb40e42432.webp",
+                  "alt": "Ghế băng mẫu minh họa QA R14"
+                },
+                {
+                  "kind": "product",
+                  "value": "moc"
+                },
+                {
+                  "kind": "category",
+                  "value": "bench"
+                }
+              ],
+              "seo_title": "QA R14 Zinnia SEO",
+              "seo_description": "QA bài viết SEO mô tả",
+              "status": "published",
+              "revision": 6,
+              "has_draft_changes": false,
+              "featured_rank": null,
+              "publish_at": null,
+              "unpublish_at": null,
+              "schedule_error": null,
+              "updated_at": "2026-12-28T02:13:29.643532Z"
+            }
+          },
+          {
+            "url": "http://127.0.0.1:5231/api/v1/promotions/catalog-prices",
+            "status": 200,
+            "body": {
+              "lines": [
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 3190000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 3190000,
+                  "product_id": "moc",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                },
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 2480000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 2480000,
+                  "product_id": "noma",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                },
+                {
+                  "automatic": null,
+                  "automatic_vnd": 0,
+                  "base_unit_vnd": 3190000,
+                  "coupon_vnd": 0,
+                  "effective_unit_vnd": 3190000,
+                  "product_id": "cella",
+                  "quantity": 1,
+                  "variant_id": "natural"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "G46-public-exact-order-media",
+      "status": "PASS",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Bài viết\n\nBài viết\n\nQA R14 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →",
+        "geom": {
+          "width": 1440,
+          "scroll": 1440,
+          "headings": [
+            [
+              "H1",
+              "QA R14 Zinnia Article"
+            ],
+            [
+              "H2",
+              "QA bước đo và chọn"
+            ],
+            [
+              "H3",
+              "Ghế băng Mộc"
+            ]
+          ],
+          "img": [
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "Ghế băng mẫu minh họa QA R14",
+              836,
+              669,
+              true
+            ],
+            [
+              "Ghế băng Mộc",
+              350,
+              355,
+              true
+            ]
+          ],
+          "detail": []
+        }
+      }
+    },
+    {
+      "id": "G46-public-category-navigation",
+      "status": "PASS",
+      "observed": {
+        "url": "http://127.0.0.1:5231/#/catalog?category=bench",
+        "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 3 / 3\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+      }
+    },
+    {
+      "id": "G46-public-product-navigation",
+      "status": "PASS",
+      "observed": {
+        "url": "http://127.0.0.1:5231/#/products/moc",
+        "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tự nhiên\n\nMã sản phẩm: MOC-NATURAL\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+      }
+    },
+    {
+      "id": "G46-mobile-public-reflow",
+      "status": "PASS",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nÝ tưởng/Bài viết\n\nBài viết\n\nQA R14 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →",
+        "geom": {
+          "width": 390,
+          "scroll": 390,
+          "headings": [
+            [
+              "H1",
+              "QA R14 Zinnia Article"
+            ],
+            [
+              "H2",
+              "QA bước đo và chọn"
+            ],
+            [
+              "H3",
+              "Ghế băng Mộc"
+            ]
+          ],
+          "img": [
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "Ghế băng mẫu minh họa QA R14",
+              350,
+              280,
+              true
+            ],
+            [
+              "Ghế băng Mộc",
+              350,
+              174,
+              true
+            ]
+          ],
+          "detail": []
+        }
+      }
+    },
+    {
+      "id": "G46-mobile-category-navigation",
+      "status": "PASS",
+      "observed": {
+        "url": "http://127.0.0.1:5231/#/catalog?category=bench",
+        "body": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 3 / 3\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+      }
+    },
+    {
+      "id": "G45-G48-public-discovery-positive",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n1 kết quả · Phòng bếp\nXóa bộ lọc\n\nBài viết\nQA R14 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp"
+    },
+    {
+      "id": "G45-G48-public-discovery-type-exclusion",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n0 kết quả · Phòng bếp\nXóa bộ lọc\n\nChưa có nội dung phù hợp. Thử một phòng hoặc chủ đề khác."
+    },
+    {
+      "id": "G48-public-seo-meta",
+      "status": "PASS",
+      "observed": {
+        "title": "QA R14 Zinnia SEO · GRIP",
+        "description": "QA bài viết SEO mô tả"
+      }
+    },
+    {
+      "id": "G46-invalid-revision-refused",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R14 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nHình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.\nKhối 4: kiểm tra nội dung.\nKhối sản phẩm tham chiếu mục không còn khả dụng.\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "G46-prior-public-preserved",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nÝ tưởng/Bài viết\n\nBài viết\n\nQA R14 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →"
+    },
+    {
+      "id": "G46-invalid-product-field-validation",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R14 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nHình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.\nKhối 4: kiểm tra nội dung.\nKhối sản phẩm tham chiếu mục không còn khả dụng.\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "G46-new-category-fixture-discovery",
+      "status": "OBSERVED",
+      "observed": {
+        "options": [
+          [
+            "all",
+            "Tất cả sản phẩm",
+            false
+          ],
+          [
+            "bench",
+            "Ghế băng",
+            true
+          ]
+        ],
+        "public_categories": [
+          "Ghế băng"
+        ]
+      }
+    },
+    {
+      "id": "G46-add-remove-edit-reload",
+      "status": "INVALID_HARNESS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nĐã xuất bản\n\nQA R14 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\n6. Ghi chú\n↑↓Xóa\nNội dung\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nKhối 6: kiểm tra nội dung.\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung",
+      "note": "First remove attempt opened confirm prompt but did not click Bỏ khối. Corrected ordinary confirm/save/reload passes, not app defect."
+    },
+    {
+      "id": "G46-add-remove-edit-reload-corrected",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nĐã xuất bản\n\nQA R14 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    }
+  ]
+}
