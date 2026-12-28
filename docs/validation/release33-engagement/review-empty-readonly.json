@@ -1,0 +1,424 @@
+{
+  "base": "4bc1a2bd0732fd7095ddfecb7d70dcc7ec21d300",
+  "source_tier": "Existing locally corroborated native-size composite crops 1002:9844 (720x480), 1002:9845 (390x600), 1003:10116 (720x520), 1003:10117 (390x620). No direct originals, not full page/pixel proof; actual surrounding Catalog/Admin layout retained.",
+  "before_actual": [
+    {
+      "width": 390,
+      "state": "pdp_empty",
+      "rect": {
+        "x": 40,
+        "y": 1678,
+        "width": 310,
+        "height": 85
+      },
+      "text": "Đánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá ›",
+      "link": {
+        "x": 40,
+        "y": 1743,
+        "width": 123,
+        "height": 17
+      }
+    },
+    {
+      "width": 390,
+      "state": "guest_reviews",
+      "empty": {
+        "x": 24,
+        "y": 286,
+        "width": 342,
+        "height": 88
+      }
+    },
+    {
+      "width": 720,
+      "state": "pdp_empty",
+      "rect": {
+        "x": 40,
+        "y": 1986.765625,
+        "width": 640,
+        "height": 85
+      },
+      "text": "Đánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá ›",
+      "link": {
+        "x": 40,
+        "y": 2051.765625,
+        "width": 123,
+        "height": 17
+      }
+    },
+    {
+      "width": 720,
+      "state": "guest_reviews",
+      "empty": {
+        "x": 31.671875,
+        "y": 293.671875,
+        "width": 656.65625,
+        "height": 64
+      }
+    },
+    {
+      "width": 1440,
+      "state": "pdp_empty",
+      "rect": {
+        "x": 95.984375,
+        "y": 1137,
+        "width": 1248.03125,
+        "height": 61
+      },
+      "text": "Đánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá ›",
+      "link": {
+        "x": 1189.015625,
+        "y": 1152,
+        "width": 123,
+        "height": 18
+      }
+    },
+    {
+      "width": 1440,
+      "state": "guest_reviews",
+      "empty": {
+        "x": 360,
+        "y": 353.359375,
+        "width": 720,
+        "height": 72
+      }
+    },
+    {
+      "width": 390,
+      "state": "staff_pending_empty",
+      "text": "Không có đánh giá phù hợp.",
+      "rect": {
+        "x": 20,
+        "y": 853,
+        "width": 350,
+        "height": 56
+      },
+      "filter": {
+        "x": 20,
+        "y": 496,
+        "width": 350,
+        "height": 333
+      }
+    },
+    {
+      "width": 720,
+      "state": "staff_pending_empty",
+      "text": "Không có đánh giá phù hợp.",
+      "rect": {
+        "x": 20,
+        "y": 718,
+        "width": 680,
+        "height": 56
+      },
+      "filter": {
+        "x": 20,
+        "y": 361,
+        "width": 680,
+        "height": 333
+      }
+    },
+    {
+      "width": 1440,
+      "state": "staff_pending_empty",
+      "text": "Không có đánh giá phù hợp.",
+      "rect": {
+        "x": 47.984375,
+        "y": 535,
+        "width": 1344.03125,
+        "height": 56
+      },
+      "filter": {
+        "x": 47.984375,
+        "y": 343,
+        "width": 1344.03125,
+        "height": 168
+      }
+    }
+  ],
+  "after_actual": [
+    {
+      "width": 390,
+      "state": "pdp_empty",
+      "reference": "1002:9845",
+      "panel": {
+        "x": 40,
+        "y": 1688,
+        "width": 310,
+        "height": 336
+      },
+      "heading": {
+        "x": 16,
+        "y": 21,
+        "width": 278,
+        "height": 28
+      },
+      "helper": {
+        "x": 16,
+        "y": 103,
+        "width": 278,
+        "height": 96
+      },
+      "read_link": {
+        "x": 16,
+        "y": 275,
+        "width": 128,
+        "height": 40
+      },
+      "api_count": 0,
+      "api_average": null,
+      "write_cta": false
+    },
+    {
+      "width": 390,
+      "state": "guest_to_ordinary_reviews",
+      "empty_card": {
+        "x": 24,
+        "y": 286,
+        "width": 342,
+        "height": 186
+      },
+      "exact_sign_in_return": true,
+      "eligible": false,
+      "already_submitted": false,
+      "write_cta": false,
+      "admin_boundary": 401
+    },
+    {
+      "width": 720,
+      "state": "pdp_empty",
+      "reference": "1002:9844",
+      "panel": {
+        "x": 40,
+        "y": 1996.77,
+        "width": 640,
+        "height": 397
+      },
+      "heading": {
+        "x": 24,
+        "y": 24.0,
+        "width": 592,
+        "height": 28
+      },
+      "helper": {
+        "x": 24,
+        "y": 110.0,
+        "width": 592,
+        "height": 164
+      },
+      "read_link": {
+        "x": 24,
+        "y": 333.0,
+        "width": 128,
+        "height": 40
+      },
+      "api_count": 0,
+      "api_average": null,
+      "write_cta": false
+    },
+    {
+      "width": 720,
+      "state": "guest_to_ordinary_reviews",
+      "empty_card": {
+        "x": 31.67,
+        "y": 293.67,
+        "width": 656.66,
+        "height": 186
+      },
+      "exact_sign_in_return": true,
+      "eligible": false,
+      "already_submitted": false,
+      "write_cta": false,
+      "admin_boundary": 401
+    },
+    {
+      "width": 1440,
+      "state": "pdp_empty",
+      "reference": "1002:9844",
+      "panel": {
+        "x": 95.98,
+        "y": 1155,
+        "width": 720,
+        "height": 397
+      },
+      "heading": {
+        "x": 24.0,
+        "y": 24,
+        "width": 672,
+        "height": 28
+      },
+      "helper": {
+        "x": 24.0,
+        "y": 110,
+        "width": 672,
+        "height": 164
+      },
+      "read_link": {
+        "x": 24.0,
+        "y": 333,
+        "width": 128,
+        "height": 40
+      },
+      "api_count": 0,
+      "api_average": null,
+      "write_cta": false
+    },
+    {
+      "width": 1440,
+      "state": "guest_to_ordinary_reviews",
+      "empty_card": {
+        "x": 360,
+        "y": 353.36,
+        "width": 720,
+        "height": 186
+      },
+      "exact_sign_in_return": true,
+      "eligible": false,
+      "already_submitted": false,
+      "write_cta": false,
+      "admin_boundary": 401
+    },
+    {
+      "width": 390,
+      "state": "staff_pending_empty",
+      "reference": "1003:10117",
+      "panel": {
+        "x": 20,
+        "y": 853,
+        "width": 350,
+        "height": 500
+      },
+      "heading": {
+        "x": 20,
+        "y": 87,
+        "width": 310,
+        "height": 68
+      },
+      "count": {
+        "x": 271,
+        "y": 29,
+        "width": 59,
+        "height": 30
+      },
+      "filter_context": {
+        "x": 20,
+        "y": 215,
+        "width": 310,
+        "height": 18
+      },
+      "applied_state": "pending",
+      "authoritative_rows": 0
+    },
+    {
+      "width": 390,
+      "state": "staff_filter_no_match",
+      "applied_pending_search_rating_date": true,
+      "distinct_generic_no_global_count": true,
+      "local_day_bounds_preserved": true,
+      "other_states": [
+        "published",
+        "rejected",
+        "hidden"
+      ],
+      "pending_restored": true,
+      "paging_disabled_on_empty": true,
+      "moderation_actions_absent": true
+    },
+    {
+      "width": 720,
+      "state": "staff_pending_empty",
+      "reference": "1003:10116",
+      "panel": {
+        "x": 20,
+        "y": 718,
+        "width": 680,
+        "height": 520
+      },
+      "heading": {
+        "x": 40,
+        "y": 91,
+        "width": 600,
+        "height": 72
+      },
+      "count": {
+        "x": 581,
+        "y": 33,
+        "width": 59,
+        "height": 30
+      },
+      "filter_context": {
+        "x": 40,
+        "y": 239,
+        "width": 600,
+        "height": 18
+      },
+      "applied_state": "pending",
+      "authoritative_rows": 0
+    },
+    {
+      "width": 720,
+      "state": "staff_filter_no_match",
+      "applied_pending_search_rating_date": true,
+      "distinct_generic_no_global_count": true,
+      "local_day_bounds_preserved": true,
+      "other_states": [
+        "published",
+        "rejected",
+        "hidden"
+      ],
+      "pending_restored": true,
+      "paging_disabled_on_empty": true,
+      "moderation_actions_absent": true
+    },
+    {
+      "width": 1440,
+      "state": "staff_pending_empty",
+      "reference": "1003:10116",
+      "panel": {
+        "x": 47.98,
+        "y": 535,
+        "width": 720,
+        "height": 520
+      },
+      "heading": {
+        "x": 40.0,
+        "y": 91,
+        "width": 640,
+        "height": 36
+      },
+      "count": {
+        "x": 621.0,
+        "y": 33,
+        "width": 59,
+        "height": 30
+      },
+      "filter_context": {
+        "x": 40.0,
+        "y": 203,
+        "width": 640,
+        "height": 18
+      },
+      "applied_state": "pending",
+      "authoritative_rows": 0
+    },
+    {
+      "width": 1440,
+      "state": "staff_filter_no_match",
+      "applied_pending_search_rating_date": true,
+      "distinct_generic_no_global_count": true,
+      "local_day_bounds_preserved": true,
+      "other_states": [
+        "published",
+        "rejected",
+        "hidden"
+      ],
+      "pending_restored": true,
+      "paging_disabled_on_empty": true,
+      "moderation_actions_absent": true
+    },
+    {
+      "state": "mutation_guard",
+      "review_or_order_or_moderation_writes": 0
+    }
+  ],
+  "limitations": "Source public shows conditional Write illustration, actual empty fixture guest/ordinary ineligible, so only read navigation and approval/eligibility explanation, exact sign-in return to dedicated review route. No fake average or review count. Pending 0 only successful unfiltered first-page empty; other/search filters generic no-match with applied context. Source action/mini header and overall component heights differ due real surrounding page and lack of eligible Write. Positive eligibility, populated moderation transitions, actual populated pagination remain unverified. No review/order/moderation writes."
+}
