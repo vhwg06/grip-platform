@@ -1,0 +1,413 @@
+{
+  "make-QA R35 Studio": [
+    [
+      "POST",
+      201,
+      "membership/businesses"
+    ]
+  ],
+  "make-QA R35 Office": [
+    [
+      "POST",
+      201,
+      "membership/businesses"
+    ]
+  ],
+  "own-active-ref-summary": {
+    "count": 2,
+    "two_distinct": true,
+    "roles": [
+      {
+        "name": "QA R35 Studio",
+        "role": "owner",
+        "status": "active"
+      },
+      {
+        "name": "QA R35 Office",
+        "role": "owner",
+        "status": "active"
+      }
+    ]
+  },
+  "1079-20978-geometry": {
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": 720,
+      "h": 620
+    },
+    "padding": [
+      "44px",
+      "39px",
+      "60px",
+      "39px"
+    ],
+    "heading": {
+      "x": 40,
+      "y": 45,
+      "width": 640,
+      "height": 36,
+      "top": 45,
+      "right": 680,
+      "bottom": 81,
+      "left": 40
+    },
+    "radios": [
+      {
+        "name": "QA R35 Studio\nĐang hoạt động · Vai trò Chủ sở hữu",
+        "checked": false,
+        "disabled": false,
+        "card": {
+          "x": 40,
+          "y": 187,
+          "width": 640,
+          "height": 66,
+          "top": 187,
+          "right": 680,
+          "bottom": 253,
+          "left": 40
+        }
+      },
+      {
+        "name": "QA R35 Office\nĐang hoạt động · Vai trò Chủ sở hữu\nĐang chọn",
+        "checked": true,
+        "disabled": false,
+        "card": {
+          "x": 40,
+          "y": 269,
+          "width": 640,
+          "height": 66,
+          "top": 269,
+          "right": 680,
+          "bottom": 335,
+          "left": 40
+        }
+      }
+    ],
+    "doc": [
+      720,
+      620,
+      720,
+      684
+    ],
+    "continue": {
+      "x": 40,
+      "y": 439,
+      "width": 140,
+      "height": 48
+    }
+  },
+  "1079-20978-native": {
+    "sha256": "4fbce79fa2ded594146e94decd2abed1d4bbbfebcd6c82c7e01d836cd6587839",
+    "viewport": [
+      720,
+      620
+    ]
+  },
+  "1079-20978": {
+    "sha256": "31f3edc0e497f72b6b5fedc19ea47f27f99f7bbef25f24d76f5d74a0f579926c",
+    "viewport": {
+      "width": 720,
+      "height": 620
+    },
+    "scrollWidth": 720
+  },
+  "720-keyboard-ref-change": {
+    "old_known_ref": true,
+    "new_known_ref": true,
+    "distinct": true,
+    "target_name": "QA R35 Studio",
+    "checked": true
+  },
+  "720-selected-context": {
+    "name": "QA R35 Studio",
+    "owner_visible": true,
+    "other_name_absent": true
+  },
+  "1109-1004-geometry": {
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 560
+    },
+    "padding": [
+      "32px",
+      "23px",
+      "44px",
+      "23px"
+    ],
+    "heading": {
+      "x": 24,
+      "y": 33,
+      "width": 342,
+      "height": 36,
+      "top": 33,
+      "right": 366,
+      "bottom": 69,
+      "left": 24
+    },
+    "radios": [
+      {
+        "name": "QA R35 Studio\nĐang hoạt động · Vai trò Chủ sở hữu\nĐang chọn",
+        "checked": true,
+        "disabled": false,
+        "card": {
+          "x": 24,
+          "y": 163,
+          "width": 342,
+          "height": 66,
+          "top": 163,
+          "right": 366,
+          "bottom": 229,
+          "left": 24
+        }
+      },
+      {
+        "name": "QA R35 Office\nĐang hoạt động · Vai trò Chủ sở hữu",
+        "checked": false,
+        "disabled": false,
+        "card": {
+          "x": 24,
+          "y": 245,
+          "width": 342,
+          "height": 66,
+          "top": 245,
+          "right": 366,
+          "bottom": 311,
+          "left": 24
+        }
+      }
+    ],
+    "doc": [
+      390,
+      560,
+      390,
+      624
+    ],
+    "continue": {
+      "x": 24,
+      "y": 403,
+      "width": 342,
+      "height": 48
+    }
+  },
+  "1109-1004-native": {
+    "sha256": "69da4baafb712f186a0dbe2dcad768df5bcc4d724d9a50f32bf457451341ca3e",
+    "viewport": [
+      390,
+      560
+    ]
+  },
+  "1109-1004": {
+    "sha256": "c7325084e7d38f449912e8f39ee7bbaafea7973a287f8c51dc1eb06c4954a541",
+    "viewport": {
+      "width": 390,
+      "height": 560
+    },
+    "scrollWidth": 390
+  },
+  "390-keyboard-ref-change": {
+    "old_known_ref": true,
+    "new_known_ref": true,
+    "distinct": true,
+    "target_name": "QA R35 Office",
+    "checked": true
+  },
+  "390-selected-context": {
+    "name": "QA R35 Office",
+    "owner_visible": true,
+    "other_name_absent": true
+  },
+  "responsive-320-geometry": {
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "h": 560
+    },
+    "padding": [
+      "32px",
+      "23px",
+      "44px",
+      "23px"
+    ],
+    "heading": {
+      "x": 24,
+      "y": 33,
+      "width": 272,
+      "height": 36,
+      "top": 33,
+      "right": 296,
+      "bottom": 69,
+      "left": 24
+    },
+    "radios": [
+      {
+        "name": "QA R35 Studio\nĐang hoạt động · Vai trò Chủ sở hữu",
+        "checked": false,
+        "disabled": false,
+        "card": {
+          "x": 24,
+          "y": 187,
+          "width": 272,
+          "height": 66,
+          "top": 187,
+          "right": 296,
+          "bottom": 253,
+          "left": 24
+        }
+      },
+      {
+        "name": "QA R35 Office\nĐang hoạt động · Vai trò Chủ sở hữu\nĐang chọn",
+        "checked": true,
+        "disabled": false,
+        "card": {
+          "x": 24,
+          "y": 269,
+          "width": 272,
+          "height": 84,
+          "top": 269,
+          "right": 296,
+          "bottom": 353,
+          "left": 24
+        }
+      }
+    ],
+    "doc": [
+      320,
+      560,
+      320,
+      624
+    ],
+    "continue": {
+      "x": 24,
+      "y": 445,
+      "width": 272,
+      "height": 48
+    }
+  },
+  "responsive-320-native": {
+    "sha256": "09ba2c28dde296dbef70d65863686534b60803b6cbcf57a7ee2c8353cf68b073",
+    "viewport": [
+      320,
+      560
+    ]
+  },
+  "responsive-320": {
+    "sha256": "f49e1fa14ffbcac223a9b9683b9f86c274425ee0ea24daf180ced533f6ed74ba",
+    "viewport": {
+      "width": 320,
+      "height": 560
+    },
+    "scrollWidth": 320
+  },
+  "320-keyboard-ref-change": {
+    "old_known_ref": true,
+    "new_known_ref": true,
+    "distinct": true,
+    "target_name": "QA R35 Studio",
+    "checked": true
+  },
+  "320-selected-context": {
+    "name": "QA R35 Studio",
+    "owner_visible": true,
+    "other_name_absent": true
+  },
+  "desktop-1440-geometry": {
+    "box": {
+      "x": 360,
+      "y": 72,
+      "w": 720,
+      "h": 620
+    },
+    "padding": [
+      "44px",
+      "39px",
+      "60px",
+      "39px"
+    ],
+    "heading": {
+      "x": 400,
+      "y": 117,
+      "width": 640,
+      "height": 36,
+      "top": 117,
+      "right": 1040,
+      "bottom": 153,
+      "left": 400
+    },
+    "radios": [
+      {
+        "name": "QA R35 Studio\nĐang hoạt động · Vai trò Chủ sở hữu\nĐang chọn",
+        "checked": true,
+        "disabled": false,
+        "card": {
+          "x": 400,
+          "y": 259,
+          "width": 640,
+          "height": 66,
+          "top": 259,
+          "right": 1040,
+          "bottom": 325,
+          "left": 400
+        }
+      },
+      {
+        "name": "QA R35 Office\nĐang hoạt động · Vai trò Chủ sở hữu",
+        "checked": false,
+        "disabled": false,
+        "card": {
+          "x": 400,
+          "y": 341,
+          "width": 640,
+          "height": 66,
+          "top": 341,
+          "right": 1040,
+          "bottom": 407,
+          "left": 400
+        }
+      }
+    ],
+    "doc": [
+      1440,
+      900,
+      1440,
+      900
+    ],
+    "continue": {
+      "x": 400,
+      "y": 511,
+      "width": 140,
+      "height": 48
+    }
+  },
+  "desktop-1440-native": {
+    "sha256": "06e417c8ec1a771f7b746b656cf31542a4bc86dc9ca6fad03e518483414f628b",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "desktop-1440": {
+    "sha256": "06e417c8ec1a771f7b746b656cf31542a4bc86dc9ca6fad03e518483414f628b",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollWidth": 1440
+  },
+  "desktop-1440-desktop-qualifier": "Existing 1440 layout measured, no direct 1440 reference for chooser.",
+  "1440-keyboard-ref-change": {
+    "old_known_ref": true,
+    "new_known_ref": true,
+    "distinct": true,
+    "target_name": "QA R35 Office",
+    "checked": true
+  },
+  "1440-selected-context": {
+    "name": "QA R35 Office",
+    "owner_visible": true,
+    "other_name_absent": true
+  }
+}
