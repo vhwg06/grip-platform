@@ -1,0 +1,21 @@
+{
+  "candidate": "62817142841b09a52be9623484fde964145579b5",
+  "scope": "Owner explicitly approved synthetic isolated local checkout and case; no real commerce or fulfillment",
+  "cases": [
+    {
+      "id": "G38-sandbox-receipt",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nGRIP / ĐƠN HÀNG\nĐã đặt hàng thành công\n\nMã đơn giúp bạn xem lại chi tiết và theo dõi trạng thái.\n\nMã đơn hàng\nGR-67BBDF3FA3E6\nTổng đơn hàng\n3.270.000 ₫\nXem chi tiết đơn hàng"
+    },
+    {
+      "id": "G38-canceled-only-canonical",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\n← Đơn hàng của tôi\nCHI TIẾT ĐƠN HÀNG\nGR-67BBDF3FA3E6\n\nNgày đặt: 28 thg 12, 2026\n\nTrạng thái đơn hàng\nĐã hủy\nNhóm giao nhận\nNhóm 1 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐã hủy\n\nLịch hiện tại: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\nLịch sử nhóm\nLịch sử đơn hàng\nTải lại thông tin\nTải xác nhận đơn hàng (.json)\nKhông phải hóa đơn thuế hoặc chứng từ thanh toán.\nSản phẩm đã mua\nGhế băng Mộc\nGỗ tối\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-DARK\n3.190.000 ₫\nThông tin giao hàng\n\nQA Review Buyer\n\n88 QA Test Lane\n\n0900000028\n\nTóm tắt đơn hàng\nGiá sản phẩm\n3.190.000 ₫\nƯu đãi sản phẩm\n−0 ₫\nGiao nhận\n80.000 ₫\nTổng đơn hàng\n3.270.000 ₫\nThanh toán\nKhi nhận hàng\nHỗ trợ sau mua"
+    },
+    {
+      "id": "G38-canceled-only-ineligible",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá."
+    }
+  ]
+}
