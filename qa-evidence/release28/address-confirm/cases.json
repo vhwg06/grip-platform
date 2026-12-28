@@ -1,0 +1,312 @@
+[
+  [
+    "two ordinary fake addresses exist",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-720 precise target and historical consequence",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-720 future consequence distinct and in accessible description",
+    "FAIL",
+    "Thông tin Văn phòng sẽ bị xóa khỏi các lần mua sau."
+  ],
+  [
+    "confirm-720 accessible name and actual native modal",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-720 initial Hủy focused",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-720 dialog fits and no horizontal clipping",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-720 responsive logical action geometry",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-720 first Tab reaches destructive action only",
+    "PASS",
+    ""
+  ],
+  [
+    "Escape-720 closes and zero DELETE",
+    "PASS",
+    ""
+  ],
+  [
+    "Escape-720 exact original trigger restored",
+    "PASS",
+    {
+      "tag": "BUTTON",
+      "text": "Xóa",
+      "inside": false,
+      "docFocus": true
+    }
+  ],
+  [
+    "Escape-720 both synthetic addresses retained",
+    "PASS",
+    ""
+  ],
+  [
+    "Cancel-720 closes and zero DELETE",
+    "PASS",
+    ""
+  ],
+  [
+    "Cancel-720 exact original trigger restored",
+    "PASS",
+    {
+      "tag": "BUTTON",
+      "text": "Xóa",
+      "inside": false,
+      "docFocus": true
+    }
+  ],
+  [
+    "Cancel-720 both synthetic addresses retained",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-390 precise target and historical consequence",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-390 future consequence distinct and in accessible description",
+    "FAIL",
+    "Văn phòng sẽ không còn dùng cho lần mua sau."
+  ],
+  [
+    "confirm-390 accessible name and actual native modal",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-390 initial Hủy focused",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-390 dialog fits and no horizontal clipping",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-390 responsive logical action geometry",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-390 first Tab reaches destructive action only",
+    "PASS",
+    ""
+  ],
+  [
+    "Escape-390 closes and zero DELETE",
+    "PASS",
+    ""
+  ],
+  [
+    "Escape-390 exact original trigger restored",
+    "PASS",
+    {
+      "tag": "BUTTON",
+      "text": "Xóa",
+      "inside": false,
+      "docFocus": true
+    }
+  ],
+  [
+    "Escape-390 both synthetic addresses retained",
+    "PASS",
+    ""
+  ],
+  [
+    "Cancel-390 closes and zero DELETE",
+    "PASS",
+    ""
+  ],
+  [
+    "Cancel-390 exact original trigger restored",
+    "PASS",
+    {
+      "tag": "BUTTON",
+      "text": "Xóa",
+      "inside": false,
+      "docFocus": true
+    }
+  ],
+  [
+    "Cancel-390 both synthetic addresses retained",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-1440 precise target and historical consequence",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-1440 future consequence distinct and in accessible description",
+    "FAIL",
+    "Thông tin Văn phòng sẽ bị xóa khỏi các lần mua sau."
+  ],
+  [
+    "confirm-1440 accessible name and actual native modal",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-1440 initial Hủy focused",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-1440 dialog fits and no horizontal clipping",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-1440 responsive logical action geometry",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-1440 first Tab reaches destructive action only",
+    "PASS",
+    ""
+  ],
+  [
+    "Escape-1440 closes and zero DELETE",
+    "PASS",
+    ""
+  ],
+  [
+    "Escape-1440 exact original trigger restored",
+    "PASS",
+    {
+      "tag": "BUTTON",
+      "text": "Xóa",
+      "inside": false,
+      "docFocus": true
+    }
+  ],
+  [
+    "Escape-1440 both synthetic addresses retained",
+    "PASS",
+    ""
+  ],
+  [
+    "Cancel-1440 closes and zero DELETE",
+    "PASS",
+    ""
+  ],
+  [
+    "Cancel-1440 exact original trigger restored",
+    "PASS",
+    {
+      "tag": "BUTTON",
+      "text": "Xóa",
+      "inside": false,
+      "docFocus": true
+    }
+  ],
+  [
+    "Cancel-1440 both synthetic addresses retained",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-320 precise target and historical consequence",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-320 future consequence distinct and in accessible description",
+    "FAIL",
+    "QA Địa chỉ văn phòng dài để kiểm tra xuống dòng màn hình nhỏ sẽ không còn dùng cho lần mua sau."
+  ],
+  [
+    "confirm-320 accessible name and actual native modal",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-320 initial Hủy focused",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-320 dialog fits and no horizontal clipping",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-320 responsive logical action geometry",
+    "PASS",
+    ""
+  ],
+  [
+    "confirm-320 first Tab reaches destructive action only",
+    "PASS",
+    ""
+  ],
+  [
+    "Escape-320 closes and zero DELETE",
+    "PASS",
+    ""
+  ],
+  [
+    "Escape-320 exact original trigger restored",
+    "PASS",
+    {
+      "tag": "BUTTON",
+      "text": "Xóa",
+      "inside": false,
+      "docFocus": true
+    }
+  ],
+  [
+    "Escape-320 both synthetic addresses retained",
+    "PASS",
+    ""
+  ],
+  [
+    "Cancel-320 closes and zero DELETE",
+    "PASS",
+    ""
+  ],
+  [
+    "Cancel-320 exact original trigger restored",
+    "PASS",
+    {
+      "tag": "BUTTON",
+      "text": "Xóa",
+      "inside": false,
+      "docFocus": true
+    }
+  ],
+  [
+    "Cancel-320 both synthetic addresses retained",
+    "PASS",
+    ""
+  ],
+  [
+    "one intended ordinary address DELETE204 only and other retained",
+    "PASS",
+    ""
+  ]
+]
