@@ -1,0 +1,1321 @@
+{
+  "views": {
+    "initial1440": {
+      "w": 1440,
+      "docWidth": 1440,
+      "docHeight": 1367,
+      "focus": {
+        "tag": "MAIN",
+        "name": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\n",
+        "valid": null
+      },
+      "controls": [
+        {
+          "tag": "H1",
+          "type": null,
+          "label": "Thông tin người mua và giao hàng",
+          "text": "Thông tin người mua và giao hàng",
+          "rect": [
+            64,
+            160,
+            820.03,
+            38
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Đơn hàng",
+          "text": "Đơn hàng",
+          "rect": [
+            991.97,
+            192,
+            360.03,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            64,
+            266,
+            820.03,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Họ tên",
+          "text": null,
+          "rect": [
+            64,
+            350,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": false,
+          "invalid_value": true
+        },
+        {
+          "tag": "INPUT",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "text": null,
+          "rect": [
+            64,
+            456,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            64,
+            562,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": false,
+          "invalid_value": true
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Giao đến đâu?",
+          "text": "Giao đến đâu?",
+          "rect": [
+            64,
+            646,
+            820.03,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "text": null,
+          "rect": [
+            64,
+            794,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            64,
+            900,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": false,
+          "invalid_value": true
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            64,
+            1006,
+            820.03,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": false,
+          "invalid_value": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "text": "",
+          "rect": [
+            64,
+            1109,
+            820.03,
+            98
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "BUTTON",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "text": "Tiếp tục thanh toán",
+          "rect": [
+            64,
+            1239,
+            260,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        }
+      ],
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\nNhập dữ liệu cần để liên hệ và giao đúng đơn này.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng hiện tại\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "route": "/checkout"
+    },
+    "before1440": {
+      "w": 1440,
+      "docWidth": 1440,
+      "docHeight": 1367,
+      "focus": {
+        "tag": "INPUT",
+        "name": "Địa chỉ giao hàng",
+        "valid": true
+      },
+      "controls": [
+        {
+          "tag": "H1",
+          "type": null,
+          "label": "Thông tin người mua và giao hàng",
+          "text": "Thông tin người mua và giao hàng",
+          "rect": [
+            64,
+            160,
+            820.03,
+            38
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Đơn hàng",
+          "text": "Đơn hàng",
+          "rect": [
+            991.97,
+            192,
+            360.03,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            64,
+            266,
+            820.03,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Họ tên",
+          "text": null,
+          "rect": [
+            64,
+            350,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "text": null,
+          "rect": [
+            64,
+            456,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            64,
+            562,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Giao đến đâu?",
+          "text": "Giao đến đâu?",
+          "rect": [
+            64,
+            646,
+            820.03,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "text": null,
+          "rect": [
+            64,
+            794,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            64,
+            900,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            64,
+            1006,
+            820.03,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": false,
+          "invalid_value": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "text": "",
+          "rect": [
+            64,
+            1109,
+            820.03,
+            98
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "BUTTON",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "text": "Tiếp tục thanh toán",
+          "rect": [
+            64,
+            1239,
+            260,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        }
+      ],
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\nNhập dữ liệu cần để liên hệ và giao đúng đơn này.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng hiện tại\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "route": "/checkout"
+    },
+    "invalid1440": {
+      "w": 1440,
+      "docWidth": 1440,
+      "docHeight": 1367,
+      "focus": {
+        "tag": "SELECT",
+        "name": "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+        "valid": false
+      },
+      "controls": [
+        {
+          "tag": "H1",
+          "type": null,
+          "label": "Thông tin người mua và giao hàng",
+          "text": "Thông tin người mua và giao hàng",
+          "rect": [
+            64,
+            160,
+            820.03,
+            38
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Đơn hàng",
+          "text": "Đơn hàng",
+          "rect": [
+            991.97,
+            192,
+            360.03,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            64,
+            266,
+            820.03,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Họ tên",
+          "text": null,
+          "rect": [
+            64,
+            350,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "text": null,
+          "rect": [
+            64,
+            456,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            64,
+            562,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Giao đến đâu?",
+          "text": "Giao đến đâu?",
+          "rect": [
+            64,
+            646,
+            820.03,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "text": null,
+          "rect": [
+            64,
+            794,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            64,
+            900,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            64,
+            1006,
+            820.03,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": false,
+          "invalid_value": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "text": "",
+          "rect": [
+            64,
+            1109,
+            820.03,
+            98
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "BUTTON",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "text": "Tiếp tục thanh toán",
+          "rect": [
+            64,
+            1239,
+            260,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        }
+      ],
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\nNhập dữ liệu cần để liên hệ và giao đúng đơn này.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng hiện tại\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "route": "/checkout"
+    },
+    "invalid390": {
+      "w": 390,
+      "docWidth": 390,
+      "docHeight": 1472,
+      "focus": {
+        "tag": "SELECT",
+        "name": "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+        "valid": false
+      },
+      "controls": [
+        {
+          "tag": "H1",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            177,
+            342,
+            34
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Đơn hàng · 1 sản phẩm",
+          "text": "Đơn hàng · 1 sản phẩm",
+          "rect": [
+            40,
+            281,
+            160.91,
+            24
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "label": "Xem chi tiết",
+          "text": "Xem chi tiết",
+          "rect": [
+            280,
+            281,
+            70,
+            24
+          ],
+          "border": "rgb(128, 95, 36)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            423,
+            342,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Họ tên",
+          "text": null,
+          "rect": [
+            24,
+            503,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "text": null,
+          "rect": [
+            24,
+            605,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            24,
+            707,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Giao đến đâu?",
+          "text": "Giao đến đâu?",
+          "rect": [
+            24,
+            791,
+            342,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "text": null,
+          "rect": [
+            24,
+            931,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            24,
+            1033,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            24,
+            1135,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": false,
+          "invalid_value": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "text": "",
+          "rect": [
+            24,
+            1234,
+            342,
+            98
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "BUTTON",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "text": "Tiếp tục thanh toán",
+          "rect": [
+            24,
+            1364,
+            342,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        }
+      ],
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "route": "/checkout"
+    },
+    "required_empty390": {
+      "w": 390,
+      "docWidth": 390,
+      "docHeight": 1472,
+      "focus": {
+        "tag": "INPUT",
+        "name": "Số điện thoại",
+        "valid": false
+      },
+      "controls": [
+        {
+          "tag": "H1",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            177,
+            342,
+            34
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Đơn hàng · 1 sản phẩm",
+          "text": "Đơn hàng · 1 sản phẩm",
+          "rect": [
+            40,
+            281,
+            160.91,
+            24
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "label": "Xem chi tiết",
+          "text": "Xem chi tiết",
+          "rect": [
+            280,
+            281,
+            70,
+            24
+          ],
+          "border": "rgb(128, 95, 36)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            423,
+            342,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Họ tên",
+          "text": null,
+          "rect": [
+            24,
+            503,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "text": null,
+          "rect": [
+            24,
+            605,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            24,
+            707,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": false,
+          "invalid_value": true
+        },
+        {
+          "tag": "H2",
+          "type": null,
+          "label": "Giao đến đâu?",
+          "text": "Giao đến đâu?",
+          "rect": [
+            24,
+            791,
+            342,
+            30
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "valid": null,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "text": null,
+          "rect": [
+            24,
+            931,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            24,
+            1033,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": false,
+          "invalid_value": true
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            24,
+            1135,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": false,
+          "invalid_value": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "text": "",
+          "rect": [
+            24,
+            1234,
+            342,
+            98
+          ],
+          "border": "rgb(217, 208, 197)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        },
+        {
+          "tag": "BUTTON",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "text": "Tiếp tục thanh toán",
+          "rect": [
+            24,
+            1364,
+            342,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "valid": true,
+          "invalid_value": false
+        }
+      ],
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "route": "/checkout"
+    }
+  },
+  "network": [
+    {
+      "method": "GET",
+      "route": "/api/v1/catalog/products/moc",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/promotions/catalog-prices",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/products/moc/reviews",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/catalog/products/moc/recommendations",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/catalog/products/moc/resolve",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 401
+    }
+  ],
+  "local_screenshot_sha256": {
+    "initial1440.png": "ed01b8a4bbb83bdb0b65bfa2b4e91f413febd2163f052ca444e800540bffee1b",
+    "before1440.png": "636ab4becd159d9ee37b42713da20b9db106f123eeccae7ee8ace319354475ed",
+    "invalid1440.png": "14e7f2d869d2c57f89439673d9850c60db750c8ecc0461af2393fc52c21b65e9",
+    "invalid390.png": "73aa102daae2d4893145963ed3f224782f39118d42b2f7fc1eb016316a15687a",
+    "required_empty390.png": "f557fc224282598661f1de4686bd4ddd7a687e21b561de755ea5d682cbdf60d2"
+  }
+}
