@@ -26,3 +26,38 @@
  * buyer/payment/review summaries. Ordinary mobile cart lines remain compact. */
 .gr-commerce .summary-items small{display:block;color:var(--muted);font-size:12px;margin-top:3px;overflow-wrap:anywhere}
 @media(max-width:650px){.gr-commerce .summary-items.pack-lines{display:block;margin:12px 0}.gr-commerce .summary-items.pack-lines>div{gap:10px;margin:8px 0}.gr-commerce .summary-items.pack-lines>div>span{min-width:0}}
+
+/* Resolved coupon state (native desktop visual reference 1031:445).
+ * Compact resolved and editable/error states are mutually exclusive. */
+.gr-commerce .coupon-resolved{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0 24px;padding:12px 19px;min-height:64px;border:1px solid color-mix(in srgb,var(--success) 27%,var(--surface));border-radius:var(--radius-control);background:color-mix(in srgb,var(--success) 12%,var(--surface))}
+.gr-commerce .coupon-resolved>div{min-width:0;overflow-wrap:anywhere}
+.gr-commerce .coupon-resolved p{margin:0;color:var(--success);font:var(--label);line-height:1.4}
+.gr-commerce .coupon-resolved .link{flex-shrink:0;min-height:40px;padding:0 12px;color:var(--accent)}
+.gr-commerce .coupon-summary-code{font:var(--label);color:var(--accent);margin-top:6px}
+.gr-commerce .coupon-recheck{font:var(--label);color:var(--muted);margin-top:24px}
+.gr-commerce .coupon-adjust{font:var(--label);color:var(--accent);margin:20px 0 10px}
+.gr-commerce .coupon-help{margin-bottom:4px}
+.gr-commerce .coupon-next{margin-top:18px}
+@media(min-width:1024px){
+ #grip-main:has(.gr-commerce.coupon-applied){background:var(--surface);min-height:calc(100vh - 64px)}
+ .gr-commerce.coupon-applied{background:var(--surface)}
+ .gr-commerce.coupon-applied .progress{gap:0;display:grid;grid-template-columns:166px 240px 246px 1fr;margin-bottom:35px;padding-bottom:10px}
+ .gr-commerce.coupon-applied .summary{min-height:720px;background:var(--subtle);border:0;border-radius:var(--radius-surface);padding:32px 24px}
+ .gr-commerce.coupon-applied .summary>span{font:var(--label)}
+ .gr-commerce.coupon-applied .summary-items{margin:32px 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+ .gr-commerce.coupon-applied .summary-items strong{font-weight:500}
+ .gr-commerce.coupon-applied .summary .rows>div{margin:24px 0}
+ .gr-commerce.coupon-applied .summary .rows>div.total{border:0;margin-top:46px;padding:0;align-items:center}
+ .gr-commerce.coupon-applied .summary .rows>div.total dd{font:var(--page-heading)}
+ .gr-commerce.coupon-applied .summary .rows>div.total dt{color:var(--ink);font-weight:400}
+ .gr-commerce.coupon-applied .summary .coupon-recheck{margin-top:34px}
+ .gr-commerce.coupon-applied .cartline{background:transparent;border:0;border-radius:0;min-height:116px;padding:16px}
+ .gr-commerce.coupon-applied .cartline img{width:64px;height:64px;border-radius:0}
+ .gr-commerce.coupon-applied .cartline .line-name strong{font-weight:400}
+ .gr-commerce.coupon-applied .cartline .line-name .link{margin-right:12px}
+ .gr-commerce.coupon-applied .cartline .qty{gap:2px}
+ .gr-commerce.coupon-applied .cartline .qty button{width:28px;height:32px}
+ .gr-commerce.coupon-applied .coupon-resolved{margin:12px 0 56px}
+ .gr-commerce.coupon-applied .cart-continue:not(:disabled){background:var(--ink);color:var(--surface);border-color:var(--ink)}
+ .gr-commerce.coupon-applied .cart-continue{min-width:220px}
+}

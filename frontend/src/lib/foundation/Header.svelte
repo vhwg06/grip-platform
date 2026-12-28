@@ -3,6 +3,7 @@
   import badge from './assets/badge.svg';
   let { cartCount = 0, active = '/catalog' }: { cartCount?: number; active?: string } = $props();
   let menuOpen = $state(false);
+  const cartCheckout=$derived(active.split("?")[0].replace(/\/$/,"")==="/cart");
   let menuButton: HTMLButtonElement;
   const primary = [
     { href: '#/catalog', label: 'Khám phá' },
@@ -18,7 +19,14 @@
   function handleKey(e: KeyboardEvent) { if (e.key === 'Escape') closeMenu(true); }
 </script>
 <svelte:window onhashchange={() => closeMenu()} onkeydown={handleKey} />
-<header class="grip-header" data-figma-desktop="637:103" data-figma-mobile="637:104">
+<header class={["grip-header",cartCheckout&&"focused-cart"]} data-figma-desktop="637:103" data-figma-mobile="637:104">
+  {#if cartCheckout}
+    <div class="checkout-bar">
+      <a href="#/catalog" class="brand" aria-label="GRIP, trang chủ">GRIP</a>
+      <span class="checkout-label">Checkout</span>
+      <a href="#/catalog" class="checkout-exit">Thoát</a>
+    </div>
+  {/if}
   <div class="bar">
     <a href="#/catalog" class="brand" aria-label="GRIP, trang chủ">GRIP</a>
     <nav class="primary" aria-label="Điều hướng chính">{#each primary as link}
@@ -58,6 +66,13 @@
   .utility a:hover,.toggle:hover { background: var(--subtle); border-radius: 4px; }
   .badge { position:absolute; right: 1px; top: 5px; width: 12px; height: 12px; text-align:center; font: 600 8px/12px var(--font); color: var(--surface); background-repeat:no-repeat; background-position:center; }
   .toggle { display:none; background: transparent; border:0; padding:0; } .drawer {display:none;}
+  .checkout-bar{display:none}
+  @media(min-width:1024px){
+    .focused-cart .bar,.focused-cart .drawer{display:none}
+    .focused-cart .checkout-bar{display:flex;align-items:center;height:63px;max-width:1440px;margin:auto;padding:0 32px;gap:54px;font:var(--label)}
+    .checkout-label{color:var(--accent)}
+    .checkout-exit{margin-left:auto;margin-right:clamp(24px,6.4vw,92px);color:var(--muted);padding:12px 0}
+  }
   @media(max-width: 800px) {
     .bar { height: 63px; display:flex; gap: 4px; padding: 0 clamp(16px,9.23077vw,36px) 0 20px; }
     .brand {margin-right:auto;} .primary,.search span,.utility .account,.utility .saved {display:none;}

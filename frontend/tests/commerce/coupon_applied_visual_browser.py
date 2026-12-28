@@ -1,0 +1,93 @@
+"""Developer R14 desktop coupon visual + adjacent live behavior. Isolated synthetic QA only."""
+import os,json,re
+from pathlib import Path
+from datetime import datetime,timedelta
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright,expect
+BASE=os.environ["QA_WEB_URL"].rstrip("/")
+assert urlsplit(BASE).hostname in ("127.0.0.1","localhost")
+screens=Path.cwd()
+def button(p,name):return p.get_by_role("button",name=name,exact=True)
+def go(p,path):p.goto(BASE+"/#/"+path)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ["CHROMIUM"],args=["--no-sandbox"])
+ staff=b.new_page(viewport={"width":1440,"height":1080},locale="vi-VN")
+ go(staff,"admin/promotions")
+ staff.get_by_label("Email quản trị",exact=True).fill(os.environ["QA_STAFF_EMAIL"])
+ staff.get_by_label("Mật khẩu quản trị",exact=True).fill(os.environ["QA_STAFF_PASSWORD"])
+ button(staff,"Đăng nhập").click()
+ expect(staff.get_by_role("heading",name="Khuyến mãi",exact=True)).to_be_visible(timeout=15000)
+ staff.get_by_role("link",name="Tạo khuyến mãi",exact=True).first.click()
+ staff.get_by_role("textbox",name="Tên nội bộ",exact=True).fill("QA visual coupon")
+ staff.get_by_role("textbox",name="Mã khuyến mãi",exact=True).fill("GRIP10")
+ staff.get_by_role("spinbutton",name="Giá trị giảm (%)",exact=True).fill("5")
+ now=datetime.now()
+ staff.get_by_role("textbox",name="Bắt đầu",exact=True).fill((now-timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M"))
+ staff.get_by_role("textbox",name="Kết thúc",exact=True).fill((now+timedelta(days=1)).strftime("%Y-%m-%dT%H:%M"))
+ button(staff,"Lưu").click()
+ expect(button(staff,"Kích hoạt")).to_be_visible(timeout=15000)
+ button(staff,"Kích hoạt").click()
+ confirm=button(staff,"Xác nhận")
+ if confirm.count():confirm.click()
+ expect(button(staff,"Tắt khuyến mãi")).to_be_visible()
+ staff.close()
+ for width in (1440,390):
+  p=b.new_page(viewport={"width":width,"height":1080 if width==1440 else 900},locale="vi-VN")
+  errors=[];p.on("pageerror",lambda e:errors.append(str(e)));p.set_default_timeout(15000)
+  for slug,qty in (("moc",1),("noma",2)):
+   go(p,"products/"+slug)
+   for _ in range(qty-1):button(p,"Tăng số lượng").click()
+   button(p,"Thêm vào giỏ").click()
+   # Wait for authoritative pending intent to settle using header's cart count.
+   expect(p.locator("header a.cart")).to_have_attribute("aria-label",f"Giỏ hàng, {1 if slug=='moc' else 3} sản phẩm")
+  p.locator("header a.cart").click()
+  expect(p.get_by_role("heading",name="Giỏ hàng của bạn")).to_be_visible()
+  expect(p.get_by_role("complementary").get_by_text("8.150.000",exact=False).first).to_be_visible()
+  desktop=width==1440
+  if desktop:
+   expect(p.get_by_role("link",name="Thoát",exact=True)).to_be_visible()
+   expect(p.get_by_role("navigation",name="Điều hướng chính")).not_to_be_visible()
+  else:expect(p.locator("header a.cart")).to_be_visible()
+  p.get_by_text("Mã khuyến mãi",exact=True).first.click()
+  coupon=p.get_by_role("textbox",name="Mã khuyến mãi")
+  coupon.fill("WRONG-QA");button(p,"Áp dụng").click()
+  expect(p.get_by_role("status").filter(has_text="Mã không hợp lệ")).to_be_visible()
+  expect(button(p,"Tiếp tục đặt hàng")).to_be_disabled()
+  expect(p.locator(".coupon-resolved")).to_have_count(0)
+  p.screenshot(path=screens/f"coupon-invalid-{width}.png")
+  coupon.fill("GRIP10");button(p,"Áp dụng").click()
+  strip=p.locator(".coupon-resolved")
+  expect(strip.get_by_role("status")).to_contain_text("407.500")
+  expect(strip.get_by_role("status")).to_contain_text("GRIP10")
+  expect(coupon).not_to_be_visible()
+  expect(button(p,"Tiếp tục đặt hàng")).to_be_enabled()
+  expect(p.get_by_role("complementary").get_by_text("7.742.500",exact=False)).to_be_visible()
+  expect(button(p,"Gỡ mã")).to_be_focused()
+  geom=p.evaluate("""()=>{const rect=s=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);return{x:r.x,y:r.y,w:r.width,h:r.height,bg:c.backgroundColor}};return{header:rect('.grip-header'),summary:rect('.summary'),strip:rect('.coupon-resolved'),cta:rect('.cart-continue'),scrollWidth:document.documentElement.scrollWidth,width:innerWidth}}""")
+  assert geom["scrollWidth"]==width,geom
+  if desktop:
+   assert geom["header"]["h"]==64 and geom["summary"]["h"]>=720 and abs(geom["summary"]["x"]-968)<2 and abs(geom["summary"]["y"]-160)<12,geom
+   assert geom["summary"]["bg"]=="rgb(241, 236, 228)" and geom["cta"]["w"]==220 and geom["cta"]["h"]==48 and geom["cta"]["bg"]=="rgb(36, 33, 29)",geom
+   assert geom["strip"]["h"]<=80,geom
+  p.screenshot(path=screens/f"coupon-applied-{width}.png")
+  (screens/f"geometry-{width}.json").write_text(json.dumps(geom,indent=2))
+  # Real quantity repricing, never retain stale coupon amount.
+  p.locator(".cartline").filter(has_text="Ghế băng Mộc").get_by_role("button",name="Tăng số lượng").click()
+  expect(strip.get_by_role("status")).to_contain_text("567.000")
+  expect(p.get_by_role("complementary").get_by_text("10.773.000",exact=False)).to_be_visible()
+  button(p,"Gỡ mã").click()
+  expect(strip).to_have_count(0)
+  expect(coupon).to_be_focused()
+  expect(p.get_by_role("complementary").get_by_text("11.340.000",exact=False).first).to_be_visible()
+  expect(button(p,"Tiếp tục đặt hàng")).to_be_enabled()
+  p.screenshot(path=screens/f"coupon-removed-{width}.png")
+  coupon.fill("GRIP10");button(p,"Áp dụng").click()
+  expect(strip.get_by_role("status")).to_contain_text("567.000")
+  button(p,"Tiếp tục đặt hàng").click()
+  expect(p.get_by_role("heading",name="Thông tin người mua & giao hàng")).to_be_visible()
+  expect(strip).to_have_count(0)
+  expect(p.get_by_role("complementary").get_by_text("10.773.000",exact=False)).to_be_visible()
+  assert p.evaluate("document.documentElement.scrollWidth<=innerWidth") and not errors,errors
+  print("PASS coupon applied/invalid/remove/reprice/next",width,geom,flush=True)
+  p.close()
+ b.close()
