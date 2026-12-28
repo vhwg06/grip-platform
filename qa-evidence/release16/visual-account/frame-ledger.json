@@ -1,0 +1,1013 @@
+[
+  {
+    "id": "838:1454",
+    "frame": "My Orders / Projection / Desktop 1440",
+    "native": [
+      1440,
+      900
+    ],
+    "original_sha256": "109ee34aad863f3d378674b7584f2081e9f0014040bd0db9616dbfd9b9f23588",
+    "actual": {
+      "id": "838:1454",
+      "state": "actual own order projection, fixture empty unless seed",
+      "route": "/orders",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 900
+      },
+      "screenshot_sha256": "b764c2bf46c18ffd99fafee78990e3a567f2f23f37f309863ffa83498fc6e4d7",
+      "full_sha256": "b764c2bf46c18ffd99fafee78990e3a567f2f23f37f309863ffa83498fc6e4d7"
+    },
+    "verdict": "PARTIAL_FIXTURE: empty own projection vs original populated rows, compare shell only"
+  },
+  {
+    "id": "840:2210",
+    "frame": "My Orders / Projection / Mobile 390",
+    "native": [
+      390,
+      900
+    ],
+    "original_sha256": "d68a8b00ae9e90efd3c165fe2171c5e7c0a7319c6b5089f4ae8d58f89813e0a7",
+    "actual": {
+      "id": "840:2210",
+      "state": "actual own order projection, fixture empty unless seed",
+      "route": "/orders",
+      "viewport": [
+        390,
+        900
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 900,
+        "scrollWidth": 390,
+        "scrollHeight": 900
+      },
+      "screenshot_sha256": "59c011c491ae8de6e10ab9fb79af89f3587c4bd86469e81ae1546661e4e4a289",
+      "full_sha256": "59c011c491ae8de6e10ab9fb79af89f3587c4bd86469e81ae1546661e4e4a289"
+    },
+    "verdict": "PARTIAL_FIXTURE: empty own projection vs original populated rows, compare shell only"
+  },
+  {
+    "id": "1079:20978",
+    "frame": "Business Membership / Multiple businesses / Context chooser / Desktop 720",
+    "native": [
+      720,
+      620
+    ],
+    "original_sha256": "7f2c6a4cc252e96efe4fd77d68174907b2d3dca3fc7bbb49f6cadeb24232d1f6",
+    "actual": {
+      "id": "1079:20978",
+      "state": "actual two business memberships; context chooser inside Account",
+      "route": "/account/membership",
+      "viewport": [
+        720,
+        620
+      ],
+      "sizes": {
+        "width": 720,
+        "height": 620,
+        "scrollWidth": 720,
+        "scrollHeight": 1241
+      },
+      "screenshot_sha256": "c0eaca48d37dba4d0861e4433ae6663faa3b73c856cdda4d802af2b9d79851c4",
+      "full_sha256": "568753c6a69f70a953764513ada9bd186b0433861f686eda9a10a496d1d39ec2"
+    },
+    "verdict": "MISMATCH_PARTIAL_STATE: original discrete chooser cards, current embedded select and manager; no inactive fixture"
+  },
+  {
+    "id": "1109:1004",
+    "frame": "Business Membership / Multiple businesses / Context chooser / Mobile 390",
+    "native": [
+      390,
+      560
+    ],
+    "original_sha256": "67c0f84db4285ef5782a7265d345b0c0a3bfc8a270681b3afb12b08626ed9219",
+    "actual": {
+      "id": "1109:1004",
+      "state": "actual two business memberships; context chooser inside Account",
+      "route": "/account/membership",
+      "viewport": [
+        390,
+        560
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 560,
+        "scrollWidth": 390,
+        "scrollHeight": 1251
+      },
+      "screenshot_sha256": "7be93fb4dfa1dd2739ac4da2856f8e50c046fb7d895c493dd926e87ac7997dfe",
+      "full_sha256": "c6b707bcbe35825a76f298b8f2aaf6e1216b77ca56e986739e6408153729ecc1"
+    },
+    "verdict": "MISMATCH_PARTIAL_STATE: original discrete chooser cards, current embedded select and manager; no inactive fixture"
+  },
+  {
+    "id": "838:1442",
+    "frame": "Sign in / Default / Desktop 1440",
+    "native": [
+      1440,
+      760
+    ],
+    "original_sha256": "a65bca1a879ef417259921bfda23cd88af2f5cb153619e26cf85b71f8c73a33b",
+    "actual": {
+      "id": "838:1442",
+      "state": "normal sign-in default",
+      "route": "/account",
+      "viewport": [
+        1440,
+        760
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 760,
+        "scrollWidth": 1440,
+        "scrollHeight": 760
+      },
+      "screenshot_sha256": "e0bfc562381b181f10f2667330e25de026bc3c54fafe9493e1adb04354575219",
+      "full_sha256": "e0bfc562381b181f10f2667330e25de026bc3c54fafe9493e1adb04354575219"
+    },
+    "verdict": "MISMATCH: original near-white shell and black primary action; actual beige shell and ochre action, two columns retained"
+  },
+  {
+    "id": "1100:4",
+    "frame": "Business Solutions / Request list / Default / Desktop 1440",
+    "native": [
+      1440,
+      1160
+    ],
+    "original_sha256": "b9bcf652b05a0593362888017f84455409e682f8e34286a0e872bca3113072e7",
+    "actual": {
+      "id": "1100:4",
+      "state": "actual request list one active fixture",
+      "route": "/business",
+      "viewport": [
+        1440,
+        1160
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1160,
+        "scrollWidth": 1440,
+        "scrollHeight": 1160
+      },
+      "screenshot_sha256": "ca48a93aea9e2d3b26f72013aa60fe89bb2cf42bd0d9ec54fabb0888da1a194c",
+      "full_sha256": "ca48a93aea9e2d3b26f72013aa60fe89bb2cf42bd0d9ec54fabb0888da1a194c"
+    },
+    "verdict": "MISMATCH_PARTIAL_FIXTURE: title/active business cards/rich list vs generic shell/select/simple row; prior-to-issued fixture lacks quote card"
+  },
+  {
+    "id": "1100:5",
+    "frame": "Business Solutions / Request list / Default / Mobile 390",
+    "native": [
+      390,
+      1180
+    ],
+    "original_sha256": "e25ba9ecf2dcbea7c87cf17653b35a4c525d77e0addf9bbd8df9acefca0b9dd9",
+    "actual": {
+      "id": "1100:5",
+      "state": "actual request list one active fixture",
+      "route": "/business",
+      "viewport": [
+        390,
+        1180
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1180,
+        "scrollWidth": 390,
+        "scrollHeight": 1180
+      },
+      "screenshot_sha256": "24798f5f29323025d719146077c06f7bbfdc39155dd7017957b4399b125cab6a",
+      "full_sha256": "24798f5f29323025d719146077c06f7bbfdc39155dd7017957b4399b125cab6a"
+    },
+    "verdict": "MISMATCH_PARTIAL_FIXTURE: title/active business cards/rich list vs generic shell/select/simple row; prior-to-issued fixture lacks quote card"
+  },
+  {
+    "id": "1100:6",
+    "frame": "Business Solutions / Request detail / Active / Desktop 1440",
+    "native": [
+      1440,
+      1260
+    ],
+    "original_sha256": "ee016b82d04aead9ed40dfe1e933ecf7a18e9cc99498e184c46cec2c2743e434",
+    "actual": {
+      "id": "1100:6",
+      "state": "actual active issued quotation request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        1440,
+        1260
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1260,
+        "scrollWidth": 1440,
+        "scrollHeight": 1260
+      },
+      "screenshot_sha256": "043c12d9ca7696f2d2a228f3ba694de7968cdc870ae5d6a6e9234d182b0bed1c",
+      "full_sha256": "043c12d9ca7696f2d2a228f3ba694de7968cdc870ae5d6a6e9234d182b0bed1c"
+    },
+    "verdict": "MISMATCH: original state-specific header, source context, warm visual grouping and progress timeline vs repeated title, flat cards; revision/decline old/current content differs legitimately; revision form appended bottom, state-specific visual hierarchy absent"
+  },
+  {
+    "id": "1100:7",
+    "frame": "Business Solutions / Request detail / Active / Mobile 390",
+    "native": [
+      390,
+      1560
+    ],
+    "original_sha256": "ee2894b33709fa037b681b69374b40256c21f9e9ad1ae0b91b47bee495254b98",
+    "actual": {
+      "id": "1100:7",
+      "state": "actual active issued quotation request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        390,
+        1560
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1560,
+        "scrollWidth": 390,
+        "scrollHeight": 1560
+      },
+      "screenshot_sha256": "ec436f36741a098c09f960799054bece3647b32d884a67888f110463af40ad6a",
+      "full_sha256": "ec436f36741a098c09f960799054bece3647b32d884a67888f110463af40ad6a"
+    },
+    "verdict": "MISMATCH: original state-specific header, source context, warm visual grouping and progress timeline vs repeated title, flat cards; revision/decline old/current content differs legitimately; revision form appended bottom, state-specific visual hierarchy absent"
+  },
+  {
+    "id": "1101:192",
+    "frame": "Business Solutions / Request entry / Product context / Desktop 1440",
+    "native": [
+      1440,
+      840
+    ],
+    "original_sha256": "aaae83f93884eef19b9694b5a3457b01633a750137958a4270e86286bc9ed59f",
+    "actual": null,
+    "verdict": "BLOCKED_ENTRY: no matching source entry CTA identified in observed normal mobile PDP/Content path; not conclusive global absence"
+  },
+  {
+    "id": "1101:193",
+    "frame": "Business Solutions / Request entry / Product context / Mobile 390",
+    "native": [
+      390,
+      900
+    ],
+    "original_sha256": "98e633f20ff1f449fe1e99047b14391e7bde2f66eb17a39d4adebabb7d1f830b",
+    "actual": null,
+    "verdict": "BLOCKED_ENTRY: no matching source entry CTA identified in observed normal mobile PDP/Content path; not conclusive global absence"
+  },
+  {
+    "id": "1101:194",
+    "frame": "Business Solutions / Request entry / Guide context / Desktop 1440",
+    "native": [
+      1440,
+      840
+    ],
+    "original_sha256": "311dd94bf5877215cb52f29e2923b417d5c271352dbbd8c75e4a024614341b12",
+    "actual": null,
+    "verdict": "BLOCKED_ENTRY: no matching source entry CTA identified in observed normal mobile PDP/Content path; not conclusive global absence"
+  },
+  {
+    "id": "1101:195",
+    "frame": "Business Solutions / Request entry / Guide context / Mobile 390",
+    "native": [
+      390,
+      900
+    ],
+    "original_sha256": "e5bc377df797c8acf4bd5277c9c4c0fc82341b3e2ed92bf2589240c31c58c3b3",
+    "actual": null,
+    "verdict": "BLOCKED_ENTRY: no matching source entry CTA identified in observed normal mobile PDP/Content path; not conclusive global absence"
+  },
+  {
+    "id": "1105:423",
+    "frame": "Business Solutions / Request intake / Default / Desktop 1440",
+    "native": [
+      1440,
+      980
+    ],
+    "original_sha256": "af9a04f74a2d70741e4caafb049c9ea6fe86d8c3ea7d35efae365ee8143f8233",
+    "actual": {
+      "id": "1105:423",
+      "state": "default request intake chooser",
+      "route": "/business/new",
+      "viewport": [
+        1440,
+        980
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 980,
+        "scrollWidth": 1440,
+        "scrollHeight": 980
+      },
+      "screenshot_sha256": "ca6fb1cb8f8a958977ca2d4a10fdb95be207e5ea1504d6e439d6546891099ed5",
+      "full_sha256": "ca6fb1cb8f8a958977ca2d4a10fdb95be207e5ea1504d6e439d6546891099ed5"
+    },
+    "verdict": "MISMATCH: original purpose-specific header, bounded warm panels, source/context, compact gold actions; actual generic title and flat card/forms without dedicated context panel"
+  },
+  {
+    "id": "1105:431",
+    "frame": "Business Solutions / Request intake / Default / Mobile 390",
+    "native": [
+      390,
+      1120
+    ],
+    "original_sha256": "3b2df4a018b4d35e4cd2e69cea1bc66df56a9db47affe997a537d719bb85aee0",
+    "actual": {
+      "id": "1105:431",
+      "state": "default request intake chooser",
+      "route": "/business/new",
+      "viewport": [
+        390,
+        1120
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1120,
+        "scrollWidth": 390,
+        "scrollHeight": 1120
+      },
+      "screenshot_sha256": "01b5754755d873648bda3bb65f519b5c3caf4d0a64695f931e17792f87392aa0",
+      "full_sha256": "01b5754755d873648bda3bb65f519b5c3caf4d0a64695f931e17792f87392aa0"
+    },
+    "verdict": "MISMATCH: original purpose-specific header, bounded warm panels, source/context, compact gold actions; actual generic title and flat card/forms without dedicated context panel"
+  },
+  {
+    "id": "1105:475",
+    "frame": "Business Solutions / Request intake / PlanningHelp / Desktop 1440",
+    "native": [
+      1440,
+      1080
+    ],
+    "original_sha256": "782571151accfa7033a631ddd0ae0a580f44336cc719644ba65cb8e116fc1c24",
+    "actual": {
+      "id": "1105:475",
+      "state": "planning request form two-business context",
+      "route": "/business/new?type=planning",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1080,
+        "scrollWidth": 1440,
+        "scrollHeight": 1080
+      },
+      "screenshot_sha256": "662153ba5c588d24118507ffb3d88fa7f48a2a6dd44cf3fec460d704040ea8c4",
+      "full_sha256": "662153ba5c588d24118507ffb3d88fa7f48a2a6dd44cf3fec460d704040ea8c4"
+    },
+    "verdict": "MISMATCH: original purpose-specific header, bounded warm panels, source/context, compact gold actions; actual generic title and flat card/forms without dedicated context panel"
+  },
+  {
+    "id": "1105:510",
+    "frame": "Business Solutions / Request intake / PlanningHelp / Mobile 390",
+    "native": [
+      390,
+      1300
+    ],
+    "original_sha256": "ef368996e17c2988dc7b7e4a355d4cebc93e5aa43b83daa92c9287b332488d67",
+    "actual": {
+      "id": "1105:510",
+      "state": "planning request form two-business context",
+      "route": "/business/new?type=planning",
+      "viewport": [
+        390,
+        1300
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1300,
+        "scrollWidth": 390,
+        "scrollHeight": 1300
+      },
+      "screenshot_sha256": "8510894ed132d30b04bb617edd18c665c76bb4d6c5e27aae527b862563f62ad5",
+      "full_sha256": "8510894ed132d30b04bb617edd18c665c76bb4d6c5e27aae527b862563f62ad5"
+    },
+    "verdict": "MISMATCH: original purpose-specific header, bounded warm panels, source/context, compact gold actions; actual generic title and flat card/forms without dedicated context panel"
+  },
+  {
+    "id": "1105:542",
+    "frame": "Business Solutions / Request intake / OrderAssistance / Desktop 1440",
+    "native": [
+      1440,
+      1080
+    ],
+    "original_sha256": "0db5b61b892ea8614bc246c85bc753a51ca24c6e648f79881cfaf9a8d0f156b4",
+    "actual": {
+      "id": "1105:542",
+      "state": "order assistance request form two-business context",
+      "route": "/business/new?type=order",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1080,
+        "scrollWidth": 1440,
+        "scrollHeight": 1080
+      },
+      "screenshot_sha256": "f3c2cf02adbe0be0d5bf8d80ed8eabb98699740f7944983504bbf63610f9874d",
+      "full_sha256": "f3c2cf02adbe0be0d5bf8d80ed8eabb98699740f7944983504bbf63610f9874d"
+    },
+    "verdict": "MISMATCH: original purpose-specific header, bounded warm panels, source/context, compact gold actions; actual generic title and flat card/forms without dedicated context panel"
+  },
+  {
+    "id": "1105:577",
+    "frame": "Business Solutions / Request intake / OrderAssistance / Mobile 390",
+    "native": [
+      390,
+      1300
+    ],
+    "original_sha256": "8b7a34d9be1417fbcf534c507752e546c8a20dcee99512a5edc76177674a2ba0",
+    "actual": {
+      "id": "1105:577",
+      "state": "order assistance request form two-business context",
+      "route": "/business/new?type=order",
+      "viewport": [
+        390,
+        1300
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1300,
+        "scrollWidth": 390,
+        "scrollHeight": 1300
+      },
+      "screenshot_sha256": "c9584cf8aadafc8d7ecd1d9c67b27be1b6fc9402d1c0f9465bd5c65effcccf8c",
+      "full_sha256": "c9584cf8aadafc8d7ecd1d9c67b27be1b6fc9402d1c0f9465bd5c65effcccf8c"
+    },
+    "verdict": "MISMATCH: original purpose-specific header, bounded warm panels, source/context, compact gold actions; actual generic title and flat card/forms without dedicated context panel"
+  },
+  {
+    "id": "1105:609",
+    "frame": "Business Solutions / Request confirmation / Submitted / Desktop 1440",
+    "native": [
+      1440,
+      720
+    ],
+    "original_sha256": "156a5df1b52fd48c2934de57cdec87aecd6fcb021f54d3e962aa4057398640e4",
+    "actual": {
+      "id": "1105:609",
+      "state": "actual submitted request confirmation",
+      "route": "/business/sent/SYN-ID",
+      "viewport": [
+        1440,
+        720
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 720,
+        "scrollWidth": 1440,
+        "scrollHeight": 720
+      },
+      "screenshot_sha256": "7614206321a0208c5986db3797aeca2e0772182a29de0bda1c2390ee72c88056",
+      "full_sha256": "7614206321a0208c5986db3797aeca2e0772182a29de0bda1c2390ee72c88056"
+    },
+    "verdict": "MISMATCH: centered tall bordered warm panel incl own reference/continuity, full gold action vs short white top card compact action"
+  },
+  {
+    "id": "1105:625",
+    "frame": "Business Solutions / Request confirmation / Submitted / Mobile 390",
+    "native": [
+      390,
+      760
+    ],
+    "original_sha256": "8e1d8a50475e0a1aa1ad27836a7e59b8a005e9c546f6e85597123a44e37a9ef9",
+    "actual": {
+      "id": "1105:625",
+      "state": "actual submitted request confirmation",
+      "route": "/business/sent/SYN-ID",
+      "viewport": [
+        390,
+        760
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 760,
+        "scrollWidth": 390,
+        "scrollHeight": 760
+      },
+      "screenshot_sha256": "9473a1134c9e6ce83efdfc0662c5f02d7e7ed354e1881e1a2256ad4d7e6aa28a",
+      "full_sha256": "9473a1134c9e6ce83efdfc0662c5f02d7e7ed354e1881e1a2256ad4d7e6aa28a"
+    },
+    "verdict": "MISMATCH: centered tall bordered warm panel incl own reference/continuity, full gold action vs short white top card compact action"
+  },
+  {
+    "id": "1106:674",
+    "frame": "Business Solutions Admin / Request queue / Loaded / Desktop 1440",
+    "native": [
+      1440,
+      980
+    ],
+    "original_sha256": "64d9cc6ad6fdc25188e3af436e7dff0914750f75d4b112f533fc06e6ee27ca56",
+    "actual": {
+      "id": "1106:674",
+      "state": "actual admin loaded queue one synthetic request",
+      "route": "/admin/business",
+      "viewport": [
+        1440,
+        980
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 980,
+        "scrollWidth": 1440,
+        "scrollHeight": 980
+      },
+      "screenshot_sha256": "3141472e4a9b6a33f7804d39d7745d6ead2d02d3895bc1023652ad4d534d28b4",
+      "full_sha256": "3141472e4a9b6a33f7804d39d7745d6ead2d02d3895bc1023652ad4d534d28b4"
+    },
+    "verdict": "MISMATCH: original compact admin header, search then status/count card, spacious request row/full gold CTA vs expanded nav, status pills and underlined link; loaded/completed fixture state differs in specific status not structure"
+  },
+  {
+    "id": "1106:682",
+    "frame": "Business Solutions Admin / Request queue / Loaded / Mobile 390",
+    "native": [
+      390,
+      1080
+    ],
+    "original_sha256": "acadf3c4b2bf533318e0b6f1dc248a1aee4cc9f4648fb4a371abfa9f9172ac97",
+    "actual": {
+      "id": "1106:682",
+      "state": "actual admin loaded queue one synthetic request",
+      "route": "/admin/business",
+      "viewport": [
+        390,
+        1080
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1080,
+        "scrollWidth": 390,
+        "scrollHeight": 1080
+      },
+      "screenshot_sha256": "a11900f294a71fdfd2bf586a7fb5ecbe2e1896f29ea5c398a35a99b76a834901",
+      "full_sha256": "a11900f294a71fdfd2bf586a7fb5ecbe2e1896f29ea5c398a35a99b76a834901"
+    },
+    "verdict": "MISMATCH: original compact admin header, search then status/count card, spacious request row/full gold CTA vs expanded nav, status pills and underlined link; loaded/completed fixture state differs in specific status not structure"
+  },
+  {
+    "id": "1106:712",
+    "frame": "Business Solutions Admin / Proposal builder / Draft / Desktop 1440",
+    "native": [
+      1440,
+      1320
+    ],
+    "original_sha256": "1353761f8b1bd3902b2c0ba0a0d1a7cd97a890e93ec043bacb21543c6d89fe93",
+    "actual": {
+      "id": "1106:712",
+      "state": "actual editable proposal draft before save",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        1440,
+        1320
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1320,
+        "scrollWidth": 1440,
+        "scrollHeight": 1792
+      },
+      "screenshot_sha256": "d1b4ff38c792d47fb9701ccb76da96d959f0f4413b27c62e5cdf06993a128ef1",
+      "full_sha256": "765a4a8fb0375f586714c30b312351571c14a1f3b41030da7f6b60f0cdb0b6d1"
+    },
+    "verdict": "MISMATCH: original task-specific builder two panel/confirmation cards and compact header vs long monolithic editor, dropdown vs searchable selection cards, action/status below native viewport"
+  },
+  {
+    "id": "1106:720",
+    "frame": "Business Solutions Admin / Proposal builder / Draft / Mobile 390",
+    "native": [
+      390,
+      1540
+    ],
+    "original_sha256": "16b8702a1aa3e4a93c8bb548c666ac6fd368a17b28a527f338c2fdc2f3c7f8e3",
+    "actual": {
+      "id": "1106:720",
+      "state": "actual editable proposal draft before save",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        390,
+        1540
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1540,
+        "scrollWidth": 390,
+        "scrollHeight": 2090
+      },
+      "screenshot_sha256": "5d410a9b0c7bd470de4ae3de2e7814d801e62e23b3166fda656d59c25e309ce0",
+      "full_sha256": "8e32f0c6b4a762f8e274e1f883b4c103cbcf738aeaedbe67abdcdf3f0bdf8dd6"
+    },
+    "verdict": "MISMATCH: original task-specific builder two panel/confirmation cards and compact header vs long monolithic editor, dropdown vs searchable selection cards, action/status below native viewport"
+  },
+  {
+    "id": "1106:795",
+    "frame": "Business Solutions Admin / Proposal builder / Draft saved / Desktop 1440",
+    "native": [
+      1440,
+      900
+    ],
+    "original_sha256": "f3ffa798a41296cc8c44a6d0ab04dcf28068618511a4c3f613b09739616eaa32",
+    "actual": {
+      "id": "1106:795",
+      "state": "actual saved draft",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 1987
+      },
+      "screenshot_sha256": "3a239644e4d86799ee1f296eb393dacec6d6242759dbbd983646a44022afbfbd",
+      "full_sha256": "4c64c74cb4d007e2913ad29dcb287a8e145109c301fce7ce345bfc6ece0be434"
+    },
+    "verdict": "MISMATCH: original task-specific builder two panel/confirmation cards and compact header vs long monolithic editor, dropdown vs searchable selection cards, action/status below native viewport"
+  },
+  {
+    "id": "1106:815",
+    "frame": "Business Solutions Admin / Proposal builder / Draft saved / Mobile 390",
+    "native": [
+      390,
+      1000
+    ],
+    "original_sha256": "239c0b1eb6e9e9644087bb9e0db4706d214b9e9505571e022556822a026dc5c9",
+    "actual": {
+      "id": "1106:815",
+      "state": "actual saved draft",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        390,
+        1000
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1000,
+        "scrollWidth": 390,
+        "scrollHeight": 2269
+      },
+      "screenshot_sha256": "7424e0e99e16ab720b0079c223c4b028f9b06f42ba6519c2eec9ce14a749af3f",
+      "full_sha256": "60231f1ad86f42a6e37cb6c8ce163b6129cd1323261e276bd2d6cce53585c201"
+    },
+    "verdict": "MISMATCH: original task-specific builder two panel/confirmation cards and compact header vs long monolithic editor, dropdown vs searchable selection cards, action/status below native viewport"
+  },
+  {
+    "id": "1126:1586",
+    "frame": "Business Solutions Admin / Proposal builder / Catalog selection unavailable or unpublished / Desktop 1440",
+    "native": [
+      1440,
+      1320
+    ],
+    "original_sha256": "1d9b0320a36cc240c03d14236e6b33acce464b280eb5a689907cff6e2fbda724",
+    "actual": null,
+    "verdict": "BLOCKED_STATE: unavailable/unpublished fixture not safely established via supported product workflow"
+  },
+  {
+    "id": "1126:1633",
+    "frame": "Business Solutions Admin / Proposal builder / Catalog selection unavailable or unpublished / Mobile 390",
+    "native": [
+      390,
+      1540
+    ],
+    "original_sha256": "4d0b42634d25dd8028e922e36aa5dc19242fe428dbf0e298ddd567c2baa76b97",
+    "actual": null,
+    "verdict": "BLOCKED_STATE: unavailable/unpublished fixture not safely established via supported product workflow"
+  },
+  {
+    "id": "1143:2",
+    "frame": "Business Solutions Admin / Request queue / Waiting for customer / Desktop 1440",
+    "native": [
+      1440,
+      980
+    ],
+    "original_sha256": "aa7bf3a995a2385de3f51287ddf36b681663a0c3c20907652032595182f5da17",
+    "actual": {
+      "id": "1143:2",
+      "state": "actual filtered waiting customer queue",
+      "route": "/admin/business",
+      "viewport": [
+        1440,
+        980
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 980,
+        "scrollWidth": 1440,
+        "scrollHeight": 980
+      },
+      "screenshot_sha256": "5366897c2a11ee00d348d31f8eb39698ebd2aa4fdd23ecb6e165548dd2b8e35a",
+      "full_sha256": "5366897c2a11ee00d348d31f8eb39698ebd2aa4fdd23ecb6e165548dd2b8e35a"
+    },
+    "verdict": "MISMATCH: original compact admin header, search then status/count card, spacious request row/full gold CTA vs expanded nav, status pills and underlined link; loaded/completed fixture state differs in specific status not structure"
+  },
+  {
+    "id": "1143:25",
+    "frame": "Business Solutions Admin / Request queue / Completed / Desktop 1440",
+    "native": [
+      1440,
+      980
+    ],
+    "original_sha256": "1df87dafe618131b447b412aea90c88be8ebdadb784cc6070b39044ee65ebc93",
+    "actual": {
+      "id": "1143:25",
+      "state": "actual completed filtered queue after decline",
+      "route": "/admin/business",
+      "viewport": [
+        1440,
+        980
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 980,
+        "scrollWidth": 1440,
+        "scrollHeight": 980
+      },
+      "screenshot_sha256": "5120badbe7a2dcb57b8bdd86252eb128b705b8ad6ef610c250533d7b2c65c312",
+      "full_sha256": "5120badbe7a2dcb57b8bdd86252eb128b705b8ad6ef610c250533d7b2c65c312"
+    },
+    "verdict": "MISMATCH: original compact admin header, search then status/count card, spacious request row/full gold CTA vs expanded nav, status pills and underlined link; loaded/completed fixture state differs in specific status not structure"
+  },
+  {
+    "id": "1143:48",
+    "frame": "Business Solutions Admin / Request queue / Waiting for customer / Mobile 390",
+    "native": [
+      390,
+      1080
+    ],
+    "original_sha256": "d288f223270dfa379d4128ce4f2f1b2951c26bf3a1268dc52a275892f0c2c159",
+    "actual": {
+      "id": "1143:48",
+      "state": "actual filtered waiting customer queue",
+      "route": "/admin/business",
+      "viewport": [
+        390,
+        1080
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1080,
+        "scrollWidth": 390,
+        "scrollHeight": 1080
+      },
+      "screenshot_sha256": "8612b9f019243acd2db7807c5b882f3e6e8acb023c4efeff312d420eec1086fa",
+      "full_sha256": "8612b9f019243acd2db7807c5b882f3e6e8acb023c4efeff312d420eec1086fa"
+    },
+    "verdict": "MISMATCH: original compact admin header, search then status/count card, spacious request row/full gold CTA vs expanded nav, status pills and underlined link; loaded/completed fixture state differs in specific status not structure"
+  },
+  {
+    "id": "1143:68",
+    "frame": "Business Solutions Admin / Request queue / Completed / Mobile 390",
+    "native": [
+      390,
+      1080
+    ],
+    "original_sha256": "466aa763f47be87c1222204514c296cf06c3e4dc2d541f86667361309f74ac1d",
+    "actual": {
+      "id": "1143:68",
+      "state": "actual completed filtered queue after decline",
+      "route": "/admin/business",
+      "viewport": [
+        390,
+        1080
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1080,
+        "scrollWidth": 390,
+        "scrollHeight": 1080
+      },
+      "screenshot_sha256": "eaca6e7dfd4e176fc448811cb6f05376474a53fd321a609af3bc01541c310928",
+      "full_sha256": "eaca6e7dfd4e176fc448811cb6f05376474a53fd321a609af3bc01541c310928"
+    },
+    "verdict": "MISMATCH: original compact admin header, search then status/count card, spacious request row/full gold CTA vs expanded nav, status pills and underlined link; loaded/completed fixture state differs in specific status not structure"
+  },
+  {
+    "id": "1166:881",
+    "frame": "Business Solutions Admin / Quotation issued / Desktop 1440",
+    "native": [
+      1440,
+      900
+    ],
+    "original_sha256": "cf1d68ad7c0be315590176656d828bb9a43a2bf68d383dfbd4b3d47fc297d3ac",
+    "actual": {
+      "id": "1166:881",
+      "state": "actual staff quotation issued",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 2085
+      },
+      "screenshot_sha256": "91736f691134ea64d5b756ba2a1a3b9b061041e97f28d725c2e1ebc2b805e758",
+      "full_sha256": "78b00f0f7a35d40629ccaf3ddca4a9e5dac0d16055b9fdd902d75f02df5d1a4d"
+    },
+    "verdict": "MISMATCH: original task-specific builder two panel/confirmation cards and compact header vs long monolithic editor, dropdown vs searchable selection cards, action/status below native viewport"
+  },
+  {
+    "id": "1167:920",
+    "frame": "Business Solutions / Request detail / Revision requested / Desktop 1440",
+    "native": [
+      1440,
+      1260
+    ],
+    "original_sha256": "4a0be21a9a359618afb98a54bd51a158e63b67ad1167afe51ff6747db8fb4503",
+    "actual": {
+      "id": "1167:920",
+      "state": "actual revision request form open",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        1440,
+        1260
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1260,
+        "scrollWidth": 1440,
+        "scrollHeight": 1260
+      },
+      "screenshot_sha256": "f2763b3b429b2d951ddb159ce380457b773f9783e38ec080f49dc69ed21effbb",
+      "full_sha256": "f2763b3b429b2d951ddb159ce380457b773f9783e38ec080f49dc69ed21effbb"
+    },
+    "verdict": "MISMATCH: original state-specific header, source context, warm visual grouping and progress timeline vs repeated title, flat cards; revision/decline old/current content differs legitimately; revision form appended bottom, state-specific visual hierarchy absent"
+  },
+  {
+    "id": "1167:974",
+    "frame": "Business Solutions / Request detail / Revision requested / Mobile 390",
+    "native": [
+      390,
+      1560
+    ],
+    "original_sha256": "a74f978f676d92089ac32cf82d4ca9ffe9eb0a5638c64fbba059a93bfd3c37cc",
+    "actual": {
+      "id": "1167:974",
+      "state": "actual revision request form open",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        390,
+        1560
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1560,
+        "scrollWidth": 390,
+        "scrollHeight": 1570
+      },
+      "screenshot_sha256": "24d83f0d7db4a3f04dc6a03c9ed95f0dbb5b04075037313b6dfdded58fb204d2",
+      "full_sha256": "ef413fe4b763c20abf5a01eb44c8bc95d77b9a2529f13bba538ca16dc2a54854"
+    },
+    "verdict": "MISMATCH: original state-specific header, source context, warm visual grouping and progress timeline vs repeated title, flat cards; revision/decline old/current content differs legitimately; revision form appended bottom, state-specific visual hierarchy absent"
+  },
+  {
+    "id": "1167:1021",
+    "frame": "Business Solutions / Request detail / Quotation declined / Desktop 1440",
+    "native": [
+      1440,
+      1260
+    ],
+    "original_sha256": "d2a4f55310066427534918274728bec334037610cc367fdcf87ea643b2076767",
+    "actual": {
+      "id": "1167:1021",
+      "state": "actual declined quotation request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        1440,
+        1260
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1260,
+        "scrollWidth": 1440,
+        "scrollHeight": 1263
+      },
+      "screenshot_sha256": "3f2bf2f5e941736c7cce80be6fd37dcd9b4f39d85f0a99f624e3e76aeb58c14a",
+      "full_sha256": "59eaa02b49ce1d94a0a3de874a2c30d06607d121eb9e464efa1320e3eb4573e4"
+    },
+    "verdict": "MISMATCH: original state-specific header, source context, warm visual grouping and progress timeline vs repeated title, flat cards; revision/decline old/current content differs legitimately; revision form appended bottom, state-specific visual hierarchy absent"
+  },
+  {
+    "id": "1167:1075",
+    "frame": "Business Solutions / Request detail / Quotation declined / Mobile 390",
+    "native": [
+      390,
+      1560
+    ],
+    "original_sha256": "bff974db4aeda2066ffbf51e1f89633f88b8e6b66fb69da5ab8da9ff60bfb79f",
+    "actual": {
+      "id": "1167:1075",
+      "state": "actual declined quotation request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        390,
+        1560
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1560,
+        "scrollWidth": 390,
+        "scrollHeight": 1560
+      },
+      "screenshot_sha256": "7b0e154bef9e2d69ec21e5f4d315ee345340eea8db14f36951023ce10ece6838",
+      "full_sha256": "7b0e154bef9e2d69ec21e5f4d315ee345340eea8db14f36951023ce10ece6838"
+    },
+    "verdict": "MISMATCH: original state-specific header, source context, warm visual grouping and progress timeline vs repeated title, flat cards; revision/decline old/current content differs legitimately; revision form appended bottom, state-specific visual hierarchy absent"
+  },
+  {
+    "id": "1167:1128",
+    "frame": "Business Solutions / Request detail / Revision submitted / Desktop 1440",
+    "native": [
+      1440,
+      1260
+    ],
+    "original_sha256": "f02480af853ee1e09cb686b29628d13149fa7bc2318c73046194745667ea6e08",
+    "actual": {
+      "id": "1167:1128",
+      "state": "actual submitted revision request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        1440,
+        1260
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1260,
+        "scrollWidth": 1440,
+        "scrollHeight": 1260
+      },
+      "screenshot_sha256": "0996ee2a7a414d9e914af70a8c595cdeda19505166f84ed47eaa4952c1985e00",
+      "full_sha256": "0996ee2a7a414d9e914af70a8c595cdeda19505166f84ed47eaa4952c1985e00"
+    },
+    "verdict": "MISMATCH: original state-specific header, source context, warm visual grouping and progress timeline vs repeated title, flat cards; revision/decline old/current content differs legitimately; revision form appended bottom, state-specific visual hierarchy absent"
+  },
+  {
+    "id": "1167:1185",
+    "frame": "Business Solutions / Request detail / Revision submitted / Mobile 390",
+    "native": [
+      390,
+      1560
+    ],
+    "original_sha256": "d643efacc3b447152847b931bc011d8a9de5b54f36aa3fb9d5d26a6c6eefb283",
+    "actual": {
+      "id": "1167:1185",
+      "state": "actual submitted revision request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        390,
+        1560
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1560,
+        "scrollWidth": 390,
+        "scrollHeight": 1560
+      },
+      "screenshot_sha256": "c173631852955d2e94a4256f3823d2c5cfee33ca4ad4189fec02d91b63492730",
+      "full_sha256": "c173631852955d2e94a4256f3823d2c5cfee33ca4ad4189fec02d91b63492730"
+    },
+    "verdict": "MISMATCH: original state-specific header, source context, warm visual grouping and progress timeline vs repeated title, flat cards; revision/decline old/current content differs legitimately; revision form appended bottom, state-specific visual hierarchy absent"
+  },
+  {
+    "id": "1167:1248",
+    "frame": "Business Solutions Admin / Quotation issued / Mobile 390",
+    "native": [
+      390,
+      1260
+    ],
+    "original_sha256": "81c8b152f0dfed48016af41d5df2c4e36c5de6590ee538972aac342b439d56a2",
+    "actual": {
+      "id": "1167:1248",
+      "state": "actual staff quotation issued",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        390,
+        1260
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1260,
+        "scrollWidth": 390,
+        "scrollHeight": 2375
+      },
+      "screenshot_sha256": "30ac6cdd8e56763a1624538d5057db46ca88f8d54d3cbca10cbac902ef046c3e",
+      "full_sha256": "d9afd2698bbd90d1a734e94a63d6f642db112ed5c8c44da3b0c9db20d8028a3e"
+    },
+    "verdict": "MISMATCH: original task-specific builder two panel/confirmation cards and compact header vs long monolithic editor, dropdown vs searchable selection cards, action/status below native viewport"
+  }
+]
