@@ -1,0 +1,16 @@
+# R33 independent approved canonical hard-delete rejection supplement
+
+Frozen exact `c92b00ed38fce00a33f18613f05e64d621698e65`, same candidate as independent `qa/release33-catalog` head `4c975f610fcc2ed6451ef71f062640a33d940549`. Earlier no-delete scope remains recorded unchanged. This is a separate, later explicitly narrowly approved local expected-rejection test, against own disposable synthetic Catalog fixtures only. No production/user data, actual deletion goal, unrelated paths, real orders/reviews/outbound, app/developer source, DB/cache/launcher internals. No fresh denial or unexpected success; all six attempted ordinary prior-observed commands rejected. No actual record deleted.
+
+Canonical SRS `catalog/srs_001_product.md` Category never hard-deleted / used Option never hard-deleted, and normal UI hard delete unavailable; canonical pinned Gherkin specifically names rejection scenarios MASTER003, MASTER006, MODEL013. HTTP path contracts were previously observed in independent R20 current-at-the-time actual evidence, not inferred from code/hidden endpoints. Current exact R33 observations:
+
+| Strict canonical check | Actual expected rejection & readback | Result |
+|---|---|---|
+| MASTER003 | Normal prior-observed resource rejection `DELETE /api/v1/admin/references/{own synthetic category}` →409 REFERENCE_DELETE_NOT_SUPPORTED; current Category object and separate own referencing Draft exactly unchanged/readable | PASS |
+| MASTER006 | Own Option assigned fixed to historical Draft, normal deactivate, new inactive assignment422 ATTRIBUTE_OPTION_INACTIVE, nonexistent synthetic option422 ATTRIBUTE_OPTION_NOT_FOUND; prior-observed own used Option rejection on references resource→409 ATTRIBUTE_OPTION_IN_USE, actual inactive option + historical fixed data exactly unchanged/readable | PASS |
+| MODEL013 Draft | Own Draft expected rejection `DELETE /api/v1/admin/products/{own synthetic product}`→409 INVALID_PRODUCT_LIFECYCLE_TRANSITION; exact before/after aggregate equality, normal public detail404 | PASS |
+| MODEL013 Active | Separate own valid Catalog product normal primary/dimension/positive default and local synthetic activation; same expected rejection409 INVALID_PRODUCT_LIFECYCLE_TRANSITION and exact aggregate equality, public detail still200 | PASS |
+| MODEL013 Discontinued | Same local formerly Active normal terminal transition, expected rejection409 INVALID_PRODUCT_LIFECYCLE_TRANSITION, exact aggregate equality, public detail404 | PASS |
+| MODEL013 nonexistent | Prior-observed resource contract with deliberately never-created synthetic ID, independently absent before/after; exact404 PRODUCT_MODEL_NOT_FOUND | PASS |
+
+6/6 actual scoped rejection/readback checks PASS, closing exactly 3 previous current strict IDs (MASTER003/006/MODEL013) in separate approved supplement. **Consolidated exact-current R33 Master+Model 24: 22 strict PASS, 1 PARTIAL MODEL007 physical percentage persistence unobservable, 1 BLOCKED MODEL016 protective Given; 0 confirmed product failures. Owner-approved observable MODEL007 and protective MODEL016 alternatives retained actual PASS separately, so 24/24 owner-qualified criteria satisfied for R33 Master+Model scope.** No original scenario semantics changed and no full 62-scenario/full SRS/Figma claim. No historical candidate pass substituted.
