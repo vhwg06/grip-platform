@@ -1,0 +1,803 @@
+{
+  "base": "0094d3e3f7802212b13d80f5745fd0e64cc49ba1",
+  "source_tier": "Existing corroborated native-size composite crops, not direct originals or full-page visual certification. IDs 864:4359, 876:7502, 876:7526. The actual Admin shell stays above the chooser; compare local main-relative component geometry. No retrieval/transfer or source bytes.",
+  "targets": {
+    "empty_cta": {
+      "visible_label": "Tạo nội dung",
+      "size": [
+        160,
+        40
+      ],
+      "real_action": "opens chooser; explicit accessible label distinguishes from inventory toolbar"
+    },
+    "chooser_720": {
+      "local_header_height": 64,
+      "panel_relative_top": 92,
+      "cancel_size": [
+        86,
+        38
+      ]
+    },
+    "chooser_390": {
+      "local_header_height": 92,
+      "panel_relative_top": 112,
+      "cancel_size": [
+        70,
+        38
+      ]
+    }
+  },
+  "before_actual": [
+    {
+      "width": 390,
+      "state": "inventory_empty",
+      "panel": {
+        "x": 24,
+        "y": 419,
+        "width": 342,
+        "height": 424
+      },
+      "cta": {
+        "x": 48,
+        "y": 722,
+        "width": 168,
+        "height": 40
+      },
+      "label": "Chọn loại nội dung"
+    },
+    {
+      "width": 390,
+      "state": "chooser",
+      "main": {
+        "x": 0,
+        "y": 79,
+        "width": 390,
+        "height": 741
+      },
+      "panel": {
+        "x": 16,
+        "y": 139,
+        "width": 358,
+        "height": 625
+      },
+      "panel_from_main_y": 60,
+      "head": {
+        "x": 24,
+        "y": 99,
+        "width": 342,
+        "height": 24
+      },
+      "crumb": {
+        "x": 24,
+        "y": 99,
+        "width": 140,
+        "height": 24
+      },
+      "cancel": {
+        "x": 342,
+        "y": 102,
+        "width": 24,
+        "height": 18
+      }
+    },
+    {
+      "width": 720,
+      "state": "inventory_empty",
+      "panel": {
+        "x": 24,
+        "y": 404,
+        "width": 672,
+        "height": 560
+      },
+      "cta": {
+        "x": 56,
+        "y": 748,
+        "width": 168,
+        "height": 40
+      },
+      "label": "Chọn loại nội dung"
+    },
+    {
+      "width": 720,
+      "state": "chooser",
+      "main": {
+        "x": 0,
+        "y": 64,
+        "width": 720,
+        "height": 630
+      },
+      "panel": {
+        "x": 24,
+        "y": 124,
+        "width": 672,
+        "height": 514
+      },
+      "panel_from_main_y": 60,
+      "head": {
+        "x": 24,
+        "y": 84,
+        "width": 672,
+        "height": 24
+      },
+      "crumb": {
+        "x": 24,
+        "y": 84,
+        "width": 140,
+        "height": 24
+      },
+      "cancel": {
+        "x": 672,
+        "y": 87,
+        "width": 24,
+        "height": 18
+      }
+    },
+    {
+      "width": 1440,
+      "state": "inventory_empty",
+      "panel": {
+        "x": 50,
+        "y": 304,
+        "width": 720,
+        "height": 560
+      },
+      "cta": {
+        "x": 82,
+        "y": 648,
+        "width": 168,
+        "height": 40
+      },
+      "label": "Chọn loại nội dung"
+    },
+    {
+      "width": 1440,
+      "state": "chooser",
+      "main": {
+        "x": 0,
+        "y": 64,
+        "width": 1440,
+        "height": 836
+      },
+      "panel": {
+        "x": 360,
+        "y": 144,
+        "width": 720,
+        "height": 514
+      },
+      "panel_from_main_y": 80,
+      "head": {
+        "x": 50,
+        "y": 96,
+        "width": 1340,
+        "height": 24
+      },
+      "crumb": {
+        "x": 50,
+        "y": 96,
+        "width": 140,
+        "height": 24
+      },
+      "cancel": {
+        "x": 1366,
+        "y": 99,
+        "width": 24,
+        "height": 18
+      }
+    }
+  ],
+  "after_actual": [
+    {
+      "width": 320,
+      "state": "public-filtered-empty",
+      "reference": "864:3861",
+      "panel": {
+        "x": 24,
+        "y": 562,
+        "width": 272,
+        "height": 600
+      },
+      "heading": {
+        "x": 24,
+        "y": 49,
+        "width": 220,
+        "height": 58
+      },
+      "support": {
+        "x": 24,
+        "y": 191,
+        "width": 224,
+        "height": 150
+      },
+      "clear": {
+        "x": 24,
+        "y": 375,
+        "width": 126,
+        "height": 40
+      }
+    },
+    {
+      "width": 320,
+      "state": "admin-empty-inventory",
+      "reference": "864:4359 responsive adaptation",
+      "panel": {
+        "x": 24,
+        "y": 471,
+        "width": 272,
+        "height": 490
+      },
+      "heading": {
+        "x": 24,
+        "y": 33,
+        "width": 224,
+        "height": 56
+      },
+      "support": {
+        "x": 24,
+        "y": 169,
+        "width": 224,
+        "height": 148
+      },
+      "action": {
+        "x": 24,
+        "y": 351,
+        "width": 160,
+        "height": 40
+      }
+    },
+    {
+      "width": 320,
+      "state": "editor-chooser",
+      "reference": "876:7526",
+      "panel": {
+        "x": 16,
+        "y": 191,
+        "width": 288,
+        "height": 664
+      },
+      "heading": {
+        "x": 16,
+        "y": 16,
+        "width": 256,
+        "height": 30
+      },
+      "cards": [
+        {
+          "card": {
+            "x": 16,
+            "y": 116,
+            "width": 256,
+            "height": 150
+          },
+          "action": {
+            "x": 31,
+            "y": 110,
+            "width": 33,
+            "height": 18
+          }
+        },
+        {
+          "card": {
+            "x": 16,
+            "y": 278,
+            "width": 256,
+            "height": 150
+          },
+          "action": {
+            "x": 31,
+            "y": 110,
+            "width": 33,
+            "height": 18
+          }
+        },
+        {
+          "card": {
+            "x": 16,
+            "y": 440,
+            "width": 256,
+            "height": 150
+          },
+          "action": {
+            "x": 31,
+            "y": 110,
+            "width": 33,
+            "height": 18
+          }
+        }
+      ],
+      "panel_from_main": {
+        "x": 16,
+        "y": 112,
+        "width": 288,
+        "height": 664
+      },
+      "head": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 92
+      },
+      "breadcrumb": {
+        "x": 16,
+        "y": 12,
+        "width": 56,
+        "height": 17
+      },
+      "cancel": {
+        "x": 234,
+        "y": 44,
+        "width": 70,
+        "height": 38
+      }
+    },
+    {
+      "width": 320,
+      "state": "navigation regression",
+      "clear_route": true,
+      "missing_content_back": true,
+      "breadcrumb_keyboard_back": true,
+      "filled_cancel_keyboard_back": true,
+      "three_editor_keyboard_entries": true,
+      "content_writes": 0
+    },
+    {
+      "width": 390,
+      "state": "public-filtered-empty",
+      "reference": "864:3861",
+      "panel": {
+        "x": 24,
+        "y": 514,
+        "width": 342,
+        "height": 600
+      },
+      "heading": {
+        "x": 24,
+        "y": 49,
+        "width": 220,
+        "height": 58
+      },
+      "support": {
+        "x": 24,
+        "y": 171,
+        "width": 294,
+        "height": 150
+      },
+      "clear": {
+        "x": 24,
+        "y": 355,
+        "width": 126,
+        "height": 40
+      }
+    },
+    {
+      "width": 390,
+      "state": "admin-empty-inventory",
+      "reference": "864:4359 responsive adaptation",
+      "panel": {
+        "x": 24,
+        "y": 419,
+        "width": 342,
+        "height": 424
+      },
+      "heading": {
+        "x": 24,
+        "y": 33,
+        "width": 226,
+        "height": 28
+      },
+      "support": {
+        "x": 24,
+        "y": 121,
+        "width": 294,
+        "height": 148
+      },
+      "action": {
+        "x": 24,
+        "y": 303,
+        "width": 160,
+        "height": 40
+      }
+    },
+    {
+      "width": 390,
+      "state": "editor-chooser",
+      "reference": "876:7526",
+      "panel": {
+        "x": 16,
+        "y": 191,
+        "width": 358,
+        "height": 625
+      },
+      "heading": {
+        "x": 16,
+        "y": 16,
+        "width": 326,
+        "height": 30
+      },
+      "cards": [
+        {
+          "card": {
+            "x": 16,
+            "y": 97,
+            "width": 326,
+            "height": 150
+          },
+          "action": {
+            "x": 31,
+            "y": 110,
+            "width": 33,
+            "height": 18
+          }
+        },
+        {
+          "card": {
+            "x": 16,
+            "y": 259,
+            "width": 326,
+            "height": 150
+          },
+          "action": {
+            "x": 31,
+            "y": 110,
+            "width": 33,
+            "height": 18
+          }
+        },
+        {
+          "card": {
+            "x": 16,
+            "y": 421,
+            "width": 326,
+            "height": 150
+          },
+          "action": {
+            "x": 31,
+            "y": 110,
+            "width": 33,
+            "height": 18
+          }
+        }
+      ],
+      "panel_from_main": {
+        "x": 16,
+        "y": 112,
+        "width": 358,
+        "height": 625
+      },
+      "head": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 92
+      },
+      "breadcrumb": {
+        "x": 16,
+        "y": 12,
+        "width": 56,
+        "height": 17
+      },
+      "cancel": {
+        "x": 304,
+        "y": 44,
+        "width": 70,
+        "height": 38
+      }
+    },
+    {
+      "width": 390,
+      "state": "navigation regression",
+      "clear_route": true,
+      "missing_content_back": true,
+      "breadcrumb_keyboard_back": true,
+      "filled_cancel_keyboard_back": true,
+      "three_editor_keyboard_entries": true,
+      "content_writes": 0
+    },
+    {
+      "width": 720,
+      "state": "public-filtered-empty",
+      "reference": "864:3853",
+      "panel": {
+        "x": 24,
+        "y": 446,
+        "width": 672,
+        "height": 520
+      },
+      "heading": {
+        "x": 32,
+        "y": 53,
+        "width": 231,
+        "height": 25
+      },
+      "support": {
+        "x": 32,
+        "y": 146,
+        "width": 608,
+        "height": 150
+      },
+      "clear": {
+        "x": 32,
+        "y": 340,
+        "width": 128,
+        "height": 40
+      }
+    },
+    {
+      "width": 720,
+      "state": "admin-empty-inventory",
+      "reference": "864:4359 (desktop structural only)",
+      "panel": {
+        "x": 24,
+        "y": 404,
+        "width": 672,
+        "height": 560
+      },
+      "heading": {
+        "x": 32,
+        "y": 44,
+        "width": 226,
+        "height": 28
+      },
+      "support": {
+        "x": 32,
+        "y": 146,
+        "width": 608,
+        "height": 148
+      },
+      "action": {
+        "x": 32,
+        "y": 344,
+        "width": 160,
+        "height": 40
+      }
+    },
+    {
+      "width": 720,
+      "state": "editor-chooser",
+      "reference": "876:7502",
+      "panel": {
+        "x": 24,
+        "y": 156,
+        "width": 672,
+        "height": 514
+      },
+      "heading": {
+        "x": 24,
+        "y": 24,
+        "width": 624,
+        "height": 30
+      },
+      "cards": [
+        {
+          "card": {
+            "x": 24,
+            "y": 106,
+            "width": 624,
+            "height": 110
+          },
+          "action": {
+            "x": 576,
+            "y": 46,
+            "width": 33,
+            "height": 18
+          }
+        },
+        {
+          "card": {
+            "x": 24,
+            "y": 228,
+            "width": 624,
+            "height": 110
+          },
+          "action": {
+            "x": 576,
+            "y": 46,
+            "width": 33,
+            "height": 18
+          }
+        },
+        {
+          "card": {
+            "x": 24,
+            "y": 350,
+            "width": 624,
+            "height": 110
+          },
+          "action": {
+            "x": 576,
+            "y": 46,
+            "width": 33,
+            "height": 18
+          }
+        }
+      ],
+      "panel_from_main": {
+        "x": 24,
+        "y": 92,
+        "width": 672,
+        "height": 514
+      },
+      "head": {
+        "x": 0,
+        "y": 0,
+        "width": 720,
+        "height": 64
+      },
+      "breadcrumb": {
+        "x": 24,
+        "y": 23,
+        "width": 56,
+        "height": 17
+      },
+      "cancel": {
+        "x": 610,
+        "y": 13,
+        "width": 86,
+        "height": 38
+      }
+    },
+    {
+      "width": 720,
+      "state": "navigation regression",
+      "clear_route": true,
+      "missing_content_back": true,
+      "breadcrumb_keyboard_back": true,
+      "filled_cancel_keyboard_back": true,
+      "three_editor_keyboard_entries": true,
+      "content_writes": 0
+    },
+    {
+      "width": 1440,
+      "state": "public-filtered-empty",
+      "reference": "864:3853",
+      "panel": {
+        "x": 48,
+        "y": 368,
+        "width": 720,
+        "height": 520
+      },
+      "heading": {
+        "x": 32,
+        "y": 53,
+        "width": 272,
+        "height": 28
+      },
+      "support": {
+        "x": 32,
+        "y": 149,
+        "width": 656,
+        "height": 150
+      },
+      "clear": {
+        "x": 32,
+        "y": 343,
+        "width": 128,
+        "height": 40
+      }
+    },
+    {
+      "width": 1440,
+      "state": "admin-empty-inventory",
+      "reference": "864:4359 (desktop structural only)",
+      "panel": {
+        "x": 50,
+        "y": 304,
+        "width": 720,
+        "height": 560
+      },
+      "heading": {
+        "x": 32,
+        "y": 44,
+        "width": 226,
+        "height": 28
+      },
+      "support": {
+        "x": 32,
+        "y": 146,
+        "width": 656,
+        "height": 148
+      },
+      "action": {
+        "x": 32,
+        "y": 344,
+        "width": 160,
+        "height": 40
+      }
+    },
+    {
+      "width": 1440,
+      "state": "editor-chooser",
+      "reference": "876:7502",
+      "panel": {
+        "x": 360,
+        "y": 156,
+        "width": 720,
+        "height": 514
+      },
+      "heading": {
+        "x": 24,
+        "y": 24,
+        "width": 672,
+        "height": 30
+      },
+      "cards": [
+        {
+          "card": {
+            "x": 24,
+            "y": 106,
+            "width": 672,
+            "height": 110
+          },
+          "action": {
+            "x": 620,
+            "y": 46,
+            "width": 33,
+            "height": 18
+          }
+        },
+        {
+          "card": {
+            "x": 24,
+            "y": 228,
+            "width": 672,
+            "height": 110
+          },
+          "action": {
+            "x": 620,
+            "y": 46,
+            "width": 33,
+            "height": 18
+          }
+        },
+        {
+          "card": {
+            "x": 24,
+            "y": 350,
+            "width": 672,
+            "height": 110
+          },
+          "action": {
+            "x": 620,
+            "y": 46,
+            "width": 33,
+            "height": 18
+          }
+        }
+      ],
+      "panel_from_main": {
+        "x": 360,
+        "y": 92,
+        "width": 720,
+        "height": 514
+      },
+      "head": {
+        "x": 336,
+        "y": 0,
+        "width": 768,
+        "height": 64
+      },
+      "breadcrumb": {
+        "x": 24,
+        "y": 23,
+        "width": 56,
+        "height": 17
+      },
+      "cancel": {
+        "x": 658,
+        "y": 13,
+        "width": 86,
+        "height": 38
+      }
+    },
+    {
+      "width": 1440,
+      "state": "navigation regression",
+      "clear_route": true,
+      "missing_content_back": true,
+      "breadcrumb_keyboard_back": true,
+      "filled_cancel_keyboard_back": true,
+      "three_editor_keyboard_entries": true,
+      "content_writes": 0
+    }
+  ],
+  "limitations": "Derived component structural measurements only. Existing global shell/filter context, chooser card sizes and authored descriptions retained. No content writes or publications. Overall full-shell exact/pixel parity not claimed."
+}
