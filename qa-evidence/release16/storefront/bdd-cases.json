@@ -1,0 +1,617 @@
+[
+  {
+    "id": "SC-GREEN-PREVIEW-001",
+    "status": "PASS",
+    "observed": {
+      "draft": {
+        "category": "Ghế băng",
+        "default_variant_id": "ab9512045265426fa62fdcbd52712a35",
+        "description": "Sản phẩm tổng hợp QA",
+        "id": "grip-handle-a",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "merchandising": null,
+        "name": "GRIP Handle QA",
+        "price_vnd": 180000,
+        "slug": "grip-handle-a",
+        "status": "draft",
+        "variant_count": 2,
+        "warranty_summary": null
+      },
+      "public_ids": [
+        "moc",
+        "noma",
+        "cella"
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-PREVIEW-002",
+    "status": "PASS",
+    "observed": "draft-preview.json"
+  },
+  {
+    "id": "SC-GREEN-PREVIEW-003",
+    "status": "PASS",
+    "observed": {
+      "finish": "Red",
+      "id": "ab9512045265426fa62fdcbd52712a35",
+      "image": "/assets/storefront/d17bb3947f042c85.webp",
+      "label": "Red · 200 mm",
+      "pack": "",
+      "pack_details": null,
+      "price_vnd": 180000,
+      "size": "200 mm",
+      "sku": "qa-red200",
+      "technical": [
+        {
+          "definition_id": "72fb6e4f-93bc-4457-93a7-1277c7f491f8",
+          "label": "QA Technical",
+          "reference_name": null,
+          "value": {
+            "millimetres_scaled": 250000000,
+            "scale": 1000000
+          }
+        }
+      ],
+      "typed_selection": {
+        "1c8640ad-40a1-4cee-bcec-d98c7b72a480": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+        "b68e2906-68b3-4e9f-a4a4-5436c6fc9521": {
+          "amount": 200,
+          "unit": "mm"
+        }
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-PREVIEW-004",
+    "status": "PASS",
+    "observed": {
+      "before": {
+        "finish": "Red",
+        "id": "ab9512045265426fa62fdcbd52712a35",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "label": "Red · 200 mm",
+        "pack": "",
+        "pack_details": null,
+        "price_vnd": 180000,
+        "size": "200 mm",
+        "sku": "qa-red200",
+        "technical": [
+          {
+            "definition_id": "72fb6e4f-93bc-4457-93a7-1277c7f491f8",
+            "label": "QA Technical",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 250000000,
+              "scale": 1000000
+            }
+          }
+        ],
+        "typed_selection": {
+          "1c8640ad-40a1-4cee-bcec-d98c7b72a480": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+          "b68e2906-68b3-4e9f-a4a4-5436c6fc9521": {
+            "amount": 200,
+            "unit": "mm"
+          }
+        }
+      },
+      "after": {
+        "finish": "Red",
+        "id": "ab9512045265426fa62fdcbd52712a35",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "label": "Red · 200 mm",
+        "pack": "",
+        "pack_details": null,
+        "price_vnd": 180000,
+        "size": "200 mm",
+        "sku": "qa-red200",
+        "technical": [
+          {
+            "definition_id": "72fb6e4f-93bc-4457-93a7-1277c7f491f8",
+            "label": "QA Technical",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 260000000,
+              "scale": 1000000
+            }
+          }
+        ],
+        "typed_selection": {
+          "1c8640ad-40a1-4cee-bcec-d98c7b72a480": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+          "b68e2906-68b3-4e9f-a4a4-5436c6fc9521": {
+            "amount": 200,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-003",
+    "status": "PASS",
+    "observed": {
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / GRIP Handle QA\nGRIP Handle QA\n\nSản phẩm tổng hợp QA\n\n180.000₫\n\n2 lựa chọn\n\nQA Color\nBlue\nRed\nQA Size\n200 mm\n300 mm\nLựa chọn hiện tại\n\nRed · 200 mm\n\nMã sản phẩm: qa-red200\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản p",
+      "media": [
+        "/assets/storefront/d17bb3947f042c85.webp"
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-007",
+    "status": "PASS",
+    "observed": {
+      "blue": "/assets/storefront/21a9cbcb40e42432.webp",
+      "red": "/assets/storefront/d17bb3947f042c85.webp",
+      "model": "/assets/storefront/21a9cbcb40e42432.webp"
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-005",
+    "status": "PASS",
+    "observed": {
+      "variant": {
+        "id": "ab9512045265426fa62fdcbd52712a35",
+        "sku": "qa-red200",
+        "label": "Red · 200 mm",
+        "price_vnd": 180000,
+        "finish": "Red",
+        "size": "200 mm",
+        "pack": "",
+        "pack_details": null,
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "typed_selection": {
+          "1c8640ad-40a1-4cee-bcec-d98c7b72a480": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+          "b68e2906-68b3-4e9f-a4a4-5436c6fc9521": {
+            "amount": 200,
+            "unit": "mm"
+          }
+        },
+        "technical": [
+          {
+            "definition_id": "72fb6e4f-93bc-4457-93a7-1277c7f491f8",
+            "label": "QA Technical",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 260000000,
+              "scale": 1000000
+            }
+          }
+        ]
+      },
+      "compatible": [],
+      "typed_compatible": [
+        {
+          "definition_id": "1c8640ad-40a1-4cee-bcec-d98c7b72a480",
+          "code": "qa_color",
+          "label": "QA Color",
+          "role": "finish",
+          "active": true,
+          "kind": "enum",
+          "values": [
+            {
+              "value": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+              "label": "Red",
+              "key": "e:red",
+              "active": true
+            }
+          ]
+        },
+        {
+          "definition_id": "b68e2906-68b3-4e9f-a4a4-5436c6fc9521",
+          "code": "qa_size",
+          "label": "QA Size",
+          "role": "size",
+          "active": true,
+          "kind": "number",
+          "values": [
+            {
+              "value": {
+                "amount": 200,
+                "unit": "mm"
+              },
+              "label": "200 mm",
+              "key": "n:200000000",
+              "active": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-006",
+    "status": "PASS",
+    "observed": {
+      "selected_red": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "1c8640ad-40a1-4cee-bcec-d98c7b72a480",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "10600f75-5364-46cd-b242-f6c565974417",
+                "label": "Blue",
+                "key": "e:blue",
+                "active": true
+              },
+              {
+                "value": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "b68e2906-68b3-4e9f-a4a4-5436c6fc9521",
+            "code": "qa_size",
+            "label": "QA Size",
+            "role": "size",
+            "active": true,
+            "kind": "number",
+            "values": [
+              {
+                "value": {
+                  "amount": 200,
+                  "unit": "mm"
+                },
+                "label": "200 mm",
+                "key": "n:200000000",
+                "active": true
+              }
+            ]
+          }
+        ]
+      },
+      "selected_200": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "1c8640ad-40a1-4cee-bcec-d98c7b72a480",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "b68e2906-68b3-4e9f-a4a4-5436c6fc9521",
+            "code": "qa_size",
+            "label": "QA Size",
+            "role": "size",
+            "active": true,
+            "kind": "number",
+            "values": [
+              {
+                "value": {
+                  "amount": 200,
+                  "unit": "mm"
+                },
+                "label": "200 mm",
+                "key": "n:200000000",
+                "active": true
+              },
+              {
+                "value": {
+                  "amount": 300,
+                  "unit": "mm"
+                },
+                "label": "300 mm",
+                "key": "n:300000000",
+                "active": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-004",
+    "status": "PASS",
+    "observed": {
+      "exact": {
+        "variant": {
+          "id": "9516b7c984984350916583ae235409b9",
+          "sku": "qa-rm",
+          "label": "Red · M",
+          "price_vnd": 120000,
+          "finish": "Red",
+          "size": "M",
+          "pack": "",
+          "pack_details": null,
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "typed_selection": {
+            "1c8640ad-40a1-4cee-bcec-d98c7b72a480": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+            "fbd41f54-ea86-4b32-8f85-7ef8d56f0513": "62fe9b05-f149-4462-a8dd-538604b5983b"
+          },
+          "technical": []
+        },
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "1c8640ad-40a1-4cee-bcec-d98c7b72a480",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "fbd41f54-ea86-4b32-8f85-7ef8d56f0513",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "62fe9b05-f149-4462-a8dd-538604b5983b",
+                "label": "M",
+                "key": "e:m",
+                "active": true
+              }
+            ]
+          }
+        ]
+      },
+      "missing": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "1c8640ad-40a1-4cee-bcec-d98c7b72a480",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "fbd41f54-ea86-4b32-8f85-7ef8d56f0513",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "62fe9b05-f149-4462-a8dd-538604b5983b",
+                "label": "M",
+                "key": "e:m",
+                "active": true
+              }
+            ]
+          }
+        ]
+      },
+      "partial": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "1c8640ad-40a1-4cee-bcec-d98c7b72a480",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "fbd41f54-ea86-4b32-8f85-7ef8d56f0513",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "62fe9b05-f149-4462-a8dd-538604b5983b",
+                "label": "M",
+                "key": "e:m",
+                "active": true
+              }
+            ]
+          }
+        ]
+      },
+      "unexpected": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "1c8640ad-40a1-4cee-bcec-d98c7b72a480",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": []
+          },
+          {
+            "definition_id": "fbd41f54-ea86-4b32-8f85-7ef8d56f0513",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": []
+          }
+        ]
+      },
+      "inactive": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "1c8640ad-40a1-4cee-bcec-d98c7b72a480",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+                "label": "Red",
+                "key": "e:red",
+                "active": true
+              }
+            ]
+          },
+          {
+            "definition_id": "fbd41f54-ea86-4b32-8f85-7ef8d56f0513",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": []
+          }
+        ]
+      },
+      "not_sale_ready": {
+        "variant": null,
+        "compatible": [],
+        "typed_compatible": [
+          {
+            "definition_id": "1c8640ad-40a1-4cee-bcec-d98c7b72a480",
+            "code": "qa_color",
+            "label": "QA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "enum",
+            "values": []
+          },
+          {
+            "definition_id": "fbd41f54-ea86-4b32-8f85-7ef8d56f0513",
+            "code": "qa_letter",
+            "label": "QA Letter Size",
+            "role": "size",
+            "active": true,
+            "kind": "enum",
+            "values": [
+              {
+                "value": "62fe9b05-f149-4462-a8dd-538604b5983b",
+                "label": "M",
+                "key": "e:m",
+                "active": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-008",
+    "status": "PASS",
+    "observed": {
+      "items": [
+        {
+          "id": "qa-red-m",
+          "slug": "qa-red-m",
+          "name": "QA Red M",
+          "description": "Sản phẩm tổng hợp QA",
+          "category": "QA Handles",
+          "default_variant_id": "9516b7c984984350916583ae235409b9",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 120000,
+          "variant_count": 1,
+          "merchandising": null,
+          "warranty_summary": null
+        }
+      ],
+      "total": 1,
+      "page": 1,
+      "limit": 1,
+      "has_more": false
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-001",
+    "status": "PASS",
+    "observed": {
+      "statuses": {
+        "grip-handle-a": 200,
+        "qa-red-m": 404,
+        "qa-bdd-draft": 404
+      },
+      "ids": [
+        "moc",
+        "noma",
+        "cella",
+        "grip-handle-a"
+      ],
+      "variants": {
+        "moc": [
+          "MOC-NATURAL",
+          "MOC-DARK"
+        ],
+        "noma": [
+          "NOMA-NATURAL",
+          "NOMA-DARK"
+        ],
+        "cella": [
+          "CELLA-NATURAL",
+          "CELLA-DARK"
+        ],
+        "grip-handle-a": [
+          "qa-red200",
+          "qa-blue300"
+        ]
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-PUBLIC-002",
+    "status": "PASS",
+    "observed": {
+      "statuses": {
+        "grip-handle-a": 200,
+        "qa-red-m": 404,
+        "qa-bdd-draft": 404
+      },
+      "public_projection": "public-detail.json"
+    }
+  }
+]
