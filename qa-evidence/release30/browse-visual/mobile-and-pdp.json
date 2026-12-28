@@ -1,0 +1,1160 @@
+[
+  {
+    "id": "mobile-844-open",
+    "status": "observed",
+    "observed": {
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "width": 342,
+        "height": 322,
+        "top": 96,
+        "right": 366,
+        "bottom": 418,
+        "left": 24
+      },
+      "modal": true,
+      "scroll": 320,
+      "client": 320,
+      "text": "Đóng\nLọc sản phẩm\nXóa bộ lọc\nDanh mục\nChất liệu · 1\nGiá\nXem 2 sản phẩm",
+      "active": [
+        "BUTTON",
+        "Đóng bộ lọc",
+        "Đóng"
+      ],
+      "scrolls": [],
+      "buttons": [
+        [
+          "Đóng",
+          {
+            "x": 299,
+            "y": 113,
+            "width": 51,
+            "height": 32,
+            "top": 113,
+            "right": 350,
+            "bottom": 145,
+            "left": 299
+          }
+        ],
+        [
+          "Xóa bộ lọc",
+          {
+            "x": 230,
+            "y": 113,
+            "width": 69,
+            "height": 26,
+            "top": 113,
+            "right": 299,
+            "bottom": 139,
+            "left": 230
+          }
+        ],
+        [
+          "Xem 2 sản phẩm",
+          {
+            "x": 40,
+            "y": 347,
+            "width": 310,
+            "height": 48,
+            "top": 347,
+            "right": 350,
+            "bottom": 395,
+            "left": 40
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mobile-844-sofa0",
+    "status": "observed",
+    "observed": {
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "width": 342,
+        "height": 436,
+        "top": 96,
+        "right": 366,
+        "bottom": 532,
+        "left": 24
+      },
+      "modal": true,
+      "scroll": 434,
+      "client": 434,
+      "text": "Đóng\nLọc sản phẩm\nXóa bộ lọc\nDanh mục\nTất cả\nGhế băng\nGhế sofa\nChất liệu\nGiá\nXem 0 sản phẩm",
+      "active": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "scrolls": [],
+      "buttons": [
+        [
+          "Đóng",
+          {
+            "x": 299,
+            "y": 113,
+            "width": 51,
+            "height": 32,
+            "top": 113,
+            "right": 350,
+            "bottom": 145,
+            "left": 299
+          }
+        ],
+        [
+          "Xóa bộ lọc",
+          {
+            "x": 230,
+            "y": 113,
+            "width": 69,
+            "height": 26,
+            "top": 113,
+            "right": 299,
+            "bottom": 139,
+            "left": 230
+          }
+        ],
+        [
+          "Xem 0 sản phẩm",
+          {
+            "x": 40,
+            "y": 461,
+            "width": 310,
+            "height": 48,
+            "top": 461,
+            "right": 350,
+            "bottom": 509,
+            "left": 40
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mobile-844-expanded-all",
+    "status": "observed",
+    "observed": {
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "width": 342,
+        "height": 664,
+        "top": 96,
+        "right": 366,
+        "bottom": 760,
+        "left": 24
+      },
+      "modal": true,
+      "scroll": 662,
+      "client": 662,
+      "text": "Đóng\nLọc sản phẩm\nDanh mục\nTất cả\nGhế băng\nGhế sofa\nChất liệu\nTất cả\nGỗ\nVải dệt\nGiá\nTất cả\nĐến 2.500.000₫\nĐến 3.200.000₫\nXem 3 sản phẩm",
+      "active": [
+        "SUMMARY",
+        null,
+        "Giá"
+      ],
+      "scrolls": [],
+      "buttons": [
+        [
+          "Đóng",
+          {
+            "x": 299,
+            "y": 113,
+            "width": 51,
+            "height": 32,
+            "top": 113,
+            "right": 350,
+            "bottom": 145,
+            "left": 299
+          }
+        ],
+        [
+          "Xem 3 sản phẩm",
+          {
+            "x": 40,
+            "y": 689,
+            "width": 310,
+            "height": 48,
+            "top": 689,
+            "right": 350,
+            "bottom": 737,
+            "left": 40
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mobile-844-price1",
+    "status": "observed",
+    "observed": {
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "width": 342,
+        "height": 664,
+        "top": 96,
+        "right": 366,
+        "bottom": 760,
+        "left": 24
+      },
+      "modal": true,
+      "scroll": 662,
+      "client": 662,
+      "text": "Đóng\nLọc sản phẩm\nXóa bộ lọc\nDanh mục\nTất cả\nGhế băng\nGhế sofa\nChất liệu\nTất cả\nGỗ\nVải dệt\nGiá · 1\nTất cả\nĐến 2.500.000₫\nĐến 3.200.000₫\nXem 1 sản phẩm",
+      "active": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "scrolls": [],
+      "buttons": [
+        [
+          "Đóng",
+          {
+            "x": 299,
+            "y": 113,
+            "width": 51,
+            "height": 32,
+            "top": 113,
+            "right": 350,
+            "bottom": 145,
+            "left": 299
+          }
+        ],
+        [
+          "Xóa bộ lọc",
+          {
+            "x": 230,
+            "y": 113,
+            "width": 69,
+            "height": 26,
+            "top": 113,
+            "right": 299,
+            "bottom": 139,
+            "left": 230
+          }
+        ],
+        [
+          "Xem 1 sản phẩm",
+          {
+            "x": 40,
+            "y": 689,
+            "width": 310,
+            "height": 48,
+            "top": 689,
+            "right": 350,
+            "bottom": 737,
+            "left": 40
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mobile-844-escape",
+    "status": "observed",
+    "observed": {
+      "dialog": false,
+      "focus": "Lọc sản phẩm",
+      "grid": {
+        "w": 390,
+        "h": 844,
+        "sw": 390,
+        "items": [
+          [
+            "Xem Ghế băng Noma",
+            {
+              "x": 24,
+              "y": 768,
+              "width": 342,
+              "height": 170,
+              "top": 768,
+              "right": 366,
+              "bottom": 938,
+              "left": 24
+            },
+            {
+              "x": 24,
+              "y": 768,
+              "width": 342,
+              "height": 170,
+              "top": 768,
+              "right": 366,
+              "bottom": 938,
+              "left": 24
+            },
+            {
+              "x": 24,
+              "y": 768,
+              "width": 342,
+              "height": 336,
+              "top": 768,
+              "right": 366,
+              "bottom": 1104,
+              "left": 24
+            },
+            {
+              "x": 40,
+              "y": 954,
+              "width": 310,
+              "height": 20,
+              "top": 954,
+              "right": 350,
+              "bottom": 974,
+              "left": 40
+            }
+          ]
+        ],
+        "total": [
+          "1 sản phẩm"
+        ],
+        "cart": [
+          "Giỏ hàng"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mobile-844-view",
+    "status": "observed",
+    "observed": {
+      "dialog": false,
+      "focus": "Lọc sản phẩm",
+      "grid": {
+        "w": 390,
+        "h": 844,
+        "sw": 390,
+        "items": [
+          [
+            "Xem Ghế băng Noma",
+            {
+              "x": 24,
+              "y": 398,
+              "width": 342,
+              "height": 170,
+              "top": 398,
+              "right": 366,
+              "bottom": 568,
+              "left": 24
+            },
+            {
+              "x": 24,
+              "y": 398,
+              "width": 342,
+              "height": 170,
+              "top": 398,
+              "right": 366,
+              "bottom": 568,
+              "left": 24
+            },
+            {
+              "x": 24,
+              "y": 398,
+              "width": 342,
+              "height": 336,
+              "top": 398,
+              "right": 366,
+              "bottom": 734,
+              "left": 24
+            },
+            {
+              "x": 40,
+              "y": 584,
+              "width": 310,
+              "height": 20,
+              "top": 584,
+              "right": 350,
+              "bottom": 604,
+              "left": 40
+            }
+          ]
+        ],
+        "total": [
+          "1 sản phẩm"
+        ],
+        "cart": [
+          "Giỏ hàng"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mobile-2220-open",
+    "status": "observed",
+    "observed": {
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "width": 342,
+        "height": 664,
+        "top": 96,
+        "right": 366,
+        "bottom": 760,
+        "left": 24
+      },
+      "modal": true,
+      "scroll": 662,
+      "client": 662,
+      "text": "Đóng\nLọc sản phẩm\nXóa bộ lọc\nDanh mục\nTất cả\nGhế băng\nGhế sofa\nChất liệu\nTất cả\nGỗ\nVải dệt\nGiá · 1\nTất cả\nĐến 2.500.000₫\nĐến 3.200.000₫\nXem 1 sản phẩm",
+      "active": [
+        "BUTTON",
+        "Đóng bộ lọc",
+        "Đóng"
+      ],
+      "scrolls": [],
+      "buttons": [
+        [
+          "Đóng",
+          {
+            "x": 299,
+            "y": 113,
+            "width": 51,
+            "height": 32,
+            "top": 113,
+            "right": 350,
+            "bottom": 145,
+            "left": 299
+          }
+        ],
+        [
+          "Xóa bộ lọc",
+          {
+            "x": 230,
+            "y": 113,
+            "width": 69,
+            "height": 26,
+            "top": 113,
+            "right": 299,
+            "bottom": 139,
+            "left": 230
+          }
+        ],
+        [
+          "Xem 1 sản phẩm",
+          {
+            "x": 40,
+            "y": 689,
+            "width": 310,
+            "height": 48,
+            "top": 689,
+            "right": 350,
+            "bottom": 737,
+            "left": 40
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mobile-2220-clear3",
+    "status": "observed",
+    "observed": {
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "width": 342,
+        "height": 664,
+        "top": 96,
+        "right": 366,
+        "bottom": 760,
+        "left": 24
+      },
+      "modal": true,
+      "scroll": 662,
+      "client": 662,
+      "text": "Đóng\nLọc sản phẩm\nDanh mục\nTất cả\nGhế băng\nGhế sofa\nChất liệu\nTất cả\nGỗ\nVải dệt\nGiá\nTất cả\nĐến 2.500.000₫\nĐến 3.200.000₫\nXem 3 sản phẩm",
+      "active": [
+        "BODY",
+        null,
+        "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo "
+      ],
+      "scrolls": [],
+      "buttons": [
+        [
+          "Đóng",
+          {
+            "x": 299,
+            "y": 113,
+            "width": 51,
+            "height": 32,
+            "top": 113,
+            "right": 350,
+            "bottom": 145,
+            "left": 299
+          }
+        ],
+        [
+          "Xem 3 sản phẩm",
+          {
+            "x": 40,
+            "y": 689,
+            "width": 310,
+            "height": 48,
+            "top": 689,
+            "right": 350,
+            "bottom": 737,
+            "left": 40
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mobile-2220-wood2",
+    "status": "observed",
+    "observed": {
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "width": 342,
+        "height": 664,
+        "top": 96,
+        "right": 366,
+        "bottom": 760,
+        "left": 24
+      },
+      "modal": true,
+      "scroll": 662,
+      "client": 662,
+      "text": "Đóng\nLọc sản phẩm\nXóa bộ lọc\nDanh mục\nTất cả\nGhế băng\nGhế sofa\nChất liệu · 1\nTất cả\nGỗ\nVải dệt\nGiá\nTất cả\nĐến 2.500.000₫\nĐến 3.200.000₫\nXem 2 sản phẩm",
+      "active": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "scrolls": [],
+      "buttons": [
+        [
+          "Đóng",
+          {
+            "x": 299,
+            "y": 113,
+            "width": 51,
+            "height": 32,
+            "top": 113,
+            "right": 350,
+            "bottom": 145,
+            "left": 299
+          }
+        ],
+        [
+          "Xóa bộ lọc",
+          {
+            "x": 230,
+            "y": 113,
+            "width": 69,
+            "height": 26,
+            "top": 113,
+            "right": 299,
+            "bottom": 139,
+            "left": 230
+          }
+        ],
+        [
+          "Xem 2 sản phẩm",
+          {
+            "x": 40,
+            "y": 689,
+            "width": 310,
+            "height": 48,
+            "top": 689,
+            "right": 350,
+            "bottom": 737,
+            "left": 40
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mobile-2220-view",
+    "status": "observed",
+    "observed": {
+      "dialog": false,
+      "focus": "Lọc sản phẩm",
+      "grid": {
+        "w": 390,
+        "h": 2220,
+        "sw": 390,
+        "items": [
+          [
+            "Xem Ghế băng Mộc",
+            {
+              "x": 24,
+              "y": 768,
+              "width": 342,
+              "height": 170,
+              "top": 768,
+              "right": 366,
+              "bottom": 938,
+              "left": 24
+            },
+            {
+              "x": 24,
+              "y": 768,
+              "width": 342,
+              "height": 170,
+              "top": 768,
+              "right": 366,
+              "bottom": 938,
+              "left": 24
+            },
+            {
+              "x": 24,
+              "y": 768,
+              "width": 342,
+              "height": 336,
+              "top": 768,
+              "right": 366,
+              "bottom": 1104,
+              "left": 24
+            },
+            {
+              "x": 40,
+              "y": 954,
+              "width": 310,
+              "height": 20,
+              "top": 954,
+              "right": 350,
+              "bottom": 974,
+              "left": 40
+            }
+          ],
+          [
+            "Xem Ghế băng Cella",
+            {
+              "x": 24,
+              "y": 1128,
+              "width": 342,
+              "height": 170,
+              "top": 1128,
+              "right": 366,
+              "bottom": 1298,
+              "left": 24
+            },
+            {
+              "x": 24,
+              "y": 1128,
+              "width": 342,
+              "height": 170,
+              "top": 1128,
+              "right": 366,
+              "bottom": 1298,
+              "left": 24
+            },
+            {
+              "x": 24,
+              "y": 1128,
+              "width": 342,
+              "height": 336,
+              "top": 1128,
+              "right": 366,
+              "bottom": 1464,
+              "left": 24
+            },
+            {
+              "x": 40,
+              "y": 1314,
+              "width": 310,
+              "height": 20,
+              "top": 1314,
+              "right": 350,
+              "bottom": 1334,
+              "left": 40
+            }
+          ]
+        ],
+        "total": [
+          "2 sản phẩm"
+        ],
+        "cart": [
+          "Giỏ hàng"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mobile-600-scroll-initial",
+    "status": "observed",
+    "observed": {
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "width": 342,
+        "height": 488,
+        "top": 96,
+        "right": 366,
+        "bottom": 584,
+        "left": 24
+      },
+      "modal": true,
+      "scroll": 662,
+      "client": 486,
+      "text": "Đóng\nLọc sản phẩm\nXóa bộ lọc\nDanh mục\nTất cả\nGhế băng\nGhế sofa\nChất liệu · 1\nTất cả\nGỗ\nVải dệt\nGiá\nTất cả\nĐến 2.500.000₫\nĐến 3.200.000₫\nXem 2 sản phẩm",
+      "active": [
+        "BUTTON",
+        "Đóng bộ lọc",
+        "Đóng"
+      ],
+      "scrolls": [],
+      "buttons": [
+        [
+          "Đóng",
+          {
+            "x": 299,
+            "y": 113,
+            "width": 51,
+            "height": 32,
+            "top": 113,
+            "right": 350,
+            "bottom": 145,
+            "left": 299
+          }
+        ],
+        [
+          "Xóa bộ lọc",
+          {
+            "x": 230,
+            "y": 113,
+            "width": 69,
+            "height": 26,
+            "top": 113,
+            "right": 299,
+            "bottom": 139,
+            "left": 230
+          }
+        ],
+        [
+          "Xem 2 sản phẩm",
+          {
+            "x": 40,
+            "y": 689,
+            "width": 310,
+            "height": 48,
+            "top": 689,
+            "right": 350,
+            "bottom": 737,
+            "left": 40
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mobile-600-keyboard",
+    "status": "observed",
+    "observed": [
+      {
+        "tag": "BUTTON",
+        "txt": "Xóa bộ lọc",
+        "label": null,
+        "within": true,
+        "rect": {
+          "x": 230,
+          "y": 113,
+          "width": 69,
+          "height": 26,
+          "top": 113,
+          "right": 299,
+          "bottom": 139,
+          "left": 230
+        }
+      },
+      {
+        "tag": "SUMMARY",
+        "txt": "Danh mục",
+        "label": null,
+        "within": true,
+        "rect": {
+          "x": 40,
+          "y": 158,
+          "width": 310,
+          "height": 54,
+          "top": 158,
+          "right": 350,
+          "bottom": 212,
+          "left": 40
+        }
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "label": "Tất cả",
+        "within": true,
+        "rect": {
+          "x": 45,
+          "y": 219,
+          "width": 13,
+          "height": 13,
+          "top": 219,
+          "right": 58,
+          "bottom": 232,
+          "left": 45
+        }
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "label": "Ghế băng",
+        "within": true,
+        "rect": {
+          "x": 45,
+          "y": 255,
+          "width": 13,
+          "height": 13,
+          "top": 255,
+          "right": 58,
+          "bottom": 268,
+          "left": 45
+        }
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "label": "Ghế sofa",
+        "within": true,
+        "rect": {
+          "x": 45,
+          "y": 291,
+          "width": 13,
+          "height": 13,
+          "top": 291,
+          "right": 58,
+          "bottom": 304,
+          "left": 45
+        }
+      },
+      {
+        "tag": "SUMMARY",
+        "txt": "Chất liệu · 1",
+        "label": null,
+        "within": true,
+        "rect": {
+          "x": 40,
+          "y": 327,
+          "width": 310,
+          "height": 54,
+          "top": 327,
+          "right": 350,
+          "bottom": 381,
+          "left": 40
+        }
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "label": "Tất cả",
+        "within": true,
+        "rect": {
+          "x": 45,
+          "y": 388,
+          "width": 13,
+          "height": 13,
+          "top": 388,
+          "right": 58,
+          "bottom": 401,
+          "left": 45
+        }
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "label": "Gỗ",
+        "within": true,
+        "rect": {
+          "x": 45,
+          "y": 424,
+          "width": 13,
+          "height": 13,
+          "top": 424,
+          "right": 58,
+          "bottom": 437,
+          "left": 45
+        }
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "label": "Vải dệt",
+        "within": true,
+        "rect": {
+          "x": 45,
+          "y": 460,
+          "width": 13,
+          "height": 13,
+          "top": 460,
+          "right": 58,
+          "bottom": 473,
+          "left": 45
+        }
+      },
+      {
+        "tag": "SUMMARY",
+        "txt": "Giá",
+        "label": null,
+        "within": true,
+        "rect": {
+          "x": 40,
+          "y": 496,
+          "width": 310,
+          "height": 54,
+          "top": 496,
+          "right": 350,
+          "bottom": 550,
+          "left": 40
+        }
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "label": "Tất cả",
+        "within": true,
+        "rect": {
+          "x": 45,
+          "y": 557,
+          "width": 13,
+          "height": 13,
+          "top": 557,
+          "right": 58,
+          "bottom": 570,
+          "left": 45
+        }
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "label": "Đến 2.500.000₫",
+        "within": true,
+        "rect": {
+          "x": 45,
+          "y": 417,
+          "width": 13,
+          "height": 13,
+          "top": 417,
+          "right": 58,
+          "bottom": 430,
+          "left": 45
+        }
+      }
+    ]
+  },
+  {
+    "id": "mobile-600-scroll-after-tab",
+    "status": "observed",
+    "observed": {
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "width": 342,
+        "height": 488,
+        "top": 96,
+        "right": 366,
+        "bottom": 584,
+        "left": 24
+      },
+      "modal": true,
+      "scroll": 662,
+      "client": 486,
+      "text": "Đóng\nLọc sản phẩm\nXóa bộ lọc\nDanh mục\nTất cả\nGhế băng\nGhế sofa\nChất liệu · 1\nTất cả\nGỗ\nVải dệt\nGiá\nTất cả\nĐến 2.500.000₫\nĐến 3.200.000₫\nXem 2 sản phẩm",
+      "active": [
+        "INPUT",
+        null,
+        ""
+      ],
+      "scrolls": [],
+      "buttons": [
+        [
+          "Đóng",
+          {
+            "x": 299,
+            "y": -63,
+            "width": 51,
+            "height": 32,
+            "top": -63,
+            "right": 350,
+            "bottom": -31,
+            "left": 299
+          }
+        ],
+        [
+          "Xóa bộ lọc",
+          {
+            "x": 230,
+            "y": -63,
+            "width": 69,
+            "height": 26,
+            "top": -63,
+            "right": 299,
+            "bottom": -37,
+            "left": 230
+          }
+        ],
+        [
+          "Xem 2 sản phẩm",
+          {
+            "x": 40,
+            "y": 513,
+            "width": 310,
+            "height": 48,
+            "top": 513,
+            "right": 350,
+            "bottom": 561,
+            "left": 40
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mobile-600-escape",
+    "status": "observed",
+    "observed": {
+      "dialog": false,
+      "focus": "Lọc sản phẩm"
+    }
+  },
+  {
+    "id": "requires-options-390",
+    "status": "observed",
+    "observed": {
+      "focus": {
+        "text": "Xem chi tiết",
+        "href": "#/products/moc",
+        "outline": [
+          "solid",
+          "2px"
+        ]
+      },
+      "url": "/products/moc",
+      "body": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tự nhiên\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\n\nMã sản phẩm: MOC-NATURAL\n\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá ›\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "cart": [
+        "Giỏ hàng"
+      ]
+    }
+  },
+  {
+    "id": "requires-options-1440",
+    "status": "observed",
+    "observed": {
+      "focus": {
+        "text": "Xem chi tiết",
+        "href": "#/products/moc",
+        "outline": [
+          "solid",
+          "2px"
+        ]
+      },
+      "url": "/products/moc",
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tự nhiên\nMã sản phẩm:\nMOC-NATURAL\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá ›\nSản phẩm tương tự\n\nCác lựa chọn khác trong danh mục.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "cart": [
+        "Giỏ hàng"
+      ]
+    }
+  },
+  {
+    "id": "mobile-600-view-keyboard",
+    "status": "observed",
+    "observed": [
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "label": "Đến 3.200.000₫",
+        "within": true,
+        "rect": {
+          "x": 45,
+          "y": 453,
+          "width": 13,
+          "height": 13,
+          "top": 453,
+          "right": 58,
+          "bottom": 466,
+          "left": 45
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Xem 1 sản phẩm",
+        "label": null,
+        "within": true,
+        "rect": {
+          "x": 40,
+          "y": 513,
+          "width": 310,
+          "height": 48,
+          "top": 513,
+          "right": 350,
+          "bottom": 561,
+          "left": 40
+        }
+      }
+    ]
+  },
+  {
+    "id": "mobile-600-view-enter",
+    "status": "observed",
+    "observed": {
+      "dialog": false,
+      "focus": "Lọc sản phẩm",
+      "grid": {
+        "w": 390,
+        "h": 600,
+        "sw": 390,
+        "items": [
+          [
+            "Xem Ghế băng Noma",
+            {
+              "x": 24,
+              "y": 152,
+              "width": 342,
+              "height": 170,
+              "top": 152,
+              "right": 366,
+              "bottom": 322,
+              "left": 24
+            },
+            {
+              "x": 24,
+              "y": 152,
+              "width": 342,
+              "height": 170,
+              "top": 152,
+              "right": 366,
+              "bottom": 322,
+              "left": 24
+            },
+            {
+              "x": 24,
+              "y": 152,
+              "width": 342,
+              "height": 336,
+              "top": 152,
+              "right": 366,
+              "bottom": 488,
+              "left": 24
+            },
+            {
+              "x": 40,
+              "y": 338,
+              "width": 310,
+              "height": 20,
+              "top": 338,
+              "right": 350,
+              "bottom": 358,
+              "left": 40
+            }
+          ]
+        ],
+        "total": [
+          "1 sản phẩm"
+        ],
+        "cart": [
+          "Giỏ hàng"
+        ]
+      }
+    }
+  }
+]
