@@ -1,0 +1,10 @@
+# R35 single invalid synthetic credential and valid correction — scoped PASS
+
+Exact frozen `33e888e8049f4cdae6386c75ac2c6025c84be3bc` isolated standard local runtime at 390×844; canonical Account SRS ACC-PUB-001 and Account UI/UX §6 generic credential error and contextual return. Only one deliberately incorrect password for the known standard fake account and one valid normal correction, no guesses/enumeration/repeated attempts/lockout probing, real identities, resets/register, order/review/outbound, hidden API probes or implementation/source/dev tests/DB/Redis/launcher access. Browser normal intended UI and observed network status only. No credentials or account identity in stored evidence.
+
+- Real guest Saved navigation through menu lands #/account/saved, empty sign-in gate.
+- Exactly one intentional wrong password submit: observed one POST /auth/login HTTP401. Accessible alert displays localized generic “Email hoặc mật khẩu chưa đúng.” The sign-in gate and contextual route remain, owner Saved heading and greeting absent. No fake success or technical message.
+- Exactly one normal valid correction with injected synthetic credentials: observed second POST /auth/login HTTP200, no repeated submit. Same /account/saved exact intended destination, owner Saved heading becomes visible, old alert absent and gate gone. Initial fixed 650ms owner-heading observation was premature (raw FAIL retained honestly); subsequent wait for normal render of **same already completed response**, no resubmission, passes. Reload retains authenticated session, ordinary Account logout then protected Saved navigation returns visible sign-in gate with owner heading absent.
+- Six raw records, final scoped verdict PASS; earlier timing-only initial observation is superseded explicitly. No visual invalid-state reference was provided/known among assigned local references, no Figma retrieval; do not claim pixel parity or other credential failure classes. Checkout return not tested here.
+
+Evidence actual-observations.json includes routes, generic message, two observed HTTP statuses, visibility booleans only. No credential values or payload. Runtime disposable shutdown.
