@@ -1,0 +1,105 @@
+{
+  "candidate": "948a06fa166f6db0cec0db598e9e847802c20572",
+  "cases": [
+    {
+      "id": "720-save-transport",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nKhông thể lưu bản nháp\n\nKhông nhận được phản hồi từ máy chủ. Kiểm tra kết nối mạng rồi thử lại.\n\nThay đổi chưa lưu vẫn còn trên màn hình.\n\nChưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi lại thao tác.\n\nĐọc lại trạng thái\nThử lưu lại\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Đoạn văn\nLên\nXuống\nNội dung\nXóa\nThu gọn\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể ",
+      "retained": "QA R20 Retained 720",
+      "retained_body": "Nội dung nháp giữ lại 720",
+      "localized": true,
+      "file": "720-save-error.png",
+      "sha256": "00f4675dba9038b83477a5cf9c5e3b32bdfdd38da650d5d75315789dbfa25211",
+      "viewport": {
+        "width": 720,
+        "height": 600
+      }
+    },
+    {
+      "id": "720-save-retry",
+      "title": "QA R20 Retained 720",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh",
+      "same_url": true
+    },
+    {
+      "id": "720-publish-transport",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nKhông thể xuất bản\n\nKhông nhận được phản hồi từ máy chủ. Kiểm tra kết nối mạng rồi thử lại.\n\nChưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi lại thao tác.\n\nĐọc lại trạng thái\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Đoạn văn\nLên\nXuống\n\nNội dung nháp giữ lại 720\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Cat",
+      "publish_enabled": false,
+      "localized": true,
+      "file": "720-publish-error.png",
+      "sha256": "e5371500a53e93abaf7ae052385a69e7ff8946d59b0b62ac17f24f2842e1e5d8",
+      "viewport": {
+        "width": 720,
+        "height": 600
+      }
+    },
+    {
+      "id": "720-guest-before-retry",
+      "body": "Đến nội dung chính\nGRIP\nNội dung không khả dụng\nTrở lại Ý tưởng"
+    },
+    {
+      "id": "720-read-status",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã đọc lại trạng thái hiện tại. Có thể tiếp tục thao tác.\n\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để ",
+      "publish_enabled": true
+    },
+    {
+      "id": "720-published",
+      "admin": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung/ Bài viết ý tưởng\nĐã xuất bản\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nĐã xuất bản · Không có thay đổi\n\nBản đã lưu đang đồng bộ với bản công khai. Chỉnh sửa và lưu bản nháp không tự xuất bản thay đổi.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nC",
+      "guest": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R20 Retained 720\n\nKiểm tra QA riêng biệt\n\nPhòng bếp\n\nNội dung nháp giữ lại 720"
+    },
+    {
+      "id": "720-version-isolation",
+      "guest": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R20 Retained 720\n\nKiểm tra QA riêng biệt\n\nPhòng bếp\n\nNội dung nháp giữ lại 720",
+      "staff": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Quay lại bản nháp\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nÝ tưởng/Phòng bếp\nQA R20 Private 720\n\nKiểm tra QA riêng biệt\n\nPhòng bếp\n\nNội dung nháp giữ lại 720"
+    },
+    {
+      "id": "390-save-transport",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nKhông thể lưu bản nháp\n\nKhông nhận được phản hồi từ máy chủ. Kiểm tra kết nối mạng rồi thử lại.\n\nThay đổi chưa lưu vẫn còn trên màn hình.\n\nChưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi lại thao tác.\n\nĐọc lại trạng thái\nThử lưu lại\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Đoạn văn\nLên\nXuống\nNội dung\nXóa\nThu gọn\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể ",
+      "retained": "QA R20 Retained 390",
+      "retained_body": "Nội dung nháp giữ lại 390",
+      "localized": true,
+      "file": "390-save-error.png",
+      "sha256": "e174644920269a35d598c678b7ce595cc9be28d8616c65c79762ca38ad766079",
+      "viewport": {
+        "width": 390,
+        "height": 700
+      }
+    },
+    {
+      "id": "390-save-retry",
+      "title": "QA R20 Retained 390",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh",
+      "same_url": true
+    },
+    {
+      "id": "390-publish-transport",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nKhông thể xuất bản\n\nKhông nhận được phản hồi từ máy chủ. Kiểm tra kết nối mạng rồi thử lại.\n\nChưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi lại thao tác.\n\nĐọc lại trạng thái\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Đoạn văn\nLên\nXuống\n\nNội dung nháp giữ lại 390\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Cat",
+      "publish_enabled": false,
+      "localized": true,
+      "file": "390-publish-error.png",
+      "sha256": "0132a5ec0683ed3252ba1181740b5a7df0dfa4f869b6c4db45c6e63d9c41b55d",
+      "viewport": {
+        "width": 390,
+        "height": 700
+      }
+    },
+    {
+      "id": "390-guest-before-retry",
+      "body": "Đến nội dung chính\nGRIP\nNội dung không khả dụng\nTrở lại Ý tưởng"
+    },
+    {
+      "id": "390-read-status",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã đọc lại trạng thái hiện tại. Có thể tiếp tục thao tác.\n\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để ",
+      "publish_enabled": true
+    },
+    {
+      "id": "390-published",
+      "admin": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung/ Bài viết ý tưởng\nĐã xuất bản\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nĐã xuất bản · Không có thay đổi\n\nBản đã lưu đang đồng bộ với bản công khai. Chỉnh sửa và lưu bản nháp không tự xuất bản thay đổi.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nC",
+      "guest": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R20 Retained 390\n\nKiểm tra QA riêng biệt\n\nPhòng bếp\n\nNội dung nháp giữ lại 390"
+    },
+    {
+      "id": "390-version-isolation",
+      "guest": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R20 Retained 390\n\nKiểm tra QA riêng biệt\n\nPhòng bếp\n\nNội dung nháp giữ lại 390",
+      "staff": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Quay lại bản nháp\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nÝ tưởng/Phòng bếp\nQA R20 Private 390\n\nKiểm tra QA riêng biệt\n\nPhòng bếp\n\nNội dung nháp giữ lại 390"
+    }
+  ]
+}
