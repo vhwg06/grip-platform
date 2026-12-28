@@ -1,0 +1,730 @@
+[
+  {
+    "id": "SC-GREEN-VARIANT-008",
+    "status": "PASS",
+    "detail": {
+      "created_by_ui": [
+        {
+          "active": false,
+          "canonical": "vqa-color=t:black",
+          "label": "black",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "black"
+          },
+          "sku": "abc-001",
+          "stock": 0,
+          "variant_id": "7363a90294d740a9a4c2f0d9b18251ee"
+        }
+      ],
+      "cross_product_duplicate": [
+        409,
+        {
+          "error": "SKU_ALREADY_EXISTS"
+        }
+      ],
+      "other": []
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-009",
+    "status": "PASS",
+    "detail": {
+      "zero": [
+        200,
+        {
+          "active": true,
+          "price_vnd": 0,
+          "revision": 4,
+          "stock": 3,
+          "variant_id": "693010db9f43490b8ba3b21725948106"
+        }
+      ],
+      "zero_variant": {
+        "active": true,
+        "canonical": "vqa-color=t:black",
+        "label": "black",
+        "pack": "",
+        "pack_details": null,
+        "price_vnd": 0,
+        "selection": {
+          "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "black"
+        },
+        "sku": "vqa-r16-009-black",
+        "stock": 3,
+        "variant_id": "693010db9f43490b8ba3b21725948106"
+      },
+      "zero_ui": ".\n\nVQA Color\nVQA Color Replacement\nVQA HandleLength\nVQA Length\nVQA Pack Definition\nVQA Size Lưu thuộc tính kỹ thuật\nPhiên bản đã lưu\nblack\n\nSKU: vqa-r16-009-black\n\nHoạt động\n\n0 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\nĐường dẫn ảnh 1\nChú thích\nẢnh chính\n↑\n↓\nBỏ ảnh\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nVQA Color\nVQA Color Replacement\nVQA HandleLength\nVQA Length\nVQA Pack Definition\nVQA Size\nLưu thuộc tính\nQuản lý danh mục\nĐăng bán\n\nBản nháp\n\nLưu thay đổi\nXem trước\nĐiều kiện đăng bán\nChưa sẵn sàng đăng bán\n\n6/8 điều kiện đạt · 2 mục cần xử lý\n\nCác mục cần hoàn thiện\nPhiên bản sẵn sàng bán\n\nThiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.\n\nNO_SALE_READY_VARIANT\nĐi đến mục cần sửa\nPhiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa\n\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n\nKiểm tra lại\nVòng đời\n\nĐăng bán chỉ khi đủ điều kiện.\n\nĐăng bán",
+      "zero_readiness": {
+        "ready": false,
+        "passed_count": 6,
+        "total_count": 8,
+        "blockers": [
+          {
+            "code": "NO_SALE_READY_VARIANT",
+            "scope": "product_model",
+            "target_id": "vqa-r16-009",
+            "section": "variants",
+            "field": "variants",
+            "message": "Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ."
+          },
+          {
+            "code": "DEFAULT_VARIANT_REQUIRED",
+            "scope": "product_model",
+            "target_id": "vqa-r16-009",
+            "section": "default-variant",
+            "field": "default_variant_id",
+            "message": "Chọn phiên bản mặc định đang sẵn sàng bán."
+          }
+        ],
+        "warnings": []
+      },
+      "positive": [
+        200,
+        {
+          "active": true,
+          "price_vnd": 99000,
+          "revision": 5,
+          "stock": 3,
+          "variant_id": "693010db9f43490b8ba3b21725948106"
+        }
+      ],
+      "positive_variant": {
+        "active": true,
+        "canonical": "vqa-color=t:black",
+        "label": "black",
+        "pack": "",
+        "pack_details": null,
+        "price_vnd": 99000,
+        "selection": {
+          "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "black"
+        },
+        "sku": "vqa-r16-009-black",
+        "stock": 3,
+        "variant_id": "693010db9f43490b8ba3b21725948106"
+      },
+      "positive_ui": "\nXem trước tổ hợp\nĐịnh nghĩa kỹ thuật\n\nThuộc tính kỹ thuật không tham gia định danh tổ hợp. Máy chủ kiểm tra xung đột scope.\n\nVQA Color\nVQA Color Replacement\nVQA HandleLength\nVQA Length\nVQA Pack Definition\nVQA Size Lưu thuộc tính kỹ thuật\nPhiên bản đã lưu\nblack\n\nSKU: vqa-r16-009-black\n\nHoạt động\n\n99.000 ₫\n\nChọn phiên bảnChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nẢnh chính\nĐường dẫn ảnh nội bộ\nThư viện ảnh sản phẩm\nĐường dẫn ảnh 1\nChú thích\nẢnh chính\n↑\n↓\nBỏ ảnh\nThêm ảnh\nLưu thư viện ảnh\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nVQA Color\nVQA Color Replacement\nVQA HandleLength\nVQA Length\nVQA Pack Definition\nVQA Size\nLưu thuộc tính\nQuản lý danh mục\nĐăng bán\n\nBản nháp\n\nLưu thay đổi\nXem trước\nĐiều kiện đăng bán\nChưa sẵn sàng đăng bán\n\n7/8 điều kiện đạt · 1 mục cần xử lý\n\nCác mục cần hoàn thiện\nPhiên bản mặc định\n\nChọn phiên bản mặc định đang sẵn sàng bán.\n\nDEFAULT_VARIANT_REQUIRED\nĐi đến mục cần sửa\n\nKết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.\n\nKiểm tra lại\nVòng đời\n\nĐăng bán chỉ khi đủ điều kiện.\n\nĐăng bán",
+      "positive_readiness": {
+        "ready": false,
+        "passed_count": 7,
+        "total_count": 8,
+        "blockers": [
+          {
+            "code": "DEFAULT_VARIANT_REQUIRED",
+            "scope": "product_model",
+            "target_id": "vqa-r16-009",
+            "section": "default-variant",
+            "field": "default_variant_id",
+            "message": "Chọn phiên bản mặc định đang sẵn sàng bán."
+          }
+        ],
+        "warnings": []
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-010",
+    "status": "PASS",
+    "detail": {
+      "before_default": "c123cd1083944528881987f2ccdc75bb",
+      "deny": [
+        409,
+        {
+          "error": "DEFAULT_VARIANT_NOT_SALE_READY"
+        }
+      ],
+      "replacement": [
+        200,
+        {
+          "active": true,
+          "price_vnd": 99000,
+          "revision": 7,
+          "stock": 3,
+          "variant_id": "bb87bcf55f6b43268340bf26420f6a89"
+        }
+      ],
+      "inactivate": [
+        200,
+        {
+          "active": false,
+          "price_vnd": 99000,
+          "revision": 8,
+          "stock": 3,
+          "variant_id": "c123cd1083944528881987f2ccdc75bb"
+        }
+      ],
+      "after_default": "bb87bcf55f6b43268340bf26420f6a89",
+      "variants": [
+        {
+          "active": false,
+          "canonical": "vqa-color=t:black",
+          "label": "black",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 99000,
+          "selection": {
+            "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "black"
+          },
+          "sku": "vqa-r16-010-black",
+          "stock": 3,
+          "variant_id": "c123cd1083944528881987f2ccdc75bb"
+        },
+        {
+          "active": true,
+          "canonical": "vqa-color=t:red",
+          "label": "red",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 99000,
+          "selection": {
+            "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "red"
+          },
+          "sku": "vqa-r16-010-red",
+          "stock": 3,
+          "variant_id": "bb87bcf55f6b43268340bf26420f6a89"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-011",
+    "status": "PASS",
+    "detail": {
+      "fixed_variant": {
+        "active": false,
+        "canonical": "vqa-color=t:black",
+        "label": "black",
+        "pack": "VQA Pack",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "VQA Pack",
+          "quantity": 4,
+          "reference_id": "be1d09a4-832a-4c68-a637-5ff79678d97c",
+          "selling_unit": "box"
+        },
+        "price_vnd": 0,
+        "selection": {
+          "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "black"
+        },
+        "sku": "vqa-r16-011-fixed",
+        "stock": 0,
+        "variant_id": "9a79046724244c30a47ca5ae2cf0e6ee"
+      },
+      "dim_variant": {
+        "active": false,
+        "canonical": "vqa-packdef=r:be1d09a4-832a-4c68-a637-5ff79678d97c",
+        "label": "VQA Pack",
+        "pack": "VQA Pack",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "VQA Pack",
+          "quantity": 4,
+          "reference_id": "be1d09a4-832a-4c68-a637-5ff79678d97c",
+          "selling_unit": "box"
+        },
+        "price_vnd": 0,
+        "selection": {
+          "7560fa27-81f2-4bf9-b0a2-13b848ca6b79": "be1d09a4-832a-4c68-a637-5ff79678d97c"
+        },
+        "sku": "vqa-r16-011-dimension",
+        "stock": 0,
+        "variant_id": "f0b96aa6e1574a519b4c3237c210b8b1"
+      },
+      "rename": {
+        "id": "be1d09a4-832a-4c68-a637-5ff79678d97c",
+        "kind": "pack",
+        "code": "vqa-pack",
+        "name": "VQA Pack Renamed",
+        "description": "",
+        "position": 0,
+        "active": true,
+        "parent_id": null,
+        "value_kind": null,
+        "unit": null,
+        "unit_family": null,
+        "target_kind": null,
+        "swatch": null,
+        "selling_unit": "box",
+        "quantity": 4,
+        "base_unit": "piece",
+        "ever_used": true,
+        "revision": 2
+      },
+      "after_rename": {
+        "active": false,
+        "canonical": "vqa-packdef=r:be1d09a4-832a-4c68-a637-5ff79678d97c",
+        "label": "VQA Pack Renamed",
+        "pack": "VQA Pack Renamed",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "VQA Pack Renamed",
+          "quantity": 4,
+          "reference_id": "be1d09a4-832a-4c68-a637-5ff79678d97c",
+          "selling_unit": "box"
+        },
+        "price_vnd": 0,
+        "selection": {
+          "7560fa27-81f2-4bf9-b0a2-13b848ca6b79": "be1d09a4-832a-4c68-a637-5ff79678d97c"
+        },
+        "sku": "vqa-r16-011-dimension",
+        "stock": 0,
+        "variant_id": "f0b96aa6e1574a519b4c3237c210b8b1"
+      },
+      "preview": {
+        "revision": 3,
+        "rows": [
+          {
+            "canonical": "vqa-packdef=r:be1d09a4-832a-4c68-a637-5ff79678d97c",
+            "selection": {
+              "7560fa27-81f2-4bf9-b0a2-13b848ca6b79": "be1d09a4-832a-4c68-a637-5ff79678d97c"
+            },
+            "status": "existing",
+            "variant_id": "f0b96aa6e1574a519b4c3237c210b8b1"
+          }
+        ],
+        "total": 1,
+        "warning": null
+      },
+      "wrong_kind": [
+        422,
+        {
+          "error": "INVALID_DIMENSION_VALUE"
+        }
+      ],
+      "inactive": [
+        422,
+        {
+          "error": "MASTER_INACTIVE"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-012",
+    "status": "PASS",
+    "detail": {
+      "first": [
+        200,
+        {
+          "images": [
+            {
+              "media_id": "78e058e9-5ab6-4873-9f85-80ec7169e02b",
+              "primary_image": true
+            },
+            {
+              "media_id": "5d2b70d2-a6c4-4ac9-934e-972687c40a4c",
+              "primary_image": false
+            }
+          ],
+          "previous_schema_revision": 4,
+          "revision": 2,
+          "schema_revision": 5
+        }
+      ],
+      "second": [
+        200,
+        {
+          "images": [
+            {
+              "media_id": "5d2b70d2-a6c4-4ac9-934e-972687c40a4c",
+              "primary_image": true
+            },
+            {
+              "media_id": "78e058e9-5ab6-4873-9f85-80ec7169e02b",
+              "primary_image": false
+            }
+          ],
+          "previous_schema_revision": 5,
+          "revision": 3,
+          "schema_revision": 6
+        }
+      ],
+      "reads": [
+        {
+          "images": [
+            {
+              "media_id": "78e058e9-5ab6-4873-9f85-80ec7169e02b",
+              "primary_image": true
+            },
+            {
+              "media_id": "5d2b70d2-a6c4-4ac9-934e-972687c40a4c",
+              "primary_image": false
+            }
+          ],
+          "revision": 3
+        },
+        {
+          "images": [
+            {
+              "media_id": "5d2b70d2-a6c4-4ac9-934e-972687c40a4c",
+              "primary_image": true
+            },
+            {
+              "media_id": "78e058e9-5ab6-4873-9f85-80ec7169e02b",
+              "primary_image": false
+            }
+          ],
+          "revision": 3
+        }
+      ],
+      "dual": [
+        422,
+        {
+          "error": "INVALID_VARIANT_MEDIA_ASSIGNMENT"
+        }
+      ],
+      "cross": [
+        422,
+        {
+          "error": "INVALID_VARIANT_MEDIA_ASSIGNMENT"
+        }
+      ],
+      "final": [
+        {
+          "images": [
+            {
+              "media_id": "78e058e9-5ab6-4873-9f85-80ec7169e02b",
+              "primary_image": true
+            },
+            {
+              "media_id": "5d2b70d2-a6c4-4ac9-934e-972687c40a4c",
+              "primary_image": false
+            }
+          ],
+          "revision": 3
+        },
+        {
+          "images": [
+            {
+              "media_id": "5d2b70d2-a6c4-4ac9-934e-972687c40a4c",
+              "primary_image": true
+            },
+            {
+              "media_id": "78e058e9-5ab6-4873-9f85-80ec7169e02b",
+              "primary_image": false
+            }
+          ],
+          "revision": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-VARIANT-013",
+    "status": "PARTIAL",
+    "detail": {
+      "before": {
+        "active": true,
+        "canonical": "vqa-color=t:red",
+        "label": "red",
+        "pack": "VQA Pack Renamed",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "VQA Pack Renamed",
+          "quantity": 4,
+          "reference_id": "be1d09a4-832a-4c68-a637-5ff79678d97c",
+          "selling_unit": "box"
+        },
+        "price_vnd": 99000,
+        "selection": {
+          "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "red"
+        },
+        "sku": "vqa-r16-013-red",
+        "stock": 3,
+        "variant_id": "8e186f456b9d43ee9c9a7a8229ef742f"
+      },
+      "after": {
+        "active": false,
+        "canonical": "vqa-color=t:red",
+        "label": "red",
+        "pack": "VQA Pack Renamed",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "VQA Pack Renamed",
+          "quantity": 4,
+          "reference_id": "be1d09a4-832a-4c68-a637-5ff79678d97c",
+          "selling_unit": "box"
+        },
+        "price_vnd": 99000,
+        "selection": {
+          "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "red"
+        },
+        "sku": "vqa-r16-013-red",
+        "stock": 3,
+        "variant_id": "8e186f456b9d43ee9c9a7a8229ef742f"
+      },
+      "inactivation": [
+        200,
+        {
+          "active": false,
+          "price_vnd": 99000,
+          "revision": 8,
+          "stock": 3,
+          "variant_id": "8e186f456b9d43ee9c9a7a8229ef742f"
+        }
+      ],
+      "public_before": {
+        "fixed_values": [
+          {
+            "definition_id": "7560fa27-81f2-4bf9-b0a2-13b848ca6b79",
+            "label": "VQA Pack Definition",
+            "reference_name": "VQA Pack Renamed",
+            "value": "be1d09a4-832a-4c68-a637-5ff79678d97c"
+          }
+        ],
+        "typed_dimensions": [
+          {
+            "definition_id": "bd251941-fe7a-4da3-a8b7-791c8b1950fe",
+            "code": "vqa-color",
+            "label": "VQA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "text",
+            "values": [
+              {
+                "value": "black",
+                "label": "black",
+                "key": "t:black",
+                "active": true
+              },
+              {
+                "value": "red",
+                "label": "red",
+                "key": "t:red",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "vqa-r16-013",
+          "slug": "vqa-r16-013",
+          "name": "vqa-r16-013",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "62bca379afe94924a736639f104fa659",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 99000,
+          "variant_count": 2,
+          "merchandising": null,
+          "warranty_summary": null
+        },
+        "variants": [
+          {
+            "id": "62bca379afe94924a736639f104fa659",
+            "sku": "vqa-r16-013-black",
+            "label": "black",
+            "price_vnd": 99000,
+            "finish": "black",
+            "size": "",
+            "pack": "VQA Pack Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "VQA Pack Renamed",
+              "quantity": 4,
+              "reference_id": "be1d09a4-832a-4c68-a637-5ff79678d97c",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "black"
+            },
+            "technical": []
+          },
+          {
+            "id": "8e186f456b9d43ee9c9a7a8229ef742f",
+            "sku": "vqa-r16-013-red",
+            "label": "red",
+            "price_vnd": 99000,
+            "finish": "red",
+            "size": "",
+            "pack": "VQA Pack Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "VQA Pack Renamed",
+              "quantity": 4,
+              "reference_id": "be1d09a4-832a-4c68-a637-5ff79678d97c",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "red"
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "43d02ab4-3733-4001-a640-dda45d49ef58",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "public_after": {
+        "fixed_values": [
+          {
+            "definition_id": "7560fa27-81f2-4bf9-b0a2-13b848ca6b79",
+            "label": "VQA Pack Definition",
+            "reference_name": "VQA Pack Renamed",
+            "value": "be1d09a4-832a-4c68-a637-5ff79678d97c"
+          }
+        ],
+        "typed_dimensions": [
+          {
+            "definition_id": "bd251941-fe7a-4da3-a8b7-791c8b1950fe",
+            "code": "vqa-color",
+            "label": "VQA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "text",
+            "values": [
+              {
+                "value": "black",
+                "label": "black",
+                "key": "t:black",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "vqa-r16-013",
+          "slug": "vqa-r16-013",
+          "name": "vqa-r16-013",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "62bca379afe94924a736639f104fa659",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 99000,
+          "variant_count": 1,
+          "merchandising": null,
+          "warranty_summary": null
+        },
+        "variants": [
+          {
+            "id": "62bca379afe94924a736639f104fa659",
+            "sku": "vqa-r16-013-black",
+            "label": "black",
+            "price_vnd": 99000,
+            "finish": "black",
+            "size": "",
+            "pack": "VQA Pack Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "VQA Pack Renamed",
+              "quantity": 4,
+              "reference_id": "be1d09a4-832a-4c68-a637-5ff79678d97c",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "black"
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "43d02ab4-3733-4001-a640-dda45d49ef58",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "resolve_before": [
+        200,
+        {
+          "variant": {
+            "id": "8e186f456b9d43ee9c9a7a8229ef742f",
+            "sku": "vqa-r16-013-red",
+            "label": "red",
+            "price_vnd": 99000,
+            "finish": "red",
+            "size": "",
+            "pack": "VQA Pack Renamed",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "VQA Pack Renamed",
+              "quantity": 4,
+              "reference_id": "be1d09a4-832a-4c68-a637-5ff79678d97c",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "bd251941-fe7a-4da3-a8b7-791c8b1950fe": "red"
+            },
+            "technical": []
+          },
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "bd251941-fe7a-4da3-a8b7-791c8b1950fe",
+              "code": "vqa-color",
+              "label": "VQA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                },
+                {
+                  "value": "red",
+                  "label": "red",
+                  "key": "t:red",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "resolve_after": [
+        200,
+        {
+          "variant": null,
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "bd251941-fe7a-4da3-a8b7-791c8b1950fe",
+              "code": "vqa-color",
+              "label": "VQA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "duplicate_sku": [
+        409,
+        {
+          "error": "SKU_ALREADY_EXISTS"
+        }
+      ],
+      "history_limit": "No permitted existing historical order for newly created fixture; no checkout/order action performed. Prior independent R11 historical evidence separate, not transferred."
+    }
+  }
+]
