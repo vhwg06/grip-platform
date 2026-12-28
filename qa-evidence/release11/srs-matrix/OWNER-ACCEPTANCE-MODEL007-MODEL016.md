@@ -1,0 +1,16 @@
+# Product-owner qualified Catalog acceptance disposition
+
+On **28 December 2026, 09:36 Vietnam time**, Hien explicitly accepted **“Chấp nhận tiêu chí black-box và guard”** (owner decision conveyed by the release coordinator). This is an acceptance alternative for the two exact canonical cases below, not a change to the original SRS or a new independent runtime run.
+
+Canonical original Gherkin remains `vhwg06/grip-store@924e743193d7d2b0eb4e9253d05fc4c4542243db`. Original strict independent R11 ledger `catalog-62-final.csv` and `FINAL-CATALOG.md` remain unchanged: frozen **a26d27a558f338d0ff183c30c9e1de257328d463**, **60 strict PASS, 1 PARTIAL, 1 BLOCKED**, zero confirmed exact failures. Direct underlying report `qa/release11-admin@4e6023bf7de2b6f8bd5cc3771e632a8a6735c859:qa-evidence/release11/admin/FINAL.md`.
+
+| Canonical case | Original strict status (unchanged) | Owner-approved acceptance alternative and existing independent R11 evidence |
+|---|---|---|
+| SC-GREEN-MODEL-007 | PARTIAL | **Accepted observable black-box contract.** Actual blank-name Draft / inactive category fixture, structured mandatory blockers, recalculated readiness counts including mobile, publish 422 with unchanged private Draft, no exposed persisted percentage. Literal physical nonpersistence not independently observable with black-box UI/HTTP. Owner accepts observable derived behavior rather than requiring inaccessible physical storage proof; no claim to have verified storage. |
+| SC-GREEN-MODEL-016 | BLOCKED / preventive guard | **Accepted early protective invariant.** Actual ordinary typed and legacy authoring refused invalid explicit zero-price default assignment/devaluation/inactivation with 409 DEFAULT_VARIANT_NOT_SALE_READY, prior state unchanged; valid positive default works. Original exact invalid persisted Given and subsequent Publish refusal not executed because legitimate earlier guard prevents it. Owner accepts equivalent prevention rather than forcing the prohibited state; no bypass or claim original later branch ran. |
+
+Under these two specific owner-approved alternatives, **62/62 Catalog acceptance criteria are owner-accepted on the R11 independent evidence** (60 strict direct passes plus two qualified owner dispositions). This is **not 62 strict Gherkin passes**, not an independent current R16 execution tally, not an overall SRS percentage, and not acceptance of any other conditional or untargeted requirement.
+
+Current frozen R16 `ded992fde9768f2d2f95fbea86906d7ed577a2f4` has separate direct targeted visual result (`R16-FINAL-TARGETED-VISUAL.md`); no inherited R11 execution. Full Figma parity remains blocked by **515/517 missing full originals** and mismatch of available source and actual fixtures. Broader current-version independent QA, provider/financial/policy contract dependencies and hosted CI infrastructure evidence remain separate gates. Explicit owner approval for these two qualified alternatives authorizes neither other denied actions nor source/DB access.
+
+No upstream canonical SRS or strict ledger edits, source/runtime/developer tests/DB/Redis access, Figma calls, product mutations, or new test actions performed. This document records the owner disposition only.
