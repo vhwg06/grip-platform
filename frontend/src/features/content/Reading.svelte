@@ -1,9 +1,9 @@
 <script lang="ts">
- import {kinds,uploadedMedia,type Doc,type PublicItem} from './domain';
+ import {kinds,uploadedMedia,resolveCategory,type CategoryOption,type Doc,type PublicItem} from './domain';
  import type {CatalogProduct} from '../storefront/catalog';
  import {apiBase} from '../../lib/api-config';
  import ProductCard from '../storefront/ProductCard.svelte';
- let {doc,items,products,preview=false}:{doc:Doc;items:PublicItem[];products:CatalogProduct[];preview?:boolean}=$props();
+ let {doc,items,products,categories,preview=false}:{doc:Doc;items:PublicItem[];products:CatalogProduct[];categories:CategoryOption[];preview?:boolean}=$props();
  const getProduct=(id:string)=>products.find(p=>p.id===id);
  const mediaUrl=(s:string)=>uploadedMedia(s)?apiBase+(preview?'/admin/editorial-media/':'/content-media/')+s.slice(6):s;
  const safeMedia=(s:string)=>uploadedMedia(s)||/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(s);
@@ -25,7 +25,8 @@
       {#if product}<ProductCard {product} />{:else if preview}<span class="warning">Sản phẩm tham chiếu không khả dụng: {id}</span>{/if}
     {/each}</div>
   {:else if b.kind==='category'}
-    {#if b.value==='all'||products.some(p=>p.category===b.value)}<a class="cta" href={b.value==='all'?'#/catalog':'#/catalog?category='+encodeURIComponent(b.value)}>Khám phá {b.value==='bench'?'ghế băng':b.value==='sofa'?'ghế sofa':b.value==='all'?'danh mục sản phẩm':b.value} →</a>{:else if preview}<span class="warning">Danh mục không khả dụng.</span>{/if}
+    {const category = $derived(resolveCategory(b.value,categories))}
+    {#if b.value==='all'||category}<a class="cta" href={b.value==='all'?'#/catalog':'#/catalog?category='+encodeURIComponent(category!.key)}>Khám phá {b.value==='all'?'danh mục sản phẩm':category!.key==='bench'?'ghế băng':category!.key==='sofa'?'ghế sofa':category!.label} →</a>{:else if preview}<span class="warning">Danh mục không khả dụng.</span>{/if}
   {:else if b.kind==='business'}<a class="cta" href="#/business">{b.value} →</a>
   {:else if b.kind==='related'}
     {const related = $derived(items.find(i=>(i.id===b.value||i.slug===b.value)&&i.slug!==doc.slug))}
