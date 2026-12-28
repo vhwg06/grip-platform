@@ -1,0 +1,777 @@
+[
+  {
+    "case": "public_filter_320_verified",
+    "route": "/content?tag=Ph%C3%B2ng+kh%C3%A1ch",
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "scrollWidth": 320,
+    "headings": [
+      [
+        "Phòng khách",
+        24,
+        130,
+        149,
+        32
+      ],
+      [
+        "Chưa có nội dung phù hợp",
+        48,
+        611,
+        220,
+        58
+      ]
+    ],
+    "actual_sha256": "a69e5219083ce097f0c612d9f6429e6505ed3961b8468bfdc79e3c3f1558eb2d"
+  },
+  {
+    "case": "public_clear_320",
+    "route": "/content",
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "scrollWidth": 320,
+    "headings": [
+      [
+        "Ý tưởng & cảm hứng",
+        24,
+        80,
+        230,
+        32
+      ],
+      [
+        "Khám phá theo không gian",
+        24,
+        124,
+        272,
+        25
+      ],
+      [
+        "Giải pháp theo nhu cầu",
+        24,
+        337,
+        272,
+        25
+      ],
+      [
+        "Ý tưởng và cẩm nang",
+        24,
+        710,
+        272,
+        25
+      ],
+      [
+        "Chưa có nội dung",
+        48,
+        912,
+        182,
+        29
+      ]
+    ],
+    "actual_sha256": "a66c11c5dbc39848150a2febe5fff040092e93ba32f24dafaa3bdc1bb3f4d9ac"
+  },
+  {
+    "case": "public_missing_320",
+    "route": "/content/qa-r25-missing-content",
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "scrollWidth": 320,
+    "headings": [
+      [
+        "Nội dung không khả dụng",
+        24,
+        80,
+        272,
+        64
+      ]
+    ],
+    "actual_sha256": "fd6209306afcedd76c2fe4e96d7b491c2e563b17d1c18c491350fe5cf64b242d"
+  },
+  {
+    "case": "public_filter_390_verified",
+    "route": "/content?tag=Ph%C3%B2ng+kh%C3%A1ch",
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "scrollWidth": 390,
+    "headings": [
+      [
+        "Phòng khách",
+        24,
+        130,
+        149,
+        32
+      ],
+      [
+        "Chưa có nội dung phù hợp",
+        48,
+        563,
+        220,
+        58
+      ]
+    ],
+    "actual_sha256": "9fe5a4ce601d35e346b6ad553e2550d64b666d60d4446ab6a3a2735580af5a1a"
+  },
+  {
+    "case": "public_clear_390",
+    "route": "/content",
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "scrollWidth": 390,
+    "headings": [
+      [
+        "Ý tưởng & cảm hứng",
+        24,
+        80,
+        230,
+        32
+      ],
+      [
+        "Khám phá theo không gian",
+        24,
+        124,
+        342,
+        25
+      ],
+      [
+        "Giải pháp theo nhu cầu",
+        24,
+        333,
+        342,
+        25
+      ],
+      [
+        "Ý tưởng và cẩm nang",
+        24,
+        706,
+        342,
+        25
+      ],
+      [
+        "Chưa có nội dung",
+        48,
+        908,
+        182,
+        29
+      ]
+    ],
+    "actual_sha256": "7a7e62f29ea626a0e9e30f283af069253cdcc61d30d07da408acf7b5aedbc469"
+  },
+  {
+    "case": "public_missing_390",
+    "route": "/content/qa-r25-missing-content",
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "scrollWidth": 390,
+    "headings": [
+      [
+        "Nội dung không khả dụng",
+        24,
+        80,
+        342,
+        32
+      ]
+    ],
+    "actual_sha256": "30b5bf3424f7eadb598bd4b02ad892aae7d9c57256f06e898d1f83df245bd725"
+  },
+  {
+    "case": "public_filter_720_verified",
+    "route": "/content?tag=Ph%C3%B2ng+kh%C3%A1ch",
+    "viewport": {
+      "width": 720,
+      "height": 520
+    },
+    "scrollWidth": 720,
+    "headings": [
+      [
+        "Phòng khách",
+        24,
+        130,
+        149,
+        32
+      ],
+      [
+        "Chưa có nội dung phù hợp",
+        56,
+        499,
+        231,
+        25
+      ]
+    ],
+    "actual_sha256": "2a215687fe78b05078ccf11213a5db5fdcfc72f47aff3534bed07acc2dc922ce"
+  },
+  {
+    "case": "public_clear_720",
+    "route": "/content",
+    "viewport": {
+      "width": 720,
+      "height": 520
+    },
+    "scrollWidth": 720,
+    "headings": [
+      [
+        "Ý tưởng & cảm hứng",
+        24,
+        80,
+        230,
+        32
+      ],
+      [
+        "Khám phá theo không gian",
+        24,
+        124,
+        672,
+        25
+      ],
+      [
+        "Giải pháp theo nhu cầu",
+        24,
+        333,
+        672,
+        25
+      ],
+      [
+        "Ý tưởng và cẩm nang",
+        24,
+        706,
+        672,
+        25
+      ],
+      [
+        "Chưa có nội dung",
+        56,
+        912,
+        155,
+        25
+      ]
+    ],
+    "actual_sha256": "593c6e20dd9f51a3e5df3c1ec8a7c97198f586d1a70d0a3cb38e289d60e7e577"
+  },
+  {
+    "case": "public_missing_720",
+    "route": "/content/qa-r25-missing-content",
+    "viewport": {
+      "width": 720,
+      "height": 520
+    },
+    "scrollWidth": 720,
+    "headings": [
+      [
+        "Nội dung không khả dụng",
+        24,
+        80,
+        672,
+        32
+      ]
+    ],
+    "actual_sha256": "7569cdba254ab33b0cd2d6dc24abc6df2ca1ef649634654af21b15bd0dc9bfec"
+  },
+  {
+    "case": "public_filter_1440_verified",
+    "route": "/content?tag=Ph%C3%B2ng+kh%C3%A1ch",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollWidth": 1440,
+    "headings": [
+      [
+        "Phòng khách",
+        48,
+        142,
+        199,
+        38
+      ],
+      [
+        "Chưa có nội dung phù hợp",
+        80,
+        421,
+        272,
+        28
+      ]
+    ],
+    "actual_sha256": "0c7c5d4058087c8dc8dcda00f3af23ced929680e636954533ab1a523d316b53b"
+  },
+  {
+    "case": "public_clear_1440",
+    "route": "/content",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollWidth": 1440,
+    "headings": [
+      [
+        "Ý tưởng & cảm hứng",
+        48,
+        92,
+        309,
+        38
+      ],
+      [
+        "Khám phá theo không gian",
+        48,
+        142,
+        1344,
+        28
+      ],
+      [
+        "Giải pháp theo nhu cầu",
+        48,
+        310,
+        1344,
+        28
+      ],
+      [
+        "Ý tưởng và cẩm nang",
+        48,
+        582,
+        1344,
+        28
+      ],
+      [
+        "Chưa có nội dung",
+        80,
+        743,
+        182,
+        28
+      ]
+    ],
+    "actual_sha256": "d09caf4209fc7fbbb083ce5a80089b93afbe0fa1e5f4a1a6b8e1b555290a9da9"
+  },
+  {
+    "case": "public_missing_1440",
+    "route": "/content/qa-r25-missing-content",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollWidth": 1440,
+    "headings": [
+      [
+        "Nội dung không khả dụng",
+        48,
+        92,
+        1344,
+        38
+      ]
+    ],
+    "actual_sha256": "48687eb30348269ec403438c57033511b5d74a2cbbeb8dd16af86a7bdc327950"
+  },
+  {
+    "case": "admin_empty_320_verified",
+    "route": "/admin/content",
+    "viewport": {
+      "width": 320,
+      "height": 760
+    },
+    "scrollWidth": 320,
+    "headings": [
+      [
+        "Nội dung",
+        24,
+        103,
+        272,
+        32
+      ],
+      [
+        "Chưa có nội dung nào",
+        48,
+        504,
+        224,
+        56
+      ]
+    ],
+    "actual_sha256": "10aa2ade976258c698f26ee44b7a32b7557bb040020f8a4b107667ffe726e9f1"
+  },
+  {
+    "case": "chooser_320_verified",
+    "route": "/admin/content/new",
+    "viewport": {
+      "width": 320,
+      "height": 760
+    },
+    "scrollWidth": 320,
+    "headings": [
+      [
+        "Chọn loại nội dung",
+        32,
+        155,
+        256,
+        30
+      ],
+      [
+        "Bài viết ý tưởng",
+        48,
+        271,
+        224,
+        22
+      ],
+      [
+        "Hướng dẫn",
+        48,
+        433,
+        224,
+        22
+      ],
+      [
+        "Trang biên tập",
+        48,
+        595,
+        224,
+        22
+      ]
+    ],
+    "actual_sha256": "110684e1a85192c6a5cd967ed654fcaf9bd43ea8d6ada3ae8dc97e4694693edd"
+  },
+  {
+    "case": "admin_empty_390_verified",
+    "route": "/admin/content",
+    "viewport": {
+      "width": 390,
+      "height": 760
+    },
+    "scrollWidth": 390,
+    "headings": [
+      [
+        "Nội dung",
+        24,
+        103,
+        342,
+        32
+      ],
+      [
+        "Chưa có nội dung nào",
+        48,
+        452,
+        226,
+        28
+      ]
+    ],
+    "actual_sha256": "82798c885c0ce094868accc507c6fb351e28d1c9d9db5ec3dae5ee965cebff61"
+  },
+  {
+    "case": "chooser_390_verified",
+    "route": "/admin/content/new",
+    "viewport": {
+      "width": 390,
+      "height": 760
+    },
+    "scrollWidth": 390,
+    "headings": [
+      [
+        "Chọn loại nội dung",
+        32,
+        155,
+        326,
+        30
+      ],
+      [
+        "Bài viết ý tưởng",
+        48,
+        252,
+        272,
+        22
+      ],
+      [
+        "Hướng dẫn",
+        48,
+        414,
+        265,
+        22
+      ],
+      [
+        "Trang biên tập",
+        48,
+        576,
+        294,
+        22
+      ]
+    ],
+    "actual_sha256": "7e9096388eddaa6098dbbe96e0d39f44610fd023c187dd76b6f0644a39197c57"
+  },
+  {
+    "case": "admin_empty_720_verified",
+    "route": "/admin/content",
+    "viewport": {
+      "width": 720,
+      "height": 620
+    },
+    "scrollWidth": 720,
+    "headings": [
+      [
+        "Nội dung",
+        24,
+        88,
+        672,
+        32
+      ],
+      [
+        "Chưa có nội dung nào",
+        56,
+        448,
+        226,
+        28
+      ]
+    ],
+    "actual_sha256": "755cbfc39c902ffd1dbb83a00f761a71aeb9dfff47c5afb93ff945ce2260ef08"
+  },
+  {
+    "case": "chooser_720_verified",
+    "route": "/admin/content/new",
+    "viewport": {
+      "width": 720,
+      "height": 620
+    },
+    "scrollWidth": 720,
+    "headings": [
+      [
+        "Chọn loại nội dung",
+        48,
+        148,
+        624,
+        30
+      ],
+      [
+        "Bài viết ý tưởng",
+        63,
+        260.5,
+        272,
+        22
+      ],
+      [
+        "Hướng dẫn",
+        63,
+        382.5,
+        265,
+        22
+      ],
+      [
+        "Trang biên tập",
+        63,
+        504.5,
+        326,
+        22
+      ]
+    ],
+    "actual_sha256": "51a8534766ed8648ae2ef7ca2a2e968b2b6d8f6974405f97535cc2e4cbcae0b0"
+  },
+  {
+    "case": "admin_empty_1440_verified",
+    "route": "/admin/content",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollWidth": 1440,
+    "headings": [
+      [
+        "Nội dung",
+        50,
+        116,
+        341,
+        38
+      ],
+      [
+        "Chưa có nội dung nào",
+        82,
+        348,
+        226,
+        28
+      ]
+    ],
+    "actual_sha256": "f319ee20da1353653358359509351671943940ff2d9755e0b5bae14c498e2324"
+  },
+  {
+    "case": "chooser_1440_verified",
+    "route": "/admin/content/new",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollWidth": 1440,
+    "headings": [
+      [
+        "Chọn loại nội dung",
+        384,
+        168,
+        672,
+        30
+      ],
+      [
+        "Bài viết ý tưởng",
+        403,
+        280.5,
+        272,
+        22
+      ],
+      [
+        "Hướng dẫn",
+        403,
+        402.5,
+        265,
+        22
+      ],
+      [
+        "Trang biên tập",
+        403,
+        524.5,
+        326,
+        22
+      ]
+    ],
+    "actual_sha256": "5e444113183a375d85da21a129f5ca631d7542dab5de62040134bf3c57862445"
+  },
+  {
+    "case": "admin_empty_after_all_keyboard",
+    "route": "/admin/content",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollWidth": 1440,
+    "headings": [
+      [
+        "Nội dung",
+        50,
+        116,
+        341,
+        38
+      ],
+      [
+        "Chưa có nội dung nào",
+        82,
+        348,
+        226,
+        28
+      ]
+    ],
+    "actual_sha256": "f319ee20da1353653358359509351671943940ff2d9755e0b5bae14c498e2324"
+  },
+  {
+    "case": "public_empty_component_320",
+    "kind": "component",
+    "size": [
+      272,
+      600
+    ],
+    "actual_sha256": "7bc83f202a7a51da8144678c53c71c8a3477702513c93535875ab064971966d1"
+  },
+  {
+    "case": "public_empty_component_390",
+    "kind": "component",
+    "size": [
+      342,
+      600
+    ],
+    "actual_sha256": "28b180ef3bbf5f5d52a75e1080d1cbb39ba0a667c05f97a2af5a6a513a077e8c"
+  },
+  {
+    "case": "public_empty_component_720",
+    "kind": "component",
+    "size": [
+      672,
+      520
+    ],
+    "actual_sha256": "2cb5a949cddd837ca880337a4754c3b15898c0b493995a8f057fd90c68272d66"
+  },
+  {
+    "case": "public_empty_component_1440",
+    "kind": "component",
+    "size": [
+      720,
+      520
+    ],
+    "actual_sha256": "34f772cab3b2bf3c403cf220f5d01dc43156ae13e28edb56f8232b8a1b0e5794"
+  },
+  {
+    "case": "admin_empty_component_720",
+    "kind": "component",
+    "size": [
+      672,
+      560
+    ],
+    "actual_sha256": "f2c1140013fc4e01e8282e53b345ec10e2b2db2b1c67ed032b648a5adae983d6"
+  },
+  {
+    "case": "admin_empty_component_320_verified",
+    "kind": "component",
+    "size": [
+      272,
+      490
+    ],
+    "actual_sha256": "807f7d4c7b8c77e98d6a91f86dc3a965dba634ca139bdde2217fe5ecee1cddd3"
+  },
+  {
+    "case": "chooser_main_component_320",
+    "kind": "component",
+    "size": [
+      320,
+      780
+    ],
+    "actual_sha256": "cece994adfb0b3ccb4eec3171c609e32da666e5b63040f45f866a08b78ce9e81"
+  },
+  {
+    "case": "admin_empty_component_390_verified",
+    "kind": "component",
+    "size": [
+      342,
+      424
+    ],
+    "actual_sha256": "8a03bc9ac4d0efd69717f68699ba90d05987640d2f438268b3050ed6a4cc1d5c"
+  },
+  {
+    "case": "chooser_main_component_390",
+    "kind": "component",
+    "size": [
+      390,
+      741
+    ],
+    "actual_sha256": "9d5da7c925c932e2ef81bf9f1a471075f4b99de2faf65b16e4b94daf8c5f276e"
+  },
+  {
+    "case": "admin_empty_component_720_verified",
+    "kind": "component",
+    "size": [
+      672,
+      560
+    ],
+    "actual_sha256": "f2c1140013fc4e01e8282e53b345ec10e2b2db2b1c67ed032b648a5adae983d6"
+  },
+  {
+    "case": "chooser_main_component_720",
+    "kind": "component",
+    "size": [
+      720,
+      630
+    ],
+    "actual_sha256": "2e0f90284ce0c997ca35f49377c42d0d78c25ffbbef2cb6a7cf2a42800504234"
+  },
+  {
+    "case": "admin_empty_component_1440_verified",
+    "kind": "component",
+    "size": [
+      720,
+      560
+    ],
+    "actual_sha256": "aef141ec267cacb8b70524151d2bd390fdd0345f158521edaf648530a4e1f6c3"
+  },
+  {
+    "case": "chooser_main_component_1440",
+    "kind": "component",
+    "size": [
+      1440,
+      836
+    ],
+    "actual_sha256": "cb462a12ee91901970ed5bfb712bf8e82e0f9ff442633d3d576ae699d29f793f"
+  }
+]
