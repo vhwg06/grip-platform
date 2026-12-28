@@ -1,0 +1,498 @@
+[
+  {
+    "id": "SC-GREEN-GENERATION-001",
+    "status": "PASS",
+    "detail": {
+      "preview": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:s",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Red",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:m",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Red",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "M"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:blue|vqa-gen-size=t:s",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Blue",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:blue|vqa-gen-size=t:m",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Blue",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "M"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      },
+      "persisted": 0
+    }
+  },
+  {
+    "id": "SC-GREEN-GENERATION-002",
+    "status": "PASS",
+    "detail": {
+      "generated": [
+        200,
+        {
+          "results": [
+            {
+              "index": 0,
+              "status": "created",
+              "variant_id": "656514c767984d1caa099d652ac29af5"
+            }
+          ],
+          "revision": 2,
+          "warning": null
+        }
+      ],
+      "preview": {
+        "revision": 2,
+        "rows": [
+          {
+            "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:s",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Red",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+            },
+            "status": "existing",
+            "variant_id": "656514c767984d1caa099d652ac29af5"
+          },
+          {
+            "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:m",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Red",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "M"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:blue|vqa-gen-size=t:s",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Blue",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:blue|vqa-gen-size=t:m",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Blue",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "M"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 4,
+        "warning": null
+      },
+      "persisted": [
+        {
+          "active": false,
+          "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:s",
+          "label": "Red · S",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "0891c979-085a-479f-a789-6343b96a5554": "Red",
+            "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+          },
+          "sku": "gr-656514c767984d1caa099d652ac29af5",
+          "stock": 0,
+          "variant_id": "656514c767984d1caa099d652ac29af5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-GENERATION-006",
+    "status": "PASS",
+    "detail": {
+      "retry": [
+        200,
+        {
+          "results": [
+            {
+              "index": 0,
+              "status": "existing",
+              "variant_id": "656514c767984d1caa099d652ac29af5"
+            }
+          ],
+          "revision": 2,
+          "warning": null
+        }
+      ],
+      "before": [
+        {
+          "active": false,
+          "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:s",
+          "label": "Red · S",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "0891c979-085a-479f-a789-6343b96a5554": "Red",
+            "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+          },
+          "sku": "gr-656514c767984d1caa099d652ac29af5",
+          "stock": 0,
+          "variant_id": "656514c767984d1caa099d652ac29af5"
+        }
+      ],
+      "after": [
+        {
+          "active": false,
+          "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:s",
+          "label": "Red · S",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "0891c979-085a-479f-a789-6343b96a5554": "Red",
+            "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+          },
+          "sku": "gr-656514c767984d1caa099d652ac29af5",
+          "stock": 0,
+          "variant_id": "656514c767984d1caa099d652ac29af5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-GENERATION-003",
+    "status": "PASS",
+    "detail": {
+      "http": 200,
+      "total": 101,
+      "warning": "VARIANT_COMBINATION_WARNING",
+      "persisted": 0
+    }
+  },
+  {
+    "id": "SC-GREEN-GENERATION-004",
+    "status": "PASS",
+    "detail": {
+      "response": [
+        422,
+        {
+          "error": "VARIANT_COMBINATION_LIMIT_EXCEEDED"
+        }
+      ],
+      "persisted": 0
+    }
+  },
+  {
+    "id": "SC-GREEN-GENERATION-005",
+    "status": "PASS",
+    "detail": {
+      "preview": {
+        "revision": 1,
+        "rows": [
+          {
+            "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:s",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Red",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:m",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Red",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "M"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:l",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Red",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "L"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:blue|vqa-gen-size=t:s",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Blue",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:blue|vqa-gen-size=t:m",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Blue",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "M"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:blue|vqa-gen-size=t:l",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Blue",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "L"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 6,
+        "warning": null
+      },
+      "generated": [
+        200,
+        {
+          "results": [
+            {
+              "index": 0,
+              "status": "created",
+              "variant_id": "6741d38a412b4da0ad927a65606ff00f"
+            },
+            {
+              "index": 1,
+              "status": "created",
+              "variant_id": "22305a61ea6a40daa08f91db3ac2900a"
+            }
+          ],
+          "revision": 2,
+          "warning": null
+        }
+      ],
+      "persisted": [
+        {
+          "active": false,
+          "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:m",
+          "label": "Red · M",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "0891c979-085a-479f-a789-6343b96a5554": "Red",
+            "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "M"
+          },
+          "sku": "gr-22305a61ea6a40daa08f91db3ac2900a",
+          "stock": 0,
+          "variant_id": "22305a61ea6a40daa08f91db3ac2900a"
+        },
+        {
+          "active": false,
+          "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:s",
+          "label": "Red · S",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "0891c979-085a-479f-a789-6343b96a5554": "Red",
+            "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+          },
+          "sku": "gr-6741d38a412b4da0ad927a65606ff00f",
+          "stock": 0,
+          "variant_id": "6741d38a412b4da0ad927a65606ff00f"
+        }
+      ],
+      "remaining": {
+        "revision": 2,
+        "rows": [
+          {
+            "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:s",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Red",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+            },
+            "status": "existing",
+            "variant_id": "6741d38a412b4da0ad927a65606ff00f"
+          },
+          {
+            "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:m",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Red",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "M"
+            },
+            "status": "existing",
+            "variant_id": "22305a61ea6a40daa08f91db3ac2900a"
+          },
+          {
+            "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:l",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Red",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "L"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:blue|vqa-gen-size=t:s",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Blue",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:blue|vqa-gen-size=t:m",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Blue",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "M"
+            },
+            "status": "new",
+            "variant_id": null
+          },
+          {
+            "canonical": "vqa-gen-color=t:blue|vqa-gen-size=t:l",
+            "selection": {
+              "0891c979-085a-479f-a789-6343b96a5554": "Blue",
+              "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "L"
+            },
+            "status": "new",
+            "variant_id": null
+          }
+        ],
+        "total": 6,
+        "warning": null
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-GENERATION-007",
+    "status": "PASS",
+    "detail": {
+      "response": [
+        200,
+        {
+          "results": [
+            {
+              "index": 0,
+              "status": "created",
+              "variant_id": "f6751074a7de4d26b5b6b0b9fb28d668"
+            },
+            {
+              "error": "MISSING_DIMENSION_VALUE",
+              "index": 1,
+              "status": "failed"
+            }
+          ],
+          "revision": 3,
+          "warning": null
+        }
+      ],
+      "persisted": [
+        {
+          "active": false,
+          "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:l",
+          "label": "Red · L",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "0891c979-085a-479f-a789-6343b96a5554": "Red",
+            "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "L"
+          },
+          "sku": "gr-f6751074a7de4d26b5b6b0b9fb28d668",
+          "stock": 0,
+          "variant_id": "f6751074a7de4d26b5b6b0b9fb28d668"
+        },
+        {
+          "active": false,
+          "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:m",
+          "label": "Red · M",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "0891c979-085a-479f-a789-6343b96a5554": "Red",
+            "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "M"
+          },
+          "sku": "gr-22305a61ea6a40daa08f91db3ac2900a",
+          "stock": 0,
+          "variant_id": "22305a61ea6a40daa08f91db3ac2900a"
+        },
+        {
+          "active": false,
+          "canonical": "vqa-gen-color=t:red|vqa-gen-size=t:s",
+          "label": "Red · S",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "0891c979-085a-479f-a789-6343b96a5554": "Red",
+            "d07ef7f9-3cbf-471c-a4de-a3b66a83cb58": "S"
+          },
+          "sku": "gr-6741d38a412b4da0ad927a65606ff00f",
+          "stock": 0,
+          "variant_id": "6741d38a412b4da0ad927a65606ff00f"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-GENERATION-008",
+    "status": "PASS",
+    "detail": {
+      "initial_preview_total": 513,
+      "batch_creation": [
+        {
+          "len": 100,
+          "created": 100
+        },
+        {
+          "len": 100,
+          "created": 100
+        },
+        {
+          "len": 100,
+          "created": 100
+        },
+        {
+          "len": 100,
+          "created": 100
+        },
+        {
+          "len": 99,
+          "created": 99
+        }
+      ],
+      "before": 499,
+      "reject": [
+        422,
+        {
+          "error": "VARIANT_COMBINATION_LIMIT_EXCEEDED"
+        }
+      ],
+      "after": 499,
+      "same_ids": true
+    }
+  }
+]
