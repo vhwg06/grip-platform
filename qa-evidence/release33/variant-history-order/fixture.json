@@ -1,0 +1,101 @@
+[
+  {
+    "id": "fixture-ready",
+    "status": "observed",
+    "observed": {
+      "fixed_values": [
+        {
+          "definition_id": "da0080b6-4416-493d-98f0-b72d19b87d70",
+          "label": "QA History Pack",
+          "reference_name": "QA History Pack 4",
+          "value": "d88b4d91-634b-4a6e-9ab4-ff8bb4bc160b"
+        }
+      ],
+      "typed_dimensions": [
+        {
+          "definition_id": "7c46e17c-bcb8-4b04-aa88-acc82ddf6f15",
+          "code": "qa_history_finish",
+          "label": "QA History Finish",
+          "role": "finish",
+          "active": true,
+          "kind": "enum",
+          "values": [
+            {
+              "value": "7724e329-f785-4f0f-ad10-6dd87b7ac4b8",
+              "label": "QA Đen",
+              "key": "e:qa-h-black",
+              "active": true
+            },
+            {
+              "value": "961cba2e-f7a5-417b-92b6-5ddca3cf976d",
+              "label": "QA Đỏ",
+              "key": "e:qa-h-red",
+              "active": true
+            }
+          ]
+        }
+      ],
+      "model": {
+        "id": "qa-history-pack",
+        "slug": "qa-history-pack",
+        "name": "QA Historical Pack",
+        "description": "Sản phẩm tổng hợp QA",
+        "category": "Ghế băng",
+        "default_variant_id": "4ca3f2b4ba2f4b2eb95bd8b7a32f88c1",
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "price_vnd": 99000,
+        "variant_count": 2,
+        "merchandising": null,
+        "warranty_summary": null
+      },
+      "variants": [
+        {
+          "id": "4ca3f2b4ba2f4b2eb95bd8b7a32f88c1",
+          "sku": "qa-history-black",
+          "label": "QA Đen",
+          "price_vnd": 99000,
+          "finish": "QA Đen",
+          "size": "",
+          "pack": "QA History Pack 4",
+          "pack_details": {
+            "base_unit": "chiếc",
+            "name": "QA History Pack 4",
+            "quantity": 4,
+            "reference_id": "d88b4d91-634b-4a6e-9ab4-ff8bb4bc160b",
+            "selling_unit": "Bộ"
+          },
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "typed_selection": {
+            "7c46e17c-bcb8-4b04-aa88-acc82ddf6f15": "7724e329-f785-4f0f-ad10-6dd87b7ac4b8"
+          },
+          "technical": []
+        },
+        {
+          "id": "812223b715a2406785ffc26459f1d9d7",
+          "sku": "qa-history-red",
+          "label": "QA Đỏ",
+          "price_vnd": 120000,
+          "finish": "QA Đỏ",
+          "size": "",
+          "pack": "QA History Pack 4",
+          "pack_details": {
+            "base_unit": "chiếc",
+            "name": "QA History Pack 4",
+            "quantity": 4,
+            "reference_id": "d88b4d91-634b-4a6e-9ab4-ff8bb4bc160b",
+            "selling_unit": "Bộ"
+          },
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "typed_selection": {
+            "7c46e17c-bcb8-4b04-aa88-acc82ddf6f15": "961cba2e-f7a5-417b-92b6-5ddca3cf976d"
+          },
+          "technical": []
+        }
+      ],
+      "dimensions": [],
+      "gallery": [],
+      "information": [],
+      "related": []
+    }
+  }
+]
