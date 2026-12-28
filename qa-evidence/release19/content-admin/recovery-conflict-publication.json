@@ -1,0 +1,1016 @@
+{
+  "candidate": "7a6f10bc3a5ea617c6674c16b3dd775b4a81e341",
+  "runtimePort": 5281,
+  "cases": [
+    {
+      "id": "882:8468",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Real offline draft save error and retained title",
+        "screenshot": "882-8468-r18-live.png",
+        "sha256": "e6db8f22364b0dd3b6a93cf60e58e5cc8d1207916355a11b6cc9bd7f6042d5ba",
+        "source_reference_sha256": "a0d1058ab32c328940eceea8e2f2ab779d119076fd427313445870e0a3e0a791",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 390,
+          "h": 700,
+          "sw": 390,
+          "sh": 3271,
+          "headings": [
+            [
+              "H2",
+              "Không thể lưu bản nháp",
+              [
+                31,
+                92,
+                328,
+                24
+              ]
+            ],
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                473,
+                324,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                1062,
+                324,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                2150,
+                324,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                2206,
+                288,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2480,
+                288,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2658,
+                288,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                2906,
+                288,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Xem trước bản đã lưu →",
+              "#/admin/content/[synthetic-id]/preview"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nKhông thể lưu bản nháp\n\nFailed to fetch\n\nThay đổi chưa lưu vẫn còn trên màn hình.\n\nChưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi thao tác xuất bản lần nữa.\n\nĐọc lại trạng thái\nThử lưu lại\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nẢnh ghế thử nghiệm QA\n\nVăn bản thay thế · Ảnh ghế thử nghiệm QA\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nBản nháp\n\nBản nháp chưa hiển thị công khai.\n\nCó thay đổi chưa lưu. Lưu bản nháp trước khi thực hiện thao tác xuất bản.\n\nĐủ điều kiện xuất bản bản đã lưu.\n\nLên lịch\nLưu trữ nội dung"
+        }
+      }
+    },
+    {
+      "id": "882:8452",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Same actual failed save state after viewport resize",
+        "screenshot": "882-8452-r18-live.png",
+        "sha256": "542d45ac169429e799129c9f6b3f996c1f0fbdfe9df2a2607fa3ad5df777e1b2",
+        "source_reference_sha256": "9749bcab98068b4afd03c81a61ef96f20cc01a1f851f086792819f2f8901adec",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 720,
+          "h": 600,
+          "sw": 720,
+          "sh": 3076,
+          "headings": [
+            [
+              "H2",
+              "Không thể lưu bản nháp",
+              [
+                31,
+                91,
+                658,
+                24
+              ]
+            ],
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                408,
+                654,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                977,
+                654,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                2029,
+                654,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                2085,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2359,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2487,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                2735,
+                618,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Xem trước bản đã lưu →",
+              "#/admin/content/[synthetic-id]/preview"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nKhông thể lưu bản nháp\n\nFailed to fetch\n\nThay đổi chưa lưu vẫn còn trên màn hình.\n\nChưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi thao tác xuất bản lần nữa.\n\nĐọc lại trạng thái\nThử lưu lại\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nẢnh ghế thử nghiệm QA\n\nVăn bản thay thế · Ảnh ghế thử nghiệm QA\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nBản nháp\n\nBản nháp chưa hiển thị công khai.\n\nCó thay đổi chưa lưu. Lưu bản nháp trước khi thực hiện thao tác xuất bản.\n\nĐủ điều kiện xuất bản bản đã lưu.\n\nLên lịch\nLưu trữ nội dung"
+        }
+      }
+    },
+    {
+      "id": "draft-real-retry",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "title": "QA R19 Article retained",
+        "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng "
+      }
+    },
+    {
+      "id": "864:6715",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Actual publish readiness confirmation for valid category article",
+        "screenshot": "864-6715-r18-live.png",
+        "sha256": "519e22545347c91e820aab0b3e44e00944ad855a2ed94f04153d55224b3a7637",
+        "source_reference_sha256": "b0c5bad03fbbc6fe2a4fe78295d9c4bce6b3cff46885d71c2a661832e4328561",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 720,
+          "h": 600,
+          "sw": 720,
+          "sh": 3013,
+          "headings": [
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                266,
+                654,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                835,
+                654,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                1887,
+                654,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                1943,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2217,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2345,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                2593,
+                618,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Xem trước bản đã lưu →",
+              "#/admin/content/[synthetic-id]/preview"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nẢnh ghế thử nghiệm QA\n\nVăn bản thay thế · Ảnh ghế thử nghiệm QA\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nBản nháp\n\nBản nháp chưa hiển thị công khai.\n\nĐủ điều kiện xuất bản bản đã lưu.\n\nLên lịch\nLưu trữ nội dung\n\nXuất bản bản đã lưu để khách hàng có thể xem?\n\nXác nhậnHủy"
+        }
+      }
+    },
+    {
+      "id": "882:8484",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Actual local publish transport failure",
+        "screenshot": "882-8484-r18-live.png",
+        "sha256": "26c7eea8e4835594874fd999d2e82595b1c1f61f413764ef93dc6b2c6dd44bd2",
+        "source_reference_sha256": "dbcb0f2862d2de26f0a226ff9879e783c2f8f68d499e3be7c23d309784a79263",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 720,
+          "h": 600,
+          "sw": 720,
+          "sh": 3001,
+          "headings": [
+            [
+              "H2",
+              "Không thể xuất bản",
+              [
+                31,
+                91,
+                658,
+                24
+              ]
+            ],
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                376,
+                654,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                945,
+                654,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                1997,
+                654,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                2053,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2327,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2455,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                2703,
+                618,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Xem trước bản đã lưu →",
+              "#/admin/content/[synthetic-id]/preview"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nKhông thể xuất bản\n\nFailed to fetch\n\nChưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi thao tác xuất bản lần nữa.\n\nĐọc lại trạng thái\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nẢnh ghế thử nghiệm QA\n\nVăn bản thay thế · Ảnh ghế thử nghiệm QA\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nBản nháp\n\nBản nháp chưa hiển thị công khai.\n\nĐủ điều kiện xuất bản bản đã lưu.\n\nLên lịch\nLưu trữ nội dung"
+        }
+      }
+    },
+    {
+      "id": "882:8500",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Same failure mobile",
+        "screenshot": "882-8500-r18-live.png",
+        "sha256": "17c496135c2d8b44e99e1ed38825ff54f2517f3bab4fabca09fb919adc7435dd",
+        "source_reference_sha256": "d3a98d12284a9b32c55b31d8ad81f3211e0ce73f278a3225cb9730108f267d4f",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 390,
+          "h": 700,
+          "sw": 390,
+          "sh": 3172,
+          "headings": [
+            [
+              "H2",
+              "Không thể xuất bản",
+              [
+                31,
+                92,
+                328,
+                24
+              ]
+            ],
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                441,
+                324,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                1030,
+                324,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                2118,
+                324,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                2174,
+                288,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2448,
+                288,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2626,
+                288,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                2874,
+                288,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Xem trước bản đã lưu →",
+              "#/admin/content/[synthetic-id]/preview"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nKhông thể xuất bản\n\nFailed to fetch\n\nChưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi thao tác xuất bản lần nữa.\n\nĐọc lại trạng thái\n← Kho nội dung/ Bài viết ý tưởng\nBản nháp\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nẢnh ghế thử nghiệm QA\n\nVăn bản thay thế · Ảnh ghế thử nghiệm QA\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nBản nháp\n\nBản nháp chưa hiển thị công khai.\n\nĐủ điều kiện xuất bản bản đã lưu.\n\nLên lịch\nLưu trữ nội dung"
+        }
+      }
+    },
+    {
+      "id": "publish-failure-before-retry-public",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nNội dung không khả dụng\nTrở lại Ý tưởng"
+      }
+    },
+    {
+      "id": "publish-readback-and-retry",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "admin_text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung/ Bài viết ý tưởng\nĐã xuất bản\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nĐã xuất bản · Không có thay đổi\n\nBản đã lưu đang đồng bộ với bản công khai. Chỉnh sửa và lưu bản nháp không tự xuất bản thay đổi.\n\nTiêu đề\nS",
+        "public_text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Phòng bếp\nQA R19 Article retained\n\nNội dung QA riêng biệt\n\nPhòng bếp\nChọn cấu hình phù hợp\n\nĐo không gian trước khi chọn ghế.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá ghế băng →",
+        "category": "#/catalog?category=bench"
+      }
+    },
+    {
+      "id": "864:7077",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Published with no unsaved edits",
+        "screenshot": "864-7077-r18-live.png",
+        "sha256": "1436d53432eea566f6b8c68c326c9c1c2e2d3fe72e0be2153f17b1ea27fe3586",
+        "source_reference_sha256": "e4a144ab3c52701da646415f16dbfd992d881fc8ea39d6904094b280b3fb4cb8",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 720,
+          "h": 700,
+          "sw": 720,
+          "sh": 3152,
+          "headings": [
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                266,
+                654,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Đã xuất bản · Không có thay đổi",
+              [
+                50,
+                355,
+                620,
+                26
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                987,
+                654,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                2039,
+                654,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                2095,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2369,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2497,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                2745,
+                618,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Xem trước bản đã lưu →",
+              "#/admin/content/[synthetic-id]/preview"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung/ Bài viết ý tưởng\nĐã xuất bản\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nĐã xuất bản · Không có thay đổi\n\nBản đã lưu đang đồng bộ với bản công khai. Chỉnh sửa và lưu bản nháp không tự xuất bản thay đổi.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nẢnh ghế thử nghiệm QA\n\nVăn bản thay thế · Ảnh ghế thử nghiệm QA\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nĐã xuất bản\n\nBản công khai chỉ thay đổi khi xuất bản.\n\nĐủ điều kiện xuất bản bản đã lưu.\n\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+        }
+      }
+    },
+    {
+      "id": "real-409-conflict",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "statuses": [
+          [
+            "PUT",
+            409
+          ]
+        ],
+        "retained": "QA R19 stale second edit",
+        "error": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nKhông thể lưu bản nháp\n\nNội dung đã thay đổi. Tải lại trước khi lưu.\n\nThay đổi chưa lưu vẫn còn trên màn hình.\n\nTải lại bản đã lưu\n← Kho nội dung/ Bài viết ý tưởng\nĐã xuất bản\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nĐã xuất bản · Không có thay đổi\n\nBản đã lưu đang đồng bộ với bản công khai. Chỉnh sửa và lưu b"
+      }
+    },
+    {
+      "id": "conflict-reload-confirmation",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "title_after": "QA R19 stale second edit",
+        "status": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nKhông thể lưu bản nháp\n\nNội dung đã thay đổi. Tải lại trước khi lưu.\n\nThay đổi chưa lưu vẫn còn trên màn hình.\n\nTải lại bản đã lưu\n\nThay đổi chưa lưu sẽ không được giữ lại khi tải bản đã lưu. Bạn muốn tiếp tục?\n\nXác nhận tải lạiGiữ thay đổi\n← Kho nội dung/ Bài viết ý tưởng\nĐã xuất bản\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nĐã xuất bản · Không có thay đổi\n\nBản đã lưu đang đồng bộ với bản công khai. Chỉnh sửa và lưu bản nháp không tự xuất bản thay đổi.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\n",
+        "note": "Before confirmation; stale value intentionally retained until explicit decision."
+      }
+    },
+    {
+      "id": "public-version-isolated",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "public_heading": "QA R19 Article retained"
+      }
+    },
+    {
+      "id": "864:6124",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Published plus distinct saved private draft changes",
+        "screenshot": "864-6124-r18-live.png",
+        "sha256": "90e926b29b5e28573446dece35036e4606b28c92e7444629ab990cf1ee5e78d7",
+        "source_reference_sha256": "f4fd484cf0068dd02ed72c7ca38995e74668e967307ce998e3bc418b85c179cc",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 720,
+          "h": 700,
+          "sw": 720,
+          "sh": 3519,
+          "headings": [
+            [
+              "H1",
+              "Biên tập bài viết ý tưởng",
+              [
+                33,
+                266,
+                654,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Bản nháp sau khi xuất bản",
+              [
+                50,
+                355,
+                620,
+                26
+              ]
+            ],
+            [
+              "H3",
+              "QA R19 Article retained",
+              [
+                69,
+                483,
+                582,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "QA R19 private first edit",
+              [
+                69,
+                663,
+                582,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Cấu trúc nội dung",
+              [
+                33,
+                1311,
+                654,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Thiết lập nội dung",
+              [
+                33,
+                2363,
+                654,
+                24
+              ]
+            ],
+            [
+              "H3",
+              "Mục lục block",
+              [
+                51,
+                2419,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Phân loại",
+              [
+                51,
+                2693,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "SEO",
+              [
+                51,
+                2821,
+                618,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Xuất bản",
+              [
+                51,
+                3069,
+                618,
+                20
+              ]
+            ]
+          ],
+          "images": [],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/admin/products"
+            ],
+            [
+              "Sản phẩm",
+              "#/admin/products"
+            ],
+            [
+              "Khuyến mãi",
+              "#/admin/promotions"
+            ],
+            [
+              "Business Solutions",
+              "#/admin/business"
+            ],
+            [
+              "← Kho nội dung",
+              "#/admin/content"
+            ],
+            [
+              "Xem trước bản đã lưu →",
+              "#/admin/content/[synthetic-id]/preview"
+            ]
+          ],
+          "title": "Biên tập bài viết ý tưởng · GRIP",
+          "description": null,
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung/ Bài viết ý tưởng\nĐã xuất bản\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nBản nháp sau khi xuất bản\n\nBản đang live giữ nguyên cho đến khi xuất bản thay đổi.\n\nĐang live\nQA R19 Article retained\n\nNội dung QA riêng biệt\n\nBản đang công khai trên cửa hàng.\nBản nháp đã lưu\nQA R19 private first edit\n\nNội dung QA riêng biệt\n\nChưa hiển thị công khai.\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Tiêu đề mục\nLên\nXuống\n\nChọn cấu hình phù hợp\n\nXóa\nSửa\n2. Đoạn văn\nLên\nXuống\n\nĐo không gian trước khi chọn ghế.\n\nXóa\nSửa\n3. Hình ảnh\nLên\nXuống\n\nẢnh ghế thử nghiệm QA\n\nVăn bản thay thế · Ảnh ghế thử nghiệm QA\nXóa\nSửa\n4. Sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n5. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nTiêu đề mục\n02\nĐoạn văn\n03\nHình ảnh\n04\nSản phẩm\n05\nDanh mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nĐã xuất bản\n\nBản công khai chỉ thay đổi khi xuất bản.\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nĐủ điều kiện xuất bản bản đã lưu.\n\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+        }
+      }
+    },
+    {
+      "id": "conflict-keep-local",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "title": "QA R19 stale second edit"
+      }
+    },
+    {
+      "id": "conflict-confirm-reload",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "title": "QA R19 private first edit",
+        "status": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã tải lại bản đã lưu.\n\n← Kho nội dung/ Bài viết ý tưởng\nĐã xuất bản\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nBản nháp sau khi xuất bản\n\nBản đang live giữ nguyên cho đến khi xuất bản thay đổi.\n\nĐang live\nQA R19 Article retained\n\nNội dung QA riêng biệt\n\nBản đang công khai trên cửa hàng.\nBản nháp đã lưu\nQA R19 private first edit\n\nNội dung QA riêng biệt\n\nChưa hiển thị công khai.\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới"
+      }
+    }
+  ]
+}
