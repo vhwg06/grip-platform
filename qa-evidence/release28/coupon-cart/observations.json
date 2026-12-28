@@ -1,0 +1,1224 @@
+{
+  "cases": [
+    {
+      "case": "mobile_invalid",
+      "text": "Xem đơn\nNgười mua & giao hàng\nKiểm tra đơn hàng\n\nXác nhận những gì bạn sắp mua.\n\nĐơn hàng\n1 sản phẩm\nXem chi tiết\n3.190.000 ₫\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n1\n+\n3.190.000 ₫\n\nGiao hàng: chờ địa chỉ\n\nMã khuyến mãi\n\nMã không hợp lệ. Kiểm tra lại mã rồi thử lại.\n\nMã khuyến mãi\nÁp dụng\nGỡ mã\nTiếp tục\n\nMã được kiểm tra lại khi giỏ hàng đổi.",
+      "route": "/cart",
+      "viewport": [
+        390,
+        900
+      ],
+      "scrollWidth": 390,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          true,
+          24,
+          726.984375,
+          342,
+          48,
+          "rgb(217, 208, 197)",
+          "rgb(111, 103, 94)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "6b008107e5f8e159dfdc21eb5e93ef8feb27f88b69d9c0656bad16d586314969"
+    },
+    {
+      "case": "mobile_disabled_rule",
+      "text": "Xem đơn\nNgười mua & giao hàng\nKiểm tra đơn hàng\n\nXác nhận những gì bạn sắp mua.\n\nĐơn hàng\n1 sản phẩm\nXem chi tiết\n3.190.000 ₫\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n1\n+\n3.190.000 ₫\n\nGiao hàng: chờ địa chỉ\n\nMã khuyến mãi\n\nMã không hợp lệ. Kiểm tra lại mã rồi thử lại.\n\nMã khuyến mãi\nÁp dụng\nGỡ mã\nTiếp tục\n\nMã được kiểm tra lại khi giỏ hàng đổi.",
+      "route": "/cart",
+      "viewport": [
+        390,
+        900
+      ],
+      "scrollWidth": 390,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          true,
+          24,
+          726.984375,
+          342,
+          48,
+          "rgb(217, 208, 197)",
+          "rgb(111, 103, 94)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "fc4c304ab97b475b09a6810c100eee67bfe4cd400cecfc4dd372ddf319dc932d"
+    },
+    {
+      "case": "mobile_applied_summary",
+      "text": "Xem đơn\nNgười mua & giao hàng\nKiểm tra đơn hàng\n\nXác nhận những gì bạn sắp mua.\n\nĐơn hàng\n1 sản phẩm\nThu gọn\nGhế băng Mộc× 1\n2.871.000 ₫\nTạm tính\n3.190.000 ₫\nMã khuyến mãi\nQAR28TEN · Giảm 319.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n2.871.000 ₫\n\nMã được kiểm tra lại khi giỏ hàng đổi.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n1\n+\n3.190.000 ₫ · Ưu đãi\n2.871.000 ₫\n\nGiao hàng: chờ địa chỉ\n\nMã khuyến mãi\n\nMã đã áp dụng:\nQAR28TEN · Giảm 319.000 ₫\n\nXóa mã\nTiếp tục\n\nMã được kiểm tra lại khi giỏ hàng đổi.",
+      "route": "/cart",
+      "viewport": [
+        390,
+        900
+      ],
+      "scrollWidth": 390,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          false,
+          24,
+          932.984375,
+          342,
+          48,
+          "rgb(36, 33, 29)",
+          "rgb(255, 253, 249)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "f1b7a9fe080dc98d37a48898d0b419022e9211a91588bcee60891e5f04ad29ac"
+    },
+    {
+      "case": "mobile_reprice",
+      "text": "Xem đơn\nNgười mua & giao hàng\nKiểm tra đơn hàng\n\nXác nhận những gì bạn sắp mua.\n\nĐơn hàng\n2 sản phẩm\nThu gọn\nGhế băng Mộc× 2\n5.742.000 ₫\nTạm tính\n6.380.000 ₫\nMã khuyến mãi\nQAR28TEN · Giảm 638.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n5.742.000 ₫\n\nMã được kiểm tra lại khi giỏ hàng đổi.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n2\n+\n6.380.000 ₫ · Ưu đãi\n5.742.000 ₫\n\nGiao hàng: chờ địa chỉ\n\nMã khuyến mãi\n\nMã đã áp dụng:\nQAR28TEN · Giảm 638.000 ₫\n\nXóa mã\nTiếp tục\n\nMã được kiểm tra lại khi giỏ hàng đổi.",
+      "route": "/cart",
+      "viewport": [
+        390,
+        900
+      ],
+      "scrollWidth": 390,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          false,
+          24,
+          932.984375,
+          342,
+          48,
+          "rgb(36, 33, 29)",
+          "rgb(255, 253, 249)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "f18dfc87d8dc8dfa6bbcb5a762518bfab6b4bdc512a5d36af556cb72e5cbf658"
+    },
+    {
+      "case": "mobile_removed",
+      "text": "Xem đơn\nNgười mua & giao hàng\nKiểm tra đơn hàng\n\nXác nhận những gì bạn sắp mua.\n\nĐơn hàng\n2 sản phẩm\nThu gọn\nGhế băng Mộc× 2\n6.380.000 ₫\nTạm tính\n6.380.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n6.380.000 ₫\n\nGiá và khả năng giao sẽ được kiểm tra lại trước khi đặt.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\nGiao hàng: chờ địa chỉ\n\nMã khuyến mãi\nMã khuyến mãi\nÁp dụng\nTiếp tục\n\nGiá sẽ được kiểm tra lại trước khi đặt.",
+      "route": "/cart",
+      "viewport": [
+        390,
+        900
+      ],
+      "scrollWidth": 390,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          false,
+          24,
+          914.984375,
+          342,
+          48,
+          "rgb(36, 33, 29)",
+          "rgb(255, 253, 249)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "3047cc80d51b336a3a01fc64f9f479f428b08c13f4964f99b9119a779b6de89f"
+    },
+    {
+      "case": "mobile_error_panel",
+      "component": true,
+      "width": 390,
+      "size": [
+        342,
+        124
+      ],
+      "style": {
+        "background": "rgb(244, 226, 222)",
+        "border": "rgb(233, 181, 170)",
+        "radius": "8px",
+        "text": "Mã khuyến mãi\n\nMã không hợp lệ. Kiểm tra lại mã rồi thử lại.\n\nMã khuyến mãi\nÁp dụng\nGỡ mã"
+      },
+      "actual_sha256": "9b3ebdc680ba70a5aef757fe2a199268964c20e7e0aa88e7725730c9aad435cb"
+    },
+    {
+      "case": "mobile_applied_panel",
+      "component": true,
+      "width": 390,
+      "size": [
+        342,
+        80
+      ],
+      "style": {
+        "background": "rgb(229, 239, 232)",
+        "border": "rgb(200, 220, 207)",
+        "radius": "8px",
+        "text": "Mã khuyến mãi\n\nMã đã áp dụng:\nQAR28TEN · Giảm 638.000 ₫\n\nXóa mã"
+      },
+      "actual_sha256": "21273c5b458d46a5a9a6c09069ac0a3a1df54b3e9b1e5f0ef8bb3ea62c667347"
+    },
+    {
+      "case": "desktop_invalid",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nKiểm tra đơn hàng\n\nXác nhận sản phẩm, số lượng và giá trước khi tiếp tục.\n\nĐơn hàng\n1 sản phẩm\nGhế băng Mộc× 1\n3.190.000 ₫\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n3.190.000 ₫\n\nMã được kiểm tra lại khi giỏ hàng đổi.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n1\n+\n3.190.000 ₫\n\n1 sản phẩm · 1 mặt hàng\n\nĐiều chỉnh số lượng\n\nThay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n\nMã khuyến mãi\n\nMã không hợp lệ. Kiểm tra lại mã rồi thử lại.\n\nMã khuyến mãi\nÁp dụng\nGỡ mã\nTiếp tục\n\nBạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "route": "/cart",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "scrollWidth": 1440,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          true,
+          64,
+          731,
+          220,
+          48,
+          "rgb(217, 208, 197)",
+          "rgb(111, 103, 94)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "9edb6de7a2033ff7d3c4077ce167a8580378b3cf629ccd82d6ca315ff3351d0d"
+    },
+    {
+      "case": "desktop_error_panel",
+      "component": true,
+      "width": 1440,
+      "size": [
+        820.03125,
+        124
+      ],
+      "style": {
+        "background": "rgb(244, 226, 222)",
+        "border": "rgb(233, 181, 170)",
+        "radius": "8px",
+        "text": "Mã khuyến mãi\n\nMã không hợp lệ. Kiểm tra lại mã rồi thử lại.\n\nMã khuyến mãi\nÁp dụng\nGỡ mã"
+      },
+      "actual_sha256": "42013f8f8245fc70669de380480bbb47c5f892861620edcd5fc785eb10c16def"
+    },
+    {
+      "case": "desktop_disabled_rule",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nKiểm tra đơn hàng\n\nXác nhận sản phẩm, số lượng và giá trước khi tiếp tục.\n\nĐơn hàng\n1 sản phẩm\nGhế băng Mộc× 1\n3.190.000 ₫\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n3.190.000 ₫\n\nMã được kiểm tra lại khi giỏ hàng đổi.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n1\n+\n3.190.000 ₫\n\n1 sản phẩm · 1 mặt hàng\n\nĐiều chỉnh số lượng\n\nThay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n\nMã khuyến mãi\n\nMã không hợp lệ. Kiểm tra lại mã rồi thử lại.\n\nMã khuyến mãi\nÁp dụng\nGỡ mã\nTiếp tục\n\nBạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "route": "/cart",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "scrollWidth": 1440,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          true,
+          64,
+          731,
+          220,
+          48,
+          "rgb(217, 208, 197)",
+          "rgb(111, 103, 94)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "10388b4942b8cb2d33be20fcb8cd8602e8707420770574ecb389ce815fd51c2b"
+    },
+    {
+      "case": "desktop_applied",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nKiểm tra đơn hàng\n\nXác nhận sản phẩm, số lượng và giá trước khi tiếp tục.\n\nĐơn hàng\n1 sản phẩm\nGhế băng Mộc× 1\n2.871.000 ₫\nTạm tính\n3.190.000 ₫\nMã khuyến mãi\nQAR28TEN · Giảm 319.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n2.871.000 ₫\n\nMã được kiểm tra lại khi giỏ hàng đổi.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n1\n+\n3.190.000 ₫ · Ưu đãi\n2.871.000 ₫\n\n1 sản phẩm · 1 mặt hàng\n\nĐiều chỉnh số lượng\n\nThay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n\nMã khuyến mãi\n\nQAR28TEN đã áp dụng · Giảm 319.000 ₫\n\nXóa mã\nTiếp tục\n\nBạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "route": "/cart",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "scrollWidth": 1440,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          false,
+          64,
+          725.09375,
+          220,
+          48,
+          "rgb(36, 33, 29)",
+          "rgb(255, 253, 249)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "4bb80d45eeeefd5ef992c62e4662194ab71769d5ef150f845d10b94bb65d9723"
+    },
+    {
+      "case": "desktop_applied_panel",
+      "component": true,
+      "width": 1440,
+      "size": [
+        820.03125,
+        64.1875
+      ],
+      "style": {
+        "background": "rgb(229, 239, 232)",
+        "border": "rgb(200, 220, 207)",
+        "radius": "8px",
+        "text": "Mã khuyến mãi\n\nQAR28TEN đã áp dụng · Giảm 319.000 ₫\n\nXóa mã"
+      },
+      "actual_sha256": "ffda8a9d9e77c5802a4af0d22526495afcd58a22bdb83927f22f8c7c2b5d6705"
+    },
+    {
+      "case": "desktop_reprice",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nKiểm tra đơn hàng\n\nXác nhận sản phẩm, số lượng và giá trước khi tiếp tục.\n\nĐơn hàng\n2 sản phẩm\nGhế băng Mộc× 2\n5.742.000 ₫\nTạm tính\n6.380.000 ₫\nMã khuyến mãi\nQAR28TEN · Giảm 638.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n5.742.000 ₫\n\nMã được kiểm tra lại khi giỏ hàng đổi.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n2\n+\n6.380.000 ₫ · Ưu đãi\n5.742.000 ₫\n\n2 sản phẩm · 1 mặt hàng\n\nĐiều chỉnh số lượng\n\nThay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n\nMã khuyến mãi\n\nQAR28TEN đã áp dụng · Giảm 638.000 ₫\n\nXóa mã\nTiếp tục\n\nBạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "route": "/cart",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "scrollWidth": 1440,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          false,
+          64,
+          725.09375,
+          220,
+          48,
+          "rgb(36, 33, 29)",
+          "rgb(255, 253, 249)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "a48cd97897bc2f6921441767d9b25669956126fa2d6a076a26aad3ecfafbb5fa"
+    },
+    {
+      "case": "desktop_removed",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nKiểm tra đơn hàng\n\nXác nhận sản phẩm, số lượng và giá trước khi tiếp tục.\n\nĐơn hàng\n2 sản phẩm\nGhế băng Mộc× 2\n6.380.000 ₫\nTạm tính\n6.380.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n6.380.000 ₫\n\nGiá và khả năng giao sẽ được kiểm tra lại trước khi đặt.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n2\n+\n6.380.000 ₫\n\n2 sản phẩm · 1 mặt hàng\n\nĐiều chỉnh số lượng\n\nThay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n\nMã khuyến mãi\nMã khuyến mãi\nÁp dụng\nTiếp tục\n\nBạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "route": "/cart",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "scrollWidth": 1440,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          false,
+          64,
+          729,
+          220,
+          48,
+          "rgb(36, 33, 29)",
+          "rgb(255, 253, 249)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "b5ba9d793a58cc5bc412bc97cd185395a7ac65c59d51fdcaaaa08108de0ffb2a"
+    },
+    {
+      "case": "mobile_combined_summary",
+      "text": "Xem đơn\nNgười mua & giao hàng\nKiểm tra đơn hàng\n\nXác nhận những gì bạn sắp mua.\n\nĐơn hàng\n1 sản phẩm\nThu gọn\nGhế băng Mộc× 1\n2.727.450 ₫\nTạm tính\n3.190.000 ₫\nƯu đãi sản phẩm\nTự động · Giảm 159.500 ₫\nMã khuyến mãi\nQAR28TEN · Giảm 303.050 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n2.727.450 ₫\n\nMã được kiểm tra lại khi giỏ hàng đổi.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n1\n+\n3.190.000 ₫ · QA R28 Automatic 5\n2.727.450 ₫\n\nƯu đãi tự động đã được tính vào giá hiệu lực.\n\nGiao hàng: chờ địa chỉ\n\nMã khuyến mãi\n\nMã đã áp dụng:\nQAR28TEN · Giảm 303.050 ₫\n\nXóa mã\nTiếp tục\n\nMã được kiểm tra lại khi giỏ hàng đổi.",
+      "route": "/cart",
+      "viewport": [
+        390,
+        980
+      ],
+      "scrollWidth": 390,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          false,
+          24,
+          1034.953125,
+          342,
+          48,
+          "rgb(36, 33, 29)",
+          "rgb(255, 253, 249)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "14427a6d622e87c97838c90354c2d8d76fc65ffb75de8755fd652031d0e6aaae"
+    },
+    {
+      "case": "desktop_combined_summary",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nKiểm tra đơn hàng\n\nXác nhận sản phẩm, số lượng và giá trước khi tiếp tục.\n\nĐơn hàng\n1 sản phẩm\nGhế băng Mộc× 1\n2.727.450 ₫\nTạm tính\n3.190.000 ₫\nƯu đãi sản phẩm\nTự động · Giảm 159.500 ₫\nMã khuyến mãi\nQAR28TEN · Giảm 303.050 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n2.727.450 ₫\n\nMã được kiểm tra lại khi giỏ hàng đổi.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n1\n+\n3.190.000 ₫ · QA R28 Automatic 5\n2.727.450 ₫\n\n1 sản phẩm · 1 mặt hàng\n\nĐiều chỉnh số lượng\n\nThay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n\nƯu đãi tự động đã được tính vào giá hiệu lực.\n\nMã khuyến mãi\n\nQAR28TEN đã áp dụng · Giảm 303.050 ₫\n\nXóa mã\nTiếp tục\n\nBạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "route": "/cart",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "scrollWidth": 1440,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          false,
+          64,
+          736.09375,
+          220,
+          48,
+          "rgb(36, 33, 29)",
+          "rgb(255, 253, 249)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "5f7c657a9abe5b01d01e39337da9e0647ddc5b051af97cf24cd61ef27e62dfab"
+    },
+    {
+      "case": "mobile_auto_only_after_remove",
+      "text": "Xem đơn\nNgười mua & giao hàng\nKiểm tra đơn hàng\n\nXác nhận những gì bạn sắp mua.\n\nĐơn hàng\n1 sản phẩm\nThu gọn\nGhế băng Mộc× 1\n3.030.500 ₫\nTạm tính\n3.190.000 ₫\nƯu đãi sản phẩm\nTự động · Giảm 159.500 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n3.030.500 ₫\n\nGiá và khả năng giao sẽ được kiểm tra lại trước khi đặt.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n1\n+\n3.190.000 ₫ · QA R28 Automatic 5\n3.030.500 ₫\n\nƯu đãi tự động đã được tính vào giá hiệu lực.\n\nGiao hàng: chờ địa chỉ\n\nMã khuyến mãi\nMã khuyến mãi\nÁp dụng\nTiếp tục\n\nGiá sẽ được kiểm tra lại trước khi đặt.",
+      "route": "/cart",
+      "viewport": [
+        390,
+        980
+      ],
+      "scrollWidth": 390,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          false,
+          24,
+          1016.953125,
+          342,
+          48,
+          "rgb(36, 33, 29)",
+          "rgb(255, 253, 249)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "491f23a6dc516930ea3bab3a6476ea853cc46135ad0afe8cf1ca62514eca4691"
+    },
+    {
+      "case": "desktop_auto_only_after_remove",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nKiểm tra đơn hàng\n\nXác nhận sản phẩm, số lượng và giá trước khi tiếp tục.\n\nĐơn hàng\n1 sản phẩm\nGhế băng Mộc× 1\n3.030.500 ₫\nTạm tính\n3.190.000 ₫\nƯu đãi sản phẩm\nTự động · Giảm 159.500 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng tạm tính\n3.030.500 ₫\n\nGiá và khả năng giao sẽ được kiểm tra lại trước khi đặt.\n\nSản phẩm\nGhế băng Mộc\nGỗ tự nhiên\nXóa\nLưu để mua sau\n−\n1\n+\n3.190.000 ₫ · QA R28 Automatic 5\n3.030.500 ₫\n\n1 sản phẩm · 1 mặt hàng\n\nĐiều chỉnh số lượng\n\nThay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n\nƯu đãi tự động đã được tính vào giá hiệu lực.\n\nMã khuyến mãi\nMã khuyến mãi\nÁp dụng\nTiếp tục\n\nBạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "route": "/cart",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "scrollWidth": 1440,
+      "continue_control": [
+        [
+          "BUTTON",
+          "Tiếp tục",
+          null,
+          null,
+          false,
+          64,
+          740,
+          220,
+          48,
+          "rgb(36, 33, 29)",
+          "rgb(255, 253, 249)",
+          "8px"
+        ]
+      ],
+      "actual_sha256": "47871fe53887bc16d6203f6bcf411c9e03053d8b54d94ee367d9c47a32b32fae"
+    }
+  ],
+  "quotes": [
+    {
+      "role": "mobile390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3190000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3190000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3190000,
+        "coupon_error": "INVALID_CODE",
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3190000,
+        "coupon_error": "INVALID_CODE",
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 319000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 2871000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 319000,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 6380000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 638000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 5742000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 2,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 638000,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 6380000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 6380000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 2,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 6380000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 6380000,
+        "coupon_error": "INVALID_CODE",
+        "lines": [
+          {
+            "quantity": 2,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 6380000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 638000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 5742000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 2,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 638000,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 6380000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 6380000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 2,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3190000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3190000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3190000,
+        "coupon_error": "INVALID_CODE",
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3190000,
+        "coupon_error": "INVALID_CODE",
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 319000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 2871000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 319000,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 6380000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 638000,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 5742000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 2,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 638000,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 6380000,
+        "automatic_discount_vnd": 0,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 6380000,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 2,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3190000,
+            "automatic_vnd": 0,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile_combined390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 159500,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3030500,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3030500,
+            "automatic_vnd": 159500,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile_combined390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 159500,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3030500,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3030500,
+            "automatic_vnd": 159500,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile_combined390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 159500,
+        "coupon_discount_vnd": 303050,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 2727450,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3030500,
+            "automatic_vnd": 159500,
+            "coupon_vnd": 303050,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop_combined1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 159500,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3030500,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3030500,
+            "automatic_vnd": 159500,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop_combined1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 159500,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3030500,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3030500,
+            "automatic_vnd": 159500,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop_combined1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 159500,
+        "coupon_discount_vnd": 303050,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 2727450,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3030500,
+            "automatic_vnd": 159500,
+            "coupon_vnd": 303050,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "mobile_combined390",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 159500,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3030500,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3030500,
+            "automatic_vnd": 159500,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    },
+    {
+      "role": "desktop_combined1440",
+      "status": 200,
+      "quote": {
+        "regular_merchandise_vnd": 3190000,
+        "automatic_discount_vnd": 159500,
+        "coupon_discount_vnd": 0,
+        "shipping_discount_vnd": 0,
+        "shipping_vnd": 0,
+        "total_vnd": 3030500,
+        "coupon_error": null,
+        "lines": [
+          {
+            "quantity": 1,
+            "base_unit_vnd": 3190000,
+            "effective_unit_vnd": 3030500,
+            "automatic_vnd": 159500,
+            "coupon_vnd": 0,
+            "product_id": "moc",
+            "variant_id": "natural"
+          }
+        ]
+      }
+    }
+  ],
+  "network": [
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/catalog-prices",
+      "status": 200
+    },
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/catalog-prices",
+      "status": 200
+    },
+    {
+      "role": "desktop1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile_combined390",
+      "method": "POST",
+      "route": "/api/v1/promotions/catalog-prices",
+      "status": 200
+    },
+    {
+      "role": "mobile_combined390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile_combined390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile_combined390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop_combined1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/catalog-prices",
+      "status": 200
+    },
+    {
+      "role": "desktop_combined1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop_combined1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop_combined1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "mobile_combined390",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "role": "desktop_combined1440",
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    }
+  ]
+}
