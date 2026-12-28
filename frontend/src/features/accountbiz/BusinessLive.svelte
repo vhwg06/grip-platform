@@ -10,6 +10,7 @@
  let productId=$derived(url.searchParams.get('product')??''),productSlug=$derived(url.searchParams.get('slug')??productId),guideSlug=$derived(url.searchParams.get('slug')??''),purpose=$derived(url.searchParams.get('step')==='purpose'),productStarted=$derived(url.searchParams.get('step')==='intake'),sourceQuantity=$derived(Number(url.searchParams.get('qty')));
  let productVariant=$derived(contextProduct?.variants?.find(v=>v.id===url.searchParams.get('variant')));
  let formType=$derived(type==='planning'?'Lên phương án':'Hỗ trợ đặt hàng');
+ let intakeSubtitle=$derived(type==='order'?'Cho GRIP biết bạn đang muốn hoàn thiện đơn hàng nào.':'Cho GRIP biết nhu cầu để bắt đầu tư vấn.');
  let isIntake=$derived(page==='new'&&(type==='planning'||type==='order'));
  let originHref=$derived(source==='product'&&contextProduct?'#/products/'+encodeURIComponent(contextProduct.slug??productSlug):source==='guide'&&contextGuide?'#/content/'+encodeURIComponent(contextGuide.slug):'#/business');
  let originText=$derived(source==='product'&&contextProduct?'Quay lại sản phẩm':source==='guide'&&contextGuide?'Quay lại hướng dẫn':'Quay lại yêu cầu');
@@ -62,7 +63,7 @@
  {#if err}<p class="warning" role="alert">{err}</p>{/if}
  {#if !ready}<p aria-busy="true">Đang tải yêu cầu doanh nghiệp…</p>
  {:else if page==='list'||page==='new'}
-  <header class="stack sm business-heading"><h1>{heading}</h1><p class="muted">{page==='list'?'Theo dõi yêu cầu, phương án và báo giá của doanh nghiệp.':purpose||productStarted?(isIntake?'Cho GRIP biết nhu cầu để bắt đầu tư vấn.':'Chọn cách GRIP hỗ trợ bạn.'):source==='product'?'Kiểm tra ngữ cảnh trước khi gửi yêu cầu.':source==='guide'?'Bắt đầu từ hướng dẫn bạn vừa xem.':isIntake?'Cho GRIP biết nhu cầu để bắt đầu tư vấn.':'Chọn cách GRIP hỗ trợ bạn.'}</p></header>
+  <header class="stack sm business-heading"><h1>{heading}</h1><p class="muted">{page==='list'?'Theo dõi yêu cầu, phương án và báo giá của doanh nghiệp.':purpose||productStarted?(isIntake?intakeSubtitle:'Chọn cách GRIP hỗ trợ bạn.'):source==='product'?'Kiểm tra ngữ cảnh trước khi gửi yêu cầu.':source==='guide'?'Bắt đầu từ hướng dẫn bạn vừa xem.':isIntake?intakeSubtitle:'Chọn cách GRIP hỗ trợ bạn.'}</p></header>
   {#if businesses.filter(b=>b.status==='active').length>1}<label>Doanh nghiệp đang hoạt động<select value={active?.id??''} onchange={e=>choose(e.currentTarget.value)}><option value="">Chọn doanh nghiệp</option>{#each businesses.filter(b=>b.status==='active') as b}<option value={b.id}>{b.name}</option>{/each}</select></label>
   {:else if active&&page==='list'}<div class="panel business-context"><small>Doanh nghiệp đang hoạt động</small><h3>{active.name}</h3></div>{/if}
   {#if !active}<div class="panel stack"><p>Chọn doanh nghiệp đang hoạt động để gửi hoặc theo dõi yêu cầu.</p><a href="#/account/membership" class="link">Quản lý doanh nghiệp</a></div>
