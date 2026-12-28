@@ -1,0 +1,54 @@
+[
+  {
+    "node_id": "1031:445",
+    "native_width": 1440,
+    "native_height": 1080,
+    "sha256": "8af381c7e819425075025fc7a9f76a0f9c8da127279b01f48921515228514177",
+    "git_blob_sha": "fcc2044fe87e0d16188adabd3a34113b5e7bbbf3",
+    "source_ref": "3dced1bfc7fa3dbd99e01985a6f1a4cc9b6d1d71",
+    "source_path": "figma/05-module-checkout/checkout-purchase-journey/State-Checkout-Manage-Shopping-Bag-Coupon-applied-Desktop-1440__1031-445.svg",
+    "bytes": 591208,
+    "png_sha256": "93e5e6c998f874c42cc1fced8bc7dd8655cb0d3fefc0cc4134a177d38dcb4335",
+    "png_bytes": 158115,
+    "reference_kind": "native-dimension raster derivative of user-supplied direct SVG via static librsvg; not Figma screenshot API"
+  },
+  {
+    "node_id": "1031:516",
+    "native_width": 390,
+    "native_height": 980,
+    "sha256": "8d60a105be2de278d4249b0a43e1a6b87794ad86aeb2cc6b9cd74cf285f9735a",
+    "git_blob_sha": "a20b253aa29747ae03574627a868fe8018f06a42",
+    "source_ref": "3dced1bfc7fa3dbd99e01985a6f1a4cc9b6d1d71",
+    "source_path": "figma/05-module-checkout/checkout-purchase-journey/State-Checkout-Manage-Shopping-Bag-Coupon-applied-Mobile-390__1031-516.svg",
+    "bytes": 305062,
+    "png_sha256": "2f5ae2dc99c40ccb42bb061414daaf1eb9676ecf305262839201fb006026c3ce",
+    "png_bytes": 80557,
+    "reference_kind": "native-dimension raster derivative of user-supplied direct SVG via static librsvg; not Figma screenshot API"
+  },
+  {
+    "node_id": "1031:571",
+    "native_width": 1440,
+    "native_height": 1080,
+    "sha256": "0d5e874480cbb331dfdb428e1386e432171eab9a79f7abe09e029b4d8f667cd1",
+    "git_blob_sha": "5483db15b096218603ff7f0576781ed0df212f1a",
+    "source_ref": "3dced1bfc7fa3dbd99e01985a6f1a4cc9b6d1d71",
+    "source_path": "figma/05-module-checkout/checkout-purchase-journey/State-Checkout-Manage-Shopping-Bag-Coupon-invalid-Desktop-1440__1031-571.svg",
+    "bytes": 544681,
+    "png_sha256": "b6698adb2df73e0dc923540e4abf244e23dc31cdc0a1bf1bac848e875f2cacf4",
+    "png_bytes": 148436,
+    "reference_kind": "native-dimension raster derivative of user-supplied direct SVG via static librsvg; not Figma screenshot API"
+  },
+  {
+    "node_id": "1031:642",
+    "native_width": 390,
+    "native_height": 980,
+    "sha256": "976d6c36a0d255e19962783b32a7d9ac81ec2920d9c8a8be859aed993fe20823",
+    "git_blob_sha": "9eb9dd28aa7b904c9ebd47791dabffb31a91ac14",
+    "source_ref": "3dced1bfc7fa3dbd99e01985a6f1a4cc9b6d1d71",
+    "source_path": "figma/05-module-checkout/checkout-purchase-journey/State-Checkout-Manage-Shopping-Bag-Coupon-invalid-Mobile-390__1031-642.svg",
+    "bytes": 328480,
+    "png_sha256": "01ae12dc27a22d3b734d684e531c8e2287abb1495310748005392c71140e772e",
+    "png_bytes": 84912,
+    "reference_kind": "native-dimension raster derivative of user-supplied direct SVG via static librsvg; not Figma screenshot API"
+  }
+]
