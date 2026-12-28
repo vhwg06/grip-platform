@@ -1,0 +1,1576 @@
+[
+  {
+    "case": "390-catalog-header",
+    "sha": "dd6c1413c41a2efd1fe18c055cfb3891320cac796a32286eb22fdb2c0aa9132c",
+    "state": {
+      "w": 390,
+      "sw": 390,
+      "head": [
+        {
+          "tag": "A",
+          "txt": "GRIP",
+          "aria": "GRIP, trang chủ",
+          "placeholder": null,
+          "box": [
+            20,
+            19.5,
+            43,
+            24
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Tìm kiếm",
+          "placeholder": null,
+          "box": [
+            222,
+            11.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "",
+          "aria": "Tiện ích",
+          "placeholder": null,
+          "box": [
+            266,
+            11.5,
+            88,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Giỏ hàng",
+          "placeholder": null,
+          "box": [
+            266,
+            11.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "aria": "Mở menu",
+          "placeholder": null,
+          "box": [
+            314,
+            11.5,
+            40,
+            40
+          ]
+        }
+      ]
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "text": "Đến nội dung chính",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "GRIP",
+        "aria": "GRIP, trang chủ",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Tìm kiếm",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Giỏ hàng",
+        "inside": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "aria": "Mở menu",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Khám phá",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Ghế băng",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Ghế sofa",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Góc đọc\nXem lựa chọn",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Lọc sản phẩm",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SELECT",
+        "text": "Sắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Xem Ghế băng Mộc",
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "Ghế băng Mộc",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "Xem chi tiết",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Lưu sản phẩm",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Xem Ghế băng Noma",
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "Ghế băng Noma",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "Xem chi tiết",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Lưu sản phẩm",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Xem Ghế băng Cella",
+        "inside": false
+      }
+    ]
+  },
+  {
+    "case": "390-menu",
+    "sha": "ba77f6da3b4be12f49dbf8afadb65b4477674ebe83ba61ba58f8666db31599b9",
+    "state": {
+      "w": 390,
+      "sw": 390,
+      "head": [
+        {
+          "tag": "A",
+          "txt": "GRIP",
+          "aria": "GRIP, trang chủ",
+          "placeholder": null,
+          "box": [
+            20,
+            19.5,
+            43,
+            24
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Tìm kiếm",
+          "placeholder": null,
+          "box": [
+            222,
+            11.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "",
+          "aria": "Tiện ích",
+          "placeholder": null,
+          "box": [
+            266,
+            11.5,
+            88,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Giỏ hàng",
+          "placeholder": null,
+          "box": [
+            266,
+            11.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "aria": "Đóng menu",
+          "placeholder": null,
+          "box": [
+            314,
+            11.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "Khám phá\nBộ sưu tập\nVề GRIP\nĐã lưu\nTài khoản\nĐơn hàng\nBusiness Solutions",
+          "aria": "Điều hướng di động",
+          "placeholder": null,
+          "box": [
+            0,
+            63,
+            390,
+            329
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Khám phá",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            20,
+            71,
+            350,
+            44
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Bộ sưu tập",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            20,
+            115,
+            350,
+            44
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Về GRIP",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            20,
+            159,
+            350,
+            44
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Đã lưu",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            20,
+            203,
+            350,
+            44
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Tài khoản",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            20,
+            247,
+            350,
+            44
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Đơn hàng",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            20,
+            291,
+            350,
+            44
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Business Solutions",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            20,
+            335,
+            350,
+            44
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "case": "390-PDP",
+    "sha": "08a88f65e5e5530cd2cbcb8c38961b347e71dde6fdd8d2dff5a4bec4786d12d9",
+    "state": {
+      "w": 390,
+      "sw": 390,
+      "head": [
+        {
+          "tag": "A",
+          "txt": "GRIP",
+          "aria": "GRIP, trang chủ",
+          "placeholder": null,
+          "box": [
+            20,
+            19.5,
+            43,
+            24
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Tìm kiếm",
+          "placeholder": null,
+          "box": [
+            222,
+            11.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "",
+          "aria": "Tiện ích",
+          "placeholder": null,
+          "box": [
+            266,
+            11.5,
+            88,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Giỏ hàng",
+          "placeholder": null,
+          "box": [
+            266,
+            11.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "aria": "Mở menu",
+          "placeholder": null,
+          "box": [
+            314,
+            11.5,
+            40,
+            40
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "case": "801-catalog-header",
+    "sha": "220f67f9ccac2a50a678e77923847d67569534ac434f1a5f91ad88647ee78443",
+    "state": {
+      "w": 801,
+      "sw": 801,
+      "head": [
+        {
+          "tag": "A",
+          "txt": "GRIP",
+          "aria": "GRIP, trang chủ",
+          "placeholder": null,
+          "box": [
+            20,
+            23.5,
+            43,
+            24
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "Khám phá\nBộ sưu tập\nVề GRIP",
+          "aria": "Điều hướng chính",
+          "placeholder": null,
+          "box": [
+            101.84375,
+            25.5,
+            282.0625,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Khám phá",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            101.84375,
+            25.5,
+            65,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Bộ sưu tập",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            186.859375,
+            25.5,
+            71,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Về GRIP",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            292.28125,
+            25.5,
+            53,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Tìm kiếm",
+          "aria": "Tìm kiếm",
+          "placeholder": null,
+          "box": [
+            383.90625,
+            15.5,
+            199.09375,
+            40
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "",
+          "aria": "Tiện ích",
+          "placeholder": null,
+          "box": [
+            583,
+            15.5,
+            197.984375,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Đã lưu",
+          "placeholder": null,
+          "box": [
+            652.984375,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Tài khoản",
+          "placeholder": null,
+          "box": [
+            696.984375,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Giỏ hàng",
+          "placeholder": null,
+          "box": [
+            740.984375,
+            15.5,
+            40,
+            40
+          ]
+        }
+      ]
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "text": "Đến nội dung chính",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "GRIP",
+        "aria": "GRIP, trang chủ",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Khám phá",
+        "aria": null,
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Bộ sưu tập",
+        "aria": null,
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Về GRIP",
+        "aria": null,
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Tìm kiếm",
+        "aria": "Tìm kiếm",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Đã lưu",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Tài khoản",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Giỏ hàng",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Khám phá",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Ghế băng",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Ghế sofa",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Góc đọc\nXem lựa chọn",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SELECT",
+        "text": "Sắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Danh mục",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Chất liệu",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Giá",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Xem Ghế băng Mộc",
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "Ghế băng Mộc",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "Xem chi tiết",
+        "aria": null,
+        "inside": false
+      }
+    ]
+  },
+  {
+    "case": "801-PDP",
+    "sha": "75dd3d0c85645ea43a5b4e33f19cf526cb3fa858b09d01e2ef58bc089cd81313",
+    "state": {
+      "w": 801,
+      "sw": 801,
+      "head": [
+        {
+          "tag": "A",
+          "txt": "GRIP",
+          "aria": "GRIP, trang chủ",
+          "placeholder": null,
+          "box": [
+            20,
+            23.5,
+            43,
+            24
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "Khám phá\nBộ sưu tập\nVề GRIP",
+          "aria": "Điều hướng chính",
+          "placeholder": null,
+          "box": [
+            101.84375,
+            25.5,
+            282.0625,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Khám phá",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            101.84375,
+            25.5,
+            65,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Bộ sưu tập",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            186.859375,
+            25.5,
+            71,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Về GRIP",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            292.28125,
+            25.5,
+            53,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Tìm kiếm",
+          "aria": "Tìm kiếm",
+          "placeholder": null,
+          "box": [
+            383.90625,
+            15.5,
+            199.09375,
+            40
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "",
+          "aria": "Tiện ích",
+          "placeholder": null,
+          "box": [
+            583,
+            15.5,
+            197.984375,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Đã lưu",
+          "placeholder": null,
+          "box": [
+            652.984375,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Tài khoản",
+          "placeholder": null,
+          "box": [
+            696.984375,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Giỏ hàng",
+          "placeholder": null,
+          "box": [
+            740.984375,
+            15.5,
+            40,
+            40
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "case": "1024-catalog-header",
+    "sha": "b01c1295a990663432186875fe4601d649ca7a15d19c8fc18c174abba43a2d40",
+    "state": {
+      "w": 1024,
+      "sw": 1024,
+      "head": [
+        {
+          "tag": "A",
+          "txt": "GRIP",
+          "aria": "GRIP, trang chủ",
+          "placeholder": null,
+          "box": [
+            23.03125,
+            23.5,
+            43,
+            24
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "Khám phá\nBộ sưu tập\nVề GRIP",
+          "aria": "Điều hướng chính",
+          "placeholder": null,
+          "box": [
+            128.203125,
+            25.5,
+            362.46875,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Khám phá",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            128.203125,
+            25.5,
+            65,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Bộ sưu tập",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            218.796875,
+            25.5,
+            71,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Về GRIP",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            333.8125,
+            25.5,
+            53,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Tìm kiếm",
+          "aria": "Tìm kiếm",
+          "placeholder": null,
+          "box": [
+            490.671875,
+            15.5,
+            255.859375,
+            40
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "",
+          "aria": "Tiện ích",
+          "placeholder": null,
+          "box": [
+            746.53125,
+            15.5,
+            254.4375,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Đã lưu",
+          "placeholder": null,
+          "box": [
+            872.96875,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Tài khoản",
+          "placeholder": null,
+          "box": [
+            916.96875,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Giỏ hàng",
+          "placeholder": null,
+          "box": [
+            960.96875,
+            15.5,
+            40,
+            40
+          ]
+        }
+      ]
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "text": "Đến nội dung chính",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "GRIP",
+        "aria": "GRIP, trang chủ",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Khám phá",
+        "aria": null,
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Bộ sưu tập",
+        "aria": null,
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Về GRIP",
+        "aria": null,
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Tìm kiếm",
+        "aria": "Tìm kiếm",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Đã lưu",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Tài khoản",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Giỏ hàng",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Khám phá",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Ghế băng",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Ghế sofa",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Góc đọc\nXem lựa chọn",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SELECT",
+        "text": "Sắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Danh mục",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Chất liệu",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Giá",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Xem Ghế băng Mộc",
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "Ghế băng Mộc",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "Xem chi tiết",
+        "aria": null,
+        "inside": false
+      }
+    ]
+  },
+  {
+    "case": "1024-PDP",
+    "sha": "0cc5a24e6a3f4294da693dfd8ac69021052dcf7b537112a8c266dedc4bcde3c2",
+    "state": {
+      "w": 1024,
+      "sw": 1024,
+      "head": [
+        {
+          "tag": "A",
+          "txt": "GRIP",
+          "aria": "GRIP, trang chủ",
+          "placeholder": null,
+          "box": [
+            23.03125,
+            23.5,
+            43,
+            24
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "Khám phá\nBộ sưu tập\nVề GRIP",
+          "aria": "Điều hướng chính",
+          "placeholder": null,
+          "box": [
+            128.203125,
+            25.5,
+            362.46875,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Khám phá",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            128.203125,
+            25.5,
+            65,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Bộ sưu tập",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            218.796875,
+            25.5,
+            71,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Về GRIP",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            333.8125,
+            25.5,
+            53,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Tìm kiếm",
+          "aria": "Tìm kiếm",
+          "placeholder": null,
+          "box": [
+            490.671875,
+            15.5,
+            255.859375,
+            40
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "",
+          "aria": "Tiện ích",
+          "placeholder": null,
+          "box": [
+            746.53125,
+            15.5,
+            254.4375,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Đã lưu",
+          "placeholder": null,
+          "box": [
+            872.96875,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Tài khoản",
+          "placeholder": null,
+          "box": [
+            916.96875,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Giỏ hàng",
+          "placeholder": null,
+          "box": [
+            960.96875,
+            15.5,
+            40,
+            40
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "case": "1440-catalog-header",
+    "sha": "ba7546a8417ea77f68c658dd3ee17301fdda1fbe6e43a89434b9f0d3eb880b14",
+    "state": {
+      "w": 1440,
+      "sw": 1440,
+      "head": [
+        {
+          "tag": "A",
+          "txt": "GRIP",
+          "aria": "GRIP, trang chủ",
+          "placeholder": null,
+          "box": [
+            32,
+            23.5,
+            43,
+            24
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "Khám phá\nBộ sưu tập\nVề GRIP",
+          "aria": "Điều hướng chính",
+          "placeholder": null,
+          "box": [
+            180,
+            25.5,
+            510,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Khám phá",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            180,
+            25.5,
+            100,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Bộ sưu tập",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            280,
+            25.5,
+            130,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Về GRIP",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            410,
+            25.5,
+            53,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Tìm kiếm",
+          "aria": "Tìm kiếm",
+          "placeholder": null,
+          "box": [
+            690,
+            15.5,
+            360,
+            40
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "",
+          "aria": "Tiện ích",
+          "placeholder": null,
+          "box": [
+            1050,
+            15.5,
+            358,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Đã lưu",
+          "placeholder": null,
+          "box": [
+            1240,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Tài khoản",
+          "placeholder": null,
+          "box": [
+            1294,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Giỏ hàng",
+          "placeholder": null,
+          "box": [
+            1348,
+            15.5,
+            40,
+            40
+          ]
+        }
+      ]
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "text": "Đến nội dung chính",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "GRIP",
+        "aria": "GRIP, trang chủ",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Khám phá",
+        "aria": null,
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Bộ sưu tập",
+        "aria": null,
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Về GRIP",
+        "aria": null,
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Tìm kiếm",
+        "aria": "Tìm kiếm",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Đã lưu",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Tài khoản",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Giỏ hàng",
+        "inside": true
+      },
+      {
+        "tag": "A",
+        "text": "Khám phá",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Ghế băng",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Ghế sofa",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Góc đọc\nXem lựa chọn",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SELECT",
+        "text": "Sắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Danh mục",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Chất liệu",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "SUMMARY",
+        "text": "Giá",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Xem Ghế băng Mộc",
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "Ghế băng Mộc",
+        "aria": null,
+        "inside": false
+      },
+      {
+        "tag": "A",
+        "text": "Xem chi tiết",
+        "aria": null,
+        "inside": false
+      }
+    ]
+  },
+  {
+    "case": "1440-PDP",
+    "sha": "c04f48a64d0118e4316778ff6fab02c8007fcc1ff7aed3e7227e443d331d628f",
+    "state": {
+      "w": 1440,
+      "sw": 1440,
+      "head": [
+        {
+          "tag": "A",
+          "txt": "GRIP",
+          "aria": "GRIP, trang chủ",
+          "placeholder": null,
+          "box": [
+            32,
+            23.5,
+            43,
+            24
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "Khám phá\nBộ sưu tập\nVề GRIP",
+          "aria": "Điều hướng chính",
+          "placeholder": null,
+          "box": [
+            180,
+            25.5,
+            510,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Khám phá",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            180,
+            25.5,
+            100,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Bộ sưu tập",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            280,
+            25.5,
+            130,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Về GRIP",
+          "aria": null,
+          "placeholder": null,
+          "box": [
+            410,
+            25.5,
+            53,
+            20
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "Tìm kiếm",
+          "aria": "Tìm kiếm",
+          "placeholder": null,
+          "box": [
+            690,
+            15.5,
+            360,
+            40
+          ]
+        },
+        {
+          "tag": "NAV",
+          "txt": "",
+          "aria": "Tiện ích",
+          "placeholder": null,
+          "box": [
+            1050,
+            15.5,
+            358,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Đã lưu",
+          "placeholder": null,
+          "box": [
+            1240,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Tài khoản",
+          "placeholder": null,
+          "box": [
+            1294,
+            15.5,
+            40,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "txt": "",
+          "aria": "Giỏ hàng",
+          "placeholder": null,
+          "box": [
+            1348,
+            15.5,
+            40,
+            40
+          ]
+        }
+      ]
+    }
+  }
+]
