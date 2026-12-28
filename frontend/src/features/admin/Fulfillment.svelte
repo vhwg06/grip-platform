@@ -11,10 +11,10 @@
  let outcome=$state<{orderId:string;groupId:string;ordinal:string;oldDate:string;acceptedDate:string}|null>(null),verified=$state(false),verifying=$state(false);
  const outcomeGroup=$derived(verified&&outcome?d.groups.find(g=>g.id===outcome?.groupId):undefined);
  async function verifyResult(key:string){
-   verifying=true;verified=false;try{
+   const n=++seq;verifying=true;verified=false;try{
     const [orderFresh,groupsFresh]=await Promise.all([refresh?.(true)??Promise.resolve(false),staff<Data>('orders/'+encodeURIComponent(key)+'/fulfillment')]);
-    if(id===key){d=groupsFresh;fresh=!!orderFresh;verified=!!orderFresh;}
-   }catch{if(id===key)fresh=false;}finally{if(id===key)verifying=false}
+    if(id===key&&n===seq&&outcome){d=groupsFresh;fresh=!!orderFresh;verified=!!orderFresh;}
+   }catch{if(id===key&&n===seq)fresh=false;}finally{if(id===key&&n===seq)verifying=false}
  }
  const changing=$derived(gid&&act==="reschedule"?d.groups.find(g=>g.id===gid):null);
  let fresh=$state(false),seq=0;
@@ -25,7 +25,7 @@
  const lineName=(key:string)=>{const line=lines.find(x=>x.line_id===key);return line?[line.name,line.variant_label,line.sku?'SKU '+line.sku:''].filter(Boolean).join(' · '):'Không tìm thấy dòng sản phẩm đã đặt';};
  function next(g:Group){if(!['pending','confirmed','shipping'].includes(status))return '';return g.status==='preparing'?(g.method==='pickup'?'ready':'in_transit'):['in_transit','ready'].includes(g.status)?'completed':'';}
  function choose(g:Group,a:string){gid=g.id;act=a;slot='';qty={};err='';msg='';}
- async function apply(g:Group){if(busy||!fresh||gid!==g.id)return;const split=act==='split',reschedule=act==='reschedule';if(reschedule&&!g.reschedule_slots?.includes(slot)){err='Chọn lịch khả dụng.';return;}const items=g.allocations.filter(a=>qty[a.line_id]>0).map(a=>({line_id:a.line_id,quantity:qty[a.line_id]}));
+ async function apply(g:Group){if(busy||readOnly||!fresh||gid!==g.id)return;const split=act==='split',reschedule=act==='reschedule';if(reschedule&&!g.reschedule_slots?.includes(slot)){err='Chọn lịch khả dụng.';return;}const items=g.allocations.filter(a=>qty[a.line_id]>0).map(a=>({line_id:a.line_id,quantity:qty[a.line_id]}));
  if(split&&(!items.length||items.some(x=>!Number.isSafeInteger(x.quantity)||x.quantity>g.allocations.find(y=>y.line_id===x.line_id)!.quantity)||items.reduce((n,a)=>n+a.quantity,0)>=g.allocations.reduce((n,a)=>n+a.quantity,0))){err='Chọn số lượng hợp lệ và giữ ít nhất một sản phẩm trong nhóm gốc.';return;}
  const key=id,ordinal=groupReference(g,d.groups.findIndex(x=>x.id===g.id)),oldDate=g.slot;busy=true;err='';try{const updated=await staff<Data>('orders/'+encodeURIComponent(id)+'/fulfillments/'+encodeURIComponent(g.id)+'/'+(split?'split':reschedule?'reschedule':'transition'),'POST',{version:g.version,...(split?{items}:reschedule?{slot}:{status:act})});if(id!==key)return;d=updated;gid='';
  if(reschedule){outcome={orderId:key,groupId:g.id,ordinal,oldDate,acceptedDate:updated.groups.find(x=>x.id===g.id)?.slot||''};fresh=false;await verifyResult(key);}
@@ -33,7 +33,7 @@
 </script>
 <section class={["panel",{rescheduling:!!changing||!!outcome,"order-operation-focused":!!changing||!!outcome}]}>
 {#if outcome}
- <OrderScheduleResult kind="success" reference={reference||id} ordinal={outcome.ordinal} oldDate={outcome.oldDate} acceptedDate={outcome.acceptedDate} current={outcomeGroup} orderStatus={labels[status]||status} {verified} loading={verifying} openOrder={()=>{outcome=null;if(!fresh)void load(id)}} openList={()=>{location.hash='/admin/orders'}} retry={()=>verifyResult(id)}/>
+ <OrderScheduleResult kind="success" reference={reference||id} ordinal={outcome.ordinal} oldDate={outcome.oldDate} acceptedDate={outcome.acceptedDate} current={outcomeGroup} orderStatus={labels[status]||status} {verified} loading={verifying} openOrder={()=>{outcome=null;if(!fresh){void refresh?.(false);void load(id)}}} openList={()=>{location.hash='/admin/orders'}} retry={()=>verifyResult(id)}/>
 {:else if changing}
  <OrderSchedule staff reference={reference||id} ordinal={groupReference(changing,d.groups.indexOf(changing))} allocations={changing.allocations.map(a=>lineName(a.line_id)+' × '+a.quantity)} label={changing.label} status={labels[changing.status]||changing.status} current={changing.slot} days={changing.reschedule_slots||[]} bind:value={slot} {busy} keep={()=>gid=''} confirm={()=>changing&&apply(changing)}/>
  {#if err}<p role="alert">{err} <button onclick={()=>load(id)}>Tải lại</button></p>{/if}
