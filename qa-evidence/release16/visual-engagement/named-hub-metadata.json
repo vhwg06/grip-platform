@@ -1,0 +1,541 @@
+[
+  {
+    "stage": "pdp-return-scrolled",
+    "width": 1440,
+    "path": "/products/moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tự nhiên\n\nMã sản phẩm: MOC-NATURAL\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nĐã lưu\nHỗ trợ sau mua và đổi trả\nĐã lưu lựa chọn.\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null,
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Khám phá",
+        null,
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Bộ sưu tập",
+        null,
+        "#/collections",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Về GRIP",
+        null,
+        "#/content",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Tìm kiếm",
+        "Tìm kiếm",
+        "#/search",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tài khoản",
+        "#/account",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Đã lưu",
+        "#/account/saved",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Khám phá",
+        null,
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Ghế băng",
+        null,
+        "#/catalog?category=bench",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "",
+        "Xem ảnh: Ghế băng Mộc bọc vải Sage, chân gỗ",
+        null,
+        null,
+        false
+      ],
+      [
+        "INPUT",
+        "",
+        null,
+        null,
+        "Gỗ tự nhiên",
+        false
+      ],
+      [
+        "INPUT",
+        "",
+        null,
+        null,
+        "Gỗ tối",
+        false
+      ],
+      [
+        "SELECT",
+        "Chọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+        null,
+        null,
+        "Khu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+        false
+      ],
+      [
+        "BUTTON",
+        "−",
+        "Giảm số lượng",
+        null,
+        null,
+        true
+      ],
+      [
+        "INPUT",
+        "",
+        null,
+        null,
+        "Số lượng",
+        false
+      ],
+      [
+        "BUTTON",
+        "+",
+        "Tăng số lượng",
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Đã lưu",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Hỗ trợ sau mua và đổi trả",
+        null,
+        "#/aftersales",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Xem tất cả đánh giá",
+        null,
+        "#/engagement/reviews?product=moc",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫",
+        null,
+        "#/products/noma",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+        null,
+        "#/products/cella",
+        null,
+        null
+      ]
+    ],
+    "actual_sha256": "4bbd8a1ef5e9995153dce59b9998681ec993ab05cd733d5f5aad84af393004c2"
+  },
+  {
+    "stage": "hub-named-lists",
+    "width": 1440,
+    "path": "/account/saved",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nĐã lưu\n\nGiá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.\n\nTạo danh sách\nDanh sách của tôi\nĐã lưu · 2\nPhòng khách · 0\nBàn làm việc · 0\nĐã lưu\n2 lựa chọn\nChia sẻ\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\nBiến thể: Gỗ tự nhiên\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách\nThêm vào danh sách khác\nChọn danh sách\nPhòng khách\nBàn làm việc\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\nBiến thể: Gỗ tự nhiên\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách\nThêm vào danh sách khác\nChọn danh sách\nPhòng khách\nBàn làm việc\nĐã lưu thay đổi.",
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null,
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Khám phá",
+        null,
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Bộ sưu tập",
+        null,
+        "#/collections",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Về GRIP",
+        null,
+        "#/content",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Tìm kiếm",
+        "Tìm kiếm",
+        "#/search",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tài khoản",
+        "#/account",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Đã lưu",
+        "#/account/saved",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Tạo danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu · 2",
+        null,
+        "#/saved?list=default",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Phòng khách · 0",
+        null,
+        "#/saved?list=e57498b6-4256-49b6-9d48-fbf7f98ff989",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Bàn làm việc · 0",
+        null,
+        "#/saved?list=848af4c6-a922-4097-943d-c937df440ca7",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Chia sẻ",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Xem chi tiết và lựa chọn",
+        null,
+        "#/products/moc",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "SELECT",
+        "Chọn danh sách\nPhòng khách\nBàn làm việc",
+        null,
+        null,
+        "Thêm vào danh sách khác\nChọn danh sách\nPhòng khách\nBàn làm việc",
+        false
+      ],
+      [
+        "A",
+        "Xem chi tiết và lựa chọn",
+        null,
+        "#/products/noma",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "SELECT",
+        "Chọn danh sách\nPhòng khách\nBàn làm việc",
+        null,
+        null,
+        "Thêm vào danh sách khác\nChọn danh sách\nPhòng khách\nBàn làm việc",
+        false
+      ]
+    ],
+    "actual_sha256": "dd014c10966e33cc9eef39d142185f980dd57a3c3b7be36881b1c8ef405b8492"
+  },
+  {
+    "stage": "hub-named-lists",
+    "width": 390,
+    "path": "/account/saved",
+    "body": "Đến nội dung chính\nGRIP\nĐã lưu\n\nGiá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.\n\nTạo danh sách\nDanh sách của tôi\nĐã lưu · 2\nPhòng khách · 0\nBàn làm việc · 0\nĐã lưu\n2 lựa chọn\nChia sẻ\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\nBiến thể: Gỗ tự nhiên\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách\nThêm vào danh sách khác\nChọn danh sách\nPhòng khách\nBàn làm việc\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\nBiến thể: Gỗ tự nhiên\nXem chi tiết và lựa chọn\nThêm vào giỏ hàng\nXóa khỏi danh sách\nThêm vào danh sách khác\nChọn danh sách\nPhòng khách\nBàn làm việc",
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null,
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tìm kiếm",
+        "#/search",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "",
+        "Mở menu",
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Tạo danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu · 2",
+        null,
+        "#/saved?list=default",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Phòng khách · 0",
+        null,
+        "#/saved?list=e57498b6-4256-49b6-9d48-fbf7f98ff989",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Bàn làm việc · 0",
+        null,
+        "#/saved?list=848af4c6-a922-4097-943d-c937df440ca7",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Chia sẻ",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Xem chi tiết và lựa chọn",
+        null,
+        "#/products/moc",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "SELECT",
+        "Chọn danh sách\nPhòng khách\nBàn làm việc",
+        null,
+        null,
+        "Thêm vào danh sách khác\nChọn danh sách\nPhòng khách\nBàn làm việc",
+        false
+      ],
+      [
+        "A",
+        "Xem chi tiết và lựa chọn",
+        null,
+        "#/products/noma",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "SELECT",
+        "Chọn danh sách\nPhòng khách\nBàn làm việc",
+        null,
+        null,
+        "Thêm vào danh sách khác\nChọn danh sách\nPhòng khách\nBàn làm việc",
+        false
+      ]
+    ],
+    "actual_sha256": "6f02710d7ae9bdc18ef30d86fb070bec70ea8a7c322732ed7f80879db801d675"
+  }
+]
