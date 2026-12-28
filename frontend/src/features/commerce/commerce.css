@@ -292,3 +292,17 @@
 @media(max-width:650px){
  .gr-commerce.personal-receipt .personal-success-panel{min-height:340px}
 }
+
+/* Exact local direct source 1031:445/516/571/642 (native SVG derivatives).
+ * Keep automatic and coupon reductions visibly distinct, using actual server
+ * components only; summary total remains the same authoritative amount. */
+.gr-commerce.cart-stage .summary .rows>div.cart-promo-breakdown{display:block}
+.gr-commerce.cart-stage .summary .rows>div.cart-promo-breakdown dd{text-align:left;font:var(--label);margin-top:4px;color:var(--accent);overflow-wrap:anywhere}
+.gr-commerce.cart-stage .summary .rows>div.automatic-breakdown dd{color:var(--success)}
+.gr-commerce.cart-stage .coupon-resolved{min-height:64px;padding:10px 19px;background:#e5efe8;border-color:#c8dccf}
+.gr-commerce.cart-stage .coupon.coupon-error{background:#f4e2de;border-color:#e9b5aa}
+@media(max-width:650px){
+ .gr-commerce.cart-stage .summary .rows>div.cart-promo-breakdown{display:block}
+ .gr-commerce.cart-stage .coupon-resolved{min-height:80px;padding:10px 15px;gap:12px;margin-bottom:48px}
+ .gr-commerce.cart-stage .coupon-resolved .link{padding:0 8px}
+}
