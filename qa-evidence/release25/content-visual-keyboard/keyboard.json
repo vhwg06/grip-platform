@@ -1,0 +1,230 @@
+[
+  {
+    "case": "chooser_keyboard_320_Chọn Bài viết ý tưởng",
+    "width": 320,
+    "tabbed": true,
+    "tab_steps": 3,
+    "focus": {
+      "aria": "Chọn Bài viết ý tưởng",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=article"
+    },
+    "headings": [
+      "Biên tập bài viết ý tưởng"
+    ],
+    "expected": "Biên tập bài viết ý tưởng",
+    "pass": true,
+    "route": "/admin/content/new?kind=article"
+  },
+  {
+    "case": "chooser_keyboard_320_Chọn Hướng dẫn",
+    "width": 320,
+    "tabbed": true,
+    "tab_steps": 4,
+    "focus": {
+      "aria": "Chọn Hướng dẫn",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=guide"
+    },
+    "headings": [
+      "Biên tập hướng dẫn"
+    ],
+    "expected": "Biên tập hướng dẫn",
+    "pass": true,
+    "route": "/admin/content/new?kind=guide"
+  },
+  {
+    "case": "chooser_keyboard_320_Chọn Trang biên tập",
+    "width": 320,
+    "tabbed": true,
+    "tab_steps": 5,
+    "focus": {
+      "aria": "Chọn Trang biên tập",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=landing"
+    },
+    "headings": [
+      "Biên tập trang biên tập"
+    ],
+    "expected": "Biên tập trang biên tập",
+    "pass": true,
+    "route": "/admin/content/new?kind=landing"
+  },
+  {
+    "case": "chooser_keyboard_390_Chọn Bài viết ý tưởng",
+    "width": 390,
+    "tabbed": true,
+    "tab_steps": 3,
+    "focus": {
+      "aria": "Chọn Bài viết ý tưởng",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=article"
+    },
+    "headings": [
+      "Biên tập bài viết ý tưởng"
+    ],
+    "expected": "Biên tập bài viết ý tưởng",
+    "pass": true,
+    "route": "/admin/content/new?kind=article"
+  },
+  {
+    "case": "chooser_keyboard_390_Chọn Hướng dẫn",
+    "width": 390,
+    "tabbed": true,
+    "tab_steps": 4,
+    "focus": {
+      "aria": "Chọn Hướng dẫn",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=guide"
+    },
+    "headings": [
+      "Biên tập hướng dẫn"
+    ],
+    "expected": "Biên tập hướng dẫn",
+    "pass": true,
+    "route": "/admin/content/new?kind=guide"
+  },
+  {
+    "case": "chooser_keyboard_390_Chọn Trang biên tập",
+    "width": 390,
+    "tabbed": true,
+    "tab_steps": 5,
+    "focus": {
+      "aria": "Chọn Trang biên tập",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=landing"
+    },
+    "headings": [
+      "Biên tập trang biên tập"
+    ],
+    "expected": "Biên tập trang biên tập",
+    "pass": true,
+    "route": "/admin/content/new?kind=landing"
+  },
+  {
+    "case": "chooser_keyboard_720_Chọn Bài viết ý tưởng",
+    "width": 720,
+    "tabbed": true,
+    "tab_steps": 3,
+    "focus": {
+      "aria": "Chọn Bài viết ý tưởng",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=article"
+    },
+    "headings": [
+      "Biên tập bài viết ý tưởng"
+    ],
+    "expected": "Biên tập bài viết ý tưởng",
+    "pass": true,
+    "route": "/admin/content/new?kind=article"
+  },
+  {
+    "case": "chooser_keyboard_720_Chọn Hướng dẫn",
+    "width": 720,
+    "tabbed": true,
+    "tab_steps": 4,
+    "focus": {
+      "aria": "Chọn Hướng dẫn",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=guide"
+    },
+    "headings": [
+      "Biên tập hướng dẫn"
+    ],
+    "expected": "Biên tập hướng dẫn",
+    "pass": true,
+    "route": "/admin/content/new?kind=guide"
+  },
+  {
+    "case": "chooser_keyboard_720_Chọn Trang biên tập",
+    "width": 720,
+    "tabbed": true,
+    "tab_steps": 5,
+    "focus": {
+      "aria": "Chọn Trang biên tập",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=landing"
+    },
+    "headings": [
+      "Biên tập trang biên tập"
+    ],
+    "expected": "Biên tập trang biên tập",
+    "pass": true,
+    "route": "/admin/content/new?kind=landing"
+  },
+  {
+    "case": "chooser_keyboard_1440_Chọn Bài viết ý tưởng",
+    "width": 1440,
+    "tabbed": true,
+    "tab_steps": 3,
+    "focus": {
+      "aria": "Chọn Bài viết ý tưởng",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=article"
+    },
+    "headings": [
+      "Biên tập bài viết ý tưởng"
+    ],
+    "expected": "Biên tập bài viết ý tưởng",
+    "pass": true,
+    "route": "/admin/content/new?kind=article"
+  },
+  {
+    "case": "chooser_keyboard_1440_Chọn Hướng dẫn",
+    "width": 1440,
+    "tabbed": true,
+    "tab_steps": 4,
+    "focus": {
+      "aria": "Chọn Hướng dẫn",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=guide"
+    },
+    "headings": [
+      "Biên tập hướng dẫn"
+    ],
+    "expected": "Biên tập hướng dẫn",
+    "pass": true,
+    "route": "/admin/content/new?kind=guide"
+  },
+  {
+    "case": "chooser_keyboard_1440_Chọn Trang biên tập",
+    "width": 1440,
+    "tabbed": true,
+    "tab_steps": 5,
+    "focus": {
+      "aria": "Chọn Trang biên tập",
+      "tag": "A",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "href": "#/admin/content/new?kind=landing"
+    },
+    "headings": [
+      "Biên tập trang biên tập"
+    ],
+    "expected": "Biên tập trang biên tập",
+    "pass": true,
+    "route": "/admin/content/new?kind=landing"
+  }
+]
