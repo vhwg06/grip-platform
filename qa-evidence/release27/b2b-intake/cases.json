@@ -1,0 +1,402 @@
+[
+  [
+    "ordinary authorized local business fixture visible",
+    "PASS",
+    ""
+  ],
+  [
+    "1440 planning exact distinct subtitle",
+    "PASS",
+    ""
+  ],
+  [
+    "1440 planning exact route after natural choice",
+    "PASS",
+    ""
+  ],
+  [
+    "1440 planning input labels visible essential + type-specific",
+    "PASS",
+    [
+      "Nhu cầu chính",
+      "Không gian / mục đích sử dụng",
+      "Số lượng / quy mô",
+      "Ngân sách dự kiến",
+      "Yêu cầu chi tiết",
+      "Liên hệ ưu tiên"
+    ]
+  ],
+  [
+    "1440 planning no horizontal overflow and control extent",
+    "PASS",
+    [
+      1440,
+      1080
+    ]
+  ],
+  [
+    "1440 planning visible controls keyboard focusable",
+    "PASS",
+    [
+      [
+        "Nhu cầu chính",
+        true
+      ],
+      [
+        "Số lượng / quy mô",
+        true
+      ],
+      [
+        "Ngân sách dự kiến",
+        true
+      ],
+      [
+        "Yêu cầu chi tiết",
+        true
+      ],
+      [
+        "Liên hệ ưu tiên",
+        true
+      ],
+      [
+        "Không gian / mục đích sử dụng",
+        true
+      ]
+    ]
+  ],
+  [
+    "1440 planning back restores purpose chooser",
+    "PASS",
+    ""
+  ],
+  [
+    "1440 order exact distinct subtitle",
+    "PASS",
+    ""
+  ],
+  [
+    "1440 order exact route after natural choice",
+    "PASS",
+    ""
+  ],
+  [
+    "1440 order input labels visible essential + type-specific",
+    "PASS",
+    [
+      "Nhu cầu chính",
+      "Sản phẩm quan tâm",
+      "Số lượng / quy mô",
+      "Ngân sách dự kiến",
+      "Yêu cầu chi tiết",
+      "Liên hệ ưu tiên"
+    ]
+  ],
+  [
+    "1440 order no horizontal overflow and control extent",
+    "PASS",
+    [
+      1440,
+      1080
+    ]
+  ],
+  [
+    "1440 order visible controls keyboard focusable",
+    "PASS",
+    [
+      [
+        "Nhu cầu chính",
+        true
+      ],
+      [
+        "Số lượng / quy mô",
+        true
+      ],
+      [
+        "Ngân sách dự kiến",
+        true
+      ],
+      [
+        "Yêu cầu chi tiết",
+        true
+      ],
+      [
+        "Liên hệ ưu tiên",
+        true
+      ],
+      [
+        "Sản phẩm quan tâm",
+        true
+      ]
+    ]
+  ],
+  [
+    "1440 order back restores purpose chooser",
+    "PASS",
+    ""
+  ],
+  [
+    "390 planning exact distinct subtitle",
+    "PASS",
+    ""
+  ],
+  [
+    "390 planning exact route after natural choice",
+    "PASS",
+    ""
+  ],
+  [
+    "390 planning input labels visible essential + type-specific",
+    "PASS",
+    [
+      "Nhu cầu chính",
+      "Không gian / mục đích sử dụng",
+      "Số lượng / quy mô",
+      "Ngân sách dự kiến",
+      "Yêu cầu chi tiết",
+      "Liên hệ ưu tiên"
+    ]
+  ],
+  [
+    "390 planning no horizontal overflow and control extent",
+    "PASS",
+    [
+      390,
+      1300
+    ]
+  ],
+  [
+    "390 planning visible controls keyboard focusable",
+    "PASS",
+    [
+      [
+        "Nhu cầu chính",
+        true
+      ],
+      [
+        "Số lượng / quy mô",
+        true
+      ],
+      [
+        "Ngân sách dự kiến",
+        true
+      ],
+      [
+        "Yêu cầu chi tiết",
+        true
+      ],
+      [
+        "Liên hệ ưu tiên",
+        true
+      ],
+      [
+        "Không gian / mục đích sử dụng",
+        true
+      ]
+    ]
+  ],
+  [
+    "390 planning back restores purpose chooser",
+    "PASS",
+    ""
+  ],
+  [
+    "390 order exact distinct subtitle",
+    "PASS",
+    ""
+  ],
+  [
+    "390 order exact route after natural choice",
+    "PASS",
+    ""
+  ],
+  [
+    "390 order input labels visible essential + type-specific",
+    "PASS",
+    [
+      "Nhu cầu chính",
+      "Sản phẩm quan tâm",
+      "Số lượng / quy mô",
+      "Ngân sách dự kiến",
+      "Yêu cầu chi tiết",
+      "Liên hệ ưu tiên"
+    ]
+  ],
+  [
+    "390 order no horizontal overflow and control extent",
+    "PASS",
+    [
+      390,
+      1300
+    ]
+  ],
+  [
+    "390 order visible controls keyboard focusable",
+    "PASS",
+    [
+      [
+        "Nhu cầu chính",
+        true
+      ],
+      [
+        "Số lượng / quy mô",
+        true
+      ],
+      [
+        "Ngân sách dự kiến",
+        true
+      ],
+      [
+        "Yêu cầu chi tiết",
+        true
+      ],
+      [
+        "Liên hệ ưu tiên",
+        true
+      ],
+      [
+        "Sản phẩm quan tâm",
+        true
+      ]
+    ]
+  ],
+  [
+    "390 order back restores purpose chooser",
+    "PASS",
+    ""
+  ],
+  [
+    "320 planning exact distinct subtitle",
+    "PASS",
+    ""
+  ],
+  [
+    "320 planning exact route after natural choice",
+    "PASS",
+    ""
+  ],
+  [
+    "320 planning input labels visible essential + type-specific",
+    "PASS",
+    [
+      "Nhu cầu chính",
+      "Không gian / mục đích sử dụng",
+      "Số lượng / quy mô",
+      "Ngân sách dự kiến",
+      "Yêu cầu chi tiết",
+      "Liên hệ ưu tiên"
+    ]
+  ],
+  [
+    "320 planning no horizontal overflow and control extent",
+    "PASS",
+    [
+      320,
+      1268
+    ]
+  ],
+  [
+    "320 planning visible controls keyboard focusable",
+    "PASS",
+    [
+      [
+        "Nhu cầu chính",
+        true
+      ],
+      [
+        "Số lượng / quy mô",
+        true
+      ],
+      [
+        "Ngân sách dự kiến",
+        true
+      ],
+      [
+        "Yêu cầu chi tiết",
+        true
+      ],
+      [
+        "Liên hệ ưu tiên",
+        true
+      ],
+      [
+        "Không gian / mục đích sử dụng",
+        true
+      ]
+    ]
+  ],
+  [
+    "320 planning back restores purpose chooser",
+    "PASS",
+    ""
+  ],
+  [
+    "320 order exact distinct subtitle",
+    "PASS",
+    ""
+  ],
+  [
+    "320 order exact route after natural choice",
+    "PASS",
+    ""
+  ],
+  [
+    "320 order input labels visible essential + type-specific",
+    "PASS",
+    [
+      "Nhu cầu chính",
+      "Sản phẩm quan tâm",
+      "Số lượng / quy mô",
+      "Ngân sách dự kiến",
+      "Yêu cầu chi tiết",
+      "Liên hệ ưu tiên"
+    ]
+  ],
+  [
+    "320 order no horizontal overflow and control extent",
+    "PASS",
+    [
+      320,
+      1268
+    ]
+  ],
+  [
+    "320 order visible controls keyboard focusable",
+    "PASS",
+    [
+      [
+        "Nhu cầu chính",
+        true
+      ],
+      [
+        "Số lượng / quy mô",
+        true
+      ],
+      [
+        "Ngân sách dự kiến",
+        true
+      ],
+      [
+        "Yêu cầu chi tiết",
+        true
+      ],
+      [
+        "Liên hệ ưu tiên",
+        true
+      ],
+      [
+        "Sản phẩm quan tâm",
+        true
+      ]
+    ]
+  ],
+  [
+    "320 order back restores purpose chooser",
+    "PASS",
+    ""
+  ],
+  [
+    "no B2B request/quote/order write observed",
+    "PASS",
+    ""
+  ]
+]
