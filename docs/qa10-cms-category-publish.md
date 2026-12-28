@@ -18,4 +18,6 @@ PASS CMS category canonical key and legacy name, private/public snapshots, missi
 ```
 PASS G46 native article block authoring/reorder/media/product/category, private preview, HTTP200 publish, anonymous read & canonical browse CTA, inactive warning/omission and recovery
 ```
-Existing Content API/browser regression replay is separate from this new scoped evidence. No independent QA pass or Figma fidelity claim; frozen R13 and independent QA evidence untouched.
+Exact frozen R13 existing Content regression replay also passed on fresh isolated R14 runtime, without changing the existing test files:
+- `backend/tests/content_acceptance.py` blob `115ef977e5627bab43c3e88c99de33d2ead17d71`, exit 0: guarded CMS, private draft, controlled taxonomy, bounded upload/live-only media, revisions/slug, public snapshot, product and related refs, curation, scheduled revisions/cancel/expiry/archive.
+- `frontend/tests/live-content.py` blob `649d88b54f045463164bf979811a0ab6dd966ffd`, exit 0: actual native live Svelte/Rust/PostgreSQL/Redis browser, guest denial, private draft/media, publish/archive and separate anonymous mobile visitor. No independent QA pass or Figma fidelity claim; frozen R13 and independent QA evidence untouched.
