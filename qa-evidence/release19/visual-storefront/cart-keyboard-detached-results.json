@@ -1,0 +1,863 @@
+[
+  {
+    "case": "1440-exact-api-add",
+    "net": [
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/catalog/products/moc/resolve",
+        "status": 200,
+        "method": "POST",
+        "body": {
+          "variant": {
+            "id": "dark",
+            "sku": "MOC-DARK",
+            "technical": []
+          },
+          "compatible": [
+            {
+              "options": [
+                "Gỗ tự nhiên",
+                "Gỗ tối"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      }
+    ],
+    "dlg": "Giỏ hàng\n×\n\n2 sản phẩm\n\nGhế băng Mộc\n\nGỗ tối\n\n3.190.000 ₫ / sản phẩm\n\nSố lượng\n−\n2\n+\nXóa\nThành tiền\n\n6.380.000 ₫\n\nTạm tính\n6.380.000 ₫\nXem giỏ hàng\nTiếp tục mua sắm",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "×",
+      "aria": "Đóng giỏ hàng xem trước",
+      "in_dialog": true
+    }
+  },
+  {
+    "case": "1440-dialog-tab-cycle",
+    "tabs": [
+      {
+        "tag": "BUTTON",
+        "text": "−",
+        "aria": "Giảm số lượng Ghế băng Mộc Gỗ tối",
+        "in_dialog": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "+",
+        "aria": "Tăng số lượng Ghế băng Mộc Gỗ tối",
+        "in_dialog": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Xóa",
+        "aria": "Xóa Ghế băng Mộc Gỗ tối",
+        "in_dialog": true
+      },
+      {
+        "tag": "A",
+        "text": "Xem giỏ hàng",
+        "aria": null,
+        "in_dialog": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Tiếp tục mua sắm",
+        "aria": null,
+        "in_dialog": true
+      },
+      {
+        "tag": "BODY",
+        "text": "BODY",
+        "aria": null,
+        "in_dialog": false
+      },
+      {
+        "tag": "A",
+        "text": "Đến nội dung chính",
+        "aria": null,
+        "in_dialog": false
+      },
+      {
+        "tag": "A",
+        "text": "GRIP",
+        "aria": "GRIP, trang chủ",
+        "in_dialog": false
+      },
+      {
+        "tag": "A",
+        "text": "Khám phá",
+        "aria": null,
+        "in_dialog": false
+      }
+    ]
+  },
+  {
+    "case": "1440-remove-keyboard",
+    "after_remove": {
+      "tag": "A",
+      "text": "Xem giỏ hàng",
+      "aria": null,
+      "in_dialog": true
+    },
+    "next_tab": {
+      "tag": "BUTTON",
+      "text": "Tiếp tục mua sắm",
+      "aria": null,
+      "in_dialog": true
+    },
+    "after_escape": {
+      "tag": "BUTTON",
+      "text": "Thêm vào giỏ",
+      "aria": null,
+      "in_dialog": false
+    },
+    "dialog_visible": false,
+    "net": [
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/catalog/products/moc/resolve",
+        "status": 200,
+        "method": "POST",
+        "body": {
+          "variant": {
+            "id": "dark",
+            "sku": "MOC-DARK",
+            "technical": []
+          },
+          "compatible": [
+            {
+              "options": [
+                "Gỗ tự nhiên",
+                "Gỗ tối"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      }
+    ]
+  },
+  {
+    "case": "1440-fulfill-harness",
+    "error": "Locator.wait_for: Timeout 6000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Chọn tỉnh thành\", exact=True) to be visible\n    15 × locator resolved to hidden <option value=\"\">Chọn tỉnh thành</option>\n",
+    "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tối\nMã sản phẩm:\nMOC-DARK\nGiao hàng\nChọn khu vực để xem thời gian giao\n⌃\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\n\nCác lựa chọn khác trong danh mục.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+  },
+  {
+    "case": "1440-detached-0",
+    "url": "http://127.0.0.1:5286/#/catalog",
+    "live": [
+      [
+        "Khả năng giao hàng được xác nhận khi thanh toán.",
+        "Đang xử lý · Không rời màn hình"
+      ],
+      [
+        "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "3 sản phẩm"
+      ]
+    ],
+    "net": [
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/catalog/products/moc/resolve",
+        "status": 200,
+        "method": "POST",
+        "body": {
+          "variant": {
+            "id": "dark",
+            "sku": "MOC-DARK",
+            "technical": []
+          },
+          "compatible": [
+            {
+              "options": [
+                "Gỗ tự nhiên",
+                "Gỗ tối"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      }
+    ],
+    "visible_body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nĐã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 l",
+    "header_badge": 1,
+    "dialog": 0
+  },
+  {
+    "case": "1440-detached-1",
+    "url": "http://127.0.0.1:5286/#/catalog",
+    "live": [
+      [
+        "Khả năng giao hàng được xác nhận khi thanh toán.",
+        "Đang xử lý · Không rời màn hình"
+      ],
+      [
+        "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "3 sản phẩm"
+      ]
+    ],
+    "net": [
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/catalog/products/moc/resolve",
+        "status": 200,
+        "method": "POST",
+        "body": {
+          "variant": {
+            "id": "dark",
+            "sku": "MOC-DARK",
+            "technical": []
+          },
+          "compatible": [
+            {
+              "options": [
+                "Gỗ tự nhiên",
+                "Gỗ tối"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      }
+    ],
+    "visible_body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nĐã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 l",
+    "header_badge": 1,
+    "dialog": 0
+  },
+  {
+    "case": "1440-detached-2",
+    "url": "http://127.0.0.1:5286/#/catalog",
+    "live": [
+      [
+        "Khả năng giao hàng được xác nhận khi thanh toán.",
+        "Đang xử lý · Không rời màn hình"
+      ],
+      [
+        "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "3 sản phẩm"
+      ]
+    ],
+    "net": [
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/catalog/products/moc/resolve",
+        "status": 200,
+        "method": "POST",
+        "body": {
+          "variant": {
+            "id": "dark",
+            "sku": "MOC-DARK",
+            "technical": []
+          },
+          "compatible": [
+            {
+              "options": [
+                "Gỗ tự nhiên",
+                "Gỗ tối"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      }
+    ],
+    "visible_body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n2\nĐã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 l",
+    "header_badge": 1,
+    "dialog": 0
+  },
+  {
+    "case": "390-exact-api-add",
+    "net": [
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/catalog/products/moc/resolve",
+        "status": 200,
+        "method": "POST",
+        "body": {
+          "variant": {
+            "id": "dark",
+            "sku": "MOC-DARK",
+            "technical": []
+          },
+          "compatible": [
+            {
+              "options": [
+                "Gỗ tự nhiên",
+                "Gỗ tối"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      }
+    ],
+    "dlg": "Giỏ hàng\n×\n\n2 sản phẩm\n\nGhế băng Mộc\n\nGỗ tối\n\n3.190.000 ₫ / sản phẩm\n\nSố lượng\n−\n2\n+\nXóa\nThành tiền\n\n6.380.000 ₫\n\nTạm tính\n6.380.000 ₫\nXem giỏ hàng\nTiếp tục mua sắm",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "×",
+      "aria": "Đóng giỏ hàng xem trước",
+      "in_dialog": true
+    }
+  },
+  {
+    "case": "390-dialog-tab-cycle",
+    "tabs": [
+      {
+        "tag": "BUTTON",
+        "text": "−",
+        "aria": "Giảm số lượng Ghế băng Mộc Gỗ tối",
+        "in_dialog": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "+",
+        "aria": "Tăng số lượng Ghế băng Mộc Gỗ tối",
+        "in_dialog": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Xóa",
+        "aria": "Xóa Ghế băng Mộc Gỗ tối",
+        "in_dialog": true
+      },
+      {
+        "tag": "A",
+        "text": "Xem giỏ hàng",
+        "aria": null,
+        "in_dialog": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Tiếp tục mua sắm",
+        "aria": null,
+        "in_dialog": true
+      },
+      {
+        "tag": "BODY",
+        "text": "BODY",
+        "aria": null,
+        "in_dialog": false
+      },
+      {
+        "tag": "A",
+        "text": "Đến nội dung chính",
+        "aria": null,
+        "in_dialog": false
+      },
+      {
+        "tag": "A",
+        "text": "GRIP",
+        "aria": "GRIP, trang chủ",
+        "in_dialog": false
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "aria": "Tìm kiếm",
+        "in_dialog": false
+      }
+    ]
+  },
+  {
+    "case": "390-remove-keyboard",
+    "after_remove": {
+      "tag": "A",
+      "text": "Xem giỏ hàng",
+      "aria": null,
+      "in_dialog": true
+    },
+    "next_tab": {
+      "tag": "BUTTON",
+      "text": "Tiếp tục mua sắm",
+      "aria": null,
+      "in_dialog": true
+    },
+    "after_escape": {
+      "tag": "BUTTON",
+      "text": "Thêm vào giỏ",
+      "aria": null,
+      "in_dialog": false
+    },
+    "dialog_visible": false,
+    "net": [
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/catalog/products/moc/resolve",
+        "status": 200,
+        "method": "POST",
+        "body": {
+          "variant": {
+            "id": "dark",
+            "sku": "MOC-DARK",
+            "technical": []
+          },
+          "compatible": [
+            {
+              "options": [
+                "Gỗ tự nhiên",
+                "Gỗ tối"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      }
+    ]
+  },
+  {
+    "case": "390-fulfill-harness",
+    "error": "Locator.wait_for: Timeout 6000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Chọn tỉnh thành\", exact=True) to be visible\n    16 × locator resolved to hidden <option value=\"\">Chọn tỉnh thành</option>\n",
+    "text": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tối\nGiao hàng\nChọn khu vực để xem thời gian giao\n⌃\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\n\nMã sản phẩm: MOC-DARK\n\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\n\nCác lựa chọn khác trong danh mục.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+  },
+  {
+    "case": "390-detached-0",
+    "url": "http://127.0.0.1:5286/#/catalog",
+    "live": [
+      [
+        "Khả năng giao hàng được xác nhận khi thanh toán.",
+        "Đang xử lý · Không rời màn hình"
+      ],
+      [
+        "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "3 sản phẩm"
+      ]
+    ],
+    "net": [
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/catalog/products/moc/resolve",
+        "status": 200,
+        "method": "POST",
+        "body": {
+          "variant": {
+            "id": "dark",
+            "sku": "MOC-DARK",
+            "technical": []
+          },
+          "compatible": [
+            {
+              "options": [
+                "Gỗ tự nhiên",
+                "Gỗ tối"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      }
+    ],
+    "visible_body": "Đến nội dung chính\nGRIP\n2\nĐã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Noma\n\nGhế b",
+    "header_badge": 1,
+    "dialog": 0
+  },
+  {
+    "case": "390-detached-1",
+    "url": "http://127.0.0.1:5286/#/catalog",
+    "live": [
+      [
+        "Khả năng giao hàng được xác nhận khi thanh toán.",
+        "Đang xử lý · Không rời màn hình"
+      ],
+      [
+        "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "3 sản phẩm"
+      ]
+    ],
+    "net": [
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST"
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/catalog/products/moc/resolve",
+        "status": 200,
+        "method": "POST",
+        "body": {
+          "variant": {
+            "id": "dark",
+            "sku": "MOC-DARK",
+            "technical": []
+          },
+          "compatible": [
+            {
+              "options": [
+                "Gỗ tự nhiên",
+                "Gỗ tối"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      }
+    ],
+    "visible_body": "Đến nội dung chính\nGRIP\n2\nĐã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Noma\n\nGhế b",
+    "header_badge": 1,
+    "dialog": 0
+  },
+  {
+    "case": "390-detached-2",
+    "url": "http://127.0.0.1:5286/#/catalog",
+    "live": [
+      [
+        "Khả năng giao hàng được xác nhận khi thanh toán.",
+        "Đang xử lý · Không rời màn hình"
+      ],
+      [
+        "Đang thêm vào giỏ…\nGhế băng Mộc · Gỗ tối · Số lượng 2\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "0 sản phẩm",
+        "Đang tải sản phẩm…"
+      ],
+      [
+        "Đã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng",
+        "3 sản phẩm"
+      ]
+    ],
+    "net": [
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      },
+      {
+        "path": "/catalog/products/moc/resolve",
+        "status": 200,
+        "method": "POST",
+        "body": {
+          "variant": {
+            "id": "dark",
+            "sku": "MOC-DARK",
+            "technical": []
+          },
+          "compatible": [
+            {
+              "options": [
+                "Gỗ tự nhiên",
+                "Gỗ tối"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cart/eligibility",
+        "status": 200,
+        "method": "POST",
+        "body": {}
+      }
+    ],
+    "visible_body": "Đến nội dung chính\nGRIP\n2\nĐã thêm vào giỏ hàng.\nGhế băng Mộc · Gỗ tối · Số lượng 2\nĐóng thông báo\nXem giỏ hàng\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Noma\n\nGhế b",
+    "header_badge": 1,
+    "dialog": 0
+  }
+]
