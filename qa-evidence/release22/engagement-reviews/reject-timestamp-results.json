@@ -1,0 +1,336 @@
+{
+  "ui": [
+    {
+      "case": "local-cod-fixture-OTHER-noma",
+      "receipt_visible": true,
+      "single_confirm": true,
+      "ordinary_local_only": true
+    },
+    {
+      "case": "receipt-second",
+      "path": "/checkout/success/<synthetic-order>",
+      "body": "Đến nội dung chính\nGRIP\nCheckout\nĐặt hàng thành công\n\nĐơn hàng của bạn đã được tạo.\n\nMã đơn hàng\n<synthetic-order>\nTổng đơn hàng\n2.560.000 ₫\n\nTra cứu bằng mã đơn và số điện thoại.\n\nXem chi tiết đơn hàng"
+    },
+    {
+      "case": "staff-order-state-OTHER-noma",
+      "path": "/admin/orders/<synthetic-order>",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\n<synthetic-order>\n\nTheo dõi và xử lý đơn hàng.\n\nChi tiết đơn hàng\nChờ xác nhận\nNgười mua\n\nQA Local Review Buyer OTHER · <synthetic-phone>\n\nQA Local Synthetic Street\n\nThời gian: 11:59:19 28/12/2026\n\nGhế băng Noma × 1 · 2.480.000 ₫\nGỗ tối · SKU NOMA-DARK · 2.480.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 2.480.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 2.560.000 ₫\n\nThao tác\nĐã xác nhậnHủy đơn hàng\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-30\n\nGhế băng Noma · Gỗ tối · SKU NOMA-DARK × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nLịch sử đơn hàng"
+    },
+    {
+      "case": "delivered-OTHER-noma",
+      "path": "/admin/orders/<synthetic-order>",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\n<synthetic-order>\n\nTheo dõi và xử lý đơn hàng.\n\nĐã cập nhật nhóm giao nhận.\n\nChi tiết đơn hàng\nĐã giao\nNgười mua\n\nQA Local Review Buyer OTHER · <synthetic-phone>\n\nQA Local Synthetic Street\n\nThời gian: 11:59:19 28/12/2026\n\nGhế băng Noma × 1 · 2.480.000 ₫\nGỗ tối · SKU NOMA-DARK · 2.480.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 2.480.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 2.560.000 ₫\n\nThao tác\n\nKhông có thao tác ở trạng thái này.\n\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nHoàn thành\n\nLịch hẹn: 2026-12-30\n\nGhế băng Noma · Gỗ tối · SKU NOMA-DARK × 1\n\nLịch sử nhóm\nLịch sử đơn hàng"
+    },
+    {
+      "case": "submitted-OTHER-noma",
+      "path": "/engagement/reviews?product=noma",
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Noma\nGhế băng cho không gian sống.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nBạn đã gửi đánh giá. Chỉ nhận xét được duyệt mới hiển thị công khai."
+    },
+    {
+      "case": "staff-queue-Chờ duyệt",
+      "path": "/admin/reviews",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\nQA R22 Reject Timestamp\nnoma · 3/5\nNgày gửi: 11:59:24 28 thg 12, 2026 (giờ Việt Nam)\nChờ duyệt\nXem đánh giá\nTrang trước\nTrang sau"
+    },
+    {
+      "case": "staff-queue-pending-reset",
+      "path": "/admin/reviews",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\nQA R22 Reject Timestamp\nnoma · 3/5\nNgày gửi: 11:59:24 28 thg 12, 2026 (giờ Việt Nam)\nChờ duyệt\nXem đánh giá\nTrang trước\nTrang sau"
+    },
+    {
+      "case": "staff-detail-QA R22 Reject Timestamp",
+      "path": "/admin/reviews",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nVề danh sách\nQA R22 Reject Timestamp\n\nnoma · 3/5 · Chờ duyệt\n\nNgày gửi: 11:59:24 28 thg 12, 2026 (giờ Việt Nam)\n\nQA sandbox: bầu trời nhiều mây và ghi chú về mùa xuân.\n\nĐã xác minh đơn mua hàng.\n\nMở sản phẩm\nMở hồ sơ khách hàng\nMở đơn hàng\nPhê duyệt\nTừ chối\nLịch sử kiểm duyệt\n\nChưa có lịch sử."
+    },
+    {
+      "case": "confirmation-Từ chối",
+      "path": "/admin/reviews",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nVề danh sách\nQA R22 Reject Timestamp\n\nnoma · 3/5 · Chờ duyệt\n\nNgày gửi: 11:59:24 28 thg 12, 2026 (giờ Việt Nam)\n\nQA sandbox: bầu trời nhiều mây và ghi chú về mùa xuân.\n\nĐã xác minh đơn mua hàng.\n\nMở sản phẩm\nMở hồ sơ khách hàng\nMở đơn hàng\nPhê duyệt\nTừ chối\n\nXác nhận thao tác kiểm duyệt này?\n\nLý do\nChọn lý do\nNội dung rác\nKhông liên quan\nNội dung xúc phạm\nThông tin riêng tư\nXác nhận\nHủy\nLịch sử kiểm duyệt\n\nChưa có lịch sử."
+    },
+    {
+      "case": "staff-queue-Đã từ chối",
+      "path": "/admin/reviews",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\nQA R22 Reject Timestamp\nnoma · 3/5\nNgày gửi: 11:59:24 28 thg 12, 2026 (giờ Việt Nam)\nĐã từ chối\nXem đánh giá\nTrang trước\nTrang sau"
+    },
+    {
+      "case": "staff-detail-QA R22 Reject Timestamp",
+      "path": "/admin/reviews",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nVề danh sách\nQA R22 Reject Timestamp\n\nnoma · 3/5 · Đã từ chối\n\nNgày gửi: 11:59:24 28 thg 12, 2026 (giờ Việt Nam)\n\nQA sandbox: bầu trời nhiều mây và ghi chú về mùa xuân.\n\nĐã xác minh đơn mua hàng.\n\nMở sản phẩm\nMở hồ sơ khách hàng\nMở đơn hàng\nLịch sử kiểm duyệt\n\nTừ chối· Không liên quan\n\nMã người kiểm duyệt: <synthetic-id>\n\nThời gian: 11:59:27 28 thg 12, 2026 (giờ Việt Nam)\n\nChờ duyệt → Đã từ chối"
+    },
+    {
+      "case": "public-rejected",
+      "path": "/engagement/reviews?product=noma",
+      "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Noma\nGhế băng cho không gian sống.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nĐăng nhập để kiểm tra quyền đánh giá"
+    },
+    {
+      "case": "day-filter-2026-12-28",
+      "path": "/admin/reviews",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\nQA R22 Reject Timestamp\nnoma · 3/5\nNgày gửi: 11:59:24 28 thg 12, 2026 (giờ Việt Nam)\nĐã từ chối\nXem đánh giá\nTrang trước\nTrang sau"
+    },
+    {
+      "case": "day-filter-2026-12-27",
+      "path": "/admin/reviews",
+      "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\n\nKhông có đánh giá phù hợp.\n\nTrang trước\nTrang sau"
+    },
+    {
+      "case": "completed",
+      "synthetic_local_orders": 2,
+      "exact_scope": "submission timestamp queue/detail before and after approve, hide, reject; read-only observed network"
+    }
+  ],
+  "observed_http": [
+    {
+      "role": "OTHER",
+      "path": "/api/v1/engagement/products/noma/reviews",
+      "query": "",
+      "method": "GET",
+      "status": 200,
+      "body": {
+        "average": null,
+        "count": 0,
+        "next_offset": null,
+        "reviews": []
+      }
+    },
+    {
+      "role": "OTHER",
+      "path": "/api/v1/engagement/products/noma/reviews",
+      "query": "",
+      "method": "GET",
+      "status": 200,
+      "body": {
+        "average": null,
+        "count": 0,
+        "next_offset": null,
+        "reviews": []
+      }
+    },
+    {
+      "role": "OTHER",
+      "path": "/api/v1/engagement/products/noma/reviews",
+      "query": "",
+      "method": "GET",
+      "status": 200,
+      "body": {
+        "average": null,
+        "count": 0,
+        "next_offset": null,
+        "reviews": []
+      }
+    },
+    {
+      "role": "OTHER",
+      "path": "/api/v1/engagement/products/noma/reviews",
+      "query": "",
+      "method": "GET",
+      "status": 200,
+      "body": {
+        "average": null,
+        "count": 0,
+        "next_offset": null,
+        "reviews": []
+      }
+    },
+    {
+      "role": "OTHER",
+      "path": "/api/v1/engagement/products/noma/reviews",
+      "query": "",
+      "method": "GET",
+      "status": 200,
+      "body": {
+        "average": null,
+        "count": 0,
+        "next_offset": null,
+        "reviews": []
+      }
+    },
+    {
+      "role": "OTHER",
+      "path": "/api/v1/engagement/products/noma/reviews",
+      "query": "",
+      "method": "POST",
+      "status": 201,
+      "body": {
+        "id": "<redacted>",
+        "state": "pending"
+      }
+    },
+    {
+      "role": "STAFF",
+      "path": "/api/v1/admin/engagement/reviews",
+      "query": "state=pending&limit=100&offset=0",
+      "method": "GET",
+      "status": 200,
+      "body": [
+        {
+          "body": "QA sandbox: bầu trời nhiều mây và ghi chú về mùa xuân.",
+          "id": "<redacted>",
+          "order_id": "<redacted>",
+          "owner_id": "<redacted>",
+          "product_id": "<redacted>",
+          "published_at": null,
+          "rating": 3,
+          "state": "pending",
+          "submitted_at": "2026-12-28T04:59:24.947022+00:00",
+          "title": "QA R22 Reject Timestamp",
+          "verified_purchase": true
+        }
+      ]
+    },
+    {
+      "role": "STAFF",
+      "path": "/api/v1/admin/engagement/reviews",
+      "query": "state=pending&limit=100&offset=0",
+      "method": "GET",
+      "status": 200,
+      "body": [
+        {
+          "body": "QA sandbox: bầu trời nhiều mây và ghi chú về mùa xuân.",
+          "id": "<redacted>",
+          "order_id": "<redacted>",
+          "owner_id": "<redacted>",
+          "product_id": "<redacted>",
+          "published_at": null,
+          "rating": 3,
+          "state": "pending",
+          "submitted_at": "2026-12-28T04:59:24.947022+00:00",
+          "title": "QA R22 Reject Timestamp",
+          "verified_purchase": true
+        }
+      ]
+    },
+    {
+      "role": "STAFF",
+      "path": "/api/v1/admin/engagement/reviews",
+      "query": "state=pending&limit=100&offset=0",
+      "method": "GET",
+      "status": 200,
+      "body": [
+        {
+          "body": "QA sandbox: bầu trời nhiều mây và ghi chú về mùa xuân.",
+          "id": "<redacted>",
+          "order_id": "<redacted>",
+          "owner_id": "<redacted>",
+          "product_id": "<redacted>",
+          "published_at": null,
+          "rating": 3,
+          "state": "pending",
+          "submitted_at": "2026-12-28T04:59:24.947022+00:00",
+          "title": "QA R22 Reject Timestamp",
+          "verified_purchase": true
+        }
+      ]
+    },
+    {
+      "role": "STAFF",
+      "path": "/api/v1/admin/engagement/reviews/<synthetic-id>/moderate",
+      "query": "",
+      "method": "POST",
+      "status": 200,
+      "body": {
+        "id": "<redacted>",
+        "product_id": "<redacted>",
+        "rating": 3,
+        "title": "QA R22 Reject Timestamp",
+        "body": "QA sandbox: bầu trời nhiều mây và ghi chú về mùa xuân.",
+        "state": "rejected",
+        "submitted_at": "2026-12-28T04:59:24.947022Z",
+        "published_at": null
+      }
+    },
+    {
+      "role": "STAFF",
+      "path": "/api/v1/admin/engagement/reviews",
+      "query": "state=rejected&limit=100&offset=0",
+      "method": "GET",
+      "status": 200,
+      "body": [
+        {
+          "body": "QA sandbox: bầu trời nhiều mây và ghi chú về mùa xuân.",
+          "id": "<redacted>",
+          "order_id": "<redacted>",
+          "owner_id": "<redacted>",
+          "product_id": "<redacted>",
+          "published_at": null,
+          "rating": 3,
+          "state": "rejected",
+          "submitted_at": "2026-12-28T04:59:24.947022+00:00",
+          "title": "QA R22 Reject Timestamp",
+          "verified_purchase": true
+        }
+      ]
+    },
+    {
+      "role": "STAFF",
+      "path": "/api/v1/admin/engagement/reviews/<synthetic-id>/history",
+      "query": "",
+      "method": "GET",
+      "status": 200,
+      "body": [
+        {
+          "acted_at": "2026-12-28T04:59:27.558765+00:00",
+          "action": "reject",
+          "actor_id": "<redacted>",
+          "new_state": "rejected",
+          "prior_state": "pending",
+          "reason": "off_topic"
+        }
+      ]
+    },
+    {
+      "role": "PUBLIC",
+      "path": "/api/v1/engagement/products/noma/reviews",
+      "query": "",
+      "method": "GET",
+      "status": 200,
+      "body": {
+        "average": null,
+        "count": 0,
+        "next_offset": null,
+        "reviews": []
+      }
+    },
+    {
+      "role": "PUBLIC",
+      "path": "/api/v1/engagement/products/noma/reviews",
+      "query": "",
+      "method": "GET",
+      "status": 200,
+      "body": {
+        "average": null,
+        "count": 0,
+        "next_offset": null,
+        "reviews": []
+      }
+    },
+    {
+      "role": "STAFF",
+      "path": "/api/v1/admin/engagement/reviews",
+      "query": "state=rejected&limit=100&offset=0&submitted_after=2026-12-27T17%3A00%3A00.000Z&submitted_before=2026-12-28T17%3A00%3A00.000Z",
+      "method": "GET",
+      "status": 200,
+      "body": [
+        {
+          "body": "QA sandbox: bầu trời nhiều mây và ghi chú về mùa xuân.",
+          "id": "<redacted>",
+          "order_id": "<redacted>",
+          "owner_id": "<redacted>",
+          "product_id": "<redacted>",
+          "published_at": null,
+          "rating": 3,
+          "state": "rejected",
+          "submitted_at": "2026-12-28T04:59:24.947022+00:00",
+          "title": "QA R22 Reject Timestamp",
+          "verified_purchase": true
+        }
+      ]
+    },
+    {
+      "role": "STAFF",
+      "path": "/api/v1/admin/engagement/reviews",
+      "query": "state=rejected&limit=100&offset=0&submitted_after=2026-12-26T17%3A00%3A00.000Z&submitted_before=2026-12-27T17%3A00%3A00.000Z",
+      "method": "GET",
+      "status": 200,
+      "body": []
+    }
+  ]
+}
