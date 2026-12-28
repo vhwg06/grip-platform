@@ -1,0 +1,625 @@
+{
+  "candidate": "55a00de9599e76e471f3a9f96f5267ade9c29db0",
+  "frames": [
+    {
+      "id": "864:3790",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Featured article rank 1, guide rank 2 and authored image",
+        "screenshot": "864-3790-r18-live.png",
+        "sha256": "4db2562c9c6f4a7796134193ab4ee6a3fcff3d162f3004efdcd86e14aa3f1516",
+        "source_reference_sha256": "dd720c871d86ec0eb5afad0b4f9947f46d7de5a3b77e65c78f2fc7fd6e223ca2",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 1440,
+          "h": 1140,
+          "sw": 1440,
+          "sh": 1797,
+          "headings": [
+            [
+              "H1",
+              "Ý tưởng & cảm hứng",
+              [
+                48,
+                92,
+                309,
+                38
+              ]
+            ],
+            [
+              "H2",
+              "QA R18 Zinnia Article",
+              [
+                816,
+                204,
+                576,
+                36
+              ]
+            ],
+            [
+              "H2",
+              "Khám phá theo không gian",
+              [
+                48,
+                486,
+                1344,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Giải pháp theo nhu cầu",
+              [
+                48,
+                654,
+                1344,
+                28
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Guide lựa chọn ghế",
+              [
+                64,
+                824,
+                405.328125,
+                22
+              ]
+            ],
+            [
+              "H2",
+              "Hướng dẫn mua sắm",
+              [
+                48,
+                1075,
+                1344,
+                28
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Guide lựa chọn ghế",
+              [
+                73,
+                1204,
+                231,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Ý tưởng và cẩm nang",
+              [
+                48,
+                1343,
+                1344,
+                28
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Zinnia Article",
+              [
+                64,
+                1581,
+                397.328125,
+                22
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Guide lựa chọn ghế",
+              [
+                521.328125,
+                1581,
+                397.328125,
+                22
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "Ghế băng cho bài viết thử nghiệm",
+              true,
+              [
+                48,
+                166,
+                720,
+                280
+              ]
+            ],
+            [
+              "Ảnh minh họa cẩm nang",
+              true,
+              [
+                64,
+                710,
+                405.328125,
+                78
+              ]
+            ],
+            [
+              "Ghế băng cho bài viết thử nghiệm",
+              true,
+              [
+                64,
+                1467,
+                397.328125,
+                78
+              ]
+            ],
+            [
+              "Ảnh minh họa cẩm nang",
+              true,
+              [
+                521.328125,
+                1467,
+                397.328125,
+                78
+              ]
+            ]
+          ],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/catalog"
+            ],
+            [
+              "Khám phá",
+              "#/catalog"
+            ],
+            [
+              "Bộ sưu tập",
+              "#/collections"
+            ],
+            [
+              "Về GRIP",
+              "#/content"
+            ],
+            [
+              "Tìm kiếm",
+              "#/search"
+            ],
+            [
+              "Đọc câu chuyện →",
+              "#/content/qa-r18-zinnia"
+            ],
+            [
+              "QA R18 Guide lựa chọn ghế",
+              "#/content/qa-r18-guide"
+            ],
+            [
+              "Xem hướng dẫn",
+              "#/content/qa-r18-guide"
+            ],
+            [
+              "QA R18 Zinnia Article",
+              "#/content/qa-r18-zinnia"
+            ],
+            [
+              "QA R18 Guide lựa chọn ghế",
+              "#/content/qa-r18-guide"
+            ]
+          ],
+          "title": "Ý tưởng & cảm hứng · GRIP",
+          "description": "Khám phá ý tưởng và cẩm nang nội thất GRIP.",
+          "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng & cảm hứng\n\nNội dung nổi bật · Bài viết\n\nQA R18 Zinnia Article\n\nQA bài viết chọn ghế\n\nĐọc câu chuyện →\nKhám phá theo không gian\nPhòng khách\nPhòng ngủ\nPhòng bếp\nLàm việc tại nhà\nGiải pháp theo nhu cầu\n\nKhông gian nhỏ\n\nQA R18 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nXem nội dung về Không gian nhỏ →\nSắp xếp & lưu trữ\nLàm việc tại nhà\nGóc làm việc\nHướng dẫn mua sắm\n\nChọn theo nhu cầu, rồi xem hướng dẫn phù hợp.\n\nHướng dẫn mua sắm\n\nQA R18 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nXem hướng dẫn\nÝ tưởng và cẩm nang\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\nBài viết\n\nQA R18 Zinnia Article\n\nQA bài viết chọn ghế\n\nCẩm nang\n\nQA R18 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nHiển thị 2 trong 2 nội dung"
+        }
+      }
+    },
+    {
+      "id": "864:3830",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Same published article + guide, native mobile",
+        "screenshot": "864-3830-r18-live.png",
+        "sha256": "d59f60be5d41590819a0590fb4009a6000ab785220e60b92a7c38a662005d149",
+        "source_reference_sha256": "9c1f698e9436c5061c858084b21adb7d26f21eac06cafd6ac53e351e8a6d1630",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 390,
+          "h": 1540,
+          "sw": 390,
+          "sh": 2191,
+          "headings": [
+            [
+              "H1",
+              "Ý tưởng & cảm hứng",
+              [
+                24,
+                80,
+                230,
+                32
+              ]
+            ],
+            [
+              "H2",
+              "QA R18 Zinnia Article",
+              [
+                24,
+                378,
+                342,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Khám phá theo không gian",
+              [
+                24,
+                514,
+                342,
+                25
+              ]
+            ],
+            [
+              "H2",
+              "Giải pháp theo nhu cầu",
+              [
+                24,
+                723,
+                342,
+                25
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Guide lựa chọn ghế",
+              [
+                40,
+                890,
+                310,
+                22
+              ]
+            ],
+            [
+              "H2",
+              "Hướng dẫn mua sắm",
+              [
+                24,
+                1269,
+                342,
+                25
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Guide lựa chọn ghế",
+              [
+                41,
+                1385,
+                308,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Ý tưởng và cẩm nang",
+              [
+                24,
+                1542,
+                342,
+                25
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Zinnia Article",
+              [
+                40,
+                1825,
+                310,
+                22
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Guide lựa chọn ghế",
+              [
+                40,
+                2036,
+                310,
+                22
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "Ghế băng cho bài viết thử nghiệm",
+              true,
+              [
+                24,
+                144,
+                342,
+                180
+              ]
+            ],
+            [
+              "Ảnh minh họa cẩm nang",
+              true,
+              [
+                40,
+                776,
+                310,
+                78
+              ]
+            ],
+            [
+              "Ghế băng cho bài viết thử nghiệm",
+              true,
+              [
+                40,
+                1711,
+                310,
+                78
+              ]
+            ],
+            [
+              "Ảnh minh họa cẩm nang",
+              true,
+              [
+                40,
+                1922,
+                310,
+                78
+              ]
+            ]
+          ],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/catalog"
+            ],
+            [
+              "Đọc câu chuyện →",
+              "#/content/qa-r18-zinnia"
+            ],
+            [
+              "QA R18 Guide lựa chọn ghế",
+              "#/content/qa-r18-guide"
+            ],
+            [
+              "Xem hướng dẫn",
+              "#/content/qa-r18-guide"
+            ],
+            [
+              "QA R18 Zinnia Article",
+              "#/content/qa-r18-zinnia"
+            ],
+            [
+              "QA R18 Guide lựa chọn ghế",
+              "#/content/qa-r18-guide"
+            ]
+          ],
+          "title": "Ý tưởng & cảm hứng · GRIP",
+          "description": "Khám phá ý tưởng và cẩm nang nội thất GRIP.",
+          "text": "Đến nội dung chính\nGRIP\nÝ tưởng & cảm hứng\n\nNội dung nổi bật · Bài viết\n\nQA R18 Zinnia Article\n\nQA bài viết chọn ghế\n\nĐọc câu chuyện →\nKhám phá theo không gian\nPhòng khách\nPhòng ngủ\nPhòng bếp\nLàm việc tại nhà\nGiải pháp theo nhu cầu\n\nKhông gian nhỏ\n\nQA R18 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nXem nội dung về Không gian nhỏ →\nSắp xếp & lưu trữ\nLàm việc tại nhà\nGóc làm việc\nHướng dẫn mua sắm\n\nChọn theo nhu cầu, rồi xem hướng dẫn phù hợp.\n\nHướng dẫn mua sắm\n\nQA R18 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nXem hướng dẫn\nÝ tưởng và cẩm nang\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\nBài viết\n\nQA R18 Zinnia Article\n\nQA bài viết chọn ghế\n\nCẩm nang\n\nQA R18 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nHiển thị 2 trong 2 nội dung"
+        }
+      }
+    },
+    {
+      "id": "864:3868",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Clicked actual Kitchen taxonomy and verified two published matching cards",
+        "screenshot": "864-3868-r18-live.png",
+        "sha256": "cb89f09672fc9fa3963c3a3d71fc7a76926a57c300e62effda82069af1ccb481",
+        "source_reference_sha256": "93ccd3bd280014319b8a7f08f2cf9ca2ce066c7da93d28745340e9c559fe1431",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 1440,
+          "h": 752,
+          "sw": 1440,
+          "sh": 800,
+          "headings": [
+            [
+              "H1",
+              "Phòng bếp",
+              [
+                48,
+                142,
+                164,
+                38
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Zinnia Article",
+              [
+                64,
+                498,
+                397.328125,
+                22
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Guide lựa chọn ghế",
+              [
+                521.328125,
+                498,
+                397.328125,
+                22
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "Ghế băng cho bài viết thử nghiệm",
+              true,
+              [
+                64,
+                384,
+                397.328125,
+                78
+              ]
+            ],
+            [
+              "Ảnh minh họa cẩm nang",
+              true,
+              [
+                521.328125,
+                384,
+                397.328125,
+                78
+              ]
+            ]
+          ],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/catalog"
+            ],
+            [
+              "Khám phá",
+              "#/catalog"
+            ],
+            [
+              "Bộ sưu tập",
+              "#/collections"
+            ],
+            [
+              "Về GRIP",
+              "#/content"
+            ],
+            [
+              "Tìm kiếm",
+              "#/search"
+            ],
+            [
+              "Ý tưởng",
+              "#/content"
+            ],
+            [
+              "Xóa bộ lọc",
+              "#/content"
+            ],
+            [
+              "QA R18 Zinnia Article",
+              "#/content/qa-r18-zinnia"
+            ],
+            [
+              "QA R18 Guide lựa chọn ghế",
+              "#/content/qa-r18-guide"
+            ]
+          ],
+          "title": "Phòng bếp · GRIP",
+          "description": "Khám phá ý tưởng và cẩm nang nội thất GRIP.",
+          "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Phòng bếp\nPhòng bếp\n\n2 nội dung\n\nKhám phá các ý tưởng và hướng dẫn theo Phòng bếp\n\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nXóa bộ lọc\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\n\nBài viết\n\nQA R18 Zinnia Article\n\nQA bài viết chọn ghế\n\nCẩm nang\n\nQA R18 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nHiển thị 2 trong 2 nội dung"
+        }
+      }
+    },
+    {
+      "id": "864:3887",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Same active taxonomy native mobile",
+        "screenshot": "864-3887-r18-live.png",
+        "sha256": "7c404ad720f3d8799a636fd0283f6e7a698f17d432adc1ca3f612c3c965618eb",
+        "source_reference_sha256": "396ad09b091f8da3635e8130ea5d95d12d0e58aee0f33cbba403311c73b26e66",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 390,
+          "h": 984,
+          "sw": 390,
+          "sh": 1036,
+          "headings": [
+            [
+              "H1",
+              "Phòng bếp",
+              [
+                24,
+                130,
+                123,
+                32
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Zinnia Article",
+              [
+                40,
+                670,
+                310,
+                22
+              ]
+            ],
+            [
+              "H3",
+              "QA R18 Guide lựa chọn ghế",
+              [
+                40,
+                881,
+                310,
+                22
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "Ghế băng cho bài viết thử nghiệm",
+              true,
+              [
+                40,
+                556,
+                310,
+                78
+              ]
+            ],
+            [
+              "Ảnh minh họa cẩm nang",
+              true,
+              [
+                40,
+                767,
+                310,
+                78
+              ]
+            ]
+          ],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/catalog"
+            ],
+            [
+              "Ý tưởng",
+              "#/content"
+            ],
+            [
+              "Xóa bộ lọc",
+              "#/content"
+            ],
+            [
+              "QA R18 Zinnia Article",
+              "#/content/qa-r18-zinnia"
+            ],
+            [
+              "QA R18 Guide lựa chọn ghế",
+              "#/content/qa-r18-guide"
+            ]
+          ],
+          "title": "Phòng bếp · GRIP",
+          "description": "Khám phá ý tưởng và cẩm nang nội thất GRIP.",
+          "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nPhòng bếp\n\n2 nội dung\n\nKhám phá các ý tưởng và hướng dẫn theo Phòng bếp\n\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nXóa bộ lọc\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\n\nBài viết\n\nQA R18 Zinnia Article\n\nQA bài viết chọn ghế\n\nCẩm nang\n\nQA R18 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nHiển thị 2 trong 2 nội dung"
+        }
+      }
+    }
+  ]
+}
