@@ -1,0 +1,713 @@
+[
+  {
+    "id": "1002:9606",
+    "name": "Save for later / Success",
+    "width": "672",
+    "height": "120",
+    "gitBlobSha": "6cf91c9f164d954dab6ee4cbb3756f5db0735978",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9609",
+    "name": "Save for later / Failure",
+    "width": "672",
+    "height": "144",
+    "gitBlobSha": "c4cec6ee52feb6302f767c67156e7c22ba8ee15a",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9618",
+    "name": "Save for later / Success",
+    "width": "342",
+    "height": "120",
+    "gitBlobSha": "323c36d3037ae191bb4ada53d6236c87ff1cce26",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9621",
+    "name": "Save for later / Failure",
+    "width": "342",
+    "height": "160",
+    "gitBlobSha": "acbb0d13ff63175d845c084a56ab647aa27984f2",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1001:9462",
+    "name": "Saved Lists / Named list detail / Current catalog state / Desktop 1440",
+    "width": "1440",
+    "height": "1180",
+    "gitBlobSha": "f5ac0eb60695c21ce73f1ed4170ea1fe22f6cb14",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1001:9463",
+    "name": "Saved Lists / Named list detail / Current catalog state / Mobile 390",
+    "width": "390",
+    "height": "1520",
+    "gitBlobSha": "67ff81ae9fc737037c40b90c281a5a35bcb46341",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1001:9464",
+    "name": "Shared list / Recipient read-only / Desktop 1440",
+    "width": "1440",
+    "height": "1020",
+    "gitBlobSha": "eea4c7d65f1d3d917ea3ee520582c6c40f08b593",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1001:9465",
+    "name": "Shared list / Recipient read-only / Mobile 390",
+    "width": "390",
+    "height": "1220",
+    "gitBlobSha": "63f677311eb843d546b7356a1536f0d8e516ed16",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1001:9466",
+    "name": "Share settings / Private by default / Desktop 720",
+    "width": "720",
+    "height": "520",
+    "gitBlobSha": "46e3b221d9143917f153efea0ec419505eaf49ad",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1001:9467",
+    "name": "Share settings / Enabled read-only / Desktop 720",
+    "width": "720",
+    "height": "520",
+    "gitBlobSha": "18c7fd90aceab4b01723564f40d748e463602924",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1001:9468",
+    "name": "Share settings / Private by default / Mobile 390",
+    "width": "390",
+    "height": "620",
+    "gitBlobSha": "329dfc9bf2f0d4de2b14f47a22a03adc36ab119a",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1001:9469",
+    "name": "Share settings / Enabled read-only / Mobile 390",
+    "width": "390",
+    "height": "620",
+    "gitBlobSha": "ccd27846b5692b51d4ef63f12207f3ad8243053d",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1001:9470",
+    "name": "Saved list / Unavailable item and current price / Desktop 720",
+    "width": "720",
+    "height": "560",
+    "gitBlobSha": "1c1081e9c01a40c95880e30e2d2fef8c83d57348",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1001:9471",
+    "name": "Saved list / Unavailable item and current price / Mobile 390",
+    "width": "390",
+    "height": "700",
+    "gitBlobSha": "1069801a2def5ca545a025f614bf028be55abe20",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1004:10478",
+    "name": "Saved Lists / Empty default list / Desktop",
+    "width": "720",
+    "height": "520",
+    "gitBlobSha": "b70ea387492b4ee6a2f8d6286bb30d1b71b6fb66",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1004:10486",
+    "name": "Saved Lists / Empty default list / Mobile",
+    "width": "390",
+    "height": "620",
+    "gitBlobSha": "bf859a8f7110f6c970fc0a37a6d7fe035e257a91",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1004:10499",
+    "name": "Rename list",
+    "width": "640",
+    "height": "200",
+    "gitBlobSha": "6aecff086d5d5fc7f33ea2b47547fe33ade084fc",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1004:10506",
+    "name": "Delete confirmation",
+    "width": "640",
+    "height": "240",
+    "gitBlobSha": "73ce71e0512dd7358ef2c11b71090800f94776b8",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1004:10519",
+    "name": "Rename list",
+    "width": "350",
+    "height": "184",
+    "gitBlobSha": "101ae4190e15a207a2d646e6ba3708894d7d58b6",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1004:10526",
+    "name": "Delete confirmation",
+    "width": "350",
+    "height": "218",
+    "gitBlobSha": "eb0bc46597af0c0ac1598e6090940ed5390a9204",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1004:10560",
+    "name": "Saved Lists / Create named list / Desktop 720",
+    "width": "720",
+    "height": "520",
+    "gitBlobSha": "2b8fdd7041401e859137023d292f22174604a6b5",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1004:10572",
+    "name": "Saved Lists / Create named list / Mobile 390",
+    "width": "390",
+    "height": "620",
+    "gitBlobSha": "fa5a3c29e9d54fce496ae563ddec43e429350af6",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1012:11169",
+    "name": "Shared list / Revoked link / Desktop 720",
+    "width": "720",
+    "height": "360",
+    "gitBlobSha": "53a686b0605cb95a089c44bca4d1b8f39aba0c37",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1012:11170",
+    "name": "Shared list / Revoked link / Mobile 390",
+    "width": "390",
+    "height": "420",
+    "gitBlobSha": "3f3cff7f7a47c426452bfa5ddbdbc012816d2d9c",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1013:11188",
+    "name": "Saved Lists / Empty named list / Desktop 720",
+    "width": "720",
+    "height": "520",
+    "gitBlobSha": "e9207b5a60b4fbec2a4b0f6a93c50f873c7af587",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1013:11196",
+    "name": "Saved Lists / Empty named list / Mobile 390",
+    "width": "390",
+    "height": "620",
+    "gitBlobSha": "0ee5a706711943e30f1edb3a0337b589718a90d1",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1015:11321",
+    "name": "Shared list / Unavailable / Desktop 720",
+    "width": "720",
+    "height": "360",
+    "gitBlobSha": "4b7447d77fbd77e24689a48effb36b3aeb90abf3",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1015:11322",
+    "name": "Shared list / Unavailable / Mobile 390",
+    "width": "390",
+    "height": "420",
+    "gitBlobSha": "ea3bda3de4e7a5834a35eef39dd681b1640416cc",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9844",
+    "name": "Catalog Product Detail / No published reviews / Desktop 720",
+    "width": "720",
+    "height": "480",
+    "gitBlobSha": "e2db5441911f850e68bb227d5498a14a074156f7",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9845",
+    "name": "Catalog Product Detail / No published reviews / Mobile 390",
+    "width": "390",
+    "height": "600",
+    "gitBlobSha": "d4c4146fe8d64056430e3531b79d3cebd9e1ab8b",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9846",
+    "name": "Engagement / Write review / Default / Desktop 720",
+    "width": "720",
+    "height": "780",
+    "gitBlobSha": "c0991884578c09cffe7884879430560016ef9df1",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9847",
+    "name": "Engagement / Write review / Default / Mobile 390",
+    "width": "390",
+    "height": "920",
+    "gitBlobSha": "97d23cb54564307db9c2cf8f1da9ee07afaab145",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9848",
+    "name": "Engagement / Write review / Validation error / Desktop 720",
+    "width": "720",
+    "height": "900",
+    "gitBlobSha": "c4bf7766e6ce478011991bc378e2247188c27510",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9849",
+    "name": "Engagement / Write review / Validation error / Mobile 390",
+    "width": "390",
+    "height": "1040",
+    "gitBlobSha": "2a0a20a707175f76d8d852ad648d573ab90b9f97",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9850",
+    "name": "Engagement / Write review / Submitting / Desktop 720",
+    "width": "720",
+    "height": "700",
+    "gitBlobSha": "02e64ecd2d25dcd3a33eb3d042c04022f7f5cfa0",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9851",
+    "name": "Engagement / Write review / Submitting / Mobile 390",
+    "width": "390",
+    "height": "820",
+    "gitBlobSha": "9a6c39ca266c1da98d3aa9afece5af1b23fd6adb",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9852",
+    "name": "Engagement / Write review / Pending confirmation / Desktop 720",
+    "width": "720",
+    "height": "540",
+    "gitBlobSha": "943c926d6f0e70084c889b4ec80c3df6b2d6e37a",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9853",
+    "name": "Engagement / Write review / Pending confirmation / Mobile 390",
+    "width": "390",
+    "height": "600",
+    "gitBlobSha": "9ab5e9ac490e72d56bbe64f1b4b8438ff5e59e5d",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9854",
+    "name": "Engagement / Write review / Eligibility unavailable / Desktop 720",
+    "width": "720",
+    "height": "540",
+    "gitBlobSha": "fcc7ece02c3ae708c8d36a83f545712358f4956e",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9855",
+    "name": "Engagement / Write review / Eligibility unavailable / Mobile 390",
+    "width": "390",
+    "height": "620",
+    "gitBlobSha": "efa1cf054567659f120c0910791d0ce844a8ac11",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9856",
+    "name": "Catalog Product Detail / Full reviews / Desktop 1440",
+    "width": "1440",
+    "height": "1200",
+    "gitBlobSha": "51978df6da1e836029471da13242fb38826a90c4",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1002:9857",
+    "name": "Catalog Product Detail / Full reviews / Mobile 390",
+    "width": "390",
+    "height": "1400",
+    "gitBlobSha": "fc682887a1f40b418376b7ab3853cf0276e783ea",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1011:11129",
+    "name": "Engagement / Write review / Submission failed / Desktop 720",
+    "width": "720",
+    "height": "780",
+    "gitBlobSha": "0c6b31a039932bcc20c54e200380396949a81c42",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1011:11149",
+    "name": "Engagement / Write review / Submission failed / Mobile 390",
+    "width": "390",
+    "height": "920",
+    "gitBlobSha": "3f1e9cf191ab159eb89f1db81f1f8a9ffe147d6d",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10114",
+    "name": "Engagement Admin / Reviews / Pending queue / Desktop 1440",
+    "width": "1440",
+    "height": "900",
+    "gitBlobSha": "9e49a5013fe27e3559346c1f2bfc07875c773b6d",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10115",
+    "name": "Engagement Admin / Reviews / Pending queue / Mobile 390",
+    "width": "390",
+    "height": "1200",
+    "gitBlobSha": "fae19b868c1f641072055157a53c2ff3bc4fc0d2",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10116",
+    "name": "Engagement Admin / Reviews / Pending empty / Desktop 720",
+    "width": "720",
+    "height": "520",
+    "gitBlobSha": "0cd91c35234e91aa80183ec633755aa0e669ba34",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10117",
+    "name": "Engagement Admin / Reviews / Pending empty / Mobile 390",
+    "width": "390",
+    "height": "620",
+    "gitBlobSha": "ff6787d86a1716044d9c88640046e663c0129949",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10118",
+    "name": "Engagement Admin / Review detail / Pending / Desktop 720",
+    "width": "720",
+    "height": "1080",
+    "gitBlobSha": "27e825058320c92ae4fe7a0a3865d3a5b02c1ae9",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10119",
+    "name": "Engagement Admin / Review detail / Pending / Mobile 390",
+    "width": "390",
+    "height": "1320",
+    "gitBlobSha": "07e3b8604f20c2ee0b61ca9cc068fd5f0c176279",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10120",
+    "name": "Engagement Admin / Reject reason / Desktop 720",
+    "width": "720",
+    "height": "900",
+    "gitBlobSha": "32fdac893705eb1ae5cab0efa56c377f9821b6bd",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10121",
+    "name": "Engagement Admin / Reject reason / Mobile 390",
+    "width": "390",
+    "height": "940",
+    "gitBlobSha": "d156e1eb411d8d7ff875ad14c43717d70081d120",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10122",
+    "name": "Engagement Admin / Review detail / Published / Desktop 720",
+    "width": "720",
+    "height": "900",
+    "gitBlobSha": "18f5e2ccebe595a016fd01fdd41efa949c726005",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10123",
+    "name": "Engagement Admin / Review detail / Published / Mobile 390",
+    "width": "390",
+    "height": "1100",
+    "gitBlobSha": "1ee7f3fedbba9177cc7d3b9e78666c0990b93844",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10124",
+    "name": "Engagement Admin / Hide confirmation / Desktop 720",
+    "width": "720",
+    "height": "950",
+    "gitBlobSha": "50f31e4eb19c5f8bbec353c3c60089e561b4ab0f",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10125",
+    "name": "Engagement Admin / Hide confirmation / Mobile 390",
+    "width": "390",
+    "height": "980",
+    "gitBlobSha": "bafd26bf8ff11c6188a7db0c106276dbce5a4385",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10126",
+    "name": "Engagement Admin / Reviews / Published filter / Desktop 720",
+    "width": "720",
+    "height": "520",
+    "gitBlobSha": "5ec4a994cd4282f396eeaaab9453f3910f156a3f",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10127",
+    "name": "Engagement Admin / Reviews / Rejected filter / Desktop 720",
+    "width": "720",
+    "height": "520",
+    "gitBlobSha": "ceee7fa29bf2dd6fa9d4638c434fa3ee2a40db4c",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10128",
+    "name": "Engagement Admin / Reviews / Hidden filter / Desktop 720",
+    "width": "720",
+    "height": "520",
+    "gitBlobSha": "1b8fe5b0ef1e9d5eb88c3ad2f24d2a481ca69e2d",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1003:10129",
+    "name": "Engagement Admin / Reviews / Lifecycle audit / Desktop 720",
+    "width": "720",
+    "height": "620",
+    "gitBlobSha": "a5a0397e09cc4c32fe609a58234b24790e7e4799",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1008:10932",
+    "name": "Engagement Admin / Reviews / Published filter / Mobile 390",
+    "width": "390",
+    "height": "620",
+    "gitBlobSha": "fc314d497fd83d962b9b88b1fffea4c47006c06c",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1008:10949",
+    "name": "Engagement Admin / Reviews / Rejected filter / Mobile 390",
+    "width": "390",
+    "height": "620",
+    "gitBlobSha": "d9c9f2a02bd77b00cc392e0dd42a13405cb9c646",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1008:10967",
+    "name": "Engagement Admin / Reviews / Hidden filter / Mobile 390",
+    "width": "390",
+    "height": "620",
+    "gitBlobSha": "54104fba962fd68d948dfd11ea82f2877b5ab841",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1016:11331",
+    "name": "Engagement Admin / Moderation action failed / Desktop 720",
+    "width": "720",
+    "height": "620",
+    "gitBlobSha": "ce0f15716249ab1ba2be85b884de9be02e3d16c5",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1016:11332",
+    "name": "Engagement Admin / Moderation action failed / Mobile 390",
+    "width": "390",
+    "height": "740",
+    "gitBlobSha": "efd5170d664a2de60cbd6592bb846cbdda5fe6cb",
+    "priorSameBlob": false,
+    "qa_disposition": "source manifest identity only; direct source raster unavailable due fresh transfer restriction; not visually adjudicated"
+  },
+  {
+    "id": "1005:10589",
+    "name": "Save / Signed out / Desktop",
+    "width": "320",
+    "height": "220",
+    "gitBlobSha": "74d8c10d9b98af2671488cf88715b117f2b95c73",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1005:10596",
+    "name": "Save / Return after auth / Desktop",
+    "width": "320",
+    "height": "220",
+    "gitBlobSha": "5c4a6b74f4e967e06f13b1a24c63de3cfc2967a2",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1015:11293",
+    "name": "Save / Failure / Desktop",
+    "width": "320",
+    "height": "220",
+    "gitBlobSha": "9c8d99ca4b2fd1d3bfa73fef3605814c085f4d12",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1005:10603",
+    "name": "Save / Signed out / Mobile",
+    "width": "342",
+    "height": "144",
+    "gitBlobSha": "1564bd445a8115e7977e359db870fc4e4a012f3b",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1005:10609",
+    "name": "Save / Return after auth / Mobile",
+    "width": "342",
+    "height": "144",
+    "gitBlobSha": "9d5069304cf724b849d1324948f7b9b8afa358b7",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1015:11294",
+    "name": "Save / Failure / Mobile",
+    "width": "342",
+    "height": "180",
+    "gitBlobSha": "363a21a7e20753ac7e4b62c32744a50ac082e315",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1005:10615",
+    "name": "Product Detail Save / Signed out / Desktop",
+    "width": "320",
+    "height": "230",
+    "gitBlobSha": "5c581bf9a4251d4f05b4eb2946a331099f36f1a4",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1005:10622",
+    "name": "Product Detail Save / Return after auth / Desktop",
+    "width": "320",
+    "height": "230",
+    "gitBlobSha": "6088c35a1d42f24d26e0b81f1580251c06c62ab2",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1015:11295",
+    "name": "Product Detail Save / Failure / Desktop",
+    "width": "320",
+    "height": "230",
+    "gitBlobSha": "72e85535547ceb3da5d4a82cb98c0608890036c3",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1005:10629",
+    "name": "Product Detail Save / Signed out / Mobile",
+    "width": "350",
+    "height": "144",
+    "gitBlobSha": "076224e5b8da3c598a5f28ca5a21471d30975bd1",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1005:10635",
+    "name": "Product Detail Save / Return after auth / Mobile",
+    "width": "350",
+    "height": "144",
+    "gitBlobSha": "0e5fa6f9d417e48848831bf42b4b2a259519b929",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1015:11296",
+    "name": "Product Detail Save / Failure / Mobile",
+    "width": "350",
+    "height": "180",
+    "gitBlobSha": "b9c1e56f2928882151d385f3b6a0702d0a303d1b",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1001:9456",
+    "name": "Saved Lists / Hub / Default / Desktop 1440",
+    "width": "1440",
+    "height": "980",
+    "gitBlobSha": "592c8c43decb7b9079cd236aeed1110b64470547",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  },
+  {
+    "id": "1001:9457",
+    "name": "Saved Lists / Hub / Default / Mobile 390",
+    "width": "390",
+    "height": "1120",
+    "gitBlobSha": "f178c814a0f8bc537994fc8ca410e709a6015636",
+    "priorSameBlob": true,
+    "qa_disposition": "R18 actual direct comparison"
+  }
+]
