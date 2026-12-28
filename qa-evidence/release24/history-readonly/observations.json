@@ -1,0 +1,651 @@
+[
+  {
+    "stage": "account_recent",
+    "width": 390,
+    "route": "/account",
+    "empty": true,
+    "text": "Đơn hàng gần đây; Bạn chưa có đơn hàng.; Xem đơn hàng của tôi",
+    "controls": [
+      [
+        "A",
+        "Đơn hàng",
+        null,
+        "#/orders",
+        ""
+      ],
+      [
+        "A",
+        "Xem đơn hàng của tôi",
+        null,
+        "#/orders",
+        ""
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "2"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  },
+  {
+    "stage": "history",
+    "width": 390,
+    "route": "/orders",
+    "empty": true,
+    "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nBạn chưa có đơn hàng\n\nĐơn hàng mới sẽ xuất hiện tại đây.\n\nKhám phá sản phẩm\nYêu cầu sau mua",
+    "controls": [
+      [
+        "A",
+        "Tra cứu đơn hàng",
+        null,
+        "#/orders/track",
+        ""
+      ],
+      [
+        "A",
+        "Khám phá sản phẩm",
+        null,
+        "#/catalog",
+        ""
+      ],
+      [
+        "A",
+        "Yêu cầu sau mua",
+        null,
+        "#/aftersales",
+        ""
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "2"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  },
+  {
+    "stage": "history_reload",
+    "width": 390,
+    "route": "/orders",
+    "empty": true,
+    "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nBạn chưa có đơn hàng\n\nĐơn hàng mới sẽ xuất hiện tại đây.\n\nKhám phá sản phẩm\nYêu cầu sau mua",
+    "controls": [
+      [
+        "A",
+        "Tra cứu đơn hàng",
+        null,
+        "#/orders/track",
+        ""
+      ],
+      [
+        "A",
+        "Khám phá sản phẩm",
+        null,
+        "#/catalog",
+        ""
+      ],
+      [
+        "A",
+        "Yêu cầu sau mua",
+        null,
+        "#/aftersales",
+        ""
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "2"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  },
+  {
+    "stage": "tracking",
+    "width": 390,
+    "route": "/orders/track",
+    "empty": false,
+    "text": "← Đơn hàng của tôi\nTra cứu đơn hàng\n\nNhập mã đơn và số điện thoại đã dùng khi đặt. Kết quả chỉ cho phép xem.\n\nMã đơn hàng\nSố điện thoại đặt hàng\nTra cứu",
+    "controls": [
+      [
+        "A",
+        "← Đơn hàng của tôi",
+        null,
+        "#/orders",
+        ""
+      ],
+      [
+        "INPUT",
+        "",
+        null,
+        null,
+        "text"
+      ],
+      [
+        "INPUT",
+        "",
+        null,
+        null,
+        "tel"
+      ],
+      [
+        "BUTTON",
+        "Tra cứu",
+        null,
+        null,
+        "submit"
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "2"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  },
+  {
+    "stage": "history_back_link",
+    "width": 390,
+    "route": "/orders",
+    "empty": true,
+    "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nBạn chưa có đơn hàng\n\nĐơn hàng mới sẽ xuất hiện tại đây.\n\nKhám phá sản phẩm\nYêu cầu sau mua",
+    "controls": [
+      [
+        "A",
+        "Tra cứu đơn hàng",
+        null,
+        "#/orders/track",
+        ""
+      ],
+      [
+        "A",
+        "Khám phá sản phẩm",
+        null,
+        "#/catalog",
+        ""
+      ],
+      [
+        "A",
+        "Yêu cầu sau mua",
+        null,
+        "#/aftersales",
+        ""
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "2"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  },
+  {
+    "stage": "account_recent",
+    "width": 1440,
+    "route": "/account",
+    "empty": true,
+    "text": "Đơn hàng gần đây; Bạn chưa có đơn hàng.; Xem đơn hàng của tôi",
+    "controls": [
+      [
+        "A",
+        "Đơn hàng",
+        null,
+        "#/orders",
+        ""
+      ],
+      [
+        "A",
+        "Xem đơn hàng của tôi",
+        null,
+        "#/orders",
+        ""
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "2"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  },
+  {
+    "stage": "history",
+    "width": 1440,
+    "route": "/orders",
+    "empty": true,
+    "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nBạn chưa có đơn hàng\n\nĐơn hàng mới sẽ xuất hiện tại đây.\n\nKhám phá sản phẩm\nYêu cầu sau mua",
+    "controls": [
+      [
+        "A",
+        "Tra cứu đơn hàng",
+        null,
+        "#/orders/track",
+        ""
+      ],
+      [
+        "A",
+        "Khám phá sản phẩm",
+        null,
+        "#/catalog",
+        ""
+      ],
+      [
+        "A",
+        "Yêu cầu sau mua",
+        null,
+        "#/aftersales",
+        ""
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "2"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  },
+  {
+    "stage": "history_reload",
+    "width": 1440,
+    "route": "/orders",
+    "empty": true,
+    "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nBạn chưa có đơn hàng\n\nĐơn hàng mới sẽ xuất hiện tại đây.\n\nKhám phá sản phẩm\nYêu cầu sau mua",
+    "controls": [
+      [
+        "A",
+        "Tra cứu đơn hàng",
+        null,
+        "#/orders/track",
+        ""
+      ],
+      [
+        "A",
+        "Khám phá sản phẩm",
+        null,
+        "#/catalog",
+        ""
+      ],
+      [
+        "A",
+        "Yêu cầu sau mua",
+        null,
+        "#/aftersales",
+        ""
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "2"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  },
+  {
+    "stage": "tracking",
+    "width": 1440,
+    "route": "/orders/track",
+    "empty": false,
+    "text": "← Đơn hàng của tôi\nTra cứu đơn hàng\n\nNhập mã đơn và số điện thoại đã dùng khi đặt. Kết quả chỉ cho phép xem.\n\nMã đơn hàng\nSố điện thoại đặt hàng\nTra cứu",
+    "controls": [
+      [
+        "A",
+        "← Đơn hàng của tôi",
+        null,
+        "#/orders",
+        ""
+      ],
+      [
+        "INPUT",
+        "",
+        null,
+        null,
+        "text"
+      ],
+      [
+        "INPUT",
+        "",
+        null,
+        null,
+        "tel"
+      ],
+      [
+        "BUTTON",
+        "Tra cứu",
+        null,
+        null,
+        "submit"
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "2"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  },
+  {
+    "stage": "history_back_link",
+    "width": 1440,
+    "route": "/orders",
+    "empty": true,
+    "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nBạn chưa có đơn hàng\n\nĐơn hàng mới sẽ xuất hiện tại đây.\n\nKhám phá sản phẩm\nYêu cầu sau mua",
+    "controls": [
+      [
+        "A",
+        "Tra cứu đơn hàng",
+        null,
+        "#/orders/track",
+        ""
+      ],
+      [
+        "A",
+        "Khám phá sản phẩm",
+        null,
+        "#/catalog",
+        ""
+      ],
+      [
+        "A",
+        "Yêu cầu sau mua",
+        null,
+        "#/aftersales",
+        ""
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "2"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      },
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  },
+  {
+    "stage": "guest_history",
+    "width": 390,
+    "route": "/orders",
+    "empty": true,
+    "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nBạn chưa có đơn hàng\n\nĐơn hàng mới sẽ xuất hiện tại đây.\n\nKhám phá sản phẩm\nYêu cầu sau mua",
+    "controls": [
+      [
+        "A",
+        "Tra cứu đơn hàng",
+        null,
+        "#/orders/track",
+        ""
+      ],
+      [
+        "A",
+        "Khám phá sản phẩm",
+        null,
+        "#/catalog",
+        ""
+      ],
+      [
+        "A",
+        "Yêu cầu sau mua",
+        null,
+        "#/aftersales",
+        ""
+      ]
+    ],
+    "order_get_trace": [
+      {
+        "route": "/api/v1/orders/page",
+        "query": {
+          "limit": [
+            "10"
+          ]
+        },
+        "status": 200,
+        "row_count": 0,
+        "meta": {}
+      }
+    ]
+  }
+]
