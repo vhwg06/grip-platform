@@ -1,5 +1,5 @@
 """Native intake subtitle regression using the existing synthetic B2B fixture. No request submission."""
-import os, json, shutil, sys
+import os, json, shutil
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
@@ -10,12 +10,10 @@ assert all(urlsplit(x).hostname in ('127.0.0.1','localhost') for x in (web,api))
 assert db.hostname in ('127.0.0.1','localhost') and db.path.endswith('_test')
 evidence=os.environ.get('GRIP_DEV_EVIDENCE')
 if evidence: Path(evidence).mkdir(parents=True,exist_ok=True)
-measurements={}
 with sync_playwright() as pw:
     broker=pw.request.new_context(base_url=api+'/')
     assert broker.post('auth/login',data={'email':os.environ['GRIP_TEST_EMAIL'],'password':os.environ['GRIP_TEST_PASSWORD']}).ok
     org=broker.post('membership/businesses',data={'name':'Synthetic Workspace'});assert org.status==201
-    biz=org.json()['id']
     browser=pw.chromium.launch(executable_path=os.environ.get('BROWSER_PATH') or os.environ.get('GRIP_CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox'])
     user=browser.new_page(viewport={'width':1440,'height':900});user.set_default_timeout(15000)
     errs=[];mutations=[]
@@ -47,8 +45,15 @@ with sync_playwright() as pw:
             expect(btn(user,'Gửi yêu cầu')).to_be_visible()
             result=user.evaluate("""()=>Object.fromEntries(['.business-heading','.business-heading .muted','.business-form','.business-form .intake-submit','.business-info'].map(s=>{let r=document.querySelector(s).getBoundingClientRect();return [s,[r.x,r.y,r.width,r.height].map(Math.round)]}))""")
             assert user.evaluate('document.documentElement.scrollWidth')<=width
+            assert abs(result['.business-form'][1]-236)<=3,(node,result)
+            if width==390:
+                assert result['.business-heading .muted'][3]==(40 if kind=='order' else 20),(node,result)
+                assert result['.business-form'][1]>=result['.business-heading .muted'][1]+result['.business-heading .muted'][3]+20
             print('PASS',node,width,subtitle,json.dumps(result,ensure_ascii=False),flush=True)
             if evidence:user.screenshot(path=str(Path(evidence)/(node.replace(':','-')+'.png')),full_page=True)
+        # Narrower than the source: preserve natural wrapping without overlap or clipping.
+        user.set_viewport_size({'width':320,'height':900})
+        assert user.evaluate("""()=>{let t=document.querySelector('.business-heading .muted').getBoundingClientRect(),f=document.querySelector('.business-form').getBoundingClientRect();return document.documentElement.scrollWidth<=320&&f.top>=t.bottom+20}""")
         user.get_by_role('link',name='Quay lại lựa chọn').click()
         expect(h(user,'Bắt đầu yêu cầu')).to_be_visible()
     assert not mutations,mutations
