@@ -1,0 +1,123 @@
+[
+  {
+    "id": "mobile-filter-selected-and-escape",
+    "before_query": "/catalog/products?page=1&limit=12&sort=price-asc&category=Gh%E1%BA%BF+b%C4%83ng&material=V%E1%BA%A3i+d%E1%BB%87t",
+    "after_query": "/catalog/products?page=1&limit=12&sort=price-asc&category=Gh%E1%BA%BF+b%C4%83ng&material=V%E1%BA%A3i+d%E1%BB%87t",
+    "ids_before": [
+      "#/products/noma",
+      "#/products/cella",
+      "#/products/moc"
+    ],
+    "ids_after": [
+      "#/products/noma",
+      "#/products/cella",
+      "#/products/moc"
+    ],
+    "dialog_after_filter": {
+      "x": 40,
+      "y": 910,
+      "width": 342,
+      "height": 144
+    },
+    "focused_action": {
+      "tag": "A",
+      "text": "Đổi danh sách"
+    },
+    "escape_dismissed": true,
+    "focus_restored": {
+      "tag": "BUTTON",
+      "text": "Đã lưu"
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "pdp-qty-1440",
+    "before": [
+      [
+        "radio",
+        "on",
+        null,
+        "Gỗ tự nhiên"
+      ],
+      [
+        "radio",
+        "on",
+        null,
+        "Gỗ tối"
+      ],
+      [
+        "number",
+        "2",
+        null,
+        "Số lượng"
+      ]
+    ],
+    "after": [
+      [
+        "radio",
+        "on",
+        null,
+        "Gỗ tự nhiên"
+      ],
+      [
+        "radio",
+        "on",
+        null,
+        "Gỗ tối"
+      ],
+      [
+        "number",
+        "2",
+        null,
+        "Số lượng"
+      ]
+    ],
+    "sku_dark": true,
+    "status": "PASS"
+  },
+  {
+    "id": "pdp-qty-390",
+    "before": [
+      [
+        "radio",
+        "on",
+        null,
+        "Gỗ tự nhiên"
+      ],
+      [
+        "radio",
+        "on",
+        null,
+        "Gỗ tối"
+      ],
+      [
+        "number",
+        "2",
+        null,
+        "Số lượng"
+      ]
+    ],
+    "after": [
+      [
+        "radio",
+        "on",
+        null,
+        "Gỗ tự nhiên"
+      ],
+      [
+        "radio",
+        "on",
+        null,
+        "Gỗ tối"
+      ],
+      [
+        "number",
+        "2",
+        null,
+        "Số lượng"
+      ]
+    ],
+    "sku_dark": true,
+    "status": "PASS"
+  }
+]
