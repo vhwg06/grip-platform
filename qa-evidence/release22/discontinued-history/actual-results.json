@@ -1,0 +1,172 @@
+[
+  {
+    "case": "ready-public-pdp",
+    "api": 200,
+    "ui": {
+      "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / qa-r22-discontinued-history\nqa-r22-discontinued-history\n\nVariant QA\n\n99.000₫\n\nVQA Color\nred\nLựa chọn hiện tại\nred\nMã sản phẩm:\nqa-r22-discontinued-red\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nSố lượng là box: 1 box × VQA Pack (4 piece/box). Khả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nVariant QA\n\nĐặc điểm sản phẩm\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá",
+      "route": "/products/qa-r22-discontinued-history",
+      "links": [],
+      "buttons": [
+        "",
+        "Giao hàngChọn khu vực để xem thời gian giao→",
+        "Nhận tại cửa hàngChọn khu vực để xem điểm nhận→",
+        "−",
+        "+",
+        "Thêm vào giỏ",
+        "Lưu sản phẩm"
+      ]
+    }
+  },
+  {
+    "case": "one-local-cod-order",
+    "receipt": {
+      "text": "Đến nội dung chính\nGRIP\nCheckout\nĐặt hàng thành công\n\nĐơn hàng của bạn đã được tạo.\n\nMã đơn hàng\n<synthetic-order>\nTổng đơn hàng\n278.000 ₫\nQuy cách sản phẩm đã đặt\nqa-r22-discontinued-history· red · 2 box × VQA Pack· 1 box gồm 4 piece\n\nTra cứu bằng mã đơn và số điện thoại.\n\nXem chi tiết đơn hàng",
+      "route": "/checkout/success/<synthetic-order>",
+      "links": [],
+      "buttons": []
+    },
+    "single_confirmation": true
+  },
+  {
+    "case": "historical-before",
+    "api": 200,
+    "snapshot": [
+      {
+        "variant_id": "15e4678d0207404ea3c4de0af74ec2aa",
+        "sku": "qa-r22-discontinued-red",
+        "variant_label": "red",
+        "finish": "red",
+        "size": "",
+        "pack": "VQA Pack",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "VQA Pack",
+          "quantity": 4,
+          "reference_id": "99b2b05a-b7a1-4c02-a604-ee06f4b71899",
+          "selling_unit": "box"
+        },
+        "product_id": "qa-r22-discontinued-history",
+        "name": "qa-r22-discontinued-history",
+        "quantity": 2,
+        "unit_price_vnd": 99000
+      }
+    ],
+    "snapshot_hash": "6ea2a130482148e56cc9eee96e71eebaa837a09b9e7e0c5665ca1717613c6607",
+    "ui": {
+      "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Đơn hàng của tôi\nCHI TIẾT ĐƠN HÀNG\n<synthetic-order>\n\nNgày đặt: 28 thg 12, 2026\n\nTrạng thái đơn hàng\nChờ xác nhận\nNhóm giao nhận\nNhóm 1 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hiện tại: 2026-12-30\n\nqa-r22-discontinued-history · red · SKU: qa-r22-discontinued-red · 2 box × VQA Pack\nLịch sử nhóm\nĐổi lịch giao nhận\nLịch sử đơn hàng\nTải lại thông tin\nTải xác nhận đơn hàng (.json)\nKhông phải hóa đơn thuế hoặc chứng từ thanh toán.\nSản phẩm đã mua\nqa-r22-discontinued-history\nred\n2 box × VQA Pack · 99.000 ₫/box\n1 box gồm 4 piece\nSKU: qa-r22-discontinued-red\n198.000 ₫\nThông tin giao hàng\n\nQA Local Historical Buyer\n\nQA Local Synthetic Street\n\n<synthetic-phone>\n\nTóm tắt đơn hàng\nGiá sản phẩm\n198.000 ₫\nƯu đãi sản phẩm\n−0 ₫\nGiao nhận\n80.000 ₫\nTổng đơn hàng\n278.000 ₫\nThanh toán\nKhi nhận hàng\nHỗ trợ sau mua\nHủy đơn hàng",
+      "route": "/orders/<synthetic-order>",
+      "links": [],
+      "buttons": [
+        "Đổi lịch giao nhận",
+        "Tải lại thông tin",
+        "Tải xác nhận đơn hàng (.json)"
+      ]
+    }
+  },
+  {
+    "case": "discontinue-confirmation",
+    "ui": {
+      "text": "Đến nội dung chính\nGRIP\nQA admin\nQuản trị\nMenu quản trị\n← Quay lại danh sách\nqa-r22-discontinued-history\nĐang bán\nChỉnh sửa sản phẩm\nXem trước\nNgừng kinh doanh\nSản phẩm đang hiển thị trên cửa hàng.\n\nKhách có thể tìm và chọn các phiên bản đủ điều kiện bán của sản phẩm.\n\nPhiên bản hiển thị đầu tiên\n\nred\n\n99.000 ₫\n\nSKU: qa-r22-discontinued-red\nLựa chọn công khai\n\nVQA Color: red\n\nCập nhật nội dung, hình ảnh, giá, đóng gói và thông số kỹ thuật khi phiên bản vẫn đủ điều kiện bán.\n\nVòng đời\n\nĐang hiển thị\n\nNgừng hiển thị là thao tác kết thúc. Thao tác này đưa sản phẩm ra khỏi cửa hàng.\n\nCập nhật an toàn\n\nCó thể chỉnh sửa sản phẩm đang hiển thị.\n\nMở không gian chỉnh sửa\n\nNgừng kinh doanh là thao tác kết thúc. Xác nhận chuyển trạng thái sản phẩm?\n\nHủy\nXác nhận",
+      "route": "/admin/products/qa-r22-discontinued-history",
+      "links": [],
+      "buttons": [
+        "Chỉnh sửa sản phẩm",
+        "Xem trước",
+        "Ngừng kinh doanh",
+        "Mở không gian chỉnh sửa",
+        "Hủy",
+        "Xác nhận"
+      ]
+    }
+  },
+  {
+    "case": "terminal-staff",
+    "ui": {
+      "text": "Đến nội dung chính\nGRIP\nQA admin\nQuản trị\nMenu quản trị\n\nĐã lưu qa-r22-discontinued-history.\n\n← Quay lại danh sách\nqa-r22-discontinued-history\nNgừng kinh doanh\nXem dữ liệu sản phẩm\nXem trước\nSản phẩm không còn hiển thị trên cửa hàng.\n\nThông tin và slug vẫn được giữ để tham chiếu.\n\nVòng đời\n\nĐã ngừng hiển thị\n\nKhông thể chuyển lại sang Đang hiển thị.\n\nPhiên bản mặc định cuối cùng\n\nred\n\n99.000 ₫\n\nSKU: qa-r22-discontinued-red\nĐường dẫn\n\nqa-r22-discontinued-history\n\nTham chiếu\n\nBản ghi vẫn có thể đọc.\n\nSản phẩm không xuất hiện trong danh sách công khai.\n\nQuay lại danh sách",
+      "route": "/admin/products/qa-r22-discontinued-history",
+      "links": [],
+      "buttons": [
+        "Xem dữ liệu sản phẩm",
+        "Xem trước"
+      ]
+    },
+    "record_status": "archived"
+  },
+  {
+    "case": "fresh-public-after",
+    "detail_status": 404,
+    "list_status": 200,
+    "listed": false,
+    "ui": {
+      "text": "Đến nội dung chính\nGRIP\nKhông tìm thấy sản phẩm.\nThử lạiTrở về danh mục",
+      "route": "/products/qa-r22-discontinued-history",
+      "links": [],
+      "buttons": [
+        "",
+        "Thử lại"
+      ]
+    }
+  },
+  {
+    "case": "historical-after",
+    "api": 200,
+    "snapshot": [
+      {
+        "variant_id": "15e4678d0207404ea3c4de0af74ec2aa",
+        "sku": "qa-r22-discontinued-red",
+        "variant_label": "red",
+        "finish": "red",
+        "size": "",
+        "pack": "VQA Pack",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "VQA Pack",
+          "quantity": 4,
+          "reference_id": "99b2b05a-b7a1-4c02-a604-ee06f4b71899",
+          "selling_unit": "box"
+        },
+        "product_id": "qa-r22-discontinued-history",
+        "name": "qa-r22-discontinued-history",
+        "quantity": 2,
+        "unit_price_vnd": 99000
+      }
+    ],
+    "snapshot_hash": "6ea2a130482148e56cc9eee96e71eebaa837a09b9e7e0c5665ca1717613c6607",
+    "snapshot_equal": true,
+    "ui": {
+      "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Đơn hàng của tôi\nCHI TIẾT ĐƠN HÀNG\n<synthetic-order>\n\nNgày đặt: 28 thg 12, 2026\n\nTrạng thái đơn hàng\nChờ xác nhận\nNhóm giao nhận\nNhóm 1 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hiện tại: 2026-12-30\n\nqa-r22-discontinued-history · red · SKU: qa-r22-discontinued-red · 2 box × VQA Pack\nLịch sử nhóm\nĐổi lịch giao nhận\nLịch sử đơn hàng\nTải lại thông tin\nTải xác nhận đơn hàng (.json)\nKhông phải hóa đơn thuế hoặc chứng từ thanh toán.\nSản phẩm đã mua\nqa-r22-discontinued-history\nred\n2 box × VQA Pack · 99.000 ₫/box\n1 box gồm 4 piece\nSKU: qa-r22-discontinued-red\n198.000 ₫\nThông tin giao hàng\n\nQA Local Historical Buyer\n\nQA Local Synthetic Street\n\n<synthetic-phone>\n\nTóm tắt đơn hàng\nGiá sản phẩm\n198.000 ₫\nƯu đãi sản phẩm\n−0 ₫\nGiao nhận\n80.000 ₫\nTổng đơn hàng\n278.000 ₫\nThanh toán\nKhi nhận hàng\nHỗ trợ sau mua\nHủy đơn hàng",
+      "route": "/orders/<synthetic-order>",
+      "links": [],
+      "buttons": [
+        "Đổi lịch giao nhận",
+        "Tải lại thông tin",
+        "Tải xác nhận đơn hàng (.json)"
+      ]
+    }
+  },
+  {
+    "case": "own-history-list-after",
+    "ui": {
+      "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nĐơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nDanh sách đơn hàng\nĐơn hàng · 28 thg 12, 2026\n<synthetic-order>\n\nqa-r22-discontinued-history\n\nTrạng thái\nChờ xác nhận\nGiao nhận\nGiao hàng\nĐang chuẩn bị · 30/12/2026\nTổng cộng\n278.000 ₫\nXem đơn →\nYêu cầu sau mua",
+      "route": "/orders",
+      "links": [],
+      "buttons": []
+    }
+  },
+  {
+    "case": "terminal-reservation",
+    "duplicate_slug": [
+      409,
+      {
+        "error": "PRODUCT_SLUG_ALREADY_EXISTS"
+      }
+    ],
+    "republish": [
+      409,
+      {
+        "error": "INVALID_PRODUCT_LIFECYCLE_TRANSITION"
+      }
+    ],
+    "status": "archived"
+  }
+]
