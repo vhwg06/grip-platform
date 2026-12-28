@@ -1,0 +1,72 @@
+{
+  "fixed_values": [],
+  "typed_dimensions": [
+    {
+      "definition_id": "1c8640ad-40a1-4cee-bcec-d98c7b72a480",
+      "code": "qa_color",
+      "label": "QA Color",
+      "role": "finish",
+      "active": true,
+      "kind": "enum",
+      "values": [
+        {
+          "value": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+          "label": "Red",
+          "key": "e:red",
+          "active": true
+        }
+      ]
+    },
+    {
+      "definition_id": "fbd41f54-ea86-4b32-8f85-7ef8d56f0513",
+      "code": "qa_letter",
+      "label": "QA Letter Size",
+      "role": "size",
+      "active": true,
+      "kind": "enum",
+      "values": [
+        {
+          "value": "62fe9b05-f149-4462-a8dd-538604b5983b",
+          "label": "M",
+          "key": "e:m",
+          "active": true
+        }
+      ]
+    }
+  ],
+  "model": {
+    "id": "qa-red-m",
+    "slug": "qa-red-m",
+    "name": "QA Red M",
+    "description": "Sản phẩm tổng hợp QA",
+    "category": "QA Handles",
+    "default_variant_id": "9516b7c984984350916583ae235409b9",
+    "image": "/assets/storefront/21a9cbcb40e42432.webp",
+    "price_vnd": 120000,
+    "variant_count": 1,
+    "merchandising": null,
+    "warranty_summary": null
+  },
+  "variants": [
+    {
+      "id": "9516b7c984984350916583ae235409b9",
+      "sku": "qa-rm",
+      "label": "Red · M",
+      "price_vnd": 120000,
+      "finish": "Red",
+      "size": "M",
+      "pack": "",
+      "pack_details": null,
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "typed_selection": {
+        "1c8640ad-40a1-4cee-bcec-d98c7b72a480": "5b851491-f8f8-46a2-a712-aeeffd0278fc",
+        "fbd41f54-ea86-4b32-8f85-7ef8d56f0513": "62fe9b05-f149-4462-a8dd-538604b5983b"
+      },
+      "technical": []
+    }
+  ],
+  "dimensions": [],
+  "gallery": [],
+  "information": [],
+  "related": []
+}
