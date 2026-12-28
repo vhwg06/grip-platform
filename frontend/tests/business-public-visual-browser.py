@@ -48,13 +48,20 @@ with sync_playwright() as pw:
         card=p.locator('.business-sent').bounding_box();assert abs(card['x']+card['width']/2-width/2)<2
         p.get_by_role('link',name='Xem chi tiết',exact=True).click();expect(h('Nội dung yêu cầu')).to_be_visible()
         rid=p.url.rsplit('/',1)[-1];d=request_detail(rid);assert d['request']['request_type']=='order_assistance' and d['request']['business_id']==org['id'] and d['handoff'] is None
+        timeline=p.locator('.business-progress ol')
+        expect(timeline.locator('li')).to_have_count(1)
+        expect(timeline.locator('li[aria-current=step]')).to_contain_text('Đã tiếp nhận')
         q=issue(rid);p.reload();expect(h('Tiến trình yêu cầu')).to_be_visible()
+        expect(timeline.get_by_text('Đã phát hành báo giá',exact=True)).to_have_count(1)
+        expect(timeline.locator('li[aria-current=step]')).to_have_text('Đã phát hành báo giá')
         expect(p.get_by_text('Synthetic proposal',exact=True)).to_be_visible()
         button('Yêu cầu điều chỉnh').click()
         expect(h('Yêu cầu điều chỉnh')).to_be_visible();expect(p.get_by_label('Nội dung cần điều chỉnh')).to_be_focused()
         p.get_by_label('Nội dung cần điều chỉnh').fill('Need next revision')
         button('Gửi yêu cầu điều chỉnh').click()
         expect(h('Yêu cầu điều chỉnh đã gửi')).to_be_visible()
+        expect(timeline.get_by_text('Đã phát hành báo giá',exact=True)).to_have_count(1)
+        expect(timeline.locator('li[aria-current=step]')).to_have_text('Đã yêu cầu điều chỉnh')
         d=request_detail(rid)
         assert d['request']['status']=='revision_requested' and d['quotations'][-1]['id']==q['id'] and d['quotations'][-1]['status']=='superseded' and d['handoff'] is None
         # New independent request verifies actual declined state, no fake capability.
@@ -62,6 +69,8 @@ with sync_playwright() as pw:
         quote=issue(r['id']);p.goto(web+'/#/business/request/'+r['id'])
         button('Từ chối báo giá').click();button('Xác nhận').click()
         expect(h('Báo giá đã từ chối')).to_be_visible()
+        expect(timeline.get_by_text('Đã phát hành báo giá',exact=True)).to_have_count(1)
+        expect(timeline.locator('li[aria-current=step]')).to_have_text('Đã từ chối')
         expect(p.get_by_role('link',name='Xem tất cả yêu cầu')).to_be_visible()
         expect(button('Tiếp tục mua từ báo giá')).to_have_count(0)
         expect(button('Yêu cầu điều chỉnh')).to_have_count(0)

@@ -3,7 +3,7 @@
  import {onMount,tick} from 'svelte';import {get} from 'svelte/store';import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
  import {viewer} from './session'; import {messageOf} from './api';import * as mem from './membership';import * as svc from './b2b-api';
  import {formatPrice,type CatalogProduct} from '../storefront/catalog';import {getCatalogDetail} from '../storefront/repository';import {contentApi} from '../content/repository';import type {PublicItem} from '../content/domain';import {purchaseHandoff} from '../commerce/checkout-state';import {cartLines} from '../commerce/cart';
- import {businessLineLabel,handoffSelections} from './business-pack';
+ import {businessLineLabel,handoffSelections} from './business-pack';import {requestTimeline} from './business-timeline';
  let {url}:{url:URL}=$props();let parts=$derived(url.pathname.split('/').filter(Boolean)),page=$derived(parts[1]??'list'),id=$derived(parts[2]??'');
  let type=$derived(url.searchParams.get('type')),source=$derived(url.searchParams.get('source')??'');
  let contextProduct=$state<CatalogProduct|undefined>(undefined),contextGuide=$state<PublicItem|undefined>(undefined);
@@ -21,7 +21,7 @@
  $effect(()=>{const src=source,slug=url.searchParams.get('slug');contextGuide=undefined;if(src!=='guide'||!slug)return;const ctl=new AbortController();void contentApi.public(ctl.signal).then(items=>{if(!ctl.signal.aborted)contextGuide=items.find(item=>item.slug===slug&&item.kind==='guide')}).catch(()=>{});return()=>ctl.abort()});
  let title=$state(''),requirements=$state(''),budget=$state(''),contact=$state(''),revision=$state(''),usage=$state(''),qty=$state('');
  $effect(()=>{const src=source,product=url.searchParams.get('product'),variant=url.searchParams.get('variant'),count=url.searchParams.get('qty');if(src==='product'){usage=[product,variant].filter(Boolean).join(' · ').slice(0,200);qty=(count??'').slice(0,120)}});
- let quotation=$derived(detail?.quotations?.at(-1));
+ let quotation=$derived(detail?.quotations?.at(-1));let timeline=$derived(detail?requestTimeline(detail):[]);
  let seq=0, mounted=$state(false);
  async function load(p:string,rid:string,business:string){const turn=++seq;ready=false;err='';action='';
   try{let list:svc.RequestDto[]=[],d:svc.Detail|null=null;if(p==='request'||p==='sent'){if(!rid)throw Error('missing');d=await svc.readRequest(rid)}
@@ -64,7 +64,7 @@
  {:else if detail.handoff&&!detail.handoff.order_id&&(!quotation.valid_until||Date.parse(quotation.valid_until)>Date.now())}{#if quotation.lines.some(l=>typeof l.pack!=='string')}<p class="muted">Báo giá cũ chưa ghi nhận quy cách bán. Giỏ hàng sẽ hiển thị quy cách hiện tại của đúng mã sản phẩm để bạn kiểm tra trước khi đặt.</p>{/if}<Button disabled={busy} onclick={()=>checkout(false)}>Tiếp tục mua từ báo giá</Button>
  {:else if detail.handoff?.order_id}<a href={'#/orders/'+detail.handoff.order_id} class="link">Xem đơn hàng</a>{/if}
  {:else}<p class="muted">Chưa có báo giá được phát hành.</p>{/if}</aside>
- <section class="panel stack business-progress"><h2>Tiến trình yêu cầu</h2><ol><li>Đã tiếp nhận <small>{new Date(detail.request.created_at).toLocaleDateString('vi-VN')}</small></li>{#if detail.consultations.length}<li>Đã trao đổi tư vấn</li>{/if}{#if detail.proposals.length}<li>Đã chia sẻ phương án</li>{/if}{#if detail.quotations.length}<li>Đã phát hành báo giá</li>{/if}<li class="progress-current">{svc.displayStatus(detail.request.status)}</li></ol><p class="muted">Xem tiến độ và tiếp tục khi bạn sẵn sàng.</p></section></div><a class="link" href="#/business">Xem tất cả yêu cầu</a>
+ <section class="panel stack business-progress"><h2>Tiến trình yêu cầu</h2><ol>{#each timeline as stage (stage.key)}<li class={{"progress-current":stage.current}} aria-current={stage.current?"step":undefined}>{stage.label}{#if stage.at}<small>{new Date(stage.at).toLocaleDateString('vi-VN')}</small>{/if}</li>{/each}</ol><p class="muted">Xem tiến độ và tiếp tục khi bạn sẵn sàng.</p></section></div><a class="link" href="#/business">Xem tất cả yêu cầu</a>
  {#if action==='revision'}<form class="panel stack business-revision" onsubmit={e=>{e.preventDefault();void confirm()}}><h2>Yêu cầu điều chỉnh</h2><p class="muted">Mô tả nội dung cần thay đổi để GRIP chuẩn bị phiên bản mới.</p><label>Nội dung cần điều chỉnh<textarea required minlength={2} maxlength={2000} bind:value={revision}></textarea></label><div class="row"><Button disabled={busy} type="submit">Gửi yêu cầu điều chỉnh</Button><Button variant="secondary" onclick={()=>action=''}>Hủy</Button></div></form>
  {:else if action}<div class="panel stack"><h3>{action==='replace'?'Thay giỏ hàng hiện tại bằng sản phẩm trong báo giá?':action==='accept'?'Chấp nhận báo giá?':'Từ chối báo giá?'}</h3><p>Thao tác này không tự động tạo hoặc thanh toán đơn hàng.</p><div class="row"><Button disabled={busy} onclick={()=>action==='replace'?checkout(true):confirm()}>Xác nhận</Button><Button variant="secondary" onclick={()=>action=''}>Hủy</Button></div></div>{/if}
  {:else}<p>Không tìm thấy yêu cầu.</p>{/if}
