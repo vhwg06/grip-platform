@@ -32,7 +32,7 @@ with sync_playwright() as pw:
         expect(p.get_by_role('button',name='Xem thêm đơn hàng',exact=True)).to_have_count(0)
         assert reads==[('/api/v1/orders/page',{'limit':['2']}),('/api/v1/orders/page',{'limit':['10']})],reads
         p.get_by_role('link',name='Tra cứu đơn hàng',exact=True).click()
-        expect(p.get_by_role('heading',name='Tra cứu đơn hàng',exact=True)).to_be_visible();count=len(reads)
+        expect(p.get_by_role('heading',name='Theo dõi đơn hàng',exact=True)).to_be_visible();count=len(reads)
         expect(p.get_by_label('Mã đơn hàng')).to_be_visible();assert len(reads)==count
         with p.expect_response(lambda r:'/api/v1/orders/page?limit=10' in r.url and r.request.method=='GET') as back:
             p.get_by_role('link',name='← Đơn hàng của tôi',exact=True).click()

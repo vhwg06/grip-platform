@@ -19,7 +19,7 @@
   const historyPager=createOrderHistoryPager<ApiOrder>(state=>history=state);
   let live=$state<ApiOrder[]>([]),pending=$state(false),loadError=$state(''),actionError=$state(''),nonce=$state(0),busy=$state(false);
   let cancelledRef=$state(''),refreshRequired=$state(false);
-  let lookup=$state(''),lookupPhone=$state(''),lookupResult=$state(''),found=$state<LookupOrder|null>(null);
+  let lookup=$state(''),lookupPhone=$state(''),lookupFailed=$state(false),found=$state<LookupOrder|null>(null);
   const rows=$derived(api?(id?live:history.orders):$orders.map(toView)); const paged=$derived(api?rows:rows.slice(0,visibleCount));const selected=$derived(rows.find(o=>o.id===id)); const snap=$derived(selected?.checkout_snapshot);
   const listScope=$derived(!!api&&!id&&!tracking);
   const loading=$derived(listScope?history.initialPending:pending);
@@ -31,7 +31,12 @@
     service.detail(ref).then(o=>{if(current)live=[o]}).catch(e=>{if(current)loadError=errText(e)}).finally(()=>{if(current)pending=false});
     return ()=>{current=false};
   });
-  async function track(e:SubmitEvent){e.preventDefault();found=null;lookupResult='';if(api){if(busy)return;busy=true;try{found=await api.lookup(lookup.trim(),lookupPhone.trim())}catch(e){lookupResult=errText(e)}finally{busy=false}return;}const needle=lookup.trim().toLowerCase();const hit=rows.find(o=>(o.code||o.id).toLowerCase()===needle||o.id.toLowerCase()===needle);if(hit)navigate('/orders/'+encodeURIComponent(hit.id));else lookupResult='Không tìm thấy đơn phù hợp trong phiên này. Hãy kiểm tra mã đơn.';}
+  async function track(e:SubmitEvent){
+    e.preventDefault();if(busy)return;found=null;
+    if(api){busy=true;try{found=await api.lookup(lookup.trim(),lookupPhone.trim());lookupFailed=false;}catch{lookupFailed=true;}finally{busy=false}return;}
+    const needle=lookup.trim().toLowerCase();const hit=rows.find(o=>(o.code||o.id).toLowerCase()===needle||o.id.toLowerCase()===needle);
+    if(hit){lookupFailed=false;navigate('/orders/'+encodeURIComponent(hit.id));}else lookupFailed=true;
+  }
   async function confirmCancel(){if(!selected||busy||!canCancel(selected))return;busy=true;actionError='';try{
     if(api)await api.cancel(selected.id);else cancelMockOrder(selected.id);cancelledRef=selected.id;
     const key=selected.id;nonce++;navigate('/orders/'+encodeURIComponent(key));
@@ -45,13 +50,26 @@
   const orderLink=(o:ApiOrder)=>'#/orders/'+encodeURIComponent(o.id);
 
 </script>
-<div class={['gr-commerce',(tracking||cancel||(!id&&!loading&&!rows.length)) && 'narrow',cancel&&'cancel-focus']}>
-  {#if cancel&&selected}<a class="back" href={orderLink(selected)}>Quay lại đơn hàng</a>{:else if id||tracking}<a class="back" href="#/orders">← Đơn hàng của tôi</a>{/if}
+<div class={['gr-commerce',(tracking||cancel||(!id&&!loading&&!rows.length)) && 'narrow',cancel&&'cancel-focus',tracking&&'tracking-focus']}>
+  {#if cancel&&selected}<a class="back" href={orderLink(selected)}>Quay lại đơn hàng</a>{:else if id}<a class="back" href="#/orders">← Đơn hàng của tôi</a>{/if}
   {#if loading}<section class="empty" role="status"><h1>Đang tải đơn hàng…</h1></section>
   {:else if routeError}<section class="empty">{#if id&&cancelledRef===id}<h1>Yêu cầu hủy đã thành công</h1><p>Đơn đã được xác nhận hủy, nhưng chưa tải lại được chi tiết mới nhất.</p>{:else}<h1>Chưa tải được đơn hàng</h1>{/if}<p class="error" role="alert">{routeError}</p><Button onclick={()=>nonce++}>Thử lại</Button></section>
   {:else if tracking}
-    <h1>Tra cứu đơn hàng</h1><p class="muted">{api?'Nhập mã đơn và số điện thoại đã dùng khi đặt. Kết quả chỉ cho phép xem.':'Nhập mã để mở đơn demo thuộc phiên của bạn.'}</p>
-    <form class="stack" onsubmit={track}><Input label="Mã đơn hàng" bind:value={lookup} required autocomplete="off"/>{#if api}<Input label="Số điện thoại đặt hàng" bind:value={lookupPhone} required type="tel" autocomplete="tel"/>{/if}<Button type="submit" disabled={busy}>{busy?'Đang tra…':'Tra cứu'}</Button>{#if lookupResult}<p class="error" role="status">{lookupResult}</p>{/if}</form>
+    <h1>Theo dõi đơn hàng</h1>
+    <p class="muted tracking-intro">{lookupFailed?'Kiểm tra lại thông tin rồi thử lại.':api?'Nhập thông tin đã dùng khi mua hàng.':'Nhập mã để mở đơn demo thuộc phiên của bạn.'}</p>
+    <form class={['tracking-form',lookupFailed&&'tracking-retry']} onsubmit={track}>
+      <Input label="Mã đơn hàng" bind:value={lookup} required autocomplete="off"/>
+      {#if api}<Input label="Số điện thoại đặt hàng" bind:value={lookupPhone} required type="tel" autocomplete="tel"/>{/if}
+      {#if lookupFailed}
+        <div class="tracking-error" role="status">
+          <strong>Không thể mở đơn hàng</strong>
+          <p>{api?'Kiểm tra lại mã đơn và số điện thoại rồi thử lại.':'Kiểm tra lại mã đơn rồi thử lại.'}</p>
+        </div>
+      {/if}
+      <Button class="tracking-action" type="submit" aria-disabled={busy} aria-busy={busy}>{busy?'Đang tra…':lookupFailed?'Thử lại':'Tra cứu đơn hàng'}</Button>
+    </form>
+    <a class="tracking-history" href="#/orders">← Đơn hàng của tôi</a>
+    {#if api&&!lookupFailed}<p class="tracking-privacy muted">Thông tin này chỉ dùng để xác minh quyền xem đơn.</p>{/if}
     {#if found}<div class="panel"><h2>{found.code}</h2><p>{dateText(found.created_at)} · {statusLabel[found.status]||found.status}</p><ul>{#each found.items as it}<li>{it.name} · {it.variant_label||''} × {it.quantity}</li>{/each}</ul><strong>{money(found.total_vnd)}</strong>{#if found.fulfillment_groups?.length}<h3>Nhóm giao nhận</h3><ul>{#each found.fulfillment_groups as g}<li>{g.label} · {g.slot} · {({preparing:"Đang chuẩn bị",ready:"Sẵn sàng để nhận",in_transit:"Đang vận chuyển",completed:"Hoàn thành",cancelled:"Đã hủy"} as Record<string,string>)[g.status]||g.status}</li>{/each}</ul>{/if}</div>{/if}
   {:else if id&&!selected}<div class="empty"><h1>Đơn hàng không khả dụng</h1><p class="muted">Không tìm thấy đơn trong phiên này.</p><a href="#/orders">Về danh sách đơn hàng</a></div>
   {:else if selected && cancel}
@@ -78,6 +96,27 @@
 </div>
 
 <style>
+.gr-commerce.tracking-focus{max-width:720px;min-height:calc(100vh - 64px);padding:48px 64px 80px;background:var(--surface)}
+.tracking-focus h1{font-size:28px;line-height:34px;margin-bottom:8px}
+.tracking-focus .tracking-intro{font-size:14px;line-height:20px;margin:0}
+.tracking-form{display:grid;gap:28px;margin:34px 0 0}
+.tracking-form :global(.tracking-action){justify-self:start;width:min(194px,100%);margin-top:8px;min-height:48px;justify-content:flex-start}
+.tracking-form.tracking-retry :global(.tracking-action){width:min(174px,100%);min-height:44px;margin-top:0}
+.tracking-form :global(.tracking-action[aria-disabled=true]){background:var(--subtle);color:var(--muted);cursor:wait}
+.tracking-error{padding:14px 20px;min-height:78px;border-radius:8px;background:#f2e3de;color:var(--danger);overflow-wrap:anywhere}
+.tracking-error strong{display:block;font-size:16px;line-height:22px}
+.tracking-error p{font-size:13px;line-height:18px;margin:4px 0 0}
+.tracking-history{display:inline-block;margin-top:28px;font-size:13px;line-height:20px}
+.tracking-focus .tracking-privacy{font-size:13px;line-height:20px;margin:38px 0 0}
+.tracking-focus .tracking-form~:global(.panel){margin-top:24px}
+@media(max-width:650px){
+ .gr-commerce.tracking-focus{padding:40px 24px 60px}
+ .tracking-form{gap:24px}
+ .tracking-form :global(.tracking-action){margin-top:12px}
+ .tracking-error{margin-top:4px;min-height:100px;padding:14px 16px}
+ .tracking-form.tracking-retry :global(.tracking-action){margin-top:4px}
+}
+
 .gr-commerce.cancel-focus{max-width:720px;padding:24px 64px 80px;background:var(--surface)}@media(max-width:600px){.gr-commerce.cancel-focus{padding:24px 24px 60px}}
 @media(max-width:650px){.gr-commerce :global(.order-list>li>.fulfillment-summary){flex-basis:100%}}
 </style>
