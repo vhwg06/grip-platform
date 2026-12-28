@@ -1,0 +1,19 @@
+# R34 independent Staff Access read-first retest
+
+Exact frozen `b5e8a012f880bf8f340f4a1f1ee02d06ebb57a03`. Actual ordinary local existing synthetic staff browser only. No new user/provision/invitation, no Save/role/status selection/removal/confirmation submit, no production, order/review/outbound, implementation/dev tests, DB/cache/launcher introspection. Existing derivative source references only, no new source transfer. **23/23 scoped read-only checks PASS; zero confirmed functional failure or administrative writes.**
+
+| Current observed scope | Verdict |
+|---|---|
+| 1440 and390 real staff list | 2-account actual count, full `Quản trị viên`, `Hỗ trợ khách hàng`, both `Đang hoạt động`, named target-specific Mở links, separate staff principals and no customer rows, stable horizontal width; 2/2 |
+| 1440/390 normal search | actual support-only result by name, count changes truthfully; 2/2 |
+| 720/390 both existing roles, keyboard Mở | actual named link receives focus and Enter opens read-first `Tài khoản Admin`, identity/status card, `Quyền truy cập hiện tại` and `Tác vụ quyền truy cập`; full role/state, last-admin warning + history, zero editable controls/Save on landing; 4/4 |
+| 720/390 both roles actual Edit open | `Thay đổi quyền truy cập` via keyboard Enter opens existing normal form; email readOnly=true, accurate current full role, active status, visible warning, actionable cancel; no selection/value changes, never Save; 4/4 |
+| 720/390 both roles cancel and back | actual `Hủy chỉnh sửa` via keyboard Enter restores unchanged read-first current role/state with no form/Save, then accessible back returns 2-account list; 8/8 |
+| existing support ordinary session | normal sign-in lands permitted customer list, Access link absent; ordinary visit known Access route redirects to customer list, no staff list exposed; 2/2 |
+| no administrative writes | after staff authenticated, monitored admin non-read request count=0; ordinary GETs 200; 1/1 |
+
+## Source-derived visual/state comparison
+
+Existing native-size derivative only: 838:1990/1993 list, 838:1991/845:2545 detail; restored source semantic count/full role/state/explicit Mở with real data, bordered separate mobile cards; restored read-first title/status/current-access/action cards. Actual current additional supported provisioning/search/filter and broader authorized shared admin navigation retained. Source title `Quyền truy cập Admin` vs actual `Quyền truy cập quản trị`; mobile actual title wraps, list H1 y342 vs source ~90, first Mở y861 (source~275), 1440 H1 y233 vs~120. Detail title restored but current 720 y251 vs source~70; mobile y342 vs~90, history/additional status/warning remains. Responsive doc widths equal viewport. No pixel equivalence claim.
+
+845:2546/2550 source staged role-change screen and 845:2547/2551 dedicated removal confirmation: actual existing non-last-admin support detail has explicit ordinary Edit opener, after opening an inline broader form retains identity/current access above, has role/status selects, generic Lưu thay đổi and Hủy chỉnh sửa. This verifies safe opening/cancel of ordinary existing edit, **not** source dedicated confirmation/role-only or removal confirmation. No separate named `Gỡ quyền quản trị` opener observed; source-derived missing standalone removal action and distinct confirmation layout remain. Never select new access/role or submit Save, so confirmation behavior unestablished, not claimed defective backend. ACC-ADM-ACC-001/002, AS-18 scoped read separation and last-admin warning observed; mutation rejection not exercised. No full Figma/SRS acceptance.
