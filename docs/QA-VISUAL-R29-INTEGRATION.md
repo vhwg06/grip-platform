@@ -1,0 +1,7 @@
+# R29 developer integration — address dialog consequences
+
+Exact R28 base `f8839b009fd94f0267ac92c71c1580db3a46c447`, tree `4025f26d26670499f4d923921a4b8988e94f1646`; tested owner `e71ab3018d1fbe6954b5bc656a7c65e982730f5a`, three exact source/test blob deltas and this provenance note. 492 local tracked files mode/blob checked; 57 backend inputs and both binaries byte-identical. FE68/68, Svelte0/0, production LIVE build pass.
+
+Actual integrated synthetic browser: computed accessible dialog description includes both visible future-order and historical-order consequence paragraphs at 320/390/720/1440. Geometry, long-label reflow, native dialog and focus trap, Escape/Hủy restore focus with no delete; exactly one intended synthetic address DELETE each 390/720/1440, no new default/history change. Native sign-in continuity. Computed description verified, no real screen-reader announcement claim. No orders/reviews/publication/outbound. R28 Coupon independent QA reported no confirmed functional defect; visual residual remains qualified and no extra Cart/header scope added. Standard opaque runtime; canonical spec manifests verified. No fresh broad backend suite claim; prior backend bytes unchanged. No CI/main/design modification.
+
+Artifact SHA256 API `40fa01d8e8920da8477f057f5d15cc97790ddd06cf8f977fc0ad0a98e702d28f`, provision `886a34909d8949eaf34ed35bf7073343d39a50161312b0debc798e2cac1a3024`, sorted static manifest `8ce2bfc95b9ce449f5415b5bef4323c7724c5989a6b659dc4e59a92dbb749933`. Developer evidence is not independent QA or full visual parity.

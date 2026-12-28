@@ -65,8 +65,10 @@ with sync_playwright() as pw:
         # The visible description also serves as the native dialog's aria-describedby target.
         description=d.locator('.confirm-body p:first-of-type')
         assert description.inner_text()==expected,(node,description.inner_text())
-        assert description.get_attribute('id')==d.get_attribute('aria-describedby')
-        expect(d).to_have_accessible_description(expected)
+        history=d.locator('.confirm-body p:nth-of-type(2)')
+        expect(history).to_have_text('Đơn hàng đã tạo sẽ không thay đổi.')
+        assert d.get_attribute('aria-describedby').split()==[description.get_attribute('id'),history.get_attribute('id')]
+        expect(d).to_have_accessible_description(expected+' Đơn hàng đã tạo sẽ không thay đổi.')
         if w==390:
             assert result['description']['h']==19,(node,result)
             assert abs(result['history']['y']-214)<=2,(node,result)
@@ -87,7 +89,10 @@ with sync_playwright() as pw:
     expect(d).to_be_visible()
     description=d.locator('.confirm-body p:first-of-type')
     assert description.inner_text()==long_label+' sẽ không còn dùng cho lần mua sau.'
-    expect(d).to_have_accessible_description(long_label+' sẽ không còn dùng cho lần mua sau.')
+    history=d.locator('.confirm-body p:nth-of-type(2)')
+    expect(history).to_have_text('Đơn hàng đã tạo sẽ không thay đổi.')
+    assert d.get_attribute('aria-describedby').split()==[description.get_attribute('id'),history.get_attribute('id')]
+    expect(d).to_have_accessible_description(long_label+' sẽ không còn dùng cho lần mua sau. Đơn hàng đã tạo sẽ không thay đổi.')
     assert description.evaluate('e=>e.scrollWidth<=e.clientWidth && e.getBoundingClientRect().height>19')
     assert d.evaluate("""e=>{let a=e.querySelector('.confirm-body').getBoundingClientRect(),b=e.querySelector('.confirm-actions').getBoundingClientRect();return a.bottom<b.top&&e.scrollWidth<=e.clientWidth}""")
     expect(d.get_by_role('button',name='Hủy',exact=True)).to_be_focused()
