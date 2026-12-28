@@ -36,6 +36,9 @@
   // quotation from current membership, cart state, or a newly fetched quote.
   const receiptBusiness=$derived(receipt?.checkout_snapshot?.business?.business_name?.trim()||'');
   const receiptQuotation=$derived(receipt?.checkout_snapshot?.handoff?.quotation_ref?.trim()||'');
+  const businessReceipt=$derived(!!receipt&&(!!receiptBusiness||!!receiptQuotation));
+  const receiptCoupon=$derived(receipt?.checkout_snapshot?.commercial?.coupon?.code||'');
+  const receiptCouponDiscount=$derived((receipt?.checkout_snapshot?.commercial?.coupon_discount_vnd??0)+(receipt?.checkout_snapshot?.commercial?.shipping_discount_vnd??0));
   const step=$derived(path.startsWith('/checkout/success')?4:path==='/checkout/review'?3:path==='/checkout/payment'?2:path==='/checkout'?1:0);
   const steps=['Xem đơn','Người mua & giao hàng','Thanh toán','Kiểm tra & đặt'];
   const hrefs=['/cart','/checkout','/checkout/payment','/checkout/review'];
@@ -166,8 +169,30 @@
 </script>
 
 {#if step===4}
-<div class="gr-commerce narrow checkout-view" data-figma-node="864:5500">
+<div class={["gr-commerce","narrow","checkout-view",businessReceipt&&"business-receipt"]} data-figma-node={businessReceipt?(mobileCheckout.current?'1077:20762':'1077:20749'):'864:5500'}>
   {#if receiptBusy}<h1 role="status">Đang kiểm tra đơn hàng…</h1>{:else if receipt}
+    {#if businessReceipt}
+      <section class="business-success-panel" aria-labelledby="checkout-business-success-title">
+        <h1 id="checkout-business-success-title">Đặt hàng thành công</h1>
+        <p class="success-intro">Đơn hàng của bạn đã được tạo.</p>
+        <dl class="success-order">
+          <div class="success-order-code"><dt>Mã đơn hàng</dt><dd>{receipt.code||receipt.id}</dd></div>
+          <div class="success-order-total"><dt>Tổng đơn hàng</dt><dd>{money(receipt.total_vnd)}</dd></div>
+        </dl>
+        {#if receiptCoupon&&receiptCouponDiscount>0}<p class="success-coupon">{receiptCoupon} đã áp dụng · tiết kiệm {money(receiptCouponDiscount)}.</p>{/if}
+        <section class="receipt-context" aria-label="Ngữ cảnh mua hàng đã xác nhận">
+          <dl>{#if receiptBusiness}<div><dt>Mua cho</dt><dd>{receiptBusiness}</dd></div>{/if}
+            {#if receiptQuotation}<div><dt>Từ báo giá:</dt><dd>{receiptQuotation}</dd></div>{/if}</dl>
+        </section>
+        {#if receipt.items.some(l=>packName(l.pack))}
+          <section class="success-packs" aria-label="Quy cách sản phẩm đã đặt"><h2>Quy cách sản phẩm đã đặt</h2>
+            <ul>{#each receipt.items.filter(l=>packName(l.pack)) as l}<li>{l.name}{#if configurationWithoutPack(l.variant_label,l.pack)} · {configurationWithoutPack(l.variant_label,l.pack)}{/if} · {packQuantityLabel(l.quantity,l.pack,l.pack_details)}{#if packCompositionLabel(l.pack,l.pack_details)} · {packCompositionLabel(l.pack,l.pack_details)}{/if}</li>{/each}</ul>
+          </section>
+        {/if}
+        <p class="success-help">Tra cứu bằng mã đơn và số điện thoại.</p>
+        <a class="call success-order-link" href={'#/orders/'+encodeURIComponent(receipt.id)}>Xem đơn hàng</a>
+      </section>
+    {:else}
     <div class="eyebrow">GRIP / {api?'ĐƠN HÀNG':'ĐƠN DEMO'}</div>
     <h1>Đã đặt hàng thành công</h1><p class="muted">Mã đơn giúp bạn xem lại chi tiết và theo dõi trạng thái.</p>
     <div class="panel"><dl class="rows"><div><dt>Mã đơn hàng</dt><dd>{receipt.code||receipt.id}</dd></div><div><dt>Tổng đơn hàng</dt><dd>{money(receipt.total_vnd)}</dd></div></dl></div>
@@ -179,6 +204,7 @@
     {/if}
     {#if receipt.items.some(l=>packName(l.pack))}<div class="panel stack"><h2>Quy cách sản phẩm đã đặt</h2><ul>{#each receipt.items.filter(l=>packName(l.pack)) as l}<li>{l.name}{#if configurationWithoutPack(l.variant_label,l.pack)} · {configurationWithoutPack(l.variant_label,l.pack)}{/if} · {packQuantityLabel(l.quantity,l.pack,l.pack_details)}{#if packCompositionLabel(l.pack,l.pack_details)} · {packCompositionLabel(l.pack,l.pack_details)}{/if}</li>{/each}</ul></div>{/if}
     <a class="call" href={'#/orders/'+encodeURIComponent(receipt.id)}>Xem chi tiết đơn hàng</a>
+    {/if}
   {:else}<h1>Không tìm thấy xác nhận</h1><p>{receiptError||'Không có đơn hàng tương ứng với phiên này.'}</p><a href="#/orders">Về đơn hàng của tôi</a>{/if}
 </div>
 {:else}

@@ -1,5 +1,5 @@
 """QB-PACK current composition drift/recovery/reconfirmation, actual local R9 API only."""
-import os,sys
+import os,sys,json
 from pathlib import Path
 from urllib.parse import urlsplit
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -104,19 +104,36 @@ with sync_playwright() as p:
    order=placed.value.json();assert order["items"][0]["pack_details"]["quantity"]==5 and order["items"][0]["quantity"]==2
    h=order["checkout_snapshot"]["handoff"]
    assert h["revalidation_accepted"] is True and h["lines"]==issued["lines"] and order["total_vnd"]==320000
-   expect(page.get_by_role("heading",name="Đã đặt hàng thành công")).to_be_visible()
+   expect(page.get_by_role("heading",name="Đặt hàng thành công")).to_be_visible()
    expect(page.get_by_text("2 bộ × Bộ 4 QA",exact=False).first).to_be_visible()
    actual_business=order["checkout_snapshot"]["business"]["business_name"]
    actual_quotation=h["quotation_ref"]
    assert actual_business==org["name"] and actual_quotation==quote["id"]
    assert len(req(customer,"GET","/orders"))==before_orders+1
    def receipt_context(w):
-    receipt=page.get_by_role("region",name="Ngữ cảnh mua hàng đã xác nhận",exact=True)
+    page.set_viewport_size({"width":w,"height":620 if w==390 else 680})
+    panel=page.get_by_role("region",name="Đặt hàng thành công",exact=True)
+    expect(panel).to_be_visible()
+    expect(panel.get_by_role("heading",name="Đặt hàng thành công",level=1,exact=True)).to_have_count(1)
+    expect(page.locator("h1")).to_have_count(1)
+    receipt=panel.get_by_role("region",name="Ngữ cảnh mua hàng đã xác nhận",exact=True)
     expect(receipt.get_by_text(actual_business,exact=True)).to_be_visible()
     expect(receipt.get_by_text(actual_quotation,exact=True)).to_be_visible()
-    expect(page.get_by_role("link",name="Xem chi tiết đơn hàng",exact=True)).to_have_attribute("href","#/orders/"+order["id"])
+    expect(panel.get_by_text(order["code"],exact=True)).to_be_visible()
+    expect(panel.locator(".success-order-total dd")).to_contain_text("320.000")
+    expect(panel.get_by_text("2 bộ × Bộ 4 QA",exact=False).first).to_be_visible()
+    expect(panel.get_by_role("link",name="Xem đơn hàng",exact=True)).to_have_attribute("href","#/orders/"+order["id"])
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    page.screenshot(path=screens/f"receipt-context-{w}.png",full_page=True)
+    geometry=page.evaluate("""()=>{const metrics=s=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);return{x:r.x,y:r.y,w:r.width,h:r.height,bg:c.backgroundColor,color:c.color,border:c.borderTopColor}};return{width:innerWidth,height:innerHeight,panel:metrics('.business-success-panel'),heading:metrics('#checkout-business-success-title'),cta:metrics('.success-order-link'),context:metrics('.receipt-context'),scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight}}""")
+    ref=geometry["panel"];cta=geometry["cta"]
+    assert abs(ref["x"]-(24 if w==390 else 360))<1 and abs(ref["y"]-136)<1 and abs(ref["w"]-(342 if w==390 else 720))<1,geometry
+    assert ref["h"]>=(428 if w==390 else 468) and ref["bg"]=="rgb(230, 239, 231)" and ref["border"]=="rgb(201, 220, 207)",geometry
+    assert geometry["heading"]["color"]=="rgb(47, 107, 80)" and cta["bg"]=="rgb(36, 33, 29)" and cta["h"]==48,geometry
+    assert abs(cta["w"]-(302 if w==390 else 260))<1 and cta["y"]+cta["h"]<=ref["y"]+ref["h"],geometry
+    page.screenshot(path=screens/f"receipt-context-{w}-viewport.png")
+    page.screenshot(path=screens/f"receipt-context-{w}-full.png",full_page=True)
+    (screens/f"receipt-geometry-{w}.json").write_text(json.dumps(geometry,indent=2))
+    print(f"PASS B2B receipt structural {w}x{geometry['height']}: panel {ref['w']}x{ref['h']} at ({ref['x']},{ref['y']}), CTA {cta['w']}x{cta['h']}",flush=True)
    receipt_context(width)
    if PLACE_FAKE:
     # One order only; inspect the SAME owner-scoped persisted receipt after
@@ -131,7 +148,7 @@ with sync_playwright() as p:
     receipt_context(other)
     assert len(req(customer,"GET","/orders"))==before_orders+1
     print("PASS one isolated fake COD order; actual persisted business/quotation visible at both 390 and 1440 after reload",flush=True)
-   page.get_by_role("link",name="Xem chi tiết đơn hàng").click()
+   page.get_by_role("link",name="Xem đơn hàng").click()
    expect(page.get_by_text("2 bộ × Bộ 4 QA",exact=False).first).to_be_visible()
   else:
    expect(button(page,"Đặt hàng")).to_be_enabled()

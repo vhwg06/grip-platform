@@ -246,3 +246,42 @@
 .gr-commerce.checkout-view .receipt-context dt{color:var(--muted)}
 .gr-commerce.checkout-view .receipt-context dd{min-width:0;max-width:100%;overflow-wrap:anywhere;color:var(--ink)}
 .gr-commerce.checkout-view .receipt-context dl>div:last-child dd{color:var(--accent)}
+
+/* Verified direct B2B success references 1077:20749/20762. Source sampled
+ * pale-green surface and border are scoped semantic variants of success;
+ * dynamic real Pack/reference content may expand the minimum panel height. */
+.gr-commerce.narrow.business-receipt{max-width:768px;padding:72px 24px 56px}
+.gr-commerce.business-receipt .business-success-panel{
+ --receipt-success-surface:#e6efe7;--receipt-success-border:#c9dccf;
+ background:var(--receipt-success-surface);border:1px solid var(--receipt-success-border);
+ border-radius:var(--radius-surface);min-height:468px;padding:31px;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere
+}
+.gr-commerce.business-receipt .business-success-panel h1{color:var(--success);font:600 28px/34px var(--font);letter-spacing:-.2px;margin:0 0 12px}
+.gr-commerce.business-receipt .business-success-panel .success-intro{margin:0 0 30px}
+.gr-commerce.business-receipt .success-order{width:100%;margin:0 0 12px}
+.gr-commerce.business-receipt .success-order-code dt{font:var(--label);color:var(--muted)}
+.gr-commerce.business-receipt .success-order-code dd{font:var(--section-heading);margin-top:10px;overflow-wrap:anywhere}
+.gr-commerce.business-receipt .success-order-total{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:18px}
+.gr-commerce.business-receipt .success-order-total dd{font:var(--body);font-weight:500}
+.gr-commerce.business-receipt .success-coupon{font:var(--label);color:var(--muted);margin:4px 0 10px}
+.gr-commerce.business-receipt .receipt-context{width:min(100%,360px);max-width:100%;border-color:var(--receipt-success-border);margin:0 0 10px;padding:6px 12px}
+.gr-commerce.business-receipt .receipt-context dl>div:last-child dd{color:var(--accent)}
+.gr-commerce.business-receipt .success-packs{font:var(--label);font-weight:400;margin:0 0 8px;width:100%;min-width:0}
+.gr-commerce.business-receipt .success-packs h2{font:var(--label);color:var(--muted);margin:0 0 4px}
+.gr-commerce.business-receipt .success-packs ul{margin:0;padding-left:18px}
+.gr-commerce.business-receipt .success-packs li{overflow-wrap:anywhere}
+.gr-commerce.business-receipt .success-help{font:var(--label);font-weight:400;color:var(--muted);margin:8px 0 20px}
+.gr-commerce.business-receipt .success-order-link{background:var(--ink);color:var(--surface);width:260px;max-width:100%;min-height:48px;margin-top:auto;justify-content:flex-start;padding:0 12px}
+.gr-commerce.business-receipt .success-order-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:650px){
+ .gr-commerce.narrow.business-receipt{padding:72px 24px 56px}
+ .gr-commerce.business-receipt .business-success-panel{min-height:428px;padding:19px}
+ .gr-commerce.business-receipt .business-success-panel h1{font:600 24px/30px var(--font);margin-bottom:10px}
+ .gr-commerce.business-receipt .business-success-panel .success-intro{margin-bottom:24px}
+ .gr-commerce.business-receipt .success-order{margin-bottom:8px}
+ .gr-commerce.business-receipt .success-order-code dd{margin-top:8px}
+ .gr-commerce.business-receipt .success-order-total{margin-top:14px}
+ .gr-commerce.business-receipt .receipt-context{width:min(100%,264px);padding:5px 11px;margin-bottom:8px}
+ .gr-commerce.business-receipt .success-help{margin:6px 0 14px}
+ .gr-commerce.business-receipt .success-order-link{width:100%;justify-content:center}
+}
