@@ -172,3 +172,57 @@
  .gr-commerce.cart-stage .cartline .line-actions .link:first-child{grid-area:remove;justify-self:end;min-width:44px;text-align:center}
  .gr-commerce.cart-stage .cartline .line-actions .link:nth-child(2){grid-area:save;justify-self:start;background:transparent;padding:4px 0;min-height:24px;line-height:20px;text-decoration:underline}
 }
+
+/* Buyer / payment / review: verified source hierarchy, with actual supported
+ * services and payment modes rather than invented provider-specific data. */
+.gr-commerce.checkout-view .page-title.has-context{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.gr-commerce.checkout-view .page-heading-copy{min-width:0}
+.gr-commerce.checkout-view .purchase-context-card{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--canvas);border:1px solid var(--line);border-radius:var(--radius-control);padding:10px 15px;flex:0 1 264px;min-width:0;font:var(--label)}
+.gr-commerce.checkout-view .purchase-context-card>div{min-width:0;overflow-wrap:anywhere}
+.gr-commerce.checkout-view .purchase-context-card small{display:inline}
+.gr-commerce.checkout-view .purchase-context-card strong{font:var(--body)}
+.gr-commerce.checkout-view .purchase-context-card .quotation-ref{color:var(--accent);display:block;margin-top:4px}
+.gr-commerce.checkout-view .purchase-context-card a{white-space:nowrap;text-decoration:none;padding:4px}
+.gr-commerce.checkout-view .buyer-form{gap:32px}
+.gr-commerce.checkout-view .buyer-group{gap:28px}
+.gr-commerce.checkout-view .buyer-group h2{margin-bottom:0}
+.gr-commerce.checkout-view .delivery-estimate{display:grid;gap:4px;background:var(--canvas);border-radius:var(--radius-control);padding:16px 20px}
+.gr-commerce.checkout-view .delivery-estimate p{margin:0}
+.gr-commerce.checkout-view .checkout-schedule{font:var(--label);color:var(--accent)}
+.gr-commerce.checkout-view .payment-form{gap:28px}
+.gr-commerce.checkout-view .payment-form .payment-methods{gap:12px}
+.gr-commerce.checkout-view .payment-method{min-height:80px;border:1px solid var(--line);border-radius:var(--radius-control);padding:16px 20px;background:var(--surface);gap:16px}
+.gr-commerce.checkout-view .payment-method.selected{border-color:var(--accent);background:var(--subtle)}
+.gr-commerce.checkout-view .payment-method input{accent-color:var(--accent);flex:none}
+.gr-commerce.checkout-view .payment-method small{margin-top:4px}
+.gr-commerce.checkout-view .payment-form>.check{margin:8px 0 16px}
+.gr-commerce.checkout-view .payment-form .checkout-cta,.gr-commerce.checkout-view .buyer-form .checkout-cta{min-width:260px}
+.gr-commerce.checkout-view .review-recap{gap:28px}
+.gr-commerce.checkout-view .recap-block{border-bottom:1px solid var(--line);padding:0 0 20px}
+.gr-commerce.checkout-view .recap-block .block-title{margin-bottom:14px}
+.gr-commerce.checkout-view .recap-block .block-title a{font:var(--label);text-decoration:none}
+.gr-commerce.checkout-view .recap-block strong{font-weight:400}
+.gr-commerce.checkout-view .recap-block p{margin:6px 0}
+.gr-commerce.checkout-view .review-placement{display:grid;gap:16px;padding-top:20px;border-top:1px solid var(--line);margin-top:28px}
+.gr-commerce.checkout-view .review-placement .checkout-cta{width:100%;min-width:0}
+.gr-commerce.checkout-view .review-placement p{margin-bottom:0;font:var(--label)}
+@media(min-width:1024px){
+ .gr-commerce.form-stage .summary-items{margin:12px 0 16px;padding-bottom:10px}
+ .gr-commerce.checkout-view .purchase-context-card{margin-top:6px}
+ .gr-commerce.review-stage .summary .rows>div.total{display:grid;gap:8px}
+ .gr-commerce.review-stage .summary .rows>div.total dd{text-align:left}
+ .gr-commerce.form-stage .summary-items:not(.pack-lines){display:none}
+}
+@media(max-width:650px){
+ .gr-commerce.checkout-view .page-title{margin-bottom:10px}
+ .gr-commerce.checkout-view .page-title.has-context{display:grid;gap:4px}
+ .gr-commerce.checkout-view .purchase-context-card{padding:4px 12px}
+ .gr-commerce.checkout-view .buyer-form{gap:32px}
+ .gr-commerce.checkout-view .buyer-group{gap:24px}
+ .gr-commerce.checkout-view .payment-form .checkout-cta,.gr-commerce.checkout-view .buyer-form .checkout-cta{width:100%;min-width:0}
+ .gr-commerce.checkout-view .review-placement{margin-top:16px}
+ .gr-commerce.review-stage .summary{margin-top:24px}
+}
+
+.gr-commerce.checkout-view .purchase-context-card strong{margin-left:4px}
+@media(max-width:650px){.gr-commerce.review-stage .summary .rows>div.total{display:grid;gap:6px}.gr-commerce.review-stage .summary .rows>div.total dd{text-align:left;font:var(--page-heading)}}

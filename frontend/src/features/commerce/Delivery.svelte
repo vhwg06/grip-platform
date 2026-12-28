@@ -1,30 +1,32 @@
 <script lang="ts">
-  import {fulfillment,purchaseContext,emptySelection,deliveryOptionsRevision} from './checkout-state';
+  import {fulfillment,purchaseContext,emptySelection,deliveryOptionsRevision,deliveryPreview} from './checkout-state';
   import {assemblyConsentKey,currentAssemblyConsent} from './assembly-consent';
   import type {DeliveryOption} from './checkout-state';
   import type {OrderService} from './api';
   import {cartLines} from './cart';
   import type {CartLine} from './domain';
   import {money} from './domain'; import {draft,errText} from './order-view';
-  import {onMount} from 'svelte';
+  import {onMount,type Snippet} from 'svelte';
   import {viewer,refreshViewer} from '../accountbiz/session';
-  let {api}:{api:OrderService}=$props();
+  let {api,children}:{api:OrderService;children?:Snippet}=$props();
   let options=$state<DeliveryOption[]>([]),error=$state(''),pending=$state(false),retry=$state(0);
   let business=$state<{id:string;name:string;status:string}[]>([]),addresses=$state<{id:string;label:string;contact:string;address:string;primary:boolean}[]>([]);
-  let chosenAddress=$state(''),offeredAddress=$state(''),addressNotice=$state(''),addressLoading=$state(true);
-  const option=$derived(options.find(o=>o.id===$fulfillment.option_id));
+  let chosenAddress=$state(''),offeredAddress=$state(''),addressNotice=$state(''),addressLoading=$state(true),businessLoaded=$state(false);
+  const option=$derived(options.find(o=>o.id===$fulfillment.option_id&&o.zone===$fulfillment.zone));
+  const contextUnavailable=$derived(businessLoaded&&!!$purchaseContext&&!business.some(b=>b.id===$purchaseContext?.businessId));
+  $effect(()=>{deliveryPreview.set(!pending&&!error&&option?.slots.length?option:null);});
   const selectedZone=$derived($fulfillment.zone);
   
   onMount(()=>{let active=true;void refreshViewer().then(async person=>{
     if(!person||!active)return;
     const [bs,xs]=await Promise.all([api.businesses(),api.addresses()]);
-    if(!active)return;business=bs.filter(x=>x.status==='active');addresses=xs;
+    if(!active)return;business=bs.filter(x=>x.status==='active');addresses=xs;businessLoaded=true;
     const preferred=xs.find(a=>a.primary);
     if(preferred&&!$draft.delivery_address.trim()&&!$draft.recipient.trim()){applyAddress(preferred.id);addressNotice='Đã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.'}
-  }).catch(e=>{if(active)addressNotice='Không tải được sổ địa chỉ. Bạn vẫn có thể nhập thông tin nhận hàng.'}).finally(()=>{if(active)addressLoading=false});return()=>{active=false};});
+  }).catch(e=>{if(active)addressNotice='Không tải được sổ địa chỉ. Bạn vẫn có thể nhập thông tin nhận hàng.'}).finally(()=>{if(active)addressLoading=false});return()=>{active=false;deliveryPreview.set(null)};});
   $effect(()=>{const zone=selectedZone;void retry;void $deliveryOptionsRevision;if(!zone){options=[];return;}let current=true;pending=true;error='';api.options(zone).then(d=>{if(current)options=d.options}).catch(e=>{if(current){options=[];error=errText(e)}}).finally(()=>{if(current)pending=false});return()=>{current=false};});
-  function area(value:string){fulfillment.update(f=>({...emptySelection(),zone:value,assembly_lines:f.assembly_lines}));}
-  function service(value:string){const selected=options.find(o=>o.id===value);fulfillment.update(f=>({...f,option_id:value,method:selected?.method||'',slot:'',assembly_lines:selected?.assembly_vnd!=null?f.assembly_lines.filter(a=>selected.assembly_eligible_variants.some(v=>v.product_id===a.product_id&&v.variant_id===a.variant_id)):[],assembly_unit_fee_vnd:selected?.assembly_vnd??null,assembly_consent_key:null,alternate_collector:''}));}
+  function area(value:string){deliveryPreview.set(null);fulfillment.update(f=>({...emptySelection(),zone:value,assembly_lines:f.assembly_lines}));}
+  function service(value:string){deliveryPreview.set(null);const selected=options.find(o=>o.id===value);fulfillment.update(f=>({...f,option_id:value,method:selected?.method||'',slot:'',assembly_lines:selected?.assembly_vnd!=null?f.assembly_lines.filter(a=>selected.assembly_eligible_variants.some(v=>v.product_id===a.product_id&&v.variant_id===a.variant_id)):[],assembly_unit_fee_vnd:selected?.assembly_vnd??null,assembly_consent_key:null,alternate_collector:''}));}
   const eligible=$derived($cartLines.filter(l=>option?.assembly_eligible_variants?.some(x=>x.product_id===l.id&&x.variant_id===l.variantId)));
   const selectedQty=(l:CartLine)=>$fulfillment.assembly_lines.find(x=>x.product_id===l.id&&x.variant_id===l.variantId)?.quantity||0;
   function setAssembly(l:CartLine,n:number){if(!l.variantId)return; const q=Math.max(0,Math.min(l.quantity,Math.trunc(n)||0));fulfillment.update(f=>({...f,assembly_lines:[...f.assembly_lines.filter(x=>x.product_id!==l.id||x.variant_id!==l.variantId),...(q?[{product_id:l.id,variant_id:l.variantId!,quantity:q}]:[])],assembly_consent_key:null}));}
@@ -37,16 +39,18 @@
   function cancelAddress(){offeredAddress='';}
   function buyer(value:string){const b=business.find(b=>b.id===value);purchaseContext.set(b?{businessId:b.id,businessName:b.name}:null);}
 </script>
-{#if $purchaseContext?.handoffId}<p class="panel"><strong>Mua cho: {$purchaseContext.businessName||'Doanh nghiệp'}</strong><br/>Từ báo giá: {$purchaseContext.quotationRef||$purchaseContext.handoffId}</p>
-{:else if business.length}<label class="field">Ngữ cảnh mua hàng<select value={$purchaseContext?.businessId||''} onchange={e=>buyer(e.currentTarget.value)}><option value="">Mua cá nhân</option>{#each business as b}<option value={b.id}>{b.name}</option>{/each}</select></label>{/if}
+{#if contextUnavailable}<p class="error" role="alert">Ngữ cảnh doanh nghiệp hiện không khả dụng. {#if $purchaseContext?.handoffId}Quay về báo giá để kiểm tra lựa chọn.{:else}Chọn mua cá nhân hoặc một doanh nghiệp đang hoạt động.{/if}</p>{/if}
+{#if !$purchaseContext?.handoffId&&(business.length||contextUnavailable)}<label class="field">Ngữ cảnh mua hàng<select id="checkout-business" value={$purchaseContext?.businessId||''} onchange={e=>buyer(e.currentTarget.value)}>{#if contextUnavailable}<option value={$purchaseContext?.businessId} disabled>{$purchaseContext?.businessName||'Doanh nghiệp'} · Không khả dụng</option>{/if}<option value="">Mua cá nhân</option>{#each business as b}<option value={b.id}>{b.name}</option>{/each}</select></label>{/if}
 {#if !$viewer&&!addressLoading}<p><a class="link" href="#/account/sign-in?returnTo=%2Fcheckout">Đăng nhập để dùng thông tin giao hàng đã lưu</a></p>{/if}
 {#if addresses.length&&$fulfillment.method!=='pickup'}<label class="field">Chọn địa chỉ đã lưu<select value={offeredAddress||chosenAddress} onchange={e=>saved(e.currentTarget.value)}><option value="">Nhập mới</option>{#each addresses as a}<option value={a.id}>{a.label}{a.primary?' (Mặc định)':''} · {a.address}</option>{/each}</select></label>{/if}
 {#if offeredAddress&&$fulfillment.method!=='pickup'}<div class="panel"><p>Thay địa chỉ và người nhận trong đơn này bằng thông tin đã lưu?</p><button type="button" class="link" onclick={()=>applyAddress(offeredAddress)}>Dùng địa chỉ này</button> · <button type="button" class="link" onclick={cancelAddress}>Giữ thông tin hiện tại</button></div>{/if}
 {#if addressNotice&&$fulfillment.method!=='pickup'}<small role="status">{addressNotice}</small>{/if}
+{@render children?.()}
 <label class="field">Khu vực nhận hàng<select required value={$fulfillment.zone} onchange={e=>area(e.currentTarget.value)}><option value="">Chọn khu vực</option><option value="HCM">TP. Hồ Chí Minh</option><option value="HN">Hà Nội</option><option value="VN">Tỉnh thành khác</option></select></label>
 {#if pending}<p role="status">Đang tải lựa chọn nhận hàng…</p>{:else if error}<p class="error" role="alert">{error} <button type="button" class="link" onclick={()=>retry++}>Thử lại</button></p>
 {:else if $fulfillment.zone}<label class="field">Hình thức nhận hàng<select required value={$fulfillment.option_id} onchange={e=>service(e.currentTarget.value)}><option value="">Chọn dịch vụ</option>{#each options as o}<option value={o.id} disabled={!o.slots.length}>{o.label} · {money(o.fee_vnd)}</option>{/each}</select></label>{/if}
 {#if option}
+ <div class="delivery-estimate" role="status"><strong>{option.label}</strong><span>Phí dịch vụ dự kiến: {money(option.fee_vnd)}</span>{#if $fulfillment.slot}<span>Lịch đã chọn: {$fulfillment.slot}</span>{/if}<small>Kiểm tra lại phí và lịch trước khi thanh toán.</small></div>
  <label class="field">Lịch khả dụng<select required bind:value={$fulfillment.slot}><option value="">Chọn ngày</option>{#each option.slots as s}<option value={s}>{s}</option>{/each}</select></label>
  {#if option.method==='pickup'}<p><strong>Điểm nhận:</strong> {option.venue||option.label}</p><label class="field">Người nhận thay (nếu có)<input bind:value={$fulfillment.alternate_collector} maxlength="100"/></label><small>Chỉ đến điểm nhận sau khi có xác nhận sẵn sàng.</small>{/if}
  {#if option.assembly_vnd!=null&&eligible.length}<fieldset class="panel stack"><legend>Lắp đặt theo sản phẩm · {money(option.assembly_vnd)}/sp</legend>{#each eligible as l(l.key)}
