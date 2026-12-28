@@ -90,3 +90,10 @@
  .account-page .delivery-empty-copy h2{font-size:19px;line-height:26px}
  .account-page .delivery-empty-add:not(:disabled){width:100%;min-height:48px}
 }
+
+/* Corroborated mobile Add delivery crop 840:2111; 720px source 838:1448
+   has no equivalent footer. Keep this in Account's add form only. */
+.account-page .delivery-add-future-note{display:none}
+@media(max-width:639px){
+ .account-page .delivery-add-future-note{display:block}
+}
