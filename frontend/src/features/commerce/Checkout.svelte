@@ -37,6 +37,7 @@
   const receiptBusiness=$derived(receipt?.checkout_snapshot?.business?.business_name?.trim()||'');
   const receiptQuotation=$derived(receipt?.checkout_snapshot?.handoff?.quotation_ref?.trim()||'');
   const businessReceipt=$derived(!!receipt&&(!!receiptBusiness||!!receiptQuotation));
+  const personalReceipt=$derived(!!receipt&&!!api&&!businessReceipt);
   const receiptCoupon=$derived(receipt?.checkout_snapshot?.commercial?.coupon?.code||'');
   const receiptCouponDiscount=$derived((receipt?.checkout_snapshot?.commercial?.coupon_discount_vnd??0)+(receipt?.checkout_snapshot?.commercial?.shipping_discount_vnd??0));
   const step=$derived(path.startsWith('/checkout/success')?4:path==='/checkout/review'?3:path==='/checkout/payment'?2:path==='/checkout'?1:0);
@@ -169,7 +170,7 @@
 </script>
 
 {#if step===4}
-<div class={["gr-commerce","narrow","checkout-view",businessReceipt&&"business-receipt"]} data-figma-node={businessReceipt?(mobileCheckout.current?'1077:20762':'1077:20749'):'864:5500'}>
+<div class={["gr-commerce","narrow","checkout-view",businessReceipt&&"business-receipt",personalReceipt&&"personal-receipt"]} data-figma-node={businessReceipt?(mobileCheckout.current?'1077:20762':'1077:20749'):(mobileCheckout.current?'864:5503':'864:5500')}>
   {#if receiptBusy}<h1 role="status">Đang kiểm tra đơn hàng…</h1>{:else if receipt}
     {#if businessReceipt}
       <section class="business-success-panel" aria-labelledby="checkout-business-success-title">
@@ -191,6 +192,23 @@
         {/if}
         <p class="success-help">Tra cứu bằng mã đơn và số điện thoại.</p>
         <a class="call success-order-link" href={'#/orders/'+encodeURIComponent(receipt.id)}>Xem đơn hàng</a>
+      </section>
+    {:else if personalReceipt}
+      <section class="personal-success-panel" aria-labelledby="checkout-personal-success-title">
+        <h1 id="checkout-personal-success-title">Đặt hàng thành công</h1>
+        <p class="success-intro">Đơn hàng của bạn đã được tạo.</p>
+        <dl class="success-order">
+          <div class="success-order-code"><dt>Mã đơn hàng</dt><dd>{receipt.code||receipt.id}</dd></div>
+          <div class="success-order-total"><dt>Tổng đơn hàng</dt><dd>{money(receipt.total_vnd)}</dd></div>
+        </dl>
+        {#if receiptCoupon&&receiptCouponDiscount>0}<p class="success-coupon">{receiptCoupon} đã áp dụng · tiết kiệm {money(receiptCouponDiscount)}.</p>{/if}
+        {#if receipt.items.some(l=>packName(l.pack))}
+          <section class="success-packs" aria-label="Quy cách sản phẩm đã đặt"><h2>Quy cách sản phẩm đã đặt</h2>
+            <ul>{#each receipt.items.filter(l=>packName(l.pack)) as l}<li>{l.name}{#if configurationWithoutPack(l.variant_label,l.pack)} · {configurationWithoutPack(l.variant_label,l.pack)}{/if} · {packQuantityLabel(l.quantity,l.pack,l.pack_details)}{#if packCompositionLabel(l.pack,l.pack_details)} · {packCompositionLabel(l.pack,l.pack_details)}{/if}</li>{/each}</ul>
+          </section>
+        {/if}
+        <p class="success-help">Tra cứu bằng mã đơn và số điện thoại.</p>
+        <a class="call success-order-link" href={'#/orders/'+encodeURIComponent(receipt.id)}>Xem chi tiết đơn hàng</a>
       </section>
     {:else}
     <div class="eyebrow">GRIP / {api?'ĐƠN HÀNG':'ĐƠN DEMO'}</div>
