@@ -1,0 +1,446 @@
+{
+  "320-add-geometry": {
+    "geometry": {
+      "viewport": [
+        320,
+        780
+      ],
+      "document": [
+        320,
+        791
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Mở menu",
+          "disabled": false,
+          "checked": false,
+          "x": 250.46875,
+          "y": 11.5,
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Các mục tài khoản +",
+          "disabled": false,
+          "checked": false,
+          "x": 144,
+          "y": 96,
+          "w": 152,
+          "h": 42
+        },
+        {
+          "tag": "INPUT",
+          "label": "Tên địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 44,
+          "y": 298,
+          "w": 232,
+          "h": 52
+        },
+        {
+          "tag": "INPUT",
+          "label": "Người nhận và liên hệ",
+          "disabled": false,
+          "checked": false,
+          "x": 44,
+          "y": 390,
+          "w": 232,
+          "h": 52
+        },
+        {
+          "tag": "TEXTAREA",
+          "label": "Địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 44,
+          "y": 482,
+          "w": 232,
+          "h": 112
+        },
+        {
+          "tag": "INPUT",
+          "label": "Đặt làm mặc định",
+          "disabled": false,
+          "checked": true,
+          "x": 48,
+          "y": 613,
+          "w": 13,
+          "h": 13
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Lưu địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 44,
+          "y": 645,
+          "w": 118.203125,
+          "h": 48
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Hủy",
+          "disabled": false,
+          "checked": false,
+          "x": 178.203125,
+          "y": 645,
+          "w": 74.609375,
+          "h": 48
+        }
+      ]
+    },
+    "footer": {
+      "text": "Thông tin này có thể dùng cho các lần mua sau.",
+      "box": {
+        "x": 24,
+        "y": 729,
+        "w": 272,
+        "h": 38
+      },
+      "lineHeight": "19px",
+      "color": "rgb(111, 103, 94)",
+      "lines": [
+        {
+          "x": 24,
+          "y": 730,
+          "w": 254,
+          "h": 17
+        },
+        {
+          "x": 24,
+          "y": 749,
+          "w": 24,
+          "h": 17
+        }
+      ]
+    }
+  },
+  "320-add": {
+    "sha256": "f13b006302e9096008b51b469cbc2d49f5860c964ca237a3c0a18c9935db2717",
+    "viewport": {
+      "width": 320,
+      "height": 780
+    },
+    "scrollWidth": 320
+  },
+  "390-add-geometry": {
+    "geometry": {
+      "viewport": [
+        390,
+        780
+      ],
+      "document": [
+        390,
+        780
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Mở menu",
+          "disabled": false,
+          "checked": false,
+          "x": 314,
+          "y": 11.5,
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Các mục tài khoản +",
+          "disabled": false,
+          "checked": false,
+          "x": 214,
+          "y": 96,
+          "w": 152,
+          "h": 42
+        },
+        {
+          "tag": "INPUT",
+          "label": "Tên địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 44,
+          "y": 298,
+          "w": 302,
+          "h": 52
+        },
+        {
+          "tag": "INPUT",
+          "label": "Người nhận và liên hệ",
+          "disabled": false,
+          "checked": false,
+          "x": 44,
+          "y": 390,
+          "w": 302,
+          "h": 52
+        },
+        {
+          "tag": "TEXTAREA",
+          "label": "Địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 44,
+          "y": 482,
+          "w": 302,
+          "h": 112
+        },
+        {
+          "tag": "INPUT",
+          "label": "Đặt làm mặc định",
+          "disabled": false,
+          "checked": true,
+          "x": 48,
+          "y": 613,
+          "w": 13,
+          "h": 13
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Lưu địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 44,
+          "y": 645,
+          "w": 118.203125,
+          "h": 48
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Hủy",
+          "disabled": false,
+          "checked": false,
+          "x": 178.203125,
+          "y": 645,
+          "w": 74.609375,
+          "h": 48
+        }
+      ]
+    },
+    "footer": {
+      "text": "Thông tin này có thể dùng cho các lần mua sau.",
+      "box": {
+        "x": 24,
+        "y": 729,
+        "w": 342,
+        "h": 19
+      },
+      "lineHeight": "19px",
+      "color": "rgb(111, 103, 94)",
+      "lines": [
+        {
+          "x": 24,
+          "y": 730,
+          "w": 281,
+          "h": 17
+        }
+      ]
+    }
+  },
+  "390-add": {
+    "sha256": "db1cda859207c949af91745473b176cc007b0556615fb8f32b0f417ae3444fca",
+    "viewport": {
+      "width": 390,
+      "height": 780
+    },
+    "scrollWidth": 390
+  },
+  "720-add-geometry": {
+    "geometry": {
+      "viewport": [
+        720,
+        780
+      ],
+      "document": [
+        720,
+        780
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Mở menu",
+          "disabled": false,
+          "checked": false,
+          "x": 644,
+          "y": 11.5,
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Các mục tài khoản +",
+          "disabled": false,
+          "checked": false,
+          "x": 536.328125,
+          "y": 96,
+          "w": 152,
+          "h": 42
+        },
+        {
+          "tag": "INPUT",
+          "label": "Tên địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 51.671875,
+          "y": 298,
+          "w": 616.65625,
+          "h": 52
+        },
+        {
+          "tag": "INPUT",
+          "label": "Người nhận và liên hệ",
+          "disabled": false,
+          "checked": false,
+          "x": 51.671875,
+          "y": 390,
+          "w": 616.65625,
+          "h": 52
+        },
+        {
+          "tag": "TEXTAREA",
+          "label": "Địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 51.671875,
+          "y": 482,
+          "w": 616.65625,
+          "h": 112
+        },
+        {
+          "tag": "INPUT",
+          "label": "Đặt làm mặc định",
+          "disabled": false,
+          "checked": true,
+          "x": 55.671875,
+          "y": 613,
+          "w": 13,
+          "h": 13
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Lưu địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 51.671875,
+          "y": 645,
+          "w": 118.203125,
+          "h": 48
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Hủy",
+          "disabled": false,
+          "checked": false,
+          "x": 185.875,
+          "y": 645,
+          "w": 74.609375,
+          "h": 48
+        }
+      ]
+    },
+    "footer": null
+  },
+  "720-add": {
+    "sha256": "92cfc00855901e3c2a29781347de2cca410c6fcfd0caeb9ac0b63fa28c4ef31d",
+    "viewport": {
+      "width": 720,
+      "height": 780
+    },
+    "scrollWidth": 720
+  },
+  "1440-add-geometry": {
+    "geometry": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Đăng xuất",
+          "disabled": false,
+          "checked": false,
+          "x": 63.359375,
+          "y": 648,
+          "w": 240,
+          "h": 48
+        },
+        {
+          "tag": "INPUT",
+          "label": "Tên địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 383.359375,
+          "y": 276,
+          "w": 969.28125,
+          "h": 52
+        },
+        {
+          "tag": "INPUT",
+          "label": "Người nhận và liên hệ",
+          "disabled": false,
+          "checked": false,
+          "x": 383.359375,
+          "y": 372,
+          "w": 969.28125,
+          "h": 52
+        },
+        {
+          "tag": "TEXTAREA",
+          "label": "Địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 383.359375,
+          "y": 468,
+          "w": 969.28125,
+          "h": 112
+        },
+        {
+          "tag": "INPUT",
+          "label": "Đặt làm mặc định",
+          "disabled": false,
+          "checked": true,
+          "x": 387.359375,
+          "y": 603,
+          "w": 13,
+          "h": 13
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Lưu địa chỉ",
+          "disabled": false,
+          "checked": false,
+          "x": 383.359375,
+          "y": 639,
+          "w": 118.203125,
+          "h": 48
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Hủy",
+          "disabled": false,
+          "checked": false,
+          "x": 517.5625,
+          "y": 639,
+          "w": 74.609375,
+          "h": 48
+        }
+      ]
+    },
+    "footer": null
+  },
+  "1440-add": {
+    "sha256": "da50dce97d3f9aac8fa09c361fa7fa8bc7277e361bdfb9c8e945bcaf0b6d84bc",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollWidth": 1440
+  }
+}
