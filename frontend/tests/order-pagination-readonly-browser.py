@@ -39,7 +39,7 @@ with sync_playwright() as pw:
         assert back.value.ok;expect(p.get_by_role('heading',name='Bạn chưa có đơn hàng',exact=True)).to_be_visible()
         count=len(reads);p.goto(web+'/#/account/delivery')
         expect(p.get_by_role('heading',name='Thông tin giao hàng',exact=True)).to_be_visible()
-        expect(p.get_by_text('Bạn chưa lưu địa chỉ nào.',exact=True)).to_be_visible()
+        expect(p.get_by_text('Bạn chưa lưu thông tin giao hàng.',exact=True)).to_be_visible()
         assert len(reads)==count
         with p.expect_response(lambda r:'/api/v1/orders/page?limit=2' in r.url and r.request.method=='GET') as returned:
             p.goto(web+'/#/account')
