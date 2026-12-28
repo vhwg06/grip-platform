@@ -68,8 +68,14 @@ with sync_playwright() as pw:
         p.goto(web+'/#/business/new?type=order&source=product&slug=moc&product=moc&variant=natural&qty=2')
         expect(h('Nhận tư vấn cho sản phẩm')).to_be_visible()
         expect(p.get_by_role('link',name='Quay lại sản phẩm')).to_have_attribute('href','#/products/moc')
-        expect(p.locator('.business-context').get_by_text('Ghế băng Mộc',exact=True)).to_be_visible()
+        expect(p.locator('.business-entry').get_by_text('Ghế băng Mộc',exact=True)).to_be_visible()
+        expect(h('Chưa tạo yêu cầu')).to_be_visible()
+        expect(p.get_by_label('Nhu cầu chính')).to_have_count(0)
+        before=user.get('business/requests?business_id='+org['id']).json()
+        p.get_by_role('link',name='Bắt đầu yêu cầu',exact=True).click()
+        expect(h('Hỗ trợ đặt hàng')).to_be_visible()
         expect(p.get_by_label('Số lượng / quy mô')).to_have_value('2')
+        assert user.get('business/requests?business_id='+org['id']).json()==before
         p.get_by_label('Nhu cầu chính').fill('Visual request '+str(width));p.get_by_label('Yêu cầu chi tiết').fill('Synthetic seat need')
         button('Gửi yêu cầu').click();expect(h('Đã tiếp nhận yêu cầu')).to_be_visible()
         card=p.locator('.business-sent').bounding_box();assert abs(card['x']+card['width']/2-width/2)<2
@@ -119,5 +125,5 @@ with sync_playwright() as pw:
         expect(button('Yêu cầu điều chỉnh')).to_have_count(0)
         d=request_detail(r['id']);assert d['request']['status']=='declined' and d['quotations'][-1]['id']==quote['id'] and d['handoff'] is None
         fits();assert not errors,errors;p.close()
-        print(f'PASS B2B {width}: compact intake and actual verified guide/product prestart, direct product form, centered exact-ID submitted, inline quote revision/focus, decline and unique timeline; no handoff/order',flush=True)
+        print(f'PASS B2B {width}: compact intake and actual verified guide/product prestart, typed product prestart/form, centered exact-ID submitted, inline quote revision/focus, decline and unique timeline; no handoff/order',flush=True)
     br.close();staff.dispose();user.dispose()
