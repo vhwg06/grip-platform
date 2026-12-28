@@ -1,0 +1,1389 @@
+[
+  {
+    "case": "CUSTOMER-baseline-review",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.",
+    "controls": []
+  },
+  {
+    "case": "OTHER-baseline-review",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.",
+    "controls": []
+  },
+  {
+    "case": "PUBLIC-baseline-review",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nĐăng nhập để kiểm tra quyền đánh giá",
+    "controls": []
+  },
+  {
+    "case": "local-cod-fixture-CUSTOMER-moc",
+    "receipt_visible": false,
+    "single_confirm": true,
+    "ordinary_local_only": true
+  },
+  {
+    "case": "CUSTOMER-current",
+    "path": "/checkout/success/<synthetic-order>",
+    "body": "Đến nội dung chính\nGRIP\nCheckout\nĐặt hàng thành công\n\nĐơn hàng của bạn đã được tạo.\n\nMã đơn hàng\n<synthetic-order>\nTổng đơn hàng\n3.270.000 ₫\n\nTra cứu bằng mã đơn và số điện thoại.\n\nXem chi tiết đơn hàng",
+    "controls": []
+  },
+  {
+    "case": "CUSTOMER-review-state",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.",
+    "controls": []
+  },
+  {
+    "case": "staff-order-state-CUSTOMER-moc",
+    "path": "/admin/orders/<synthetic-order>",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\n<synthetic-order>\n\nTheo dõi và xử lý đơn hàng.\n\nChi tiết đơn hàng\nChờ xác nhận\nNgười mua\n\nQA Local Review Buyer CUSTOMER · <synthetic-phone>\n\nQA Local Synthetic Street\n\nThời gian: 11:38:26 28/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 3.190.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 3.270.000 ₫\n\nThao tác\nĐã xác nhậnHủy đơn hàng\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nLịch sử đơn hàng",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã xác nhận",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy đơn hàng",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đổi lịch giao nhận",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đang vận chuyển",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "staff-action",
+    "path": "/admin/orders/<synthetic-order>",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\n<synthetic-order>\n\nTheo dõi và xử lý đơn hàng.\n\nChi tiết đơn hàng\nChờ xác nhận\nNgười mua\n\nQA Local Review Buyer CUSTOMER · <synthetic-phone>\n\nQA Local Synthetic Street\n\nThời gian: 11:38:26 28/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 3.190.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 3.270.000 ₫\n\nThao tác\nĐã xác nhậnHủy đơn hàng\n\nXác nhận chuyển sang “Đã xác nhận”?\n\nXác nhận\nHủy\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nLịch sử đơn hàng",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã xác nhận",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy đơn hàng",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Xác nhận",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đổi lịch giao nhận",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đang vận chuyển",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "staff-action",
+    "path": "/admin/orders/<synthetic-order>",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\n<synthetic-order>\n\nTheo dõi và xử lý đơn hàng.\n\nĐã cập nhật trạng thái.\n\nChi tiết đơn hàng\nĐã xác nhận\nNgười mua\n\nQA Local Review Buyer CUSTOMER · <synthetic-phone>\n\nQA Local Synthetic Street\n\nThời gian: 11:38:26 28/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 3.190.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 3.270.000 ₫\n\nThao tác\nĐang giaoHủy đơn hàng\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nLịch sử đơn hàng",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đang giao",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy đơn hàng",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đổi lịch giao nhận",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đang vận chuyển",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "staff-action",
+    "path": "/admin/orders/<synthetic-order>",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\n<synthetic-order>\n\nTheo dõi và xử lý đơn hàng.\n\nĐã cập nhật trạng thái.\n\nChi tiết đơn hàng\nĐã xác nhận\nNgười mua\n\nQA Local Review Buyer CUSTOMER · <synthetic-phone>\n\nQA Local Synthetic Street\n\nThời gian: 11:38:26 28/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 3.190.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 3.270.000 ₫\n\nThao tác\nĐang giaoHủy đơn hàng\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang chuẩn bị\n\nLịch hẹn: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nĐổi lịch giao nhận\nĐang vận chuyển\nXác nhận: Đang vận chuyển\nXác nhận\nHủy\nLịch sử đơn hàng",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đang giao",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy đơn hàng",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đổi lịch giao nhận",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đang vận chuyển",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Xác nhận",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "staff-action",
+    "path": "/admin/orders/<synthetic-order>",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\n<synthetic-order>\n\nTheo dõi và xử lý đơn hàng.\n\nĐã cập nhật nhóm giao nhận.\n\nChi tiết đơn hàng\nĐã xác nhận\nNgười mua\n\nQA Local Review Buyer CUSTOMER · <synthetic-phone>\n\nQA Local Synthetic Street\n\nThời gian: 11:38:26 28/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 3.190.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 3.270.000 ₫\n\nThao tác\nĐang giao\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang vận chuyển\n\nLịch hẹn: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nHoàn thành\nLịch sử đơn hàng",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đang giao",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hoàn thành",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "CUSTOMER-review-state",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.",
+    "controls": []
+  },
+  {
+    "case": "staff-action",
+    "path": "/admin/orders/<synthetic-order>",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\n<synthetic-order>\n\nTheo dõi và xử lý đơn hàng.\n\nĐã cập nhật nhóm giao nhận.\n\nChi tiết đơn hàng\nĐã xác nhận\nNgười mua\n\nQA Local Review Buyer CUSTOMER · <synthetic-phone>\n\nQA Local Synthetic Street\n\nThời gian: 11:38:26 28/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 3.190.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 3.270.000 ₫\n\nThao tác\nĐang giao\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nĐang vận chuyển\n\nLịch hẹn: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nHoàn thành\nXác nhận: Hoàn thành\nXác nhận\nHủy\nLịch sử đơn hàng",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đang giao",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hoàn thành",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Xác nhận",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "staff-action",
+    "path": "/admin/orders/<synthetic-order>",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\n<synthetic-order>\n\nTheo dõi và xử lý đơn hàng.\n\nĐã cập nhật nhóm giao nhận.\n\nChi tiết đơn hàng\nĐã giao\nNgười mua\n\nQA Local Review Buyer CUSTOMER · <synthetic-phone>\n\nQA Local Synthetic Street\n\nThời gian: 11:38:26 28/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 3.190.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 3.270.000 ₫\n\nThao tác\n\nKhông có thao tác ở trạng thái này.\n\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nHoàn thành\n\nLịch hẹn: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nLịch sử đơn hàng",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "CUSTOMER-review-state",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nViết đánh giá",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Viết đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "OTHER-review-state",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.",
+    "controls": []
+  },
+  {
+    "case": "CUSTOMER-click",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nViết đánh giá\nTrải nghiệm của bạn\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTiêu đề (không bắt buộc)\nNội dung đánh giá\nHãy tập trung vào trải nghiệm sử dụng sản phẩm, không đăng thông tin liên hệ cá nhân.\nGửi đánh giá\nHủy",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "1 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "2 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "3 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "4 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "5 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Tiêu đề (không bắt buộc)",
+        "type": "text",
+        "disabled": false
+      },
+      {
+        "tag": "TEXTAREA",
+        "txt": "",
+        "aria": null,
+        "lab": "Nội dung đánh giá",
+        "type": "textarea",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Gửi đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "CUSTOMER-checked",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nViết đánh giá\nTrải nghiệm của bạn\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTiêu đề (không bắt buộc)\nNội dung đánh giá\nHãy tập trung vào trải nghiệm sử dụng sản phẩm, không đăng thông tin liên hệ cá nhân.\nGửi đánh giá\nHủy",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "1 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "2 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "3 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "4 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "5 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Tiêu đề (không bắt buộc)",
+        "type": "text",
+        "disabled": false
+      },
+      {
+        "tag": "TEXTAREA",
+        "txt": "",
+        "aria": null,
+        "lab": "Nội dung đánh giá",
+        "type": "textarea",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Gửi đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "CUSTOMER-filled",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nViết đánh giá\nTrải nghiệm của bạn\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTiêu đề (không bắt buộc)\nNội dung đánh giá\nHãy tập trung vào trải nghiệm sử dụng sản phẩm, không đăng thông tin liên hệ cá nhân.\nGửi đánh giá\nHủy",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "1 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "2 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "3 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "4 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "5 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Tiêu đề (không bắt buộc)",
+        "type": "text",
+        "disabled": false
+      },
+      {
+        "tag": "TEXTAREA",
+        "txt": "",
+        "aria": null,
+        "lab": "Nội dung đánh giá",
+        "type": "textarea",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Gửi đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "CUSTOMER-filled",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nViết đánh giá\nTrải nghiệm của bạn\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTiêu đề (không bắt buộc)\nNội dung đánh giá\nHãy tập trung vào trải nghiệm sử dụng sản phẩm, không đăng thông tin liên hệ cá nhân.\nGửi đánh giá\nHủy",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "1 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "2 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "3 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "4 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "5 sao",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Tiêu đề (không bắt buộc)",
+        "type": "text",
+        "disabled": false
+      },
+      {
+        "tag": "TEXTAREA",
+        "txt": "",
+        "aria": null,
+        "lab": "Nội dung đánh giá",
+        "type": "textarea",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Gửi đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "CUSTOMER-click",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nBạn đã gửi đánh giá. Chỉ nhận xét được duyệt mới hiển thị công khai.",
+    "controls": []
+  },
+  {
+    "case": "PUBLIC-review-state",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nĐăng nhập để kiểm tra quyền đánh giá",
+    "controls": []
+  },
+  {
+    "case": "CUSTOMER-queue",
+    "path": "/admin/reviews",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nĐăng nhập quản trị\n\nPhiên này chỉ dành cho người vận hành.\n\nEmail quản trị\nMật khẩu quản trị\nDùng mã thiết lập quản trị\nĐăng nhập",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Email quản trị",
+        "type": "email",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Mật khẩu quản trị",
+        "type": "password",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Dùng mã thiết lập quản trị",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng nhập",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "STAFF-queue",
+    "path": "/admin/reviews",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\nQA R21 Negative Product\nmoc · 1/5\nChờ duyệt\nXem đánh giá\nTrang trước\nTrang sau",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Chờ duyệt",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã đăng",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã từ chối",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã ẩn",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Tìm kiếm",
+        "type": "search",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "txt": "Mọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao",
+        "aria": null,
+        "lab": "Số sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao",
+        "type": "select-one",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Từ ngày",
+        "type": "date",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Đến ngày",
+        "type": "date",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Lọc đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Xem đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Trang trước",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Trang sau",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "case": "staff-review-detail",
+    "path": "/admin/reviews",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nVề danh sách\nQA R21 Negative Product\n\nmoc · 1/5 · Chờ duyệt\n\nQA sandbox: ghế không thoải mái như kỳ vọng; phần đệm hơi cứng khi ngồi lâu.\n\nĐã xác minh đơn mua hàng.\n\nMở sản phẩm\nMở hồ sơ khách hàng\nMở đơn hàng\nPhê duyệt\nTừ chối\nLịch sử kiểm duyệt\n\nChưa có lịch sử.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Về danh sách",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "txt": "Mở sản phẩm",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Mở hồ sơ khách hàng",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Mở đơn hàng",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Phê duyệt",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Từ chối",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "STAFF-link",
+    "path": "/admin/orders/<synthetic-order>",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\n<synthetic-order>\n\nTheo dõi và xử lý đơn hàng.\n\nChi tiết đơn hàng\nĐã giao\nNgười mua\n\nQA Local Review Buyer CUSTOMER · <synthetic-phone>\n\nQA Local Synthetic Street\n\nThời gian: 11:38:26 28/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 3.190.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 3.270.000 ₫\n\nThao tác\n\nKhông có thao tác ở trạng thái này.\n\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nHoàn thành\n\nLịch hẹn: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nLịch sử đơn hàng",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "STAFF-queue",
+    "path": "/admin/reviews",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\nQA R21 Negative Product\nmoc · 1/5\nChờ duyệt\nXem đánh giá\nTrang trước\nTrang sau",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Chờ duyệt",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã đăng",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã từ chối",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã ẩn",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Tìm kiếm",
+        "type": "search",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "txt": "Mọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao",
+        "aria": null,
+        "lab": "Số sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao",
+        "type": "select-one",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Từ ngày",
+        "type": "date",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Đến ngày",
+        "type": "date",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Lọc đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Xem đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Trang trước",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Trang sau",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "case": "staff-review-detail",
+    "path": "/admin/reviews",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nVề danh sách\nQA R21 Negative Product\n\nmoc · 1/5 · Chờ duyệt\n\nQA sandbox: ghế không thoải mái như kỳ vọng; phần đệm hơi cứng khi ngồi lâu.\n\nĐã xác minh đơn mua hàng.\n\nMở sản phẩm\nMở hồ sơ khách hàng\nMở đơn hàng\nPhê duyệt\nTừ chối\nLịch sử kiểm duyệt\n\nChưa có lịch sử.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Về danh sách",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "txt": "Mở sản phẩm",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Mở hồ sơ khách hàng",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Mở đơn hàng",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Phê duyệt",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Từ chối",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "staff-action",
+    "path": "/admin/reviews",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nVề danh sách\nQA R21 Negative Product\n\nmoc · 1/5 · Chờ duyệt\n\nQA sandbox: ghế không thoải mái như kỳ vọng; phần đệm hơi cứng khi ngồi lâu.\n\nĐã xác minh đơn mua hàng.\n\nMở sản phẩm\nMở hồ sơ khách hàng\nMở đơn hàng\nPhê duyệt\nTừ chối\n\nXác nhận thao tác kiểm duyệt này?\n\nXác nhận\nHủy\nLịch sử kiểm duyệt\n\nChưa có lịch sử.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Về danh sách",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "txt": "Mở sản phẩm",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Mở hồ sơ khách hàng",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Mở đơn hàng",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Phê duyệt",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Từ chối",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Xác nhận",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Hủy",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "staff-action",
+    "path": "/admin/reviews",
+    "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\n\nKhông có đánh giá phù hợp.\n\nTrang trước\nTrang sau",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "Đăng xuất",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Chờ duyệt",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã đăng",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã từ chối",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Đã ẩn",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Tìm kiếm",
+        "type": "search",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "txt": "Mọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao",
+        "aria": null,
+        "lab": "Số sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao",
+        "type": "select-one",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Từ ngày",
+        "type": "date",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Đến ngày",
+        "type": "date",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Lọc đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Trang trước",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Trang sau",
+        "aria": null,
+        "lab": null,
+        "type": "button",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "case": "PUBLIC-review-state",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n1.0 / 5 · 1 đánh giá\n1 / 5 · QA R21 Negative Product\nKhách hàng GRIP · 28/12/2026 · Đã mua hàng\n\nQA sandbox: ghế không thoải mái như kỳ vọng; phần đệm hơi cứng khi ngồi lâu.\n\nĐăng nhập để kiểm tra quyền đánh giá",
+    "controls": []
+  },
+  {
+    "case": "PUBLIC-pdp",
+    "path": "/products/moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n 1.0 · 1 đánh giá\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tự nhiên\nMã sản phẩm:\nMOC-NATURAL\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\n 1.0 / 5 · 1 đánh giá\n\nXem tất cả đánh giá\nSản phẩm tương tự\n\nCác lựa chọn khác trong danh mục.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "txt": "",
+        "aria": "Xem ảnh: Ghế băng Mộc bọc vải Sage, chân gỗ",
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Gỗ tự nhiên",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Gỗ tối",
+        "type": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Giao hàng\nChọn khu vực để xem thời gian giao\n→",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Nhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "−",
+        "aria": "Giảm số lượng",
+        "lab": null,
+        "type": "submit",
+        "disabled": true
+      },
+      {
+        "tag": "INPUT",
+        "txt": "",
+        "aria": null,
+        "lab": "Số lượng",
+        "type": "number",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "+",
+        "aria": "Tăng số lượng",
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Thêm vào giỏ",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "txt": "Lưu sản phẩm",
+        "aria": null,
+        "lab": null,
+        "type": "submit",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "case": "local-cod-fixture-OTHER-moc",
+    "receipt_visible": false,
+    "single_confirm": true,
+    "ordinary_local_only": true
+  }
+]
