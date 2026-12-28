@@ -1,0 +1,52 @@
+{
+  "candidate": "b00340ddda739608a66653c353ac2513c97e1221",
+  "cases": [
+    {
+      "width": 320,
+      "start": "GRIP header link",
+      "tabs": [
+        [
+          "Sản phẩm",
+          "#/admin/products"
+        ],
+        [
+          "Khuyến mãi",
+          "#/admin/promotions"
+        ],
+        [
+          "Business Solutions",
+          "#/admin/business"
+        ]
+      ],
+      "destination": "http://127.0.0.1:5301/#/admin/business",
+      "heading": [
+        "Yêu cầu doanh nghiệp"
+      ],
+      "back": "http://127.0.0.1:5301/#/admin/content"
+    },
+    {
+      "width": 720,
+      "start": "GRIP header link",
+      "tabs": [
+        [
+          "Sản phẩm",
+          "#/admin/products"
+        ],
+        [
+          "Khuyến mãi",
+          "#/admin/promotions"
+        ],
+        [
+          "Business Solutions",
+          "#/admin/business"
+        ]
+      ],
+      "destination": "http://127.0.0.1:5301/#/admin/business",
+      "heading": [
+        "Yêu cầu doanh nghiệp"
+      ],
+      "back": "http://127.0.0.1:5301/#/admin/content"
+    }
+  ],
+  "note": "Initial run started with main focus at 320 and 720; normalized actual keyboard start at visible GRIP header and traversed real Tab navigation."
+}
