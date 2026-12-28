@@ -1,0 +1,550 @@
+{
+  "effects": [],
+  "grids": [],
+  "paints": [
+    {
+      "id": "S:87a1a3dd39d992abe0d17efd15c8cfc724c92c34,",
+      "name": "GRIP / Surface / Canvas",
+      "paints": [
+        {
+          "blendMode": "NORMAL",
+          "boundVariables": {},
+          "color": {
+            "b": 0.929411768913269,
+            "g": 0.9529411792755127,
+            "r": 0.9686274528503418
+          },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "S:b3cc193fdce33a4d95cf9c5e4c1084e3d4b3e3ba,",
+      "name": "GRIP / Surface / Elevated",
+      "paints": [
+        {
+          "blendMode": "NORMAL",
+          "boundVariables": {},
+          "color": {
+            "b": 0.9764705896377563,
+            "g": 0.9921568632125854,
+            "r": 1
+          },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "S:52c259399cdcf22c13d8d91a8e38779ea5fe8185,",
+      "name": "GRIP / Surface / Subtle",
+      "paints": [
+        {
+          "blendMode": "NORMAL",
+          "boundVariables": {},
+          "color": {
+            "b": 0.8941176533699036,
+            "g": 0.9254902005195618,
+            "r": 0.9450980424880981
+          },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "S:e416032585db611e95ae0cd7ace81056cb0fd276,",
+      "name": "GRIP / Ink / Primary",
+      "paints": [
+        {
+          "blendMode": "NORMAL",
+          "boundVariables": {},
+          "color": {
+            "b": 0.11372549086809158,
+            "g": 0.12941177189350128,
+            "r": 0.1411764770746231
+          },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "S:34ea0d49f49c0fe6f65de3e4742a4ff5dc09fc21,",
+      "name": "GRIP / Ink / Muted",
+      "paints": [
+        {
+          "blendMode": "NORMAL",
+          "boundVariables": {},
+          "color": {
+            "b": 0.3686274588108063,
+            "g": 0.40392157435417175,
+            "r": 0.43529412150382996
+          },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "S:37facdf948d79fca48259a282e1049fe443985d2,",
+      "name": "GRIP / Accent / Ochre",
+      "paints": [
+        {
+          "blendMode": "NORMAL",
+          "boundVariables": {},
+          "color": {
+            "b": 0.1411764770746231,
+            "g": 0.37254902720451355,
+            "r": 0.501960813999176
+          },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "S:bd1b0cf01955213639e27349d260641dc59e5da2,",
+      "name": "GRIP / Status / Success",
+      "paints": [
+        {
+          "blendMode": "NORMAL",
+          "boundVariables": {},
+          "color": {
+            "b": 0.3137255012989044,
+            "g": 0.41960784792900085,
+            "r": 0.18431372940540314
+          },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "S:f8e66c8313b4cedcfd014e6d83a7b3895d88821d,",
+      "name": "GRIP / Status / Danger",
+      "paints": [
+        {
+          "blendMode": "NORMAL",
+          "boundVariables": {},
+          "color": {
+            "b": 0.19607843458652496,
+            "g": 0.239215686917305,
+            "r": 0.6509804129600525
+          },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "S:d9c81506f365e54c08a3ea5bedcd7649ed99df61,",
+      "name": "GRIP / Status / Warning",
+      "paints": [
+        {
+          "blendMode": "NORMAL",
+          "boundVariables": {},
+          "color": {
+            "b": 0.12156862765550613,
+            "g": 0.4156862795352936,
+            "r": 0.6039215922355652
+          },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "S:b5ab31ff4e413f6c3ffbbf5daaccce2f881d29e2,",
+      "name": "GRIP / Border / Default",
+      "paints": [
+        {
+          "blendMode": "NORMAL",
+          "boundVariables": {},
+          "color": {
+            "b": 0.7686274647712708,
+            "g": 0.8156862854957581,
+            "r": 0.8470588326454163
+          },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "text": [
+    {
+      "fontFamily": "Geist",
+      "fontSize": 40,
+      "fontStyle": "SemiBold",
+      "id": "S:41980a90f49e1fbc0712f75b7d24bf2bbfe87614,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": -0.6000000238418579
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 44
+      },
+      "name": "GRIP / Type / Display"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 28,
+      "fontStyle": "SemiBold",
+      "id": "S:2899bf9651a3ccde470a700bf4da3ebb0468f8de,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": -0.30000001192092896
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 34
+      },
+      "name": "GRIP / Type / Title"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 16,
+      "fontStyle": "Regular",
+      "id": "S:7e9f52acedf8f8443aae081799bfd604d2999c41,",
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "name": "GRIP / Type / Body"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 13,
+      "fontStyle": "Medium",
+      "id": "S:459c6ae66088e0585246dba5f61c22ec3c685fdb,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.20000000298023224
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 18
+      },
+      "name": "GRIP / Type / Label"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 15,
+      "fontStyle": "Medium",
+      "id": "S:b3e352c000a3be1ab9f224f98f7d99bcc27f15f2,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.20000000298023224
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 20
+      },
+      "name": "GRIP / Type / Numeric"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 16,
+      "fontStyle": "Regular",
+      "id": "S:7a0bd11f7f23ff33f96b05e1a0c0ed3c93b813d3,",
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "name": "GRIP / Foundation v0 / Type / Body"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 48,
+      "fontStyle": "SemiBold",
+      "id": "S:0f28658468241cce17ead09e90e85f7dc3899a51,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": -0.6000000238418579
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 52
+      },
+      "name": "GRIP / Foundation v0 / Type / Display"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 24,
+      "fontStyle": "SemiBold",
+      "id": "S:be592985a611210d69110921a9d6b6b19d940a40,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": -0.10000000149011612
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 30
+      },
+      "name": "GRIP / Foundation v0 / Type / Section heading"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 32,
+      "fontStyle": "SemiBold",
+      "id": "S:cd792cd0d45fb17f610c6ec59f878602af0f28b3,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": -0.30000001192092896
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 38
+      },
+      "name": "GRIP / Foundation v0 / Type / Page heading"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 13,
+      "fontStyle": "Medium",
+      "id": "S:6819462246e5a6f01e2966f5b5148d570c7c6f14,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.20000000298023224
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 18
+      },
+      "name": "GRIP / Foundation v0 / Type / Label"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 15,
+      "fontStyle": "Medium",
+      "id": "S:59f11f9ed6a0a389e8442a68136ce5ffa66b8797,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.20000000298023224
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 20
+      },
+      "name": "GRIP / Foundation v0 / Type / Numeric"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 22,
+      "fontStyle": "SemiBold",
+      "id": "S:92171173bbde5534dcc9afe3983fca739efaabed,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": -0.10000000149011612
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 28
+      },
+      "name": "GRIP / Catalog Admin / Type / Section"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 32,
+      "fontStyle": "SemiBold",
+      "id": "S:0e43bac553b15a32ddd82ac927994d794dcb1c30,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": -0.4000000059604645
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 38
+      },
+      "name": "GRIP / Catalog Admin / Type / Display"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 28,
+      "fontStyle": "SemiBold",
+      "id": "S:dca1ac6ebc702656e6612dcd0fca8a860f6a7e68,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": -0.30000001192092896
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 34
+      },
+      "name": "GRIP / Catalog Admin / Type / Title"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 20,
+      "fontStyle": "SemiBold",
+      "id": "S:defda3d2326b6eedca9c170061e64653ec3c3de2,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": -0.10000000149011612
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 26
+      },
+      "name": "GRIP / Catalog Admin / Type / Popup"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 16,
+      "fontStyle": "SemiBold",
+      "id": "S:26ae972e87e17e6392cf7f6ed8036785d90e77a9,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 20
+      },
+      "name": "GRIP / Catalog Admin / Type / Popup Header"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 13,
+      "fontStyle": "Regular",
+      "id": "S:88c0a3d395a4bb88e7329b2c8d21be8b5052bac0,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 18
+      },
+      "name": "GRIP / Catalog Admin / Type / Body"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 13,
+      "fontStyle": "Medium",
+      "id": "S:fe5f78187884d0dfc5e32545002f98496594de83,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.20000000298023224
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 18
+      },
+      "name": "GRIP / Catalog Admin / Type / Body Medium"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 14,
+      "fontStyle": "Medium",
+      "id": "S:613214a3105c78004bd56976fd103aed3a97ef66,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 20
+      },
+      "name": "GRIP / Catalog Admin / Type / Field"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 12,
+      "fontStyle": "Medium",
+      "id": "S:59ecdc0e13e86f66ceeb223d818fc28f30c82da1,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.20000000298023224
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16
+      },
+      "name": "GRIP / Catalog Admin / Type / Label"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 11,
+      "fontStyle": "Regular",
+      "id": "S:3b4b55b30d16b802314000064ff2e5d03b4e3d3b,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 14
+      },
+      "name": "GRIP / Catalog Admin / Type / Small"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 12,
+      "fontStyle": "Medium",
+      "id": "S:73c14f96c0f1146ce03a09608f50d32237c0fe64,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16
+      },
+      "name": "GRIP / Public Catalog / Price / Compare-at / Desktop",
+      "textDecoration": "STRIKETHROUGH"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 11,
+      "fontStyle": "Medium",
+      "id": "S:c65f0cd67a0fa0b79abceeb13146fae66fba8b54,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 14
+      },
+      "name": "GRIP / Public Catalog / Price / Compare-at / Mobile",
+      "textDecoration": "STRIKETHROUGH"
+    },
+    {
+      "fontFamily": "Geist",
+      "fontSize": 12,
+      "fontStyle": "Regular",
+      "id": "S:bfa9a46b824cc4606a2a686c34c25110e1d0dea6,",
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 15
+      },
+      "name": "GRIP / Business Solutions / Type / Compact"
+    }
+  ]
+}
