@@ -1,0 +1,178 @@
+[
+  {
+    "id": "390-guest-saved-gate",
+    "status": "observed",
+    "observed": {
+      "route": "/account/saved",
+      "gate": true,
+      "fields_empty": [
+        true,
+        true
+      ],
+      "back": "#/catalog"
+    }
+  },
+  {
+    "id": "390-saved-context-return",
+    "status": "PASS",
+    "observed": {
+      "route": "/account/saved",
+      "headings": [
+        "Đã lưu",
+        "Sản phẩm trong Đã lưu",
+        "Danh sách đã lưu"
+      ],
+      "gate_absent": true
+    }
+  },
+  {
+    "id": "390-saved-session-reload",
+    "status": "observed",
+    "observed": {
+      "route": "/account/saved",
+      "heading": "Đã lưu",
+      "gate_absent": true
+    }
+  },
+  {
+    "id": "390-owner-overview",
+    "status": "PASS",
+    "observed": {
+      "route": "/account",
+      "heading": "Tài khoản của tôi",
+      "owner_greeting_visible": true,
+      "logout_visible": true,
+      "destinations": [
+        "#/orders",
+        "#/account/delivery",
+        "#/account/saved",
+        "#/account/personal",
+        "#/account/security",
+        "#/account/membership",
+        "#/orders",
+        "#/account/saved",
+        "#/account/delivery",
+        "#/account/personal",
+        "#/account/membership"
+      ]
+    }
+  },
+  {
+    "id": "390-logout",
+    "status": "observed",
+    "observed": {
+      "route": "/account/sign-in",
+      "greeting_absent": true,
+      "logout_absent": true,
+      "gate_visible": true
+    }
+  },
+  {
+    "id": "390-saved-after-logout",
+    "status": "PASS",
+    "observed": {
+      "route": "/account/saved",
+      "gate": true,
+      "saved_owner_heading_absent": true
+    }
+  },
+  {
+    "id": "390-reload-guest-gate",
+    "status": "observed",
+    "observed": {
+      "route": "/account/saved",
+      "gate": true
+    }
+  },
+  {
+    "id": "390-public-browse-after-logout",
+    "status": "observed",
+    "observed": {
+      "route": "/catalog",
+      "heading": "Ghế băng",
+      "product_links": 3
+    }
+  },
+  {
+    "id": "1440-guest-account-gate",
+    "status": "observed",
+    "observed": {
+      "route": "/account",
+      "gate": true,
+      "fields_empty": [
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "1440-account-valid-return",
+    "status": "PASS",
+    "observed": {
+      "route": "/account",
+      "heading": "Tài khoản của tôi",
+      "owner_greeting_visible": true,
+      "logout_visible": true
+    }
+  },
+  {
+    "id": "1440-saved-owner-view",
+    "status": "observed",
+    "observed": {
+      "route": "/account/saved",
+      "headings": [
+        "Đã lưu",
+        "Đã lưu",
+        "Danh sách đã lưu"
+      ],
+      "gate_absent": true
+    }
+  },
+  {
+    "id": "1440-saved-session-reload",
+    "status": "observed",
+    "observed": {
+      "route": "/account/saved",
+      "heading": "Đã lưu",
+      "gate_absent": true
+    }
+  },
+  {
+    "id": "1440-logout",
+    "status": "observed",
+    "observed": {
+      "route": "/account/sign-in",
+      "greeting_absent": true,
+      "logout_absent": true,
+      "gate_visible": true
+    }
+  },
+  {
+    "id": "1440-saved-after-logout",
+    "status": "PASS",
+    "observed": {
+      "route": "/account/saved",
+      "gate": true,
+      "saved_owner_heading_absent": true
+    }
+  },
+  {
+    "id": "1440-account-after-logout",
+    "status": "observed",
+    "observed": {
+      "route": "/account",
+      "gate": true,
+      "owner_greeting_absent": true
+    }
+  },
+  {
+    "id": "1440-public-PDP-after-logout",
+    "status": "observed",
+    "observed": {
+      "route": "/products/moc",
+      "heading": "Ghế băng Mộc",
+      "public_purchase_control": true,
+      "login_gate_absent": true
+    }
+  }
+]
