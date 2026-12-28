@@ -40,7 +40,21 @@
  let visible=$derived(data.filter(r=>(statusFilter==='active'?r.status!=='archived':!statusFilter||r.status===statusFilter)&&(!typeFilter||r.kind===typeFilter)&&(!tagFilter||r.tags.includes(tagFilter))&&(r.title+' '+r.slug).toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi'))));
  const curated=$derived(data.filter(r=>r.status==='published'&&(placementFilter==='all'||(placementFilter==='featured'?(r.featured_rank!==null):(r.featured_rank===null)))).sort((a,b)=>(a.featured_rank??Infinity)-(b.featured_rank??Infinity)||Date.parse(b.updated_at)-Date.parse(a.updated_at)||a.id.localeCompare(b.id)));
  let productIds=$derived(catalog.map(p=>p.id)),issues=$derived([...validDocument(draft,true,productIds,tags),...draft.blocks.flatMap((b,i)=>b.kind==='category'&&b.value!=='all'&&!resolveCategory(b.value,categories)?['Khối '+(i+1)+': Danh mục tham chiếu không còn khả dụng. Chọn danh mục khác.']:[])]),pickerProducts=$derived(catalog.filter(p=>p.name.toLocaleLowerCase('vi').includes(pickerQuery.toLocaleLowerCase('vi'))));
- function setError(e:unknown){error=e instanceof Error?e.message:'Không thể hoàn tất thao tác.';unauthorized=e instanceof ContentError&&(e.status===401||e.status===403);}
+ // Browser Fetch deliberately does not distinguish a request that never reached
+ // the server from a response that was lost. Keep the recovery state separate
+ // from the display copy; never interpret these failures as a rejected write.
+ function recoveryCopy(e:unknown):string{
+  if(e instanceof ContentError)return e.status>=500?'Máy chủ chưa trả về kết quả thành công (HTTP '+e.status+'). '+e.message:e.message;
+  if(e instanceof Error){
+   if(e.name==='TypeError'&&/^(Failed to fetch|NetworkError when attempting to fetch resource\.?|Load failed|fetch failed)$/i.test(e.message))
+    return 'Không nhận được phản hồi từ máy chủ. Kiểm tra kết nối mạng rồi thử lại.';
+   if(e.name==='AbortError')return 'Yêu cầu đã bị gián đoạn trước khi nhận được kết quả.';
+   if(e.name==='TimeoutError')return 'Đã hết thời gian chờ phản hồi từ máy chủ.';
+   return e.message||'Không thể hoàn tất thao tác.';
+  }
+  return 'Không thể hoàn tất thao tác.';
+ }
+ function setError(e:unknown){error=recoveryCopy(e);unauthorized=e instanceof ContentError&&(e.status===401||e.status===403);}
  function begin(op:Operation){working=true;operation=op;failedOperation=null;error='';message='';reloadConfirm=false;}
  function end(){working=false;operation=null;}
  function failed(e:unknown,op:Operation){setError(e);failedOperation=op;uncertain=!(e instanceof ContentError)||e.status>=500;conflict=e instanceof ContentError&&e.status===409;}
@@ -149,7 +163,7 @@
  {:else}
  {#if !isLive}<p class="demo">Chế độ mẫu · Thay đổi chỉ lưu trên trình duyệt này.</p>{/if}
  {#if operation}<div class="operation-progress" role="status" aria-live="polite"><span aria-hidden="true" class="progress-dot"></span>Đang {operationNames[operation]}…</div>{/if}
- {#if error}<div class="operation-error" role="alert"><h2>{failedOperation?'Không thể '+operationNames[failedOperation]:'Cần kiểm tra lại'}</h2><p>{error}</p>{#if failedOperation==='save'}<p>Thay đổi chưa lưu vẫn còn trên màn hình.</p>{/if}{#if uncertain}<p>Chưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi thao tác xuất bản lần nữa.</p>{/if}<div class="recovery-actions">{#if uncertain}<Button compact variant="secondary" onclick={editing?readCurrent:load}>Đọc lại trạng thái</Button>{/if}{#if failedOperation==='save'&&!conflict}<Button compact variant="secondary" onclick={save}>Thử lưu lại</Button>{/if}{#if conflict||(!failedOperation&&editing)}<Button compact variant="secondary" onclick={askReload}>Tải lại bản đã lưu</Button>{/if}{#if !editing&&!uncertain}<Button compact variant="secondary" onclick={load}>Tải lại</Button>{/if}</div>{#if reloadConfirm}<div class="confirm"><p>Thay đổi chưa lưu sẽ không được giữ lại khi tải bản đã lưu. Bạn muốn tiếp tục?</p><Button compact onclick={reloadSaved}>Xác nhận tải lại</Button><Button compact variant="ghost" onclick={()=>reloadConfirm=false}>Giữ thay đổi</Button></div>{/if}</div>{/if}
+ {#if error}<div class="operation-error" role="alert"><h2>{failedOperation?'Không thể '+operationNames[failedOperation]:'Cần kiểm tra lại'}</h2><p>{error}</p>{#if failedOperation==='save'}<p>Thay đổi chưa lưu vẫn còn trên màn hình.</p>{/if}{#if uncertain}<p>Chưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi lại thao tác.</p>{/if}<div class="recovery-actions">{#if uncertain}<Button compact variant="secondary" onclick={editing?readCurrent:load}>Đọc lại trạng thái</Button>{/if}{#if failedOperation==='save'&&!conflict}<Button compact variant="secondary" onclick={save}>Thử lưu lại</Button>{/if}{#if conflict||(!failedOperation&&editing)}<Button compact variant="secondary" onclick={askReload}>Tải lại bản đã lưu</Button>{/if}{#if !editing&&!uncertain}<Button compact variant="secondary" onclick={load}>Tải lại</Button>{/if}</div>{#if reloadConfirm}<div class="confirm"><p>Thay đổi chưa lưu sẽ không được giữ lại khi tải bản đã lưu. Bạn muốn tiếp tục?</p><Button compact onclick={reloadSaved}>Xác nhận tải lại</Button><Button compact variant="ghost" onclick={()=>reloadConfirm=false}>Giữ thay đổi</Button></div>{/if}</div>{/if}
  {#if message}<p class="ok" role="status">{message}</p>{/if}
  {#if projectionWarning}<div class="projection-warning" role="status"><p>{projectionWarning}</p><Button compact variant="secondary" disabled={working} onclick={restoreProjection}>Đọc lại trạng thái công khai</Button></div>{/if}
  {#if curation}

@@ -39,16 +39,26 @@ with sync_playwright() as pw:
   assert current()['title']==title
   held.pop().continue_();saved('Đã lưu bản nháp.');p.unroute(endpoint,hold)
   assert current()['title']==title+' pending'
-  # Inject local synthetic transport failure before mutation; UI cannot know outcome.
-  def reject(route):
-   if route.request.method in ['PUT','POST']:route.fulfill(status=503,json={'error':'Synthetic temporary transport failure'})
+  # Genuine browser-level failed fetch (no HTTP response). State unchanged
+  # in this controlled interception; UI cannot infer the mutation result.
+  def offline(route):
+   if route.request.method in ['PUT','POST']:route.abort('internetdisconnected')
    else:route.continue_()
-  p.route(endpoint,reject);p.get_by_label('Tiêu đề',exact=True).fill(title+' retained')
+  def reject(route):
+   if route.request.method in ['PUT','POST']:route.fulfill(status=503,json={'error':'Synthetic temporary server failure'})
+   else:route.continue_()
+  def expect_transport_copy():
+   alert=p.locator('.operation-error')
+   expect(alert).to_contain_text('Không nhận được phản hồi từ máy chủ. Kiểm tra kết nối mạng rồi thử lại.')
+   expect(alert).to_contain_text('Chưa xác nhận được kết quả.')
+   expect(alert).not_to_contain_text('Failed to fetch')
+  p.route(endpoint,offline);p.get_by_label('Tiêu đề',exact=True).fill(title+' retained')
   p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
   expect(p.get_by_role('heading',name='Không thể lưu bản nháp',exact=True)).to_be_visible()
+  expect_transport_copy()
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' retained')
   assert current()['title']==title+' pending'
-  p.unroute(endpoint,reject);p.get_by_role('button',name='Đọc lại trạng thái',exact=True).click();saved('Đã đọc lại trạng thái hiện tại')
+  p.unroute(endpoint,offline);p.get_by_role('button',name='Đọc lại trạng thái',exact=True).click();saved('Đã đọc lại trạng thái hiện tại')
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' retained')
   p.get_by_role('button',name='Lưu bản nháp',exact=True).click();saved('Đã lưu bản nháp.')
   assert current()['title']==title+' retained'
@@ -62,12 +72,27 @@ with sync_playwright() as pw:
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' local unsaved')
   p.get_by_role('button',name='Tải lại bản đã lưu',exact=True).click()
   expect(p.get_by_role('button',name='Giữ thay đổi',exact=True)).to_be_visible()
+  p.get_by_role('button',name='Giữ thay đổi',exact=True).click()
+  expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' local unsaved')
+  expect(p.locator('.operation-error')).to_contain_text('Nội dung đã thay đổi. Tải lại trước khi lưu.')
+  p.get_by_role('button',name='Tải lại bản đã lưu',exact=True).click()
   p.get_by_role('button',name='Xác nhận tải lại',exact=True).click()
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' external saved')
   # Failed publication transport: real public remains 404, write actions disabled
   # until an explicit readback of the actual stored state.
-  ep=endpoint+'/publish';p.route(ep,reject);action('Xuất bản ngay')
+  ep=endpoint+'/publish';p.route(ep,offline);action('Xuất bản ngay')
   expect(p.get_by_role('heading',name='Không thể xuất bản',exact=True)).to_be_visible()
+  expect_transport_copy()
+  assert public().status==404 and current()['status']=='draft'
+  expect(p.get_by_role('button',name='Xuất bản ngay',exact=True)).to_be_disabled()
+  p.unroute(ep,offline)
+  p.get_by_role('button',name='Đọc lại trạng thái',exact=True).click()
+  saved('Đã đọc lại trạng thái hiện tại')
+  # A distinct HTTP failure keeps the real status and diagnostic details.
+  p.route(ep,reject);action('Xuất bản ngay')
+  expect(p.locator('.operation-error')).to_contain_text('Máy chủ chưa trả về kết quả thành công (HTTP 503).')
+  expect(p.locator('.operation-error')).to_contain_text('Synthetic temporary server failure')
+  expect(p.locator('.operation-error')).to_contain_text('Chưa xác nhận được kết quả.')
   assert public().status==404 and current()['status']=='draft'
   expect(p.get_by_role('button',name='Xuất bản ngay',exact=True)).to_be_disabled()
   p.unroute(ep,reject)
