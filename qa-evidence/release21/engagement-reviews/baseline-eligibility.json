@@ -1,0 +1,271 @@
+[
+  {
+    "case": "CUSTOMER-baseline-review",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.",
+    "controls": [
+      {
+        "tag": "A",
+        "txt": "Đến nội dung chính",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "GRIP",
+        "aria": "GRIP, trang chủ",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Khám phá",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Bộ sưu tập",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Về GRIP",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Tìm kiếm",
+        "aria": "Tìm kiếm",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "",
+        "aria": "Đã lưu",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "",
+        "aria": "Tài khoản",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "",
+        "aria": "Giỏ hàng",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "← Sản phẩm",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      }
+    ]
+  },
+  {
+    "case": "OTHER-baseline-review",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.",
+    "controls": [
+      {
+        "tag": "A",
+        "txt": "Đến nội dung chính",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "GRIP",
+        "aria": "GRIP, trang chủ",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Khám phá",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Bộ sưu tập",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Về GRIP",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Tìm kiếm",
+        "aria": "Tìm kiếm",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "",
+        "aria": "Đã lưu",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "",
+        "aria": "Tài khoản",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "",
+        "aria": "Giỏ hàng",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "← Sản phẩm",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      }
+    ]
+  },
+  {
+    "case": "PUBLIC-baseline-review",
+    "path": "/engagement/reviews?product=moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nĐăng nhập để kiểm tra quyền đánh giá",
+    "controls": [
+      {
+        "tag": "A",
+        "txt": "Đến nội dung chính",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "GRIP",
+        "aria": "GRIP, trang chủ",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Khám phá",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Bộ sưu tập",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Về GRIP",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Tìm kiếm",
+        "aria": "Tìm kiếm",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "",
+        "aria": "Đã lưu",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "",
+        "aria": "Tài khoản",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "",
+        "aria": "Giỏ hàng",
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "← Sản phẩm",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      },
+      {
+        "tag": "A",
+        "txt": "Đăng nhập để kiểm tra quyền đánh giá",
+        "aria": null,
+        "lab": null,
+        "type": "",
+        "disabled": null
+      }
+    ]
+  }
+]
