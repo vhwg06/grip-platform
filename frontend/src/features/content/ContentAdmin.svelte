@@ -10,6 +10,9 @@
  let {path}:{path:string}=$props();
  let placementFilter=$state('featured'),placementRanks=$state<Record<string,number|undefined>>({});
  let data=$state<StaffItem[]>([]),published=$state<PublicItem[]>([]),catalog=$state<CatalogProduct[]>([]),categories=$state<CategoryOption[]>([]),waiting=$state(true),working=$state(false),error=$state(''),message=$state(''),unauthorized=$state(false);
+ type Operation='save'|'publish'|'unpublish'|'archive'|'schedule'|'cancelSchedule'|'feature'|'refresh'|'upload'|'taxonomy';
+ let operation=$state<Operation|null>(null),failedOperation=$state<Operation|null>(null),loadFailed=$state(false),uncertain=$state(false),projectionStale=$state(false),projectionWarning=$state(''),reloadConfirm=$state(false),conflict=$state(false);
+ const operationNames:Record<Operation,string>={save:'lưu bản nháp',publish:'xuất bản',unpublish:'ngừng xuất bản',archive:'lưu trữ nội dung',schedule:'lưu lịch',cancelSchedule:'hủy lịch',feature:'cập nhật vị trí nổi bật',refresh:'đọc lại trạng thái',upload:'tải ảnh',taxonomy:'lưu phân loại'};
  let tagName=$state(''),tags=$state<string[]>([...taxonomy]),pickerQuery=$state(''),query=$state(''),typeFilter=$state(''),statusFilter=$state('active'),tagFilter=$state(''),draft=$state<Doc>(blank()),currentId=$state(''),revision=$state(0);
  let activeBlock=$state<number|null>(null),scheduleOpen=$state(false);
  let pubTime=$state(''),offTime=$state(''),rank=$state<number|undefined>(undefined),action=$state<Mutation|null>(null),newBlock=$state<BlockType>('paragraph'),removing=$state<number|null>(null),cancelSchedule=$state(false);
@@ -21,8 +24,10 @@
  const formType=$derived(draft.kind==='guide'?'Hướng dẫn':draft.kind==='landing'?'Trang biên tập':'Bài viết ý tưởng');
  const structureTitle=$derived(draft.kind==='guide'?'Các bước hướng dẫn':draft.kind==='landing'?'Cấu trúc trang biên tập':'Cấu trúc nội dung');
  const editorTitle=$derived(draft.kind==='guide'?'Biên tập hướng dẫn':draft.kind==='landing'?'Biên tập trang biên tập':'Biên tập bài viết ý tưởng');
- const liveSource=$derived(source?.status==='published'?published.find(x=>x.id===source?.id):undefined);
+ const liveSource=$derived(source?.status==='published'&&!projectionStale?published.find(x=>x.id===source?.id):undefined);
  const locked=$derived(source?.status==='archived'||working);
+ const unsaved=$derived(!creating&&!!source&&JSON.stringify(documentOf(draft))!==JSON.stringify(documentOf(source)));
+ const lifecycleLocked=$derived(working||unsaved||uncertain||conflict);
  const typeChoices:{kind:Kind;label:string;description:string}[]=[
   {kind:'article',label:'Bài viết ý tưởng',description:'Câu chuyện, ngữ cảnh và sản phẩm liên quan.'},
   {kind:'guide',label:'Hướng dẫn',description:'Giúp người đọc đưa ra một quyết định cụ thể.'},
@@ -36,24 +41,79 @@
  const curated=$derived(data.filter(r=>r.status==='published'&&(placementFilter==='all'||(placementFilter==='featured'?(r.featured_rank!==null):(r.featured_rank===null)))).sort((a,b)=>(a.featured_rank??Infinity)-(b.featured_rank??Infinity)||Date.parse(b.updated_at)-Date.parse(a.updated_at)||a.id.localeCompare(b.id)));
  let productIds=$derived(catalog.map(p=>p.id)),issues=$derived([...validDocument(draft,true,productIds,tags),...draft.blocks.flatMap((b,i)=>b.kind==='category'&&b.value!=='all'&&!resolveCategory(b.value,categories)?['Khối '+(i+1)+': Danh mục tham chiếu không còn khả dụng. Chọn danh mục khác.']:[])]),pickerProducts=$derived(catalog.filter(p=>p.name.toLocaleLowerCase('vi').includes(pickerQuery.toLocaleLowerCase('vi'))));
  function setError(e:unknown){error=e instanceof Error?e.message:'Không thể hoàn tất thao tác.';unauthorized=e instanceof ContentError&&(e.status===401||e.status===403);}
+ function begin(op:Operation){working=true;operation=op;failedOperation=null;error='';message='';reloadConfirm=false;}
+ function end(){working=false;operation=null;}
+ function failed(e:unknown,op:Operation){setError(e);failedOperation=op;uncertain=!(e instanceof ContentError)||e.status>=500;conflict=e instanceof ContentError&&e.status===409;}
+ 
  function localTime(iso:string|null){if(!iso)return '';const d=new Date(iso);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
  function reset(s?:StaffItem){draft=s?documentOf(s):blank();currentId=s?.id??'new';revision=s?.revision??0;rank=s?.featured_rank??undefined;pubTime=localTime(s?.publish_at??null);offTime=localTime(s?.unpublish_at??null);action=null;removing=null;cancelSchedule=false;activeBlock=s?null:0;scheduleOpen=false;}
  function url(id:string,suffix=''){return '#/admin/content/'+encodeURIComponent(id)+suffix;}
  let epoch=0;
- async function load(){const ticket=++epoch;waiting=true;error='';unauthorized=false;
-  try{const [a,b,c,t,opts]=await Promise.all([contentApi.inventory(),contentApi.public(),listCatalog(new AbortController().signal),contentApi.taxonomy(),contentApi.categories()]);if(ticket!==epoch)return;data=a;published=b;catalog=c;tags=t;categories=opts;}
-  catch(e){if(ticket===epoch)setError(e);}finally{if(ticket===epoch)waiting=false;}}
+ async function load(){const ticket=++epoch;waiting=true;error='';unauthorized=false;loadFailed=false;
+  try{const [a,b,c,t,opts]=await Promise.all([contentApi.inventory(),contentApi.public(),listCatalog(new AbortController().signal),contentApi.taxonomy(),contentApi.categories()]);if(ticket!==epoch)return false;data=a;published=b;if(!editing){uncertain=false;conflict=false;failedOperation=null;}projectionStale=false;projectionWarning='';catalog=c;tags=t;categories=opts;return true;}
+  catch(e){if(ticket===epoch){setError(e);loadFailed=true;}return false;}finally{if(ticket===epoch)waiting=false;}}
  onMount(()=>{const mq=window.matchMedia('(max-width:760px)');const update=()=>filtersOpen=!mq.matches;update();mq.addEventListener('change',update);void load();return()=>{mq.removeEventListener('change',update);epoch++;};});
  $effect(()=>{if(waiting)return;const key=id;if(creating){
   if(!selectedKind){if(currentId)currentId='';creationKey=null;return;}
   if(currentId!=='new'||creationKey!==selectedKind){reset();draft.kind=selectedKind;creationKey=selectedKind;}
  }else{creationKey=null;if(source&&currentId!==source.id)reset(source);else if(!key&&currentId)currentId='';}});
- async function command(fn:()=>Promise<StaffItem>,success:string){if(working)return;working=true;error='';message='';action=null;
-  try{const r=await fn();data=[r,...data.filter(a=>a.id!==r.id)];published=await contentApi.public();reset(r);message=success;if(creating)location.hash=url(r.id).slice(1);}catch(e){setError(e);}finally{working=false;}}
- function save(){const errs=validDocument(draft,false,undefined,tags);if(errs.length){error=errs.join(' ');return;}const d=documentOf(draft);return command(()=>creating?contentApi.create(d):contentApi.save(id,revision,d),'Đã lưu bản nháp.');}
- function schedule(){const p=pubTime?new Date(pubTime).toISOString():null,o=offTime?new Date(offTime).toISOString():null;return command(()=>contentApi.schedule(id,revision,p,o),'Đã cập nhật lịch.');}
- async function createTag(){if(working||!tagName.trim())return;working=true;message='';error='';try{tags=await contentApi.addTag(tagName);tagName='';message='Đã tạo phân loại.';}catch(e){setError(e);}finally{working=false;}}
- async function place(r:StaffItem,rank:number|null){if(working)return;working=true;error='';message='';try{const updated=await contentApi.feature(r.id,r.revision,rank);data=data.map(x=>x.id===updated.id?updated:x);delete placementRanks[r.id];message='Đã cập nhật vị trí nổi bật.';}catch(e){setError(e);}finally{working=false;}}
+ async function refreshProjection(){
+  try{published=await contentApi.public();projectionStale=false;projectionWarning='';}
+  catch{published=[];projectionStale=true;projectionWarning='Thao tác đã được ghi nhận, nhưng chưa đọc lại được trạng thái công khai. Không cần gửi lại thao tác.';}
+ }
+ async function command(fn:()=>Promise<StaffItem>,success:string,op:Operation){
+  if(working||((uncertain||conflict)&&op!=='save'))return;
+  if(conflict&&op==='save'){error='Bản đã lưu đã thay đổi. Đọc lại bản đã lưu trước khi ghi đè.';return;}
+  const fromPath=path,wasCreating=creating;begin(op);action=null;
+  try{
+   const r=await fn();
+   data=[r,...data.filter(a=>a.id!==r.id)];
+   uncertain=false;conflict=false;error='';failedOperation=null;
+   if(path===fromPath){reset(r);message=success;if(wasCreating)location.hash=url(r.id).slice(1);}
+   operation='refresh';await refreshProjection();
+  }catch(e){failed(e,op);}finally{end();}
+ }
+ async function restoreProjection(){if(working)return;begin('refresh');try{await refreshProjection();if(!projectionStale)message='Đã đọc lại trạng thái công khai.';}finally{end();}}
+ /** Read back the authoritative row after an uncertain response; never repeat
+  * the mutation automatically or overwrite unsaved local work. */
+ async function readCurrent(){
+  if(working)return;
+  const fromPath=path,wasCreating=creating,local=documentOf(draft),hadUnsaved=unsaved,priorRevision=revision,priorId=id;
+  begin('refresh');
+  try{
+   const rows=await contentApi.inventory();data=rows;
+   await refreshProjection();
+   if(path!==fromPath)return;
+   const actual=wasCreating?rows.find(r=>r.slug===local.slug):rows.find(r=>r.id===priorId);
+   if(wasCreating&&actual){
+    if(JSON.stringify(documentOf(actual))===JSON.stringify(local)){reset(actual);uncertain=false;conflict=false;location.hash=url(actual.id).slice(1);message='Đã đọc lại bản nháp đã lưu.';}
+    else{uncertain=false;conflict=true;error='Đường dẫn này đã có bản ghi. Giữ lại thay đổi đang nhập và kiểm tra bản đã lưu.';}
+   }else if(actual&&actual.revision!==priorRevision){
+    if(hadUnsaved&&JSON.stringify(documentOf(actual))!==JSON.stringify(local)){uncertain=false;conflict=true;error='Bản đã lưu đã thay đổi. Thay đổi chưa lưu vẫn được giữ trên màn hình.';}
+    else{reset(actual);uncertain=false;conflict=false;message='Đã đọc lại trạng thái hiện tại.';}
+   }else if(actual||wasCreating){uncertain=false;conflict=false;message='Đã đọc lại trạng thái hiện tại. Có thể tiếp tục thao tác.';}
+   else{uncertain=true;error='Chưa đọc lại được bản ghi. Trở lại kho nội dung để kiểm tra.';}
+  }catch(e){setError(e);uncertain=true;}finally{end();}
+ }
+ async function reloadSaved(){
+  const key=id;reloadConfirm=false;
+  const ok=await load();if(ok&&id===key){const row=data.find(r=>r.id===key);if(row){reset(row);conflict=false;uncertain=false;failedOperation=null;message='Đã tải lại bản đã lưu.';}else if(creating){reset();draft.kind=selectedKind??'article';conflict=false;uncertain=false;}}
+ }
+ function askReload(){if(unsaved||(creating&&!!draft.title.trim()))reloadConfirm=true;else void reloadSaved();}
+ function save(){
+  const errs=validDocument(draft,false,undefined,tags);if(errs.length){message='';error=errs.join(' ');failedOperation='save';return;}
+  const d=documentOf(draft);return command(()=>creating?contentApi.create(d):contentApi.save(id,revision,d),'Đã lưu bản nháp.','save');
+ }
+ function schedule(){
+  if(lifecycleLocked)return;
+  const p=pubTime?new Date(pubTime):null,o=offTime?new Date(offTime):null;
+  if((p&&!Number.isFinite(p.getTime()))||(o&&!Number.isFinite(o.getTime()))||(p&&o&&o<=p)){
+   message='';error='Lịch hành động chưa hợp lệ. Thời điểm gỡ phải sau thời điểm xuất bản. Hệ thống chưa lưu lịch này.';failedOperation='schedule';return;
+  }
+  return command(()=>contentApi.schedule(id,revision,p?.toISOString()??null,o?.toISOString()??null),'Đã cập nhật lịch.','schedule');
+ }
+ async function createTag(){if(working||!tagName.trim())return;begin('taxonomy');try{tags=await contentApi.addTag(tagName);tagName='';message='Đã tạo phân loại.';}catch(e){failed(e,'taxonomy');}finally{end();}}
+ async function place(r:StaffItem,rank:number|null){if(working||uncertain||conflict)return;begin('feature');try{const updated=await contentApi.feature(r.id,r.revision,rank);data=data.map(x=>x.id===updated.id?updated:x);delete placementRanks[r.id];message='Đã cập nhật vị trí nổi bật.';operation='refresh';await refreshProjection();}catch(e){failed(e,'feature');}finally{end();}}
  function toggleTag(t:string){draft.tags=draft.tags.includes(t)?draft.tags.filter(x=>x!==t):[...draft.tags,t];}
  function blockElement(n:number){return document.getElementById('content-block-'+n);}
  async function openBlock(n:number){activeBlock=n;removing=null;await tick();const el=blockElement(n);el?.scrollIntoView({block:'nearest'});el?.querySelector<HTMLElement>('textarea,input:not([type="hidden"]),select')?.focus();}
@@ -77,24 +137,27 @@
  async function requestAction(op:Mutation){action=op;await tick();const el=document.getElementById('publication-confirm');el?.scrollIntoView({block:'nearest'});el?.querySelector<HTMLElement>('.cancel-action')?.focus();}
  async function askRemove(n:number){removing=n;await tick();blockElement(n)?.querySelector<HTMLElement>('.keep-block')?.focus();}
  
- async function uploadImage(index:number,e:Event){const input=e.currentTarget as HTMLInputElement;const file=input.files?.[0];if(!file||working)return;working=true;error='';try{draft.blocks[index].value=await contentApi.upload(file);message='Đã tải ảnh. Lưu bản nháp để giữ vị trí ảnh.';}catch(err){setError(err);}finally{input.value='';working=false;}}
+ async function uploadImage(index:number,e:Event){const input=e.currentTarget as HTMLInputElement;const file=input.files?.[0];if(!file||working)return;begin('upload');try{draft.blocks[index].value=await contentApi.upload(file);message='Đã tải ảnh. Lưu bản nháp để giữ vị trí ảnh.';}catch(err){failed(err,'upload');}finally{input.value='';end();}}
  function addBlock(){draft.blocks=[...draft.blocks,{kind:newBlock,value:newBlock==='category'?'all':newBlock==='business'?'Xem giải pháp doanh nghiệp':''}];void openBlock(draft.blocks.length-1);}
  function toggleProduct(n:number,key:string){const ids=draft.blocks[n].value.split(',').filter(Boolean);draft.blocks[n].value=(ids.includes(key)?ids.filter(i=>i!==key):[...ids,key]).join(',');}
- const unsaved=$derived(!creating&&!!source&&JSON.stringify(documentOf(draft))!==JSON.stringify(documentOf(source)));
+
 </script>
 <div class="cms">
  {#if waiting}<p role="status">Đang tải kho nội dung…</p>
  {:else if unauthorized}<h1>Quản trị nội dung</h1><p role="alert">{error}</p><a href="#/admin/products">Đăng nhập quản trị</a> <Button variant="secondary" onclick={load}>Kiểm tra lại</Button>
+ {:else if loadFailed}<section class="inventory-empty"><h1>Chưa tải được kho nội dung</h1><p role="alert">{error}</p><Button variant="secondary" onclick={load}>Thử lại</Button></section>
  {:else}
  {#if !isLive}<p class="demo">Chế độ mẫu · Thay đổi chỉ lưu trên trình duyệt này.</p>{/if}
- {#if error}<p role="alert" class="alert">{error} <button onclick={load}>Tải lại</button></p>{/if}
+ {#if operation}<div class="operation-progress" role="status" aria-live="polite"><span aria-hidden="true" class="progress-dot"></span>Đang {operationNames[operation]}…</div>{/if}
+ {#if error}<div class="operation-error" role="alert"><h2>{failedOperation?'Không thể '+operationNames[failedOperation]:'Cần kiểm tra lại'}</h2><p>{error}</p>{#if failedOperation==='save'}<p>Thay đổi chưa lưu vẫn còn trên màn hình.</p>{/if}{#if uncertain}<p>Chưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi thao tác xuất bản lần nữa.</p>{/if}<div class="recovery-actions">{#if uncertain}<Button compact variant="secondary" onclick={editing?readCurrent:load}>Đọc lại trạng thái</Button>{/if}{#if failedOperation==='save'&&!conflict}<Button compact variant="secondary" onclick={save}>Thử lưu lại</Button>{/if}{#if conflict||(!failedOperation&&editing)}<Button compact variant="secondary" onclick={askReload}>Tải lại bản đã lưu</Button>{/if}{#if !editing&&!uncertain}<Button compact variant="secondary" onclick={load}>Tải lại</Button>{/if}</div>{#if reloadConfirm}<div class="confirm"><p>Thay đổi chưa lưu sẽ không được giữ lại khi tải bản đã lưu. Bạn muốn tiếp tục?</p><Button compact onclick={reloadSaved}>Xác nhận tải lại</Button><Button compact variant="ghost" onclick={()=>reloadConfirm=false}>Giữ thay đổi</Button></div>{/if}</div>{/if}
  {#if message}<p class="ok" role="status">{message}</p>{/if}
+ {#if projectionWarning}<div class="projection-warning" role="status"><p>{projectionWarning}</p><Button compact variant="secondary" disabled={working} onclick={restoreProjection}>Đọc lại trạng thái công khai</Button></div>{/if}
  {#if curation}
   <nav class="back" aria-label="Đường dẫn nội dung"><a href="#/admin/content">← Kho nội dung</a><span> / Nổi bật</span></nav>
   <div class="titlebar"><div><h1>Nội dung nổi bật</h1><p class="muted">Xếp thứ tự các mục đã xuất bản tại trang Ý tưởng. Mục có số nhỏ hơn sẽ hiển thị trước.</p></div></div>
   <div class="curation-header"><label>Vị trí<select aria-label="Vị trí" bind:value={placementFilter}><option value="featured">Đang nổi bật</option><option value="available">Đã xuất bản, chưa nổi bật</option><option value="all">Tất cả đã xuất bản</option></select></label><p class="muted" aria-live="polite">{curated.length} nội dung</p></div>
   {#snippet placementControls(r:StaffItem)}
-   <div class="rank-control"><label><span>Thứ tự {r.title}</span><input aria-label={'Thứ tự '+r.title} type="number" min="0" max="10000" step="1" value={placementRanks[r.id]??r.featured_rank??''} oninput={e=>placementRanks[r.id]=e.currentTarget.value===''?undefined:e.currentTarget.valueAsNumber}/></label><Button compact variant="secondary" disabled={working||!Number.isInteger(placementRanks[r.id])||(placementRanks[r.id]??-1)<0||(placementRanks[r.id]??10001)>10000} onclick={()=>place(r,placementRanks[r.id]??null)}>Lưu vị trí</Button>{#if r.featured_rank!==null}<Button compact variant="ghost" disabled={working} onclick={()=>place(r,null)}>Bỏ nổi bật</Button>{/if}</div>
+   <div class="rank-control"><label><span>Thứ tự {r.title}</span><input aria-label={'Thứ tự '+r.title} type="number" min="0" max="10000" step="1" value={placementRanks[r.id]??r.featured_rank??''} oninput={e=>placementRanks[r.id]=e.currentTarget.value===''?undefined:e.currentTarget.valueAsNumber}/></label><Button compact variant="secondary" disabled={working||uncertain||conflict||!Number.isInteger(placementRanks[r.id])||(placementRanks[r.id]??-1)<0||(placementRanks[r.id]??10001)>10000} onclick={()=>place(r,placementRanks[r.id]??null)}>Lưu vị trí</Button>{#if r.featured_rank!==null}<Button compact variant="ghost" disabled={working||uncertain||conflict} onclick={()=>place(r,null)}>Bỏ nổi bật</Button>{/if}</div>
   {/snippet}
   {#if curated.length}
    <div class="desktop-table"><table class="inventory-table placement-table"><thead><tr><th scope="col">Thứ tự</th><th scope="col">Nội dung</th><th scope="col">Hiển thị công khai</th><th scope="col">Hành động</th></tr></thead><tbody>{#each curated as r (r.id)}<tr><td class="position-number">{r.featured_rank??'—'}</td><td><a href={url(r.id)}>{r.title}</a><small>{kinds[r.kind]}</small></td><td><StatusBadge tone="success">{statuses[r.status]}</StatusBadge><small>{r.featured_rank===null?'Chưa nổi bật':'Đang nổi bật'}</small></td><td>{@render placementControls(r)}</td></tr>{/each}</tbody></table></div>
@@ -132,10 +195,10 @@
     <div class="editor-actions">
      <StatusBadge tone={source?.status==='published'?'success':'neutral'}>{source?statuses[source.status]:'Bản nháp'}</StatusBadge>
      {#if source}<a class="toolbar-link" href={url(id,'/preview')}>Xem trước bản đã lưu →</a>{/if}
-     <Button compact variant="secondary" onclick={save} disabled={locked}>{working?'Đang lưu…':'Lưu bản nháp'}</Button>
+     <Button compact variant="secondary" onclick={save} disabled={locked||conflict}>{operation==='save'?'Đang lưu…':'Lưu bản nháp'}</Button>
      {#if source&&source.status!=='archived'}
-      <Button compact variant="secondary" disabled={working||unsaved} onclick={goSchedule}>Lên lịch</Button>
-      <Button compact disabled={working||unsaved||!!issues.length} onclick={()=>requestAction('publish')}>Xuất bản ngay</Button>
+      <Button compact variant="secondary" disabled={lifecycleLocked} onclick={goSchedule}>Lên lịch</Button>
+      <Button compact disabled={lifecycleLocked||!!issues.length} onclick={()=>requestAction('publish')}>Xuất bản ngay</Button>
      {/if}
     </div>
    </div>
@@ -188,20 +251,21 @@
        {#if source.has_draft_changes&&source.status==='published'}<p>Bản đã lưu có thay đổi chưa xuất bản.</p>{/if}
        {#if unsaved}<p role="status">Có thay đổi chưa lưu. Lưu bản nháp trước khi thực hiện thao tác xuất bản.</p>{/if}
        {#if source.schedule_error}<p class="alert" role="alert">{source.schedule_error}</p>{/if}
-       {#if source.status!=='archived'}<fieldset disabled={working||unsaved}>
+       {#if source.status!=='archived'}<fieldset disabled={lifecycleLocked}>
         {#if issues.length}<div class="validation-panel"><b>Chưa sẵn sàng xuất bản</b><ul class="validation">{#each issues as v}<li>{v}</li>{/each}</ul></div>{:else}<p class="readiness">Đủ điều kiện xuất bản bản đã lưu.</p>{/if}
         {#if source.status==='published'}<Button variant="secondary" onclick={()=>requestAction('unpublish')}>Ngừng xuất bản</Button>{/if}
+        {#if source.publish_at||source.unpublish_at}<div class="schedule-state"><b>Đã lên lịch</b><p class="has-schedule">{scheduleText(source)}</p><small>Bản hiện tại giữ nguyên cho đến thời điểm thực thi.</small><Button compact variant="ghost" onclick={()=>cancelSchedule=true}>Hủy lịch</Button>{#if cancelSchedule}<div class="confirm"><p>Hủy lịch xuất bản và gỡ đang chờ?</p><Button compact onclick={()=>{cancelSchedule=false;void command(()=>contentApi.schedule(id,revision,null,null),'Đã hủy lịch.','cancelSchedule');}}>Xác nhận hủy lịch</Button><Button compact variant="ghost" onclick={()=>cancelSchedule=false}>Giữ lịch</Button></div>{/if}</div>{/if}
         <details id="publication-schedule" bind:open={scheduleOpen}><summary>Lên lịch</summary><p class="muted">Múi giờ: {zone}</p>
          <label>Giờ xuất bản<input id="schedule-publish-time" type="datetime-local" bind:value={pubTime}/></label><label>Giờ gỡ<input type="datetime-local" bind:value={offTime}/></label>
-         {#if source.publish_at||source.unpublish_at}<p class="has-schedule">{scheduleText(source)}</p>{/if}
+         
          <Button compact variant="secondary" disabled={!pubTime&&!offTime} onclick={schedule}>Lưu lịch</Button>
-         {#if source.publish_at||source.unpublish_at}<Button compact variant="ghost" onclick={()=>cancelSchedule=true}>Hủy lịch</Button>{#if cancelSchedule}<div class="confirm"><p>Hủy lịch xuất bản và gỡ đang chờ?</p><Button compact onclick={()=>{cancelSchedule=false;void command(()=>contentApi.schedule(id,revision,null,null),'Đã hủy lịch.');}}>Xác nhận hủy lịch</Button><Button compact variant="ghost" onclick={()=>cancelSchedule=false}>Giữ lịch</Button></div>{/if}{/if}
+         
         </details>
-        {#if source.status==='published'}<details><summary>Vị trí nổi bật</summary><label>Thứ tự (0–10000)<input type="number" min="0" max="10000" step="1" bind:value={rank}/></label><Button compact variant="secondary" onclick={()=>command(()=>contentApi.feature(id,revision,rank??null),'Đã cập nhật thứ tự nổi bật.')}>Lưu vị trí</Button></details>{/if}
+        {#if source.status==='published'}<details><summary>Vị trí nổi bật</summary><label>Thứ tự (0–10000)<input type="number" min="0" max="10000" step="1" bind:value={rank}/></label><Button compact variant="secondary" onclick={()=>command(()=>contentApi.feature(id,revision,rank??null),'Đã cập nhật thứ tự nổi bật.','feature')}>Lưu vị trí</Button></details>{/if}
         <Button variant="ghost" onclick={()=>requestAction('archive')}>Lưu trữ nội dung</Button>
        </fieldset>{/if}
        {#if action}<section id="publication-confirm" class="confirm" aria-label="Xác nhận thao tác"><p>{action==='publish'?'Xuất bản bản đã lưu để khách hàng có thể xem?':action==='unpublish'?'Ngừng hiển thị nội dung này trên website?':'Lưu trữ nội dung? Bản ghi được giữ lại và không còn hiển thị công khai.'}</p>
-        <Button compact onclick={()=>{if(action){const op=action;void command(()=>contentApi.action(id,revision,op),'Đã cập nhật trạng thái xuất bản.');}}}>Xác nhận</Button><Button compact class="cancel-action" variant="ghost" onclick={()=>action=null}>Hủy</Button></section>{/if}
+        <Button compact onclick={()=>{if(action){const op=action;void command(()=>contentApi.action(id,revision,op),'Đã cập nhật trạng thái xuất bản.',op);}}}>Xác nhận</Button><Button compact class="cancel-action" variant="ghost" onclick={()=>action=null}>Hủy</Button></section>{/if}
       {/if}
      </section>
     </aside>
@@ -214,7 +278,7 @@
  .cms{max-width:1440px;margin:auto;padding:32px clamp(16px,3.5vw,50px) 80px}.cms h1{font:var(--page-heading);margin:4px 0 8px}.cms h2{font:var(--section-heading);margin:0 0 20px}.cms h3{font-size:16px;margin:0 0 8px}
  .titlebar,.inline,.block-head{display:flex;gap:16px;justify-content:space-between;align-items:center}.titlebar{margin:16px 0 32px}.demo,small{font:var(--label);color:var(--muted)}.muted{color:var(--muted)}.demo{margin:0 0 16px}.primary{background:var(--accent);color:var(--surface);padding:12px 18px;text-decoration:none;border-radius:8px;white-space:nowrap}
  .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px}label{display:grid;gap:6px;font:var(--label)}select,textarea,input[type=datetime-local],input[type=number]{max-width:100%;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:40px;font:var(--body)}.filters select{height:52px}
- table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:14px 10px;border-bottom:1px solid var(--line)}td a{font-weight:600}small{display:block;margin-top:4px}.back{color:var(--accent)}.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:24px;align-items:start}.panel{background:var(--surface);border-radius:12px;padding:clamp(16px,2vw,28px)}fieldset{display:grid;gap:16px;border:0;padding:0;margin:16px 0;min-width:0}.tags{display:flex;flex-wrap:wrap;gap:6px 12px}.tags label{display:flex;align-items:center;gap:4px}.block,.confirm{padding:16px;border:1px solid var(--line);border-radius:8px}.block-head{margin-bottom:10px}.block-head button,.alert button{border:0;background:var(--subtle);border-radius:4px;margin:2px;padding:5px 9px}.inline{justify-content:flex-start;align-items:end}
+ table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:14px 10px;border-bottom:1px solid var(--line)}td a{font-weight:600}small{display:block;margin-top:4px}.back{color:var(--accent)}.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:24px;align-items:start}.panel{background:var(--surface);border-radius:12px;padding:clamp(16px,2vw,28px)}fieldset{display:grid;gap:16px;border:0;padding:0;margin:16px 0;min-width:0}.tags{display:flex;flex-wrap:wrap;gap:6px 12px}.tags label{display:flex;align-items:center;gap:4px}.block,.confirm{padding:16px;border:1px solid var(--line);border-radius:8px}.block-head{margin-bottom:10px}.block-head button{border:0;background:var(--subtle);border-radius:4px;margin:2px;padding:5px 9px}.inline{justify-content:flex-start;align-items:end}
  details{border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:550}details label{margin:12px 0}.rail fieldset{align-items:stretch}.alert,.validation{color:var(--danger)}.ok{color:var(--success)}.confirm{margin-top:16px}.alert,.ok,.confirm{background:var(--subtle);padding:12px}.confirm p{margin-top:0}
  .cms{background:var(--surface);min-height:calc(100vh - 64px);overflow-wrap:anywhere}
  .titlebar .muted{font:400 14px/20px var(--font);margin:0}.title-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.title-actions .primary{background:var(--ink);text-align:left;min-width:180px}.secondary-link,.open-link{color:var(--accent);font:var(--label);text-decoration:none}.secondary-link:hover,.open-link:hover{text-decoration:underline}
@@ -230,5 +294,6 @@
  .block-heading{margin:12px 0 0}.block-heading h2{font:600 17px/24px var(--font);margin:0 0 6px}.block-heading p{font:400 13px/18px var(--font);margin:0}.block{display:grid;align-content:start;gap:10px;min-height:156px;padding:16px;border-radius:12px;scroll-margin-top:100px;background:var(--surface)}.block:nth-of-type(2n){background:var(--subtle)}.block.media-block{background:#f0e9df}.block.product-block{background:#e5eee8}.block.related-block{background:#f0e9df}.block.active-block{border-color:var(--accent)}.block-head{align-items:start;gap:8px;margin:0;flex-wrap:wrap}.block-type{font:400 12px/18px var(--font);color:var(--accent)}.block-moves,.block-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.block-moves button,.block-footer button,.block-confirm button,.missing-ref button{font:var(--label);color:var(--accent);background:transparent;border:0;border-radius:6px;padding:7px 9px;cursor:pointer;min-height:32px}.block-moves button:disabled{color:var(--muted);opacity:.5;cursor:not-allowed}.block-moves button:hover:not(:disabled),.block-footer button:hover,.block-confirm button:hover{background:var(--subtle);text-decoration:underline}.block-footer{justify-content:flex-end;margin-top:auto;min-height:34px}.block-footer .remove-block{color:var(--danger)}.block-summary{font:600 14px/21px var(--font);color:var(--ink);margin:0;overflow-wrap:anywhere;white-space:pre-line}.block-editor{display:grid;gap:10px;min-width:0}.block-confirm{padding:12px;border-radius:8px;background:#f8e9e6;color:var(--danger)}.block-confirm p{margin:8px 0}.missing-ref{display:flex;justify-content:space-between;gap:8px;color:var(--danger);font:var(--label)}.add-block{flex-wrap:wrap;gap:12px}.add-block label{min-width:180px;flex:1}
  .editor-settings{background:#f0e9df;padding:24px;display:grid;align-content:start;gap:18px}.editor-settings>h2{font:600 18px/24px var(--font);margin:0}.setting-card{background:var(--surface);border-radius:10px;padding:18px;min-width:0}.setting-card h3{font:600 15px/20px var(--font);margin:0 0 14px}.setting-card fieldset{margin:0;gap:12px}.setting-card .muted{font:400 13px/19px var(--font)}.block-outline{padding:0;list-style:none;margin:0 0 12px}.block-outline button{display:flex;gap:8px;align-items:start;width:100%;text-align:left;border:0;background:transparent;padding:7px 4px;color:var(--ink);font:var(--label);cursor:pointer}.block-outline button span{color:var(--muted)}.block-outline button:hover{text-decoration:underline}.publication-card{background:#e5eee8}.validation-panel{border:1px solid #dfc7bf;border-radius:8px;padding:12px;background:#fff7f3}.validation-panel b{color:var(--danger);font:var(--label)}.validation{padding-left:20px;font:400 13px/19px var(--font);overflow-wrap:anywhere}.readiness{color:var(--success);font:var(--label);margin:0}.confirm{scroll-margin-top:160px}.version-state{background:var(--canvas);border-radius:12px;border:1px solid var(--line);padding:22px;margin-bottom:24px}.version-state h2{font:600 22px/28px var(--font);margin:0 0 8px}.version-state>.muted{margin:0 0 12px}.version-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.version-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-height:155px}.version-card h3{margin:14px 0 6px}.version-card p{font:400 14px/21px var(--font);color:var(--muted);overflow-wrap:anywhere}.version-card small{margin:12px 0 0}
  @media(max-width:800px){.cms:has(.editor-workspace){padding:0 16px 32px}.editor-toolbar{margin:0 -16px 20px;padding:10px 16px;gap:8px}.editor-actions{gap:6px}.editor-actions :global(.button),.toolbar-link{padding:6px 10px;min-height:38px}.editor{grid-template-columns:minmax(0,1fr);gap:16px}.editor-main{background:var(--canvas);padding:16px}.editor-main h1{font:600 22px/28px var(--font)}.editor-meta{grid-template-columns:minmax(0,1fr);gap:12px}.block{min-height:144px;padding:14px;scroll-margin-top:160px}.block-moves,.block-footer{gap:3px}.block-moves button,.block-footer button{padding:7px;min-height:34px}.editor-settings{background:var(--canvas);padding:16px;gap:14px}.version-state{padding:16px}.version-grid{grid-template-columns:1fr;gap:12px}.version-card{min-height:0}.version-state h2{font:600 20px/26px var(--font)}.taxonomy-summary{min-height:68px}.editor-actions .toolbar-link{font-size:12px}}
+  .operation-progress,.operation-error,.projection-warning{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;background:var(--subtle);color:var(--ink);font:400 14px/20px var(--font)}.operation-progress{display:flex;align-items:center;gap:10px}.progress-dot{width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:progress-spin .8s linear infinite;flex-shrink:0}@keyframes progress-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.progress-dot{animation:none}}.operation-error{background:#f8e9e6;border-color:#edd0c9;color:var(--danger)}.operation-error h2{font:600 18px/24px var(--font);margin:0 0 8px}.operation-error p,.projection-warning p{margin:0 0 12px;overflow-wrap:anywhere}.recovery-actions{display:flex;gap:8px;flex-wrap:wrap}.projection-warning{background:#f0e9df;color:var(--ink)}.schedule-state{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.schedule-state b{font:var(--label);color:var(--accent)}.schedule-state p{margin:8px 0 0}.schedule-state small{color:var(--muted);font:var(--label);margin:8px 0}.schedule-state :global(.button){align-self:start}
   @media(max-width:800px){.editor,.filters{grid-template-columns:1fr}.titlebar{align-items:flex-start;flex-wrap:wrap;gap:8px}.cms{padding-top:20px}}
 </style>
