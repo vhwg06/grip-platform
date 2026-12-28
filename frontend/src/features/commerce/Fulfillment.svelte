@@ -4,6 +4,7 @@
   import {dateText,errText,statusLabel} from './order-view';
   import {refreshOrderDetail} from './order-refresh';
   import {historicalAllocationLabel} from './purchase-labels';
+  import {groupReference} from "./fulfillment-context";
   import OrderSchedule from "./OrderSchedule.svelte";
   import Button from '../../lib/foundation/Button.svelte';
   let {api,order,orderId,onRefreshStart,onRefreshComplete}:{api:OrderService;order:ApiOrder;orderId:string;onRefreshStart:(id:string)=>void;onRefreshComplete:(order:ApiOrder)=>void}=$props();
@@ -49,7 +50,7 @@
 </script>
 <section class={["panel stack",{editing:!!groupId}]}>
 {#if group}
-  <OrderSchedule label={group.label} status={names[group.status]||group.status} current={group.slot} days={group.reschedule_slots} bind:value={slot} busy={busy||loading||refreshRequired} keep={()=>{groupId='';slot=''}} confirm={()=>group&&reschedule(group)}/>
+  <OrderSchedule reference={order.code||order.id} ordinal={groupReference(group,view?.groups.indexOf(group)??0)} allocations={group.allocations.map(a=>historicalAllocationLabel(order.items,a))} label={group.label} status={names[group.status]||group.status} current={group.slot} days={group.reschedule_slots} bind:value={slot} busy={busy||loading||refreshRequired} keep={()=>{groupId='';slot=''}} confirm={()=>group&&reschedule(group)}/>
 {:else}<h2>Nhóm giao nhận</h2>
 {#if view}
   {#if !view.groups.length}<p>Đơn này chưa có thông tin giao nhận.</p>{/if}
@@ -75,5 +76,6 @@
 
 <style>
 :global(.gr-commerce:has(.editing)>.page-title),:global(.gr-commerce:has(.editing)>.back),:global(.detail-grid:has(.editing)>aside),:global(.detail-grid:has(.editing)>section>.panel:not(.editing)){display:none}
-:global(.detail-grid:has(.editing)){display:block}.editing{border:0;background:none;padding:0;max-width:720px;margin:auto}
+:global(.gr-commerce:has(.editing) .detail-grid){display:block!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}:global(.gr-commerce:has(.editing)){max-width:720px;padding:24px 64px 80px;background:var(--surface)} :global(.detail-grid:has(.editing)>section){display:block!important;width:100%!important;max-width:none!important}.panel.editing{border:0!important;background:none!important;padding:0!important;width:100%;max-width:none;margin:0 auto}
+@media(max-width:600px){:global(.gr-commerce:has(.editing)){padding:24px 24px 60px}}
 </style>
