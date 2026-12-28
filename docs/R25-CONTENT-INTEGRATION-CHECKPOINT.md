@@ -1,0 +1,3 @@
+# R25 Content integration checkpoint
+
+Base R24 `3762f93eb19b2fb45959fa59ea08ffb77d0151a4`; exact tested Content owner `407b4d1e2be2dca2761f393f27a6dfb11ab71515` with 4 disjoint paths. Integrated production-static actual 320/390/720/1440 read-only Content public filtered empty + clear/back, admin inventory empty and chooser three keyboard editor routes, no save or publication. FE68/68, Svelte0/0, LIVE build PASS. 57 backend build inputs and R24 binaries byte-identical. Derived-composite component geometry only; not pixel-parity signoff. No order/review creation. R25 B2B final is pending separately; this checkpoint is not full release.
