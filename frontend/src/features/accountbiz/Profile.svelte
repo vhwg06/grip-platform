@@ -77,6 +77,7 @@
   {#if addressEditor&&addressEditor!=='delete'}
   <form class="panel stack" onsubmit={saveAddress}><h2>{addressEditor==='add'?'Thêm địa chỉ':'Chỉnh sửa địa chỉ'}</h2><Input label="Tên địa chỉ" bind:value={label} required maxlength={60}/><Input label="Người nhận và liên hệ" bind:value={contact} required maxlength={120}/><label>Địa chỉ<textarea bind:value={address} required maxlength={300}></textarea></label>
    <label style="display:flex;align-items:center"><input type="checkbox" bind:checked={primary}/> Đặt làm mặc định</label><div class="row"><Button type="submit" disabled={busy}>Lưu địa chỉ</Button><Button variant="secondary" onclick={resetAddress}>Hủy</Button></div></form>
+  {#if addressEditor==='add'}<p class="muted account-future-note delivery-add-future-note">Thông tin này có thể dùng cho các lần mua sau.</p>{/if}
   {:else if addressesLoading}<p aria-busy="true" role="status">Đang tải thông tin giao hàng…</p>
   {:else if addressesError}<div class="panel stack"><p role="alert">{addressesError}</p><Button variant="secondary" onclick={loadAddresses}>Thử lại thông tin giao hàng</Button></div>
   {:else if !addresses.length}
