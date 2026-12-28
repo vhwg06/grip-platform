@@ -1,0 +1,358 @@
+[
+  {
+    "id": "U-N16-390",
+    "status": "PASS",
+    "detail": {
+      "first": {
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "price-asc"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "status": 200,
+        "limit": 12,
+        "page": 1,
+        "total": 13,
+        "has_more": true,
+        "items": [
+          {
+            "id": "r13-browse-qa-00",
+            "slug": "r13-browse-qa-00",
+            "price_vnd": 100000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-01",
+            "slug": "r13-browse-qa-01",
+            "price_vnd": 200000,
+            "category": "Ghế băng",
+            "variant_count": 2
+          },
+          {
+            "id": "r13-browse-qa-02",
+            "slug": "r13-browse-qa-02",
+            "price_vnd": 300000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-03",
+            "slug": "r13-browse-qa-03",
+            "price_vnd": 400000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-04",
+            "slug": "r13-browse-qa-04",
+            "price_vnd": 500000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-05",
+            "slug": "r13-browse-qa-05",
+            "price_vnd": 600000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-06",
+            "slug": "r13-browse-qa-06",
+            "price_vnd": 700000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-07",
+            "slug": "r13-browse-qa-07",
+            "price_vnd": 800000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-08",
+            "slug": "r13-browse-qa-08",
+            "price_vnd": 900000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "noma",
+            "slug": "noma",
+            "price_vnd": 2480000,
+            "category": "Ghế băng",
+            "variant_count": 2
+          },
+          {
+            "id": "cella",
+            "slug": "cella",
+            "price_vnd": 3190000,
+            "category": "Ghế băng",
+            "variant_count": 2
+          },
+          {
+            "id": "moc",
+            "slug": "moc",
+            "price_vnd": 3190000,
+            "category": "Ghế băng",
+            "variant_count": 2
+          }
+        ]
+      },
+      "second": {
+        "query": {
+          "page": [
+            "2"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "price-asc"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "status": 200,
+        "limit": 12,
+        "page": 2,
+        "total": 13,
+        "has_more": false,
+        "items": [
+          {
+            "id": "r13-browse-qa-09",
+            "slug": "r13-browse-qa-09",
+            "price_vnd": 3500000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          }
+        ]
+      },
+      "visible_before": [
+        "r13-browse-qa-00",
+        "r13-browse-qa-01",
+        "r13-browse-qa-02",
+        "r13-browse-qa-03",
+        "r13-browse-qa-04",
+        "r13-browse-qa-05",
+        "r13-browse-qa-06",
+        "r13-browse-qa-07",
+        "r13-browse-qa-08",
+        "noma",
+        "cella",
+        "moc"
+      ],
+      "visible_after": [
+        "r13-browse-qa-00",
+        "r13-browse-qa-01",
+        "r13-browse-qa-02",
+        "r13-browse-qa-03",
+        "r13-browse-qa-04",
+        "r13-browse-qa-05",
+        "r13-browse-qa-06",
+        "r13-browse-qa-07",
+        "r13-browse-qa-08",
+        "noma",
+        "cella",
+        "moc",
+        "r13-browse-qa-09"
+      ],
+      "counts": [
+        true,
+        true
+      ],
+      "sort_preserved": true,
+      "final_continuation_visible": false
+    }
+  },
+  {
+    "id": "U-N16-1440",
+    "status": "PASS",
+    "detail": {
+      "first": {
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "price-asc"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "status": 200,
+        "limit": 12,
+        "page": 1,
+        "total": 13,
+        "has_more": true,
+        "items": [
+          {
+            "id": "r13-browse-qa-00",
+            "slug": "r13-browse-qa-00",
+            "price_vnd": 100000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-01",
+            "slug": "r13-browse-qa-01",
+            "price_vnd": 200000,
+            "category": "Ghế băng",
+            "variant_count": 2
+          },
+          {
+            "id": "r13-browse-qa-02",
+            "slug": "r13-browse-qa-02",
+            "price_vnd": 300000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-03",
+            "slug": "r13-browse-qa-03",
+            "price_vnd": 400000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-04",
+            "slug": "r13-browse-qa-04",
+            "price_vnd": 500000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-05",
+            "slug": "r13-browse-qa-05",
+            "price_vnd": 600000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-06",
+            "slug": "r13-browse-qa-06",
+            "price_vnd": 700000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-07",
+            "slug": "r13-browse-qa-07",
+            "price_vnd": 800000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "r13-browse-qa-08",
+            "slug": "r13-browse-qa-08",
+            "price_vnd": 900000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          },
+          {
+            "id": "noma",
+            "slug": "noma",
+            "price_vnd": 2480000,
+            "category": "Ghế băng",
+            "variant_count": 2
+          },
+          {
+            "id": "cella",
+            "slug": "cella",
+            "price_vnd": 3190000,
+            "category": "Ghế băng",
+            "variant_count": 2
+          },
+          {
+            "id": "moc",
+            "slug": "moc",
+            "price_vnd": 3190000,
+            "category": "Ghế băng",
+            "variant_count": 2
+          }
+        ]
+      },
+      "second": {
+        "query": {
+          "page": [
+            "2"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "price-asc"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "status": 200,
+        "limit": 12,
+        "page": 2,
+        "total": 13,
+        "has_more": false,
+        "items": [
+          {
+            "id": "r13-browse-qa-09",
+            "slug": "r13-browse-qa-09",
+            "price_vnd": 3500000,
+            "category": "Ghế băng",
+            "variant_count": 1
+          }
+        ]
+      },
+      "visible_before": [
+        "r13-browse-qa-00",
+        "r13-browse-qa-01",
+        "r13-browse-qa-02",
+        "r13-browse-qa-03",
+        "r13-browse-qa-04",
+        "r13-browse-qa-05",
+        "r13-browse-qa-06",
+        "r13-browse-qa-07",
+        "r13-browse-qa-08",
+        "noma",
+        "cella",
+        "moc"
+      ],
+      "visible_after": [
+        "r13-browse-qa-00",
+        "r13-browse-qa-01",
+        "r13-browse-qa-02",
+        "r13-browse-qa-03",
+        "r13-browse-qa-04",
+        "r13-browse-qa-05",
+        "r13-browse-qa-06",
+        "r13-browse-qa-07",
+        "r13-browse-qa-08",
+        "noma",
+        "cella",
+        "moc",
+        "r13-browse-qa-09"
+      ],
+      "counts": [
+        true,
+        true
+      ],
+      "sort_preserved": true,
+      "final_continuation_visible": false
+    }
+  }
+]
