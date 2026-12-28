@@ -1,0 +1,52 @@
+[
+  {
+    "evidence_id": "L01",
+    "role": "independent QA",
+    "capture_candidate": "b05a659c5d6179e6210f996da248e26ef02deb3b",
+    "base_candidate": null,
+    "report_commit": "d3a2c91fcbd732cc926fe0648b0eebc5468a96a8",
+    "report_path": "qa-evidence/release30/browse-visual/REPORT.md",
+    "report_git_blob": "b287674f8b1302d8492c380bb7f8ef7f29e384a5",
+    "source_tier": "previously materialized derived structural composite crops"
+  },
+  {
+    "evidence_id": "L02",
+    "role": "independent QA",
+    "capture_candidate": "4bc1a2bd0732fd7095ddfecb7d70dcc7ec21d300",
+    "base_candidate": null,
+    "report_commit": "449be1fd538dddac211fa8008dfb125b0d65bca3",
+    "report_path": "qa-evidence/release31/checkout-invalid/FINAL.md",
+    "report_git_blob": "84657bbdd365d6190914bcd173be5f1e7371f5f8",
+    "source_tier": "previously materialized derived structural composite crops"
+  },
+  {
+    "evidence_id": "L03",
+    "role": "independent QA",
+    "capture_candidate": "4bc1a2bd0732fd7095ddfecb7d70dcc7ec21d300",
+    "base_candidate": null,
+    "report_commit": "d10d4f40636b6461df84d565b29e1c9fa8ca2303",
+    "report_path": "qa-evidence/release31/orders-empty/FINAL.md",
+    "report_git_blob": "71b6e845e8f0e9befebb313f9f43b93837594ae0",
+    "source_tier": "previously materialized derived structural composite crops"
+  },
+  {
+    "evidence_id": "L04",
+    "role": "independent QA",
+    "capture_candidate": "4bc1a2bd0732fd7095ddfecb7d70dcc7ec21d300",
+    "base_candidate": null,
+    "report_commit": "e9aa742a57c7fc4e23cc57112a08756e38c6f3a9",
+    "report_path": "qa-evidence/release31/review-readonly/FINAL.md",
+    "report_git_blob": "006f678f37309ebbefd45eefd77c186f1e31fbdb",
+    "source_tier": "previously materialized derived structural composite crops"
+  },
+  {
+    "evidence_id": "D01",
+    "role": "developer isolated frontend verification only; not R33 integrated candidate evidence",
+    "capture_candidate": null,
+    "base_candidate": "4bc1a2bd0732fd7095ddfecb7d70dcc7ec21d300",
+    "report_commit": "09090d6c4b978c14413d82453643678ad1e7bcf8",
+    "report_path": "docs/checkout-buyer-invalid-r33-development.md",
+    "report_git_blob": "759ad6e0c4a43bed3382d4792bf0ca9165a26c63",
+    "source_tier": "previously materialized derived structural composite crops"
+  }
+]
