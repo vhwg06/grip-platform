@@ -1,0 +1,686 @@
+{
+  "owner_before": {
+    "text": "Đã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để quay lại khi bạn sẵn sàng mua.\n\nDanh sách của bạn\nĐã lưu\n3 sản phẩm\n\nDanh sách mới là riêng tư cho đến khi bạn bật chia sẻ.\n\nĐã lưu\n3 sản phẩm\nĐóng quản lý\nChia sẻ\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tối\nThêm vào giỏ hàng\nXóa khỏi danh sách\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách",
+    "controls": [
+      [
+        "BUTTON",
+        "+ Tạo danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu\n3 sản phẩm",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Đóng quản lý",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Chia sẻ",
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Mộc",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Mộc",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        false
+      ]
+    ],
+    "width": 1440
+  },
+  "Staff_moc_terminal": {
+    "text": "Menu quản trị\n\nĐã lưu Ghế băng Mộc.\n\n← Quay lại danh sách\nGhế băng Mộc\nNgừng kinh doanh\nXem dữ liệu sản phẩm\nXem trước\nSản phẩm không còn hiển thị trên cửa hàng.\n\nThông tin và slug vẫn được giữ để tham chiếu.\n\nVòng đời\n\nĐã ngừng hiển thị\n\nKhông thể chuyển lại sang Đang hiển thị.\n\nPhiên bản mặc định cuối cùng\n\nGỗ tự nhiên\n\n3.190.000 ₫\n\nSKU: MOC-NATURAL\nĐường dẫn\n\nmoc\n\nTham chiếu\n\nBản ghi vẫn có thể đọc.\n\nSản phẩm không xuất hiện trong danh sách công khai.\n\nQuay lại danh sách",
+    "controls": [
+      [
+        "BUTTON",
+        "",
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        null,
+        null
+      ],
+      [
+        "A",
+        "← Quay lại danh sách",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Xem dữ liệu sản phẩm",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xem trước",
+        null,
+        false
+      ],
+      [
+        "A",
+        "Quay lại danh sách",
+        null,
+        null
+      ]
+    ],
+    "width": 1440
+  },
+  "terminal_public": {
+    "text": "Không tìm thấy sản phẩm.\nThử lạiTrở về danh mục",
+    "controls": [
+      [
+        "BUTTON",
+        "Thử lại",
+        null,
+        false
+      ],
+      [
+        "A",
+        "Trở về danh mục",
+        null,
+        null
+      ]
+    ],
+    "width": 390
+  },
+  "owner_terminal_manage_1440": {
+    "text": "Đã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để quay lại khi bạn sẵn sàng mua.\n\nDanh sách của bạn\nĐã lưu\n3 sản phẩm\n\nDanh sách mới là riêng tư cho đến khi bạn bật chia sẻ.\n\nĐã lưu\n3 sản phẩm\nĐóng quản lý\nChia sẻ\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nTham chiếu đã lưu: Sản phẩm moc · Biến thể dark\nXóa khỏi danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nTham chiếu đã lưu: Sản phẩm moc · Biến thể natural\nXóa khỏi danh sách\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách",
+    "controls": [
+      [
+        "BUTTON",
+        "+ Tạo danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu\n3 sản phẩm",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Đóng quản lý",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Chia sẻ",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        "Xóa khỏi danh sách: Sản phẩm moc · Biến thể dark",
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        "Xóa khỏi danh sách: Sản phẩm moc · Biến thể natural",
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        false
+      ]
+    ],
+    "width": 1440
+  },
+  "owner_terminal_manage_390": {
+    "text": "Đã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n3 sản phẩm\nSản phẩm trong Đã lưu\n3 sản phẩm\nĐóng quản lý\nChia sẻ\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nTham chiếu đã lưu: Sản phẩm moc · Biến thể dark\nXóa khỏi danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nTham chiếu đã lưu: Sản phẩm moc · Biến thể natural\nXóa khỏi danh sách\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách",
+    "controls": [
+      [
+        "BUTTON",
+        "+ Tạo danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu\n3 sản phẩm",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Đóng quản lý",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Chia sẻ",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        "Xóa khỏi danh sách: Sản phẩm moc · Biến thể dark",
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        "Xóa khỏi danh sách: Sản phẩm moc · Biến thể natural",
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        false
+      ]
+    ],
+    "width": 390
+  },
+  "shared_terminal_1440": {
+    "text": "Danh sách được chia sẻ\n\nNgười nhận chỉ xem được các sản phẩm trong danh sách.\n\nĐã lưu\n3 sản phẩm\nĐăng nhập để sao chép danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng",
+    "controls": [
+      [
+        "A",
+        "Đăng nhập để sao chép danh sách",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ]
+    ],
+    "width": 1440
+  },
+  "shared_terminal_390": {
+    "text": "Danh sách được chia sẻ\n\nNgười nhận chỉ xem được các sản phẩm trong danh sách.\n\nSản phẩm trong Đã lưu\n3 sản phẩm\nĐăng nhập để sao chép danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng",
+    "controls": [
+      [
+        "A",
+        "Đăng nhập để sao chép danh sách",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ]
+    ],
+    "width": 390
+  },
+  "removed_dark_390": {
+    "text": "Đã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n2 sản phẩm\nSản phẩm trong Đã lưu\n2 sản phẩm\nĐóng quản lý\nChia sẻ\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nTham chiếu đã lưu: Sản phẩm moc · Biến thể natural\nXóa khỏi danh sách\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách\nĐã xóa lựa chọn khỏi danh sách.",
+    "controls": [
+      [
+        "BUTTON",
+        "+ Tạo danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu\n2 sản phẩm",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Đóng quản lý",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Chia sẻ",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        "Xóa khỏi danh sách: Sản phẩm moc · Biến thể natural",
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        false
+      ]
+    ],
+    "width": 390
+  },
+  "owner_persist_1440": {
+    "text": "Đã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để quay lại khi bạn sẵn sàng mua.\n\nDanh sách của bạn\nĐã lưu\n2 sản phẩm\n\nDanh sách mới là riêng tư cho đến khi bạn bật chia sẻ.\n\nĐã lưu\n2 sản phẩm\nĐóng quản lý\nChia sẻ\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nTham chiếu đã lưu: Sản phẩm moc · Biến thể natural\nXóa khỏi danh sách\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách",
+    "controls": [
+      [
+        "BUTTON",
+        "+ Tạo danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu\n2 sản phẩm",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Đóng quản lý",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Chia sẻ",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        "Xóa khỏi danh sách: Sản phẩm moc · Biến thể natural",
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        false
+      ]
+    ],
+    "width": 1440
+  },
+  "auth_recipient_shared_1440": {
+    "text": "Danh sách được chia sẻ\n\nNgười nhận chỉ xem được các sản phẩm trong danh sách.\n\nĐã lưu\n2 sản phẩm\nSao chép danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng",
+    "controls": [
+      [
+        "BUTTON",
+        "Sao chép danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ]
+    ],
+    "width": 1440
+  },
+  "auth_recipient_shared_390": {
+    "text": "Danh sách được chia sẻ\n\nNgười nhận chỉ xem được các sản phẩm trong danh sách.\n\nSản phẩm trong Đã lưu\n2 sản phẩm\nSao chép danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng",
+    "controls": [
+      [
+        "BUTTON",
+        "Sao chép danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ]
+    ],
+    "width": 390
+  },
+  "removed_natural_1440": {
+    "text": "Đã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để quay lại khi bạn sẵn sàng mua.\n\nDanh sách của bạn\nĐã lưu\n1 sản phẩm\n\nDanh sách mới là riêng tư cho đến khi bạn bật chia sẻ.\n\nĐã lưu\n1 sản phẩm\nĐóng quản lý\nChia sẻ\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách\nĐã xóa lựa chọn khỏi danh sách.",
+    "controls": [
+      [
+        "BUTTON",
+        "+ Tạo danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu\n1 sản phẩm",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Đóng quản lý",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Chia sẻ",
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Xóa khỏi danh sách",
+        null,
+        false
+      ]
+    ],
+    "width": 1440
+  },
+  "shared_final_auth_390": {
+    "text": "Danh sách được chia sẻ\n\nNgười nhận chỉ xem được các sản phẩm trong danh sách.\n\nSản phẩm trong Đã lưu\n1 sản phẩm\nSao chép danh sách\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng",
+    "controls": [
+      [
+        "BUTTON",
+        "Sao chép danh sách",
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ hàng",
+        null,
+        false
+      ]
+    ],
+    "width": 390
+  }
+}
