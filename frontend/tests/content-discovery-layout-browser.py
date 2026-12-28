@@ -1,9 +1,12 @@
 """Actual public discovery with disposable synthetic published fixtures only."""
 import os, uuid
+from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 base=os.environ['GRIP_TEST_WEB'].rstrip('/')
 assert urlsplit(base).hostname=='127.0.0.1'
+evidence=os.environ.get('GRIP_CONTENT_EVIDENCE_DIR')
+if evidence: Path(evidence).mkdir(parents=True,exist_ok=True)
 key=uuid.uuid4().hex[:8]
 title='Synthetic featured idea '+key
 with sync_playwright() as pw:
@@ -41,12 +44,14 @@ with sync_playwright() as pw:
   expect(p.get_by_role('heading',name='Hướng dẫn mua sắm',exact=True)).to_be_visible()
   expect(p.locator('.guide-band').get_by_role('link',name='Xem hướng dẫn')).to_have_attribute('href','#/content/'+guide)
   assert private_title not in p.locator('main').inner_text()
+  if evidence:p.screenshot(path=str(Path(evidence)/f'hub-{width}.png'),full_page=True)
   hb=hero.locator('.lead-media').bounding_box();cb=hero.locator('.lead-copy').bounding_box()
   assert (hb['x']<cb['x'] if width==1440 else hb['y']<cb['y']), (hb,cb)
   p.get_by_role('button',name='Phòng khách',exact=True).click()
   expect(p.get_by_role('heading',name='Phòng khách',exact=True)).to_be_visible()
   expect(p.locator('.continuation').get_by_role('status')).to_have_text('Hiển thị 3 trong 6 nội dung')
   assert p.locator('.cards .editorial-card').count()==3
+  if evidence:p.screenshot(path=str(Path(evidence)/f'taxonomy-{width}.png'),full_page=True)
   p.get_by_role('button',name='Xem thêm 3 nội dung',exact=True).click()
   expect(p.locator('.continuation').get_by_role('status')).to_have_text('Hiển thị 6 trong 6 nội dung')
   assert p.locator('.cards .editorial-card').count()==6
