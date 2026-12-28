@@ -1,0 +1,50 @@
+[
+  {
+    "width": 390,
+    "phase": "terminal saved selection",
+    "references": [
+      "moc / natural",
+      "noma / natural"
+    ],
+    "distinct_visible": true,
+    "distinct_accessible_remove": true,
+    "membership_count": 2,
+    "purchase_cta_count": 0,
+    "product_link_count": 0
+  },
+  {
+    "width": 1440,
+    "phase": "terminal saved selection",
+    "references": [
+      "moc / natural",
+      "noma / natural"
+    ],
+    "distinct_visible": true,
+    "distinct_accessible_remove": true,
+    "membership_count": 2,
+    "purchase_cta_count": 0,
+    "product_link_count": 0
+  },
+  {
+    "phase": "synthetic local read-only share",
+    "owner_refs_visible": false,
+    "remove_controls": 0,
+    "purchase_controls": 0
+  },
+  {
+    "width": 390,
+    "phase": "exact remove",
+    "removed": "moc / natural",
+    "remaining": "noma / natural",
+    "delete_count": 1,
+    "other_owner_unchanged": true
+  },
+  {
+    "width": 1440,
+    "phase": "exact remove",
+    "removed": "noma / natural",
+    "remaining": "moc / natural",
+    "delete_count": 1,
+    "other_owner_unchanged": null
+  }
+]
