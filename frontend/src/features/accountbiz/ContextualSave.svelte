@@ -1,0 +1,49 @@
+<script lang="ts">
+ import {onMount,tick} from 'svelte';
+ import {refreshViewer} from './session';
+ import {ApiError} from './api';
+ import {savedSelections,refreshListingSelections,signInToSave,setSavedSelection,consumeRestoredSelection} from './selection-saved';
+ let {productId,variantId,surface,quantity=1,restored=false,beforeAuthenticate}:{productId:string;variantId?:string;surface:'pdp'|'listing';quantity?:number;restored?:boolean;beforeAuthenticate?:()=>void}=$props();
+ let phase=$state<''|'auth'|'back'|'failed'>(''),busy=$state(false),wanted=true,notice=$state(''),active=true;
+ let stateKey=$state(''),previousRestore=false,panel=$state<HTMLElement>(),trigger=$state<HTMLButtonElement>();
+ let current=$derived(productId+'|'+(variantId??'')),isSaved=$derived($savedSelections.some(x=>x.productId===productId&&x.variantId===variantId));
+ let shown=$derived(stateKey===current?phase:'');
+ let left=$state(16),top=$state(16);
+ function position(){
+  if(!panel||!trigger)return;
+  const r=trigger.getBoundingClientRect(),h=panel.offsetHeight,w=panel.offsetWidth;
+  left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));
+  const above=r.top-8-h,below=r.bottom+8;
+  top=below+h<=window.innerHeight-8?below:above>=8?above:Math.max(8,Math.min(below,window.innerHeight-h-8));
+ }
+ let pdp=$derived(surface==='pdp');
+ async function show(next:typeof phase,key:string){if(!active||key!==current)return;stateKey=key;phase=next;await tick();if(panel&&next){trigger?.scrollIntoView({block:'nearest'});position();panel.focus({preventScroll:true})}}
+ $effect(()=>{const returned=restored,key=current;if(returned&&!previousRestore)void show('back',key);previousRestore=returned});
+ onMount(()=>{if(surface==='listing'){void refreshListingSelections().catch(()=>{});const r=consumeRestoredSelection(productId);if(r&&r.variantId===variantId)void show('back',current)}window.addEventListener('scroll',position,true);window.addEventListener('resize',position);return()=>{active=false;window.removeEventListener('scroll',position,true);window.removeEventListener('resize',position)}});
+ function dismiss(){phase='';notice='';trigger?.focus()}
+ async function apply(retry=false){
+  const pid=productId,vid=variantId,key=current;if(!vid||busy)return;
+  busy=true;notice='';if(!retry)wanted=!isSaved;
+  try{if(!await refreshViewer()){wanted=true;await show('auth',key);return}
+   await setSavedSelection(pid,vid,wanted);
+   if(active&&current===key){phase='';notice=wanted?'Đã lưu lựa chọn.':'Đã bỏ lưu lựa chọn.'}
+  }catch(e){if(e instanceof ApiError&&e.status===401){wanted=true;await show('auth',key)}else await show('failed',key)}
+  finally{if(active)busy=false}
+ }
+ function authenticate(){if(!variantId||busy)return;try{if(surface==='listing')beforeAuthenticate?.();signInToSave(productId,variantId,{quantity})}catch{void show('failed',current)}}
+</script>
+<div class={['contextual-save',surface]}>
+ <button bind:this={trigger} class="trigger" aria-label={shown?'Đóng trạng thái lưu':undefined} aria-pressed={isSaved} aria-expanded={!!shown} disabled={busy||!variantId} onclick={()=>shown?dismiss():apply()}>{isSaved?'Đã lưu':'Lưu sản phẩm'}</button>
+ {#if shown}<div role="dialog" bind:this={panel} class={['save-state',shown]} style:left={left+'px'} style:top={top+'px'} tabindex="-1" aria-label={shown==='auth'?'Đăng nhập để lưu':shown==='back'?'Quay lại sản phẩm':'Chưa thể lưu sản phẩm'} onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();dismiss()}}}>
+  {#if shown==='auth'}<small>CHƯA ĐĂNG NHẬP</small><h3>Đăng nhập để lưu</h3><p>Lưu sản phẩm sau khi đăng nhập.</p><div class="choices"><button onclick={authenticate}>Đăng nhập để lưu</button></div>
+   <footer>{pdp?'Quay lại đúng trang sản phẩm.':'Giữ lại sản phẩm đang xem.'}</footer>
+  {:else if shown==='back'}<small>SAU KHI ĐĂNG NHẬP</small><h3>Quay lại sản phẩm</h3><p>{pdp?'Đã giữ lại sản phẩm đang xem.':'Vị trí xem được giữ nguyên.'}</p><div class="choices"><button class="saved" onclick={dismiss}>Đã lưu</button><a href="#/saved?list=default&manage=1">Đổi danh sách</a></div>
+   <footer><span class="long">Đã lưu vào&nbsp;</span><span class="short">Vào&nbsp;</span>Danh sách mặc định.</footer>
+  {:else}<small>KHÔNG THỂ LƯU</small><h3>Chưa thể lưu sản phẩm.</h3><p class="reason">Sản phẩm vẫn ở đây. Hãy thử lại.</p><div class="choices"><button disabled={busy} onclick={()=>apply(true)}>Thử lại</button></div><footer>Không rời khỏi sản phẩm.</footer>{/if}
+ </div>{:else if notice}<small class="save-notice" role="status">{notice}</small>{/if}
+</div>
+<style>
+.contextual-save{position:relative;min-width:0}.contextual-save .trigger,.save-state button,.save-state a{font-family:inherit;cursor:pointer}.trigger{border:1px solid var(--line);border-radius:8px;background:var(--surface);min-height:44px;color:var(--ink);padding:0 16px;font-size:14px}.trigger:disabled{opacity:.6;cursor:not-allowed}.listing .trigger{min-height:36px;color:var(--accent)}
+.save-state{z-index:55;position:fixed;width:min(320px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;min-height:220px;padding:15px 15px 15px;margin:0;background:var(--subtle);border:1px solid var(--line);border-radius:8px;color:var(--ink);text-align:left;overflow-wrap:anywhere}.pdp .save-state{min-height:230px}.save-state:focus{outline:0}.save-state small,.save-state footer{font:500 13px/18px var(--font-sans,Geist,sans-serif);color:var(--muted)}.save-state h3{font:600 27px/32px var(--font-sans,Geist,sans-serif);letter-spacing:-.6px;margin:10px 0 0}.save-state p{font:400 16px/22px var(--font-sans,Geist,sans-serif);color:var(--muted);margin:0}.choices{display:flex;gap:20px;align-items:center;margin-top:22px}.choices button,.choices a{border-radius:8px;padding:0 13px;min-height:40px;color:var(--surface);background:var(--accent);border:1px solid transparent;text-align:left;font-size:12px;text-decoration:none;display:inline-flex;align-items:center}.auth .choices button{width:164px}.choices .saved{width:110px;color:var(--ink);background:transparent;border-color:var(--line)}.choices a{width:126px;color:var(--accent);background:var(--surface);border-color:var(--line)}.save-state footer{margin-top:16px}.back small,.back footer{color:#24694d}.failed{background:#f7eae6;border-color:#eabdb3}.failed small{color:#ad3428}.failed h3{font-size:22px}.failed .reason{font-size:13px}.failed .choices button{min-width:110px}.save-notice{display:block;color:var(--muted);font-size:12px}.short{display:none}
+@media(max-width:759px){.save-state,.pdp .save-state{width:min(350px,calc(100vw - 16px));min-height:144px;padding:10px 15px 0}.listing .save-state{max-width:342px}.save-state h3{margin-top:3px;font-size:26px;line-height:32px}.save-state p:not(.reason),.long{display:none}.short{display:inline}.choices{margin-top:0;gap:12px}.auth .choices button{width:160px}.choices .saved{width:100px}.save-state footer{margin-top:10px}.save-state.failed,.pdp .save-state.failed{min-height:180px}.save-state.failed h3{font-size:22px;line-height:28px}.failed .choices{margin-top:16px}}
+</style>
