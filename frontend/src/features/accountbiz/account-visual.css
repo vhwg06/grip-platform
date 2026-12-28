@@ -97,3 +97,18 @@
 @media(max-width:639px){
  .account-page .delivery-add-future-note{display:block}
 }
+
+/* Native composite-derived mobile default 840:2057. Keep the real header
+   and existing catalog-return link; no duplicate account-route loop. */
+.auth-grid .auth-mobile-help{display:none}
+@media(max-width:639px){
+ .ab.auth-grid{padding:44px 24px 48px}
+ .ab.auth-grid .auth-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;min-block-size:560px;padding:32px 23px 43px;min-width:0}
+ .auth-grid .auth-card .auth-back{position:absolute;top:-42px;right:0;display:inline-flex;align-items:center;min-height:38px;padding:0 12px;margin:0;border:1px solid var(--line);border-radius:8px;background:#f0ebe2;text-decoration:none;font:var(--label)}
+ .auth-grid .auth-card h1{margin-bottom:5px}
+ .auth-grid .auth-card form{display:flex;flex:1 0 auto;flex-direction:column;min-width:0}
+ .auth-grid .auth-card .auth-pass{margin-top:28px}
+ .auth-grid .auth-card .auth-mobile-help{display:block;font-size:13px;line-height:19px;margin:68px 0 0;overflow-wrap:anywhere}
+ .auth-grid .auth-card .auth-note+.auth-mobile-help{margin-top:12px}
+ .auth-grid .auth-card .auth-submit,.auth-grid .auth-card .auth-note+.auth-submit{margin-top:auto;padding-top:20px}
+}

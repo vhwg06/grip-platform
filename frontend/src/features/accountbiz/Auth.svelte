@@ -17,6 +17,7 @@
  <div class="auth-pass"><Input label="Mật khẩu" type={reveal?'text':'password'} required={LIVE} disabled={!LIVE} placeholder="Nhập mật khẩu" minlength={1} maxlength={256} bind:value={password} autocomplete={LIVE?'current-password':'off'}/>
  {#if LIVE}<button class="link auth-reveal" type="button" aria-label={reveal?'Ẩn mật khẩu':'Hiện mật khẩu'} onclick={()=>reveal=!reveal}>{reveal?'Ẩn':'Hiện'}</button>{/if}</div>
  {#if error}<p class="auth-note warning" role="alert">{error}</p>{:else if !LIVE}<p class="auth-note muted">Bản demo trên thiết bị này. Không nhập thông tin đăng nhập thật.</p>{/if}
+ {#if LIVE}<p class="auth-mobile-help muted">Thông tin đã lưu sẽ có sẵn sau khi đăng nhập.</p>{/if}
  <div class="auth-submit"><Button type="submit" disabled={busy}>{LIVE?(busy?'Đang xử lý…':'Đăng nhập'):'Dùng tài khoản demo'}</Button></div>
  </form></div>
 </section>
