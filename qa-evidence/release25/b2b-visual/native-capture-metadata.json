@@ -1,0 +1,206 @@
+[
+  {
+    "id": "1105:423",
+    "state": "ordinary request purpose; fixture current context",
+    "route": "/business/new",
+    "viewport": [
+      1440,
+      980
+    ],
+    "sizes": {
+      "width": 1440,
+      "height": 980,
+      "scrollWidth": 1440,
+      "scrollHeight": 980
+    },
+    "screenshot_sha256": "47663df0d1624915511e893610448a5dde06ba3a5fe3b7c6c8f4fe267334cbb4",
+    "full_sha256": "47663df0d1624915511e893610448a5dde06ba3a5fe3b7c6c8f4fe267334cbb4"
+  },
+  {
+    "id": "1105:431",
+    "state": "ordinary request purpose; fixture current context",
+    "route": "/business/new",
+    "viewport": [
+      390,
+      1120
+    ],
+    "sizes": {
+      "width": 390,
+      "height": 1120,
+      "scrollWidth": 390,
+      "scrollHeight": 1120
+    },
+    "screenshot_sha256": "5e3b044c6a0dd806420cade1059031ae47dcd1de279eb38eb535f5bb87ca7205",
+    "full_sha256": "5e3b044c6a0dd806420cade1059031ae47dcd1de279eb38eb535f5bb87ca7205"
+  },
+  {
+    "id": "1105:475",
+    "state": "ordinary planning form; fixture current context",
+    "route": "/business/new?type=planning",
+    "viewport": [
+      1440,
+      1080
+    ],
+    "sizes": {
+      "width": 1440,
+      "height": 1080,
+      "scrollWidth": 1440,
+      "scrollHeight": 1080
+    },
+    "screenshot_sha256": "d014aa5756187fcc1eb019ee2012065e3d86e0e2183377693665091f17fd49c9",
+    "full_sha256": "d014aa5756187fcc1eb019ee2012065e3d86e0e2183377693665091f17fd49c9"
+  },
+  {
+    "id": "1105:510",
+    "state": "ordinary planning form; fixture current context",
+    "route": "/business/new?type=planning",
+    "viewport": [
+      390,
+      1300
+    ],
+    "sizes": {
+      "width": 390,
+      "height": 1300,
+      "scrollWidth": 390,
+      "scrollHeight": 1300
+    },
+    "screenshot_sha256": "79b28972d4e0a01a035ee125206829861f99c3e2a219ca15b648777a4d2b1f98",
+    "full_sha256": "79b28972d4e0a01a035ee125206829861f99c3e2a219ca15b648777a4d2b1f98"
+  },
+  {
+    "id": "1105:542",
+    "state": "ordinary order assistance request; no order placement",
+    "route": "/business/new?type=order",
+    "viewport": [
+      1440,
+      1080
+    ],
+    "sizes": {
+      "width": 1440,
+      "height": 1080,
+      "scrollWidth": 1440,
+      "scrollHeight": 1080
+    },
+    "screenshot_sha256": "9fd44e8ae9bebf6d8046770c95409347840da56aaae0df01a5f0b06c6e8e7b3b",
+    "full_sha256": "9fd44e8ae9bebf6d8046770c95409347840da56aaae0df01a5f0b06c6e8e7b3b"
+  },
+  {
+    "id": "1105:577",
+    "state": "ordinary order assistance request; no order placement",
+    "route": "/business/new?type=order",
+    "viewport": [
+      390,
+      1300
+    ],
+    "sizes": {
+      "width": 390,
+      "height": 1300,
+      "scrollWidth": 390,
+      "scrollHeight": 1300
+    },
+    "screenshot_sha256": "d2a8675c0de52f8ce0686bd57079d03bd10d4f0a04242a3956a0328ab64850b6",
+    "full_sha256": "d2a8675c0de52f8ce0686bd57079d03bd10d4f0a04242a3956a0328ab64850b6"
+  },
+  {
+    "id": "1106:712",
+    "state": "actual proposal draft after one Catalog line",
+    "route": "/admin/business/SYN-ID",
+    "viewport": [
+      1440,
+      1320
+    ],
+    "sizes": {
+      "width": 1440,
+      "height": 1320,
+      "scrollWidth": 1440,
+      "scrollHeight": 1322
+    },
+    "screenshot_sha256": "010b80c6ab12e04b2993419c57b9d3b47910829f4cf59099e0a785095352dd30",
+    "full_sha256": "ed3d7df20fd0fda4ed795576b6f42e35f586f2a5bd1272e6fc29aa590154cf22"
+  },
+  {
+    "id": "1106:720",
+    "state": "actual proposal draft after one Catalog line",
+    "route": "/admin/business/SYN-ID",
+    "viewport": [
+      390,
+      1540
+    ],
+    "sizes": {
+      "width": 390,
+      "height": 1540,
+      "scrollWidth": 390,
+      "scrollHeight": 1666
+    },
+    "screenshot_sha256": "523d168220f1f087fb9293680b3024988f8b19f85bff29a19f4b2590c7bfaa73",
+    "full_sha256": "05610abd03deb01564aad9f87796afc75fbfa8c9d88094e6e10085fa2506abdf"
+  },
+  {
+    "id": "1106:795",
+    "state": "actual saved draft",
+    "route": "/admin/business/SYN-ID",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sizes": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 902
+    },
+    "screenshot_sha256": "18273d76af8030c6c38eba03a7be3b38cee211ebc764592a8536bd641c0e5f31",
+    "full_sha256": "2d177b8bc8875948d1c4c67d4fc868d7e8b56a37a69d6e63679bc2a63a1c17e0"
+  },
+  {
+    "id": "1106:815",
+    "state": "actual saved draft",
+    "route": "/admin/business/SYN-ID",
+    "viewport": [
+      390,
+      1000
+    ],
+    "sizes": {
+      "width": 390,
+      "height": 1000,
+      "scrollWidth": 390,
+      "scrollHeight": 1002
+    },
+    "screenshot_sha256": "a4042c386acfdd43480d25ee66bdd31b0f3ddf3a3dbb275eb1a209fa28e62ea5",
+    "full_sha256": "6df136fb0c3c4cf253807b43704d030a13229faaa6e0d364e31d44269baaba47"
+  },
+  {
+    "id": "1166:881",
+    "state": "actual staff quotation issued, not accepted",
+    "route": "/admin/business/SYN-ID",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sizes": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 902
+    },
+    "screenshot_sha256": "5f8c727acd295071b32600c24645f52945a0d2be2e54c4f69a77ae8c01b7daeb",
+    "full_sha256": "e8b54c4dd0cdcc1a9a0003d8e9ab03632748d09392d90a684e903b241bcff8e5"
+  },
+  {
+    "id": "1167:1248",
+    "state": "actual staff quotation issued, not accepted",
+    "route": "/admin/business/SYN-ID",
+    "viewport": [
+      390,
+      1260
+    ],
+    "sizes": {
+      "width": 390,
+      "height": 1260,
+      "scrollWidth": 390,
+      "scrollHeight": 1328
+    },
+    "screenshot_sha256": "104aefc3c2c4115fe61018b39430acba8e8322f94fdf827c6fd520957d235723",
+    "full_sha256": "e96299c93d05801170734afb40f13e783bf5c3644ffec29eccd88ee644f93fec"
+  }
+]
