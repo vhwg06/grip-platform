@@ -1,0 +1,208 @@
+{
+  "candidate": "f8839b009fd94f0267ac92c71c1580db3a46c447",
+  "cases": [
+    {
+      "id": "924-243-mobile-bench-selected",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Closest current comparable source state: bench checked, real 3 product background, no artificial data",
+        "text": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nHiển thị 3 / 3\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫\nĐóng\nBộ lọc\nDanh mục\nTất cả\nGhế băng\nGhế sofa\nChất liệu\nGiá\nXem 3 sản phẩm",
+        "geometry": {
+          "w": 390,
+          "h": 2220,
+          "sw": 390,
+          "sh": 2336,
+          "headings": [
+            [
+              "H1",
+              "Ghế băng",
+              [
+                24,
+                130,
+                342,
+                34
+              ]
+            ],
+            [
+              "H2",
+              "Ghế băng cho góc đọc",
+              [
+                40,
+                400,
+                310,
+                21
+              ]
+            ],
+            [
+              "H3",
+              "Ghế băng Mộc",
+              [
+                40,
+                954,
+                310,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Ghế băng Noma",
+              [
+                40,
+                1314,
+                310,
+                20
+              ]
+            ],
+            [
+              "H3",
+              "Ghế băng Cella",
+              [
+                40,
+                1674,
+                310,
+                20
+              ]
+            ],
+            [
+              "H2",
+              "Gợi ý theo lựa chọn của bạn",
+              [
+                24,
+                1961,
+                342,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Bộ lọc",
+              [
+                24,
+                1794,
+                53,
+                24
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "",
+              true,
+              [
+                25,
+                225,
+                146,
+                84
+              ]
+            ],
+            [
+              "",
+              true,
+              [
+                185,
+                225,
+                146,
+                84
+              ]
+            ],
+            [
+              "Góc đọc với ghế băng bọc vải",
+              true,
+              [
+                40,
+                458,
+                310,
+                144
+              ]
+            ],
+            [
+              "Ghế băng Mộc",
+              true,
+              [
+                24,
+                768,
+                342,
+                170
+              ]
+            ],
+            [
+              "Ghế băng Noma",
+              true,
+              [
+                24,
+                1128,
+                342,
+                170
+              ]
+            ],
+            [
+              "Ghế băng Cella",
+              true,
+              [
+                24,
+                1488,
+                342,
+                170
+              ]
+            ],
+            [
+              "Ghế băng Noma",
+              true,
+              [
+                24,
+                2040,
+                112,
+                112
+              ]
+            ],
+            [
+              "Ghế băng Cella",
+              true,
+              [
+                24,
+                2168,
+                112,
+                112
+              ]
+            ]
+          ],
+          "active": [
+            "SUMMARY",
+            "Danh mục",
+            null,
+            null,
+            "none",
+            "3px"
+          ],
+          "cart": [
+            "Giỏ hàng"
+          ]
+        },
+        "sha256": "e2709b4e93b315703aec3c1177470086e9e9eaa950296d7e889d548e8c16fe06",
+        "file": "924-243-mobile-bench-selected.png"
+      }
+    },
+    {
+      "id": "final-no-cart-change",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "header": 1,
+        "browse_add_count": 0,
+        "models": [
+          {
+            "slug": "moc",
+            "variant_count": 2
+          },
+          {
+            "slug": "noma",
+            "variant_count": 2
+          },
+          {
+            "slug": "cella",
+            "variant_count": 2
+          }
+        ]
+      }
+    }
+  ]
+}
