@@ -1,0 +1,143 @@
+{
+  "candidate": "62817142841b09a52be9623484fde964145579b5",
+  "scope_verdicts": {
+    "G38": "PASS exact canceled-only, preparing/transit, fulfilled, verified historical link to distinct eligible order and actual review submission pending",
+    "G39": "PARTIAL one real synthetic pending, approved, hidden, aggregate/public list and canonical links; multiple published records/scalable list not tested"
+  },
+  "cases": [
+    {
+      "id": "G38-sandbox-receipt",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nGRIP / ĐƠN HÀNG\nĐã đặt hàng thành công\n\nMã đơn giúp bạn xem lại chi tiết và theo dõi trạng thái.\n\nMã đơn hàng\nGR-67BBDF3FA3E6\nTổng đơn hàng\n3.270.000 ₫\nXem chi tiết đơn hàng"
+    },
+    {
+      "id": "G38-canceled-only-canonical",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\n← Đơn hàng của tôi\nCHI TIẾT ĐƠN HÀNG\nGR-67BBDF3FA3E6\n\nNgày đặt: 28 thg 12, 2026\n\nTrạng thái đơn hàng\nĐã hủy\nNhóm giao nhận\nNhóm 1 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐã hủy\n\nLịch hiện tại: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\nLịch sử nhóm\nLịch sử đơn hàng\nTải lại thông tin\nTải xác nhận đơn hàng (.json)\nKhông phải hóa đơn thuế hoặc chứng từ thanh toán.\nSản phẩm đã mua\nGhế băng Mộc\nGỗ tối\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-DARK\n3.190.000 ₫\nThông tin giao hàng\n\nQA Review Buyer\n\n88 QA Test Lane\n\n0900000028\n\nTóm tắt đơn hàng\nGiá sản phẩm\n3.190.000 ₫\nƯu đãi sản phẩm\n−0 ₫\nGiao nhận\n80.000 ₫\nTổng đơn hàng\n3.270.000 ₫\nThanh toán\nKhi nhận hàng\nHỗ trợ sau mua"
+    },
+    {
+      "id": "G38-canceled-only-ineligible",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá."
+    },
+    {
+      "id": "G38-separate-synthetic-receipt",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nGRIP / ĐƠN HÀNG\nĐã đặt hàng thành công\n\nMã đơn giúp bạn xem lại chi tiết và theo dõi trạng thái.\n\nMã đơn hàng\nGR-EF7C88E0A4D9\nTổng đơn hàng\n3.270.000 ₫\nXem chi tiết đơn hàng"
+    },
+    {
+      "id": "G38-unfulfilled-ineligible",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá."
+    },
+    {
+      "id": "G38-in-transit-ineligible",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nChỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá."
+    },
+    {
+      "id": "G38-group-completed",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Đơn hàng\nGR-EF7C88E0A4D9\n\nTheo dõi và xử lý đơn hàng.\n\nĐã cập nhật trạng thái.\n\nChi tiết đơn hàng\nĐã giao\nNgười mua\n\nQA Review Buyer · 0900000028\n\n89 QA Test Lane\n\nThời gian: 08:52:52 28/12/2026\n\nGhế băng Mộc × 1 · 3.190.000 ₫\nGỗ tối · SKU MOC-DARK · 3.190.000 ₫ / sản phẩm\n\nGiao nhận đã chọn\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-30\n\nTổng hợp tại thời điểm đặt hàng\n\nTiền sản phẩm: 3.190.000 ₫\n\nGiao nhận: 80.000 ₫\n\nPhương thức đã chọn: Thanh toán khi nhận\n\nTổng thanh toán: 3.270.000 ₫\n\nThao tác\n\nKhông có thao tác ở trạng thái này.\n\nNhóm giao nhận\nNhóm 1 · Giao tiêu chuẩn · TP. Hồ Chí Minh\nHoàn thành\n\nLịch hẹn: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU MOC-DARK × 1\n\nLịch sử nhóm\nLịch sử đơn hàng"
+    },
+    {
+      "id": "G38-customer-delivered-readback",
+      "status": "INVALID_HARNESS",
+      "observed": "Đến nội dung chính\nGRIP\n← Đơn hàng của tôi\nCHI TIẾT ĐƠN HÀNG\nGR-EF7C88E0A4D9\n\nNgày đặt: 28 thg 12, 2026\n\nTrạng thái đơn hàng\nĐã giao\nNhóm giao nhận\nNhóm 1 · Giao hàng\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nĐã hoàn thành\n\nLịch hiện tại: 2026-12-30\n\nGhế băng Mộc · Gỗ tối · SKU: MOC-DARK × 1\nLịch sử nhóm\nLịch sử đơn hàng\nTải lại thông tin\nTải xác nhận đơn hàng (.json)\nKhông phải hóa đơn thuế hoặc chứng từ thanh toán.\nSản phẩm đã mua\nGhế băng Mộc\nGỗ tối\nSố lượng: 1 · 3.190.000 ₫/sp\nSKU: MOC-DARK\n3.190.000 ₫\nThông tin giao hàng\n\nQA Review Buyer\n\n89 QA Test Lane\n\n0900000028\n\nTóm tắt đơn hàng\nGiá sản phẩm\n3.190.000 ₫\nƯu đãi sản phẩm\n−0 ₫\nGiao nhận\n80.000 ₫\nTổng đơn hàng\n3.270.000 ₫\nThanh toán\nKhi nhận hàng\nHỗ trợ sau mua",
+      "note": "Observed 'Đã hoàn thành' lowercase rather than exact helper's 'Hoàn thành'. Actual delivered and fulfilled readback valid."
+    },
+    {
+      "id": "G38-fulfilled-eligible",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nViết đánh giá"
+    },
+    {
+      "id": "G38-review-submitted",
+      "status": "INVALID_HARNESS",
+      "observed": "Đến nội dung chính\nGRIP\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nBạn đã gửi đánh giá. Chỉ nhận xét được duyệt mới hiển thị công khai.",
+      "note": "Customer confirmed submitted with approval-only public notice, no literal 'chờ'. Staff actual pending proves success."
+    },
+    {
+      "id": "G39-pending-not-public",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nĐăng nhập để kiểm tra quyền đánh giá"
+    },
+    {
+      "id": "G38-review-pending-admin",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\nQA R13 synthetic review\nmoc · 4/5\nChờ duyệt\nXem đánh giá\nTrang trước\nTrang sau"
+    },
+    {
+      "id": "G38-verified-historical-order",
+      "status": "PASS",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nVề danh sách\nQA R13 synthetic review\n\nmoc · 4/5 · Chờ duyệt\n\nĐánh giá thử nghiệm QA nội bộ: lựa chọn và hiển thị ghế đúng trong sandbox.\n\nĐã xác minh đơn mua hàng.\n\nMở sản phẩm\nMở hồ sơ khách hàng\nMở đơn hàng\nPhê duyệt\nTừ chối\nLịch sử kiểm duyệt\n\nChưa có lịch sử.",
+        "source_order": "#/admin/orders/ef7c88e0-a4d9-461f-a70e-cd7c39a8913b"
+      }
+    },
+    {
+      "id": "G39-moderated-published-local",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\n\nKhông có đánh giá phù hợp.\n\nTrang trước\nTrang sau"
+    },
+    {
+      "id": "G39-public-verified-rating",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n4.0 / 5 · 1 đánh giá\n4 / 5 · QA R13 synthetic review\nKhách hàng GRIP · 28/12/2026 · Đã mua hàng\n\nĐánh giá thử nghiệm QA nội bộ: lựa chọn và hiển thị ghế đúng trong sandbox.\n\nĐăng nhập để kiểm tra quyền đánh giá"
+    },
+    {
+      "id": "G39-PDP-published-aggregate",
+      "status": "INVALID_HARNESS",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n 4.0 · 1 đánh giá\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tự nhiên\n\nMã sản phẩm: MOC-NATURAL\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\n 4.0 / 5 · 1 đánh giá\n\nXem tất cả đánh giá\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+        "links": [
+          [
+            " 4.0 · 1 đánh giá",
+            "#/engagement/reviews?product=moc"
+          ],
+          [
+            "Xem tất cả đánh giá",
+            "#/engagement/reviews?product=moc"
+          ],
+          [
+            "Ghế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫",
+            "#/products/noma"
+          ]
+        ]
+      },
+      "note": "Regex dot wildcard also matched price in related product; corrected exact accessible name assertion passes."
+    },
+    {
+      "id": "G39-PDP-aggregate-corrected",
+      "status": "PASS",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n 4.0 · 1 đánh giá\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tự nhiên\n\nMã sản phẩm: MOC-NATURAL\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\n 4.0 / 5 · 1 đánh giá\n\nXem tất cả đánh giá\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+        "links": [
+          [
+            " 4.0 · 1 đánh giá",
+            "#/engagement/reviews?product=moc"
+          ],
+          [
+            "Xem tất cả đánh giá",
+            "#/engagement/reviews?product=moc"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "G39-hidden-removes-aggregate",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tự nhiên\n\nMã sản phẩm: MOC-NATURAL\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫"
+    },
+    {
+      "id": "G39-hidden-not-public",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\n← Sản phẩm\nĐánh giá sản phẩm\nGhế băng Mộc\nGhế băng gỗ tự nhiên.\n\nChưa có đánh giá đã được duyệt cho sản phẩm này.\n\nĐăng nhập để kiểm tra quyền đánh giá"
+    },
+    {
+      "id": "G39-hidden-moderation-readback",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nPhiên quản trị\nĐăng xuất\nSản phẩm\nDanh mục & thuộc tính\nKhuyến mãi\nĐơn hàng\nCheckout\nHậu mãi\nBusiness Solutions\nKhách hàng\nDoanh nghiệp\nĐánh giá\nNội dung\nQuyền truy cập\n← Sản phẩm\nKiểm duyệt đánh giá\nChờ duyệt\nĐã đăng\nĐã từ chối\nĐã ẩn\nTìm kiếm\nSố sao\nMọi mức sao\n1 sao\n2 sao\n3 sao\n4 sao\n5 sao\nTừ ngày\nĐến ngày\nLọc đánh giá\nQA R13 synthetic review\nmoc · 4/5\nĐã ẩn\nXem đánh giá\nTrang trước\nTrang sau"
+    }
+  ]
+}
