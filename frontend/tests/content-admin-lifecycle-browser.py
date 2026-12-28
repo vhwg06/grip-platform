@@ -70,13 +70,20 @@ with sync_playwright() as pw:
   expect(p.get_by_role('heading',name='Không thể xuất bản',exact=True)).to_be_visible()
   assert public().status==404 and current()['status']=='draft'
   expect(p.get_by_role('button',name='Xuất bản ngay',exact=True)).to_be_disabled()
-  p.unroute(ep,reject);p.get_by_role('button',name='Đọc lại trạng thái',exact=True).click()
-  saved('Đã đọc lại trạng thái hiện tại')
-  # Publish actually succeeds; only subsequent browser public-list read fails.
+  p.unroute(ep,reject)
   def reject_projection(route):
    if route.request.method=='GET':route.fulfill(status=503,json={'error':'Synthetic refresh failure'})
    else:route.continue_()
   projection='**/api/v1/content';p.route(projection,reject_projection)
+  p.get_by_role('button',name='Đọc lại trạng thái',exact=True).click()
+  saved('Đã đọc lại trạng thái hiện tại')
+  expect(p.get_by_role('status').filter(has_text='Chưa đọc lại được trạng thái công khai')).to_be_visible()
+  expect(p.get_by_role('status').filter(has_text='Thao tác đã được ghi nhận')).to_have_count(0)
+  assert public().status==404
+  p.unroute(projection,reject_projection)
+  p.get_by_role('button',name='Đọc lại trạng thái công khai',exact=True).click();saved('Đã đọc lại trạng thái công khai.')
+  # Publish actually succeeds; only subsequent browser public-list read fails.
+  p.route(projection,reject_projection)
   action('Xuất bản ngay');saved('Đã cập nhật trạng thái xuất bản.')
   expect(p.get_by_role('status').filter(has_text='Thao tác đã được ghi nhận')).to_be_visible()
   assert public().status==200 and public().json()['title']==title+' external saved'

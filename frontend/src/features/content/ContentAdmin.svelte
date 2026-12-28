@@ -57,9 +57,9 @@
   if(!selectedKind){if(currentId)currentId='';creationKey=null;return;}
   if(currentId!=='new'||creationKey!==selectedKind){reset();draft.kind=selectedKind;creationKey=selectedKind;}
  }else{creationKey=null;if(source&&currentId!==source.id)reset(source);else if(!key&&currentId)currentId='';}});
- async function refreshProjection(){
+ async function refreshProjection(acknowledged=false){
   try{published=await contentApi.public();projectionStale=false;projectionWarning='';}
-  catch{published=[];projectionStale=true;projectionWarning='Thao tác đã được ghi nhận, nhưng chưa đọc lại được trạng thái công khai. Không cần gửi lại thao tác.';}
+  catch{published=[];projectionStale=true;projectionWarning=acknowledged?'Thao tác đã được ghi nhận, nhưng chưa đọc lại được trạng thái công khai. Không cần gửi lại thao tác.':'Chưa đọc lại được trạng thái công khai. Kiểm tra lại trước khi dựa vào bản công khai.';}
  }
  async function command(fn:()=>Promise<StaffItem>,success:string,op:Operation){
   if(working||((uncertain||conflict)&&op!=='save'))return;
@@ -70,7 +70,7 @@
    data=[r,...data.filter(a=>a.id!==r.id)];
    uncertain=false;conflict=false;error='';failedOperation=null;
    if(path===fromPath){reset(r);message=success;if(wasCreating)location.hash=url(r.id).slice(1);}
-   operation='refresh';await refreshProjection();
+   operation='refresh';await refreshProjection(true);
   }catch(e){failed(e,op);}finally{end();}
  }
  async function restoreProjection(){if(working)return;begin('refresh');try{await refreshProjection();if(!projectionStale)message='Đã đọc lại trạng thái công khai.';}finally{end();}}
@@ -113,7 +113,7 @@
   return command(()=>contentApi.schedule(id,revision,p?.toISOString()??null,o?.toISOString()??null),'Đã cập nhật lịch.','schedule');
  }
  async function createTag(){if(working||!tagName.trim())return;begin('taxonomy');try{tags=await contentApi.addTag(tagName);tagName='';message='Đã tạo phân loại.';}catch(e){failed(e,'taxonomy');}finally{end();}}
- async function place(r:StaffItem,rank:number|null){if(working||uncertain||conflict)return;begin('feature');try{const updated=await contentApi.feature(r.id,r.revision,rank);data=data.map(x=>x.id===updated.id?updated:x);delete placementRanks[r.id];message='Đã cập nhật vị trí nổi bật.';operation='refresh';await refreshProjection();}catch(e){failed(e,'feature');}finally{end();}}
+ async function place(r:StaffItem,rank:number|null){if(working||uncertain||conflict)return;begin('feature');try{const updated=await contentApi.feature(r.id,r.revision,rank);data=data.map(x=>x.id===updated.id?updated:x);delete placementRanks[r.id];message='Đã cập nhật vị trí nổi bật.';operation='refresh';await refreshProjection(true);}catch(e){failed(e,'feature');}finally{end();}}
  function toggleTag(t:string){draft.tags=draft.tags.includes(t)?draft.tags.filter(x=>x!==t):[...draft.tags,t];}
  function blockElement(n:number){return document.getElementById('content-block-'+n);}
  async function openBlock(n:number){activeBlock=n;removing=null;await tick();const el=blockElement(n);el?.scrollIntoView({block:'nearest'});el?.querySelector<HTMLElement>('textarea,input:not([type="hidden"]),select')?.focus();}
@@ -180,7 +180,7 @@
    {#each visible as row (row.id)}<tr><td><a href={url(row.id)}>{row.title}</a><small>{row.slug}</small></td><td>{kinds[row.kind]}</td><td><StatusBadge tone={row.status==='published'?'success':'neutral'}>{statuses[row.status]}</StatusBadge>{#if row.status==='published'&&row.has_draft_changes}<small>Có bản nháp mới</small>{/if}</td><td class={row.publish_at||row.unpublish_at?'has-schedule':'muted'}>{scheduleText(row)}</td><td>{new Date(row.updated_at).toLocaleDateString('vi-VN')}</td><td><a class="open-link" href={url(row.id)} aria-label={'Mở '+row.title}>Mở</a></td></tr>{/each}
    </tbody></table></div>
    <ul class="mobile-cards inventory-cards">{#each visible as row (row.id)}<li><div class="mobile-card-main"><a class="item-title" href={url(row.id)}>{row.title}</a><small>{kinds[row.kind]}</small><div><StatusBadge tone={row.status==='published'?'success':'neutral'}>{statuses[row.status]}</StatusBadge></div>{#if row.status==='published'&&row.has_draft_changes}<small>Có bản nháp mới</small>{/if}{#if row.publish_at||row.unpublish_at}<small class="has-schedule">{scheduleText(row)}</small>{/if}</div><a class="open-link" href={url(row.id)} aria-label={'Mở '+row.title}>Mở</a></li>{/each}</ul>
-  {:else}<section class="inventory-empty"><h2>{query.trim()||typeFilter||tagFilter||statusFilter!=='active'?'Không tìm thấy nội dung phù hợp.':'Chưa có nội dung nào'}</h2><p>{query.trim()||typeFilter||tagFilter||statusFilter!=='active'?'Thử từ khóa khác hoặc xóa bộ lọc.':'Bắt đầu từ một nhu cầu của khách hàng.'}</p>{#if query.trim()||typeFilter||tagFilter||statusFilter!=='active'}<Button variant="secondary" onclick={()=>{query='';typeFilter='';tagFilter='';statusFilter='active';}}>Xóa bộ lọc</Button>{:else}<a class="primary" href={url('new')}>Tạo nội dung</a>{/if}</section>{/if}
+  {:else}<section class="inventory-empty"><h2>{query.trim()||typeFilter||tagFilter||statusFilter!=='active'?'Không tìm thấy nội dung phù hợp.':'Chưa có nội dung nào'}</h2><p>{query.trim()||typeFilter||tagFilter||statusFilter!=='active'?'Thử từ khóa khác hoặc xóa bộ lọc.':'Bắt đầu từ một nhu cầu của khách hàng.'}</p>{#if query.trim()||typeFilter||tagFilter||statusFilter!=='active'}<Button variant="secondary" onclick={()=>{query='';typeFilter='';tagFilter='';statusFilter='active';}}>Xóa bộ lọc</Button>{:else}<a class="primary" href={url('new')}>Chọn loại nội dung</a>{/if}</section>{/if}
   <div class="inventory-footer"><p class="inventory-note">Trạng thái xuất bản và lịch tương lai được hiển thị riêng. Nội dung đã lưu trữ không xuất hiện trong danh sách mặc định.</p>
   <details class="taxonomy-settings"><summary>Quản lý phân loại</summary><p>Chủ đề đã duyệt: {tags.join(' · ')}</p><Input label="Tên phân loại mới" bind:value={tagName} maxlength={80}/><Button compact variant="secondary" disabled={working||!tagName.trim()} onclick={createTag}>Thêm phân loại</Button></details></div>
  {:else if typeChoosing}
