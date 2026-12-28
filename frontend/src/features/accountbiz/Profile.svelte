@@ -1,5 +1,5 @@
 <script lang="ts">
- import './account-visual.css';
+ import './account-visual.css';import AccountConfirm from './AccountConfirm.svelte';
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
  import {savedSelections,refreshSavedSelections} from './selection-saved';import {myBusinesses,type Business} from './membership';import { onMount } from 'svelte'; import * as data from './account-data'; import {viewer} from './session';
  import {api,LIVE, messageOf } from './api'; import { signOut, type Person } from './session'; import { savedIds,refreshSaved } from './saved';import {orders as demoOrders} from '../commerce/cart';import {formatPrice} from '../storefront/catalog';
@@ -36,7 +36,7 @@
   const entry={id:addressId||crypto.randomUUID(),label:label.trim(),contact:contact.trim(),address:address.trim(),primary};
   if(LIVE){busy=true;try{const fields={label:entry.label,contact:entry.contact,address:entry.address,primary};if(addressId)await data.editAddress(addressId,fields);else await data.createAddress(fields);addresses=await data.getAddresses();resetAddress()}catch(e){actionError=messageOf(e)}finally{busy=false}return}
   const other=addresses.filter(a=>a.id!==entry.id).map(a=>primary?{...a,primary:false}:a);saveAddresses([...other,entry]);resetAddress();}
- async function removeCurrent(){if(busy)return;busy=true;try{if(LIVE){await data.deleteAddress(addressId);addresses=await data.getAddresses()}else saveAddresses(addresses.filter(a=>a.id!==addressId));resetAddress()}catch(e){actionError=messageOf(e)}finally{busy=false}}
+ async function removeCurrent(){if(busy||addressEditor!=='delete'||!addressId)return;busy=true;try{if(LIVE){await data.deleteAddress(addressId);addresses=await data.getAddresses()}else saveAddresses(addresses.filter(a=>a.id!==addressId));resetAddress()}catch(e){actionError=messageOf(e)}finally{busy=false}}
  async function makePrimary(a:Address){if(busy)return;busy=true;try{if(LIVE){await data.editAddress(a.id,{label:a.label,contact:a.contact,address:a.address,primary:true});addresses=await data.getAddresses()}else saveAddresses(addresses.map(x=>({...x,primary:x.id===a.id})))}catch(e){actionError=messageOf(e)}finally{busy=false}}
  async function saveProfile(e:SubmitEvent){e.preventDefault();if(busy||!nickname.trim())return;busy=true;try{if(LIVE){liveProfile=await data.setProfile(nickname.trim(),phone.trim());viewer.set(liveProfile)}else{demoProfile={name:nickname.trim(),phone:phone.trim()};saveValue('grip:v1:demo-personal',$state.snapshot(demoProfile))}personEdit=false;profileMsg='Đã lưu thay đổi.'}catch(e){actionError=messageOf(e)}finally{busy=false}}
  async function logout(){try{await signOut();savedIds.set([]);savedSelections.set([]);location.replace('#/account/sign-in');}catch(e){actionError=messageOf(e)}}
@@ -56,9 +56,9 @@
    <div class="panel stack sm personal-summary"><h3>Thông tin cá nhân</h3><p>{display}</p><small>{person.email}</small><a class="link" href="#/account/personal">Quản lý</a></div>
    <div class="panel stack sm business-summary"><h3>Doanh nghiệp</h3>{#if !LIVE}<strong>GRIP Studio</strong><small>Chủ sở hữu · Dữ liệu mẫu</small>{:else if activeBusinesses.length===1}<strong>{activeBusinesses[0].name}</strong><small>{activeBusinesses[0].role==='owner'?'Chủ sở hữu':activeBusinesses[0].role==='admin'?'Quản trị viên':'Thành viên'}</small>{:else if activeBusinesses.length>1}<p>{activeBusinesses.length} doanh nghiệp hoạt động</p>{:else}<small>Chưa có doanh nghiệp đang hoạt động.</small>{/if}<a class="link" href="#/account/membership">Quản lý doanh nghiệp</a><a class="link" href="#/business">Yêu cầu tư vấn và báo giá</a></div></aside></div>
  {:else if section==='delivery'}
-  <h1>Thông tin giao hàng</h1>
-  {#if addressEditor==='delete'}<div class="panel stack"><h2>Xóa địa chỉ “{label}”?</h2><p>Bạn sẽ không còn chọn được địa chỉ này trong sổ địa chỉ.</p><div class="row"><Button variant="secondary" onclick={resetAddress}>Giữ lại</Button><Button onclick={removeCurrent} disabled={busy}>Xóa địa chỉ</Button></div></div>
-  {:else if addressEditor}
+  <h1 tabindex="-1" data-account-confirm-focus>Thông tin giao hàng</h1>
+  {#if addressEditor==='delete'}<AccountConfirm kind="address" tone="danger" title="Xóa thông tin giao hàng?" description={'Thông tin '+label+' sẽ bị xóa khỏi các lần mua sau.'} confirmLabel="Xóa thông tin" {busy} error={actionError} onCancel={resetAddress} onConfirm={removeCurrent}><p>Đơn hàng đã tạo sẽ không thay đổi.</p></AccountConfirm>{/if}
+  {#if addressEditor&&addressEditor!=='delete'}
   <form class="panel stack" onsubmit={saveAddress}><h2>{addressEditor==='add'?'Thêm địa chỉ':'Chỉnh sửa địa chỉ'}</h2><Input label="Tên địa chỉ" bind:value={label} required maxlength={60}/><Input label="Người nhận và liên hệ" bind:value={contact} required maxlength={120}/><label>Địa chỉ<textarea bind:value={address} required maxlength={300}></textarea></label>
    <label style="display:flex;align-items:center"><input type="checkbox" bind:checked={primary}/> Đặt làm mặc định</label><div class="row"><Button type="submit" disabled={busy}>Lưu địa chỉ</Button><Button variant="secondary" onclick={resetAddress}>Hủy</Button></div></form>
   {:else}<p class="muted">Quản lý địa chỉ nhận hàng. {LIVE?'':'Chỉ dùng thông tin mẫu trong bản demo.'}</p>
@@ -73,6 +73,6 @@
   {#if editCredential&&LIVE}<form class="panel stack" onsubmit={changePassword}><Input label="Mật khẩu hiện tại" type="password" bind:value={oldPassword} required autocomplete="current-password" maxlength={128}/><Input label="Mật khẩu mới (12–128 byte)" type="password" bind:value={newPassword} required minlength={12} maxlength={128} autocomplete="new-password"/><Button type="submit" disabled={busy}>Lưu mật khẩu mới</Button></form>{/if}<p aria-live="polite">{securityNote}</p><div class="panel between"><div><h3>Đăng xuất</h3><p class="muted">Kết thúc phiên trên thiết bị này.</p></div><Button variant="secondary" onclick={logout}>Đăng xuất</Button></div>
  {:else if section==='membership'}<Membership/>
  {:else}<h1>Không tìm thấy mục tài khoản</h1><a href="#/account">Quay lại tổng quan</a>{/if}
- {#if actionError}<p class="warning" role="alert">{actionError}</p>{/if}
+ {#if actionError&&addressEditor!=='delete'}<p class="warning" role="alert">{actionError}</p>{/if}
  </article></div>
 </section>
