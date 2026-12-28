@@ -42,7 +42,7 @@
   }
 </script>
 <div class={["gr-commerce",{narrow:!creating||!!intent,"aftersales-focused":!!intent||!!caseId}]}>
-  {#if creating&&intent&&order}<a class="back" href={'#/aftersales/new/'+encodeURIComponent(order.id)}>Hỗ trợ sau mua</a>{:else}<a class="back" href={order?'#/orders/'+encodeURIComponent(order.id):'#/orders'}>← {order?'Quay về đơn hàng':'Đơn hàng của tôi'}</a>{/if}
+  {#if creating&&intent&&order}<a class="back intake-back" href={'#/aftersales/new/'+encodeURIComponent(order.id)}>Hỗ trợ sau mua</a>{:else}<a class="back" href={order?'#/orders/'+encodeURIComponent(order.id):'#/orders'}>← {order?'Quay về đơn hàng':'Đơn hàng của tôi'}</a>{/if}
   {#if pending}<h1>Đang tải yêu cầu…</h1>
   {:else if error}<div class="case-detail"><h1>{caseId?'Không thể tải hồ sơ':'Chưa tải được thông tin'}</h1>
     <section class="next-panel"><h2>{caseId?'Hồ sơ hỗ trợ chưa sẵn sàng':'Không tải được'}</h2><p class="error" role="alert">{error}</p>{#if caseId}<small>Mã yêu cầu</small><strong class="case-ref">{caseId}</strong>{/if}</section>
@@ -79,13 +79,13 @@
            <a class="action-link" href={'#/orders/'+encodeURIComponent(order.id)}>{intent==='missing'?'Theo dõi giao hàng':'Về đơn hàng'}</a></section>
           {:else}
            {#if intent==='part'}<section class="next-panel"><h2>Đường hỗ trợ hiện tại</h2><p>Gửi mô tả bộ phận còn thiếu. Chưa có đường dẫn tự phục vụ.</p></section>
-           {:else if intent==='warranty'}<section class="next-panel"><h2>Phạm vi bảo hành</h2><p>Chưa có quyết định bảo hành. Ngày mua không tự động phê duyệt yêu cầu.</p></section>{/if}
+           {:else if intent==='warranty'}<section class="next-panel"><h2>Phạm vi bảo hành</h2><p>Chưa có quyết định bảo hành. Ngày mua không tự động phê duyệt.</p></section>{/if}
            <section class="reason-panel"><label class="field"><strong>{intent==='return'?'Lý do trả hàng':'Mô tả vấn đề'}</strong>
             <span>{intent==='return'?'Nhập lý do trước khi gửi.':intent==='part'?'Bộ phận nào còn thiếu?':'Cho biết điều đã xảy ra với sản phẩm.'}</span>
-            <textarea required minlength={intent==='return'?1:2} maxlength="500" bind:value={reason} rows="4" placeholder={intent==='return'?'Nhập lý do':'Nhập mô tả'}></textarea></label></section>
-           {#if intent==='damaged'||intent==='warranty'}<section class="next-panel"><h2>{intent==='damaged'?'Kênh hỗ trợ khả dụng':'Tiếp theo'}</h2><p>Yêu cầu được gửi tới bộ phận hỗ trợ. Bạn có thể theo dõi tình trạng trong hồ sơ sau mua.</p></section>{/if}
-           <Button type="submit" disabled={!canSend}>{busy?'Đang gửi…':intent==='return'?'Gửi yêu cầu trả hàng':'Gửi yêu cầu hỗ trợ'}</Button>
-           <small>{intent==='return'?'Gửi yêu cầu không đồng nghĩa với việc hoàn tiền.':'Thông tin sản phẩm lấy từ lịch sử đơn hàng.'}</small>
+            <textarea required minlength={intent==='return'?1:2} maxlength="500" bind:value={reason} rows="2" placeholder={intent==='return'?'Nhập lý do':'Nhập mô tả'}></textarea></label></section>
+           {#if intent==='damaged'||intent==='warranty'}<section class="next-panel"><h2>{intent==='damaged'?'Kênh hỗ trợ khả dụng':'Tiếp theo'}</h2><p>Theo dõi bước tiếp theo trong hồ sơ sau mua sau khi gửi mô tả.</p></section>{/if}
+           <div class="intake-actions"><Button type="submit" disabled={!canSend}>{busy?'Đang gửi…':intent==='return'?'Gửi yêu cầu trả hàng':'Gửi yêu cầu hỗ trợ'}</Button>
+           <small>{intent==='return'?'Gửi yêu cầu không đồng nghĩa với việc hoàn tiền.':'Thông tin sản phẩm lấy từ lịch sử đơn hàng.'}</small></div>
           {/if}
          {/if}
          {#if failure}<section class="failure-panel"><h2>{stale?'Kiểm tra lại yêu cầu':'Chưa gửi được yêu cầu'}</h2>{#if stale}<p>Trạng thái đã thay đổi. Kiểm tra lại điều kiện trước khi gửi.</p>{/if}<p class="error" role="alert">{failure}</p>{#if refreshRequired}<p>Chưa tải được điều kiện mới nhất. Nội dung đã nhập được giữ lại.</p><Button variant="secondary" onclick={()=>nonce++}>Tải lại điều kiện</Button>{/if}</section>{/if}
@@ -119,4 +119,12 @@
 .qty-field{display:grid;gap:6px;font:var(--label);margin-top:8px}.stepper{display:grid;grid-template-columns:44px 1fr 44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.stepper button,.stepper input{font:var(--body);border:0;color:var(--ink);background:transparent;min-width:0;text-align:center}.stepper button{cursor:pointer}.stepper button:last-child{color:var(--accent)}.stepper button:disabled{opacity:.5}.stepper input{width:100%;appearance:textfield}.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{appearance:none}
 .aftersales-focused .group-line{margin:12px 0 16px;display:grid;gap:4px}.group-line strong{font-size:14px}.group-line span{font-size:14px}.case-status{display:grid;gap:8px;justify-items:start}.case-status small{color:var(--muted);font-size:13px}.case-ref{display:block;max-width:100%;font-size:24px;font-weight:600;line-height:1.2;overflow-wrap:anywhere;margin:2px 0 12px}.case-detail{gap:16px}.case-detail .action-link{justify-self:start}.case-detail .reason-panel dd{margin-bottom:8px}
 @media(max-width:600px){.gr-commerce.aftersales-focused{padding:24px 24px 60px}.aftersales-focused .intake-grid{margin:18px 0}.case-detail .action-link{width:100%}}
+
+.aftersales-focused .intake-grid{gap:12px;margin:14px 0}.aftersales-focused .next-stack{gap:12px}
+.aftersales-focused .intake-back{margin-bottom:16px;font-size:14px}.aftersales-focused .intake header p{font-size:14px;line-height:1.45}
+.aftersales-focused .intake-grid section,.aftersales-focused .case-detail section{padding:16px}
+.aftersales-focused .intake-grid h2{font-size:17px;margin:0 0 8px}.aftersales-focused .intake-grid .field{margin:6px 0 0;gap:5px}.aftersales-focused .item-card select{min-height:40px;padding:6px 10px}.aftersales-focused .item-card .order-meta{margin:8px 0;font-size:12px;line-height:1.35;overflow-wrap:anywhere}.aftersales-focused .item-card dl{margin:6px 0}.aftersales-focused .item-card dl>div{padding:2px 0;line-height:1.35}.aftersales-focused .item-card dt,.aftersales-focused .item-card dd{font-size:13px}.qty-field{margin-top:6px}.aftersales-focused .reason-panel textarea{min-height:74px;line-height:1.4;padding:10px;font-size:14px}.aftersales-focused .next-stack section p{font-size:14px;line-height:1.45;margin:0 0 6px}
+.intake-actions{display:grid;gap:8px;justify-items:start}.aftersales-focused .intake-actions small{font-size:12px;line-height:1.3}
+.aftersales-focused .group-line{margin:8px 0 12px}.case-status{gap:5px}.aftersales-focused .case-ref{font-size:21px;margin:2px 0 8px;font-variant-numeric:tabular-nums}.aftersales-focused .case-detail{gap:12px}.aftersales-focused .case-detail .reason-panel dd{margin-bottom:4px}.aftersales-focused .case-detail dt{margin:8px 0 2px}.aftersales-focused .case-detail .reason-panel p{margin:4px 0}.case-detail .action-link{width:auto}
+@media(max-width:600px){.aftersales-focused .intake-actions{position:sticky;bottom:0;z-index:1;background:var(--surface);padding:8px 0;justify-items:stretch}.aftersales-focused .case-detail .action-link{width:100%}}
 </style>
