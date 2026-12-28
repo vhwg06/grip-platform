@@ -1,0 +1,588 @@
+{
+  "candidate": "55a00de9599e76e471f3a9f96f5267ade9c29db0",
+  "cases": [
+    {
+      "id": "search-active-taxonomy",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nPhòng bếp\n\n1 nội dung\n\nKết quả cho “Zinnia”\n\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nXóa bộ lọc\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\n\nBài viết\n\nQA R18 Zinnia Article\n\nQA bài viết chọn ghế\n\nHiển thị 1 trong 1 nội dung"
+      }
+    },
+    {
+      "id": "search-kind-empty",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nPhòng bếp\n\n0 nội dung\n\nKết quả cho “Zinnia”\n\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nXóa bộ lọc\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nChưa có nội dung phù hợp\n\nThử chọn một không gian hoặc nhu cầu khác.\n\nTrở lại Ý tưởng"
+      }
+    },
+    {
+      "id": "864:3949",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Actual article with heading paragraph authored image Product and Category",
+        "screenshot": "864-3949-r18-live.png",
+        "sha256": "f2bf5394dc7605be3e5fdffd2ef4a69832e6258125ece3e9052993d7523d6766",
+        "source_reference_sha256": "45ebe57677c6dbb4f76c0149d9fd769b70794f500c65b94ea7a7c4ac58803235",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 1440,
+          "h": 1314,
+          "sw": 1440,
+          "sh": 1314,
+          "headings": [
+            [
+              "H1",
+              "QA R18 Zinnia Article",
+              [
+                64,
+                150,
+                572,
+                38
+              ]
+            ],
+            [
+              "H2",
+              "QA bước đo và chọn",
+              [
+                64,
+                320,
+                741.671875,
+                28
+              ]
+            ],
+            [
+              "H2",
+              "Sản phẩm trong câu chuyện",
+              [
+                64,
+                584,
+                1312,
+                28
+              ]
+            ],
+            [
+              "H3",
+              "Ghế băng Mộc",
+              [
+                80,
+                943.390625,
+                670.21875,
+                20
+              ]
+            ],
+            [
+              "H2",
+              "Tiếp tục chọn sản phẩm",
+              [
+                842.21875,
+                747,
+                251,
+                28
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "Ghế băng cho bài viết thử nghiệm",
+              true,
+              [
+                853.671875,
+                320,
+                522.3125,
+                220
+              ]
+            ],
+            [
+              "Ghế băng Mộc",
+              true,
+              [
+                80,
+                684,
+                670.21875,
+                247.390625
+              ]
+            ]
+          ],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/catalog"
+            ],
+            [
+              "Khám phá",
+              "#/catalog"
+            ],
+            [
+              "Bộ sưu tập",
+              "#/collections"
+            ],
+            [
+              "Về GRIP",
+              "#/content"
+            ],
+            [
+              "Tìm kiếm",
+              "#/search"
+            ],
+            [
+              "Ý tưởng",
+              "#/content"
+            ],
+            [
+              "Phòng bếp",
+              "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+            ],
+            [
+              "Phòng bếp",
+              "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+            ],
+            [
+              "Ghế băng Mộc",
+              "#/products/moc"
+            ],
+            [
+              "Xem chi tiết",
+              "#/products/moc"
+            ],
+            [
+              "Khám phá ghế băng →",
+              "#/catalog?category=bench"
+            ]
+          ],
+          "title": "QA R16 Zinnia SEO · GRIP",
+          "description": "QA bài viết SEO mô tả",
+          "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Phòng bếp\nQA R18 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá ghế băng →"
+        }
+      }
+    },
+    {
+      "id": "864:3986",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Same article responsive with exact current links",
+        "screenshot": "864-3986-r18-live.png",
+        "sha256": "abd79ba37b3d988f469e8e3f491a13a2abd2be125573c8cd3737fde49ece129d",
+        "source_reference_sha256": "7099955af6dfd80894117cc2e4984ec683b0793799c315cdd2a1333800a9bb32",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 390,
+          "h": 1764,
+          "sw": 390,
+          "sh": 1764,
+          "headings": [
+            [
+              "H1",
+              "QA R18 Zinnia Article",
+              [
+                24,
+                132,
+                342,
+                34
+              ]
+            ],
+            [
+              "H2",
+              "QA bước đo và chọn",
+              [
+                24,
+                279,
+                342,
+                25
+              ]
+            ],
+            [
+              "H2",
+              "Sản phẩm trong câu chuyện",
+              [
+                24,
+                543,
+                342,
+                25
+              ]
+            ],
+            [
+              "H3",
+              "Ghế băng Mộc",
+              [
+                40,
+                782.421875,
+                310,
+                20
+              ]
+            ],
+            [
+              "H2",
+              "Tiếp tục chọn sản phẩm",
+              [
+                44,
+                996.921875,
+                213,
+                25
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "Ghế băng cho bài viết thử nghiệm",
+              true,
+              [
+                24,
+                359,
+                342,
+                152
+              ]
+            ],
+            [
+              "Ghế băng Mộc",
+              true,
+              [
+                40,
+                656,
+                310,
+                114.421875
+              ]
+            ]
+          ],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/catalog"
+            ],
+            [
+              "Ý tưởng",
+              "#/content"
+            ],
+            [
+              "Phòng bếp",
+              "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+            ],
+            [
+              "Phòng bếp",
+              "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+            ],
+            [
+              "Ghế băng Mộc",
+              "#/products/moc"
+            ],
+            [
+              "Xem chi tiết",
+              "#/products/moc"
+            ],
+            [
+              "Khám phá ghế băng →",
+              "#/catalog?category=bench"
+            ]
+          ],
+          "title": "QA R16 Zinnia SEO · GRIP",
+          "description": "QA bài viết SEO mô tả",
+          "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R18 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá ghế băng →"
+        }
+      }
+    },
+    {
+      "id": "article-live-product-link",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "url": "http://127.0.0.1:5271/#/products/moc",
+        "text": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tự nhiên\nMã sản phẩm: MOC-NATURAL\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có"
+      }
+    },
+    {
+      "id": "article-live-category-link",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "url": "http://127.0.0.1:5271/#/catalog?category=bench",
+        "text": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n"
+      }
+    },
+    {
+      "id": "864:4047",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Published Guide with authored steps + Category and Business CTA",
+        "screenshot": "864-4047-r18-live.png",
+        "sha256": "73dfc3f83a44d7cf14554843d23382b0bc859f63dbe068e1a57b9869c28a613f",
+        "source_reference_sha256": "5574388f63b2f4deccd2b7a2fb24d876bbe60c3f1825b9540fa2d7151f7d8bbc",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 1440,
+          "h": 1064,
+          "sw": 1440,
+          "sh": 1483,
+          "headings": [
+            [
+              "H1",
+              "QA R18 Guide lựa chọn ghế",
+              [
+                64,
+                150,
+                572,
+                38
+              ]
+            ],
+            [
+              "H2",
+              "Bạn sẽ làm được gì",
+              [
+                884.296875,
+                136,
+                467.6875,
+                24
+              ]
+            ],
+            [
+              "H2",
+              "Các bước",
+              [
+                64,
+                405,
+                1312,
+                28
+              ]
+            ],
+            [
+              "H3",
+              "Bước hai: Chọn vật liệu",
+              [
+                85,
+                522,
+                368.65625,
+                22
+              ]
+            ],
+            [
+              "H3",
+              "Bước ba: Chọn cấu hình",
+              [
+                535.65625,
+                522,
+                368.671875,
+                22
+              ]
+            ],
+            [
+              "H2",
+              "Tiếp tục chọn sản phẩm",
+              [
+                92,
+                1323,
+                251,
+                28
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "Ảnh minh họa cẩm nang",
+              true,
+              [
+                64,
+                731,
+                760,
+                480
+              ]
+            ]
+          ],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/catalog"
+            ],
+            [
+              "Khám phá",
+              "#/catalog"
+            ],
+            [
+              "Bộ sưu tập",
+              "#/collections"
+            ],
+            [
+              "Về GRIP",
+              "#/content"
+            ],
+            [
+              "Tìm kiếm",
+              "#/search"
+            ],
+            [
+              "Hướng dẫn",
+              "#/guides"
+            ],
+            [
+              "Phòng bếp",
+              "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+            ],
+            [
+              "Không gian nhỏ",
+              "#/content?tag=Kh%C3%B4ng%20gian%20nh%E1%BB%8F"
+            ],
+            [
+              "Khám phá ghế băng →",
+              "#/catalog?category=bench"
+            ],
+            [
+              "Nhận tư vấn giải pháp QA →",
+              "#/business/new?source=guide&slug=qa-r18-guide"
+            ]
+          ],
+          "title": "QA R18 Guide lựa chọn ghế · GRIP",
+          "description": "Ba bước thử nghiệm lựa chọn ghế",
+          "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nHướng dẫn/Phòng bếp/Không gian nhỏ\nQA R18 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nBạn sẽ làm được gì\nBước hai: Chọn vật liệu\nBước ba: Chọn cấu hình\n\nBước một: Đo không gian.\n\nCác bước\n1\nBước hai: Chọn vật liệu\n\nSo sánh vật liệu theo nhu cầu.\n\n2\nBước ba: Chọn cấu hình\n\nKiểm tra kích thước và thông tin.\n\nTiếp tục chọn sản phẩm\nKhám phá ghế băng →\nNhận tư vấn giải pháp QA →"
+        }
+      }
+    },
+    {
+      "id": "864:4073",
+      "status": "ACTUAL_OPERATIONAL_CLASS",
+      "observed": {
+        "note": "Published Guide, native mobile",
+        "screenshot": "864-4073-r18-live.png",
+        "sha256": "6f83660432475c738c248e8c8bb669cd580c9bc70401f3e6d933d3a8814c9aae",
+        "source_reference_sha256": "15f27dcf9e3b618631215230ee5a048e1d24f262759edfba6505c3374b83effc",
+        "source_tier": "derived composite crop only",
+        "state": {
+          "w": 390,
+          "h": 1264,
+          "sw": 390,
+          "sh": 1354,
+          "headings": [
+            [
+              "H1",
+              "QA R18 Guide lựa chọn ghế",
+              [
+                24,
+                132,
+                342,
+                34
+              ]
+            ],
+            [
+              "H2",
+              "Bạn sẽ làm được gì",
+              [
+                44,
+                243,
+                302,
+                22
+              ]
+            ],
+            [
+              "H2",
+              "Các bước",
+              [
+                24,
+                448,
+                342,
+                25
+              ]
+            ],
+            [
+              "H3",
+              "Bước hai: Chọn vật liệu",
+              [
+                79,
+                512,
+                270,
+                22
+              ]
+            ],
+            [
+              "H3",
+              "Bước ba: Chọn cấu hình",
+              [
+                79,
+                674,
+                270,
+                22
+              ]
+            ],
+            [
+              "H2",
+              "Tiếp tục chọn sản phẩm",
+              [
+                44,
+                1148.6875,
+                302,
+                25
+              ]
+            ]
+          ],
+          "images": [
+            [
+              "Ảnh minh họa cẩm nang",
+              true,
+              [
+                24,
+                823,
+                342,
+                273.6875
+              ]
+            ]
+          ],
+          "links": [
+            [
+              "Đến nội dung chính",
+              "#grip-main"
+            ],
+            [
+              "GRIP",
+              "#/catalog"
+            ],
+            [
+              "Hướng dẫn",
+              "#/guides"
+            ],
+            [
+              "Phòng bếp",
+              "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+            ],
+            [
+              "Không gian nhỏ",
+              "#/content?tag=Kh%C3%B4ng%20gian%20nh%E1%BB%8F"
+            ],
+            [
+              "Khám phá ghế băng →",
+              "#/catalog?category=bench"
+            ],
+            [
+              "Nhận tư vấn giải pháp QA →",
+              "#/business/new?source=guide&slug=qa-r18-guide"
+            ]
+          ],
+          "title": "QA R18 Guide lựa chọn ghế · GRIP",
+          "description": "Ba bước thử nghiệm lựa chọn ghế",
+          "text": "Đến nội dung chính\nGRIP\nHướng dẫn/Phòng bếp/Không gian nhỏ\nQA R18 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nBạn sẽ làm được gì\nBước hai: Chọn vật liệu\nBước ba: Chọn cấu hình\n\nBước một: Đo không gian.\n\nCác bước\n1\nBước hai: Chọn vật liệu\n\nSo sánh vật liệu theo nhu cầu.\n\n2\nBước ba: Chọn cấu hình\n\nKiểm tra kích thước và thông tin.\n\nTiếp tục chọn sản phẩm\nKhám phá ghế băng →\nNhận tư vấn giải pháp QA →"
+        }
+      }
+    },
+    {
+      "id": "guide-auth-context-return",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "url": "http://127.0.0.1:5271/#/business/new?source=guide&slug=qa-r18-guide",
+        "text": "Đến nội dung chính\nGRIP\nQuay lại hướng dẫn\nNhận tư vấn theo nhu cầu\n\nBắt đầu từ hướng dẫn bạn vừa xem.\n\nChọn doanh nghiệp đang hoạt động để gửi hoặc theo dõi yêu cầu.\n\nQuản lý doanh nghiệp",
+        "back": "#/content/qa-r18-guide"
+      }
+    },
+    {
+      "id": "guide-actual-back",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "url": "http://127.0.0.1:5271/#/content/qa-r18-guide",
+        "heading": "QA R18 Guide lựa chọn ghế"
+      }
+    }
+  ]
+}
