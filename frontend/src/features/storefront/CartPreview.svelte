@@ -6,7 +6,7 @@
  import {couponCode,purchaseContext,type Pricing} from '../commerce/checkout-state';import {makeOrderApi} from '../commerce/api';import {apiBase} from '../../lib/api-config';
  import {cartEligibility,advisoryMessage} from './repository';import type {LocalCartPreview} from './pending-add';
  let {live,preview,onClose}:{live:boolean;preview:LocalCartPreview;onClose:()=>void}=$props();
- let closeButton:HTMLButtonElement,returnFocus:HTMLElement|null=null,active=true;
+ let closeButton:HTMLButtonElement,previewRoot:HTMLDivElement,viewLink:HTMLAnchorElement,returnFocus:HTMLElement|null=null,active=true;
  let working=$state(''),message=$state(''),pricing=$state<Pricing|null>(null),priceBusy=$state(false),priceError=$state(false);
  let handoff=$derived(!!$purchaseContext?.handoffId),rows=$derived([...$cartLines].sort((a,b)=>Number(b.key===preview.key)-Number(a.key===preview.key)));
  const api=makeOrderApi(apiBase);
@@ -32,10 +32,15 @@
    updateQuantity(l.key,next);
   }catch{if(active)message='Không thể kiểm tra số lượng. Hãy thử lại.';}finally{clearTimeout(timer);if(active)working='';}
  }
- function remove(l:CartLine){if(!handoff&&!working){removeLine(l.key);message='Đã xóa sản phẩm khỏi giỏ hàng.';}}
+ function remove(l:CartLine){
+  if(handoff||working)return;
+  const index=rows.findIndex(x=>x.key===l.key),focusWasInRow=!!document.activeElement?.closest('.preview-line');
+  removeLine(l.key);message='Đã xóa sản phẩm khỏi giỏ hàng.';
+  if(focusWasInRow)void tick().then(()=>{if(!active)return;const remaining=previewRoot?.querySelectorAll<HTMLButtonElement>('.preview-line .remove');(remaining?.length?remaining[Math.max(0,Math.min(index,remaining.length-1))]:viewLink)?.focus({preventScroll:true});});
+ }
 </script>
 <svelte:window onkeydown={escape}/>
-<div class="preview" role="dialog" aria-labelledby="cart-preview-title">
+<div class="preview" bind:this={previewRoot} role="dialog" aria-labelledby="cart-preview-title">
  <div class="head"><h2 id="cart-preview-title">Giỏ hàng</h2><button class="close" aria-label="Đóng giỏ hàng xem trước" bind:this={closeButton} onclick={close}>×</button></div>
  <p class="count">{$cartCount} sản phẩm</p>
  <div class="lines">
@@ -55,7 +60,7 @@
  {#if message}<p class="message" role="status">{message}</p>{/if}
  <div class="subtotal"><span>Tạm tính</span><strong>{money(subtotal)}</strong></div>
  {#if priceBusy||priceError}<p class="pricing-note">{priceBusy?'Đang xác nhận ưu đãi hiện tại…':'Chưa xác nhận được ưu đãi. Tạm tính theo giá sản phẩm trong giỏ.'}</p>{:else if pricing?.coupon_error}<p class="pricing-note">Ưu đãi được kiểm tra lại trong giỏ hàng.</p>{/if}
- <a class="view" href="#/cart" onclick={onClose}>Xem giỏ hàng</a>
+ <a class="view" bind:this={viewLink} href="#/cart" onclick={onClose}>Xem giỏ hàng</a>
  <button class="continue" onclick={close}>Tiếp tục mua sắm</button>
 </div>
 <style>

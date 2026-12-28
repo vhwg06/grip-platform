@@ -36,8 +36,8 @@
     {/each}</nav>
     <a href="#/search" class="search" aria-label="Tìm kiếm"><Icon name="search" /><span>Tìm kiếm</span></a>
     <nav class="utility" aria-label="Tiện ích">
-      <a class="account" href="#/account" aria-label="Tài khoản"><Icon name="account" /></a>
       <a class="saved" href="#/account/saved" aria-label="Đã lưu"><Icon name="saved" /></a>
+      <a class="account" href="#/account" aria-label="Tài khoản"><Icon name="account" /></a>
       <a class="cart" href="#/cart" aria-label={'Giỏ hàng' + (cartCount > 0 ? ', ' + cartCount + ' sản phẩm' : '')}>
         <Icon name="cart" />{#if cartCount > 0}<span class="badge" style:background-image={`url("${badge}")`}>{cartCount > 9 ? '9+' : cartCount}</span>{/if}
       </a>
@@ -57,18 +57,23 @@
 </header>
 <style>
   .grip-header { position: relative; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line); }
-  .bar { width: min(100%, 1440px); margin: 0 auto; height: 71px; padding: 0 clamp(20px, 2.25vw,32px); display: grid; grid-template-columns: minmax(80px, 148fr) minmax(275px,510fr) minmax(160px,360fr) minmax(145px,326fr); align-items: center; }
+  .bar { width: min(100%, 1440px); margin: 0 auto; height: 71px; padding: 0 clamp(20px, 2.25vw,32px); display: grid; grid-template-columns: minmax(80px,148fr) minmax(275px,510fr) minmax(160px,360fr) minmax(128px,358fr); align-items: center; }
   a { text-decoration: none; }
   .brand { width: fit-content; font: 700 18px/24px var(--font); }
   .primary, .utility { display: flex; align-items: center; }
   .primary { gap: clamp(10px, 2.5vw, 38px); font: 500 14px/20px var(--font); }
   .primary a:nth-child(3) { margin-left: clamp(0px,1.8vw,24px); } .primary a, .drawer a { white-space: nowrap; } .primary a:hover, .drawer a:hover, a[aria-current] { color: var(--accent); }
   .search { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 4px; height: 40px; padding: 0 14px; font: 500 13px/18px var(--font); }
-  .utility { justify-content: flex-end; gap: 4px; } .utility .saved { margin-left: clamp(0px,3.5vw,50px); }
+  .utility { justify-content: flex-end; gap: 4px; }
   .utility a,.toggle { position: relative; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; }
   .utility a:hover,.toggle:hover { background: var(--subtle); border-radius: 4px; }
   .badge { position:absolute; right: 1px; top: 5px; width: 12px; height: 12px; text-align:center; font: 600 8px/12px var(--font); color: var(--surface); background-repeat:no-repeat; background-position:center; }
   .toggle { display:none; background: transparent; border:0; padding:0; } .drawer {display:none;}
+  @media(min-width:1150px){
+    .primary{display:grid;grid-template-columns:100px 130px auto;gap:0;justify-content:start;}
+    .primary a:nth-child(3){margin-left:0;}
+    .utility{gap:14px;padding-right:20px;}
+  }
   .checkout-bar{display:flex;align-items:center;height:63px;max-width:1440px;margin:auto;padding:0 32px;gap:54px;font:var(--label)}
   .checkout-label{color:var(--accent)}
   .checkout-exit{margin-left:auto;margin-right:clamp(24px,6.4vw,92px);color:var(--muted);padding:12px 0}
