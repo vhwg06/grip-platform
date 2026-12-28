@@ -1,0 +1,2527 @@
+{
+  "candidate": "ded992fde9768f2d2f95fbea86906d7ed577a2f4",
+  "frames": [
+    {
+      "id": "864:3790",
+      "frame": "Content / Ideas Hub / Default / Desktop 1440",
+      "source_crop": "864-3766-viewport-16-150-1440x1140.png",
+      "source_crop_sha256": "dd720c871d86ec0eb5afad0b4f9947f46d7de5a3b77e65c78f2fc7fd6e223ca2",
+      "source_geometry": [
+        1440,
+        1140
+      ],
+      "actual_sha256": "ac7c2f03c74d9ee025d2fa8e12fbdfff33941e415e244c2784bf2f9e7f9af2dc",
+      "actual_file": "864-3790-live.png",
+      "url": "http://127.0.0.1:5251/#/content",
+      "note": "Actual published/focused article + guide hub, feature order verified; source richer fixture cards",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Ý tưởng và cẩm nang"
+        ],
+        [
+          "H2",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Khám phá theo phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H3",
+          "QA R16 Guide lựa chọn ghế"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng và cẩm nang\nNội dung nổi bật · Bài viết\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nĐọc bài viết →\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài ",
+      "text_end": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng và cẩm nang\nNội dung nổi bật · Bài viết\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nĐọc bài viết →\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nBài viết\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nCẩm nang\nQA R16 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nKhông gian nhỏ · Phòng bếp"
+    },
+    {
+      "id": "864:3830",
+      "frame": "Content / Ideas Hub / Default / Mobile 390",
+      "source_crop": "864-3766-viewport-1492-150-390x1540.png",
+      "source_crop_sha256": "9c1f698e9436c5061c858084b21adb7d26f21eac06cafd6ac53e351e8a6d1630",
+      "source_geometry": [
+        390,
+        1540
+      ],
+      "actual_sha256": "a398462e257a0fffca5d589898a026a5b8a7f9bc925660de9235aad8f9b4d2d5",
+      "actual_file": "864-3830-live.png",
+      "url": "http://127.0.0.1:5251/#/content",
+      "note": "Actual published/focused article + guide hub, feature order verified; source richer fixture cards",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Ý tưởng và cẩm nang"
+        ],
+        [
+          "H2",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Khám phá theo phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H3",
+          "QA R16 Guide lựa chọn ghế"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nÝ tưởng và cẩm nang\nNội dung nổi bật · Bài viết\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nĐọc bài viết →\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nBài viết\nQA R",
+      "text_end": "Đến nội dung chính\nGRIP\nÝ tưởng và cẩm nang\nNội dung nổi bật · Bài viết\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nĐọc bài viết →\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nBài viết\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nCẩm nang\nQA R16 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nKhông gian nhỏ · Phòng bếp"
+    },
+    {
+      "id": "864:3853",
+      "frame": "Content / Ideas Hub / Empty / Desktop 720",
+      "source_crop": "864-3766-viewport-16-1320-720x520.png",
+      "source_crop_sha256": "1387a6737c80e5c67f02536200ff3405022f19e388e43f255159b1e20b4bf92f",
+      "source_geometry": [
+        720,
+        520
+      ],
+      "actual_sha256": "4d7acabfa47c5ba4942735951b750b9a84c15340632b9aacd5bb6fc2bd820272",
+      "actual_file": "864-3853-live.png",
+      "url": "http://127.0.0.1:5251/#/content?tag=Ph%C3%B2ng+b%E1%BA%BFp&q=NoMatchQA",
+      "note": "Actual empty filter result with recovery action; source component crop, richer surrounding shell",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Ý tưởng và cẩm nang"
+        ],
+        [
+          "H2",
+          "Khám phá theo phòng và chủ đề"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n0 kết quả · Phòng bếp\nXóa bộ lọc\n\nChưa có nội dung phù hợp. Thử một phòng hoặc chủ đề khác.",
+      "text_end": "Đến nội dung chính\nGRIP\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n0 kết quả · Phòng bếp\nXóa bộ lọc\n\nChưa có nội dung phù hợp. Thử một phòng hoặc chủ đề khác."
+    },
+    {
+      "id": "864:3861",
+      "frame": "Content / Ideas Hub / Empty / Mobile 390",
+      "source_crop": "864-3766-viewport-840-1320-390x600.png",
+      "source_crop_sha256": "c75776d62b03bfa637fffff4a90c655c1a9b2c24290b5c5b89c266661d3a5512",
+      "source_geometry": [
+        390,
+        600
+      ],
+      "actual_sha256": "a3f4885040b9b16209ed47d0924c1efcf9a424ab7de240873fe3bc6d4eda055c",
+      "actual_file": "864-3861-live.png",
+      "url": "http://127.0.0.1:5251/#/content?tag=Ph%C3%B2ng+b%E1%BA%BFp&q=NoMatchQA",
+      "note": "Actual empty filter result with recovery action; source component crop, richer surrounding shell",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Ý tưởng và cẩm nang"
+        ],
+        [
+          "H2",
+          "Khám phá theo phòng và chủ đề"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n0 kết quả · Phòng bếp\nXóa bộ lọc\n\nChưa có nội dung phù hợp. Thử một phòng hoặc chủ đề khác.",
+      "text_end": "Đến nội dung chính\nGRIP\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n0 kết quả · Phòng bếp\nXóa bộ lọc\n\nChưa có nội dung phù hợp. Thử một phòng hoặc chủ đề khác."
+    },
+    {
+      "id": "864:3868",
+      "frame": "Content / Taxonomy result / Room or topic / Desktop 1440",
+      "source_crop": "864-3766-viewport-16-1960-1440x752.png",
+      "source_crop_sha256": "93ccd3bd280014319b8a7f08f2cf9ca2ce066c7da93d28745340e9c559fe1431",
+      "source_geometry": [
+        1440,
+        752
+      ],
+      "actual_sha256": "1eaa439f06bac6d8ade835037a60cf6d5fe6185c3b3dee062f84ee9a0fd4b078",
+      "actual_file": "864-3868-live.png",
+      "url": "http://127.0.0.1:5251/#/content?tag=Ph%C3%B2ng+b%E1%BA%BFp",
+      "note": "Actual taxonomy narrowed to kitchen 2 published items; source different topic/item count",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Ý tưởng và cẩm nang"
+        ],
+        [
+          "H2",
+          "Khám phá theo phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H3",
+          "QA R16 Guide lựa chọn ghế"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n2 kết quả · Phòng bếp\nXóa bộ lọc\n\nBài viết\nQA R16 Zinnia Articl",
+      "text_end": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n2 kết quả · Phòng bếp\nXóa bộ lọc\n\nBài viết\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nCẩm nang\nQA R16 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nKhông gian nhỏ · Phòng bếp"
+    },
+    {
+      "id": "864:3887",
+      "frame": "Content / Taxonomy result / Room or topic / Mobile 390",
+      "source_crop": "864-3766-viewport-1492-1780-390x984.png",
+      "source_crop_sha256": "396ad09b091f8da3635e8130ea5d95d12d0e58aee0f33cbba403311c73b26e66",
+      "source_geometry": [
+        390,
+        984
+      ],
+      "actual_sha256": "771427b9f69970384c3fe9314eee7d2909629d0b4ba382874f7b474635289f92",
+      "actual_file": "864-3887-live.png",
+      "url": "http://127.0.0.1:5251/#/content?tag=Ph%C3%B2ng+b%E1%BA%BFp",
+      "note": "Actual taxonomy narrowed to kitchen 2 published items; source different topic/item count",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Ý tưởng và cẩm nang"
+        ],
+        [
+          "H2",
+          "Khám phá theo phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H3",
+          "QA R16 Guide lựa chọn ghế"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n2 kết quả · Phòng bếp\nXóa bộ lọc\n\nBài viết\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nCẩ",
+      "text_end": "Đến nội dung chính\nGRIP\nÝ tưởng và cẩm nang\nKhám phá theo phòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nTìm nội dung\nTìm\nLoại nội dung\nTất cả loại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\n\n2 kết quả · Phòng bếp\nXóa bộ lọc\n\nBài viết\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nCẩm nang\nQA R16 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nKhông gian nhỏ · Phòng bếp"
+    },
+    {
+      "id": "864:3904",
+      "frame": "Content / Idea Article / Standard / Desktop 1440",
+      "source_crop": "864-3770-viewport-16-150-1440x1260.png",
+      "source_crop_sha256": "0623810ebdfcfd706a20e00294aa356d61b9182ca70e58b38091f61322c99c9b",
+      "source_geometry": [
+        1440,
+        1260
+      ],
+      "actual_sha256": "aa82522f3ff1d1720086555fe72010471faa558f8e15d03a823e059e5ea606e4",
+      "actual_file": "864-3904-live.png",
+      "url": "http://127.0.0.1:5251/#/content/qa-r16-reload-retain",
+      "note": "Actual published standard article with media, editorial body and related Guide; no product refs, source layout/data differ",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA Reload Retain"
+        ],
+        [
+          "H2",
+          "QA câu chuyện ánh sáng"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Bài viết\n\nBài viết\n\nQA Reload Retain\n\nGiữ dữ liệu chưa lưu QA\n\nPhòng bếp\n\nQA unsaved paragraph mobile edit\n\nQA câu chuyện ánh sáng\n\nQA bố trí gọn gàng\n\nĐọc tiếp\n\nQA R16 Guide lựa chọn ghế →",
+      "text_end": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Bài viết\n\nBài viết\n\nQA Reload Retain\n\nGiữ dữ liệu chưa lưu QA\n\nPhòng bếp\n\nQA unsaved paragraph mobile edit\n\nQA câu chuyện ánh sáng\n\nQA bố trí gọn gàng\n\nĐọc tiếp\n\nQA R16 Guide lựa chọn ghế →"
+    },
+    {
+      "id": "864:3929",
+      "frame": "Content / Idea Article / Standard / Mobile 390",
+      "source_crop": "864-3770-viewport-1492-150-390x1400.png",
+      "source_crop_sha256": "b5f0645e83bd13c0557a362d795b051113d571fb233f19ecd50db58f515960b2",
+      "source_geometry": [
+        390,
+        1400
+      ],
+      "actual_sha256": "34cfe7733ad2abeb3c3558e1109bb2c47a972531070c6408ed12973948c4d8c8",
+      "actual_file": "864-3929-live.png",
+      "url": "http://127.0.0.1:5251/#/content/qa-r16-reload-retain",
+      "note": "Actual published standard article with media, editorial body and related Guide; no product refs, source layout/data differ",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA Reload Retain"
+        ],
+        [
+          "H2",
+          "QA câu chuyện ánh sáng"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nÝ tưởng/Bài viết\n\nBài viết\n\nQA Reload Retain\n\nGiữ dữ liệu chưa lưu QA\n\nPhòng bếp\n\nQA unsaved paragraph mobile edit\n\nQA câu chuyện ánh sáng\n\nQA bố trí gọn gàng\n\nĐọc tiếp\n\nQA R16 Guide lựa chọn ghế →",
+      "text_end": "Đến nội dung chính\nGRIP\nÝ tưởng/Bài viết\n\nBài viết\n\nQA Reload Retain\n\nGiữ dữ liệu chưa lưu QA\n\nPhòng bếp\n\nQA unsaved paragraph mobile edit\n\nQA câu chuyện ánh sáng\n\nQA bố trí gọn gàng\n\nĐọc tiếp\n\nQA R16 Guide lựa chọn ghế →"
+    },
+    {
+      "id": "864:3949",
+      "frame": "Content / Idea Article / With product references / Desktop 1440",
+      "source_crop": "864-3770-viewport-16-1460-1440x1314.png",
+      "source_crop_sha256": "45ebe57677c6dbb4f76c0149d9fd769b70794f500c65b94ea7a7c4ac58803235",
+      "source_geometry": [
+        1440,
+        1314
+      ],
+      "actual_sha256": "af25951116f4c5e7f0be9d8ca06ac5200ec95bc21b5319fc231f57924bdfeb35",
+      "actual_file": "864-3949-live.png",
+      "url": "http://127.0.0.1:5251/#/content/qa-r16-zinnia",
+      "note": "Actual published article with product and category blocks; reference richer content/imagery and related cards data mismatch; same operational class",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "QA bước đo và chọn"
+        ],
+        [
+          "H3",
+          "Ghế băng Mộc"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Bài viết\n\nBài viết\n\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →",
+      "text_end": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Bài viết\n\nBài viết\n\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →"
+    },
+    {
+      "id": "864:3986",
+      "frame": "Content / Idea Article / With product references / Mobile 390",
+      "source_crop": "864-3770-viewport-1492-1600-390x1764.png",
+      "source_crop_sha256": "7099955af6dfd80894117cc2e4984ec683b0793799c315cdd2a1333800a9bb32",
+      "source_geometry": [
+        390,
+        1764
+      ],
+      "actual_sha256": "b80f5049dade35f8879f86df491c8e923870081842d060830180884ac492a31d",
+      "actual_file": "864-3986-live.png",
+      "url": "http://127.0.0.1:5251/#/content/qa-r16-zinnia",
+      "note": "Actual published article with product and category blocks; reference richer content/imagery and related cards data mismatch; same operational class",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "QA bước đo và chọn"
+        ],
+        [
+          "H3",
+          "Ghế băng Mộc"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nÝ tưởng/Bài viết\n\nBài viết\n\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →",
+      "text_end": "Đến nội dung chính\nGRIP\nÝ tưởng/Bài viết\n\nBài viết\n\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →"
+    },
+    {
+      "id": "864:4012",
+      "frame": "Content / Idea Article / Product reference degraded / Desktop 1440",
+      "source_crop": "864-3770-viewport-16-2780-1440x964.png",
+      "source_crop_sha256": "ccbe5ae7206374e69262485ad96b7b30b202d821e1ce3e64e66d5ccc50620421",
+      "source_geometry": [
+        1440,
+        964
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Exact degraded Catalog reference requires authorized existing real discontinued fixture; not manufactured."
+    },
+    {
+      "id": "864:4032",
+      "frame": "Content / Idea Article / Product reference degraded / Mobile 390",
+      "source_crop": "864-3770-viewport-1492-3400-390x1144.png",
+      "source_crop_sha256": "b7005a60a1204d3bfb2602e3173e7bdd64f31dd421e6f1292632670716859ae7",
+      "source_geometry": [
+        390,
+        1144
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Exact degraded Catalog reference requires authorized existing real discontinued fixture; not manufactured."
+    },
+    {
+      "id": "864:4047",
+      "frame": "Content / Guide / Standard / Desktop 1440",
+      "source_crop": "864-3770-viewport-16-3820-1440x1064.png",
+      "source_crop_sha256": "5574388f63b2f4deccd2b7a2fb24d876bbe60c3f1825b9540fa2d7151f7d8bbc",
+      "source_geometry": [
+        1440,
+        1064
+      ],
+      "actual_sha256": "de8d936d28218c9d49c1a72175209d7c7ad39e14afd7499e7e264e4922e4fcbd",
+      "actual_file": "864-4047-live.png",
+      "url": "http://127.0.0.1:5251/#/content/qa-r16-guide",
+      "note": "Actual published Guide, explicit three authored step labels and Business Solutions/Catalog CTA; same state class, content/imagery mismatch",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Guide lựa chọn ghế"
+        ],
+        [
+          "H2",
+          "Bước 2: Chọn kiểu phù hợp"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Cẩm nang\n\nCẩm nang\n\nQA R16 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nKhông gian nhỏ\nPhòng bếp\n\nBước 1: Đo không gian\n\nNhận tư vấn giải pháp QA →\nBước 2: Chọn kiểu phù hợp\n\nBước 3: Kiểm tra cách dùng\n\nKhám phá ghế băng →",
+      "text_end": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Cẩm nang\n\nCẩm nang\n\nQA R16 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nKhông gian nhỏ\nPhòng bếp\n\nBước 1: Đo không gian\n\nNhận tư vấn giải pháp QA →\nBước 2: Chọn kiểu phù hợp\n\nBước 3: Kiểm tra cách dùng\n\nKhám phá ghế băng →"
+    },
+    {
+      "id": "864:4073",
+      "frame": "Content / Guide / Standard / Mobile 390",
+      "source_crop": "864-3770-viewport-1492-4600-390x1264.png",
+      "source_crop_sha256": "15f27dcf9e3b618631215230ee5a048e1d24f262759edfba6505c3374b83effc",
+      "source_geometry": [
+        390,
+        1264
+      ],
+      "actual_sha256": "69f06236a6e250e3e24a6804dfb1f365417efe08d6b9c6bd5ecbfbb4a21c1696",
+      "actual_file": "864-4073-live.png",
+      "url": "http://127.0.0.1:5251/#/content/qa-r16-guide",
+      "note": "Actual published Guide, explicit three authored step labels and Business Solutions/Catalog CTA; same state class, content/imagery mismatch",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Guide lựa chọn ghế"
+        ],
+        [
+          "H2",
+          "Bước 2: Chọn kiểu phù hợp"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nÝ tưởng/Cẩm nang\n\nCẩm nang\n\nQA R16 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nKhông gian nhỏ\nPhòng bếp\n\nBước 1: Đo không gian\n\nNhận tư vấn giải pháp QA →\nBước 2: Chọn kiểu phù hợp\n\nBước 3: Kiểm tra cách dùng\n\nKhám phá ghế băng →",
+      "text_end": "Đến nội dung chính\nGRIP\nÝ tưởng/Cẩm nang\n\nCẩm nang\n\nQA R16 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nKhông gian nhỏ\nPhòng bếp\n\nBước 1: Đo không gian\n\nNhận tư vấn giải pháp QA →\nBước 2: Chọn kiểu phù hợp\n\nBước 3: Kiểm tra cách dùng\n\nKhám phá ghế băng →"
+    },
+    {
+      "id": "864:4098",
+      "frame": "Content / Editorial Landing / Standard / Desktop 1440",
+      "source_crop": "864-3774-viewport-16-150-1440x1500.png",
+      "source_crop_sha256": "979e8d1ebca11b6a46dee9334eb6a70d405ace978d734c3263e922c41317d34c",
+      "source_geometry": [
+        1440,
+        1500
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Private landing preview only; exact public publication not within explicit article/guide scope."
+    },
+    {
+      "id": "864:4144",
+      "frame": "Content / Editorial Landing / Standard / Mobile 390",
+      "source_crop": "864-3774-viewport-1492-150-390x1750.png",
+      "source_crop_sha256": "b5bcbb5902fb4552f9265b733fabeea19cbc99967831898071a8b25b84232cc3",
+      "source_geometry": [
+        390,
+        1750
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Private landing preview only; exact public publication not within explicit article/guide scope."
+    },
+    {
+      "id": "864:4253",
+      "frame": "Content Admin / Content inventory / Default / Desktop 1440",
+      "source_crop": "864-3778-viewport-16-150-1440x760.png",
+      "source_crop_sha256": "00373550e77d8f2bebad89b5926c48506dbf7a34808fd598a1008b9f0fa5d4e3",
+      "source_geometry": [
+        1440,
+        760
+      ],
+      "actual_sha256": "88d895560a9a695d865cb2be81eff24e599ffad8f7e8e40c16c7787da4b4c982",
+      "actual_file": "864-4253-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content",
+      "note": "Actual inventory 3 records published article, published guide, draft landing; source distinct metadata",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Kho nội dung"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu t",
+      "text_end": "ung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n3 nội dung\n\nTiêu đề\tLoại\tTrạng thái\tLịch\tCập nhật\nQA R16 Editorial Landing\nqa-r16-landing\n\tBộ chủ đề\tBản nháp\t—\t28/12/2026\nQA R16 Guide lựa chọn ghế\nqa-r16-guide\n\tCẩm nang\tĐã xuất bản\t—\t28/12/2026\nQA R16 Zinnia Article\nqa-r16-zinnia\n\tBài viết\tĐã xuất bản\t—\t28/12/2026"
+    },
+    {
+      "id": "864:4315",
+      "frame": "Content Admin / Content inventory / Default / Mobile 390",
+      "source_crop": "864-3778-viewport-1492-150-390x940.png",
+      "source_crop_sha256": "776fd0cc8a3f68fe3402164dd35cae9fc12b8ceeddd5a9b886c49b4dc466f458",
+      "source_geometry": [
+        390,
+        940
+      ],
+      "actual_sha256": "f709d492c8a9af2ea695b4a881c849e572083ae053ac8bb4d2bdedf16a8fd7ae",
+      "actual_file": "864-4315-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content",
+      "note": "Actual inventory 3 records published article, published guide, draft landing; source distinct metadata",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Kho nội dung"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu t",
+      "text_end": "ung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n3 nội dung\n\nTiêu đề\tLoại\tTrạng thái\tLịch\tCập nhật\nQA R16 Editorial Landing\nqa-r16-landing\n\tBộ chủ đề\tBản nháp\t—\t28/12/2026\nQA R16 Guide lựa chọn ghế\nqa-r16-guide\n\tCẩm nang\tĐã xuất bản\t—\t28/12/2026\nQA R16 Zinnia Article\nqa-r16-zinnia\n\tBài viết\tĐã xuất bản\t—\t28/12/2026"
+    },
+    {
+      "id": "864:4345",
+      "frame": "Content Admin / Content inventory / Filtered / Desktop 720",
+      "source_crop": "864-3778-viewport-16-1140-720x560.png",
+      "source_crop_sha256": "4238f3cf83dd90f2f3b8490e9652d25ceac33b3812dfd24a3a8ac2f71a7be887",
+      "source_geometry": [
+        720,
+        560
+      ],
+      "actual_sha256": "7959a1e9b01c3d9e19d5773624c5dd257343a1791ace731e93dee2b4dcbe0234",
+      "actual_file": "864-4345-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content",
+      "note": "Actual filtered Guide row visible",
+      "scrollY": 405,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Kho nội dung"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng x",
+      "text_end": "uản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n1 nội dung\n\nTiêu đề\tLoại\tTrạng thái\tLịch\tCập nhật\nQA R16 Guide lựa chọn ghế\nqa-r16-guide\n\tCẩm nang\tĐã xuất bản\t—\t28/12/2026"
+    },
+    {
+      "id": "864:4359",
+      "frame": "Content Admin / Content inventory / Empty / Desktop 720",
+      "source_crop": "864-3778-viewport-840-1140-720x560.png",
+      "source_crop_sha256": "d1d9b987451b98ea4ed55cd3a59c407ce154c363fa1fbf86e4fea45f66dc12e0",
+      "source_geometry": [
+        720,
+        560
+      ],
+      "actual_sha256": "490a6dc1e9ab60f90e1f27e758b5cb6c3a0be465091e4d21e67310b1b000e825",
+      "actual_file": "864-4359-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content",
+      "note": "Actual empty inventory result focused",
+      "scrollY": 317,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Kho nội dung"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng x",
+      "text_end": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n0 nội dung\n\nKhông tìm thấy nội dung phù hợp."
+    },
+    {
+      "id": "864:4368",
+      "frame": "Content Admin / Content inventory / Search no result / Mobile 390",
+      "source_crop": "864-3778-viewport-1600-1140-390x620.png",
+      "source_crop_sha256": "9c9eb0b21aa6b1353c46159994413b0fc494534fb82778db989ca0619bb16bc4",
+      "source_geometry": [
+        390,
+        620
+      ],
+      "actual_sha256": "1b33edd4f3b139aefe7854ffeee24704711165ecd3e527246756dd840b3f99f9",
+      "actual_file": "864-4368-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content",
+      "note": "Actual mobile search no result focused",
+      "scrollY": 290,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Kho nội dung"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng x",
+      "text_end": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n0 nội dung\n\nKhông tìm thấy nội dung phù hợp."
+    },
+    {
+      "id": "864:4376",
+      "frame": "Content Admin / Featured Content / Ordered placement / Desktop 1440",
+      "source_crop": "864-3778-viewport-16-1950-1440x960.png",
+      "source_crop_sha256": "785d6dea170361d7ebefcd5f3e78d36cafba9d27c34cdfaa453e1609f4d3c7d9",
+      "source_geometry": [
+        1440,
+        960
+      ],
+      "actual_sha256": "2172d6f9ed0011188a4504bc09628c07a04f1705b48f72380b2f3e1d483df6b7",
+      "actual_file": "864-4376-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/featured",
+      "note": "Actual two featured ordered ranks 1/2; source populated records differ",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Nội dung nổi bật"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật vị trí nổi bật.\n\n← Kho nội dung\nNội dung nổi bật\n\nXếp thứ tự các mục đã xuất bản tại trang Ý tưởng. Mục có số nhỏ hơn sẽ hiển thị trước.\n\nVị trí\nĐang nổi bật\nĐã xuất bản, chưa nổi bật\nTất cả đã xuất bản\nNội dung\tVị trí\tThao tác\nQA R16 Zinnia Article\t\nThứ t",
+      "text_end": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật vị trí nổi bật.\n\n← Kho nội dung\nNội dung nổi bật\n\nXếp thứ tự các mục đã xuất bản tại trang Ý tưởng. Mục có số nhỏ hơn sẽ hiển thị trước.\n\nVị trí\nĐang nổi bật\nĐã xuất bản, chưa nổi bật\nTất cả đã xuất bản\nNội dung\tVị trí\tThao tác\nQA R16 Zinnia Article\t\nThứ tự QA R16 Zinnia Article\n\tLưu vị tríBỏ nổi bật\nQA R16 Guide lựa chọn ghế\t\nThứ tự QA R16 Guide lựa chọn ghế\n\tLưu vị tríBỏ nổi bật"
+    },
+    {
+      "id": "864:4413",
+      "frame": "Content Admin / Featured Content / Ordered placement / Mobile 390",
+      "source_crop": "864-3778-viewport-1492-1950-390x1100.png",
+      "source_crop_sha256": "579919e3e7b6725b1c078b1d8a78ae0aeea5a58d1e00319ac4991976fbb562cc",
+      "source_geometry": [
+        390,
+        1100
+      ],
+      "actual_sha256": "e7e3d74cf2dee0f784b885318b763e204908cb95afc46cfdab265bed1fa11ab3",
+      "actual_file": "864-4413-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/featured",
+      "note": "Actual two featured ordered ranks 1/2; source populated records differ",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Nội dung nổi bật"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật vị trí nổi bật.\n\n← Kho nội dung\nNội dung nổi bật\n\nXếp thứ tự các mục đã xuất bản tại trang Ý tưởng. Mục có số nhỏ hơn sẽ hiển thị trước.\n\nVị trí\nĐang nổi bật\nĐã xuất bản, chưa nổi bật\nTất cả đã xuất bản\nNội dung\tVị trí\tThao tác\nQA R16 Zinnia Article\t\nThứ t",
+      "text_end": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật vị trí nổi bật.\n\n← Kho nội dung\nNội dung nổi bật\n\nXếp thứ tự các mục đã xuất bản tại trang Ý tưởng. Mục có số nhỏ hơn sẽ hiển thị trước.\n\nVị trí\nĐang nổi bật\nĐã xuất bản, chưa nổi bật\nTất cả đã xuất bản\nNội dung\tVị trí\tThao tác\nQA R16 Zinnia Article\t\nThứ tự QA R16 Zinnia Article\n\tLưu vị tríBỏ nổi bật\nQA R16 Guide lựa chọn ghế\t\nThứ tự QA R16 Guide lựa chọn ghế\n\tLưu vị tríBỏ nổi bật"
+    },
+    {
+      "id": "864:4174",
+      "frame": "Content Admin / Featured Content / Published not featured / Desktop 720",
+      "source_crop": "864-3778-viewport-16-3100-720x600.png",
+      "source_crop_sha256": "8afa868f573d927f3b39c81a989a92a45637cbc2282b1cd078eeaf0bafc2c114",
+      "source_geometry": [
+        720,
+        600
+      ],
+      "actual_sha256": "7ca8d5656df55f730818cfa030c2393d302861769e9aa3801b607e3e05aed525",
+      "actual_file": "864-4174-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/featured",
+      "note": "Correct actual Published not featured filter, article row visible",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Nội dung nổi bật"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung\nNội dung nổi bật\n\nXếp thứ tự các mục đã xuất bản tại trang Ý tưởng. Mục có số nhỏ hơn sẽ hiển thị trước.\n\nVị trí\nĐang nổi bật\nĐã xuất bản, chưa nổi bật\nTất cả đã xuất bản\nNội dung\tVị trí\tThao tác\nQA R16 Zinnia Article\t\n",
+      "text_end": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung\nNội dung nổi bật\n\nXếp thứ tự các mục đã xuất bản tại trang Ý tưởng. Mục có số nhỏ hơn sẽ hiển thị trước.\n\nVị trí\nĐang nổi bật\nĐã xuất bản, chưa nổi bật\nTất cả đã xuất bản\nNội dung\tVị trí\tThao tác\nQA R16 Zinnia Article\t\nThứ tự QA R16 Zinnia Article\n\tLưu vị trí"
+    },
+    {
+      "id": "864:4183",
+      "frame": "Content Admin / Featured Content / Published not featured / Mobile 390",
+      "source_crop": "864-3778-viewport-840-3100-390x700.png",
+      "source_crop_sha256": "7578831b37375292e4d0add7442438519e63ebfe00ff98bbb57b8e1586e01dc7",
+      "source_geometry": [
+        390,
+        700
+      ],
+      "actual_sha256": "198de45d9a352d8438bdeccf2677e3c14a803172a7f1563714e2a1b6c463f284",
+      "actual_file": "864-4183-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/featured",
+      "note": "Correct actual Published not featured filter, article row visible",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Nội dung nổi bật"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung\nNội dung nổi bật\n\nXếp thứ tự các mục đã xuất bản tại trang Ý tưởng. Mục có số nhỏ hơn sẽ hiển thị trước.\n\nVị trí\nĐang nổi bật\nĐã xuất bản, chưa nổi bật\nTất cả đã xuất bản\nNội dung\tVị trí\tThao tác\nQA R16 Zinnia Article\t\n",
+      "text_end": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung\nNội dung nổi bật\n\nXếp thứ tự các mục đã xuất bản tại trang Ý tưởng. Mục có số nhỏ hơn sẽ hiển thị trước.\n\nVị trí\nĐang nổi bật\nĐã xuất bản, chưa nổi bật\nTất cả đã xuất bản\nNội dung\tVị trí\tThao tác\nQA R16 Zinnia Article\t\nThứ tự QA R16 Zinnia Article\n\tLưu vị trí"
+    },
+    {
+      "id": "876:7550",
+      "frame": "Content Admin / Content inventory / Unpublished / Desktop 720",
+      "source_crop": "864-3778-viewport-2000-1140-720x560.png",
+      "source_crop_sha256": "ff6ae67ff8b5555a05aa39c9c0a672114ae39bcd2ec6bae2b92c41eec2c002db",
+      "source_geometry": [
+        720,
+        560
+      ],
+      "actual_sha256": "d1bef4edc0c424cb69cf88100806e610abd0f9ef792b543805c23eee98007334",
+      "actual_file": "876-7550-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content",
+      "note": "Actual visible unpublished row (focused component state; filter all types)",
+      "scrollY": 405,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Kho nội dung"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng x",
+      "text_end": " trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n1 nội dung\n\nTiêu đề\tLoại\tTrạng thái\tLịch\tCập nhật\nQA R16 Zinnia Article\nqa-r16-zinnia\n\tBài viết\tĐã ngừng xuất bản\t—\t28/12/2026"
+    },
+    {
+      "id": "876:7571",
+      "frame": "Content Admin / Content inventory / Archived / Desktop 720",
+      "source_crop": "864-3778-viewport-2760-1140-720x560.png",
+      "source_crop_sha256": "ef1a9857ffd9201fbdf68c783895c285cee19bc628de0cff7fe9d9ff06a1df4a",
+      "source_geometry": [
+        720,
+        560
+      ],
+      "actual_sha256": "756c2624bd0c6cab39407e517fa8707bfdb0bf6f95fffd748809fc132c22cff5",
+      "actual_file": "876-7571-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content",
+      "note": "Actual visible archived row",
+      "scrollY": 405,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Kho nội dung"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng x",
+      "text_end": "ản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n1 nội dung\n\nTiêu đề\tLoại\tTrạng thái\tLịch\tCập nhật\nQA R16 Editorial Landing\nqa-r16-landing\n\tBộ chủ đề\tĐã lưu trữ\t—\t28/12/2026"
+    },
+    {
+      "id": "876:7592",
+      "frame": "Content Admin / Content inventory / Unpublished / Mobile 390",
+      "source_crop": "864-3778-viewport-2000-1950-390x620.png",
+      "source_crop_sha256": "74087bbfa1d073d631f330e0d1acd5002067259eb5a21a3fda93e9a01622d788",
+      "source_geometry": [
+        390,
+        620
+      ],
+      "actual_sha256": "a8ae227a2fd266245520a40e7ef3e94ca55797913865bdcf80a90a91178081d2",
+      "actual_file": "876-7592-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content",
+      "note": "Actual mobile unpublished row visible; table not cards",
+      "scrollY": 405,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Kho nội dung"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng x",
+      "text_end": " trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n1 nội dung\n\nTiêu đề\tLoại\tTrạng thái\tLịch\tCập nhật\nQA R16 Zinnia Article\nqa-r16-zinnia\n\tBài viết\tĐã ngừng xuất bản\t—\t28/12/2026"
+    },
+    {
+      "id": "876:7611",
+      "frame": "Content Admin / Content inventory / Archived / Mobile 390",
+      "source_crop": "864-3778-viewport-2440-1950-390x620.png",
+      "source_crop_sha256": "2534a5cb83bcc2c5cbc61a4fd2efd95a080550f08aaf7475c85100710a516000",
+      "source_geometry": [
+        390,
+        620
+      ],
+      "actual_sha256": "e748c260b93747d3e4949a744943f5a075f825e2fc172828256faf8c8654427c",
+      "actual_file": "876-7611-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content",
+      "note": "Actual mobile archived row",
+      "scrollY": 405,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Kho nội dung"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng x",
+      "text_end": "ản trị\n\nĐã cập nhật trạng thái xuất bản.\n\nGRIP / Quản trị\n\nKho nội dung\n\nQuản lý bài viết, cẩm nang và bộ chủ đề.\n\nNội dung nổi bật · Tạo nội dung\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý\nTất cả\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nQuản lý phân loại\n\n1 nội dung\n\nTiêu đề\tLoại\tTrạng thái\tLịch\tCập nhật\nQA R16 Editorial Landing\nqa-r16-landing\n\tBộ chủ đề\tĐã lưu trữ\t—\t28/12/2026"
+    },
+    {
+      "id": "864:6118",
+      "frame": "Content Admin / Idea Article Editor / Draft / Desktop 1440",
+      "source_crop": "864-3782-viewport-16-150-1440x2100.png",
+      "source_crop_sha256": "b8d83daaac81d694787e534cea89b62f8d7cb679c81507f2cfbe3276cf97b068",
+      "source_geometry": [
+        1440,
+        2100
+      ],
+      "actual_sha256": "148200b8af62c66a331372bc2cc041cbefe7d1dfcc0568ea6f72955054877c1a",
+      "actual_file": "864-6118-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual 5-block article draft ordered heading/paragraph/media/product/category; source title/data differ",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nBản nháp\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp ",
+      "text_end": "og khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6119",
+      "frame": "Content Admin / Idea Article Editor / Draft / Mobile 390",
+      "source_crop": "864-3782-viewport-1492-150-390x2500.png",
+      "source_crop_sha256": "942eb3fd010b56dc990e24b277bbfd68d8e0c2b15a01cf4a7c70a544ffcb0bc1",
+      "source_geometry": [
+        390,
+        2500
+      ],
+      "actual_sha256": "c1fbd384b2d4964ed2a3fe65e04742fee8fe0f6db533e3577b16910cbdc60571",
+      "actual_file": "864-6119-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual 5-block article draft ordered heading/paragraph/media/product/category; source title/data differ",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nBản nháp\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp ",
+      "text_end": "og khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6120",
+      "frame": "Content Admin / Guide Editor / Draft / Desktop 1440",
+      "source_crop": "864-3782-viewport-16-2850-1440x1720.png",
+      "source_crop_sha256": "5952495f98a37352a7e039c37a7bf31af0d74999de7cb2f5f458f228d8587c6e",
+      "source_geometry": [
+        1440,
+        1720
+      ],
+      "actual_sha256": "06c6538f612e3741936e6ce3b2f55a7fe85a023d3da7e4031a0692900d0df960",
+      "actual_file": "864-6120-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual Guide draft with ordered body, image, Business Solution block and Catalog CTA",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Guide lựa chọn ghế"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nBản nháp\n\nQA R16 Guide lựa chọn ghế\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng k",
+      "text_end": " và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\n1. Đoạn văn\n↑↓Xóa\nNội dung\n2. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n3. Giải pháp doanh nghiệp\n↑↓Xóa\nNội dung\n4. Tiêu đề mục\n↑↓Xóa\nNội dung\n5. Đoạn văn\n↑↓Xóa\nNội dung\n6. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6121",
+      "frame": "Content Admin / Guide Editor / Draft / Mobile 390",
+      "source_crop": "864-3782-viewport-1492-2850-390x1900.png",
+      "source_crop_sha256": "b3cebff4d4f8c5ddc6739972565538bea8adc8d69f32a7f3ac5819f28441698c",
+      "source_geometry": [
+        390,
+        1900
+      ],
+      "actual_sha256": "b60ff077cbd3ecf059b02fea9ec8ff3d4e6aa5ce8e4fe7f0358243dd3d4a0cef",
+      "actual_file": "864-6121-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual Guide draft with ordered body, image, Business Solution block and Catalog CTA",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Guide lựa chọn ghế"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nBản nháp\n\nQA R16 Guide lựa chọn ghế\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng k",
+      "text_end": " và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\n1. Đoạn văn\n↑↓Xóa\nNội dung\n2. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n3. Giải pháp doanh nghiệp\n↑↓Xóa\nNội dung\n4. Tiêu đề mục\n↑↓Xóa\nNội dung\n5. Đoạn văn\n↑↓Xóa\nNội dung\n6. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6122",
+      "frame": "Content Admin / Editorial Landing Editor / Draft / Desktop 1440",
+      "source_crop": "864-3782-viewport-16-5000-1440x2180.png",
+      "source_crop_sha256": "c46613f6a5735151cd0de7bfca252ae6282f1883cf309fd6ef6f85fa194cfeaf",
+      "source_geometry": [
+        1440,
+        2180
+      ],
+      "actual_sha256": "9337b44c3b2c31c48f643580fc21151d9102d8a2d31b6439c9498040c9bef941",
+      "actual_file": "864-6122-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual Editorial Landing-equivalent Bộ chủ đề private draft; public landing not published under narrow approval",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Editorial Landing"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nBản nháp\n\nQA R16 Editorial Landing\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n3. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n4. Nội dung liên quan\n↑↓Xóa\nNội dung liên quan\nChọn nội dung\nQA R16 Zinnia Article\nQA R16 Guide lựa chọn ghế\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6123",
+      "frame": "Content Admin / Editorial Landing Editor / Draft / Mobile 390",
+      "source_crop": "864-3782-viewport-1492-5000-390x2300.png",
+      "source_crop_sha256": "7faaefe5404f12d04bfa3ae2b04dbc876a52b7e8f072d501d41835ab52ddd6f6",
+      "source_geometry": [
+        390,
+        2300
+      ],
+      "actual_sha256": "e9a0780f3a5d9ab926549149bdda87608828603e47fed1b40cb46c528e92fd4b",
+      "actual_file": "864-6123-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual Editorial Landing-equivalent Bộ chủ đề private draft; public landing not published under narrow approval",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Editorial Landing"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nBản nháp\n\nQA R16 Editorial Landing\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n3. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n4. Nội dung liên quan\n↑↓Xóa\nNội dung liên quan\nChọn nội dung\nQA R16 Zinnia Article\nQA R16 Guide lựa chọn ghế\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6124",
+      "frame": "Content Admin / Published + draft changes / Desktop 720",
+      "source_crop": "864-3782-viewport-16-7400-720x700.png",
+      "source_crop_sha256": "f4fd484cf0068dd02ed72c7ca38995e74668e967307ce998e3bc418b85c179cc",
+      "source_geometry": [
+        720,
+        700
+      ],
+      "actual_sha256": "1960ac9c5c8d9986a92d281bb79fa95d761374dca84e3c7989f6ce1eda00b84f",
+      "actual_file": "864-6124-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Published item with stored draft changes, private new heading",
+      "scrollY": 2044,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6125",
+      "frame": "Content Admin / Validation errors / Desktop 720",
+      "source_crop": "864-3782-viewport-840-7400-720x700.png",
+      "source_crop_sha256": "4b7cb0c0498763dc0ba5ab84a224ee6780de91259b42748718e976227093cc2b",
+      "source_geometry": [
+        720,
+        700
+      ],
+      "actual_sha256": "a387c4e4674e8d4a5ef41c5d718410b264e0df400c2df81fa754152c73865747",
+      "actual_file": "864-6125-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual validation warning and disabled Publish",
+      "scrollY": 2228,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "ội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nKhối 4: kiểm tra nội dung.\nKhối sản phẩm tham chiếu mục không còn khả dụng.\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6126",
+      "frame": "Content Admin / Catalog reference picker / Product and category / Desktop 720",
+      "source_crop": "864-3782-viewport-16-8150-720x850.png",
+      "source_crop_sha256": "9daef9057c0145f8d0d2d9d45d2fd4926f13a9708614b92a45a910e376006edc",
+      "source_geometry": [
+        720,
+        850
+      ],
+      "actual_sha256": "e758e6a6c77adc0c6eddb9dfdd340ff063722d14e01e7e66de851429aff36876",
+      "actual_file": "864-6126-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual inline searchable product and category picker, not source standalone panel",
+      "scrollY": 1515,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "iêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6127",
+      "frame": "Content Admin / Invalid Catalog reference warning / Desktop 720",
+      "source_crop": "864-3782-viewport-840-8150-720x750.png",
+      "source_crop_sha256": "8aa85a4d81b6f1ddacb873aa308d5bc41c75f81734feb260d8fe9a57b84aa883",
+      "source_geometry": [
+        720,
+        750
+      ],
+      "actual_sha256": "8f073a992d1ed9735f539ab30b58b096e28f6106e56b5cc45adf7fa4eb77450b",
+      "actual_file": "864-6127-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual ordinary invalid product reference draft warning",
+      "scrollY": 2228,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "ội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nKhối 4: kiểm tra nội dung.\nKhối sản phẩm tham chiếu mục không còn khả dụng.\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:7077",
+      "frame": "Content Admin / Published / No changes / Desktop 720",
+      "source_crop": "864-3782-viewport-1568-7400-720x700.png",
+      "source_crop_sha256": "e4a144ab3c52701da646415f16dbfd992d881fc8ea39d6904094b280b3fb4cb8",
+      "source_geometry": [
+        720,
+        700
+      ],
+      "actual_sha256": "5ff4a1e5896c03cd60200ad0c7a955cc6a13601e35f4ed11e7bbd665b6fba62d",
+      "actual_file": "864-7077-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Published current saved article, no draft changes; actual controls near publication",
+      "scrollY": 2205,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPh",
+      "text_end": "eo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "876:7502",
+      "frame": "Content Admin / Create content / Type selection / Desktop 720",
+      "source_crop": "864-3782-viewport-2000-150-720x620.png",
+      "source_crop_sha256": "f11b363044fb2df1848749a52b287b59385323e42810d1168abfed46422d80d6",
+      "source_geometry": [
+        720,
+        620
+      ],
+      "actual_sha256": "921f590effddd0b12ff86a33fcf240ad16ff17a3e1b5f5e2ec1a385a94d62095",
+      "actual_file": "876-7502-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/new",
+      "note": "Actual new content type selection shown inline form before choosing type",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Tạo nội dung"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nNỘI DUNG MỚI\n\nTạo nội dung\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùn",
+      "text_end": "t\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\n1. Đoạn văn\n↑↓Xóa\nNội dung\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\n\nLưu bản nháp để xem trước và xuất bản."
+    },
+    {
+      "id": "876:7526",
+      "frame": "Content Admin / Create content / Type selection / Mobile 390",
+      "source_crop": "864-3782-viewport-2780-150-390x760.png",
+      "source_crop_sha256": "979cb2e42d58d0b7b86e7c6371948ea8869019605c2350d29edadf504432a4fb",
+      "source_geometry": [
+        390,
+        760
+      ],
+      "actual_sha256": "0796c96995a6432dd645ec8d85acc848aeb4a3fa84b8c81f0aceb300f9ff2625",
+      "actual_file": "876-7526-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/new",
+      "note": "Actual new content type selection shown inline form before choosing type",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Tạo nội dung"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nNỘI DUNG MỚI\n\nTạo nội dung\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùn",
+      "text_end": "t\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\n1. Đoạn văn\n↑↓Xóa\nNội dung\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\n\nLưu bản nháp để xem trước và xuất bản."
+    },
+    {
+      "id": "879:8013",
+      "frame": "Content Admin / Remove block / Confirmation / Desktop 720",
+      "source_crop": "864-3782-viewport-1568-8150-720x750.png",
+      "source_crop_sha256": "bd4637d3c4d04e9a60dfc1cff6e85b8ccc28f6ed58a6b3d1271b9285bfda1be9",
+      "source_geometry": [
+        720,
+        750
+      ],
+      "actual_sha256": "13f338d0769fa4d7ba689709dd70a3496bbb69ea64bc17c04b4537a8697344c2",
+      "actual_file": "879-8013-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual inline remove-block confirmation; cancel afterwards",
+      "scrollY": 1681,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "ội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\n\nBỏ khối này khỏi bản nháp? Bỏ khối Giữ lại\n\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "879:8014",
+      "frame": "Content Admin / Remove block / Confirmation / Mobile 390",
+      "source_crop": "864-3782-viewport-2360-8150-390x750.png",
+      "source_crop_sha256": "e98b63d16463f778653ef896dd14e77599a1d9ed60a7febd673dd0f629a31e29",
+      "source_geometry": [
+        390,
+        750
+      ],
+      "actual_sha256": "5c8571db2062fa5f7d0a63117003e8987bc66809016bb9fccd914587dae88622",
+      "actual_file": "879-8014-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual inline remove-block confirmation mobile",
+      "scrollY": 1681,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "ội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\n\nBỏ khối này khỏi bản nháp? Bỏ khối Giữ lại\n\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nXuất bản ngay\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "882:8452",
+      "frame": "Content Admin / Draft save failure / Desktop 720",
+      "source_crop": "864-3782-viewport-2360-1850-720x600.png",
+      "source_crop_sha256": "9749bcab98068b4afd03c81a61ef96f20cc01a1f851f086792819f2f8901adec",
+      "source_geometry": [
+        720,
+        600
+      ],
+      "actual_sha256": "e1a02e47a1c0ea3159804058fc3115143dd7578c23d696223eebbb2685dfe1fc",
+      "actual_file": "882-8452-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/new",
+      "note": "Actual local browser offline save failure, retained unsaved input; desktop 720",
+      "scrollY": 0,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Tạo nội dung"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nFailed to fetch Tải lại\n\n← Kho nội dung\n\nNỘI DUNG MỚI\n\nTạo nội dung\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & ",
+      "text_end": "t\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\n1. Đoạn văn\n↑↓Xóa\nNội dung\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\n\nLưu bản nháp để xem trước và xuất bản."
+    },
+    {
+      "id": "882:8468",
+      "frame": "Content Admin / Draft save failure / Mobile 390",
+      "source_crop": "864-3782-viewport-3120-1850-390x700.png",
+      "source_crop_sha256": "a0d1058ab32c328940eceea8e2f2ab779d119076fd427313445870e0a3e0a791",
+      "source_geometry": [
+        390,
+        700
+      ],
+      "actual_sha256": "97e2d3612346b86cdebc56ec17e307009f2bdfa12e036fc57940e8d3dfc01c26",
+      "actual_file": "882-8468-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/new",
+      "note": "Actual offline save failure mobile 390",
+      "scrollY": 0,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "Tạo nội dung"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nFailed to fetch Tải lại\n\n← Kho nội dung\n\nNỘI DUNG MỚI\n\nTạo nội dung\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & ",
+      "text_end": "t\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\n1. Đoạn văn\n↑↓Xóa\nNội dung\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\n\nLưu bản nháp để xem trước và xuất bản."
+    },
+    {
+      "id": "882:8516",
+      "frame": "Content Admin / Draft save loading / Desktop 720",
+      "source_crop": "864-3782-viewport-2360-3350-720x550.png",
+      "source_crop_sha256": "41ca8e314f90923ff8ef5779e868ab69bbb9f87c149ce30db4d9ca62e73e9c14",
+      "source_geometry": [
+        720,
+        550
+      ],
+      "actual_sha256": "96139222b6b6250730c1138f01461b513995fe3f2811c032a21f199708632b08",
+      "actual_file": "882-8516-natural-live.png",
+      "note": "Actual natural loading screenshot visually shows disabled Đang lưu…, no response delay",
+      "events": [
+        {
+          "t": 444445.7999999998,
+          "a": [
+            [
+              "Đang lưu…",
+              true
+            ]
+          ]
+        },
+        {
+          "t": 444509.5999999996,
+          "a": [
+            [
+              "Đã lưu bản nháp.",
+              null
+            ],
+            [
+              "Lưu bản nháp",
+              false
+            ]
+          ]
+        },
+        {
+          "t": 444515.5999999996,
+          "a": [
+            [
+              "Đã lưu bản nháp.",
+              null
+            ],
+            [
+              "Lưu bản nháp",
+              false
+            ],
+            [
+              "Lưu trữ nội dung",
+              false
+            ]
+          ]
+        }
+      ],
+      "status": "ACTUAL_NATURAL_LOADING_VISUALLY_CONFIRMED"
+    },
+    {
+      "id": "882:8529",
+      "frame": "Content Admin / Draft save loading / Mobile 390",
+      "source_crop": "864-3782-viewport-3120-3350-390x600.png",
+      "source_crop_sha256": "c14c20a0ddf40f44fef759ddcd256ebf9bd48c9517de4caf2fc94578f56126e2",
+      "source_geometry": [
+        390,
+        600
+      ],
+      "actual_sha256": "829f06d0119aeb10fcb72719e933791edb906996bd0f038d7faf9fa55f7372d9",
+      "actual_file": "882-8529-natural-live.png",
+      "note": "Actual natural loading screenshot visually shows disabled Đang lưu…, no response delay",
+      "events": [
+        {
+          "t": 456993.4000000004,
+          "a": [
+            [
+              "Đang lưu…",
+              true
+            ],
+            [
+              "Có thay đổi chưa lưu. Lưu bản nháp trước khi thực hiện thao tác xuất bản.",
+              null
+            ],
+            [
+              "Lưu trữ nội dung",
+              false
+            ]
+          ]
+        },
+        {
+          "t": 457011.7999999998,
+          "a": [
+            [
+              "Đang lưu…",
+              true
+            ],
+            [
+              "Lưu trữ nội dung",
+              false
+            ]
+          ]
+        },
+        {
+          "t": 457073.5999999996,
+          "a": [
+            [
+              "Đã lưu bản nháp.",
+              null
+            ],
+            [
+              "Lưu bản nháp",
+              false
+            ],
+            [
+              "Lưu trữ nội dung",
+              false
+            ]
+          ]
+        }
+      ],
+      "status": "ACTUAL_NATURAL_LOADING_VISUALLY_CONFIRMED"
+    },
+    {
+      "id": "864:6713",
+      "frame": "Content Admin / Preview / Draft / Desktop 1440",
+      "source_crop": "864-3786-viewport-16-150-1440x1500.png",
+      "source_crop_sha256": "f237e02c7c1ee86b352e7857218e0d751fd3d585f474489c918727947c355b1f",
+      "source_geometry": [
+        1440,
+        1500
+      ],
+      "actual_sha256": "96c5a12e0768598f4484b3b366d38d4af6f9ca157d5c881207e931dd0967cb21",
+      "actual_file": "864-6713-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]/preview",
+      "note": "Actual private preview with product and category CTA",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "QA bước đo và chọn"
+        ],
+        [
+          "H3",
+          "Ghế băng Mộc"
+        ]
+      ],
+      "actual_width": 1440,
+      "scroll_width": 1440,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Quay lại bản nháp\nÝ tưởng/Bài viết\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nBài viết\n\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem c",
+      "text_end": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Quay lại bản nháp\nÝ tưởng/Bài viết\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nBài viết\n\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →"
+    },
+    {
+      "id": "864:6714",
+      "frame": "Content Admin / Preview / Draft / Mobile 390",
+      "source_crop": "864-3786-viewport-1600-150-390x1800.png",
+      "source_crop_sha256": "956fe07ede16f8f1643895bb142384f1d0c43a90e7cd952cd4168675173ecfd2",
+      "source_geometry": [
+        390,
+        1800
+      ],
+      "actual_sha256": "b36887526fce6d828fc458d198827fb4c1259f9b1b4156ee98cd74b35969953d",
+      "actual_file": "864-6714-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]/preview",
+      "note": "Actual private preview with product and category CTA",
+      "status": "ACTUAL_STATE_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "QA bước đo và chọn"
+        ],
+        [
+          "H3",
+          "Ghế băng Mộc"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Quay lại bản nháp\nÝ tưởng/Bài viết\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nBài viết\n\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem c",
+      "text_end": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Quay lại bản nháp\nÝ tưởng/Bài viết\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nBài viết\n\nQA R16 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →"
+    },
+    {
+      "id": "864:6715",
+      "frame": "Content Admin / Publish now / Ready / Desktop 720",
+      "source_crop": "864-3786-viewport-16-1850-720x600.png",
+      "source_crop_sha256": "b0c5bad03fbbc6fe2a4fe78295d9c4bce6b3cff46885d71c2a661832e4328561",
+      "source_geometry": [
+        720,
+        600
+      ],
+      "actual_sha256": "d09025bd941c017b140a6253f2268dc6ac3984046e01cdeb3c262fa1a08ead79",
+      "actual_file": "864-6715-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Readiness and actual inline confirmation scrolled into view; source component crop",
+      "scrollY": 2214,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nBản nháp\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp ",
+      "text_end": "Nội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung\n\nXuất bản bản đã lưu để khách hàng có thể xem?\n\nXác nhận Hủy"
+    },
+    {
+      "id": "864:6716",
+      "frame": "Content Admin / Schedule publish / Form / Desktop 720",
+      "source_crop": "864-3786-viewport-840-1850-720x700.png",
+      "source_crop_sha256": "b549ccaff92e65de253ff3c3838c0ba02b40a29c3441a0a541f5edeb8696a454",
+      "source_geometry": [
+        720,
+        700
+      ],
+      "actual_sha256": "7a936e1d9e182c03d93ddef56f8f2d1a0b90a6dd70d7917f9c2be0253c674a58",
+      "actual_file": "864-6716-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual future date/time and Asia/Bangkok visible; no schedule saved",
+      "scrollY": 2302,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nXuất bản ngay\nNgừng xuất bản\nLên lịch\n\nMúi giờ: Asia/Bangkok\n\nGiờ xuất bản\nGiờ gỡ\nLưu lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6717",
+      "frame": "Content Admin / Schedule unpublish / Form / Desktop 720",
+      "source_crop": "864-3786-viewport-16-2600-720x700.png",
+      "source_crop_sha256": "4e217ebe5e893933d5d6c9174cbbea5bd471a76f2bf187f1fdb5f55d832b9f2c",
+      "source_geometry": [
+        720,
+        700
+      ],
+      "actual_sha256": "8d69432a3ccf5e50812fa052a871cd5d80672a32e9ede03b72797ba022289fd8",
+      "actual_file": "864-6717-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual publish/unpublish form with future dates (no commit)",
+      "scrollY": 2302,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nXuất bản ngay\nNgừng xuất bản\nLên lịch\n\nMúi giờ: Asia/Bangkok\n\nGiờ xuất bản\nGiờ gỡ\nLưu lịch\nVị trí nổi bật\nLưu trữ nội dung"
+    },
+    {
+      "id": "864:6718",
+      "frame": "Content Admin / Scheduled / Publish pending / Desktop 720",
+      "source_crop": "864-3786-viewport-840-2600-720x650.png",
+      "source_crop_sha256": "1d677687cf772083eb3dd92342eba2fe17cccb8093e2502885b68f0a71d55b75",
+      "source_geometry": [
+        720,
+        650
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Schedule form and possible conflicting fields observed without committing schedule; pending/failure/cancel/conflict not verified."
+    },
+    {
+      "id": "864:6719",
+      "frame": "Content Admin / Scheduled action failure / Desktop 720",
+      "source_crop": "864-3786-viewport-16-3350-720x650.png",
+      "source_crop_sha256": "caa3cd8284868f1c19276c134922e5508716ffbe1c5598c84164857eb37743bf",
+      "source_geometry": [
+        720,
+        650
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Schedule form and possible conflicting fields observed without committing schedule; pending/failure/cancel/conflict not verified."
+    },
+    {
+      "id": "864:6720",
+      "frame": "Content Admin / Archive confirmation / Desktop 720",
+      "source_crop": "864-3786-viewport-840-3350-720x650.png",
+      "source_crop_sha256": "401e934b1854da79c67102909d2ec1e9d08acc4b035d7764efe12d0eb186030a",
+      "source_geometry": [
+        720,
+        650
+      ],
+      "actual_sha256": "a50fc28d71decacfcfdfae2c233585e9c6f13d7d56854f72a0eb33f774cda6d0",
+      "actual_file": "864-6720-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual draft landing archive confirmation, no production content",
+      "scrollY": 2219,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Editorial Landing"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung\n\nBản nháp\n\nQA R16 Editorial Landing\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPh",
+      "text_end": "ài nguyên ảnh\nMô tả thay thế\n3. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\n4. Nội dung liên quan\n↑↓Xóa\nNội dung liên quan\nChọn nội dung\nQA R16 Guide lựa chọn ghế\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung\n\nLưu trữ nội dung? Bản ghi được giữ lại và không còn hiển thị công khai.\n\nXác nhận Hủy"
+    },
+    {
+      "id": "864:6721",
+      "frame": "Content Admin / Unpublish now / Confirmation / Desktop 720",
+      "source_crop": "864-3786-viewport-16-4050-720x600.png",
+      "source_crop_sha256": "2c18e890c3a5504c5903dc646ee9c8c5e57455a81bb5feba260d71a9ba283175",
+      "source_geometry": [
+        720,
+        600
+      ],
+      "actual_sha256": "7314b90b900bc427b92d57496042166c59cbf3da9a130d3bfaa506c6fece59cd",
+      "actual_file": "864-6721-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual unpublish confirmation inline; synthetic local article only",
+      "scrollY": 2715,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA R16 Zinnia Article"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA R16 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh",
+      "text_end": "iB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nĐã xuất bản\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nXuất bản ngay\nNgừng xuất bản\nLên lịch\n\nMúi giờ: Asia/Bangkok\n\nGiờ xuất bản\nGiờ gỡ\nLưu lịch\nVị trí nổi bật\nLưu trữ nội dung\n\nNgừng hiển thị nội dung này trên website?\n\nXác nhận Hủy"
+    },
+    {
+      "id": "864:6722",
+      "frame": "Content Admin / Cancel schedule / Confirmation / Desktop 720",
+      "source_crop": "864-3786-viewport-840-4050-720x600.png",
+      "source_crop_sha256": "f324de1de85ae74c943a254ad14687a3120e779a2a2d09aa8fa42c93cce78d21",
+      "source_geometry": [
+        720,
+        600
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Schedule form and possible conflicting fields observed without committing schedule; pending/failure/cancel/conflict not verified."
+    },
+    {
+      "id": "882:8484",
+      "frame": "Content Admin / Publish failure / Desktop 720",
+      "source_crop": "864-3786-viewport-1568-2600-720x600.png",
+      "source_crop_sha256": "dbcb0f2862d2de26f0a226ff9879e783c2f8f68d499e3be7c23d309784a79263",
+      "source_geometry": [
+        720,
+        600
+      ],
+      "actual_sha256": "f3dd12e8931d8f7b621120526553dc04896d18b982c35bfc6551071abf6a2864",
+      "actual_file": "882-8484-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual local browser offline publish failure; draft preserved",
+      "scrollY": 0,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA Reload Retain"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 720,
+      "scroll_width": 720,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nFailed to fetch Tải lại\n\n← Kho nội dung\n\nBản nháp\n\nQA Reload Retain\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khá",
+      "text_end": "g\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\n1. Đoạn văn\n↑↓Xóa\nNội dung\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "882:8500",
+      "frame": "Content Admin / Publish failure / Mobile 390",
+      "source_crop": "864-3786-viewport-2360-2600-390x700.png",
+      "source_crop_sha256": "d3a98d12284a9b32c55b31d8ad81f3211e0ce73f278a3225cb9730108f267d4f",
+      "source_geometry": [
+        390,
+        700
+      ],
+      "actual_sha256": "6dae0073dc47aee80481fe2837a5228462118bac6a9cced3cc3478bdef6a9f38",
+      "actual_file": "882-8500-focus-live.png",
+      "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+      "note": "Actual local offline publish failure mobile",
+      "scrollY": 0,
+      "status": "ACTUAL_STATE_FOCUSED_CAPTURE",
+      "headings": [
+        [
+          "H1",
+          "QA Reload Retain"
+        ],
+        [
+          "H2",
+          "Bản nháp"
+        ],
+        [
+          "H3",
+          "Phòng và chủ đề"
+        ],
+        [
+          "H3",
+          "Khối nội dung"
+        ],
+        [
+          "H2",
+          "Xuất bản"
+        ]
+      ],
+      "actual_width": 390,
+      "scroll_width": 390,
+      "text_start": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nFailed to fetch Tải lại\n\n← Kho nội dung\n\nBản nháp\n\nQA Reload Retain\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khá",
+      "text_end": "g\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\n1. Đoạn văn\n↑↓Xóa\nNội dung\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "882:8542",
+      "frame": "Content Admin / Publish loading / Desktop 720",
+      "source_crop": "864-3786-viewport-1568-4050-720x550.png",
+      "source_crop_sha256": "a55ab721ea847290c1b509f72c603358a300afde2b1a6e5f84f37d176684c918",
+      "source_geometry": [
+        720,
+        550
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Natural click transition to published captured desktop but not explicit loading state; no artificial delay."
+    },
+    {
+      "id": "882:8555",
+      "frame": "Content Admin / Publish loading / Mobile 390",
+      "source_crop": "864-3786-viewport-2360-4050-390x600.png",
+      "source_crop_sha256": "721481c0a346a1e48b9447add1522f381e4c7fd51b1938abd7cad2541af021ab",
+      "source_geometry": [
+        390,
+        600
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Natural click transition to published captured desktop but not explicit loading state; no artificial delay."
+    },
+    {
+      "id": "882:8568",
+      "frame": "Content Admin / Schedule conflict / Invalid action order / Desktop 720",
+      "source_crop": "864-3786-viewport-16-4750-720x700.png",
+      "source_crop_sha256": "46a1bb86a73242164fc2a559930f3af60bbe595862c8f8595b1865f23d21871c",
+      "source_geometry": [
+        720,
+        700
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Schedule form and possible conflicting fields observed without committing schedule; pending/failure/cancel/conflict not verified."
+    },
+    {
+      "id": "882:8589",
+      "frame": "Content Admin / Schedule conflict / Invalid action order / Mobile 390",
+      "source_crop": "864-3786-viewport-840-4750-390x760.png",
+      "source_crop_sha256": "62783daa95cb3734e11ac2227bef57397662fe16140b31ed99e2b472d47292e6",
+      "source_geometry": [
+        390,
+        760
+      ],
+      "status": "UNVERIFIED_STATE",
+      "note": "Schedule form and possible conflicting fields observed without committing schedule; pending/failure/cancel/conflict not verified."
+    }
+  ],
+  "supplemental_observations": [
+    {
+      "id": "guide-origin-link",
+      "status": "OBSERVED",
+      "observed": {
+        "href": "#/business",
+        "title": "QA R16 Guide lựa chọn ghế",
+        "url": "http://127.0.0.1:5251/#/content/qa-r16-guide",
+        "body": "Đến nội dung chính\nGRIP\nÝ tưởng/Cẩm nang\n\nCẩm nang\n\nQA R16 Guide lựa chọn ghế\n\nBa bước thử nghiệm lựa chọn ghế\n\nKhông gian nhỏ\nPhòng bếp\n\nBước 1: Đo không gian\n\nNhận tư vấn giải pháp QA →\nBước 2: Chọn kiểu phù hợp\n\nBước 3: Kiểm tra cách dùng\n\nKhám phá ghế băng →"
+      }
+    },
+    {
+      "id": "guide-origin-route",
+      "status": "OBSERVED",
+      "observed": {
+        "url": "http://127.0.0.1:5251/#/business",
+        "body": "Đến nội dung chính\nGRIP\nĐăng nhập\nEmail\nMật khẩu\nHiện\nĐăng nhập",
+        "controls": [
+          [
+            "A",
+            "",
+            null,
+            "Đến nội dung chính",
+            null,
+            "#grip-main",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "GRIP",
+            "GRIP, trang chủ",
+            "#/catalog",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "",
+            "Tìm kiếm",
+            "#/search",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "",
+            "Giỏ hàng",
+            "#/cart",
+            null
+          ],
+          [
+            "BUTTON",
+            "button",
+            null,
+            "",
+            "Mở menu",
+            null,
+            false
+          ],
+          [
+            "INPUT",
+            "email",
+            "Email",
+            "",
+            null,
+            null,
+            false
+          ],
+          [
+            "INPUT",
+            "password",
+            "Mật khẩu",
+            "",
+            null,
+            null,
+            false
+          ],
+          [
+            "BUTTON",
+            "button",
+            null,
+            "Hiện",
+            "Hiện mật khẩu",
+            null,
+            false
+          ],
+          [
+            "BUTTON",
+            "submit",
+            null,
+            "Đăng nhập",
+            null,
+            null,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "landing-private-preview",
+      "status": "OBSERVED",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Quay lại bản nháp\nÝ tưởng/Bộ chủ đề\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nBộ chủ đề\n\nQA R16 Editorial Landing\n\nTuyển chọn nội dung thử nghiệm QA\n\nPhòng bếp\n\nQA câu chuyện mở đầu\n\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\n\nĐọc tiếp\n\nQA R16 Zinnia Article →\nKhám phá ghế băng →",
+        "geom": {
+          "width": 390,
+          "scroll": 390,
+          "headings": [
+            [
+              "H1",
+              "QA R16 Editorial Landing"
+            ],
+            [
+              "H3",
+              "Ghế băng Noma"
+            ]
+          ],
+          "img": [
+            [
+              "QA ảnh minh họa landing",
+              318,
+              254,
+              true
+            ],
+            [
+              "Ghế băng Noma",
+              318,
+              158,
+              true
+            ]
+          ],
+          "detail": []
+        },
+        "links": [
+          [
+            "A",
+            "",
+            null,
+            "Đến nội dung chính",
+            null,
+            "#grip-main",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "GRIP",
+            "GRIP, quản trị sản phẩm",
+            "#/admin/products",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "Sản phẩm",
+            null,
+            "#/admin/products",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "Khuyến mãi",
+            null,
+            "#/admin/promotions",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "Business Solutions",
+            null,
+            "#/admin/business",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "← Quay lại bản nháp",
+            null,
+            "#/admin/content/[synthetic-id]",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "Ý tưởng",
+            null,
+            "#/content",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "Phòng bếp",
+            null,
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "",
+            "Xem Ghế băng Noma",
+            "#/products/noma",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "Ghế băng Noma",
+            null,
+            "#/products/noma",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "Xem chi tiết",
+            null,
+            "#/products/noma",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "QA R16 Zinnia Article →",
+            null,
+            "#/content/qa-r16-zinnia",
+            null
+          ],
+          [
+            "A",
+            "",
+            null,
+            "Khám phá ghế băng →",
+            null,
+            "#/catalog?category=bench",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "id": "schedule-conflict-before-submit",
+      "status": "OBSERVED",
+      "observed": {
+        "body": "\n\nMúi giờ: Asia/Bangkok\n\nGiờ xuất bản\nGiờ gỡ\nLưu lịch\nVị trí nổi bật\nLưu trữ nội dung",
+        "save_disabled": false,
+        "note": "No schedule mutation; conflict validation may be server-side"
+      }
+    },
+    {
+      "id": "unpublished-guest",
+      "status": "OBSERVED",
+      "observed": {
+        "url": "http://127.0.0.1:5251/#/content/qa-r16-zinnia",
+        "text": "Đến nội dung chính\nGRIP\nNội dung không khả dụng\nTrở lại Ý tưởng"
+      }
+    },
+    {
+      "id": "archived-guest",
+      "status": "OBSERVED",
+      "observed": {
+        "url": "http://127.0.0.1:5251/#/content/qa-r16-landing",
+        "text": "Đến nội dung chính\nGRIP\nNội dung không khả dụng\nTrở lại Ý tưởng"
+      }
+    },
+    {
+      "id": "draft-save-recovery",
+      "status": "OBSERVED",
+      "observed": {
+        "url": "http://127.0.0.1:5251/#/admin/content/[synthetic-id]",
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nBản nháp\n\nQA Offline Draft\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\n1. Đoạn văn\n↑↓Xóa\nNội dung\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung",
+        "title": "QA Offline Draft",
+        "paragraph": "QA draft save network test"
+      }
+    },
+    {
+      "id": "draft-save-reload-data-retention",
+      "status": "OBSERVED",
+      "observed": {
+        "before": {
+          "title": "QA Reload Retain",
+          "paragraph": "QA unsaved paragraph",
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nFailed to fetch Tải lại\n\n← Kho nội dung\n\nNỘI DUNG MỚI\n\nTạo nội dung\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc "
+        },
+        "after": {
+          "url": "http://127.0.0.1:5251/#/admin/content/new",
+          "title": "QA Reload Retain",
+          "paragraph": "QA unsaved paragraph",
+          "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nNỘI DUNG MỚI\n\nTạo nội dung\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng kh"
+        }
+      }
+    },
+    {
+      "id": "draft-save-natural-loading-desktop",
+      "status": "OBSERVED",
+      "observed": {
+        "image": "882-8516-natural-live.png",
+        "sha256": "96139222b6b6250730c1138f01461b513995fe3f2811c032a21f199708632b08",
+        "events": [
+          {
+            "t": 444445.7999999998,
+            "a": [
+              [
+                "Đang lưu…",
+                true
+              ]
+            ]
+          },
+          {
+            "t": 444509.5999999996,
+            "a": [
+              [
+                "Đã lưu bản nháp.",
+                null
+              ],
+              [
+                "Lưu bản nháp",
+                false
+              ]
+            ]
+          },
+          {
+            "t": 444515.5999999996,
+            "a": [
+              [
+                "Đã lưu bản nháp.",
+                null
+              ],
+              [
+                "Lưu bản nháp",
+                false
+              ],
+              [
+                "Lưu trữ nội dung",
+                false
+              ]
+            ]
+          }
+        ],
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nBản nháp\n\nQA Reload Retain\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n",
+        "note": "Screenshot actual natural window, no delay; visually verify before claiming loading"
+      }
+    },
+    {
+      "id": "draft-save-natural-loading-mobile",
+      "status": "OBSERVED",
+      "observed": {
+        "image": "882-8529-natural-live.png",
+        "sha256": "829f06d0119aeb10fcb72719e933791edb906996bd0f038d7faf9fa55f7372d9",
+        "events": [
+          {
+            "t": 456993.4000000004,
+            "a": [
+              [
+                "Đang lưu…",
+                true
+              ],
+              [
+                "Có thay đổi chưa lưu. Lưu bản nháp trước khi thực hiện thao tác xuất bản.",
+                null
+              ],
+              [
+                "Lưu trữ nội dung",
+                false
+              ]
+            ]
+          },
+          {
+            "t": 457011.7999999998,
+            "a": [
+              [
+                "Đang lưu…",
+                true
+              ],
+              [
+                "Lưu trữ nội dung",
+                false
+              ]
+            ]
+          },
+          {
+            "t": 457073.5999999996,
+            "a": [
+              [
+                "Đã lưu bản nháp.",
+                null
+              ],
+              [
+                "Lưu bản nháp",
+                false
+              ],
+              [
+                "Lưu trữ nội dung",
+                false
+              ]
+            ]
+          }
+        ],
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nBản nháp\n\nQA Reload Retain\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n",
+        "note": "Natural screenshot verify visually"
+      }
+    },
+    {
+      "id": "publish-failure-retains-draft",
+      "status": "OBSERVED",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nBản nháp\n\nQA Reload Retain\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\n1. Đoạn văn\n↑↓Xóa\nNội dung\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung",
+        "title": "QA Reload Retain"
+      }
+    },
+    {
+      "id": "publish-natural-loading-desktop",
+      "status": "OBSERVED",
+      "observed": {
+        "image": "882-8542-natural-live.png",
+        "sha256": "6675b75ee98b0f5cee16879ebfa4c5a794743250c107f5002bc4adac352d22b4",
+        "events": [
+          {
+            "t": 528510.9000000004,
+            "a": [
+              [
+                "Xuất bản ngay",
+                false
+              ]
+            ]
+          },
+          {
+            "t": 528533.5,
+            "a": [
+              [
+                "Xuất bản ngay",
+                false
+              ],
+              [
+                "Ngừng xuất bản",
+                false
+              ]
+            ]
+          },
+          {
+            "t": 528584.9000000004,
+            "a": [
+              [
+                "Đã cập nhật trạng thái xuất bản.",
+                null
+              ],
+              [
+                "Xuất bản ngay",
+                false
+              ],
+              [
+                "Ngừng xuất bản",
+                false
+              ]
+            ]
+          }
+        ],
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã cập nhật trạng thái xuất bản.\n\n← Kho nội dung\n\nĐã xuất bản\n\nQA Reload Retain\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nộ"
+      }
+    }
+  ]
+}
