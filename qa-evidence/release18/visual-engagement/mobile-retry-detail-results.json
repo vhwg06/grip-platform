@@ -1,0 +1,63 @@
+[
+  {
+    "source_id": "1015-11294",
+    "stage": "failure",
+    "width": 390,
+    "actual_dim": [
+      342,
+      180
+    ],
+    "native_dim": [
+      342,
+      180
+    ],
+    "box": {
+      "x": 40,
+      "y": 586,
+      "width": 342,
+      "height": 180
+    },
+    "actual_hash": "4fd3a3e91e1aa7c2761ea95981f204f84049c8004185ca9f717a338089903bd5",
+    "pixel_metric": {
+      "mean_absolute_rgb": 16.24,
+      "exact_rgb_pixels": 5.159
+    },
+    "panel_text": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+    "role": "dialog",
+    "aria_label": "Chưa thể lưu sản phẩm",
+    "active": {
+      "tag": "DIV",
+      "text": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+      "aria": "Chưa thể lưu sản phẩm"
+    }
+  },
+  {
+    "kind": "mobile-listing-offline-retry-full-detail",
+    "status": "PASS",
+    "before": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ],
+    "after_failure": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ],
+    "after_retry": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn",
+      "Ghế băng Noma",
+      "Ghế băng cho không gian sống.",
+      "2 lựa chọn"
+    ],
+    "feedback": [
+      "Lưu sản phẩm",
+      "Đã lưu",
+      "Đã lưu lựa chọn.",
+      "Lưu sản phẩm"
+    ],
+    "failure": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm."
+  }
+]
