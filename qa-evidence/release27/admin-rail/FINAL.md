@@ -1,0 +1,16 @@
+# R27 independent Catalog Admin Quick information / Data scope rail
+
+Exact frozen current candidate `a20557c7528235cfeb5a12195043c274e2069928`. Actual ordinary staff UI/API against isolated disposable synthetic Drafts; no source/developer tests/DB/Redis/launcher internals, publication, production, real transactions or outbound. No source transfer. **All requested scoped functional assertions PASS; no new confirmed product defect.**
+
+| Scope | Actual expected/observed |
+|---|---|
+| empty saved Draft | 0 variants / 0 groups / 0 gallery / 0 distinct selling packs, no default, actual desktop |
+| loaded saved Draft | 4 stored variants (3 active + 1 inactive), 2 actual grouped dimensions, 3 distinct gallery records, 1 effective Pack. 4/2/3/1 exact rail values with real saved API readback, not 3 active-only |
+| distinct Pack on inactive variant only | actual normal select inactive Than · 2 chỗ, bulk action `Gán quy cách bán`, select active synthetic Pack6, `Áp dụng cho 1 phiên bản`. Fresh API returns inactive Pack6 and all three active still Pack4. Both 1440 and390 actual rail changes only distinct Pack count **4/2/3/2**, common fixed Pack4 remains. Draft guest404, no mutation outside own synthetic fixture |
+| Data scopes | Actual saved shared 200mm width and Pack4; 2 grouped labels; per-variant Giá · SKU · Quy cách bán · Ảnh; no stock/promotion data, explicit exclusions. Exact saved separately assigned technical definition shown by rail; previously no definitions truthfully displayed |
+| disclosure | 1440 actual open right rail; 390 initial closed named native detail, focus then Enter opens, retains focus; Space closes, retains focus. Correct complete stored values while open. 390/1440 docWidth equals viewport |
+| ordinary preview | 390/1440 actual default Sage / 3 chỗ, saved price130k, correct SKU and Pack4, 8/8 readiness. Staff default unchanged after preview, still Draft, guest Catalog detail404. No publication |
+
+Structural comparison only: 743:1257 desktop 1440×2240 and 744:1386 mobile390×2260 source derived corroborated composite crops, not direct original (same prior identified map). Desktop source shows quick-info counts 4/2/3/1, separate common/per-variant/operational exclusion semantic sections. Current actual restores them from saved data; mobile source crop does not explicitly show rail, current optional native disclosure accessible; different fixture content/readiness/editor expansion and vertical dimensions, no exact pixel/photo or full 517-frame claim. Example desktop actual rail left1051.48/width327.52 vs derivative source card left~1040/width352; actual populated heading is y643 vs derived source y783. Additional layout difference acknowledged, not functional defect. This scoped acceptance does not assert full Catalog parity.
+
+Prior test harness selector corrections: variant rows are actual accessible named article controls, not role=row; direct row Edit is price/stock/active/default, not Pack. Actual ordinary bulk select is supported and was used; no hidden route or bypass. Final distinct inactive Pack proved with real saved readback at both widths. No originals, private IDs, raw payloads or credentials archived.
