@@ -1,0 +1,1286 @@
+[
+  {
+    "id": "838:1454",
+    "frame": "My Orders / Projection / Desktop 1440",
+    "native": [
+      1440,
+      900
+    ],
+    "source_git_blob": "fb7940fe66381c9cf8b69e39a5cede39761d6aba",
+    "source_sha256": "109ee34aad863f3d378674b7584f2081e9f0014040bd0db9616dbfd9b9f23588",
+    "actual": {
+      "id": "838:1454",
+      "state": "actual empty own order projection; no placed order",
+      "route": "/orders",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 900
+      },
+      "screenshot_sha256": "b764c2bf46c18ffd99fafee78990e3a567f2f23f37f309863ffa83498fc6e4d7",
+      "full_sha256": "b764c2bf46c18ffd99fafee78990e3a567f2f23f37f309863ffa83498fc6e4d7"
+    },
+    "verdict": "PARTIAL_FIXTURE: actual empty, original populated"
+  },
+  {
+    "id": "840:2210",
+    "frame": "My Orders / Projection / Mobile 390",
+    "native": [
+      390,
+      900
+    ],
+    "source_git_blob": "07b5b8e00436c65c113f474ffdedeef0168c0fec",
+    "source_sha256": "d68a8b00ae9e90efd3c165fe2171c5e7c0a7319c6b5089f4ae8d58f89813e0a7",
+    "actual": {
+      "id": "840:2210",
+      "state": "actual empty own order projection; no placed order",
+      "route": "/orders",
+      "viewport": [
+        390,
+        900
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 900,
+        "scrollWidth": 390,
+        "scrollHeight": 900
+      },
+      "screenshot_sha256": "59c011c491ae8de6e10ab9fb79af89f3587c4bd86469e81ae1546661e4e4a289",
+      "full_sha256": "59c011c491ae8de6e10ab9fb79af89f3587c4bd86469e81ae1546661e4e4a289"
+    },
+    "verdict": "PARTIAL_FIXTURE: actual empty, original populated"
+  },
+  {
+    "id": "1079:20978",
+    "frame": "Business Membership / Multiple businesses / Context chooser / Desktop 720",
+    "native": [
+      720,
+      620
+    ],
+    "source_git_blob": "9bcd8d9c5ea93145e4280e7d704d45f17cf7f0df",
+    "source_sha256": "7f2c6a4cc252e96efe4fd77d68174907b2d3dca3fc7bbb49f6cadeb24232d1f6",
+    "actual": {
+      "id": "1079:20978",
+      "state": "actual fixture owner two businesses context chooser",
+      "route": "/account/membership",
+      "viewport": [
+        720,
+        620
+      ],
+      "sizes": {
+        "width": 720,
+        "height": 620,
+        "scrollWidth": 720,
+        "scrollHeight": 624
+      },
+      "screenshot_sha256": "a68667799780e601402e603e2290a6656cfa8fa3cd9f6d82fa80d2c1aa16c44c",
+      "full_sha256": "cb774030d0d443b252c62e2ca77aa34eec808d0ecccd1bd07424d99be3b53bfb"
+    },
+    "verdict": "IMPROVED: correct role/selected/Continue, native height slight difference, inactive fixture absent"
+  },
+  {
+    "id": "1109:1004",
+    "frame": "Business Membership / Multiple businesses / Context chooser / Mobile 390",
+    "native": [
+      390,
+      560
+    ],
+    "source_git_blob": "012619aabc9868405ba47bd1eeb7c2d86c255f90",
+    "source_sha256": "67c0f84db4285ef5782a7265d345b0c0a3bfc8a270681b3afb12b08626ed9219",
+    "actual": {
+      "id": "1109:1004",
+      "state": "actual fixture owner two businesses context chooser",
+      "route": "/account/membership",
+      "viewport": [
+        390,
+        560
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 560,
+        "scrollWidth": 390,
+        "scrollHeight": 624
+      },
+      "screenshot_sha256": "f6868cd587c8cad08c7bcaad2b6db4de4edf2b2c4357b37947938c29969e7de3",
+      "full_sha256": "64f270172304df42ab614da70b417abcf3d72e6a7445a5f80219903bc975a9d9"
+    },
+    "verdict": "IMPROVED: correct role/selected/Continue, native height slight difference, inactive fixture absent"
+  },
+  {
+    "id": "838:1442",
+    "frame": "Sign in / Default / Desktop 1440",
+    "native": [
+      1440,
+      760
+    ],
+    "source_git_blob": "3afe4e68e09013ced05a69a66a8fa712031429a1",
+    "source_sha256": "a65bca1a879ef417259921bfda23cd88af2f5cb153619e26cf85b71f8c73a33b",
+    "actual": {
+      "id": "838:1442",
+      "state": "normal sign-in",
+      "route": "/account",
+      "viewport": [
+        1440,
+        760
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 760,
+        "scrollWidth": 1440,
+        "scrollHeight": 760
+      },
+      "screenshot_sha256": "6bc1efac7f8baccceac1314dafebdf0ee7395cbb3fb2d7363e9046151a1730c9",
+      "full_sha256": "6bc1efac7f8baccceac1314dafebdf0ee7395cbb3fb2d7363e9046151a1730c9"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1100:4",
+    "frame": "Business Solutions / Request list / Default / Desktop 1440",
+    "native": [
+      1440,
+      1160
+    ],
+    "source_git_blob": "6dc4b21f8c1a276c3662b17ab22fbe84fe4ca15b",
+    "source_sha256": "b9bcf652b05a0593362888017f84455409e682f8e34286a0e872bca3113072e7",
+    "actual": {
+      "id": "1100:4",
+      "state": "actual request list one active fixture",
+      "route": "/business",
+      "viewport": [
+        1440,
+        1160
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1160,
+        "scrollWidth": 1440,
+        "scrollHeight": 1160
+      },
+      "screenshot_sha256": "8157fdce607170b1fdf5aa759e525e97a299ce04b24bad06e13eff8fee8f0bbc",
+      "full_sha256": "8157fdce607170b1fdf5aa759e525e97a299ce04b24bad06e13eff8fee8f0bbc"
+    },
+    "verdict": "PARTIAL_FIXTURE: current pre-issued simple row vs original populated quote list"
+  },
+  {
+    "id": "1100:5",
+    "frame": "Business Solutions / Request list / Default / Mobile 390",
+    "native": [
+      390,
+      1180
+    ],
+    "source_git_blob": "14b265df2497f1decdc4c86459e3118dac2d0b80",
+    "source_sha256": "e25ba9ecf2dcbea7c87cf17653b35a4c525d77e0addf9bbd8df9acefca0b9dd9",
+    "actual": {
+      "id": "1100:5",
+      "state": "actual request list one active fixture",
+      "route": "/business",
+      "viewport": [
+        390,
+        1180
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1180,
+        "scrollWidth": 390,
+        "scrollHeight": 1180
+      },
+      "screenshot_sha256": "2a9c7a5605d3b4a3ff2d9aabd99f85abd67927d70a161e764576a7d9dddc61cd",
+      "full_sha256": "2a9c7a5605d3b4a3ff2d9aabd99f85abd67927d70a161e764576a7d9dddc61cd"
+    },
+    "verdict": "PARTIAL_FIXTURE: current pre-issued simple row vs original populated quote list"
+  },
+  {
+    "id": "1100:6",
+    "frame": "Business Solutions / Request detail / Active / Desktop 1440",
+    "native": [
+      1440,
+      1260
+    ],
+    "source_git_blob": "9cd1da6cbc969c109f93d182f5d8b33696e99f94",
+    "source_sha256": "ee016b82d04aead9ed40dfe1e933ecf7a18e9cc99498e184c46cec2c2743e434",
+    "actual": {
+      "id": "1100:6",
+      "state": "actual active issued quotation request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        1440,
+        1260
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1260,
+        "scrollWidth": 1440,
+        "scrollHeight": 1260
+      },
+      "screenshot_sha256": "e9f2a68a52bdf6e79f46c348e1ead3e9ba07153bd0edfbb1568221015035f96a",
+      "full_sha256": "e9f2a68a52bdf6e79f46c348e1ead3e9ba07153bd0edfbb1568221015035f96a"
+    },
+    "verdict": "IMPROVED: unique timeline/current marker, compact revision feedback, old quote history available, fixture/extra content and policy-qualified decline differences"
+  },
+  {
+    "id": "1100:7",
+    "frame": "Business Solutions / Request detail / Active / Mobile 390",
+    "native": [
+      390,
+      1560
+    ],
+    "source_git_blob": "54fc802d9f49c0b1e7a42b46767c5eff9f498208",
+    "source_sha256": "ee2894b33709fa037b681b69374b40256c21f9e9ad1ae0b91b47bee495254b98",
+    "actual": {
+      "id": "1100:7",
+      "state": "actual active issued quotation request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        390,
+        1560
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1560,
+        "scrollWidth": 390,
+        "scrollHeight": 1560
+      },
+      "screenshot_sha256": "fca22aacffd17d8bdbf93489906899781ce54f8e3ce09c61a5647a47b70564e6",
+      "full_sha256": "fca22aacffd17d8bdbf93489906899781ce54f8e3ce09c61a5647a47b70564e6"
+    },
+    "verdict": "IMPROVED: unique timeline/current marker, compact revision feedback, old quote history available, fixture/extra content and policy-qualified decline differences"
+  },
+  {
+    "id": "1101:192",
+    "frame": "Business Solutions / Request entry / Product context / Desktop 1440",
+    "native": [
+      1440,
+      840
+    ],
+    "source_git_blob": "41681c78909252f62368e0e7c224d9d5a9741ef8",
+    "source_sha256": "aaae83f93884eef19b9694b5a3457b01633a750137958a4270e86286bc9ed59f",
+    "actual": {
+      "id": "1101:192",
+      "state": "actual Mộc Dark qty2 producer guest login return",
+      "route": "/business/new?type=order&source=product&product=moc&variant=dark&qty=2&slug=moc",
+      "viewport": [
+        1440,
+        840
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 840,
+        "scrollWidth": 1440,
+        "scrollHeight": 1034
+      },
+      "screenshot_sha256": "bfd08f7734f61be47423eec381d0dcf3bd82086ca2b25543897a3833733fbf84",
+      "full_sha256": "98d76335adc8ab1e34c203602d94337132e530d1e3623eb97122fcfeab7815e8"
+    },
+    "verdict": "FUNCTIONAL_CONTEXT_PASS / VISUAL_PRESTART_MISMATCH: eligible real PDP producer includes type=order, return exact variant/qty/source/back; full intake skips dedicated original source prestart"
+  },
+  {
+    "id": "1101:193",
+    "frame": "Business Solutions / Request entry / Product context / Mobile 390",
+    "native": [
+      390,
+      900
+    ],
+    "source_git_blob": "726d4558a519aef78408fe49db5f8faaa95bd6af",
+    "source_sha256": "98e633f20ff1f449fe1e99047b14391e7bde2f66eb17a39d4adebabb7d1f830b",
+    "actual": {
+      "id": "1101:193",
+      "state": "actual Mộc Dark qty2 producer guest login return",
+      "route": "/business/new?type=order&source=product&product=moc&variant=dark&qty=2&slug=moc",
+      "viewport": [
+        390,
+        900
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 900,
+        "scrollWidth": 390,
+        "scrollHeight": 1454
+      },
+      "screenshot_sha256": "ce1dfde73255588291e0f53faf42e7b10446bd3d063dd6c1ca355df7380d3122",
+      "full_sha256": "6bb37fdb9020dcb2688c6cbaaa9936e2f490304f2d9bd391c6032307cdadae79"
+    },
+    "verdict": "FUNCTIONAL_CONTEXT_PASS / VISUAL_PRESTART_MISMATCH: eligible real PDP producer includes type=order, return exact variant/qty/source/back; full intake skips dedicated original source prestart"
+  },
+  {
+    "id": "1101:194",
+    "frame": "Business Solutions / Request entry / Guide context / Desktop 1440",
+    "native": [
+      1440,
+      840
+    ],
+    "source_git_blob": "2b9df30410dd360aed39b49f484e28171992f9f5",
+    "source_sha256": "311dd94bf5877215cb52f29e2923b417d5c271352dbbd8c75e4a024614341b12",
+    "actual": {
+      "id": "1101:194",
+      "state": "actual guide source, guest contextual auth return",
+      "route": "/business/new?source=guide&slug=qa-r18-local-guide",
+      "viewport": [
+        1440,
+        840
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 840,
+        "scrollWidth": 1440,
+        "scrollHeight": 840
+      },
+      "screenshot_sha256": "632d8f47a9d31c8b383c42e38d6086721b5f9fbb4f0da604726790401208b9a7",
+      "full_sha256": "632d8f47a9d31c8b383c42e38d6086721b5f9fbb4f0da604726790401208b9a7"
+    },
+    "verdict": "FUNCTIONAL_CONTEXT_AND_PRESTART_PASS / VISUAL_IMPROVED: actual persisted guide source after auth, dedicated start + back, native fits, actual fixture/header differs"
+  },
+  {
+    "id": "1101:195",
+    "frame": "Business Solutions / Request entry / Guide context / Mobile 390",
+    "native": [
+      390,
+      900
+    ],
+    "source_git_blob": "fc92896bb15ed1a8bbe9af1d26cf3f36232eb6b7",
+    "source_sha256": "e5bc377df797c8acf4bd5277c9c4c0fc82341b3e2ed92bf2589240c31c58c3b3",
+    "actual": {
+      "id": "1101:195",
+      "state": "actual guide source, guest contextual auth return",
+      "route": "/business/new?source=guide&slug=qa-r18-local-guide",
+      "viewport": [
+        390,
+        900
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 900,
+        "scrollWidth": 390,
+        "scrollHeight": 900
+      },
+      "screenshot_sha256": "c36136992f9bae8744202234208cebc091caa01c2551faf5b8a210b2a7ec324d",
+      "full_sha256": "c36136992f9bae8744202234208cebc091caa01c2551faf5b8a210b2a7ec324d"
+    },
+    "verdict": "FUNCTIONAL_CONTEXT_AND_PRESTART_PASS / VISUAL_IMPROVED: actual persisted guide source after auth, dedicated start + back, native fits, actual fixture/header differs"
+  },
+  {
+    "id": "1105:423",
+    "frame": "Business Solutions / Request intake / Default / Desktop 1440",
+    "native": [
+      1440,
+      980
+    ],
+    "source_git_blob": "48a92208f3698006ca77e1879a9f6b6f11fe7b5b",
+    "source_sha256": "af9a04f74a2d70741e4caafb049c9ea6fe86d8c3ea7d35efae365ee8143f8233",
+    "actual": {
+      "id": "1105:423",
+      "state": "default request intake chooser",
+      "route": "/business/new",
+      "viewport": [
+        1440,
+        980
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 980,
+        "scrollWidth": 1440,
+        "scrollHeight": 980
+      },
+      "screenshot_sha256": "03108e480719327322e33a2ed37efa296136d0dea38c982b02043fe9f548bd70",
+      "full_sha256": "03108e480719327322e33a2ed37efa296136d0dea38c982b02043fe9f548bd70"
+    },
+    "verdict": "IMPROVED: compact warm source/intake cards, mobile native form fits; necessary fields/selector differ"
+  },
+  {
+    "id": "1105:431",
+    "frame": "Business Solutions / Request intake / Default / Mobile 390",
+    "native": [
+      390,
+      1120
+    ],
+    "source_git_blob": "252c34676b264c6162f3bd04f24c1e25c0a09b68",
+    "source_sha256": "3b2df4a018b4d35e4cd2e69cea1bc66df56a9db47affe997a537d719bb85aee0",
+    "actual": {
+      "id": "1105:431",
+      "state": "default request intake chooser",
+      "route": "/business/new",
+      "viewport": [
+        390,
+        1120
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1120,
+        "scrollWidth": 390,
+        "scrollHeight": 1177
+      },
+      "screenshot_sha256": "9a146222c5df7a6a6fb09fb7f5eca15659d3f779d526d7302cf1b28f54a10c39",
+      "full_sha256": "7af7dfd4cfccc8c1d5bdca00713c3b0ab128fb61b63f22ae4c89d9333eb46e36"
+    },
+    "verdict": "IMPROVED: compact warm source/intake cards, mobile native form fits; necessary fields/selector differ"
+  },
+  {
+    "id": "1105:475",
+    "frame": "Business Solutions / Request intake / PlanningHelp / Desktop 1440",
+    "native": [
+      1440,
+      1080
+    ],
+    "source_git_blob": "741df35aa19618cebf1cc1e6e4cd8165739c97b6",
+    "source_sha256": "782571151accfa7033a631ddd0ae0a580f44336cc719644ba65cb8e116fc1c24",
+    "actual": {
+      "id": "1105:475",
+      "state": "planning request form two-business context",
+      "route": "/business/new?type=planning",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1080,
+        "scrollWidth": 1440,
+        "scrollHeight": 1135
+      },
+      "screenshot_sha256": "d7115aa41e6cfd3a89ab46e5755be4cf057c90a857779cb305b213781f5d05ab",
+      "full_sha256": "4936ad558b441012c8b573666cff2bf0300f7512e7ca851d7ee9b7499fd72b2e"
+    },
+    "verdict": "IMPROVED: compact warm source/intake cards, mobile native form fits; necessary fields/selector differ"
+  },
+  {
+    "id": "1105:510",
+    "frame": "Business Solutions / Request intake / PlanningHelp / Mobile 390",
+    "native": [
+      390,
+      1300
+    ],
+    "source_git_blob": "a5b2551eb33a4d96d0bd9e7cf06c5bb417cfdb35",
+    "source_sha256": "ef368996e17c2988dc7b7e4a355d4cebc93e5aa43b83daa92c9287b332488d67",
+    "actual": {
+      "id": "1105:510",
+      "state": "planning request form two-business context",
+      "route": "/business/new?type=planning",
+      "viewport": [
+        390,
+        1300
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1300,
+        "scrollWidth": 390,
+        "scrollHeight": 1300
+      },
+      "screenshot_sha256": "4922d55fa2e1870b1e2400db26562b81ecf92fbad090fc5019774bef4217c604",
+      "full_sha256": "4922d55fa2e1870b1e2400db26562b81ecf92fbad090fc5019774bef4217c604"
+    },
+    "verdict": "IMPROVED: compact warm source/intake cards, mobile native form fits; necessary fields/selector differ"
+  },
+  {
+    "id": "1105:542",
+    "frame": "Business Solutions / Request intake / OrderAssistance / Desktop 1440",
+    "native": [
+      1440,
+      1080
+    ],
+    "source_git_blob": "b6784e44e96b952e187e0ec3828bfd0e8eceb2b4",
+    "source_sha256": "0db5b61b892ea8614bc246c85bc753a51ca24c6e648f79881cfaf9a8d0f156b4",
+    "actual": {
+      "id": "1105:542",
+      "state": "order assistance request form two-business context",
+      "route": "/business/new?type=order",
+      "viewport": [
+        1440,
+        1080
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1080,
+        "scrollWidth": 1440,
+        "scrollHeight": 1135
+      },
+      "screenshot_sha256": "ed90d078581a9712e7cd7f19679f0e79a31e13a4afede7b40cadf628fdc0af11",
+      "full_sha256": "af060bf36e122cbe6fcdab4c255fc3173dbee18bc13066a9e09a8f0bf1499322"
+    },
+    "verdict": "IMPROVED: compact warm source/intake cards, mobile native form fits; necessary fields/selector differ"
+  },
+  {
+    "id": "1105:577",
+    "frame": "Business Solutions / Request intake / OrderAssistance / Mobile 390",
+    "native": [
+      390,
+      1300
+    ],
+    "source_git_blob": "f8163237a9fb234b85d08cf28a3053b3b043add1",
+    "source_sha256": "8b7a34d9be1417fbcf534c507752e546c8a20dcee99512a5edc76177674a2ba0",
+    "actual": {
+      "id": "1105:577",
+      "state": "order assistance request form two-business context",
+      "route": "/business/new?type=order",
+      "viewport": [
+        390,
+        1300
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1300,
+        "scrollWidth": 390,
+        "scrollHeight": 1300
+      },
+      "screenshot_sha256": "40bb94761de2222d2d98290bbeb8aad3da3c1ad359fb9463d81bd157287649c1",
+      "full_sha256": "40bb94761de2222d2d98290bbeb8aad3da3c1ad359fb9463d81bd157287649c1"
+    },
+    "verdict": "IMPROVED: compact warm source/intake cards, mobile native form fits; necessary fields/selector differ"
+  },
+  {
+    "id": "1105:609",
+    "frame": "Business Solutions / Request confirmation / Submitted / Desktop 1440",
+    "native": [
+      1440,
+      720
+    ],
+    "source_git_blob": "f3679165b613f6132ea31015708d4e7ecaa93646",
+    "source_sha256": "156a5df1b52fd48c2934de57cdec87aecd6fcb021f54d3e962aa4057398640e4",
+    "actual": {
+      "id": "1105:609",
+      "state": "actual submitted request confirmation",
+      "route": "/business/sent/SYN-ID",
+      "viewport": [
+        1440,
+        720
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 720,
+        "scrollWidth": 1440,
+        "scrollHeight": 790
+      },
+      "screenshot_sha256": "cbb8154b5ef93e18d63fda019750e2e3b0d41366ca1933b4c13d2d09cd19771e",
+      "full_sha256": "6341d9b9531a96ba72e2004f554240c105d89809b8cf26b697ab72e3e7670796"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1105:625",
+    "frame": "Business Solutions / Request confirmation / Submitted / Mobile 390",
+    "native": [
+      390,
+      760
+    ],
+    "source_git_blob": "61794b4e7bd1e5d34ae664a8d625442f6efe39a5",
+    "source_sha256": "8e1d8a50475e0a1aa1ad27836a7e59b8a005e9c546f6e85597123a44e37a9ef9",
+    "actual": {
+      "id": "1105:625",
+      "state": "actual submitted request confirmation",
+      "route": "/business/sent/SYN-ID",
+      "viewport": [
+        390,
+        760
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 760,
+        "scrollWidth": 390,
+        "scrollHeight": 760
+      },
+      "screenshot_sha256": "168bc9a6d00a2744ec51355cb09a5e68c4f080dd1b1528b5c508e22d18d9a32f",
+      "full_sha256": "168bc9a6d00a2744ec51355cb09a5e68c4f080dd1b1528b5c508e22d18d9a32f"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1106:674",
+    "frame": "Business Solutions Admin / Request queue / Loaded / Desktop 1440",
+    "native": [
+      1440,
+      980
+    ],
+    "source_git_blob": "91eb8a23f676537f794ffe9ce298b00ae1adbf0c",
+    "source_sha256": "64d9cc6ad6fdc25188e3af436e7dff0914750f75d4b112f533fc06e6ee27ca56",
+    "actual": {
+      "id": "1106:674",
+      "state": "actual admin loaded queue one synthetic request",
+      "route": "/admin/business",
+      "viewport": [
+        1440,
+        980
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 980,
+        "scrollWidth": 1440,
+        "scrollHeight": 982
+      },
+      "screenshot_sha256": "1928dc46bf72cdad766cee33a83b4863a03d95bbc44d59543876c048f51e815b",
+      "full_sha256": "57e08c44af7e18f4d4957f95760031b7502e90a335724ed3e95e8667ce8b8824"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1106:682",
+    "frame": "Business Solutions Admin / Request queue / Loaded / Mobile 390",
+    "native": [
+      390,
+      1080
+    ],
+    "source_git_blob": "558cf17c2f786b1908f21e087f46e9fd86ae7714",
+    "source_sha256": "acadf3c4b2bf533318e0b6f1dc248a1aee4cc9f4648fb4a371abfa9f9172ac97",
+    "actual": {
+      "id": "1106:682",
+      "state": "actual admin loaded queue one synthetic request",
+      "route": "/admin/business",
+      "viewport": [
+        390,
+        1080
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1080,
+        "scrollWidth": 390,
+        "scrollHeight": 1082
+      },
+      "screenshot_sha256": "2eb20cce0665c988de25fc94658274188725cd8f41c66d50bddf75c794e187a2",
+      "full_sha256": "f4aecc5933abea8962c52996d080e8fa4c4d9a5d432b436abb3ddab872a75d36"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1106:712",
+    "frame": "Business Solutions Admin / Proposal builder / Draft / Desktop 1440",
+    "native": [
+      1440,
+      1320
+    ],
+    "source_git_blob": "9aa1e76e80bd04cb56d065410b1a6c99dc1c52da",
+    "source_sha256": "1353761f8b1bd3902b2c0ba0a0d1a7cd97a890e93ec043bacb21543c6d89fe93",
+    "actual": {
+      "id": "1106:712",
+      "state": "actual editable proposal draft before save",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        1440,
+        1320
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1320,
+        "scrollWidth": 1440,
+        "scrollHeight": 1705
+      },
+      "screenshot_sha256": "9ca8cb4535dbac2a0327b0cccd9c5e59ccc15941f74cfb1a2805345107d82f3c",
+      "full_sha256": "bff4bfb426237c5b0c055419e256091dbf06e400c556eae7ed658f76008afd73"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1106:720",
+    "frame": "Business Solutions Admin / Proposal builder / Draft / Mobile 390",
+    "native": [
+      390,
+      1540
+    ],
+    "source_git_blob": "adb2a3c0087d7439c790f2d0b961eb8150da6e28",
+    "source_sha256": "16b8702a1aa3e4a93c8bb548c666ac6fd368a17b28a527f338c2fdc2f3c7f8e3",
+    "actual": {
+      "id": "1106:720",
+      "state": "actual editable proposal draft before save",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        390,
+        1540
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1540,
+        "scrollWidth": 390,
+        "scrollHeight": 2182
+      },
+      "screenshot_sha256": "d166b972f635304ea7dbb18523214047fa4a50f38f05eed9f9ca1961f4610bf7",
+      "full_sha256": "0178b88ef8a1a44d7b0a3817f7ad7900c0d09009d96d8327993299e40060e046"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1106:795",
+    "frame": "Business Solutions Admin / Proposal builder / Draft saved / Desktop 1440",
+    "native": [
+      1440,
+      900
+    ],
+    "source_git_blob": "ae017c5715efd6e9aae843d81369b5fa5fb88162",
+    "source_sha256": "f3ffa798a41296cc8c44a6d0ab04dcf28068618511a4c3f613b09739616eaa32",
+    "actual": {
+      "id": "1106:795",
+      "state": "actual saved draft",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 902
+      },
+      "screenshot_sha256": "1b0df7d026139de65f61d24b82d0f84c61d8ab4d10517ce11e836483df04c840",
+      "full_sha256": "07d12986828ba6346b8e07121e7d76cb1d2de7d866739804b32afcfc90213456"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1106:815",
+    "frame": "Business Solutions Admin / Proposal builder / Draft saved / Mobile 390",
+    "native": [
+      390,
+      1000
+    ],
+    "source_git_blob": "d0359d2348771c14e0377d7c216f397dc0b5ea30",
+    "source_sha256": "239c0b1eb6e9e9644087bb9e0db4706d214b9e9505571e022556822a026dc5c9",
+    "actual": {
+      "id": "1106:815",
+      "state": "actual saved draft",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        390,
+        1000
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1000,
+        "scrollWidth": 390,
+        "scrollHeight": 1002
+      },
+      "screenshot_sha256": "df11e7bb6ae0edf07b37da230ace169543a63f77dd245cf5770fda4fcbf73d71",
+      "full_sha256": "62c642465e867659cdd6fd83b32df068c340d1e9f1a724fd7d10b3f085642621"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1126:1586",
+    "frame": "Business Solutions Admin / Proposal builder / Catalog selection unavailable or unpublished / Desktop 1440",
+    "native": [
+      1440,
+      1320
+    ],
+    "source_git_blob": "bf14901dab98ae814cbba70cf07fa21eb9e59048",
+    "source_sha256": "1d9b0320a36cc240c03d14236e6b33acce464b280eb5a689907cff6e2fbda724",
+    "actual": null,
+    "verdict": "BLOCKED_UNAVAILABLE_FIXTURE: actual unpublished selection not established; no forced mutation"
+  },
+  {
+    "id": "1126:1633",
+    "frame": "Business Solutions Admin / Proposal builder / Catalog selection unavailable or unpublished / Mobile 390",
+    "native": [
+      390,
+      1540
+    ],
+    "source_git_blob": "44f525c9d119d1fbdc0ed17a1cd0008c61232e48",
+    "source_sha256": "4d0b42634d25dd8028e922e36aa5dc19242fe428dbf0e298ddd567c2baa76b97",
+    "actual": null,
+    "verdict": "BLOCKED_UNAVAILABLE_FIXTURE: actual unpublished selection not established; no forced mutation"
+  },
+  {
+    "id": "1143:2",
+    "frame": "Business Solutions Admin / Request queue / Waiting for customer / Desktop 1440",
+    "native": [
+      1440,
+      980
+    ],
+    "source_git_blob": "15a53b5b8c32778e812420ed2e15695a7eca91e8",
+    "source_sha256": "aa7bf3a995a2385de3f51287ddf36b681663a0c3c20907652032595182f5da17",
+    "actual": {
+      "id": "1143:2",
+      "state": "actual filtered waiting customer queue",
+      "route": "/admin/business",
+      "viewport": [
+        1440,
+        980
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 980,
+        "scrollWidth": 1440,
+        "scrollHeight": 982
+      },
+      "screenshot_sha256": "77a2774aa3be95182aae9e236eacc8b04a50b7c389bf576bf6031042ffb44374",
+      "full_sha256": "6a1b4e93ff1e345231f505a6562f2c7674d5bc14eba2294370c9087c5051d18f"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1143:25",
+    "frame": "Business Solutions Admin / Request queue / Completed / Desktop 1440",
+    "native": [
+      1440,
+      980
+    ],
+    "source_git_blob": "9269f87dd02327351544dea7eeda875c3f3f5d6d",
+    "source_sha256": "1df87dafe618131b447b412aea90c88be8ebdadb784cc6070b39044ee65ebc93",
+    "actual": {
+      "id": "1143:25",
+      "state": "actual completed filtered queue after decline",
+      "route": "/admin/business",
+      "viewport": [
+        1440,
+        980
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 980,
+        "scrollWidth": 1440,
+        "scrollHeight": 982
+      },
+      "screenshot_sha256": "31e1dc482eee1bb373d083f1e60aec73e8d460b7195f8ff83a992dfd25bdefea",
+      "full_sha256": "ac5703492d52dec1f791723dba685ddc9eab97dba09984c97528409c2cbc2f11"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1143:48",
+    "frame": "Business Solutions Admin / Request queue / Waiting for customer / Mobile 390",
+    "native": [
+      390,
+      1080
+    ],
+    "source_git_blob": "a4c8ce8f51a7d43f4ce805d4e4104ad8717361a0",
+    "source_sha256": "d288f223270dfa379d4128ce4f2f1b2951c26bf3a1268dc52a275892f0c2c159",
+    "actual": {
+      "id": "1143:48",
+      "state": "actual filtered waiting customer queue",
+      "route": "/admin/business",
+      "viewport": [
+        390,
+        1080
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1080,
+        "scrollWidth": 390,
+        "scrollHeight": 1082
+      },
+      "screenshot_sha256": "0921b5d11f398e3524d17ba69f1b9e97160665463d9070e026665a3aaf9d97ac",
+      "full_sha256": "1e9ac1998979dac31415029b8fabaf2bac3d19c16378f1b45ec04ce4d8fbdff2"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1143:68",
+    "frame": "Business Solutions Admin / Request queue / Completed / Mobile 390",
+    "native": [
+      390,
+      1080
+    ],
+    "source_git_blob": "0477e86ae12fde5db4afaeec672da9999734245c",
+    "source_sha256": "466aa763f47be87c1222204514c296cf06c3e4dc2d541f86667361309f74ac1d",
+    "actual": {
+      "id": "1143:68",
+      "state": "actual completed filtered queue after decline",
+      "route": "/admin/business",
+      "viewport": [
+        390,
+        1080
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1080,
+        "scrollWidth": 390,
+        "scrollHeight": 1082
+      },
+      "screenshot_sha256": "19057664687045e5c49fa9a77c0dccb85542d809bc24041596b0f620722b24c7",
+      "full_sha256": "681878f74492b5f06472359618d706d69688fbcb413ae01c8abaa203c87580d2"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1166:881",
+    "frame": "Business Solutions Admin / Quotation issued / Desktop 1440",
+    "native": [
+      1440,
+      900
+    ],
+    "source_git_blob": "a53c83cf4bd48086e097c7d32f79f3058ef8f4cd",
+    "source_sha256": "cf1d68ad7c0be315590176656d828bb9a43a2bf68d383dfbd4b3d47fc297d3ac",
+    "actual": {
+      "id": "1166:881",
+      "state": "actual staff quotation issued",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 902
+      },
+      "screenshot_sha256": "87d9bba2b712c30033572daf42ccc884d02035f3c77c86f67b1cea81bc0da951",
+      "full_sha256": "be54f2597a6c83bfd955c7540b7524d4cf43eefe1616c4f53d397be1ed359cad"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "1167:920",
+    "frame": "Business Solutions / Request detail / Revision requested / Desktop 1440",
+    "native": [
+      1440,
+      1260
+    ],
+    "source_git_blob": "30f325b5c5b589de4c584e48ab7ea90f244c0b9a",
+    "source_sha256": "4a0be21a9a359618afb98a54bd51a158e63b67ad1167afe51ff6747db8fb4503",
+    "actual": {
+      "id": "1167:920",
+      "state": "actual revision request form open",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        1440,
+        1260
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1260,
+        "scrollWidth": 1440,
+        "scrollHeight": 1260
+      },
+      "screenshot_sha256": "710d4f9e42eaf0b15640674ba7254380ce4789146beefc4e28142c365c4377d4",
+      "full_sha256": "5521a0f035745a1cd7dd852bcc8ec1e31f565e16e9f1859710168ea2090e4531"
+    },
+    "verdict": "IMPROVED: unique timeline/current marker, compact revision feedback, old quote history available, fixture/extra content and policy-qualified decline differences"
+  },
+  {
+    "id": "1167:974",
+    "frame": "Business Solutions / Request detail / Revision requested / Mobile 390",
+    "native": [
+      390,
+      1560
+    ],
+    "source_git_blob": "7c9dd3edff2492cd66c47594413f67ea5fec6855",
+    "source_sha256": "a74f978f676d92089ac32cf82d4ca9ffe9eb0a5638c64fbba059a93bfd3c37cc",
+    "actual": {
+      "id": "1167:974",
+      "state": "actual revision request form open",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        390,
+        1560
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1560,
+        "scrollWidth": 390,
+        "scrollHeight": 1582
+      },
+      "screenshot_sha256": "36a4c108ea1d036b1c68122b324a940e17f657d1151f77c0e6ca7ddb2014c342",
+      "full_sha256": "28c2496baa9f719437473ca1ac25367b8b24b05781a432ccb8d5ab13b9045808"
+    },
+    "verdict": "IMPROVED: unique timeline/current marker, compact revision feedback, old quote history available, fixture/extra content and policy-qualified decline differences"
+  },
+  {
+    "id": "1167:1021",
+    "frame": "Business Solutions / Request detail / Quotation declined / Desktop 1440",
+    "native": [
+      1440,
+      1260
+    ],
+    "source_git_blob": "f1bdb1d9211b0babba7eae2d49179285cd1e930f",
+    "source_sha256": "d2a4f55310066427534918274728bec334037610cc367fdcf87ea643b2076767",
+    "actual": {
+      "id": "1167:1021",
+      "state": "actual declined quotation request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        1440,
+        1260
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1260,
+        "scrollWidth": 1440,
+        "scrollHeight": 1467
+      },
+      "screenshot_sha256": "84271f60f02d173d0616a14de984d2062c0efa49476dc61ea9b96b8ff9cd4ef5",
+      "full_sha256": "52cb3c5c8b7bc4de3686fd54ce1590923e67ca0aa63c6280f0b5eef10c842e34"
+    },
+    "verdict": "IMPROVED: unique timeline/current marker, compact revision feedback, old quote history available, fixture/extra content and policy-qualified decline differences"
+  },
+  {
+    "id": "1167:1075",
+    "frame": "Business Solutions / Request detail / Quotation declined / Mobile 390",
+    "native": [
+      390,
+      1560
+    ],
+    "source_git_blob": "5a24ff8534c0ef052be5e139957a390486ff1a52",
+    "source_sha256": "bff974db4aeda2066ffbf51e1f89633f88b8e6b66fb69da5ab8da9ff60bfb79f",
+    "actual": {
+      "id": "1167:1075",
+      "state": "actual declined quotation request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        390,
+        1560
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1560,
+        "scrollWidth": 390,
+        "scrollHeight": 1626
+      },
+      "screenshot_sha256": "5a896e2092f38e495da6ec3b934236d53289efa634963759f04799c12d825bd9",
+      "full_sha256": "5dff20ee3b03fbf31f8d1311a13ad340d9a621661150bfcf7e5206ffd6c6a1aa"
+    },
+    "verdict": "IMPROVED: unique timeline/current marker, compact revision feedback, old quote history available, fixture/extra content and policy-qualified decline differences"
+  },
+  {
+    "id": "1167:1128",
+    "frame": "Business Solutions / Request detail / Revision submitted / Desktop 1440",
+    "native": [
+      1440,
+      1260
+    ],
+    "source_git_blob": "49bb2b1f8bad799687bbfd5c16d9b7f701bae9b6",
+    "source_sha256": "f02480af853ee1e09cb686b29628d13149fa7bc2318c73046194745667ea6e08",
+    "actual": {
+      "id": "1167:1128",
+      "state": "actual submitted revision request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        1440,
+        1260
+      ],
+      "sizes": {
+        "width": 1440,
+        "height": 1260,
+        "scrollWidth": 1440,
+        "scrollHeight": 1312
+      },
+      "screenshot_sha256": "55a74673fdfd8fa0837f7a3a8531a1d04550ed7205e106cea1fe9c1dbae4ce9b",
+      "full_sha256": "83b1e2b65282c6b21c6db58c493fd10ddf4b52d78c41b44a4b708bb811737d8d"
+    },
+    "verdict": "IMPROVED: unique timeline/current marker, compact revision feedback, old quote history available, fixture/extra content and policy-qualified decline differences"
+  },
+  {
+    "id": "1167:1185",
+    "frame": "Business Solutions / Request detail / Revision submitted / Mobile 390",
+    "native": [
+      390,
+      1560
+    ],
+    "source_git_blob": "01cd60bbb8f76e47c35066267974bffae8a4024f",
+    "source_sha256": "d643efacc3b447152847b931bc011d8a9de5b54f36aa3fb9d5d26a6c6eefb283",
+    "actual": {
+      "id": "1167:1185",
+      "state": "actual submitted revision request",
+      "route": "/business/request/SYN-ID",
+      "viewport": [
+        390,
+        1560
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1560,
+        "scrollWidth": 390,
+        "scrollHeight": 1560
+      },
+      "screenshot_sha256": "f8d1f71100298076c1dd32de888e9fa1de457948cf85b2b684f25abd90f7b135",
+      "full_sha256": "f8d1f71100298076c1dd32de888e9fa1de457948cf85b2b684f25abd90f7b135"
+    },
+    "verdict": "IMPROVED: unique timeline/current marker, compact revision feedback, old quote history available, fixture/extra content and policy-qualified decline differences"
+  },
+  {
+    "id": "1167:1248",
+    "frame": "Business Solutions Admin / Quotation issued / Mobile 390",
+    "native": [
+      390,
+      1260
+    ],
+    "source_git_blob": "ba9ce6e7b7dde7699782353474370d82d5ecbb26",
+    "source_sha256": "81c8b152f0dfed48016af41d5df2c4e36c5de6590ee538972aac342b439d56a2",
+    "actual": {
+      "id": "1167:1248",
+      "state": "actual staff quotation issued",
+      "route": "/admin/business/SYN-ID",
+      "viewport": [
+        390,
+        1260
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1260,
+        "scrollWidth": 390,
+        "scrollHeight": 1262
+      },
+      "screenshot_sha256": "514beb6bcf0cbace1d05b80bb1bd9bd8ac689e11fe47eb1233ac65e8b52d2382",
+      "full_sha256": "94bc59ea8b4715d0a3e2cf86b2b03e0c55678797965316a3c2174c838e3f8d3b"
+    },
+    "verdict": "IMPROVED/PARTIAL: current structural pass from previous remediation; native details and fixture/header differ"
+  },
+  {
+    "id": "838:1450",
+    "frame": "Saved Delivery Information / Delete confirmation / Desktop 720",
+    "native": [
+      720,
+      560
+    ],
+    "source_git_blob": "fc9bac75e253395c8f1611e4de80b05c87a29de5",
+    "source_sha256": "41cb4c5ab9eb42c926cce5d07bf40d9b9c1380cfaa70d600156969941ce4958a",
+    "actual": {
+      "id": "838:1450",
+      "state": "actual own fake saved delivery delete confirmation only",
+      "route": "/account/delivery",
+      "viewport": [
+        720,
+        560
+      ],
+      "sizes": {
+        "width": 720,
+        "height": 560,
+        "scrollWidth": 720,
+        "scrollHeight": 560
+      },
+      "screenshot_sha256": "11233e4874462f0d054d880a2299734b159ab2e4743f33f7fd1c740481c0a8da",
+      "full_sha256": "11233e4874462f0d054d880a2299734b159ab2e4743f33f7fd1c740481c0a8da"
+    },
+    "verdict": "MISMATCH: original dark modal/red destructive action/old order reassurance, actual gold inline card, no deletion submitted"
+  },
+  {
+    "id": "840:2147",
+    "frame": "Saved Delivery Information / Delete confirmation / Mobile 390",
+    "native": [
+      390,
+      600
+    ],
+    "source_git_blob": "9abec299892cfd45d63358971995745a6fd7c61b",
+    "source_sha256": "282f69bd53f86412fb9b873da777f4331eb0f5b5221e207dc3d8ef602085cb1f",
+    "actual": {
+      "id": "840:2147",
+      "state": "actual own fake saved delivery delete confirmation only",
+      "route": "/account/delivery",
+      "viewport": [
+        390,
+        600
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 600,
+        "scrollWidth": 390,
+        "scrollHeight": 600
+      },
+      "screenshot_sha256": "871a339d978053ce35e5ce1a5ced9b094424d63b3b1dad0f473eba5053944c74",
+      "full_sha256": "871a339d978053ce35e5ce1a5ced9b094424d63b3b1dad0f473eba5053944c74"
+    },
+    "verdict": "MISMATCH: original dark modal/red destructive action/old order reassurance, actual gold inline card, no deletion submitted"
+  },
+  {
+    "id": "845:2723",
+    "frame": "Account Overview / No orders / Mobile 390",
+    "native": [
+      390,
+      1180
+    ],
+    "source_git_blob": "5e960bb4e7797e586cc203cd4c3948c58d511ed9",
+    "source_sha256": "79efa815fe1adc5d2d770619d8b29f94fc15583549eac05ad6a063de3e4e03d6",
+    "actual": {
+      "id": "845:2723",
+      "state": "actual current no-orders account overview",
+      "route": "/account",
+      "viewport": [
+        390,
+        1180
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1180,
+        "scrollWidth": 390,
+        "scrollHeight": 1418
+      },
+      "screenshot_sha256": "befda53924a829a4745f50c6abaab97a90a1342fccdc76f62ef6edf8d7f91a12",
+      "full_sha256": "93340fd9cdcc7d1d361da03c55ca7c602f6343fb49d13c583d1a8e3e2abaaec0"
+    },
+    "verdict": "MISMATCH: no-order focused original vs full dashboard, no Explore CTA, current business fixture adds card"
+  },
+  {
+    "id": "1079:20941",
+    "frame": "Business Membership / Overview / Owner / Mobile 390",
+    "native": [
+      390,
+      1300
+    ],
+    "source_git_blob": "a0bc1ff4d6b4bfb17abf0d8098f8cd32fe54d930",
+    "source_sha256": "70e4e763b8c1c3966a6c1fdc0fcbdbf8c08ba6f40b8a7300946964727598b5ea",
+    "actual": {
+      "id": "1079:20941",
+      "state": "existing fixture owner membership 3 synthetic members",
+      "route": "/account/membership",
+      "viewport": [
+        390,
+        1300
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 1300,
+        "scrollWidth": 390,
+        "scrollHeight": 1398
+      },
+      "screenshot_sha256": "4ecf0cbe72ac779f7184ecb8cd54bff4ad9551070141abd77144de9eb0fe9649",
+      "full_sha256": "8aaed050201d0a522fd0cba4e3e3eae9c4f8bfd219cee3b3ff28e991cbc71b9e"
+    },
+    "verdict": "PARTIAL_FIXTURE: role/context UI, extra inline invite form and height; pending invitation not fixture"
+  },
+  {
+    "id": "1079:21039",
+    "frame": "Business Membership / Remove member / Confirmation / Mobile 390",
+    "native": [
+      390,
+      620
+    ],
+    "source_git_blob": "e8f61ad05c675e52196adcefce79a37dac7f348f",
+    "source_sha256": "94c70ea56e010b1cf7e2fe8f44a3fb3a8efd7f67cbcae79afc4b8cf61e0473a2",
+    "actual": {
+      "id": "1079:21039",
+      "state": "actual owner remove member confirmation (no mutation)",
+      "route": "/account/membership",
+      "viewport": [
+        390,
+        620
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 620,
+        "scrollWidth": 390,
+        "scrollHeight": 1502
+      },
+      "screenshot_sha256": "d5e7314b4b9ee0951146bb53418081fd167529daa1f494f3de3e237a1e0e9281",
+      "full_sha256": "c5f358dd5e4c756a56e9d2bfc7aa312318523f055bf27ac77d608b60f6ec252a"
+    },
+    "verdict": "MISMATCH: original focused dedicated confirmation, actual inline below fold, generic CTA/no consequence; no mutation performed"
+  },
+  {
+    "id": "1080:21183",
+    "frame": "Business Membership / Change member role / Confirmation / Mobile 390",
+    "native": [
+      390,
+      720
+    ],
+    "source_git_blob": "0a8f0b4bd0c7f1ca7ff7de41950e8edfb60b5d79",
+    "source_sha256": "e8a1e928157d7a495cdb74ddc737e0c6761ad3d5be0a1fd47eae9e5f4258327c",
+    "actual": {
+      "id": "1080:21183",
+      "state": "actual owner member role change confirmation (no mutation)",
+      "route": "/account/membership",
+      "viewport": [
+        390,
+        720
+      ],
+      "sizes": {
+        "width": 390,
+        "height": 720,
+        "scrollWidth": 390,
+        "scrollHeight": 1591
+      },
+      "screenshot_sha256": "cc1caef91789f2c94500da50702c4690b81804cf6b4f9609cfbe814b27abd798",
+      "full_sha256": "5f58ea0643659d6c0b210b47bdfb9dc46c25393957c8901f5e1191ea386530bf"
+    },
+    "verdict": "MISMATCH: original focused dedicated confirmation, actual inline below fold, generic CTA/no consequence; no mutation performed"
+  }
+]
