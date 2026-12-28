@@ -1,0 +1,1284 @@
+{
+  "observations": {
+    "delivery_service_selected": {
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 2 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\nGhế băng Noma× 1\n\nVận chuyển\n80.000 ₫ · dự kiến\n\n5.750.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nPhí dịch vụ dự kiến: 80.000 ₫\nLịch đã chọn: 2026-12-30\nKiểm tra lại phí và lịch trước khi thanh toán.\nLịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nLắp đặt Ghế băng Noma · Gỗ tự nhiên\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        [
+          "BUTTON",
+          "button",
+          "Xem chi tiết",
+          null,
+          null,
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Họ tên",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "email",
+          "",
+          null,
+          "Email (không bắt buộc)",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "tel",
+          "",
+          null,
+          "Số điện thoại",
+          false,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Đăng nhập để dùng thông tin giao hàng đã lưu",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Người nhận (nếu khác người mua)",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Địa chỉ giao hàng",
+          false,
+          null
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          null,
+          "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          false,
+          [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          null,
+          "Hình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          false,
+          [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          null,
+          "Lịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          false,
+          [
+            "Chọn ngày",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-04",
+            "2027-01-05",
+            "2027-01-06"
+          ]
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Lắp đặt Ghế băng Mộc · Gỗ tự nhiên",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Lắp đặt Ghế băng Noma · Gỗ tự nhiên",
+          false,
+          null
+        ],
+        [
+          "TEXTAREA",
+          "textarea",
+          "",
+          null,
+          "Ghi chú (không bắt buộc)",
+          false,
+          null
+        ],
+        [
+          "BUTTON",
+          "submit",
+          "Tiếp tục thanh toán",
+          null,
+          null,
+          false,
+          null
+        ]
+      ],
+      "width": 390,
+      "route": "/checkout"
+    },
+    "assembly_selected_no_consent": {
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 2 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\nGhế băng Noma× 1\n\nVận chuyển\n80.000 ₫ · dự kiến\n\n5.900.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nPhí dịch vụ dự kiến: 80.000 ₫\nLịch đã chọn: 2026-12-30\nKiểm tra lại phí và lịch trước khi thanh toán.\nLịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nSố lượng lắp đặt · Ghế băng Mộc · Gỗ tự nhiên\n1\nLắp đặt Ghế băng Noma · Gỗ tự nhiên\n\nPhí lắp đặt dự kiến: 150.000 ₫\n\nLịch lắp đặt cùng ngày giao đã chọn: 2026-12-30\n\nTôi đồng ý phí và lịch lắp đặt đã chọn.\nVui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại trước khi tiếp tục.\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        [
+          "BUTTON",
+          "button",
+          "Xem chi tiết",
+          null,
+          null,
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Họ tên",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "email",
+          "",
+          null,
+          "Email (không bắt buộc)",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "tel",
+          "",
+          null,
+          "Số điện thoại",
+          false,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Đăng nhập để dùng thông tin giao hàng đã lưu",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Người nhận (nếu khác người mua)",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Địa chỉ giao hàng",
+          false,
+          null
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          null,
+          "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          false,
+          [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          null,
+          "Hình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          false,
+          [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          null,
+          "Lịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          false,
+          [
+            "Chọn ngày",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-04",
+            "2027-01-05",
+            "2027-01-06"
+          ]
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Lắp đặt Ghế băng Mộc · Gỗ tự nhiên",
+          false,
+          null
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "1",
+          null,
+          "Số lượng lắp đặt · Ghế băng Mộc · Gỗ tự nhiên\n1",
+          false,
+          [
+            "1"
+          ]
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Lắp đặt Ghế băng Noma · Gỗ tự nhiên",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Tôi đồng ý phí và lịch lắp đặt đã chọn.",
+          false,
+          null
+        ],
+        [
+          "TEXTAREA",
+          "textarea",
+          "",
+          null,
+          "Ghi chú (không bắt buộc)",
+          false,
+          null
+        ],
+        [
+          "BUTTON",
+          "submit",
+          "Tiếp tục thanh toán",
+          null,
+          null,
+          false,
+          null
+        ]
+      ],
+      "width": 390,
+      "route": "/checkout"
+    },
+    "assembly_consent_guard": {
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 2 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\nGhế băng Noma× 1\n\nVận chuyển\n80.000 ₫ · dự kiến\n\n5.900.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nPhí dịch vụ dự kiến: 80.000 ₫\nLịch đã chọn: 2026-12-30\nKiểm tra lại phí và lịch trước khi thanh toán.\nLịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nSố lượng lắp đặt · Ghế băng Mộc · Gỗ tự nhiên\n1\nLắp đặt Ghế băng Noma · Gỗ tự nhiên\n\nPhí lắp đặt dự kiến: 150.000 ₫\n\nLịch lắp đặt cùng ngày giao đã chọn: 2026-12-30\n\nTôi đồng ý phí và lịch lắp đặt đã chọn.\nVui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại trước khi tiếp tục.\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        [
+          "BUTTON",
+          "button",
+          "Xem chi tiết",
+          null,
+          null,
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Họ tên",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "email",
+          "",
+          null,
+          "Email (không bắt buộc)",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "tel",
+          "",
+          null,
+          "Số điện thoại",
+          false,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Đăng nhập để dùng thông tin giao hàng đã lưu",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Người nhận (nếu khác người mua)",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Địa chỉ giao hàng",
+          false,
+          null
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          null,
+          "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          false,
+          [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          null,
+          "Hình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          false,
+          [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          null,
+          "Lịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          false,
+          [
+            "Chọn ngày",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-04",
+            "2027-01-05",
+            "2027-01-06"
+          ]
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Lắp đặt Ghế băng Mộc · Gỗ tự nhiên",
+          false,
+          null
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "1",
+          null,
+          "Số lượng lắp đặt · Ghế băng Mộc · Gỗ tự nhiên\n1",
+          false,
+          [
+            "1"
+          ]
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Lắp đặt Ghế băng Noma · Gỗ tự nhiên",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Tôi đồng ý phí và lịch lắp đặt đã chọn.",
+          false,
+          null
+        ],
+        [
+          "TEXTAREA",
+          "textarea",
+          "",
+          null,
+          "Ghi chú (không bắt buộc)",
+          false,
+          null
+        ],
+        [
+          "BUTTON",
+          "submit",
+          "Tiếp tục thanh toán",
+          null,
+          null,
+          false,
+          null
+        ]
+      ],
+      "width": 390,
+      "route": "/checkout"
+    },
+    "assembly_new_date": {
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 2 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\nGhế băng Noma× 1\n\nVận chuyển\n80.000 ₫ · dự kiến\n\n5.900.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nPhí dịch vụ dự kiến: 80.000 ₫\nLịch đã chọn: 2026-12-31\nKiểm tra lại phí và lịch trước khi thanh toán.\nLịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nSố lượng lắp đặt · Ghế băng Mộc · Gỗ tự nhiên\n1\nLắp đặt Ghế băng Noma · Gỗ tự nhiên\n\nPhí lắp đặt dự kiến: 150.000 ₫\n\nLịch lắp đặt cùng ngày giao đã chọn: 2026-12-31\n\nTôi đồng ý phí và lịch lắp đặt đã chọn.\nVui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại trước khi tiếp tục.\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        [
+          "BUTTON",
+          "button",
+          "Xem chi tiết",
+          null,
+          null,
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Họ tên",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "email",
+          "",
+          null,
+          "Email (không bắt buộc)",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "tel",
+          "",
+          null,
+          "Số điện thoại",
+          false,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Đăng nhập để dùng thông tin giao hàng đã lưu",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Người nhận (nếu khác người mua)",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Địa chỉ giao hàng",
+          false,
+          null
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          null,
+          "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          false,
+          [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          null,
+          "Hình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          false,
+          [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          null,
+          "Lịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          false,
+          [
+            "Chọn ngày",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-04",
+            "2027-01-05",
+            "2027-01-06"
+          ]
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Lắp đặt Ghế băng Mộc · Gỗ tự nhiên",
+          false,
+          null
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "1",
+          null,
+          "Số lượng lắp đặt · Ghế băng Mộc · Gỗ tự nhiên\n1",
+          false,
+          [
+            "1"
+          ]
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Lắp đặt Ghế băng Noma · Gỗ tự nhiên",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Tôi đồng ý phí và lịch lắp đặt đã chọn.",
+          false,
+          null
+        ],
+        [
+          "TEXTAREA",
+          "textarea",
+          "",
+          null,
+          "Ghi chú (không bắt buộc)",
+          false,
+          null
+        ],
+        [
+          "BUTTON",
+          "submit",
+          "Tiếp tục thanh toán",
+          null,
+          null,
+          false,
+          null
+        ]
+      ],
+      "width": 390,
+      "route": "/checkout"
+    },
+    "delivery_payment_terms_unchecked": {
+      "text": "Thanh toán\nKiểm tra & đặt\nThanh toán\n\nChọn cách thanh toán.\n\nĐơn hàng · 2 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\nGhế băng Noma× 1\n\nVận chuyển\n80.000 ₫\n\n5.900.000 ₫\nPhương thức khả dụng\nThanh toán khi nhận hàng\nThanh toán khi nhận đơn hiện tại.\nThanh toán mô phỏng (QA, không thu tiền)\nChỉ kiểm thử nội bộ; không thu tiền.\n\nKhông nhập thông tin thẻ. Không thu tiền trực tuyến.\n\nTôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.\nXem lại đơn hàng",
+      "controls": [
+        [
+          "BUTTON",
+          "button",
+          "Xem chi tiết",
+          null,
+          null,
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "radio",
+          "",
+          null,
+          "Thanh toán khi nhận hàng\nThanh toán khi nhận đơn hiện tại.",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "radio",
+          "",
+          null,
+          "Thanh toán mô phỏng (QA, không thu tiền)\nChỉ kiểm thử nội bộ; không thu tiền.",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Tôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.",
+          false,
+          null
+        ],
+        [
+          "BUTTON",
+          "submit",
+          "Xem lại đơn hàng",
+          null,
+          null,
+          true,
+          null
+        ]
+      ],
+      "width": 390,
+      "route": "/checkout/payment"
+    },
+    "delivery_review_only": {
+      "text": "Kiểm tra & đặt\nXác nhận lần cuối trước khi đặt.\nKiểm tra và đặt hàng\n\nXác nhận lần cuối trước khi tạo đơn.\n\nNgười mua\nSửa\nQA Local Buyer\n\n[synthetic phone]\n\nGiao hàng\nSửa\n\nNgười nhận: QA Local Buyer\n\nQA synthetic only\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-31\nThanh toán\nSửa\n\nThanh toán khi nhận hàng\n\nThông tin thanh toán cho đơn hiện tại.\nLắp đặt theo sản phẩm\n\nLịch lắp đặt (cùng ngày giao): 2026-12-31\n\nGhế băng Mộc · Gỗ tự nhiên × 1 · 150.000 ₫\nThông tin quan trọng\n\nGiá, khả năng cung ứng và dịch vụ sẽ được kiểm tra lại khi bạn đặt hàng.\n\nTôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.\nTổng đơn hàng\n2 sản phẩm\nGhế băng Mộc× 1\n3.190.000 ₫\nGhế băng Noma× 1\n2.480.000 ₫\nTạm tính\n5.670.000 ₫\nGiao/nhận hàng\n80.000 ₫\nLắp đặt\n150.000 ₫\nTổng thanh toán\n5.900.000 ₫\n\nLịch đã chọn: 2026-12-31\n\nĐặt hàng\n\nSau khi đặt, đơn hàng được tạo và Checkout kết thúc.",
+      "controls": [
+        [
+          "A",
+          "",
+          "Sửa",
+          "Sửa thông tin người mua",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Sửa",
+          "Sửa thông tin giao nhận",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Sửa",
+          "Sửa phương thức thanh toán",
+          null,
+          null,
+          null
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Tôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.",
+          false,
+          null
+        ],
+        [
+          "BUTTON",
+          "button",
+          "Đặt hàng",
+          null,
+          null,
+          false,
+          null
+        ]
+      ],
+      "width": 390,
+      "route": "/checkout/review"
+    },
+    "review_terms_revoked_no_submit": {
+      "text": "Kiểm tra & đặt\nXác nhận lần cuối trước khi đặt.\nKiểm tra và đặt hàng\n\nXác nhận lần cuối trước khi tạo đơn.\n\nNgười mua\nSửa\nQA Local Buyer\n\n[synthetic phone]\n\nGiao hàng\nSửa\n\nNgười nhận: QA Local Buyer\n\nQA synthetic only\n\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 2026-12-31\nThanh toán\nSửa\n\nThanh toán khi nhận hàng\n\nThông tin thanh toán cho đơn hiện tại.\n\nChưa xác nhận phương thức thanh toán. Quay lại\n\nLắp đặt theo sản phẩm\n\nLịch lắp đặt (cùng ngày giao): 2026-12-31\n\nGhế băng Mộc · Gỗ tự nhiên × 1 · 150.000 ₫\nThông tin quan trọng\n\nGiá, khả năng cung ứng và dịch vụ sẽ được kiểm tra lại khi bạn đặt hàng.\n\nTôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.\nTổng đơn hàng\n2 sản phẩm\nGhế băng Mộc× 1\n3.190.000 ₫\nGhế băng Noma× 1\n2.480.000 ₫\nTạm tính\n5.670.000 ₫\nGiao/nhận hàng\n80.000 ₫\nLắp đặt\n150.000 ₫\nTổng thanh toán\n5.900.000 ₫\n\nLịch đã chọn: 2026-12-31\n\nĐặt hàng\n\nSau khi đặt, đơn hàng được tạo và Checkout kết thúc.",
+      "controls": [
+        [
+          "A",
+          "",
+          "Sửa",
+          "Sửa thông tin người mua",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Sửa",
+          "Sửa thông tin giao nhận",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Sửa",
+          "Sửa phương thức thanh toán",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Quay lại",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Tôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.",
+          false,
+          null
+        ],
+        [
+          "BUTTON",
+          "button",
+          "Đặt hàng",
+          null,
+          null,
+          true,
+          null
+        ]
+      ],
+      "width": 390,
+      "route": "/checkout/review"
+    },
+    "pickup_selected": {
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\nNhập dữ liệu cần để liên hệ và giao đúng đơn này.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\n0 ₫ · dự kiến\nTổng dự kiến\n3.190.000 ₫\n\nPhí theo dịch vụ đã chọn; tổng tiền sẽ được xác nhận trước khi thanh toán.\n\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nNhận ở đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh\nPhí dịch vụ dự kiến: 0 ₫\nLịch đã chọn: 2026-12-29\nKiểm tra lại phí và lịch trước khi thanh toán.\nLịch khả dụng\nChọn ngày\n2026-12-29\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n\nĐiểm nhận: Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh\n\nNgười nhận thay (nếu có)\nChỉ đến điểm nhận sau khi có xác nhận sẵn sàng.\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        [
+          "A",
+          "",
+          "Xem đơn",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Họ tên",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "email",
+          "",
+          null,
+          "Email (không bắt buộc)",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "tel",
+          "",
+          null,
+          "Số điện thoại",
+          false,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Đăng nhập để dùng thông tin giao hàng đã lưu",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          null,
+          "Khu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          false,
+          [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          null,
+          "Hình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          false,
+          [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        ],
+        [
+          "SELECT",
+          "select-one",
+          "Chọn ngày\n2026-12-29\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02",
+          null,
+          "Lịch khả dụng\nChọn ngày\n2026-12-29\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02",
+          false,
+          [
+            "Chọn ngày",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02"
+          ]
+        ],
+        [
+          "INPUT",
+          "text",
+          "",
+          null,
+          "Người nhận thay (nếu có)",
+          false,
+          null
+        ],
+        [
+          "TEXTAREA",
+          "textarea",
+          "",
+          null,
+          "Ghi chú (không bắt buộc)",
+          false,
+          null
+        ],
+        [
+          "BUTTON",
+          "submit",
+          "Tiếp tục thanh toán",
+          null,
+          null,
+          false,
+          null
+        ]
+      ],
+      "width": 1440,
+      "route": "/checkout"
+    },
+    "pickup_review_alternate": {
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nKiểm tra và đặt hàng\n\nXem lại thông tin và tổng tiền trước khi tạo đơn.\n\nNgười mua\nSửa\nQA Local Buyer\n\n[synthetic phone]\n\nNhận hàng\nSửa\n\nNhận tại: Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh\n\nNgười nhận thay: QA Local Collector\n\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 2026-12-29\nThanh toán\nSửa\n\nThanh toán khi nhận hàng\n\nThông tin thanh toán cho đơn hiện tại.\nThông tin quan trọng\n\nGiá, khả năng cung ứng và dịch vụ sẽ được kiểm tra lại khi bạn đặt hàng.\n\nTôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.\nTổng đơn hàng\n1 sản phẩm\nGhế băng Mộc× 1\n3.190.000 ₫\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\n0 ₫\nTổng thanh toán\n3.190.000 ₫\n\nLịch đã chọn: 2026-12-29\n\nĐặt hàng\n\nSau khi đặt, đơn hàng được tạo và Checkout kết thúc.",
+      "controls": [
+        [
+          "A",
+          "",
+          "Xem đơn",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Người mua & giao hàng",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Thanh toán",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Sửa",
+          "Sửa thông tin người mua",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Sửa",
+          "Sửa thông tin giao nhận",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Sửa",
+          "Sửa phương thức thanh toán",
+          null,
+          null,
+          null
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Tôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.",
+          false,
+          null
+        ],
+        [
+          "BUTTON",
+          "button",
+          "Đặt hàng",
+          null,
+          null,
+          false,
+          null
+        ]
+      ],
+      "width": 1440,
+      "route": "/checkout/review"
+    },
+    "pickup_primary_only_quote": {
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThanh toán\n\nChọn cách thanh toán cho đơn này.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\n0 ₫\nTổng hiện tại\n3.190.000 ₫\n\nLịch đã chọn: 2026-12-29\n\nPhương thức khả dụng\nThanh toán khi nhận hàng\nThanh toán khi nhận đơn hiện tại.\nThanh toán mô phỏng (QA, không thu tiền)\nChỉ kiểm thử nội bộ; không thu tiền.\n\nKhông nhập thông tin thẻ. Không thu tiền trực tuyến.\n\nTôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.\nXem lại đơn hàng",
+      "controls": [
+        [
+          "A",
+          "",
+          "Xem đơn",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          "",
+          "Người mua & giao hàng",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "INPUT",
+          "radio",
+          "",
+          null,
+          "Thanh toán khi nhận hàng\nThanh toán khi nhận đơn hiện tại.",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "radio",
+          "",
+          null,
+          "Thanh toán mô phỏng (QA, không thu tiền)\nChỉ kiểm thử nội bộ; không thu tiền.",
+          false,
+          null
+        ],
+        [
+          "INPUT",
+          "checkbox",
+          "",
+          null,
+          "Tôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.",
+          false,
+          null
+        ],
+        [
+          "BUTTON",
+          "submit",
+          "Xem lại đơn hàng",
+          null,
+          null,
+          true,
+          null
+        ]
+      ],
+      "width": 1440,
+      "route": "/checkout/payment"
+    }
+  },
+  "network": [
+    {
+      "role": "delivery390",
+      "method": "GET",
+      "route": "/api/v1/checkout/options",
+      "status": 200
+    },
+    {
+      "role": "delivery390",
+      "method": "POST",
+      "route": "/api/v1/checkout/quote",
+      "status": 200
+    },
+    {
+      "role": "delivery390",
+      "method": "GET",
+      "route": "/api/v1/checkout/payment-methods",
+      "status": 200
+    },
+    {
+      "role": "pickup1440",
+      "method": "GET",
+      "route": "/api/v1/checkout/options",
+      "status": 200
+    },
+    {
+      "role": "pickup1440",
+      "method": "POST",
+      "route": "/api/v1/checkout/quote",
+      "status": 200
+    },
+    {
+      "role": "pickup1440",
+      "method": "GET",
+      "route": "/api/v1/checkout/payment-methods",
+      "status": 200
+    },
+    {
+      "role": "pickup1440",
+      "method": "GET",
+      "route": "/api/v1/checkout/options",
+      "status": 200
+    },
+    {
+      "role": "pickup1440",
+      "method": "POST",
+      "route": "/api/v1/checkout/quote",
+      "status": 200
+    },
+    {
+      "role": "pickup1440",
+      "method": "GET",
+      "route": "/api/v1/checkout/payment-methods",
+      "status": 200
+    }
+  ],
+  "quotes": [
+    {
+      "role": "delivery390",
+      "status": 200,
+      "lines": [
+        {
+          "sku": "MOC-NATURAL",
+          "quantity": 1,
+          "unit_price_vnd": 3190000
+        },
+        {
+          "sku": "NOMA-NATURAL",
+          "quantity": 1,
+          "unit_price_vnd": 2480000
+        }
+      ],
+      "fulfillment": {
+        "fee_vnd": 80000,
+        "label": "Giao tiêu chuẩn · TP. Hồ Chí Minh",
+        "method": "delivery",
+        "slot": "2026-12-31",
+        "venue": null,
+        "zone": "HCM"
+      },
+      "alternate_collector_present": false,
+      "alternate_fields": [],
+      "alternate_name_matches": false,
+      "alternate_phone_matches": false,
+      "assembly_consent": true,
+      "assembly_vnd": 150000,
+      "assembly_lines": [
+        {
+          "name": "Ghế băng Mộc",
+          "product_id": "moc",
+          "quantity": 1,
+          "sku": "MOC-NATURAL",
+          "total_vnd": 150000,
+          "unit_fee_vnd": 150000,
+          "variant_id": "natural",
+          "variant_label": "Gỗ tự nhiên"
+        }
+      ],
+      "assembly_service": {
+        "schedule_mode": "same_day_delivery",
+        "slot": "2026-12-31"
+      },
+      "total_vnd": 5900000,
+      "payment": {
+        "method": null,
+        "status": null
+      }
+    },
+    {
+      "role": "pickup1440",
+      "status": 200,
+      "lines": [
+        {
+          "sku": "MOC-NATURAL",
+          "quantity": 1,
+          "unit_price_vnd": 3190000
+        }
+      ],
+      "fulfillment": {
+        "fee_vnd": 0,
+        "label": "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh",
+        "method": "pickup",
+        "slot": "2026-12-29",
+        "venue": "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh",
+        "zone": "HCM"
+      },
+      "alternate_collector_present": true,
+      "alternate_fields": [],
+      "alternate_name_matches": true,
+      "assembly_consent": false,
+      "assembly_vnd": 0,
+      "assembly_lines": [],
+      "assembly_service": null,
+      "total_vnd": 3190000,
+      "payment": {
+        "method": null,
+        "status": null
+      },
+      "alternate_type": "str"
+    },
+    {
+      "role": "pickup1440",
+      "status": 200,
+      "lines": [
+        {
+          "sku": "MOC-NATURAL",
+          "quantity": 1,
+          "unit_price_vnd": 3190000
+        }
+      ],
+      "fulfillment": {
+        "fee_vnd": 0,
+        "label": "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh",
+        "method": "pickup",
+        "slot": "2026-12-29",
+        "venue": "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh",
+        "zone": "HCM"
+      },
+      "alternate_collector_present": false,
+      "alternate_fields": [],
+      "alternate_name_matches": false,
+      "assembly_consent": false,
+      "assembly_vnd": 0,
+      "assembly_lines": [],
+      "assembly_service": null,
+      "total_vnd": 3190000,
+      "payment": {
+        "method": null,
+        "status": null
+      },
+      "alternate_type": "NoneType"
+    }
+  ],
+  "pickup_alternate_checks": [
+    {
+      "type": "str",
+      "name_matches": true,
+      "present": true
+    },
+    {
+      "type": "NoneType",
+      "name_matches": false,
+      "present": false
+    }
+  ]
+}
