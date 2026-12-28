@@ -1,0 +1,185 @@
+{
+  "candidate": "3426ea3a0c592a0b0bce924401239c155f278faa",
+  "cases": [
+    {
+      "id": "saved-in-stock-before",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "pdp": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Cella\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n\n2 lựa chọn\n\nChất liệu\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tối\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\n\nMã sản phẩm: CELLA-DARK\n\nĐã lưu\nĐã lưu lựa chọn.\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng Cella.\n\nChất liệu và hoàn thiện\nVải dệt · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\n\nCác lựa chọn khác trong danh mục.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫",
+        "add_enabled": true
+      }
+    },
+    {
+      "id": "saved-in-stock-before-list",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "Đến nội dung chính\nGRIP\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n2 sản phẩm\nSản phẩm trong Đã lưu\n2 sản phẩm\nXem danh sách\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tối\n+ 1 sản phẩm khác"
+      }
+    },
+    {
+      "id": "saved-in-stock-manage-before",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "Đến nội dung chính\nGRIP\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n2 sản phẩm\nSản phẩm trong Đã lưu\n2 sản phẩm\nĐóng quản lý\nChia sẻ\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tối\nThêm vào giỏ hàng\nXóa khỏi danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nXóa khỏi danh sách",
+        "controls": [
+          [
+            "",
+            "Mở menu",
+            false
+          ],
+          [
+            "+ Tạo danh sách",
+            null,
+            false
+          ],
+          [
+            "Đóng quản lý",
+            null,
+            false
+          ],
+          [
+            "Chia sẻ",
+            null,
+            false
+          ],
+          [
+            "Thêm vào giỏ hàng",
+            null,
+            false
+          ],
+          [
+            "Xóa khỏi danh sách",
+            null,
+            false
+          ],
+          [
+            "Xóa khỏi danh sách",
+            null,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cella-discontinued",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "staff": "Đến nội dung chính\nGRIP\nQA admin\nQuản trị\nMenu quản trị\n\nĐã lưu Ghế băng Cella.\n\n← Quay lại danh sách\nGhế băng Cella\nNgừng kinh doanh\nXem dữ liệu sản phẩm\nXem trước\nSản phẩm không còn hiển thị trên cửa hàng.\n\nThông tin và slug vẫn được giữ để tham chiếu.\n\nVòng đời\n\nĐã ngừng hiển thị\n\nKhông thể chuyển lại sang Đang hiển thị.\n\nPhiên bản mặc định cuối cùng\n\nGỗ tự nhiên\n\n3.190.000 ₫\n\nSKU: CELLA-NATURAL\nĐường dẫn\n\ncella\n\nTham chiếu\n\nBản ghi vẫn có thể đọc.\n\nSản phẩm không xuất hiện trong danh sách công khai.\n\nQuay lại danh sách",
+        "public_status": 404
+      }
+    },
+    {
+      "id": "saved-in-stock-to-unavailable",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "Đến nội dung chính\nGRIP\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n2 sản phẩm\nSản phẩm trong Đã lưu\n2 sản phẩm\nĐóng quản lý\nChia sẻ\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nXóa khỏi danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nXóa khỏi danh sách",
+        "controls": [
+          [
+            "",
+            "Mở menu",
+            false
+          ],
+          [
+            "+ Tạo danh sách",
+            null,
+            false
+          ],
+          [
+            "Đóng quản lý",
+            null,
+            false
+          ],
+          [
+            "Chia sẻ",
+            null,
+            false
+          ],
+          [
+            "Xóa khỏi danh sách",
+            null,
+            false
+          ],
+          [
+            "Xóa khỏi danh sách",
+            null,
+            false
+          ]
+        ],
+        "add_control_count": 0,
+        "cella_links": []
+      }
+    },
+    {
+      "id": "saved-unavailable-after-terminal",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Two own saved memberships retained, neither actionable purchase",
+        "text": "Đến nội dung chính\nGRIP\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n2 sản phẩm\nSản phẩm trong Đã lưu\n2 sản phẩm\nĐóng quản lý\nChia sẻ\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nXóa khỏi danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nXóa khỏi danh sách",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/catalog"
+          ],
+          [
+            "Đã lưu\n2 sản phẩm",
+            "#/saved?list=default"
+          ]
+        ],
+        "sha256": "2239089bd513a93a24ca645e273d143739ee9c0811ae56a0a2d82865254ef9c9",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll_width": 390
+      }
+    },
+    {
+      "id": "saved-unavailable-desktop",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Same saved in-stock→unavailable after actual terminal, membership 2 and no direct Add",
+        "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để quay lại khi bạn sẵn sàng mua.\n\nDanh sách của bạn\nĐã lưu\n2 sản phẩm\n\nDanh sách mới là riêng tư cho đến khi bạn bật chia sẻ.\n\nĐã lưu\n2 sản phẩm\nĐóng quản lý\nChia sẻ\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nXóa khỏi danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nXóa khỏi danh sách",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/catalog"
+          ],
+          [
+            "Khám phá",
+            "#/catalog"
+          ],
+          [
+            "Bộ sưu tập",
+            "#/collections"
+          ],
+          [
+            "Về GRIP",
+            "#/content"
+          ],
+          [
+            "Tìm kiếm",
+            "#/search"
+          ],
+          [
+            "Đã lưu\n2 sản phẩm",
+            "#/saved?list=default"
+          ]
+        ],
+        "sha256": "f3bb6d93e58ae870c772ceecd1e41c13487a10e06481d76ab3076881553b376a",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll_width": 1440
+      }
+    }
+  ]
+}
