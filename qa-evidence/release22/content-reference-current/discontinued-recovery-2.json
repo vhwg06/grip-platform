@@ -1,0 +1,186 @@
+{
+  "candidate": "3426ea3a0c592a0b0bce924401239c155f278faa",
+  "cases": [
+    {
+      "id": "public-disabled-category-390",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Fresh same published article after category inactive; no broken CTA or stale product",
+        "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nQA heading after Catalog blocks",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/catalog"
+          ],
+          [
+            "Ý tưởng",
+            "#/content"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Ghế băng Mộc",
+            "#/products/moc"
+          ],
+          [
+            "Xem chi tiết",
+            "#/products/moc"
+          ]
+        ],
+        "sha256": "b490d2cbdbc52a4c447eecf6a613b98b1b86a3b1c981114e0e04916c0290a19d",
+        "viewport": [
+          390,
+          1764
+        ],
+        "scroll_width": 390
+      }
+    },
+    {
+      "id": "public-degradation-assertions",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "single_omitted": true,
+        "product_price_absent": true,
+        "valid_moc": false,
+        "category_cta_absent": true,
+        "body_retained": true,
+        "heading_retained": true
+      }
+    },
+    {
+      "id": "staff-repair-picker-after-invalid",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "đổi.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Đoạn văn\nLên\nXuống\n\nQA prose retained, choose furniture based on actual Catalog.\n\nXóa\nSửa\n2. Sản phẩm\nLên\nXuống\nLọc sản phẩm theo tên\nSản phẩm\nChọn sản phẩm\nSản phẩm không khả dụng\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\nXóa\nThu gọn\n3. Nhóm sản phẩm\nLên\nXuống\n\nGhế băng Mộc · Sản phẩm không khả dụng\n\nXóa\nSửa\n4. Danh mục\nLên\nXuống\n\nDanh mục không khả dụng\n\nXóa\nSửa\n5. Tiêu đề mục\nLên\nXuống\n\nQA heading after Catalog blocks\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nĐoạn văn\n02\nSản phẩm\n03\nNhóm sản phẩm\n04\nDanh mục\n05\nTiêu đề mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nĐã xuất bản\n\nBản công khai chỉ thay đổi khi xuất bản.\n\nChưa sẵn sàng xuất bản\nKhối sản phẩm tham chiếu mục không còn khả dụng.\nKhối 4: Danh mục tham chi",
+        "publish_enabled": false,
+        "choices": [
+          "Chọn sản phẩm",
+          "Sản phẩm không khả dụng",
+          "Ghế băng Mộc",
+          "Ghế băng Noma",
+          "Ghế băng Cella"
+        ]
+      }
+    },
+    {
+      "id": "valid-moc-card-correction",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "actual_hrefs": [
+          [
+            "",
+            "#/products/moc"
+          ],
+          [
+            "Ghế băng Mộc",
+            "#/products/moc"
+          ],
+          [
+            "Xem chi tiết",
+            "#/products/moc"
+          ]
+        ],
+        "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nQA heading after Catalog blocks",
+        "note": "Earlier equality count==1 false because multiple accessible links to same single valid card; one named heading link plus Xem chi tiết and image link, actual valid Mộc retained."
+      }
+    },
+    {
+      "id": "editor-repair-draft-ready",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "publish_enabled": true,
+        "text": " đọc.\n\nBản nháp sau khi xuất bản\n\nBản đang live giữ nguyên cho đến khi xuất bản thay đổi.\n\nĐang live\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nBản đang công khai trên cửa hàng.\nBản nháp đã lưu\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nChưa hiển thị công khai.\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Đoạn văn\nLên\nXuống\n\nQA prose retained, choose furniture based on actual Catalog.\n\nXóa\nSửa\n2. Sản phẩm\nLên\nXuống\n\nGhế băng Noma\n\nXóa\nSửa\n3. Nhóm sản phẩm\nLên\nXuống\n\nGhế băng Mộc\n\nXóa\nSửa\n4. Danh mục\nLên\nXuống\n\nGhế băng\n\nXóa\nSửa\n5. Tiêu đề mục\nLên\nXuống\n\nQA heading after Catalog blocks\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nĐoạn văn\n02\nSản phẩm\n03\nNhóm sản phẩm\n04\nDanh mục\n05\nTiêu đề mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nĐã xuất bản\n\nBản công khai chỉ thay đổi khi xuất bản.\n\nBản đã lưu có thay đổi chưa xuất bản.\n\nĐủ điều kiện xuất bản bản đã lưu.\n\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung"
+      }
+    },
+    {
+      "id": "repair-draft-not-live",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nQA heading after Catalog blocks",
+        "no_new_noma": true
+      }
+    },
+    {
+      "id": "staff-corrected-private-preview",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Current corrected working draft with Noma, Mộc, valid Ghế băng, public remains old degraded version",
+        "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Quay lại bản nháp\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá ghế băng →\nQA heading after Catalog blocks",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/admin/products"
+          ],
+          [
+            "Sản phẩm",
+            "#/admin/products"
+          ],
+          [
+            "Khuyến mãi",
+            "#/admin/promotions"
+          ],
+          [
+            "Business Solutions",
+            "#/admin/business"
+          ],
+          [
+            "← Quay lại bản nháp",
+            "#/admin/content/[synthetic-id]"
+          ],
+          [
+            "Ý tưởng",
+            "#/content"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Ghế băng Noma",
+            "#/products/noma"
+          ],
+          [
+            "Xem chi tiết",
+            "#/products/noma"
+          ],
+          [
+            "Ghế băng Mộc",
+            "#/products/moc"
+          ],
+          [
+            "Xem chi tiết",
+            "#/products/moc"
+          ],
+          [
+            "Khám phá ghế băng →",
+            "#/catalog?category=bench"
+          ]
+        ],
+        "sha256": "944e9860e3eeb48f1348a73cf86c90a01ecff239478f112d73931d8a33ff1571",
+        "viewport": [
+          1440,
+          1500
+        ],
+        "scroll_width": 1440
+      }
+    }
+  ]
+}
