@@ -1,0 +1,3 @@
+# R33 buyer-contact backend integration checkpoint
+
+Exact R32 base `918f347ab57acbbf5a84247742a9ff456d39bdb5`, verified owner `5495b711118b813ef5b094aab0594c748fff4b67`. Three exact backend source blobs and remote verified owner note; local 57 backend runtime inputs match the compiled/tested owner byte-for-byte. Rust33/33, four pure dummy phone validation, normalization and identical replay logic tests; actual isolated normal GET checkout/options and startup PASS. No placement/confirmation/replay/lookup request even invalid, no checkout quote, order/review/charge/reservation/provider/outbound. Historical exact read-only replay real behavior unverified. No new schema or frontend scope yet; Commerce and Reviews final pending, not frozen candidate.
