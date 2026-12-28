@@ -21,16 +21,17 @@
  a {text-decoration:none;} .brand {font:600 18px/24px var(--font);} nav{display:flex;gap:clamp(18px,2.8vw,40px);align-items:center;}
  nav a{font:500 13px/18px var(--font);color:var(--accent);white-space:nowrap;}nav a:hover{text-decoration:underline;text-underline-offset:4px;}
  .operator b,.operator small{display:block}.operator small{font-size:11px}.operator{margin-left:auto;font:500 13px/18px var(--font);color:var(--muted);padding-right:min(6vw,88px);}
- @media(max-width:700px){.inside{gap:16px;padding:0 16px;height:auto;min-height:64px;}nav{gap:12px;overflow:auto;min-width:0;}nav a{font-size:12px;} .operator{padding-right:0;min-width:64px;max-width:120px;overflow-wrap:anywhere;font-size:11px;}}
- /* At 320px keep every duplicated shortcut in view instead of clipping the
-    last link inside a horizontal scroller. Normal 390px/tablet layouts remain. */
- @media(max-width:359px){
-  .inside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:8px 16px;}
+ /* Keep the complete general-admin shortcut row visible at mobile widths.
+    The Catalog and Business workspace shells keep their dedicated menus below. */
+ @media(max-width:700px){
+  .inside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:8px 16px;height:auto;min-height:64px;}
   .brand{grid-row:1;grid-column:1}
-  .operator{grid-row:1;grid-column:2;min-width:0;margin-left:0;text-align:right}
-  nav{grid-row:2;grid-column:1/-1;flex-wrap:wrap;gap:6px 12px;overflow:visible;}
-  nav a{white-space:normal;overflow-wrap:anywhere;}
+  .operator{grid-row:1;grid-column:2;min-width:0;max-width:120px;margin-left:0;padding-right:0;text-align:right;overflow-wrap:anywhere;font-size:11px;}
+  nav{grid-row:2;grid-column:1/-1;flex-wrap:wrap;gap:6px 12px;overflow:visible;min-width:0;}
+  nav a{white-space:normal;overflow-wrap:anywhere;font-size:12px;}
  }
+ /* Preserve the Catalog list/workspace operator spacing and alignment. */
+ @media(min-width:360px) and (max-width:700px){.catalog-shell .operator{min-width:64px;text-align:left}}
 
  .business-shell{background:var(--surface)}
  .business-shell .inside{gap:18px;height:63px}
