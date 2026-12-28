@@ -1,4 +1,5 @@
 import type { CartLine,PackDetails } from './domain';
+import {orderPagePath,type OrderPage} from './order-pagination.ts';
 import {currentAssemblyConsent} from './assembly-consent.ts';
 import type {Accepted,DeliveryOption,FulfillmentInput,BusinessSource,Pricing,QuoteSnapshot} from './checkout-state';
 
@@ -22,7 +23,7 @@ export interface OrderService {
   lookup(reference:string,phone:string):Promise<LookupOrder>;fulfillment(id:string):Promise<FulfillmentView>;
   reschedule(id:string,group:string,slot:string,version:number):Promise<FulfillmentView>; receipt(id:string):Promise<{kind:string;reference:string;issued_at:string;currency:string;items:ApiLine[];total_vnd:number;note:string}>;
   cases():Promise<ApiCase[]>;support(id:string,line_id:string,quantity:number,intent:string,description:string):Promise<ApiCase>;
-  list():Promise<ApiOrder[]>; detail(id:string):Promise<ApiOrder>;
+  list():Promise<ApiOrder[]>; listPage(limit:number,cursor?:string|null):Promise<OrderPage<ApiOrder>>; detail(id:string):Promise<ApiOrder>;
   options(zone:string):Promise<{options:DeliveryOption[]}>; price(lines:CartLine[],coupon:string):Promise<Pricing>;
   quote(lines:CartLine[],f:FulfillmentInput,coupon:string,source:BusinessSource|null):Promise<Accepted>;
   businesses():Promise<{id:string;name:string;status:string}[]>; addresses():Promise<{id:string;label:string;contact:string;address:string;primary:boolean}[]>;
@@ -74,6 +75,7 @@ export function makeOrderApi(baseUrl:string,fetcher:typeof fetch=fetch):OrderSer
     price:(lines,coupon)=>request('/promotions/quote','POST',{items:items(lines),coupon_code:coupon||null}),
     quote:(lines,f,coupon,source)=>request('/checkout/quote','POST',{items:items(lines),zone:f.zone,option_id:f.option_id,slot:f.slot,assembly_lines:f.assembly_lines,assembly_consent:currentAssemblyConsent(f,lines),alternate_collector:f.alternate_collector.trim()||null,coupon_code:coupon||null,business_id:source?.businessId||null,handoff_id:source?.handoffId||null}),
     list:()=>request('/orders'),
+    listPage:(limit,cursor=null)=>request(orderPagePath(limit,cursor)),
     detail:(id)=>request('/orders/'+encodeURIComponent(id)),
     place:async(lines,fields,quoteId,method='cod',attemptId,handoffRevalidationAccepted=false)=>{
       // API establishes inventory/prices itself; it never accepts a client-supplied total.
