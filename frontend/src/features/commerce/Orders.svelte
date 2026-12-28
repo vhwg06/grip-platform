@@ -1,6 +1,7 @@
 <script lang="ts">
   
   import type {ApiOrder, ApiLine, OrderService, LookupOrder} from './api';
+  import {createOrderHistoryPager,emptyOrderHistory,ORDER_PAGE_SIZE} from './order-pagination';
   import {orders,cancelMockOrder,addDeliveredExample} from './cart';
   import {money} from './domain';
   import {dateText,errText,navigate,statusLabel,toView} from './order-view';
@@ -14,14 +15,20 @@
   let {api,path}:{api:OrderService|null;path:string}=$props();
   const bits=$derived(path.split('/').filter(Boolean));const tracking=$derived(bits[1]==='track');
   const id=$derived(tracking?'':bits[1]||'');const cancel=$derived(bits[2]==='cancel');
-  let visibleCount=$state(10);
+  let visibleCount=$state(10);let history=$state(emptyOrderHistory<ApiOrder>());
+  const historyPager=createOrderHistoryPager<ApiOrder>(state=>history=state);
   let live=$state<ApiOrder[]>([]),pending=$state(false),loadError=$state(''),actionError=$state(''),nonce=$state(0),busy=$state(false);
   let cancelledRef=$state(''),refreshRequired=$state(false);
   let lookup=$state(''),lookupPhone=$state(''),lookupResult=$state(''),found=$state<LookupOrder|null>(null);
-  const rows=$derived(api?live:$orders.map(toView)); const paged=$derived(rows.slice(0,visibleCount));const selected=$derived(rows.find(o=>o.id===id)); const snap=$derived(selected?.checkout_snapshot); 
-  $effect(()=>{const ref=id;void nonce;visibleCount=10;actionError='';loadError='';refreshRequired=false;if(!api||tracking){pending=false;return;}
-    let current=true;pending=true;live=[];const result=ref?api.detail(ref).then(o=>[o]):api.list();
-    result.then(a=>{if(current)live=a}).catch(e=>{if(current)loadError=errText(e)}).finally(()=>{if(current)pending=false});
+  const rows=$derived(api?(id?live:history.orders):$orders.map(toView)); const paged=$derived(api?rows:rows.slice(0,visibleCount));const selected=$derived(rows.find(o=>o.id===id)); const snap=$derived(selected?.checkout_snapshot);
+  const listScope=$derived(!!api&&!id&&!tracking);
+  const loading=$derived(listScope?history.initialPending:pending);
+  const routeError=$derived(listScope?history.initialError:loadError);
+  $effect(()=>{const ref=id,service=api,isTracking=tracking;void nonce;visibleCount=10;actionError='';loadError='';refreshRequired=false;live=[];
+    if(!service||isTracking){historyPager.clear();pending=false;return;}
+    if(!ref){pending=false;void historyPager.start(cursor=>service.listPage(ORDER_PAGE_SIZE,cursor));return ()=>historyPager.cancel();}
+    historyPager.clear();let current=true;pending=true;
+    service.detail(ref).then(o=>{if(current)live=[o]}).catch(e=>{if(current)loadError=errText(e)}).finally(()=>{if(current)pending=false});
     return ()=>{current=false};
   });
   async function track(e:SubmitEvent){e.preventDefault();found=null;lookupResult='';if(api){if(busy)return;busy=true;try{found=await api.lookup(lookup.trim(),lookupPhone.trim())}catch(e){lookupResult=errText(e)}finally{busy=false}return;}const needle=lookup.trim().toLowerCase();const hit=rows.find(o=>(o.code||o.id).toLowerCase()===needle||o.id.toLowerCase()===needle);if(hit)navigate('/orders/'+encodeURIComponent(hit.id));else lookupResult='Không tìm thấy đơn phù hợp trong phiên này. Hãy kiểm tra mã đơn.';}
@@ -38,10 +45,10 @@
   const orderLink=(o:ApiOrder)=>'#/orders/'+encodeURIComponent(o.id);
 
 </script>
-<div class={['gr-commerce',(tracking||cancel||(!id&&!pending&&!rows.length)) && 'narrow',cancel&&'cancel-focus']}>
+<div class={['gr-commerce',(tracking||cancel||(!id&&!loading&&!rows.length)) && 'narrow',cancel&&'cancel-focus']}>
   {#if cancel&&selected}<a class="back" href={orderLink(selected)}>Quay lại đơn hàng</a>{:else if id||tracking}<a class="back" href="#/orders">← Đơn hàng của tôi</a>{/if}
-  {#if pending}<section class="empty" role="status"><h1>Đang tải đơn hàng…</h1></section>
-  {:else if loadError}<section class="empty">{#if id&&cancelledRef===id}<h1>Yêu cầu hủy đã thành công</h1><p>Đơn đã được xác nhận hủy, nhưng chưa tải lại được chi tiết mới nhất.</p>{:else}<h1>Chưa tải được đơn hàng</h1>{/if}<p class="error" role="alert">{loadError}</p><Button onclick={()=>nonce++}>Thử lại</Button></section>
+  {#if loading}<section class="empty" role="status"><h1>Đang tải đơn hàng…</h1></section>
+  {:else if routeError}<section class="empty">{#if id&&cancelledRef===id}<h1>Yêu cầu hủy đã thành công</h1><p>Đơn đã được xác nhận hủy, nhưng chưa tải lại được chi tiết mới nhất.</p>{:else}<h1>Chưa tải được đơn hàng</h1>{/if}<p class="error" role="alert">{routeError}</p><Button onclick={()=>nonce++}>Thử lại</Button></section>
   {:else if tracking}
     <h1>Tra cứu đơn hàng</h1><p class="muted">{api?'Nhập mã đơn và số điện thoại đã dùng khi đặt. Kết quả chỉ cho phép xem.':'Nhập mã để mở đơn demo thuộc phiên của bạn.'}</p>
     <form class="stack" onsubmit={track}><Input label="Mã đơn hàng" bind:value={lookup} required autocomplete="off"/>{#if api}<Input label="Số điện thoại đặt hàng" bind:value={lookupPhone} required type="tel" autocomplete="tel"/>{/if}<Button type="submit" disabled={busy}>{busy?'Đang tra…':'Tra cứu'}</Button>{#if lookupResult}<p class="error" role="status">{lookupResult}</p>{/if}</form>
@@ -65,7 +72,7 @@
   {:else}
     <div class="block-title"><div><h1>Đơn hàng của tôi</h1><p class="muted">Theo dõi trạng thái và xem lại các đơn đã đặt.</p></div><a href="#/orders/track">Tra cứu đơn hàng</a></div>
     {#if !rows.length}<div class="empty"><h2>Bạn chưa có đơn hàng</h2><p class="muted">Đơn hàng mới sẽ xuất hiện tại đây.</p><div class="actions"><a class="call" href="#/catalog">Khám phá sản phẩm</a>{#if !api}<Button variant="secondary" onclick={()=>navigate('/orders/'+addDeliveredExample())}>Xem đơn demo đã giao</Button>{/if}</div></div>
-    {:else}<h2>Danh sách đơn hàng</h2><ul class="order-list">{#each paged as o(o.id)}<li><div><small>Đơn hàng · {dateText(o.created_at)}</small><strong>{o.code||o.id}</strong><p>{o.items.map(l=>l.name).join(' · ')}</p></div><div><small>Trạng thái</small><StatusBadge tone={gotOrder(o.status)?'success':'neutral'}>{statusLabel[o.status]||o.status}</StatusBadge></div><OrderListFulfillment {api} orderId={o.id}/><div><small>Tổng cộng</small><strong>{money(o.total_vnd)}</strong></div><a href={orderLink(o)}>Xem đơn →</a></li>{/each}</ul>{#if paged.length<rows.length}<Button variant="secondary" onclick={()=>visibleCount+=10}>Xem thêm đơn hàng</Button>{/if}{/if}
+    {:else}<h2>Danh sách đơn hàng</h2><ul class="order-list">{#each paged as o(o.id)}<li><div><small>Đơn hàng · {dateText(o.created_at)}</small><strong>{o.code||o.id}</strong><p>{o.items.map(l=>l.name).join(' · ')}</p></div><div><small>Trạng thái</small><StatusBadge tone={gotOrder(o.status)?'success':'neutral'}>{statusLabel[o.status]||o.status}</StatusBadge></div><OrderListFulfillment {api} orderId={o.id}/><div><small>Tổng cộng</small><strong>{money(o.total_vnd)}</strong></div><a href={orderLink(o)}>Xem đơn →</a></li>{/each}</ul>{#if api}{#if history.moreError}<p class="error" role="alert">{history.moreError}</p>{/if}{#if history.nextCursor!==null}<Button variant="secondary" disabled={history.morePending} aria-busy={history.morePending} onclick={()=>historyPager.more()}>{history.morePending?'Đang tải thêm…':history.moreError?'Thử tải thêm đơn hàng':'Xem thêm đơn hàng'}</Button>{/if}{:else if paged.length<rows.length}<Button variant="secondary" onclick={()=>visibleCount+=10}>Xem thêm đơn hàng</Button>{/if}{/if}
     <a href="#/aftersales">Yêu cầu sau mua</a>
   {/if}
 </div>

@@ -2,7 +2,7 @@
  import './account-visual.css';import AccountConfirm from './AccountConfirm.svelte';
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
  import {savedSelections,refreshSavedSelections} from './selection-saved';import {myBusinesses,type Business} from './membership';import { onMount } from 'svelte'; import * as data from './account-data'; import {viewer} from './session';
- import {api,LIVE, messageOf } from './api'; import { signOut, type Person } from './session'; import { savedIds,refreshSaved } from './saved';import {orders as demoOrders} from '../commerce/cart';import {statusLabel} from '../commerce/order-view';import {formatPrice} from '../storefront/catalog';
+ import {api,LIVE, messageOf } from './api'; import { signOut, type Person } from './session'; import { savedIds,refreshSaved } from './saved';import {orders as demoOrders} from '../commerce/cart';import {statusLabel} from '../commerce/order-view';import {orderPagePath,mergeOrderPage,RECENT_ORDER_SIZE,type OrderPage} from '../commerce/order-pagination';import {formatPrice} from '../storefront/catalog';
  import { loadValue, saveValue, isRecord } from './storage';
  import Membership from './Membership.svelte';
  let {url,person}:{url:URL;person:Person}=$props();
@@ -14,7 +14,18 @@
  const seed:Address[]=[{id:'home',label:'Nhà',contact:'Minh Anh · 0900 000 001',address:'Địa chỉ mẫu tại Thành phố Hồ Chí Minh',primary:true},{id:'office',label:'Văn phòng',contact:'Minh Anh · 0900 000 001',address:'Địa chỉ văn phòng mẫu tại Hà Nội',primary:false}];
  const valid=(x:unknown):x is Address[]=>Array.isArray(x)&&x.length<=100&&x.every(v=>isRecord(v)&&['id','label','contact','address'].every(k=>typeof v[k]==='string')&&typeof v.primary==='boolean');
  let addresses=$state<Address[]>(LIVE?[]:loadValue('grip:v1:demo-delivery',seed,valid));
- let liveOrders=$state<{id:string;code:string;status:string;total_vnd:number;created_at:string}[]>([]),orderErr=$state(''),orderPending=$state(LIVE);
+ type RecentOrder={id:string;code:string;status:string;total_vnd:number;created_at:string};
+ let liveOrders=$state<RecentOrder[]>([]),orderErr=$state(''),orderPending=$state(LIVE),orderNonce=$state(0);
+ $effect(()=>{
+   const route=section,account=person.id;void orderNonce;
+   liveOrders=[];orderErr='';
+   if(!LIVE||route!=='overview'){orderPending=false;return}
+   let current=true;orderPending=true;
+   void api<OrderPage<RecentOrder>>(orderPagePath(RECENT_ORDER_SIZE)).then(page=>{
+     if(current&&person.id===account)liveOrders=mergeOrderPage([],page,null,RECENT_ORDER_SIZE).orders;
+   }).catch(e=>{if(current)orderErr=messageOf(e)}).finally(()=>{if(current)orderPending=false});
+   return ()=>{current=false};
+ });
  let previewOrders=$derived(LIVE?liveOrders.slice(0,2):$demoOrders.slice(0,2).map(o=>({id:o.id,code:o.id,status:o.status,total_vnd:o.total,created_at:o.createdAt})));
  let oldPassword=$state(''),newPassword=$state(''),editCredential=$state(false),securityNote=$state('');
  async function changePassword(e:SubmitEvent){e.preventDefault();if(!LIVE||busy)return;busy=true;actionError='';try{await api('/me/password','POST',{current_password:oldPassword,new_password:newPassword});editCredential=false;securityNote='Đã đổi mật khẩu và cập nhật phiên đăng nhập.'}catch(e){actionError=messageOf(e)}finally{busy=false;oldPassword='';newPassword=''}}
@@ -26,7 +37,6 @@
  let display=$derived(LIVE?liveProfile?.display_name??person.display_name:demoProfile.name);
  onMount(()=>{void refreshSaved().catch(e=>actionError=messageOf(e));void refreshSavedSelections().catch(e=>actionError=messageOf(e));if(LIVE){
    void myBusinesses().then(bs=>businesses=bs).catch(e=>actionError=messageOf(e));
-   void api<typeof liveOrders>('/orders').then(rows=>liveOrders=rows).catch(e=>orderErr=messageOf(e)).finally(()=>orderPending=false);
    void Promise.all([data.getProfile(),data.getAddresses()]).then(([p,ads])=>{liveProfile=p;addresses=ads}).catch(e=>actionError=messageOf(e))}});
  let addressEditor=$state<'add'|'edit'|'delete'|''>(''),addressId=$state(''),label=$state(''),contact=$state(''),address=$state(''),primary=$state(false);
  const resetAddress=()=>{addressEditor='';addressId='';actionError='';};
@@ -50,7 +60,7 @@
  <article class="stack">
  {#if section==='overview'}
   <header class="stack sm"><h1>Tài khoản của tôi</h1><p class="muted">Thông tin và hoạt động của bạn tại GRIP.</p></header>
-  <div class="wide overview-grid"><div class="stack overview-left"><h2 class="greeting">Xin chào, {display}</h2><div class="panel stack recent-orders"><h3>Đơn hàng gần đây</h3>{#if orderPending}<small>Đang tải đơn hàng…</small>{:else if orderErr}<p role="alert">{orderErr}</p>{:else}{#each previewOrders as o}<div class="line-item stack sm"><strong>{o.code}</strong><small>{new Date(o.created_at).toLocaleDateString('vi-VN')} · {formatPrice(o.total_vnd)} · {Object.hasOwn(statusLabel,o.status)?statusLabel[o.status]:'Trạng thái chưa xác định'}</small><a href={'#/orders/'+o.id} class="link">Xem chi tiết</a></div>{:else}<p class="muted">Bạn chưa có đơn hàng.</p>{/each}{/if}<a class="link" href="#/orders">Xem đơn hàng của tôi</a></div>
+  <div class="wide overview-grid"><div class="stack overview-left"><h2 class="greeting">Xin chào, {display}</h2><div class="panel stack recent-orders"><h3>Đơn hàng gần đây</h3>{#if orderPending}<small>Đang tải đơn hàng…</small>{:else if orderErr}<p role="alert">{orderErr}</p><Button compact variant="secondary" onclick={()=>orderNonce++}>Thử lại đơn hàng</Button>{:else}{#each previewOrders as o}<div class="line-item stack sm"><strong>{o.code}</strong><small>{new Date(o.created_at).toLocaleDateString('vi-VN')} · {formatPrice(o.total_vnd)} · {Object.hasOwn(statusLabel,o.status)?statusLabel[o.status]:'Trạng thái chưa xác định'}</small><a href={'#/orders/'+o.id} class="link">Xem chi tiết</a></div>{:else}<p class="muted">Bạn chưa có đơn hàng.</p>{/each}{/if}<a class="link" href="#/orders">Xem đơn hàng của tôi</a></div>
   <div class="panel between saved-shortcut"><div><h3>Đã lưu</h3><small>{$savedIds.length+$savedSelections.length} lựa chọn trong danh sách</small></div><a class="link" href="#/account/saved">Mở danh sách</a></div></div>
   <aside class="stack overview-aside"><div class="panel stack sm delivery-summary"><h3>Thông tin giao hàng</h3>{#if currentAddress}<strong>{currentAddress.label}</strong><small>{currentAddress.contact}</small><p>{currentAddress.address}</p>{:else}<p class="muted">Chưa có địa chỉ hiển thị.</p>{/if}<a class="link" href="#/account/delivery">Quản lý địa chỉ</a></div>
    <div class="panel stack sm personal-summary"><h3>Thông tin cá nhân</h3><p>{display}</p><small>{person.email}</small><a class="link" href="#/account/personal">Quản lý</a></div>
