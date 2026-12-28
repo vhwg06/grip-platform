@@ -7,6 +7,7 @@
   import Button from '../../lib/foundation/Button.svelte';
   import StatusBadge from '../../lib/foundation/StatusBadge.svelte';
   import OrderCancellation from './OrderCancellation.svelte';
+  import OrderListFulfillment from "./OrderListFulfillment.svelte";
   import Fulfillment from './Fulfillment.svelte';
   import {historicalAllocationLabel,packName,packQuantityLabel,configurationWithoutPack,packUnit,packCompositionLabel} from './purchase-labels';
   import Input from '../../lib/foundation/Input.svelte';
@@ -64,11 +65,12 @@
   {:else}
     <div class="block-title"><div><h1>Đơn hàng của tôi</h1><p class="muted">Theo dõi trạng thái và xem lại các đơn đã đặt.</p></div><a href="#/orders/track">Tra cứu đơn hàng</a></div>
     {#if !rows.length}<div class="empty"><h2>Bạn chưa có đơn hàng</h2><p class="muted">Đơn hàng mới sẽ xuất hiện tại đây.</p><div class="actions"><a class="call" href="#/catalog">Khám phá sản phẩm</a>{#if !api}<Button variant="secondary" onclick={()=>navigate('/orders/'+addDeliveredExample())}>Xem đơn demo đã giao</Button>{/if}</div></div>
-    {:else}<h2>Danh sách đơn hàng</h2><ul class="order-list">{#each paged as o(o.id)}<li><div><small>Đơn hàng · {dateText(o.created_at)}</small><strong>{o.code||o.id}</strong><p>{o.items.map(l=>l.name).join(' · ')}</p></div><div><small>Trạng thái</small><StatusBadge tone={gotOrder(o.status)?'success':'neutral'}>{statusLabel[o.status]||o.status}</StatusBadge></div><div><small>Tổng cộng</small><strong>{money(o.total_vnd)}</strong></div><a href={orderLink(o)}>Xem đơn →</a></li>{/each}</ul>{#if paged.length<rows.length}<Button variant="secondary" onclick={()=>visibleCount+=10}>Xem thêm đơn hàng</Button>{/if}{/if}
+    {:else}<h2>Danh sách đơn hàng</h2><ul class="order-list">{#each paged as o(o.id)}<li><div><small>Đơn hàng · {dateText(o.created_at)}</small><strong>{o.code||o.id}</strong><p>{o.items.map(l=>l.name).join(' · ')}</p></div><div><small>Trạng thái</small><StatusBadge tone={gotOrder(o.status)?'success':'neutral'}>{statusLabel[o.status]||o.status}</StatusBadge></div><OrderListFulfillment {api} orderId={o.id}/><div><small>Tổng cộng</small><strong>{money(o.total_vnd)}</strong></div><a href={orderLink(o)}>Xem đơn →</a></li>{/each}</ul>{#if paged.length<rows.length}<Button variant="secondary" onclick={()=>visibleCount+=10}>Xem thêm đơn hàng</Button>{/if}{/if}
     <a href="#/aftersales">Yêu cầu sau mua</a>
   {/if}
 </div>
 
 <style>
 .gr-commerce.cancel-focus{max-width:720px;padding:24px 64px 80px;background:var(--surface)}@media(max-width:600px){.gr-commerce.cancel-focus{padding:24px 24px 60px}}
+@media(max-width:650px){.gr-commerce :global(.order-list>li>.fulfillment-summary){flex-basis:100%}}
 </style>
