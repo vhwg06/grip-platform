@@ -1,0 +1,370 @@
+{
+  "candidate": "948a06fa166f6db0cec0db598e9e847802c20572",
+  "cases": [
+    {
+      "id": "SC-GREEN-PUBLIC-004",
+      "status": "PASS",
+      "observed": {
+        "exact": {
+          "variant": {
+            "id": "[synthetic-id-1]",
+            "sku": "qa-rm",
+            "label": "Red · M",
+            "price_vnd": 120000,
+            "finish": "Red",
+            "size": "M",
+            "pack": "",
+            "pack_details": null,
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "[synthetic-id-2]": "[synthetic-id-3]",
+              "[synthetic-id-4]": "[synthetic-id-5]"
+            },
+            "technical": []
+          },
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "[synthetic-id-4]",
+              "code": "qa_color",
+              "label": "QA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "enum",
+              "values": [
+                {
+                  "value": "[synthetic-id-5]",
+                  "label": "Red",
+                  "key": "e:red",
+                  "active": true
+                }
+              ]
+            },
+            {
+              "definition_id": "[synthetic-id-2]",
+              "code": "qa_letter",
+              "label": "QA Letter Size",
+              "role": "size",
+              "active": true,
+              "kind": "enum",
+              "values": [
+                {
+                  "value": "[synthetic-id-3]",
+                  "label": "M",
+                  "key": "e:m",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        },
+        "missing": {
+          "variant": null,
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "[synthetic-id-4]",
+              "code": "qa_color",
+              "label": "QA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "enum",
+              "values": [
+                {
+                  "value": "[synthetic-id-5]",
+                  "label": "Red",
+                  "key": "e:red",
+                  "active": true
+                }
+              ]
+            },
+            {
+              "definition_id": "[synthetic-id-2]",
+              "code": "qa_letter",
+              "label": "QA Letter Size",
+              "role": "size",
+              "active": true,
+              "kind": "enum",
+              "values": [
+                {
+                  "value": "[synthetic-id-3]",
+                  "label": "M",
+                  "key": "e:m",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        },
+        "partial": {
+          "variant": null,
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "[synthetic-id-4]",
+              "code": "qa_color",
+              "label": "QA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "enum",
+              "values": [
+                {
+                  "value": "[synthetic-id-5]",
+                  "label": "Red",
+                  "key": "e:red",
+                  "active": true
+                }
+              ]
+            },
+            {
+              "definition_id": "[synthetic-id-2]",
+              "code": "qa_letter",
+              "label": "QA Letter Size",
+              "role": "size",
+              "active": true,
+              "kind": "enum",
+              "values": [
+                {
+                  "value": "[synthetic-id-3]",
+                  "label": "M",
+                  "key": "e:m",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        },
+        "unexpected": {
+          "variant": null,
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "[synthetic-id-4]",
+              "code": "qa_color",
+              "label": "QA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "enum",
+              "values": []
+            },
+            {
+              "definition_id": "[synthetic-id-2]",
+              "code": "qa_letter",
+              "label": "QA Letter Size",
+              "role": "size",
+              "active": true,
+              "kind": "enum",
+              "values": []
+            }
+          ]
+        },
+        "inactive": {
+          "variant": null,
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "[synthetic-id-4]",
+              "code": "qa_color",
+              "label": "QA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "enum",
+              "values": [
+                {
+                  "value": "[synthetic-id-5]",
+                  "label": "Red",
+                  "key": "e:red",
+                  "active": true
+                }
+              ]
+            },
+            {
+              "definition_id": "[synthetic-id-2]",
+              "code": "qa_letter",
+              "label": "QA Letter Size",
+              "role": "size",
+              "active": true,
+              "kind": "enum",
+              "values": []
+            }
+          ]
+        },
+        "not_sale_ready": {
+          "variant": null,
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "[synthetic-id-4]",
+              "code": "qa_color",
+              "label": "QA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "enum",
+              "values": []
+            },
+            {
+              "definition_id": "[synthetic-id-2]",
+              "code": "qa_letter",
+              "label": "QA Letter Size",
+              "role": "size",
+              "active": true,
+              "kind": "enum",
+              "values": [
+                {
+                  "value": "[synthetic-id-3]",
+                  "label": "M",
+                  "key": "e:m",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "SC-GREEN-PUBLIC-008",
+      "status": "PASS",
+      "observed": {
+        "items": [
+          {
+            "id": "qa-red-m",
+            "slug": "qa-red-m",
+            "name": "QA Red M",
+            "description": "Sản phẩm tổng hợp QA",
+            "category": "QA Handles",
+            "default_variant_id": "[synthetic-id-1]",
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "price_vnd": 120000,
+            "variant_count": 1,
+            "merchandising": null,
+            "warranty_summary": null
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "limit": 1,
+        "has_more": false
+      }
+    },
+    {
+      "id": "SC-GREEN-PUBLIC-001",
+      "status": "PASS",
+      "observed": {
+        "statuses": {
+          "grip-handle-a": 200,
+          "qa-red-m": 404,
+          "qa-bdd-draft": 404
+        },
+        "ids": [
+          "moc",
+          "noma",
+          "cella",
+          "grip-handle-a"
+        ],
+        "variants": {
+          "moc": [
+            "MOC-NATURAL",
+            "MOC-DARK"
+          ],
+          "noma": [
+            "NOMA-NATURAL",
+            "NOMA-DARK"
+          ],
+          "cella": [
+            "CELLA-NATURAL",
+            "CELLA-DARK"
+          ],
+          "grip-handle-a": [
+            "qa-red200",
+            "qa-blue300"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SC-GREEN-PUBLIC-002",
+      "status": "PASS",
+      "observed": {
+        "statuses": {
+          "grip-handle-a": 200,
+          "qa-red-m": 404,
+          "qa-bdd-draft": 404
+        },
+        "public_projection": "public-detail.json"
+      }
+    }
+  ],
+  "red_m_public_projection": {
+    "fixed_values": [],
+    "typed_dimensions": [
+      {
+        "definition_id": "[synthetic-id-4]",
+        "code": "qa_color",
+        "label": "QA Color",
+        "role": "finish",
+        "active": true,
+        "kind": "enum",
+        "values": [
+          {
+            "value": "[synthetic-id-5]",
+            "label": "Red",
+            "key": "e:red",
+            "active": true
+          }
+        ]
+      },
+      {
+        "definition_id": "[synthetic-id-2]",
+        "code": "qa_letter",
+        "label": "QA Letter Size",
+        "role": "size",
+        "active": true,
+        "kind": "enum",
+        "values": [
+          {
+            "value": "[synthetic-id-3]",
+            "label": "M",
+            "key": "e:m",
+            "active": true
+          }
+        ]
+      }
+    ],
+    "model": {
+      "id": "qa-red-m",
+      "slug": "qa-red-m",
+      "name": "QA Red M",
+      "description": "Sản phẩm tổng hợp QA",
+      "category": "QA Handles",
+      "default_variant_id": "[synthetic-id-1]",
+      "image": "/assets/storefront/21a9cbcb40e42432.webp",
+      "price_vnd": 120000,
+      "variant_count": 1,
+      "merchandising": null,
+      "warranty_summary": null
+    },
+    "variants": [
+      {
+        "id": "[synthetic-id-1]",
+        "sku": "qa-rm",
+        "label": "Red · M",
+        "price_vnd": 120000,
+        "finish": "Red",
+        "size": "M",
+        "pack": "",
+        "pack_details": null,
+        "image": "/assets/storefront/21a9cbcb40e42432.webp",
+        "typed_selection": {
+          "[synthetic-id-2]": "[synthetic-id-3]",
+          "[synthetic-id-4]": "[synthetic-id-5]"
+        },
+        "technical": []
+      }
+    ],
+    "dimensions": [],
+    "gallery": [],
+    "information": [],
+    "related": []
+  }
+}
