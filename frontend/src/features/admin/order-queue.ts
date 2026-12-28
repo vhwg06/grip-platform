@@ -1,4 +1,4 @@
-export type QueueOrder={id:string;status:string;created_at?:string;code?:string;customer_name?:string;phone?:string};
+export type QueueOrder={id:string;status:string;created_at?:string;code?:string;customer_name?:string;customer_email?:string|null;phone?:string};
 export const QUEUE_FIRST='queue-first';
 export const ACTIVE_ONLY='active-only';
 /** Operational emphasis derives only from existing canonical order lifecycle. */
@@ -16,7 +16,7 @@ function domesticVietnam(value:string):string|null{
 export function matchesOrder(row:QueueOrder,query:string):boolean{
  const term=query.trim().toLocaleLowerCase('vi-VN');
  if(!term)return true;
- if([row.id,row.code,row.customer_name].some(value=>value?.toLocaleLowerCase('vi-VN').includes(term)))return true;
+ if([row.id,row.code,row.customer_name,row.customer_email].some(value=>value?.toLocaleLowerCase('vi-VN').includes(term)))return true;
  if(!row.phone||!/^\+?[\d\s().-]+$/.test(term))return false;
  const phone=digits(row.phone), needle=digits(term);
  if(needle.length<3)return false;
