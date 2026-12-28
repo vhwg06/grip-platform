@@ -46,7 +46,11 @@ async fn cart_eligibility(State(a):State<App>,Json(i):Json<CartEligibility>)->Re
  let reason=match qty{None=>Some("unavailable"),Some(0)=>Some("out_of_stock"),Some(_) if i.requested_qty>99=>Some("quantity_limit"),Some(n) if n<i.requested_qty=>Some("insufficient_quantity"),Some(_)=>None};
  Ok(Json(Advisory{eligible:reason.is_none(),reason}))
 }
-async fn categories(State(a):State<App>)->Result<Json<Vec<String>>>{Ok(Json(sqlx::query_scalar(&format!("SELECT DISTINCT p.category {FROM} ORDER BY p.category")).fetch_all(&a.db).await?))}
+/// Current public category projection; editorial destinations also require a live Category reference.
+pub(crate) async fn current_category_names(db:&mut PgConnection,require_active:bool)->Result<Vec<String>>{
+ Ok(sqlx::query_scalar(&format!("SELECT DISTINCT p.category {FROM} AND (NOT $1::boolean OR EXISTS(SELECT 1 FROM catalog_ref_categories pc JOIN catalog_refs c ON c.id=pc.category_id WHERE pc.product_id=p.id AND c.kind='category' AND c.active AND c.name=p.category)) ORDER BY p.category")).bind(require_active).fetch_all(db).await?)
+}
+async fn categories(State(a):State<App>)->Result<Json<Vec<String>>>{let mut db=a.db.acquire().await?;Ok(Json(current_category_names(&mut db,false).await?))}
 async fn list(State(app):State<App>, Query(q):Query<ListQuery>)->Result<Json<Page>>{
   let (p,n)=(q.page.unwrap_or(1),q.limit.unwrap_or(24));
   if !(1..=100_000).contains(&p)||!(1..=100).contains(&n){return Err(bad("Trang hoặc số lượng không hợp lệ."))}

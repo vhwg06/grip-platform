@@ -55,6 +55,16 @@ async fn check_tags(tx:&mut Transaction<'_,Postgres>,d:&Doc)->Result<()> {
  let count:i64=sqlx::query_scalar("SELECT count(*) FROM editorial_taxonomy WHERE label=ANY($1)").bind(&labels).fetch_one(&mut **tx).await?;
  if count!=labels.len() as i64||labels.len()!=d.tags.len(){return Err(bad("Phân loại chưa được quản trị phê duyệt hoặc trùng lặp."));}Ok(())
 }
+// Keep the storefront's canonical browse route keys while resolving real Catalog identities.
+fn category_label(key:&str)->&str{match key{"bench"=>"Ghế băng","sofa"=>"Ghế sofa",other=>other}}
+fn category_key(label:&str)->&str{match label{"Ghế băng"=>"bench","Ghế sofa"=>"sofa",other=>other}}
+#[derive(Serialize)]struct CategoryOption{key:String,label:String}
+async fn category_options(State(a):State<App>)->Result<Json<Vec<CategoryOption>>>{
+ let mut db=a.db.acquire().await?;
+ let names=crate::catalog_public::current_category_names(&mut db,true).await?;
+ Ok(Json(names.into_iter().filter(|n|n!="all"&&category_label(category_key(n))==n)
+  .map(|label|CategoryOption{key:category_key(&label).to_owned(),label}).collect()))
+}
 async fn check_refs(tx:&mut Transaction<'_,Postgres>,d:&Doc)->Result<()>{
  check_tags(tx,d).await?;
  for b in d.blocks.iter().filter(|b|b.kind=="media"){
@@ -64,9 +74,11 @@ async fn check_refs(tx:&mut Transaction<'_,Postgres>,d:&Doc)->Result<()>{
     if !present{return Err(bad("Không tìm thấy tài nguyên hình ảnh."));}
    }
  }
- for b in d.blocks.iter().filter(|b|b.kind=="category"&&b.value!="all"){
-   let valid:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM products p JOIN catalog_public_ready_variants dv ON (dv.product_id,dv.variant_id)=(p.id,p.default_variant_id) AND dv.active AND dv.price_vnd>0 WHERE p.status='published' AND p.category=$1)").bind(&b.value).fetch_one(&mut **tx).await?;
-   if !valid{return Err(bad("Danh mục tham chiếu không còn khả dụng."));}
+ if d.blocks.iter().any(|b|b.kind=="category"&&b.value!="all"){
+   let names=crate::catalog_public::current_category_names(&mut **tx,true).await?;
+   for b in d.blocks.iter().filter(|b|b.kind=="category"&&b.value!="all"){
+    if !names.iter().any(|n|n==category_label(&b.value)){return Err(bad("Danh mục tham chiếu không còn khả dụng."));}
+   }
  }
  for b in d.blocks.iter().filter(|b|b.kind=="related"){
    let linked:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM editorial_content WHERE status='published' AND (id::text=$1 OR live->>'slug'=$1) AND id IS DISTINCT FROM (SELECT content_id FROM editorial_slugs WHERE slug=$2) AND (unpublish_at IS NULL OR unpublish_at>now()))").bind(&b.value).bind(&d.slug).fetch_one(&mut **tx).await?;
@@ -109,7 +121,7 @@ pub async fn apply_due(db:&PgPool)->Result<()>{
  Ok(())
 }
 pub fn public()->Router<App>{
- Router::new().route("/content-media/{id}",get(public_media)).route("/content-taxonomy",get(taxonomy_list)).route("/content",get(public_list)).route("/content/{slug}",get(public_one))
+ Router::new().route("/content-categories",get(category_options)).route("/content-media/{id}",get(public_media)).route("/content-taxonomy",get(taxonomy_list)).route("/content",get(public_list)).route("/content/{slug}",get(public_one))
 }
 pub fn staff()->Router<App>{
  Router::new().route("/admin/editorial-media",post(upload_media).layer(DefaultBodyLimit::max(4*1024*1024))).route("/admin/editorial-media/{id}",get(staff_media)).route("/admin/content/taxonomy",get(taxonomy_list).post(taxonomy_create)).route("/admin/content",get(staff_list).post(create))
@@ -204,4 +216,11 @@ mod tests {use super::*;
  #[test]fn controlled_taxonomy(){let mut d=doc();d.tags.push(" ".into());assert!(check_doc(&d,true).is_err());}
  #[test]fn informative_media_requires_alt(){let mut d=doc();d.blocks=vec![Block{kind:"media".into(),value:"/assets/content/photo.webp".into(),alt:None}];assert!(check_doc(&d,true).is_err());d.blocks[0].alt=Some("Phòng khách".into());assert!(check_doc(&d,true).is_ok());}
  #[test]fn validate_slug_and_asset_path(){assert!(valid_slug("abc-1"));assert!(!valid_slug("x--2"));assert!(!valid_media("/assets/../private.png"));assert!(!valid_media("//cdn/image.png"));}
+}
+
+#[cfg(test)]
+mod category_reference_tests{use super::*;
+ #[test]fn route_key_matches_catalog_label_and_legacy_input(){
+  for(name,key) in [("Ghế băng","bench"),("Ghế sofa","sofa"),("Bàn làm việc","Bàn làm việc")]{assert_eq!(category_key(name),key);assert_eq!(category_label(key),name);assert_eq!(category_label(name),name);}
+ }
 }
