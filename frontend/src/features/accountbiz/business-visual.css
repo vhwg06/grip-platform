@@ -122,3 +122,52 @@
 .public-business .handoff-shortages li{display:grid;gap:5px;border-top:1px solid #c58b3a;padding-top:12px}
 .public-business .handoff-shortages strong{font-size:14px}
 .public-business .handoff-shortages p strong{color:var(--accent)}
+/* Native intake references 1105:423/431, 475/510, 542/577 and submitted
+   609/625: compact purpose cards, integrated fields and centered confirmation.
+   Actual business selection/contact/required detail remain visible. */
+.public-business .business-purpose .choice-short,.public-business .business-purpose .purpose-info-short{display:none}
+.public-business .business-purpose .business-context{border:1px solid var(--line);border-radius:12px;min-height:104px;padding:20px;gap:8px}
+.public-business .business-purpose .business-context p,.public-business .business-purpose .business-options p,.public-business .business-purpose .business-info p{font-size:14px;line-height:20px}
+.public-business .business-purpose>.stack{gap:40px}
+.public-business .business-purpose .business-options .panel{min-height:184px;gap:16px;padding:23px;align-content:start}
+.public-business .business-purpose .business-options h2{font-size:20px;line-height:26px}
+.public-business .business-purpose .business-options .cta{margin-top:16px}
+.public-business .business-purpose .business-info{min-height:328px;padding:23px;gap:16px}
+.public-business .business-purpose .business-info h2{font-size:20px;line-height:26px}
+.public-business .business-purpose .business-info small{margin-top:48px}
+.ab.public-business .business-form{gap:12px;align-content:start}
+.public-business .business-form header{gap:6px;margin-bottom:8px}
+.public-business .business-form header p,.public-business .business-form-grid .business-info p{font-size:14px;line-height:20px}
+.public-business .business-field-grid{gap:12px 16px;align-items:start}
+.public-business .business-field-grid .intake-contact{grid-column:1/-1}
+.public-business .business-form-grid .business-info{background:#f0ebe2}
+.public-business .business-form-grid .business-info small{margin-top:20px}
+.public-business .business-sent{max-width:800px;min-height:380px;padding:23px;gap:16px;margin-bottom:0}
+.public-business .business-sent .cta{min-width:220px;margin-top:28px}
+@media(min-width:801px){
+ .ab.business-intake-page .business-shell,.ab.business-sent-page .business-shell{gap:19px}
+ .public-business .business-form{min-height:700px}
+ .ab.public-business .business-form .intake-submit{margin-top:30px;min-height:44px}
+ .public-business.business-sent-page{padding-bottom:56px}
+}
+@media(max-width:800px){
+ .public-business .business-purpose{gap:42px}
+ .public-business .business-purpose>.stack{gap:32px}
+ .public-business .business-purpose .business-context p,.public-business .business-purpose .business-options p,.public-business .business-purpose .business-info p{font-size:13px;line-height:18px}
+ .public-business .business-purpose .business-options{gap:26px}
+ .public-business .business-purpose .business-options .panel{min-height:150px;gap:10px;padding:15px}
+ .public-business .business-purpose .business-options h2{font-size:18px;line-height:24px}
+ .public-business .business-purpose .choice-full,.public-business .business-purpose .purpose-info-full{display:none}
+ .public-business .business-purpose .choice-short,.public-business .business-purpose .purpose-info-short{display:inline}
+ .public-business .business-purpose .business-options .cta{margin-top:8px;min-width:100px;min-height:40px;padding:0 16px}
+ .public-business .business-purpose .business-info{min-height:140px;gap:10px;padding:16px}
+ .public-business .business-purpose .business-info h2{font-size:16px;line-height:22px}
+ .public-business .business-purpose .business-info small{margin-top:0}
+ .ab.public-business .business-form{padding:19px;gap:10px}
+ .public-business .business-form header{margin-bottom:14px}
+ .ab.public-business .business-form .field{padding:10px 14px}
+ .public-business .business-field-grid .intake-contact{grid-column:1/-1}
+ .ab.public-business .business-form .intake-submit{min-height:44px}
+ .public-business .business-sent{min-height:480px;margin-top:40px;padding:23px}
+ .public-business .business-sent .cta{min-width:0;width:100%;margin-top:24px}
+}
