@@ -1,0 +1,171 @@
+[
+  {
+    "stage": "pdp-return-save-area",
+    "width": 390,
+    "path": "/products/moc",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Mộc\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\n\nGỗ tự nhiên\n\nMã sản phẩm: MOC-NATURAL\nGiao hàng và nhận tại điểm\nKhu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nPhí và lịch được xác nhận lại khi thanh toán.\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nThêm vào giỏ\nĐã lưu\nHỗ trợ sau mua và đổi trả\nĐã lưu lựa chọn.\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng gỗ tự nhiên.\n\nChất liệu và hoàn thiện\nSage · chân gỗ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null,
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tìm kiếm",
+        "#/search",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "",
+        "Mở menu",
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Khám phá",
+        null,
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Ghế băng",
+        null,
+        "#/catalog?category=bench",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "",
+        "Xem ảnh: Ghế băng Mộc bọc vải Sage, chân gỗ",
+        null,
+        null,
+        false
+      ],
+      [
+        "INPUT",
+        "",
+        null,
+        null,
+        "Gỗ tự nhiên",
+        false
+      ],
+      [
+        "INPUT",
+        "",
+        null,
+        null,
+        "Gỗ tối",
+        false
+      ],
+      [
+        "SELECT",
+        "Chọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+        null,
+        null,
+        "Khu vực \nChọn tỉnh thành\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+        false
+      ],
+      [
+        "BUTTON",
+        "−",
+        "Giảm số lượng",
+        null,
+        null,
+        true
+      ],
+      [
+        "INPUT",
+        "",
+        null,
+        null,
+        "Số lượng",
+        false
+      ],
+      [
+        "BUTTON",
+        "+",
+        "Tăng số lượng",
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Thêm vào giỏ",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "Đã lưu",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Hỗ trợ sau mua và đổi trả",
+        null,
+        "#/aftersales",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Xem tất cả đánh giá",
+        null,
+        "#/engagement/reviews?product=moc",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫",
+        null,
+        "#/products/noma",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+        null,
+        "#/products/cella",
+        null,
+        null
+      ]
+    ],
+    "actual_sha256": "35814cac9c4f149454e75685a069eea5ebcbd07b600c7f2a60b3304cfdcd25bc"
+  }
+]
