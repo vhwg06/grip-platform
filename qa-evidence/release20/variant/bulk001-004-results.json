@@ -1,0 +1,680 @@
+[
+  {
+    "id": "SC-GREEN-BULK-001",
+    "status": "PASS",
+    "detail": {
+      "batch": {
+        "writes": [
+          {
+            "path": "/admin/products/r20-bulk-price/typed-variants/119e9f63881344f5b5074fea06943379",
+            "http": 200,
+            "payload": {
+              "revision": 8,
+              "price_vnd": 400000,
+              "stock": 3,
+              "active": true
+            },
+            "response": {
+              "active": true,
+              "price_vnd": 400000,
+              "revision": 9,
+              "stock": 3,
+              "variant_id": "119e9f63881344f5b5074fea06943379"
+            }
+          },
+          {
+            "path": "/admin/products/r20-bulk-price/typed-variants/f1a688597da041bfafcf308906a46947",
+            "http": 200,
+            "payload": {
+              "revision": 9,
+              "price_vnd": 400000,
+              "stock": 3,
+              "active": true
+            },
+            "response": {
+              "active": true,
+              "price_vnd": 400000,
+              "revision": 10,
+              "stock": 3,
+              "variant_id": "f1a688597da041bfafcf308906a46947"
+            }
+          },
+          {
+            "path": "/admin/products/r20-bulk-price/typed-variants/5c757150defa4a808856521ba88431ef",
+            "http": 200,
+            "payload": {
+              "revision": 10,
+              "price_vnd": 400000,
+              "stock": 3,
+              "active": true
+            },
+            "response": {
+              "active": true,
+              "price_vnd": 400000,
+              "revision": 11,
+              "stock": 3,
+              "variant_id": "5c757150defa4a808856521ba88431ef"
+            }
+          }
+        ],
+        "ui": "Đến nội dung chính\nGRIP\nQA admin\nQuản trị\nMenu quản trị\n← Sản phẩm/ r20-bulk-price\nĐang bán\nr20-bulk-price\n\nKhông gian làm việc sản phẩm\n\nXem trước\nLưu thay đổi\nNgừng kinh doanh\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nHình ảnh\nThư viện ảnh sản phẩm\n1 ảnh · theo thứ tự\n\nẢnh chính và ảnh bổ sung, sắp theo thứ tự đã lưu.\n\nVQA one\nẢnh chính\nSửa ảnh\nThêm ảnh\nLưu thư viện ảnh\nĐường dẫn ảnh chính\nLựa chọn\n\nNhóm và tổ hợp phiên bản\n\nĐã xử lý từng dòng; xem kết quả.\n\nBulk Color\nRed\n·\nBlue\n·\nGreen\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nKết quả từng phiên bản (3)\nĐã cập nhật (3)\n\n1. Đã cập nhật r20-bulk-price-blue\n\n2. Đã cập nhật r20-bulk-price-green\n\n3. Đã cập nhật r20-bulk-price-red\n\nBỏ qua (0)\n\nKhông có mục.\n\nThất bại (0)\n\nKhông có mục.\n\nĐịnh nghĩa kỹ thuật\nCác phiên bản\n\n3 phiên bản đã lưu\n\nPhiên bản hiển thị đầu tiên\nRed\nPhiên bản · SKU\nGiá bán / quy cách\nTrạng thái\nThao tác\nChọn phiên bản\nBlue\n\nSKU: r20-bulk-price-blue\n\n400.000 ₫\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nGreen\n\nSKU: r20-bulk-price-green\n\n400.000 ₫\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nRed\n\nSKU: r20-bulk-price-red\n\n400.000 ₫\nMặc định\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nThông tin sản phẩm\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nChỉnh sửa thuộc tính cố định\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nBulk Color\nLưu thuộc tính\nQuản lý danh mục\nTóm tắt bảo hành\nNội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.\nNhãn trưng bày",
+        "enabled": true,
+        "input_valid": true,
+        "headings": [
+          "r20-bulk-price",
+          "Thông tin cơ bản",
+          "Hình ảnh",
+          "Thư viện ảnh sản phẩm",
+          "Lựa chọn",
+          "Đã cập nhật (3)",
+          "Bỏ qua (0)",
+          "Thất bại (0)",
+          "Các phiên bản",
+          "Thông tin sản phẩm",
+          "Thuộc tính cố định"
+        ],
+        "result_lines": [
+          "Kết quả từng phiên bản (3)",
+          "Đã cập nhật (3)",
+          "1. Đã cập nhật r20-bulk-price-blue",
+          "2. Đã cập nhật r20-bulk-price-green",
+          "3. Đã cập nhật r20-bulk-price-red",
+          "Bỏ qua (0)",
+          "Thất bại (0)"
+        ]
+      },
+      "readback": [
+        {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:blue",
+          "label": "Blue",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 400000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Blue"
+          },
+          "sku": "r20-bulk-price-blue",
+          "stock": 3,
+          "variant_id": "119e9f63881344f5b5074fea06943379"
+        },
+        {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:green",
+          "label": "Green",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 400000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Green"
+          },
+          "sku": "r20-bulk-price-green",
+          "stock": 3,
+          "variant_id": "f1a688597da041bfafcf308906a46947"
+        },
+        {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:red",
+          "label": "Red",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 400000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Red"
+          },
+          "sku": "r20-bulk-price-red",
+          "stock": 3,
+          "variant_id": "5c757150defa4a808856521ba88431ef"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-BULK-002",
+    "status": "PASS",
+    "detail": {
+      "batch": {
+        "writes": [
+          {
+            "path": "/admin/products/r20-bulk-mixed/typed-variants/5f7c0969ae57471f81d91fe65fb538ca",
+            "http": 200,
+            "payload": {
+              "revision": 10,
+              "price_vnd": 0,
+              "stock": 3,
+              "active": false
+            },
+            "response": {
+              "active": false,
+              "price_vnd": 0,
+              "revision": 11,
+              "stock": 3,
+              "variant_id": "5f7c0969ae57471f81d91fe65fb538ca"
+            }
+          },
+          {
+            "path": "/admin/products/r20-bulk-mixed/typed-variants/dd43f8e9d8b840de8a3d7bd189b8e004",
+            "http": 409,
+            "payload": {
+              "revision": 11,
+              "price_vnd": 0,
+              "stock": 3,
+              "active": true
+            },
+            "response": {
+              "error": "VARIANT_NOT_SALE_READY"
+            }
+          }
+        ],
+        "ui": "Đến nội dung chính\nGRIP\nQA admin\nQuản trị\nMenu quản trị\n← Sản phẩm/ r20-bulk-mixed\nĐang bán\nr20-bulk-mixed\n\nKhông gian làm việc sản phẩm\n\nXem trước\nLưu thay đổi\nNgừng kinh doanh\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nHình ảnh\nThư viện ảnh sản phẩm\n1 ảnh · theo thứ tự\n\nẢnh chính và ảnh bổ sung, sắp theo thứ tự đã lưu.\n\nVQA one\nẢnh chính\nSửa ảnh\nThêm ảnh\nLưu thư viện ảnh\nĐường dẫn ảnh chính\nLựa chọn\n\nNhóm và tổ hợp phiên bản\n\nĐã xử lý từng dòng; xem kết quả.\n\nBulk Color\nRed\n·\nBlue\n·\nGreen\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nKết quả từng phiên bản (2)\nĐã cập nhật (1)\n\n1. Đã cập nhật r20-bulk-mixed-blue\n\nBỏ qua (0)\n\nKhông có mục.\n\nThất bại (1)\n\n2. Thất bại r20-bulk-mixed-red VARIANT_NOT_SALE_READY\n\nĐịnh nghĩa kỹ thuật\nCác phiên bản\n\n3 phiên bản đã lưu\n\nPhiên bản hiển thị đầu tiên\nRed\nPhiên bản · SKU\nGiá bán / quy cách\nTrạng thái\nThao tác\nChọn phiên bản\nBlue\n\nSKU: r20-bulk-mixed-blue\n\n0 ₫\nChưa kích hoạt\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nGreen\n\nSKU: r20-bulk-mixed-green\n\n120.000 ₫\nChưa kích hoạt\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nRed\n\nSKU: r20-bulk-mixed-red\n\n120.000 ₫\nMặc định\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nThông tin sản phẩm\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nChỉnh sửa thuộc tính cố định\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nBulk Color\nLưu thuộc tính\nQuản lý danh mục\nTóm tắt bảo hành\nNội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.\nNhãn trưng bày",
+        "enabled": true,
+        "input_valid": true,
+        "headings": [
+          "r20-bulk-mixed",
+          "Thông tin cơ bản",
+          "Hình ảnh",
+          "Thư viện ảnh sản phẩm",
+          "Lựa chọn",
+          "Đã cập nhật (1)",
+          "Bỏ qua (0)",
+          "Thất bại (1)",
+          "Các phiên bản",
+          "Thông tin sản phẩm",
+          "Thuộc tính cố định"
+        ],
+        "result_lines": [
+          "Kết quả từng phiên bản (2)",
+          "Đã cập nhật (1)",
+          "1. Đã cập nhật r20-bulk-mixed-blue",
+          "Bỏ qua (0)",
+          "Thất bại (1)",
+          "2. Thất bại r20-bulk-mixed-red VARIANT_NOT_SALE_READY"
+        ]
+      },
+      "readback": {
+        "5f7c0969ae57471f81d91fe65fb538ca": {
+          "active": false,
+          "canonical": "vqa-bulk-color=t:blue",
+          "label": "Blue",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 0,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Blue"
+          },
+          "sku": "r20-bulk-mixed-blue",
+          "stock": 3,
+          "variant_id": "5f7c0969ae57471f81d91fe65fb538ca"
+        },
+        "98cb4e20ec604f4cb83368f9cfcc8e46": {
+          "active": false,
+          "canonical": "vqa-bulk-color=t:green",
+          "label": "Green",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Green"
+          },
+          "sku": "r20-bulk-mixed-green",
+          "stock": 3,
+          "variant_id": "98cb4e20ec604f4cb83368f9cfcc8e46"
+        },
+        "dd43f8e9d8b840de8a3d7bd189b8e004": {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:red",
+          "label": "Red",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Red"
+          },
+          "sku": "r20-bulk-mixed-red",
+          "stock": 3,
+          "variant_id": "dd43f8e9d8b840de8a3d7bd189b8e004"
+        }
+      }
+    }
+  },
+  {
+    "id": "SC-GREEN-BULK-003",
+    "status": "PASS",
+    "detail": {
+      "mixed": {
+        "writes": [
+          {
+            "path": "/admin/products/r20-bulk-status/typed-variants/52d8eef6ddb447a6817296867db885b7",
+            "http": 200,
+            "payload": {
+              "revision": 8,
+              "price_vnd": 120000,
+              "stock": 3,
+              "active": false
+            },
+            "response": {
+              "active": false,
+              "price_vnd": 120000,
+              "revision": 9,
+              "stock": 3,
+              "variant_id": "52d8eef6ddb447a6817296867db885b7"
+            }
+          },
+          {
+            "path": "/admin/products/r20-bulk-status/typed-variants/d48573d4c06e47ea8ba2793c78d5e12d",
+            "http": 409,
+            "payload": {
+              "revision": 9,
+              "price_vnd": 120000,
+              "stock": 3,
+              "active": false
+            },
+            "response": {
+              "error": "DEFAULT_VARIANT_NOT_SALE_READY"
+            }
+          }
+        ],
+        "ui": "Đến nội dung chính\nGRIP\nQA admin\nQuản trị\nMenu quản trị\n← Sản phẩm/ r20-bulk-status\nĐang bán\nr20-bulk-status\n\nKhông gian làm việc sản phẩm\n\nXem trước\nLưu thay đổi\nNgừng kinh doanh\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nHình ảnh\nThư viện ảnh sản phẩm\n1 ảnh · theo thứ tự\n\nẢnh chính và ảnh bổ sung, sắp theo thứ tự đã lưu.\n\nVQA one\nẢnh chính\nSửa ảnh\nThêm ảnh\nLưu thư viện ảnh\nĐường dẫn ảnh chính\nLựa chọn\n\nNhóm và tổ hợp phiên bản\n\nĐã xử lý từng dòng; xem kết quả.\n\nBulk Color\nRed\n·\nBlue\n·\nGreen\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nKết quả từng phiên bản (2)\nĐã cập nhật (1)\n\n1. Đã cập nhật r20-bulk-status-blue\n\nBỏ qua (0)\n\nKhông có mục.\n\nThất bại (1)\n\n2. Thất bại r20-bulk-status-red DEFAULT_VARIANT_NOT_SALE_READY\n\nĐịnh nghĩa kỹ thuật\nCác phiên bản\n\n3 phiên bản đã lưu\n\nPhiên bản hiển thị đầu tiên\nRed\nPhiên bản · SKU\nGiá bán / quy cách\nTrạng thái\nThao tác\nChọn phiên bản\nBlue\n\nSKU: r20-bulk-status-blue\n\n120.000 ₫\nChưa kích hoạt\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nGreen\n\nSKU: r20-bulk-status-green\n\n120.000 ₫\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nRed\n\nSKU: r20-bulk-status-red\n\n120.000 ₫\nMặc định\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nThông tin sản phẩm\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nChỉnh sửa thuộc tính cố định\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nBulk Color\nLưu thuộc tính\nQuản lý danh mục\nTóm tắt bảo hành\nNội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.\nNhãn trưng bày",
+        "enabled": true,
+        "input_valid": null,
+        "headings": [
+          "r20-bulk-status",
+          "Thông tin cơ bản",
+          "Hình ảnh",
+          "Thư viện ảnh sản phẩm",
+          "Lựa chọn",
+          "Đã cập nhật (1)",
+          "Bỏ qua (0)",
+          "Thất bại (1)",
+          "Các phiên bản",
+          "Thông tin sản phẩm",
+          "Thuộc tính cố định"
+        ],
+        "result_lines": [
+          "Kết quả từng phiên bản (2)",
+          "Đã cập nhật (1)",
+          "1. Đã cập nhật r20-bulk-status-blue",
+          "Bỏ qua (0)",
+          "Thất bại (1)",
+          "2. Thất bại r20-bulk-status-red DEFAULT_VARIANT_NOT_SALE_READY"
+        ]
+      },
+      "after_mixed": {
+        "52d8eef6ddb447a6817296867db885b7": {
+          "active": false,
+          "canonical": "vqa-bulk-color=t:blue",
+          "label": "Blue",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Blue"
+          },
+          "sku": "r20-bulk-status-blue",
+          "stock": 3,
+          "variant_id": "52d8eef6ddb447a6817296867db885b7"
+        },
+        "7cdb27f1d98f4b9f9baca687156d089f": {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:green",
+          "label": "Green",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Green"
+          },
+          "sku": "r20-bulk-status-green",
+          "stock": 3,
+          "variant_id": "7cdb27f1d98f4b9f9baca687156d089f"
+        },
+        "d48573d4c06e47ea8ba2793c78d5e12d": {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:red",
+          "label": "Red",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Red"
+          },
+          "sku": "r20-bulk-status-red",
+          "stock": 3,
+          "variant_id": "d48573d4c06e47ea8ba2793c78d5e12d"
+        }
+      },
+      "final_batch": {
+        "writes": [
+          {
+            "path": "/admin/products/r20-bulk-status/typed-variants/52d8eef6ddb447a6817296867db885b7",
+            "http": 200,
+            "payload": {
+              "revision": 10,
+              "price_vnd": 120000,
+              "stock": 3,
+              "active": false
+            },
+            "response": {
+              "active": false,
+              "price_vnd": 120000,
+              "revision": 11,
+              "stock": 3,
+              "variant_id": "52d8eef6ddb447a6817296867db885b7"
+            }
+          },
+          {
+            "path": "/admin/products/r20-bulk-status/typed-variants/d48573d4c06e47ea8ba2793c78d5e12d",
+            "http": 409,
+            "payload": {
+              "revision": 11,
+              "price_vnd": 120000,
+              "stock": 3,
+              "active": false
+            },
+            "response": {
+              "error": "VARIANT_NOT_SALE_READY"
+            }
+          }
+        ],
+        "ui": "Đến nội dung chính\nGRIP\nQA admin\nQuản trị\nMenu quản trị\n← Sản phẩm/ r20-bulk-status\nĐang bán\nr20-bulk-status\n\nKhông gian làm việc sản phẩm\n\nXem trước\nLưu thay đổi\nNgừng kinh doanh\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nHình ảnh\nThư viện ảnh sản phẩm\n1 ảnh · theo thứ tự\n\nẢnh chính và ảnh bổ sung, sắp theo thứ tự đã lưu.\n\nVQA one\nẢnh chính\nSửa ảnh\nThêm ảnh\nLưu thư viện ảnh\nĐường dẫn ảnh chính\nLựa chọn\n\nNhóm và tổ hợp phiên bản\n\nĐã xử lý từng dòng; xem kết quả.\n\nBulk Color\nRed\n·\nBlue\n·\nGreen\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nKết quả từng phiên bản (2)\nĐã cập nhật (1)\n\n1. Đã cập nhật r20-bulk-status-blue\n\nBỏ qua (0)\n\nKhông có mục.\n\nThất bại (1)\n\n2. Thất bại r20-bulk-status-red VARIANT_NOT_SALE_READY\n\nĐịnh nghĩa kỹ thuật\nCác phiên bản\n\n3 phiên bản đã lưu\n\nPhiên bản hiển thị đầu tiên\nRed\nPhiên bản · SKU\nGiá bán / quy cách\nTrạng thái\nThao tác\nChọn phiên bản\nBlue\n\nSKU: r20-bulk-status-blue\n\n120.000 ₫\nChưa kích hoạt\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nGreen\n\nSKU: r20-bulk-status-green\n\n120.000 ₫\nChưa kích hoạt\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nRed\n\nSKU: r20-bulk-status-red\n\n120.000 ₫\nMặc định\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nThông tin sản phẩm\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nChỉnh sửa thuộc tính cố định\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nBulk Color\nLưu thuộc tính\nQuản lý danh mục\nTóm tắt bảo hành\nNội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.\nNhãn trưng bày",
+        "enabled": true,
+        "input_valid": null,
+        "headings": [
+          "r20-bulk-status",
+          "Thông tin cơ bản",
+          "Hình ảnh",
+          "Thư viện ảnh sản phẩm",
+          "Lựa chọn",
+          "Đã cập nhật (1)",
+          "Bỏ qua (0)",
+          "Thất bại (1)",
+          "Các phiên bản",
+          "Thông tin sản phẩm",
+          "Thuộc tính cố định"
+        ],
+        "result_lines": [
+          "Kết quả từng phiên bản (2)",
+          "Đã cập nhật (1)",
+          "1. Đã cập nhật r20-bulk-status-blue",
+          "Bỏ qua (0)",
+          "Thất bại (1)",
+          "2. Thất bại r20-bulk-status-red VARIANT_NOT_SALE_READY"
+        ]
+      },
+      "after": [
+        {
+          "active": false,
+          "canonical": "vqa-bulk-color=t:blue",
+          "label": "Blue",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Blue"
+          },
+          "sku": "r20-bulk-status-blue",
+          "stock": 3,
+          "variant_id": "52d8eef6ddb447a6817296867db885b7"
+        },
+        {
+          "active": false,
+          "canonical": "vqa-bulk-color=t:green",
+          "label": "Green",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Green"
+          },
+          "sku": "r20-bulk-status-green",
+          "stock": 3,
+          "variant_id": "7cdb27f1d98f4b9f9baca687156d089f"
+        },
+        {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:red",
+          "label": "Red",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Red"
+          },
+          "sku": "r20-bulk-status-red",
+          "stock": 3,
+          "variant_id": "d48573d4c06e47ea8ba2793c78d5e12d"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SC-GREEN-BULK-004",
+    "status": "PASS",
+    "detail": {
+      "batch": {
+        "writes": [
+          {
+            "path": "/admin/products/r20-bulk-pack/typed-variants/bbbd134f499c4112bf791291990dcd44/pack",
+            "http": 200,
+            "payload": {
+              "revision": 8,
+              "pack_id": "720fc326-c558-4e8c-ac78-0630b318ce5e"
+            },
+            "response": {
+              "pack": "Bulk QA Box",
+              "pack_id": "720fc326-c558-4e8c-ac78-0630b318ce5e",
+              "revision": 9,
+              "variant_id": "bbbd134f499c4112bf791291990dcd44"
+            }
+          },
+          {
+            "path": "/admin/products/r20-bulk-pack/typed-variants/804a0855cb9e42d79015c58bb8186892/pack",
+            "http": 200,
+            "payload": {
+              "revision": 9,
+              "pack_id": "720fc326-c558-4e8c-ac78-0630b318ce5e"
+            },
+            "response": {
+              "pack": "Bulk QA Box",
+              "pack_id": "720fc326-c558-4e8c-ac78-0630b318ce5e",
+              "revision": 10,
+              "variant_id": "804a0855cb9e42d79015c58bb8186892"
+            }
+          }
+        ],
+        "ui": "Đến nội dung chính\nGRIP\nQA admin\nQuản trị\nMenu quản trị\n← Sản phẩm/ r20-bulk-pack\nĐang bán\nr20-bulk-pack\n\nKhông gian làm việc sản phẩm\n\nXem trước\nLưu thay đổi\nNgừng kinh doanh\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nHình ảnh\nThư viện ảnh sản phẩm\n1 ảnh · theo thứ tự\n\nẢnh chính và ảnh bổ sung, sắp theo thứ tự đã lưu.\n\nVQA one\nẢnh chính\nSửa ảnh\nThêm ảnh\nLưu thư viện ảnh\nĐường dẫn ảnh chính\nLựa chọn\n\nNhóm và tổ hợp phiên bản\n\nĐã xử lý từng dòng; xem kết quả.\n\nBulk Color\nRed\n·\nBlue\n·\nGreen\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nKết quả từng phiên bản (2)\nĐã cập nhật (2)\n\n1. Đã cập nhật r20-bulk-pack-blue\n\n2. Đã cập nhật r20-bulk-pack-red\n\nBỏ qua (0)\n\nKhông có mục.\n\nThất bại (0)\n\nKhông có mục.\n\nĐịnh nghĩa kỹ thuật\nCác phiên bản\n\n3 phiên bản đã lưu\n\nPhiên bản hiển thị đầu tiên\nRed\nPhiên bản · SKU\nGiá bán / quy cách\nTrạng thái\nThao tác\nChọn phiên bản\nBlue\n\nSKU: r20-bulk-pack-blue\n\n120.000 ₫\nQuy cách bán: Bulk QA Box\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nGreen\n\nSKU: r20-bulk-pack-green\n\n120.000 ₫\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nRed\n\nSKU: r20-bulk-pack-red\n\n120.000 ₫\nMặc định\nQuy cách bán: Bulk QA Box\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nThông tin sản phẩm\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nChỉnh sửa thuộc tính cố định\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nBulk Color\nLưu thuộc tính\nQuản lý danh mục\nTóm tắt bảo hành\nNội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.\nNhãn trưng bày",
+        "enabled": true,
+        "input_valid": null,
+        "headings": [
+          "r20-bulk-pack",
+          "Thông tin cơ bản",
+          "Hình ảnh",
+          "Thư viện ảnh sản phẩm",
+          "Lựa chọn",
+          "Đã cập nhật (2)",
+          "Bỏ qua (0)",
+          "Thất bại (0)",
+          "Các phiên bản",
+          "Thông tin sản phẩm",
+          "Thuộc tính cố định"
+        ],
+        "result_lines": [
+          "Kết quả từng phiên bản (2)",
+          "Đã cập nhật (2)",
+          "1. Đã cập nhật r20-bulk-pack-blue",
+          "2. Đã cập nhật r20-bulk-pack-red",
+          "Bỏ qua (0)",
+          "Thất bại (0)"
+        ]
+      },
+      "readback": {
+        "bbbd134f499c4112bf791291990dcd44": {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:blue",
+          "label": "Blue",
+          "pack": "Bulk QA Box",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "Bulk QA Box",
+            "quantity": 2,
+            "reference_id": "720fc326-c558-4e8c-ac78-0630b318ce5e",
+            "selling_unit": "box"
+          },
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Blue"
+          },
+          "sku": "r20-bulk-pack-blue",
+          "stock": 3,
+          "variant_id": "bbbd134f499c4112bf791291990dcd44"
+        },
+        "fce1bccf6a81467dba258b900b0d5cba": {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:green",
+          "label": "Green",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Green"
+          },
+          "sku": "r20-bulk-pack-green",
+          "stock": 3,
+          "variant_id": "fce1bccf6a81467dba258b900b0d5cba"
+        },
+        "804a0855cb9e42d79015c58bb8186892": {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:red",
+          "label": "Red",
+          "pack": "Bulk QA Box",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "Bulk QA Box",
+            "quantity": 2,
+            "reference_id": "720fc326-c558-4e8c-ac78-0630b318ce5e",
+            "selling_unit": "box"
+          },
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Red"
+          },
+          "sku": "r20-bulk-pack-red",
+          "stock": 3,
+          "variant_id": "804a0855cb9e42d79015c58bb8186892"
+        }
+      },
+      "inactive_batch": {
+        "writes": [
+          {
+            "path": "/admin/products/r20-bulk-pack/typed-variants/bbbd134f499c4112bf791291990dcd44/pack",
+            "http": 422,
+            "payload": {
+              "revision": 10,
+              "pack_id": "3bafef32-0d91-46e9-815e-7bb46355ccf3"
+            },
+            "response": {
+              "error": "MASTER_INACTIVE"
+            }
+          },
+          {
+            "path": "/admin/products/r20-bulk-pack/typed-variants/804a0855cb9e42d79015c58bb8186892/pack",
+            "http": 422,
+            "payload": {
+              "revision": 10,
+              "pack_id": "3bafef32-0d91-46e9-815e-7bb46355ccf3"
+            },
+            "response": {
+              "error": "MASTER_INACTIVE"
+            }
+          }
+        ],
+        "ui": "Đến nội dung chính\nGRIP\nQA admin\nQuản trị\nMenu quản trị\n← Sản phẩm/ r20-bulk-pack\nĐang bán\nr20-bulk-pack\n\nKhông gian làm việc sản phẩm\n\nXem trước\nLưu thay đổi\nNgừng kinh doanh\nThông tin cơ bản\nTên sản phẩm\nDanh mục\nChọn danh mục\nGhế băng\nĐường dẫn\nMô tả\nHình ảnh\nThư viện ảnh sản phẩm\n1 ảnh · theo thứ tự\n\nẢnh chính và ảnh bổ sung, sắp theo thứ tự đã lưu.\n\nVQA one\nẢnh chính\nSửa ảnh\nThêm ảnh\nLưu thư viện ảnh\nĐường dẫn ảnh chính\nLựa chọn\n\nNhóm và tổ hợp phiên bản\n\nĐã xử lý từng dòng; xem kết quả.\n\nBulk Color\nRed\n·\nBlue\n·\nGreen\nThêm giá trị\nBỏ nhóm\nThêm nhóm\nXem trước tổ hợp\nKết quả từng phiên bản (2)\nĐã cập nhật (0)\n\nKhông có mục.\n\nBỏ qua (0)\n\nKhông có mục.\n\nThất bại (2)\n\n1. Thất bại r20-bulk-pack-blue MASTER_INACTIVE\n\n2. Thất bại r20-bulk-pack-red MASTER_INACTIVE\n\nĐịnh nghĩa kỹ thuật\nCác phiên bản\n\n3 phiên bản đã lưu\n\nPhiên bản hiển thị đầu tiên\nRed\nPhiên bản · SKU\nGiá bán / quy cách\nTrạng thái\nThao tác\nChọn phiên bản\nBlue\n\nSKU: r20-bulk-pack-blue\n\n120.000 ₫\nQuy cách bán: Bulk QA Box\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nGreen\n\nSKU: r20-bulk-pack-green\n\n120.000 ₫\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nChọn phiên bản\nRed\n\nSKU: r20-bulk-pack-red\n\n120.000 ₫\nMặc định\nQuy cách bán: Bulk QA Box\nHoạt động\nChỉnh sửa phiên bản\nThuộc tính kỹ thuật & ảnh\nThông tin sản phẩm\nThuộc tính cố định\n\nChưa thiết lập thuộc tính.\n\nChỉnh sửa thuộc tính cố định\nĐịnh nghĩa thuộc tính\nChọn thuộc tính\nBulk Color\nLưu thuộc tính\nQuản lý danh mục\nTóm tắt bảo hành\nNội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.\nNhãn trưng bày",
+        "enabled": true,
+        "input_valid": null,
+        "headings": [
+          "r20-bulk-pack",
+          "Thông tin cơ bản",
+          "Hình ảnh",
+          "Thư viện ảnh sản phẩm",
+          "Lựa chọn",
+          "Đã cập nhật (0)",
+          "Bỏ qua (0)",
+          "Thất bại (2)",
+          "Các phiên bản",
+          "Thông tin sản phẩm",
+          "Thuộc tính cố định"
+        ],
+        "result_lines": [
+          "Kết quả từng phiên bản (2)",
+          "Đã cập nhật (0)",
+          "Bỏ qua (0)",
+          "Thất bại (2)",
+          "1. Thất bại r20-bulk-pack-blue MASTER_INACTIVE",
+          "2. Thất bại r20-bulk-pack-red MASTER_INACTIVE"
+        ]
+      },
+      "wrong_kind": [
+        422,
+        {
+          "error": "MASTER_KIND_MISMATCH"
+        }
+      ],
+      "after": {
+        "bbbd134f499c4112bf791291990dcd44": {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:blue",
+          "label": "Blue",
+          "pack": "Bulk QA Box",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "Bulk QA Box",
+            "quantity": 2,
+            "reference_id": "720fc326-c558-4e8c-ac78-0630b318ce5e",
+            "selling_unit": "box"
+          },
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Blue"
+          },
+          "sku": "r20-bulk-pack-blue",
+          "stock": 3,
+          "variant_id": "bbbd134f499c4112bf791291990dcd44"
+        },
+        "fce1bccf6a81467dba258b900b0d5cba": {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:green",
+          "label": "Green",
+          "pack": "",
+          "pack_details": null,
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Green"
+          },
+          "sku": "r20-bulk-pack-green",
+          "stock": 3,
+          "variant_id": "fce1bccf6a81467dba258b900b0d5cba"
+        },
+        "804a0855cb9e42d79015c58bb8186892": {
+          "active": true,
+          "canonical": "vqa-bulk-color=t:red",
+          "label": "Red",
+          "pack": "Bulk QA Box",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "Bulk QA Box",
+            "quantity": 2,
+            "reference_id": "720fc326-c558-4e8c-ac78-0630b318ce5e",
+            "selling_unit": "box"
+          },
+          "price_vnd": 120000,
+          "selection": {
+            "4588dc74-dc79-4305-9b94-1edee88e7a4f": "Red"
+          },
+          "sku": "r20-bulk-pack-red",
+          "stock": 3,
+          "variant_id": "804a0855cb9e42d79015c58bb8186892"
+        }
+      }
+    }
+  }
+]
