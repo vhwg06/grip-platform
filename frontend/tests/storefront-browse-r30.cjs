@@ -29,11 +29,29 @@ try{
   const p=await b.newPage({viewport:{width:390,height}});p.setDefaultTimeout(15000);
   try{await p.goto(base+'/#/catalog');await count(p,3);const old=await geom(p);await snapshot(p,'390x'+height+'-many',old);
    const trigger=p.getByRole('button',{name:'Lọc sản phẩm',exact:true});await trigger.focus();await p.keyboard.press('Enter');const dialog=p.getByRole('dialog',{name:'Lọc sản phẩm',exact:true});await dialog.waitFor();
+   if(!baseline){
+    assert.ok(await dialog.getByRole('button',{name:'Đóng bộ lọc'}).evaluate(e=>e===document.activeElement));
+    await dialog.getByRole('heading',{name:'Lọc sản phẩm',exact:true}).waitFor();
+    const cat=dialog.getByText('Danh mục',{exact:true});await cat.focus();await p.keyboard.press('Enter');
+    await dialog.getByLabel('Ghế sofa',{exact:true}).focus();await p.keyboard.press('Space');await dialog.getByRole('button',{name:'Xem 0 sản phẩm',exact:true}).waitFor();await p.locator('.toolbar p').filter({hasText:/^0 sản phẩm$/}).waitFor();
+    await dialog.getByLabel('Ghế băng',{exact:true}).focus();await p.keyboard.press('Space');await dialog.getByRole('button',{name:'Xem 3 sản phẩm',exact:true}).waitFor();
+    const material=dialog.getByText('Chất liệu',{exact:true});await material.focus();await p.keyboard.press('Enter');
+   }
    await dialog.getByText('Giá',{exact:true}).click();await dialog.getByLabel('Đến 2.500.000₫',{exact:true}).check();await dialog.getByRole('button',{name:'Xem 1 sản phẩm',exact:true}).waitFor();
    const d=await dialog.evaluate(e=>{const r=e.getBoundingClientRect(),a=e.querySelector('.apply').getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,apply:[a.x,a.y,a.width,a.height],active:document.activeElement?.tagName}});
    console.log('DIALOG',height,JSON.stringify(d));if(process.env.GRIP_EVIDENCE_DIR)await p.screenshot({path:process.env.GRIP_EVIDENCE_DIR+'/'+(baseline?'baseline':'after')+'-dialog-'+height+'.png',fullPage:true});
+   if(!baseline){
+    assert.ok(Math.abs(d.x-24)<1&&Math.abs(d.y-96)<1&&Math.abs(d.w-342)<1,d);assert.ok(d.h<=height-112+1,d);
+    const view=dialog.getByRole('button',{name:'Xem 1 sản phẩm',exact:true});await view.scrollIntoViewIfNeeded();const r=await view.boundingBox();assert.ok(r.x>=24&&r.x+r.width<=366&&r.y>=96&&r.y+r.height<=height,r);
+    assert.ok(await view.isEnabled());await view.focus();assert.ok(await view.evaluate(e=>e===document.activeElement));
+    await p.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});assert.ok(await trigger.evaluate(e=>e===document.activeElement));await count(p,1); // Instant selection survives close; no invented Apply semantics.
+    await trigger.click();await dialog.waitFor();await dialog.getByRole('button',{name:'Xem 1 sản phẩm',exact:true}).waitFor();
+   }
    await dialog.getByRole('button',{name:'Xem 1 sản phẩm',exact:true}).click();await dialog.waitFor({state:'hidden'});await count(p,1);const one=await geom(p);await snapshot(p,'390x'+height+'-one',one);
-   if(!baseline){assert.equal(one.scroll,390);assert.ok(Math.abs(one.cards[0].photo.w-342)<1);assert.ok(Math.abs(one.cards[0].photo.h-170)<1);assert.ok(Math.abs(one.cards[0].photo.w-old.cards[0].photo.w)<1)}
+   if(!baseline){assert.equal(one.scroll,390);assert.ok(Math.abs(one.cards[0].photo.w-342)<1);assert.ok(Math.abs(one.cards[0].photo.h-170)<1);assert.ok(Math.abs(one.cards[0].photo.w-old.cards[0].photo.w)<1);
+    await trigger.click();await dialog.waitFor();await dialog.getByRole('button',{name:'Xóa bộ lọc',exact:true}).click();await dialog.getByRole('button',{name:'Xem 3 sản phẩm',exact:true}).waitFor();await dialog.getByRole('button',{name:'Đóng bộ lọc'}).click();await dialog.waitFor({state:'hidden'});await count(p,3);
+    assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('grip.commerce.v1')||'{"cart":[]}').cart.length),0);console.log('PASS R30 inset mobile filter keyboard/instant count/close/clear',height);
+   }
   }finally{await p.close()}
  }
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
