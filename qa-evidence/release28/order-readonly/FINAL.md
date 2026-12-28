@@ -1,0 +1,23 @@
+# R28 Order safe read-only state bundle
+
+Frozen f8839b009fd94f0267ac92c71c1580db3a46c447, standard isolated local synthetic runtime at actual Chromium720/390. Exactly one ordinary public form submission with clearly fabricated nonexistent reference and synthetic phone, no real or guessed existing identifiers, no enumeration or retry. No new order/review/payment, production, outbound, provider, source/dev tests/DB/cache/launcher internals. Staff list and search/filter read only.
+
+## Current functional observation
+
+- Public track form asks reference and original purchaser phone (ORD-PUB-ACC-002 explicitly permits email **OR** phone), explains read-only. Single normal submission returned POST /api/v1/orders/lookup HTTP404 generic "Không tìm thấy.", no returned order detail. Actual form stays in place, inputs preserved in screenshot (not recorded in repo), same action still available; resized same failure to 720 from390 without a second submission. Safe failure for nonexistent reference observed; mismatch for existing private order and positive lookup/data isolation across populated records remain UNVERIFIED, not tested.
+- Actual "← Đơn hàng của tôi" navigates canonical own history; actual /api/v1/orders/page 200 zero rows, honest empty.
+- Actual Staff /api/v1/admin/orders GET200 zero rows. Default visible "Ưu tiên đơn đang xử lý", search placeholder supports code/name/email/phone and status/filter UI. Typed one distinctive no-match synthetic search on this zero-order fixture, both widths remain 0 kết quả / Chưa có dữ liệu; clearing search via ordinary input clears the entered value. True empty and filtered screen body copy identical (no dedicated reset button; native search clear visible on screenshot when typed). No backend request from these local filter changes. **No genuine distinct populated-search-empty state** could be demonstrated; do not infer behavior for populated queue. 
+- All 11 captured views measure scrollWidth==viewport. No real transaction, provider or outbound action; only lookup POST noted, no Order creation POST.
+
+## Structural comparison to eight approved existing *derived* composite viewport crops
+
+No original Figma comparison or source retrieval. Compared actual local screenshots at the designated viewport dimensions; no pixel parity metric. Reference examples contain different sample names/contacts, actual synthetic inputs not copied. 
+
+| Nodes | Concrete structural observation |
+|---|---|
+| 967:5027/5028 track | Same two inputs and gold CTA. Actual title "Tra cứu đơn hàng" versus "Theo dõi đơn hàng", ordinary storefront header icons rather than dedicated account header, beige main instead of near-white, back link above title instead of login-to-history link + separate privacy helper. Phone-only label vs reference email-or-phone; canonical OR supports actual phone method. Source 720 input x64/width592/y236 and x64/width592/y340; actual x32,width656,y252/348. At390 both actual/reference x24,width342; actual y264/360 vs reference228/328. Source CTA194×48 at both widths, actual 95.4×48 at720 and full342×48 at390. |
+| 967:5029/5030 safe failure | Safe generic actual red text "Không tìm thấy." below ordinary CTA, retained input/form. Source dedicated pink card with failure heading/correction helper ABOVE "Thử lại" and support link. Actual no styled error panel, retry label/helper/support link absent, title/subtitle unchanged. No positive lookup result or disclosure in this case. |
+| 968:5922/5923 staff no results | Reference dedicated "Không tìm thấy đơn hàng" card, query-specific explanatory text, explicit Xóa tìm kiếm CTA/support link. Actual search/status controls remain, zero count and generic "Chưa có dữ liệu" same as empty. Since source test fixture premise populated inventory unavailable, functional distinction stays partial; concrete rendered no-match-on-empty state does not match reference. |
+| 970:6906/6923 staff true empty | Reference dedicated empty-store card with gold 0, first-order explanation and filters unavailable until data; actual generic "Chưa có dữ liệu" card plus still-visible filter/search, no dedicated explanation. Actual at720/390 title and form pushed down by full multirow staff nav; reference compact header. |
+
+PASS scoped safe nonexistent lookup/no disclosure, back, bounded empty visible, ordinary empty search/clear and no x-overflow. **Visual structural PARTIAL** across all eight derived nodes, and true-empty vs no-results state unresolved with this fixture. Existing-order authorization/mismatch/positive tracking or populated search is unverified. No new order or hidden target attempts. Only sanitized current UI/control/network metadata and actual screenshot hashes stored; rasters remain local.
