@@ -1,0 +1,1211 @@
+[
+  {
+    "id": "desktop-default",
+    "status": "observed",
+    "observed": {
+      "w": 1440,
+      "h": 760,
+      "sw": 1440,
+      "sh": 760,
+      "url": "#/account",
+      "els": [
+        {
+          "tag": "A",
+          "text": "Đến nội dung chính",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": "#grip-main",
+          "rect": {
+            "x": 16,
+            "y": -100,
+            "width": 165,
+            "height": 48,
+            "top": -100,
+            "right": 181,
+            "bottom": -52,
+            "left": 16
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(255, 253, 249)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "HEADER",
+          "text": "GRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 72,
+            "top": 0,
+            "right": 1440,
+            "bottom": 72,
+            "left": 0
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(255, 253, 249)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "GRIP",
+          "label": "GRIP, trang chủ",
+          "type": null,
+          "placeholder": null,
+          "href": "#/catalog",
+          "rect": {
+            "x": 32,
+            "y": 23.5,
+            "width": 43,
+            "height": 24,
+            "top": 23.5,
+            "right": 75,
+            "bottom": 47.5,
+            "left": 32
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "Khám phá",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": "#/catalog",
+          "rect": {
+            "x": 180,
+            "y": 25.5,
+            "width": 100,
+            "height": 20,
+            "top": 25.5,
+            "right": 280,
+            "bottom": 45.5,
+            "left": 180
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "Bộ sưu tập",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": "#/collections",
+          "rect": {
+            "x": 280,
+            "y": 25.5,
+            "width": 130,
+            "height": 20,
+            "top": 25.5,
+            "right": 410,
+            "bottom": 45.5,
+            "left": 280
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "Về GRIP",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": "#/content",
+          "rect": {
+            "x": 410,
+            "y": 25.5,
+            "width": 53,
+            "height": 20,
+            "top": 25.5,
+            "right": 463,
+            "bottom": 45.5,
+            "left": 410
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "Tìm kiếm",
+          "label": "Tìm kiếm",
+          "type": null,
+          "placeholder": null,
+          "href": "#/search",
+          "rect": {
+            "x": 690,
+            "y": 15.5,
+            "width": 360,
+            "height": 40,
+            "top": 15.5,
+            "right": 1050,
+            "bottom": 55.5,
+            "left": 690
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "label": "Đã lưu",
+          "type": null,
+          "placeholder": null,
+          "href": "#/account/saved",
+          "rect": {
+            "x": 1240,
+            "y": 15.5,
+            "width": 40,
+            "height": 40,
+            "top": 15.5,
+            "right": 1280,
+            "bottom": 55.5,
+            "left": 1240
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "label": "Tài khoản",
+          "type": null,
+          "placeholder": null,
+          "href": "#/account",
+          "rect": {
+            "x": 1294,
+            "y": 15.5,
+            "width": 40,
+            "height": 40,
+            "top": 15.5,
+            "right": 1334,
+            "bottom": 55.5,
+            "left": 1294
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(241, 236, 228)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "label": "Giỏ hàng",
+          "type": null,
+          "placeholder": null,
+          "href": "#/cart",
+          "rect": {
+            "x": 1348,
+            "y": 15.5,
+            "width": 40,
+            "height": 40,
+            "top": 15.5,
+            "right": 1388,
+            "bottom": 55.5,
+            "left": 1348
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "MAIN",
+          "text": "Tài khoản của tôi\n\nDùng thông tin đã lưu và xem đơn hàng nhanh hơn.\n\nGRIP nhớ những dữ liệu ổn định để lần mua sau nhẹ hơn.\nĐơn hà",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 0,
+            "y": 72,
+            "width": 1440,
+            "height": 688,
+            "top": 72,
+            "right": 1440,
+            "bottom": 760,
+            "left": 0
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(255, 253, 249)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "ASIDE",
+          "text": "Tài khoản của tôi\n\nDùng thông tin đã lưu và xem đơn hàng nhanh hơn.\n\nGRIP nhớ những dữ liệu ổn định để lần mua sau nhẹ hơn.\nĐơn hà",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 119.984375,
+            "y": 152,
+            "width": 480,
+            "height": 360,
+            "top": 152,
+            "right": 599.984375,
+            "bottom": 512,
+            "left": 119.984375
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(240, 235, 226)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "H2",
+          "text": "Tài khoản của tôi",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 151.984375,
+            "y": 188,
+            "width": 416,
+            "height": 30,
+            "top": 188,
+            "right": 567.984375,
+            "bottom": 218,
+            "left": 151.984375
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "← Quay lại",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": "#/catalog",
+          "rect": {
+            "x": 800.96875,
+            "y": 153,
+            "width": 438,
+            "height": 24,
+            "top": 153,
+            "right": 1238.96875,
+            "bottom": 177,
+            "left": 800.96875
+          },
+          "fg": "rgb(128, 95, 36)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "H1",
+          "text": "Đăng nhập",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 800.96875,
+            "y": 200,
+            "width": 438,
+            "height": 36,
+            "top": 200,
+            "right": 1238.96875,
+            "bottom": 236,
+            "left": 800.96875
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "FORM",
+          "text": "",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 800.96875,
+            "y": 252,
+            "width": 438,
+            "height": 288,
+            "top": 252,
+            "right": 1238.96875,
+            "bottom": 540,
+            "left": 800.96875
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "LABEL",
+          "text": "Email",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 800.96875,
+            "y": 252,
+            "width": 438,
+            "height": 18,
+            "top": 252,
+            "right": 1238.96875,
+            "bottom": 270,
+            "left": 800.96875
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "label": null,
+          "type": "email",
+          "placeholder": "Nhập email",
+          "href": null,
+          "rect": {
+            "x": 800.96875,
+            "y": 280,
+            "width": 438,
+            "height": 52,
+            "top": 280,
+            "right": 1238.96875,
+            "bottom": 332,
+            "left": 800.96875
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(255, 253, 249)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "LABEL",
+          "text": "Mật khẩu",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 800.96875,
+            "y": 368,
+            "width": 438,
+            "height": 18,
+            "top": 368,
+            "right": 1238.96875,
+            "bottom": 386,
+            "left": 800.96875
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "label": null,
+          "type": "password",
+          "placeholder": "Nhập mật khẩu",
+          "href": null,
+          "rect": {
+            "x": 800.96875,
+            "y": 396,
+            "width": 438,
+            "height": 52,
+            "top": 396,
+            "right": 1238.96875,
+            "bottom": 448,
+            "left": 800.96875
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(255, 253, 249)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Hiện",
+          "label": "Hiện mật khẩu",
+          "type": "button",
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 1195.96875,
+            "y": 396,
+            "width": 27,
+            "height": 52,
+            "top": 396,
+            "right": 1222.96875,
+            "bottom": 448,
+            "left": 1195.96875
+          },
+          "fg": "rgb(128, 95, 36)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Đăng nhập",
+          "label": null,
+          "type": "submit",
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 800.96875,
+            "y": 492,
+            "width": 438,
+            "height": 48,
+            "top": 492,
+            "right": 1238.96875,
+            "bottom": 540,
+            "left": 800.96875
+          },
+          "fg": "rgb(255, 253, 249)",
+          "bg": "rgb(36, 33, 29)",
+          "outline": "none",
+          "ow": "3px"
+        }
+      ],
+      "fields": [
+        {
+          "type": "email",
+          "labels": [
+            "Email"
+          ],
+          "empty": true,
+          "autocomplete": "email"
+        },
+        {
+          "type": "password",
+          "labels": [
+            "Mật khẩu"
+          ],
+          "empty": true,
+          "autocomplete": "current-password"
+        }
+      ],
+      "active": [
+        "MAIN",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "keyboard-1440",
+    "status": "observed",
+    "observed": {
+      "sequence": [
+        {
+          "text": "← Quay lại",
+          "tag": "A",
+          "type": null,
+          "name": null,
+          "outline": [
+            "none",
+            "3px",
+            "rgb(128, 95, 36)"
+          ],
+          "rect": {
+            "x": 800.96875,
+            "y": 153,
+            "width": 438,
+            "height": 24,
+            "top": 153,
+            "right": 1238.96875,
+            "bottom": 177,
+            "left": 800.96875
+          }
+        },
+        {
+          "text": "",
+          "tag": "INPUT",
+          "type": "email",
+          "name": null,
+          "outline": [
+            "solid",
+            "2px",
+            "rgb(128, 95, 36)"
+          ],
+          "rect": {
+            "x": 800.96875,
+            "y": 280,
+            "width": 438,
+            "height": 52,
+            "top": 280,
+            "right": 1238.96875,
+            "bottom": 332,
+            "left": 800.96875
+          }
+        },
+        {
+          "text": "",
+          "tag": "INPUT",
+          "type": "password",
+          "name": null,
+          "outline": [
+            "solid",
+            "2px",
+            "rgb(128, 95, 36)"
+          ],
+          "rect": {
+            "x": 800.96875,
+            "y": 396,
+            "width": 438,
+            "height": 52,
+            "top": 396,
+            "right": 1238.96875,
+            "bottom": 448,
+            "left": 800.96875
+          }
+        },
+        {
+          "text": "Hiện",
+          "tag": "BUTTON",
+          "type": "button",
+          "name": "Hiện mật khẩu",
+          "outline": [
+            "solid",
+            "2px",
+            "rgb(128, 95, 36)"
+          ],
+          "rect": {
+            "x": 1195.96875,
+            "y": 396,
+            "width": 27,
+            "height": 52,
+            "top": 396,
+            "right": 1222.96875,
+            "bottom": 448,
+            "left": 1195.96875
+          }
+        },
+        {
+          "text": "Đăng nhập",
+          "tag": "BUTTON",
+          "type": "submit",
+          "name": null,
+          "outline": [
+            "solid",
+            "2px",
+            "rgb(128, 95, 36)"
+          ],
+          "rect": {
+            "x": 800.96875,
+            "y": 492,
+            "width": 438,
+            "height": 48,
+            "top": 492,
+            "right": 1238.96875,
+            "bottom": 540,
+            "left": 800.96875
+          }
+        }
+      ],
+      "old": "password",
+      "toggled": "text",
+      "restored": "password",
+      "toggle-focus": {
+        "text": "Ẩn",
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "Ẩn mật khẩu",
+        "outline": [
+          "solid",
+          "2px",
+          "rgb(128, 95, 36)"
+        ],
+        "rect": {
+          "x": 1205.96875,
+          "y": 396,
+          "width": 17,
+          "height": 52,
+          "top": 396,
+          "right": 1222.96875,
+          "bottom": 448,
+          "left": 1205.96875
+        }
+      },
+      "empty": true,
+      "route": "/account"
+    }
+  },
+  {
+    "id": "desktop-back",
+    "status": "observed",
+    "observed": {
+      "route": "/catalog",
+      "h1": "Ghế băng"
+    }
+  },
+  {
+    "id": "mobile-default",
+    "status": "observed",
+    "observed": {
+      "w": 390,
+      "h": 760,
+      "sw": 390,
+      "sh": 760,
+      "url": "#/account",
+      "els": [
+        {
+          "tag": "A",
+          "text": "Đến nội dung chính",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": "#grip-main",
+          "rect": {
+            "x": 16,
+            "y": -100,
+            "width": 165,
+            "height": 48,
+            "top": -100,
+            "right": 181,
+            "bottom": -52,
+            "left": 16
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(255, 253, 249)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "HEADER",
+          "text": "GRIP",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 64,
+            "top": 0,
+            "right": 390,
+            "bottom": 64,
+            "left": 0
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(255, 253, 249)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "GRIP",
+          "label": "GRIP, trang chủ",
+          "type": null,
+          "placeholder": null,
+          "href": "#/catalog",
+          "rect": {
+            "x": 20,
+            "y": 19.5,
+            "width": 43,
+            "height": 24,
+            "top": 19.5,
+            "right": 63,
+            "bottom": 43.5,
+            "left": 20
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "label": "Tìm kiếm",
+          "type": null,
+          "placeholder": null,
+          "href": "#/search",
+          "rect": {
+            "x": 222,
+            "y": 11.5,
+            "width": 40,
+            "height": 40,
+            "top": 11.5,
+            "right": 262,
+            "bottom": 51.5,
+            "left": 222
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "label": "Giỏ hàng",
+          "type": null,
+          "placeholder": null,
+          "href": "#/cart",
+          "rect": {
+            "x": 266,
+            "y": 11.5,
+            "width": 40,
+            "height": 40,
+            "top": 11.5,
+            "right": 306,
+            "bottom": 51.5,
+            "left": 266
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "label": "Mở menu",
+          "type": "button",
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 314,
+            "y": 11.5,
+            "width": 40,
+            "height": 40,
+            "top": 11.5,
+            "right": 354,
+            "bottom": 51.5,
+            "left": 314
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "MAIN",
+          "text": "Đăng nhập\nEmail\nMật khẩu\nHiện\nĐăng nhập",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 0,
+            "y": 64,
+            "width": 390,
+            "height": 696,
+            "top": 64,
+            "right": 390,
+            "bottom": 760,
+            "left": 0
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(255, 253, 249)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "H1",
+          "text": "Đăng nhập",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 24,
+            "y": 96,
+            "width": 342,
+            "height": 34,
+            "top": 96,
+            "right": 366,
+            "bottom": 130,
+            "left": 24
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "FORM",
+          "text": "",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 24,
+            "y": 138,
+            "width": 342,
+            "height": 288,
+            "top": 138,
+            "right": 366,
+            "bottom": 426,
+            "left": 24
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "LABEL",
+          "text": "Email",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 24,
+            "y": 138,
+            "width": 342,
+            "height": 18,
+            "top": 138,
+            "right": 366,
+            "bottom": 156,
+            "left": 24
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "label": null,
+          "type": "email",
+          "placeholder": "Nhập email",
+          "href": null,
+          "rect": {
+            "x": 24,
+            "y": 166,
+            "width": 342,
+            "height": 52,
+            "top": 166,
+            "right": 366,
+            "bottom": 218,
+            "left": 24
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(255, 253, 249)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "LABEL",
+          "text": "Mật khẩu",
+          "label": null,
+          "type": null,
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 24,
+            "y": 254,
+            "width": 342,
+            "height": 18,
+            "top": 254,
+            "right": 366,
+            "bottom": 272,
+            "left": 24
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "label": null,
+          "type": "password",
+          "placeholder": "Nhập mật khẩu",
+          "href": null,
+          "rect": {
+            "x": 24,
+            "y": 282,
+            "width": 342,
+            "height": 52,
+            "top": 282,
+            "right": 366,
+            "bottom": 334,
+            "left": 24
+          },
+          "fg": "rgb(36, 33, 29)",
+          "bg": "rgb(255, 253, 249)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Hiện",
+          "label": "Hiện mật khẩu",
+          "type": "button",
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 323,
+            "y": 282,
+            "width": 27,
+            "height": 52,
+            "top": 282,
+            "right": 350,
+            "bottom": 334,
+            "left": 323
+          },
+          "fg": "rgb(128, 95, 36)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "outline": "none",
+          "ow": "3px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Đăng nhập",
+          "label": null,
+          "type": "submit",
+          "placeholder": null,
+          "href": null,
+          "rect": {
+            "x": 24,
+            "y": 378,
+            "width": 342,
+            "height": 48,
+            "top": 378,
+            "right": 366,
+            "bottom": 426,
+            "left": 24
+          },
+          "fg": "rgb(255, 253, 249)",
+          "bg": "rgb(36, 33, 29)",
+          "outline": "none",
+          "ow": "3px"
+        }
+      ],
+      "fields": [
+        {
+          "type": "email",
+          "labels": [
+            "Email"
+          ],
+          "empty": true,
+          "autocomplete": "email"
+        },
+        {
+          "type": "password",
+          "labels": [
+            "Mật khẩu"
+          ],
+          "empty": true,
+          "autocomplete": "current-password"
+        }
+      ],
+      "active": [
+        "MAIN",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "mobile-keyboard-sequence",
+    "status": "observed",
+    "observed": [
+      {
+        "text": "",
+        "tag": "INPUT",
+        "type": "email",
+        "name": null,
+        "outline": [
+          "solid",
+          "2px",
+          "rgb(128, 95, 36)"
+        ],
+        "rect": {
+          "x": 24,
+          "y": 166,
+          "width": 342,
+          "height": 52,
+          "top": 166,
+          "right": 366,
+          "bottom": 218,
+          "left": 24
+        }
+      },
+      {
+        "text": "",
+        "tag": "INPUT",
+        "type": "password",
+        "name": null,
+        "outline": [
+          "solid",
+          "2px",
+          "rgb(128, 95, 36)"
+        ],
+        "rect": {
+          "x": 24,
+          "y": 282,
+          "width": 342,
+          "height": 52,
+          "top": 282,
+          "right": 366,
+          "bottom": 334,
+          "left": 24
+        }
+      },
+      {
+        "text": "Hiện",
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "Hiện mật khẩu",
+        "outline": [
+          "solid",
+          "2px",
+          "rgb(128, 95, 36)"
+        ],
+        "rect": {
+          "x": 323,
+          "y": 282,
+          "width": 27,
+          "height": 52,
+          "top": 282,
+          "right": 350,
+          "bottom": 334,
+          "left": 323
+        }
+      }
+    ]
+  },
+  {
+    "id": "mobile-toggle",
+    "status": "observed",
+    "observed": {
+      "toggled": "text",
+      "restored": "password",
+      "toggle-focus": {
+        "text": "Ẩn",
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "Ẩn mật khẩu",
+        "outline": [
+          "solid",
+          "2px",
+          "rgb(128, 95, 36)"
+        ],
+        "rect": {
+          "x": 333,
+          "y": 282,
+          "width": 17,
+          "height": 52,
+          "top": 282,
+          "right": 350,
+          "bottom": 334,
+          "left": 333
+        }
+      },
+      "submit-focused": {
+        "text": "Đăng nhập",
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": null,
+        "outline": [
+          "solid",
+          "2px",
+          "rgb(128, 95, 36)"
+        ],
+        "rect": {
+          "x": 24,
+          "y": 378,
+          "width": 342,
+          "height": 48,
+          "top": 378,
+          "right": 366,
+          "bottom": 426,
+          "left": 24
+        }
+      },
+      "fields-empty": [
+        true,
+        true
+      ],
+      "route": "/account"
+    }
+  },
+  {
+    "id": "mobile-browser-back",
+    "status": "observed",
+    "observed": {
+      "route": "/catalog",
+      "h1": "Ghế băng"
+    }
+  },
+  {
+    "id": "mobile-logo-back",
+    "status": "observed",
+    "observed": {
+      "route": "/catalog",
+      "h1": "Ghế băng"
+    }
+  },
+  {
+    "id": "mobile-saved-gate-unsubmitted",
+    "status": "observed",
+    "observed": {
+      "route": "/account/saved",
+      "text": "Đến nội dung chính\nGRIP\nĐăng nhập\nEmail\nMật khẩu\nHiện\nĐăng nhập",
+      "visibleBack": 0,
+      "email-empty": true,
+      "password-empty": true
+    }
+  },
+  {
+    "id": "mobile-saved-browser-back",
+    "status": "observed",
+    "observed": {
+      "route": "/catalog",
+      "h1": "Ghế băng"
+    }
+  },
+  {
+    "id": "desktop-saved-gate-unsubmitted",
+    "status": "observed",
+    "observed": {
+      "route": "/account/saved",
+      "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nTài khoản của tôi\n\nDùng thông tin đã lưu và xem đơn hàng nhanh hơn.\n\nGRIP nhớ những dữ liệu ổn định để lần mua sau nhẹ hơn.\nĐơn hàng\nThông tin giao hàng\nThông tin cá nhân\n← Quay lại\nĐăng nhập\nEmail\nMật khẩu\nHiện\nĐăng nhập",
+      "back-href": "#/catalog"
+    }
+  },
+  {
+    "id": "desktop-saved-back",
+    "status": "observed",
+    "observed": {
+      "route": "/catalog",
+      "h1": "Ghế băng"
+    }
+  }
+]
