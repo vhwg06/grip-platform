@@ -1,0 +1,68 @@
+{
+  "candidate": "948a06fa166f6db0cec0db598e9e847802c20572",
+  "case": {
+    "id": "SC-GREEN-PREVIEW-004",
+    "status": "PASS",
+    "observed": {
+      "before": {
+        "finish": "Red",
+        "id": "[synthetic-id-1]",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "label": "Red · 200 mm",
+        "pack": "",
+        "pack_details": null,
+        "price_vnd": 180000,
+        "size": "200 mm",
+        "sku": "qa-red200",
+        "technical": [
+          {
+            "definition_id": "[synthetic-id-2]",
+            "label": "QA Technical",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 250000000,
+              "scale": 1000000
+            }
+          }
+        ],
+        "typed_selection": {
+          "[synthetic-id-3]": "[synthetic-id-4]",
+          "[synthetic-id-5]": {
+            "amount": 200,
+            "unit": "mm"
+          }
+        }
+      },
+      "after": {
+        "finish": "Red",
+        "id": "[synthetic-id-1]",
+        "image": "/assets/storefront/d17bb3947f042c85.webp",
+        "label": "Red · 200 mm",
+        "pack": "",
+        "pack_details": null,
+        "price_vnd": 180000,
+        "size": "200 mm",
+        "sku": "qa-red200",
+        "technical": [
+          {
+            "definition_id": "[synthetic-id-2]",
+            "label": "QA Technical",
+            "reference_name": null,
+            "value": {
+              "millimetres_scaled": 260000000,
+              "scale": 1000000
+            }
+          }
+        ],
+        "typed_selection": {
+          "[synthetic-id-3]": "[synthetic-id-4]",
+          "[synthetic-id-5]": {
+            "amount": 200,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  "actualTransition": "Visible Quay lại chỉnh sửa returned to same editor and true active red technical field; ordinary 25→26 cm save, unchanged ID and canonical typed combination."
+}
