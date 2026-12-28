@@ -1,0 +1,108 @@
+[
+  {
+    "id": "known-synthetic-saved-gate",
+    "status": "observed",
+    "observed": {
+      "route": "/account/saved",
+      "gate": true,
+      "empty": [
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "ACC-PUB-001-single-invalid",
+    "status": "PASS",
+    "observed": {
+      "route": "/account/saved",
+      "post_events": [
+        [
+          "POST",
+          "/auth/login",
+          401
+        ]
+      ],
+      "generic_localized_error": [
+        "Email hoặc mật khẩu chưa đúng."
+      ],
+      "gate_visible": true,
+      "owner_saved_heading_absent": true,
+      "owner_greeting_absent": true
+    }
+  },
+  {
+    "id": "ACC-PUB-001-one-valid-correction",
+    "status": "FAIL",
+    "observed": {
+      "route": "/account/saved",
+      "post_events": [
+        [
+          "POST",
+          "/auth/login",
+          401
+        ],
+        [
+          "POST",
+          "/auth/login",
+          200
+        ]
+      ],
+      "owner_saved_heading_visible": false,
+      "gate_absent": true,
+      "error_absent": true
+    }
+  },
+  {
+    "id": "ACC-PUB-001-valid-correction-settled",
+    "status": "PASS",
+    "observed": {
+      "route": "/account/saved",
+      "post_events": [
+        [
+          "POST",
+          "/auth/login",
+          401
+        ],
+        [
+          "POST",
+          "/auth/login",
+          200
+        ]
+      ],
+      "owner_saved_heading_visible": true,
+      "gate_absent": true,
+      "error_absent": true
+    }
+  },
+  {
+    "id": "valid-correction-session-reload",
+    "status": "PASS",
+    "observed": {
+      "route": "/account/saved",
+      "owner_saved_heading_visible": true,
+      "gate_absent": true
+    }
+  },
+  {
+    "id": "logout-restores-protected-gate",
+    "status": "PASS",
+    "observed": {
+      "route": "/account/saved",
+      "gate_visible": true,
+      "owner_saved_heading_absent": true,
+      "post_events": [
+        [
+          "POST",
+          "/auth/login",
+          401
+        ],
+        [
+          "POST",
+          "/auth/login",
+          200
+        ]
+      ]
+    }
+  }
+]
