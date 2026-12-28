@@ -1,0 +1,740 @@
+{
+  "cases": [
+    {
+      "case": "chooser",
+      "width": 320,
+      "geometry": {
+        "width": 320,
+        "height": 760,
+        "scrollWidth": 320,
+        "bodyHeight": 919
+      },
+      "panel": {
+        "text": "Chọn loại nội dung\n\nChọn một kiểu để mở trình biên tập phù hợp.\n\nBài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn\nHướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn\nTrang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn\n\nNổi bật là curation riêng, không phải loại nội dung.",
+        "x": 16,
+        "y": 112,
+        "width": 288,
+        "height": 664,
+        "bg": "rgb(247, 243, 237)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "12px",
+        "display": "block"
+      },
+      "cancel": {
+        "text": "Hủy",
+        "x": 234,
+        "y": 44,
+        "width": 70,
+        "height": 38,
+        "bg": "rgb(255, 253, 249)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "8px",
+        "display": "flex"
+      },
+      "breadcrumb": {
+        "text": "Nội dung",
+        "x": 16,
+        "y": 12,
+        "width": 56,
+        "height": 17,
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "0px",
+        "display": "inline"
+      },
+      "header": {
+        "text": "Nội dung / Tạo mới\nHủy",
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 92,
+        "bg": "rgb(247, 243, 237)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "0px",
+        "display": "grid"
+      },
+      "cards": [
+        {
+          "text": "Bài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn",
+          "x": 32,
+          "y": 228,
+          "width": 256,
+          "height": 150,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        },
+        {
+          "text": "Hướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn",
+          "x": 32,
+          "y": 390,
+          "width": 256,
+          "height": 150,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        },
+        {
+          "text": "Trang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn",
+          "x": 32,
+          "y": 552,
+          "width": 256,
+          "height": 150,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        }
+      ],
+      "actual": {
+        "file": "chooser_320.png",
+        "sha256": "6cb95bb94c358479909f0bde77caa9a99bc53efa188d17ebff5d5c1ab57edacd",
+        "size": [
+          320,
+          840
+        ]
+      }
+    },
+    {
+      "case": "keyboard",
+      "width": 320,
+      "name": "Chọn Bài viết ý tưởng",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Bài viết ý tưởng",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=article"
+      },
+      "steps": 3,
+      "headings": [
+        "Biên tập bài viết ý tưởng"
+      ],
+      "route": "/admin/content/new?kind=article",
+      "pass": true
+    },
+    {
+      "case": "keyboard",
+      "width": 320,
+      "name": "Chọn Hướng dẫn",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Hướng dẫn",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=guide"
+      },
+      "steps": 4,
+      "headings": [
+        "Biên tập hướng dẫn"
+      ],
+      "route": "/admin/content/new?kind=guide",
+      "pass": true
+    },
+    {
+      "case": "keyboard",
+      "width": 320,
+      "name": "Chọn Trang biên tập",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Trang biên tập",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=landing"
+      },
+      "steps": 5,
+      "headings": [
+        "Biên tập trang biên tập"
+      ],
+      "route": "/admin/content/new?kind=landing",
+      "pass": true
+    },
+    {
+      "case": "chooser",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "height": 760,
+        "scrollWidth": 390,
+        "bodyHeight": 880
+      },
+      "panel": {
+        "text": "Chọn loại nội dung\n\nChọn một kiểu để mở trình biên tập phù hợp.\n\nBài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn\nHướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn\nTrang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn\n\nNổi bật là curation riêng, không phải loại nội dung.",
+        "x": 16,
+        "y": 112,
+        "width": 358,
+        "height": 625,
+        "bg": "rgb(247, 243, 237)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "12px",
+        "display": "block"
+      },
+      "cancel": {
+        "text": "Hủy",
+        "x": 304,
+        "y": 44,
+        "width": 70,
+        "height": 38,
+        "bg": "rgb(255, 253, 249)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "8px",
+        "display": "flex"
+      },
+      "breadcrumb": {
+        "text": "Nội dung",
+        "x": 16,
+        "y": 12,
+        "width": 56,
+        "height": 17,
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "0px",
+        "display": "inline"
+      },
+      "header": {
+        "text": "Nội dung / Tạo mới\nHủy",
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 92,
+        "bg": "rgb(247, 243, 237)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "0px",
+        "display": "grid"
+      },
+      "cards": [
+        {
+          "text": "Bài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn",
+          "x": 32,
+          "y": 209,
+          "width": 326,
+          "height": 150,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        },
+        {
+          "text": "Hướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn",
+          "x": 32,
+          "y": 371,
+          "width": 326,
+          "height": 150,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        },
+        {
+          "text": "Trang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn",
+          "x": 32,
+          "y": 533,
+          "width": 326,
+          "height": 150,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        }
+      ],
+      "actual": {
+        "file": "chooser_390.png",
+        "sha256": "0f90f1622e2c8b025871015780e83214ad1de2a6b5f99404c4919cee3c5a5cf1",
+        "size": [
+          390,
+          801
+        ]
+      }
+    },
+    {
+      "case": "keyboard",
+      "width": 390,
+      "name": "Chọn Bài viết ý tưởng",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Bài viết ý tưởng",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=article"
+      },
+      "steps": 3,
+      "headings": [
+        "Biên tập bài viết ý tưởng"
+      ],
+      "route": "/admin/content/new?kind=article",
+      "pass": true
+    },
+    {
+      "case": "keyboard",
+      "width": 390,
+      "name": "Chọn Hướng dẫn",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Hướng dẫn",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=guide"
+      },
+      "steps": 4,
+      "headings": [
+        "Biên tập hướng dẫn"
+      ],
+      "route": "/admin/content/new?kind=guide",
+      "pass": true
+    },
+    {
+      "case": "keyboard",
+      "width": 390,
+      "name": "Chọn Trang biên tập",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Trang biên tập",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=landing"
+      },
+      "steps": 5,
+      "headings": [
+        "Biên tập trang biên tập"
+      ],
+      "route": "/admin/content/new?kind=landing",
+      "pass": true
+    },
+    {
+      "case": "chooser",
+      "width": 720,
+      "geometry": {
+        "width": 720,
+        "height": 620,
+        "scrollWidth": 720,
+        "bodyHeight": 742
+      },
+      "panel": {
+        "text": "Chọn loại nội dung\n\nChọn một kiểu để mở trình biên tập phù hợp.\n\nBài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn\nHướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn\nTrang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn\n\nNổi bật là curation riêng, không phải loại nội dung.",
+        "x": 24,
+        "y": 92,
+        "width": 672,
+        "height": 514,
+        "bg": "rgb(247, 243, 237)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "12px",
+        "display": "block"
+      },
+      "cancel": {
+        "text": "Hủy",
+        "x": 610,
+        "y": 13,
+        "width": 86,
+        "height": 38,
+        "bg": "rgb(255, 253, 249)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "8px",
+        "display": "flex"
+      },
+      "breadcrumb": {
+        "text": "Nội dung",
+        "x": 24,
+        "y": 23,
+        "width": 56,
+        "height": 17,
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "0px",
+        "display": "inline"
+      },
+      "header": {
+        "text": "Nội dung / Tạo mới\nHủy",
+        "x": 0,
+        "y": 0,
+        "width": 720,
+        "height": 64,
+        "bg": "rgb(247, 243, 237)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "0px",
+        "display": "flex"
+      },
+      "cards": [
+        {
+          "text": "Bài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn",
+          "x": 48,
+          "y": 198,
+          "width": 624,
+          "height": 110,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        },
+        {
+          "text": "Hướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn",
+          "x": 48,
+          "y": 320,
+          "width": 624,
+          "height": 110,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        },
+        {
+          "text": "Trang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn",
+          "x": 48,
+          "y": 442,
+          "width": 624,
+          "height": 110,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        }
+      ],
+      "actual": {
+        "file": "chooser_720.png",
+        "sha256": "631734671021499ff97dd02f457337cc521335bc9f86ca39c6d3b9ea0014ce70",
+        "size": [
+          720,
+          678
+        ]
+      }
+    },
+    {
+      "case": "keyboard",
+      "width": 720,
+      "name": "Chọn Bài viết ý tưởng",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Bài viết ý tưởng",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=article"
+      },
+      "steps": 3,
+      "headings": [
+        "Biên tập bài viết ý tưởng"
+      ],
+      "route": "/admin/content/new?kind=article",
+      "pass": true
+    },
+    {
+      "case": "keyboard",
+      "width": 720,
+      "name": "Chọn Hướng dẫn",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Hướng dẫn",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=guide"
+      },
+      "steps": 4,
+      "headings": [
+        "Biên tập hướng dẫn"
+      ],
+      "route": "/admin/content/new?kind=guide",
+      "pass": true
+    },
+    {
+      "case": "keyboard",
+      "width": 720,
+      "name": "Chọn Trang biên tập",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Trang biên tập",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=landing"
+      },
+      "steps": 5,
+      "headings": [
+        "Biên tập trang biên tập"
+      ],
+      "route": "/admin/content/new?kind=landing",
+      "pass": true
+    },
+    {
+      "case": "chooser",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "bodyHeight": 900
+      },
+      "panel": {
+        "text": "Chọn loại nội dung\n\nChọn một kiểu để mở trình biên tập phù hợp.\n\nBài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn\nHướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn\nTrang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn\n\nNổi bật là curation riêng, không phải loại nội dung.",
+        "x": 360,
+        "y": 92,
+        "width": 720,
+        "height": 514,
+        "bg": "rgb(247, 243, 237)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "12px",
+        "display": "block"
+      },
+      "cancel": {
+        "text": "Hủy",
+        "x": 994,
+        "y": 13,
+        "width": 86,
+        "height": 38,
+        "bg": "rgb(255, 253, 249)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "8px",
+        "display": "flex"
+      },
+      "breadcrumb": {
+        "text": "Nội dung",
+        "x": 360,
+        "y": 23,
+        "width": 56,
+        "height": 17,
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "0px",
+        "display": "inline"
+      },
+      "header": {
+        "text": "Nội dung / Tạo mới\nHủy",
+        "x": 336,
+        "y": 0,
+        "width": 768,
+        "height": 64,
+        "bg": "rgb(247, 243, 237)",
+        "color": "rgb(36, 33, 29)",
+        "borderRadius": "0px",
+        "display": "flex"
+      },
+      "cards": [
+        {
+          "text": "Bài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn",
+          "x": 384,
+          "y": 198,
+          "width": 672,
+          "height": 110,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        },
+        {
+          "text": "Hướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn",
+          "x": 384,
+          "y": 320,
+          "width": 672,
+          "height": 110,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        },
+        {
+          "text": "Trang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn",
+          "x": 384,
+          "y": 442,
+          "width": 672,
+          "height": 110,
+          "bg": "rgb(255, 253, 249)",
+          "color": "rgb(36, 33, 29)",
+          "borderRadius": "10px",
+          "display": "flex"
+        }
+      ],
+      "actual": {
+        "file": "chooser_1440.png",
+        "sha256": "d38b5513ab3e183104bc55fa71b157ab23cff7692f387946c04b2d02efd52811",
+        "size": [
+          1440,
+          836
+        ]
+      }
+    },
+    {
+      "case": "keyboard",
+      "width": 1440,
+      "name": "Chọn Bài viết ý tưởng",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Bài viết ý tưởng",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=article"
+      },
+      "steps": 3,
+      "headings": [
+        "Biên tập bài viết ý tưởng"
+      ],
+      "route": "/admin/content/new?kind=article",
+      "pass": true
+    },
+    {
+      "case": "keyboard",
+      "width": 1440,
+      "name": "Chọn Hướng dẫn",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Hướng dẫn",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=guide"
+      },
+      "steps": 4,
+      "headings": [
+        "Biên tập hướng dẫn"
+      ],
+      "route": "/admin/content/new?kind=guide",
+      "pass": true
+    },
+    {
+      "case": "keyboard",
+      "width": 1440,
+      "name": "Chọn Trang biên tập",
+      "tabbed": true,
+      "focus": {
+        "aria": "Chọn Trang biên tập",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "href": "#/admin/content/new?kind=landing"
+      },
+      "steps": 5,
+      "headings": [
+        "Biên tập trang biên tập"
+      ],
+      "route": "/admin/content/new?kind=landing",
+      "pass": true
+    },
+    {
+      "case": "after_all",
+      "still_zero": true
+    }
+  ],
+  "admin_cards": [
+    {
+      "width": 320,
+      "geometry": {
+        "width": 320,
+        "height": 760,
+        "scrollWidth": 320,
+        "bodyHeight": 1164
+      },
+      "count_zero": true,
+      "actual": {
+        "file": "admin_empty_320.png",
+        "sha256": "11602888aa1a87333725ccc08ba176622d2114fc0ad21817ca0acb16bdeb58df",
+        "size": [
+          272,
+          490
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "height": 760,
+        "scrollWidth": 390,
+        "bodyHeight": 1046
+      },
+      "count_zero": true,
+      "actual": {
+        "file": "admin_empty_390.png",
+        "sha256": "b1f7a45dec5a9ec6d0456656fc7332f2dbdd1c4e876c8ea73089a00f0d9bb93b",
+        "size": [
+          342,
+          424
+        ]
+      }
+    },
+    {
+      "width": 720,
+      "geometry": {
+        "width": 720,
+        "height": 620,
+        "scrollWidth": 720,
+        "bodyHeight": 1147
+      },
+      "count_zero": true,
+      "actual": {
+        "file": "admin_empty_720.png",
+        "sha256": "53a04f3d478972c0e2bf806870f57570ca9a7bc8057a8e91c65ffd65d4d76a57",
+        "size": [
+          672,
+          560
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "bodyHeight": 1089
+      },
+      "count_zero": true,
+      "actual": {
+        "file": "admin_empty_1440.png",
+        "sha256": "a44665f1477d6031a1e584b0f07f44dae3364a15132907e1f6e43742f4ad3564",
+        "size": [
+          720,
+          560
+        ]
+      }
+    }
+  ],
+  "actual_cta_clicks": [
+    {
+      "width": 320,
+      "text": "Tạo nội dung",
+      "aria_label": "Tạo nội dung từ kho trống",
+      "dimensions": [
+        160,
+        40
+      ],
+      "empty_card": 272,
+      "route_before": "/admin/content",
+      "route_after": "/admin/content/new",
+      "actual_chooser": true
+    },
+    {
+      "width": 390,
+      "text": "Tạo nội dung",
+      "aria_label": "Tạo nội dung từ kho trống",
+      "dimensions": [
+        160,
+        40
+      ],
+      "empty_card": 342,
+      "route_before": "/admin/content",
+      "route_after": "/admin/content/new",
+      "actual_chooser": true
+    },
+    {
+      "width": 720,
+      "text": "Tạo nội dung",
+      "aria_label": "Tạo nội dung từ kho trống",
+      "dimensions": [
+        160,
+        40
+      ],
+      "empty_card": 672,
+      "route_before": "/admin/content",
+      "route_after": "/admin/content/new",
+      "actual_chooser": true
+    },
+    {
+      "width": 1440,
+      "text": "Tạo nội dung",
+      "aria_label": "Tạo nội dung từ kho trống",
+      "dimensions": [
+        160,
+        40
+      ],
+      "empty_card": 720,
+      "route_before": "/admin/content",
+      "route_after": "/admin/content/new",
+      "actual_chooser": true
+    }
+  ]
+}
