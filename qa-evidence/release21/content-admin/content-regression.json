@@ -1,0 +1,292 @@
+{
+  "candidate": "b00340ddda739608a66653c353ac2513c97e1221",
+  "cases": [
+    {
+      "case": "320-business-header-unreached",
+      "geometry": {
+        "rects": [
+          [
+            164,
+            53,
+            106,
+            16
+          ]
+        ],
+        "box": [
+          164,
+          52,
+          106,
+          18
+        ],
+        "hit": true
+      },
+      "tab": [
+        [
+          "Tạo nội dung",
+          "#/admin/content/new",
+          null
+        ],
+        [
+          "Nội dung nổi bật",
+          "#/admin/content/featured",
+          null
+        ],
+        [
+          "",
+          null,
+          "Tìm theo tiêu đề hoặc slug"
+        ],
+        [
+          "Lọc theo loại, trạng thái, chủ đề",
+          null,
+          null
+        ],
+        [
+          "Chọn loại nội dung",
+          "#/admin/content/new",
+          null
+        ],
+        [
+          "Quản lý phân loại",
+          null,
+          null
+        ],
+        [
+          "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung\n\nTạo, chỉnh sửa và đưa nội dung hữu ích lên cửa hàng.\n\nTạo nội dung\nNội dung nổi bật\nTìm theo tiêu đề hoặc slug\nLọc theo loại, trạng thái, chủ đề\n\n0 nội dung\n\nChưa có nội dung nào\n\nBắt đầu từ một nhu cầu của khách hàng.\n\nChọn loại nội dung\n\nTrạng thái xuất bản và lịch tương lai được hiển thị riêng. Nội dung đã lưu trữ không xuất hiện trong danh sách mặc định.\n\nQuản lý phân loại",
+          null,
+          null
+        ],
+        [
+          "Đến nội dung chính",
+          "#grip-main",
+          null
+        ],
+        [
+          "GRIP",
+          "#/admin/products",
+          "GRIP, quản trị sản phẩm"
+        ],
+        [
+          "Sản phẩm",
+          "#/admin/products",
+          null
+        ]
+      ]
+    },
+    {
+      "case": "390-business-header-keyboard",
+      "geometry": {
+        "rects": [
+          [
+            164,
+            53,
+            106,
+            16
+          ]
+        ],
+        "box": [
+          164,
+          52,
+          106,
+          18
+        ],
+        "hit": true
+      },
+      "tab": [
+        [
+          "Khuyến mãi",
+          "#/admin/promotions",
+          null
+        ],
+        [
+          "Business Solutions",
+          "#/admin/business",
+          null
+        ]
+      ],
+      "destination": "http://127.0.0.1:5301/#/admin/business",
+      "heading": [
+        "Yêu cầu doanh nghiệp"
+      ],
+      "back": "http://127.0.0.1:5301/#/admin/content"
+    },
+    {
+      "case": "720-business-header-unreached",
+      "geometry": {
+        "rects": [
+          [
+            262.21875,
+            22.5,
+            119,
+            17
+          ]
+        ],
+        "box": [
+          262.21875,
+          22.5,
+          119,
+          18
+        ],
+        "hit": true
+      },
+      "tab": [
+        [
+          "Tạo nội dung",
+          "#/admin/content/new",
+          null
+        ],
+        [
+          "Nội dung nổi bật",
+          "#/admin/content/featured",
+          null
+        ],
+        [
+          "",
+          null,
+          "Tìm theo tiêu đề hoặc slug"
+        ],
+        [
+          "Lọc theo loại, trạng thái, chủ đề",
+          null,
+          null
+        ],
+        [
+          "Chọn loại nội dung",
+          "#/admin/content/new",
+          null
+        ],
+        [
+          "Quản lý phân loại",
+          null,
+          null
+        ],
+        [
+          "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung\n\nTạo, chỉnh sửa và đưa nội dung hữu ích lên cửa hàng.\n\nTạo nội dung\nNội dung nổi bật\nTìm theo tiêu đề hoặc slug\nLọc theo loại, trạng thái, chủ đề\n\n0 nội dung\n\nChưa có nội dung nào\n\nBắt đầu từ một nhu cầu của khách hàng.\n\nChọn loại nội dung\n\nTrạng thái xuất bản và lịch tương lai được hiển thị riêng. Nội dung đã lưu trữ không xuất hiện trong danh sách mặc định.\n\nQuản lý phân loại",
+          null,
+          null
+        ],
+        [
+          "Đến nội dung chính",
+          "#grip-main",
+          null
+        ],
+        [
+          "GRIP",
+          "#/admin/products",
+          "GRIP, quản trị sản phẩm"
+        ],
+        [
+          "Sản phẩm",
+          "#/admin/products",
+          null
+        ]
+      ]
+    },
+    {
+      "case": "1440-business-header-keyboard",
+      "geometry": {
+        "rects": [
+          [
+            339.5,
+            22.5,
+            119,
+            17
+          ]
+        ],
+        "box": [
+          339.5,
+          22.5,
+          119,
+          18
+        ],
+        "hit": true
+      },
+      "tab": [
+        [
+          "Khuyến mãi",
+          "#/admin/promotions",
+          null
+        ],
+        [
+          "Business Solutions",
+          "#/admin/business",
+          null
+        ]
+      ],
+      "destination": "http://127.0.0.1:5301/#/admin/business",
+      "heading": [
+        "Yêu cầu doanh nghiệp"
+      ],
+      "back": "http://127.0.0.1:5301/#/admin/content"
+    },
+    {
+      "case": "G46-private-preview",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Quay lại bản nháp\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nÝ tưởng/Phòng bếp\nQA R21 Article\n\nBài viết thử nghiệm\n\nPhòng bếp\nLựa chọn đúng cấu hình\n\nĐo không gian trước khi chọn sản phẩm.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá ghế băng →"
+    },
+    {
+      "case": "G46-prepublish-guest",
+      "text": "Đến nội dung chính\nGRIP\nNội dung không khả dụng\nTrở lại Ý tưởng"
+    },
+    {
+      "case": "G46-public-article",
+      "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R21 Article\n\nBài viết thử nghiệm\n\nPhòng bếp\nLựa chọn đúng cấu hình\n\nĐo không gian trước khi chọn sản phẩm.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá ghế băng →",
+      "links": [
+        [
+          "Đến nội dung chính",
+          "#grip-main"
+        ],
+        [
+          "GRIP",
+          "#/catalog"
+        ],
+        [
+          "Ý tưởng",
+          "#/content"
+        ],
+        [
+          "Phòng bếp",
+          "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+        ],
+        [
+          "Phòng bếp",
+          "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+        ],
+        [
+          "Ghế băng Mộc",
+          "#/products/moc"
+        ],
+        [
+          "Xem chi tiết",
+          "#/products/moc"
+        ],
+        [
+          "Khám phá ghế băng →",
+          "#/catalog?category=bench"
+        ]
+      ],
+      "file": "r21-public-article.png",
+      "sha256": "e9f1fcc4662e536961beb5299333f6742c89d4051ab16c1b58a660d78f23cc42"
+    },
+    {
+      "case": "G46-canonical-category",
+      "url": "http://127.0.0.1:5301/#/catalog?category=bench",
+      "heading": "Ghế băng"
+    },
+    {
+      "case": "guide-live-cta",
+      "href": "#/business/new?source=guide&slug=qa-r21-guide",
+      "body": "Đến nội dung chính\nGRIP\nHướng dẫn/Không gian nhỏ\nQA R21 Guide\n\nHướng dẫn thử nghiệm\n\nĐo không gian.\n\nTiếp tục với GRIP\nNhận tư vấn QA →"
+    },
+    {
+      "case": "guide-auth-context",
+      "url": "http://127.0.0.1:5301/#/business/new?source=guide&slug=qa-r21-guide",
+      "body": "Đến nội dung chính\nGRIP\nQuay lại hướng dẫn\nNhận tư vấn theo nhu cầu\n\nBắt đầu từ hướng dẫn bạn vừa xem.\n\nChọn doanh nghiệp đang hoạt động để gửi hoặc theo dõi yêu cầu.\n\nQuản lý doanh nghiệp",
+      "back": "#/content/qa-r21-guide"
+    },
+    {
+      "case": "guide-back",
+      "url": "http://127.0.0.1:5301/#/content/qa-r21-guide",
+      "heading": "QA R21 Guide"
+    }
+  ]
+}
