@@ -1,0 +1,411 @@
+[
+  {
+    "width": 390,
+    "url": "/",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 3 / 3\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+    "catalog_requests": [
+      {
+        "path": "/api/v1/catalog/products",
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "relevant"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "status": 200,
+        "limit": 12,
+        "page": 1,
+        "total": 3,
+        "ids": [
+          "moc",
+          "noma",
+          "cella"
+        ]
+      }
+    ],
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tìm kiếm",
+        "#/search",
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null
+      ],
+      [
+        "BUTTON",
+        "",
+        "Mở menu",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Khám phá",
+        null,
+        "#/catalog",
+        null
+      ],
+      [
+        "BUTTON",
+        "Ghế băng",
+        null,
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Ghế sofa",
+        null,
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Góc đọc\nXem lựa chọn",
+        null,
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Lọc sản phẩm",
+        null,
+        null,
+        null
+      ],
+      [
+        "SELECT",
+        "Sắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z",
+        null,
+        null,
+        [
+          "Sắp xếp",
+          "Giá: thấp đến cao",
+          "Giá: cao đến thấp",
+          "Tên: A đến Z"
+        ]
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Mộc",
+        "#/products/moc",
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Mộc",
+        null,
+        "#/products/moc",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/moc",
+        null
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        "#/products/noma",
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Noma",
+        null,
+        "#/products/noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/noma",
+        null
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Cella",
+        "#/products/cella",
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Cella",
+        null,
+        "#/products/cella",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/cella",
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫",
+        null,
+        "#/products/noma",
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+        null,
+        "#/products/cella",
+        null
+      ]
+    ]
+  },
+  {
+    "width": 1440,
+    "url": "/",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n3 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nHiển thị 3 / 3\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+    "catalog_requests": [
+      {
+        "path": "/api/v1/catalog/products",
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "relevant"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "status": 200,
+        "limit": 12,
+        "page": 1,
+        "total": 3,
+        "ids": [
+          "moc",
+          "noma",
+          "cella"
+        ]
+      }
+    ],
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null
+      ],
+      [
+        "A",
+        "Khám phá",
+        null,
+        "#/catalog",
+        null
+      ],
+      [
+        "A",
+        "Bộ sưu tập",
+        null,
+        "#/collections",
+        null
+      ],
+      [
+        "A",
+        "Về GRIP",
+        null,
+        "#/content",
+        null
+      ],
+      [
+        "A",
+        "Tìm kiếm",
+        "Tìm kiếm",
+        "#/search",
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tài khoản",
+        "#/account",
+        null
+      ],
+      [
+        "A",
+        "",
+        "Đã lưu",
+        "#/account/saved",
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null
+      ],
+      [
+        "A",
+        "Khám phá",
+        null,
+        "#/catalog",
+        null
+      ],
+      [
+        "BUTTON",
+        "Ghế băng",
+        null,
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Ghế sofa",
+        null,
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Góc đọc\nXem lựa chọn",
+        null,
+        null,
+        null
+      ],
+      [
+        "SELECT",
+        "Sắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z",
+        null,
+        null,
+        [
+          "Sắp xếp",
+          "Giá: thấp đến cao",
+          "Giá: cao đến thấp",
+          "Tên: A đến Z"
+        ]
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Mộc",
+        "#/products/moc",
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Mộc",
+        null,
+        "#/products/moc",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/moc",
+        null
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        "#/products/noma",
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Noma",
+        null,
+        "#/products/noma",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/noma",
+        null
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Cella",
+        "#/products/cella",
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Cella",
+        null,
+        "#/products/cella",
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/cella",
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫",
+        null,
+        "#/products/noma",
+        null
+      ],
+      [
+        "A",
+        "Ghế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+        null,
+        "#/products/cella",
+        null
+      ]
+    ]
+  }
+]
