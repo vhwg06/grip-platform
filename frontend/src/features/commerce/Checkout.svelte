@@ -10,6 +10,7 @@
   import { money } from './domain';
   import {ServiceError,isOrderEmailValid,type OrderService,type ApiOrder,type TenderMethod} from './api';
   import Delivery from './Delivery.svelte';
+  import {validBuyerPhone,type BuyerFieldErrors} from './buyer-validation';
   import {currentAssemblyConsent,assemblyQuoteMatches} from './assembly-consent';
   import {packName,packQuantityLabel,configurationWithoutPack,quotePurchaseLine,purchasePacksMatchQuote,cartUnitsLabel,describePack,packCompositionLabel,refreshPackSelections} from './purchase-labels';
   import {handoffRevalidationAccepted,handoffReviewCanPlace,handoffReturnPath} from './handoff-review';
@@ -56,6 +57,19 @@
   const go=(n:number)=>navigate(hrefs[n]);
   const isPickup=$derived($fulfillment.method==='pickup');
   const validBuyer=$derived(checkoutComplete($draft,!isPickup)&&isOrderEmailValid($draft.email));
+  let buyerAttempted=$state(false);
+  $effect(()=>{if(step!==1)buyerAttempted=false;});
+  const buyerErrors:BuyerFieldErrors=$derived({
+    name:!$draft.customer_name.trim()?'Vui lòng nhập họ tên.':'',
+    email:!isOrderEmailValid($draft.email)?'Email người mua không hợp lệ.':'',
+    phone:!validBuyerPhone($draft.phone)?($draft.phone.trim()?'Số điện thoại chưa hợp lệ.':'Vui lòng nhập số điện thoại.'):'',
+    address:!isPickup&&!$draft.delivery_address.trim()?'Vui lòng nhập địa chỉ giao hàng.':'',
+    zone:api&&!$fulfillment.zone?'Vui lòng chọn khu vực nhận hàng.':'',
+    service:api&&$fulfillment.zone&&!$fulfillment.option_id?'Vui lòng chọn hình thức nhận hàng.':'',
+    slot:api&&$fulfillment.option_id&&!$fulfillment.slot?'Vui lòng chọn lịch khả dụng.':'',
+    assembly:api&&$fulfillment.assembly_lines.length&&!currentAssemblyConsent($fulfillment,$cartLines)?'Vui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại.':''
+  });
+  const correctingBuyer=$derived(buyerAttempted&&Object.values(buyerErrors).some(Boolean));
   const shownPricing=$derived($acceptedQuote?.snapshot.commercial||$promoSnapshot);
   // Only a resolved, current, server-confirmed coupon is rendered as applied.
   const appliedCoupon=$derived(step===0&&!promoBusy&&!shownPricing?.coupon_error&&$couponCode&&shownPricing?.coupon?.code===$couponCode?shownPricing.coupon:null);
@@ -143,7 +157,19 @@
     try{const q=await api.quote(lines,f,get(couponCode),get(purchaseContext));if(key!==quoteKey()||get(pendingAdds).length)throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');if(!purchasePacksMatchQuote(lines,q.snapshot.lines,requireCurrentPackDetails)){acceptedQuote.set(null);if(!requireCurrentPackDetails&&refreshPackSelections(lines,q.snapshot.lines))packRecovery={quote:q,key};message=packRecoveryMessage();return;}if(!assemblyQuoteMatches(f,lines,q.snapshot)){fulfillment.update(x=>({...x,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);acceptedQuote.set(null);message='Điều kiện lắp đặt đã thay đổi. Hãy xác nhận lại phí và lịch lắp đặt.';if(step!==1)go(1);return;}acceptedQuote.set(q);if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){message=errText(e)}finally{busy=false;}
   }
   async function review(){if(!ensureResolvedAdds())return;if(api&&(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now())){acceptedQuote.set(null);await quoteFor(2);return;}go(3);}
-  async function buyerSubmit(e:SubmitEvent){e.preventDefault();if(!isOrderEmailValid($draft.email)){message='Email người mua không hợp lệ.';return;}if(!validBuyer){message='Vui lòng kiểm tra thông tin bắt buộc.';return;}await quoteFor(2);}
+  async function buyerSubmit(e:SubmitEvent){
+    e.preventDefault();if(busy)return;
+    const form=e.currentTarget as HTMLFormElement;
+    buyerAttempted=true;message='';
+    const nativeInvalid=form.querySelector<HTMLElement>(':invalid:not(form):not(fieldset)');
+    if(Object.values(buyerErrors).some(Boolean)||nativeInvalid){
+      await tick();
+      const first=form.querySelector<HTMLElement>('[aria-invalid="true"], :invalid:not(form):not(fieldset)');
+      if(first)first.focus();else message='Vui lòng hoàn tất lựa chọn giao nhận trước khi tiếp tục.';
+      return;
+    }
+    await quoteFor(2);
+  }
   async function submit(){
     if(busy||!ensureResolvedAdds())return;
     if(!validBuyer||!$draft.accepted){message='Vui lòng kiểm tra đầy đủ thông tin và xác nhận trước khi đặt.';return;}
@@ -232,7 +258,7 @@
     {#if step===3&&mobileCheckout.current}<span class="review-progress-note">Xác nhận lần cuối trước khi đặt.</span>{/if}
   </nav>
   <div class="checkout-grid">
-    <header class={["page-title",$purchaseContext&&"has-context"]}><div class="page-heading-copy"><h1>{mobileCheckout.current&&step===1?'Thông tin người mua':titles[step]}</h1><p class="muted">{mobileCheckout.current?['Xác nhận những gì bạn sắp mua.','Thêm dữ liệu để giao đúng đơn này.','Chọn cách thanh toán.','Xác nhận lần cuối trước khi tạo đơn.'][step]:subtitles[step]}</p></div>
+    <header class={["page-title",$purchaseContext&&"has-context"]}><div class="page-heading-copy"><h1>{step===1&&correctingBuyer&&!mobileCheckout.current?'Cập nhật thông tin người mua':mobileCheckout.current&&step===1?'Thông tin người mua':titles[step]}</h1><p class="muted">{step===1&&correctingBuyer?'Sửa các trường báo lỗi để tiếp tục.':mobileCheckout.current?['Xác nhận những gì bạn sắp mua.','Thêm dữ liệu để giao đúng đơn này.','Chọn cách thanh toán.','Xác nhận lần cuối trước khi tạo đơn.'][step]:subtitles[step]}</p></div>
       {#if $purchaseContext}<div class="purchase-context-card"><div><small>Mua cho</small> <strong>{$purchaseContext.businessName||'Doanh nghiệp'}</strong>{#if $purchaseContext.quotationRef}<small class="quotation-ref">Từ báo giá: {$purchaseContext.quotationRef}</small>{/if}</div><a href={'#'+selectedContextLink} onclick={focusContext} aria-label={$purchaseContext.handoffId?'Thay đổi · Quay về báo giá doanh nghiệp':'Thay đổi ngữ cảnh mua hàng'}>Thay đổi</a></div>{/if}
     </header>
     {#snippet summaryPanel()}
@@ -309,17 +335,18 @@
     {:else if unresolvedAdds}
       <div class="panel stack"><h2>Giỏ hàng chưa được xác nhận đầy đủ</h2><p>Hoàn tất hoặc bỏ yêu cầu thêm sản phẩm trước khi tiếp tục.</p><a href="#/cart">Về giỏ hàng</a></div>
     {:else if step===1}
-      <form onsubmit={buyerSubmit} class="stack buyer-form">
+      <form onsubmit={buyerSubmit} novalidate class="stack buyer-form">
+        {#if correctingBuyer}<span role="status" class="grip-sr">Sửa các trường báo lỗi để tiếp tục.</span>{/if}
         <section class="buyer-group stack"><h2>Thông tin người mua</h2>
-        <Input label="Họ tên" bind:value={$draft.customer_name} autocomplete="name" required maxlength={100}/>
-        <Input label="Email (không bắt buộc)" type="email" bind:value={$draft.email} autocomplete="email" maxlength={254}/>
-        <Input label="Số điện thoại" type="tel" bind:value={$draft.phone} autocomplete="tel" pattern={'[0-9 +]{7,24}'} required maxlength={24}/>
+        <Input id="buyer-name" error={buyerAttempted?buyerErrors.name:''} label="Họ tên" bind:value={$draft.customer_name} autocomplete="name" required maxlength={100}/>
+        <Input id="buyer-email" error={buyerAttempted?buyerErrors.email:''} label="Email (không bắt buộc)" type="email" bind:value={$draft.email} autocomplete="email" maxlength={254}/>
+        <Input id="buyer-phone" error={buyerAttempted?buyerErrors.phone:''} label="Số điện thoại" type="tel" bind:value={$draft.phone} autocomplete="tel" pattern={'[0-9 +]{7,24}'} required maxlength={24}/>
         </section><section class="buyer-group stack"><h2>{isPickup?'Nhận ở đâu?':'Giao đến đâu?'}</h2>
         {#snippet addressFields()}{#if !isPickup}<Input label="Người nhận (nếu khác người mua)" bind:value={$draft.recipient} maxlength={100}/>
-        <Input label="Địa chỉ giao hàng" bind:value={$draft.delivery_address} autocomplete="street-address" required maxlength={300}/>{/if}{/snippet}
-        {#if api}<Delivery {api} children={addressFields}/>{:else}{@render addressFields()}{/if}
+        <Input id="buyer-address" error={buyerAttempted?buyerErrors.address:''} label="Địa chỉ giao hàng" bind:value={$draft.delivery_address} autocomplete="street-address" required maxlength={300}/>{/if}{/snippet}
+        {#if api}<Delivery {api} children={addressFields} errors={buyerAttempted?buyerErrors:undefined}/>{:else}{@render addressFields()}{/if}
         <label class="field">Ghi chú (không bắt buộc)<textarea bind:value={$draft.note} maxlength="300" rows="3"></textarea></label>
-        </section><Button class="checkout-cta" type="submit" disabled={busy}>{busy?'Đang xác nhận tổng tiền…':'Tiếp tục thanh toán'}</Button>
+        </section><Button class="checkout-cta" type="submit" disabled={busy}>{busy?'Đang xác nhận tổng tiền…':correctingBuyer?'Cập nhật thông tin':'Tiếp tục thanh toán'}</Button>
       </form>
     {:else if !validBuyer}
       <div class="empty"><h2>Cần thông tin giao hàng</h2><p>Thông tin liên hệ không được lưu sau khi tải lại trang.</p><a class="call" href="#/checkout">Nhập thông tin giao hàng</a></div>
@@ -381,3 +408,7 @@
   </div>
 </div>
 {/if}
+
+<style>
+  .buyer-form :global([aria-invalid=true]+small){color:var(--danger);font:var(--label)}
+</style>
