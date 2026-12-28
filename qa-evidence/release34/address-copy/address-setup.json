@@ -1,0 +1,279 @@
+{
+  "views": {
+    "accountInitial1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nTài khoản của tôi\n\nThông tin và hoạt động của bạn tại GRIP.\n\nXin chào, QA Customer\nĐơn hàng gần đây\n\nBạn chưa có đơn hàng.\n\nXem đơn hàng của tôi\nĐã lưu\n0 lựa chọn trong danh sách\nMở danh sách\nThông tin giao hàng\n\nChưa có địa chỉ hiển thị.\n\nQuản lý địa chỉ\nThông tin cá nhân\n\nQA Customer\n\n[synthetic contact]\nQuản lý\nDoanh nghiệp\nChưa có doanh nghiệp đang hoạt động.\nQuản lý doanh nghiệp\nYêu cầu tư vấn và báo giá",
+      "route": "/account"
+    },
+    "emptyDelivery1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nThông tin giao hàng\nBạn chưa lưu thông tin giao hàng.\n\nThêm thông tin để lần sau không phải nhập lại.\n\nThêm địa chỉ\n\nThông tin này có thể dùng cho các lần mua sau.",
+      "route": "/account/delivery"
+    },
+    "addForm1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nThông tin giao hàng\nThêm địa chỉ\nTên địa chỉ\nNgười nhận và liên hệ\nĐịa chỉ\nĐặt làm mặc định\nLưu địa chỉ\nHủy",
+      "route": "/account/delivery"
+    },
+    "savedA1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "route": "/account/delivery"
+    },
+    "savedAB390": {
+      "width": [
+        390,
+        390
+      ],
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "route": "/account/delivery"
+    },
+    "editB390": {
+      "width": [
+        390,
+        390
+      ],
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\nChỉnh sửa địa chỉ\nTên địa chỉ\nNgười nhận và liên hệ\nĐịa chỉ\nĐặt làm mặc định\nLưu địa chỉ\nHủy",
+      "route": "/account/delivery"
+    },
+    "savedBEdited390": {
+      "width": [
+        390,
+        390
+      ],
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "route": "/account/delivery"
+    },
+    "refreshAB390": {
+      "width": [
+        390,
+        390
+      ],
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "route": "/account/delivery"
+    },
+    "defaultB390": {
+      "width": [
+        390,
+        390
+      ],
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address B\nMặc định\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address A\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "route": "/account/delivery"
+    },
+    "defaultA390": {
+      "width": [
+        390,
+        390
+      ],
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "route": "/account/delivery"
+    }
+  },
+  "network": [
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/orders/page",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 0
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/me/addresses",
+      "status": 201,
+      "shape": [
+        "id",
+        "label",
+        "contact",
+        "address",
+        "primary"
+      ],
+      "count": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/me/addresses",
+      "status": 201,
+      "shape": [
+        "id",
+        "label",
+        "contact",
+        "address",
+        "primary"
+      ],
+      "count": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/me/addresses/[synthetic-id]",
+      "status": 200,
+      "shape": [
+        "id",
+        "label",
+        "contact",
+        "address",
+        "primary"
+      ],
+      "count": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/me/addresses/[synthetic-id]",
+      "status": 200,
+      "shape": [
+        "id",
+        "label",
+        "contact",
+        "address",
+        "primary"
+      ],
+      "count": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/me/addresses/[synthetic-id]",
+      "status": 200,
+      "shape": [
+        "id",
+        "label",
+        "contact",
+        "address",
+        "primary"
+      ],
+      "count": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    }
+  ],
+  "unexpected_blocked_requests": [],
+  "local_screenshot_sha256": {
+    "accountInitial1440.png": "bc1fcc6149c480b0fb42572fd4776be592404395ed5254a6baf74f888141e356",
+    "emptyDelivery1440.png": "cc51c3b75971a35b1d816ce35501911410dc16326010679da05ef4892cc5d5cf",
+    "addForm1440.png": "34d5f2bb7289f7f846c837edc5052cdf4763555e6055919e49f73527cd923dc8",
+    "savedA1440.png": "336ccd0db774193f0fd33f71fca092256bddeb292348ee0503fdb2b384e0a5ae",
+    "savedAB390.png": "f00a3b2064adf770bc31180849a46a3bcf262da4274b21ab699807c3e2a4cac1",
+    "editB390.png": "625848f798e17dafcdb6c28db10ea6c3af015a0856097c79b1ab8c5dea0b33d7",
+    "savedBEdited390.png": "6684343afffe3316ad3b1052f25a2390f9bb654e37e96c4977ca45e30be6b674",
+    "refreshAB390.png": "6684343afffe3316ad3b1052f25a2390f9bb654e37e96c4977ca45e30be6b674",
+    "defaultB390.png": "bfd317e0ea96b9292ba4fe00388482c21c4dfe8995216cd7c3552d0145bf6113",
+    "defaultA390.png": "6684343afffe3316ad3b1052f25a2390f9bb654e37e96c4977ca45e30be6b674"
+  },
+  "extras": {}
+}
