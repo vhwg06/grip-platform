@@ -1,4 +1,4 @@
-"""Developer R15 desktop coupon visual + adjacent live behavior. Isolated synthetic QA only."""
+"""Developer R16 desktop coupon visual + adjacent live behavior. Isolated synthetic QA only."""
 import os,json,re
 from pathlib import Path
 from datetime import datetime,timedelta
@@ -44,6 +44,11 @@ with sync_playwright() as pw:
   expect(p.get_by_role("heading",name="Giỏ hàng của bạn")).to_be_visible()
   expect(p.get_by_role("complementary").get_by_text("8.150.000",exact=False).first).to_be_visible()
   desktop=width==1440
+  applied_continue="Tiếp tục" if desktop else "Tiếp tục đặt hàng"
+  applied_remove="Xóa mã" if desktop else "Gỡ mã"
+  applied_summary="Đơn hàng" if desktop else "Tóm tắt đơn hàng"
+  applied_total="Tổng tạm tính" if desktop else "Tạm tính"
+  expect(p.get_by_role("complementary",name="Tóm tắt đơn hàng",exact=True)).to_be_visible()
   if desktop:
    expect(p.get_by_role("link",name="Thoát",exact=True)).to_be_visible()
    expect(p.get_by_role("navigation",name="Điều hướng chính")).not_to_be_visible()
@@ -61,9 +66,16 @@ with sync_playwright() as pw:
   expect(strip.get_by_role("status")).to_contain_text("407.500")
   expect(strip.get_by_role("status")).to_contain_text("GRIP10")
   expect(coupon).not_to_be_visible()
-  expect(button(p,"Tiếp tục đặt hàng")).to_be_enabled()
+  expect(button(p,applied_continue)).to_be_enabled()
   expect(p.get_by_role("complementary").get_by_text("7.742.500",exact=False)).to_be_visible()
-  expect(button(p,"Gỡ mã")).to_be_focused()
+  expect(button(p,applied_remove)).to_be_focused()
+  summary=p.get_by_role("complementary",name=applied_summary,exact=True)
+  expect(summary.get_by_role("heading",level=2,name=applied_summary,exact=True)).to_be_visible()
+  expect(summary.locator(".total dt")).to_have_text(applied_total)
+  if desktop:
+   expect(button(p,"Gỡ mã")).to_have_count(0)
+   expect(button(p,"Tiếp tục đặt hàng")).to_have_count(0)
+
   expected_h1="Kiểm tra đơn hàng" if desktop else "Giỏ hàng của bạn"
   expect(p.get_by_role("heading",name=expected_h1,level=1,exact=True)).to_be_visible()
   expect(p.locator("h1")).to_have_count(1)
@@ -91,18 +103,20 @@ with sync_playwright() as pw:
   p.keyboard.press("Space")
   expect(strip.get_by_role("status")).to_contain_text("567.000")
   expect(p.get_by_role("complementary").get_by_text("10.773.000",exact=False)).to_be_visible()
-  button(p,"Gỡ mã").focus();p.keyboard.press("Enter")
+  button(p,applied_remove).focus();p.keyboard.press("Enter")
   expect(strip).to_have_count(0)
   expect(coupon).to_be_focused()
+  expect(p.get_by_role("complementary",name="Tóm tắt đơn hàng",exact=True).locator(".total dt")).to_have_text("Tạm tính")
   expect(p.get_by_role("heading",name="Giỏ hàng của bạn",level=1,exact=True)).to_be_visible()
   expect(p.get_by_role("complementary").get_by_text("11.340.000",exact=False).first).to_be_visible()
   expect(button(p,"Tiếp tục đặt hàng")).to_be_enabled()
   p.screenshot(path=screens/f"coupon-removed-{width}.png")
   coupon.fill("GRIP10");button(p,"Áp dụng").click()
   expect(strip.get_by_role("status")).to_contain_text("567.000")
-  button(p,"Tiếp tục đặt hàng").focus();p.keyboard.press("Enter")
+  button(p,applied_continue).focus();p.keyboard.press("Enter")
   expect(p.get_by_role("heading",name="Thông tin người mua & giao hàng")).to_be_visible()
   expect(strip).to_have_count(0)
+  expect(p.get_by_role("complementary",name="Tóm tắt đơn hàng",exact=True)).to_be_visible()
   expect(p.get_by_role("complementary").get_by_text("10.773.000",exact=False)).to_be_visible()
   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth") and not errors,errors
   # Return to cart and exercise product removal using keyboard (no order).
