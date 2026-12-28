@@ -32,6 +32,10 @@
   $effect(()=>{if(step!==2||!api)return;let live=true;methodBusy=true;methodError='';api.paymentMethods().then(v=>{if(live){paymentMethods=v.methods;if(!v.methods.some(m=>m.id===$tender))tender.set('cod');}}).catch(e=>{if(live){methodError=errText(e);paymentMethods=[{id:'cod',label:'Thanh toán khi nhận hàng'}];tender.set('cod')}}).finally(()=>{if(live)methodBusy=false});return()=>{live=false}});
   let promoBusy=$state(false);
   let receipt=$state<ApiOrder|null>(null), receiptBusy=$state(false),receiptError=$state('');
+  // A completed purchase owns this history. Do not infer receipt business or
+  // quotation from current membership, cart state, or a newly fetched quote.
+  const receiptBusiness=$derived(receipt?.checkout_snapshot?.business?.business_name?.trim()||'');
+  const receiptQuotation=$derived(receipt?.checkout_snapshot?.handoff?.quotation_ref?.trim()||'');
   const step=$derived(path.startsWith('/checkout/success')?4:path==='/checkout/review'?3:path==='/checkout/payment'?2:path==='/checkout'?1:0);
   const steps=['Xem đơn','Người mua & giao hàng','Thanh toán','Kiểm tra & đặt'];
   const hrefs=['/cart','/checkout','/checkout/payment','/checkout/review'];
@@ -167,6 +171,12 @@
     <div class="eyebrow">GRIP / {api?'ĐƠN HÀNG':'ĐƠN DEMO'}</div>
     <h1>Đã đặt hàng thành công</h1><p class="muted">Mã đơn giúp bạn xem lại chi tiết và theo dõi trạng thái.</p>
     <div class="panel"><dl class="rows"><div><dt>Mã đơn hàng</dt><dd>{receipt.code||receipt.id}</dd></div><div><dt>Tổng đơn hàng</dt><dd>{money(receipt.total_vnd)}</dd></div></dl></div>
+    {#if receiptBusiness||receiptQuotation}
+      <section class="receipt-context" aria-label="Ngữ cảnh mua hàng đã xác nhận">
+        <dl>{#if receiptBusiness}<div><dt>Mua cho</dt><dd>{receiptBusiness}</dd></div>{/if}
+          {#if receiptQuotation}<div><dt>Từ báo giá:</dt><dd>{receiptQuotation}</dd></div>{/if}</dl>
+      </section>
+    {/if}
     {#if receipt.items.some(l=>packName(l.pack))}<div class="panel stack"><h2>Quy cách sản phẩm đã đặt</h2><ul>{#each receipt.items.filter(l=>packName(l.pack)) as l}<li>{l.name}{#if configurationWithoutPack(l.variant_label,l.pack)} · {configurationWithoutPack(l.variant_label,l.pack)}{/if} · {packQuantityLabel(l.quantity,l.pack,l.pack_details)}{#if packCompositionLabel(l.pack,l.pack_details)} · {packCompositionLabel(l.pack,l.pack_details)}{/if}</li>{/each}</ul></div>{/if}
     <a class="call" href={'#/orders/'+encodeURIComponent(receipt.id)}>Xem chi tiết đơn hàng</a>
   {:else}<h1>Không tìm thấy xác nhận</h1><p>{receiptError||'Không có đơn hàng tương ứng với phiên này.'}</p><a href="#/orders">Về đơn hàng của tôi</a>{/if}
