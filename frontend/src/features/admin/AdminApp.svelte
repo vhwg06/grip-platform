@@ -22,7 +22,7 @@
 <div class="admin-mode">{#if isLive}Phiên quản trị <button onclick={logout} disabled={loading}>Đăng xuất</button>{:else}Dữ liệu demo trên thiết bị này{/if}</div>
 <nav class="admin-navigation" aria-label="Nghiệp vụ quản trị">{#each nav.filter(([key])=>!isLive||staffRole==='admin'||key==='customers') as [key,label]}<a href={'#/admin/'+key} aria-current={area===key?'page':undefined}>{label}</a>{/each}</nav>
 {/snippet}
-{#if area==='business'}<details class="business-tools"><summary>Menu quản trị</summary>{@render adminTools()}</details>{:else}{@render adminTools()}{/if}
+{#if area==='business'||area==='products'}<details class="business-tools"><summary>Menu quản trị</summary>{@render adminTools()}</details>{:else}{@render adminTools()}{/if}
 {#if gateError}<p role="alert">{gateError}</p>{/if}
 {#if isLive&&staffRole==='support'&&area!=='customers'}<section class="admin-page"><h1>Không có quyền truy cập</h1><p>Nhân viên hỗ trợ chỉ được xem hồ sơ khách hàng.</p><a href="#/admin/customers">Xem khách hàng</a></section>
 {:else if area==='products'}<Products {path} live={isLive} {api} unauthorized={()=>{authenticated=false;window.dispatchEvent(new Event('grip-staff-session-changed'));}}/>
