@@ -33,16 +33,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
   await visitor.getByRole('img',{name:'Synthetic approved local product image',exact:true}).waitFor();
   const liveCTA=visitor.getByRole('link',{name:'Khám phá ghế băng →',exact:true});await liveCTA.waitFor();assert.equal(await liveCTA.getAttribute('href'),'#/catalog?category=bench');
   assert.ok(await visitor.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await liveCTA.click();await visitor.waitForURL('**/#/catalog?category=bench');await visitor.getByText('Ghế băng Mộc',{exact:true}).first().waitFor();
+  await liveCTA.click();await visitor.waitForURL('**/#/catalog?category=bench');await visitor.locator('.browse').getByRole('heading',{name:'Ghế băng',exact:true}).waitFor();await visitor.locator('.catalog-results .grid').getByText('Ghế băng Mộc',{exact:true}).waitFor();await visitor.locator('article.content-reading').waitFor({state:'detached'});
   // Inactive category remains readable in Catalog but no longer eligible for Content CTA.
   const cat=(await call(staff,'GET','/admin/references')).find(x=>x.kind==='category'&&x.name==='Ghế băng');
   const retired=await call(staff,'PUT','/admin/references/'+cat.id,{...cat,active:false});
-  await visitor.goto(base+'#/content/'+slug);await visitor.getByRole('heading',{name:title,exact:true}).waitFor();assert.equal(await visitor.getByRole('link',{name:'Khám phá ghế băng →',exact:true}).count(),0);
+  assert.ok(!(await call(guest,'GET','/content-categories')).some(c=>c.key==='bench'));const projection=visitor.waitForResponse(r=>r.url().endsWith('/content-categories')&&r.request().method()==='GET');await visitor.goto(base+'#/content/'+slug);const p=await projection;assert.equal(p.status(),200);const current=await p.json();assert.ok(!current.some(c=>c.key==='bench'));await visitor.locator('article.content-reading').getByRole('heading',{name:title,exact:true}).waitFor();await liveCTA.waitFor({state:'hidden'});assert.equal(await liveCTA.count(),0);
   await page.goto(editor);await page.reload();await page.getByText(/Khối 5: Danh mục tham chiếu không còn khả dụng/).waitFor();assert.equal(await publish.isEnabled(),false);
   await page.getByRole('link',{name:'Xem trước bản đã lưu'}).click();await page.getByText('Danh mục không khả dụng.',{exact:true}).waitFor();assert.equal(await cta.count(),0);
   await call(staff,'PUT','/admin/references/'+cat.id,{...retired,active:true});
   await visitor.reload();await liveCTA.waitFor();assert.equal(await liveCTA.getAttribute('href'),'#/catalog?category=bench');
   assert.deepEqual(errors,[]);console.log('PASS G46 native article block authoring/reorder/media/product/category, private preview, HTTP200 publish, anonymous read & canonical browse CTA, inactive warning/omission and recovery');
  }finally{await browser.close();}
-})().catch(e=>{console.error(e.message);process.exitCode=1;});
+})().catch(e=>{console.error(e.stack);process.exitCode=1;});
 
