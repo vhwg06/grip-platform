@@ -39,52 +39,136 @@
 .gr-commerce .coupon-help{margin-bottom:4px}
 .gr-commerce .coupon-next{margin-top:18px}
 @media(min-width:1024px){
- #grip-main:has(.gr-commerce.coupon-applied){background:var(--surface);min-height:calc(100vh - 64px)}
- .gr-commerce.coupon-applied{background:var(--surface)}
- .gr-commerce.coupon-applied .progress{gap:0;display:grid;grid-template-columns:166px 240px 246px 1fr;margin-bottom:35px;padding-bottom:10px}
- .gr-commerce.coupon-applied .summary{min-height:720px;background:var(--subtle);border:0;border-radius:var(--radius-surface);padding:32px 24px}
- .gr-commerce.coupon-applied .summary>span{font:var(--label)}
- .gr-commerce.coupon-applied .summary-items{margin:32px 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
- .gr-commerce.coupon-applied .summary-items strong{font-weight:500}
- .gr-commerce.coupon-applied .summary .rows>div{margin:24px 0}
- .gr-commerce.coupon-applied .summary .rows>div.total{border:0;margin-top:46px;padding:0;align-items:center}
- .gr-commerce.coupon-applied .summary .rows>div.total dd{font:var(--page-heading)}
- .gr-commerce.coupon-applied .summary .rows>div.total dt{color:var(--ink);font-weight:400}
- .gr-commerce.coupon-applied .summary .coupon-recheck{margin-top:34px}
- .gr-commerce.coupon-applied .cartline{background:transparent;border:0;border-radius:0;min-height:116px;padding:16px}
- .gr-commerce.coupon-applied .cartline img{width:64px;height:64px;border-radius:0}
- .gr-commerce.coupon-applied .cartline .line-name strong{font-weight:400}
- .gr-commerce.coupon-applied .cartline .line-name .link{margin-right:12px}
- .gr-commerce.coupon-applied .cartline .qty{gap:2px}
- .gr-commerce.coupon-applied .cartline .qty button{width:28px;height:32px}
+ #grip-main:has(.gr-commerce.checkout-view){background:var(--surface);min-height:calc(100vh - 64px)}
+ .gr-commerce.checkout-view{background:var(--surface)}
+ .gr-commerce.checkout-view .progress{gap:0;display:grid;grid-template-columns:166px 240px 246px 1fr;margin-bottom:35px;padding-bottom:10px}
+ .gr-commerce.checkout-view .summary{min-height:520px;background:var(--subtle);border:0;border-radius:var(--radius-surface);padding:32px 24px}
+ .gr-commerce.checkout-view .summary>span{font:var(--label)}
+ .gr-commerce.checkout-view .summary-items{margin:32px 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+ .gr-commerce.checkout-view .summary-items strong{font-weight:500}
+ .gr-commerce.checkout-view .summary .rows>div{margin:24px 0}
+ .gr-commerce.checkout-view .summary .rows>div.total{border:0;margin-top:46px;padding:0;align-items:center}
+ .gr-commerce.checkout-view .summary .rows>div.total dd{font:var(--page-heading)}
+ .gr-commerce.checkout-view .summary .rows>div.total dt{color:var(--ink);font-weight:400}
+ .gr-commerce.checkout-view .summary .coupon-recheck{margin-top:34px}
+ .gr-commerce.cart-stage .cartline{background:transparent;border:0;border-radius:0;min-height:116px;padding:16px}
+ .gr-commerce.cart-stage .cartline img{width:64px;height:64px;border-radius:0}
+ .gr-commerce.cart-stage .cartline .line-name strong{font-weight:400}
+ .gr-commerce.cart-stage .cartline .line-name .link{margin-right:12px}
+ .gr-commerce.cart-stage .cartline .qty{gap:2px}
+ .gr-commerce.cart-stage .cartline .qty button{width:28px;height:32px}
  .gr-commerce.coupon-applied .coupon-resolved{margin:12px 0 56px}
- .gr-commerce.coupon-applied .cart-continue:not(:disabled){background:var(--ink);color:var(--surface);border-color:var(--ink)}
- .gr-commerce.coupon-applied .cart-continue{min-width:220px}
+ .gr-commerce.cart-stage .cart-continue:not(:disabled){background:var(--ink);color:var(--surface);border-color:var(--ink)}
+ .gr-commerce.cart-stage .cart-continue{min-width:220px}
 }
 
 /* 1031:445 desktop resolved coupon: copy, quantity and actions align to the
  * observed purchase row. The same controls remain mounted during quote refresh;
  * all other state/mobile layout uses the existing flex/grid structure. */
 @media(min-width:1024px){
- .gr-commerce.coupon-applied .cartline{
+ .gr-commerce.cart-stage .cartline{
   display:grid;grid-template-columns:64px minmax(0,1fr) minmax(76px,80px) minmax(112px,188px);
   grid-template-areas:"image copy actions price" "image qty actions price";
   gap:4px 16px;align-content:center;align-items:start
  }
- .gr-commerce.coupon-applied .cartline:not(:has(img)){
+ .gr-commerce.cart-stage .cartline:not(:has(img)){
   grid-template-columns:minmax(0,1fr) minmax(76px,80px) minmax(112px,188px);
   grid-template-areas:"copy actions price" "qty actions price"
  }
- .gr-commerce.coupon-applied .cartline img{grid-area:image;align-self:start}
- .gr-commerce.coupon-applied .cartline .line-name{display:contents}
- .gr-commerce.coupon-applied .cartline .line-copy{grid-area:copy;min-width:0;overflow-wrap:anywhere}
- .gr-commerce.coupon-applied .cartline .line-actions{grid-area:actions;align-self:end;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
- .gr-commerce.coupon-applied .cartline .line-actions .link{margin:0;text-align:left;min-height:24px;overflow-wrap:anywhere}
- .gr-commerce.coupon-applied .cartline .qty{grid-area:qty;justify-self:start;gap:0;border:1px solid var(--line);border-radius:var(--radius-control);min-height:32px}
- .gr-commerce.coupon-applied .cartline .qty button{width:24px;height:30px;border:0;background:transparent;color:var(--accent);border-radius:var(--radius-control)}
- .gr-commerce.coupon-applied .cartline .qty button:disabled{color:var(--muted)}
- .gr-commerce.coupon-applied .cartline .qty button:focus-visible{outline-offset:-2px}
- .gr-commerce.coupon-applied .cartline .qty output{width:24px;line-height:30px;text-align:center;border-inline:1px solid var(--line)}
- .gr-commerce.coupon-applied .cartline .line-total{grid-area:price;align-self:center;justify-self:end;text-align:right;overflow-wrap:anywhere}
- .gr-commerce.coupon-applied .cartline>.error{grid-column:1/-1}
+ .gr-commerce.cart-stage .cartline img{grid-area:image;align-self:start}
+ .gr-commerce.cart-stage .cartline .line-name{display:contents}
+ .gr-commerce.cart-stage .cartline .line-copy{grid-area:copy;min-width:0;overflow-wrap:anywhere}
+ .gr-commerce.cart-stage .cartline .line-actions{grid-area:actions;align-self:end;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+ .gr-commerce.cart-stage .cartline .line-actions .link{margin:0;text-align:left;min-height:24px;overflow-wrap:anywhere}
+ .gr-commerce.cart-stage .cartline .qty{grid-area:qty;justify-self:start;gap:0;border:1px solid var(--line);border-radius:var(--radius-control);min-height:32px}
+ .gr-commerce.cart-stage .cartline .qty button{width:24px;height:30px;border:0;background:transparent;color:var(--accent);border-radius:var(--radius-control)}
+ .gr-commerce.cart-stage .cartline .qty button:disabled{color:var(--muted)}
+ .gr-commerce.cart-stage .cartline .qty button:focus-visible{outline-offset:-2px}
+ .gr-commerce.cart-stage .cartline .qty output{width:24px;line-height:30px;text-align:center;border-inline:1px solid var(--line)}
+ .gr-commerce.cart-stage .cartline .line-total{grid-area:price;align-self:center;justify-self:end;text-align:right;overflow-wrap:anywhere}
+ .gr-commerce.cart-stage .cartline>.error{grid-column:1/-1}
+}
+
+/* Source-known Checkout screens: common shell and responsive commercial card. */
+#grip-main:has(.gr-commerce.checkout-view){background:var(--surface);min-height:calc(100vh - 64px)}
+.gr-commerce.checkout-view{background:var(--surface)}
+.gr-commerce.checkout-view .summary{background:var(--subtle);border:0;padding:24px}
+.gr-commerce.checkout-view .summary-heading{position:relative}
+.gr-commerce.checkout-view .summary-heading .summary-units{font:var(--label)}
+.gr-commerce.checkout-view .summary [hidden]{display:none!important}
+.gr-commerce.checkout-view .summary-toggle{font:var(--label);color:var(--accent);min-height:36px;text-decoration:none}
+.gr-commerce.checkout-view .compact-total{font-weight:500;display:block}
+.gr-commerce.checkout-view .compact-lines{margin:8px 0 4px;font:var(--label);font-weight:400}
+.gr-commerce.checkout-view .compact-lines>div{margin:4px 0;overflow-wrap:anywhere}
+.gr-commerce.checkout-view .compact-lines p{display:flex;justify-content:space-between;color:var(--muted);gap:10px;margin-top:6px;margin-bottom:0}
+.gr-commerce.checkout-view .summary-items>div>span{min-width:0;overflow-wrap:anywhere}
+.gr-commerce.checkout-view .summary-items>div>strong{white-space:nowrap}
+.gr-commerce.checkout-view .material-note,.gr-commerce.checkout-view .offer-note{font:var(--label);color:var(--success)}
+.gr-commerce.checkout-view .mobile-shipping{display:none}
+.gr-commerce.cart-stage .coupon{background:var(--subtle);border:1px solid var(--line);border-radius:var(--radius-control);padding:12px 19px;margin:12px 0 24px;overflow-wrap:anywhere}
+.gr-commerce.cart-stage .coupon summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:400;min-height:38px}
+.gr-commerce.cart-stage .coupon summary::-webkit-details-marker{display:none}
+.gr-commerce.cart-stage .coupon summary .coupon-add{font:var(--label);color:var(--accent)}
+.gr-commerce.cart-stage .coupon .inline-form{gap:12px;align-items:stretch}
+.gr-commerce.cart-stage .coupon .inline-form>.field{flex:1 1 140px}
+.gr-commerce.cart-stage .coupon .inline-form input{height:44px}
+.gr-commerce.cart-stage .coupon .inline-form>button[type=submit]{background:var(--ink);border-color:var(--ink);color:var(--surface);min-height:44px;min-width:108px}
+.gr-commerce.cart-stage .coupon .inline-form>button:disabled{background:var(--line);border-color:transparent;color:var(--muted)}
+.gr-commerce.cart-stage .coupon.coupon-error{border-color:var(--danger)}
+.gr-commerce.cart-stage .coupon.coupon-error #coupon-validation{color:var(--danger);margin-top:8px;margin-bottom:0}
+.gr-commerce.checkout-view .cart-continue:not(:disabled),.gr-commerce.checkout-view .checkout-cta:not(:disabled){background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.gr-commerce.checkout-view .cart-continue,.gr-commerce.checkout-view .checkout-cta{min-height:48px;min-width:220px}
+.gr-commerce.checkout-view .cart-continue:disabled,.gr-commerce.checkout-view .checkout-cta:disabled{background:var(--line);color:var(--muted);border-color:transparent}
+@media(min-width:1024px){
+ .gr-commerce.checkout-view .summary{padding:32px 24px}
+ .gr-commerce.cart-stage .summary{min-height:720px}
+ .gr-commerce.review-stage .summary{min-height:640px}
+ .gr-commerce.cart-stage .coupon:not([open]){margin-bottom:56px}
+ .gr-commerce.cart-stage .coupon[open]{margin-bottom:8px}
+ .gr-commerce.cart-stage .coupon .inline-form>button[type=submit]{min-width:172px}
+}
+@media(max-width:650px){
+ .gr-commerce.checkout-view{padding-top:28px}
+ .gr-commerce.checkout-view .progress{margin-bottom:24px}
+ .gr-commerce.checkout-view .progress [aria-current]+*{font:var(--body)}
+ .gr-commerce.checkout-view .summary{padding:16px;min-height:0}
+ .gr-commerce.checkout-view .summary-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+ .gr-commerce.checkout-view .summary-heading h2{font:var(--body);margin:0}
+ .gr-commerce.checkout-view .summary-heading .summary-units{font:var(--body)}
+ .gr-commerce.checkout-view .summary-toggle{min-height:24px;white-space:nowrap}
+ .gr-commerce.checkout-view .summary-items{display:block;margin:12px 0}
+ .gr-commerce.checkout-view .summary-items>div{margin:8px 0;gap:8px}
+ .gr-commerce.checkout-view .summary .rows>div.total{font-weight:600}
+ .gr-commerce.checkout-view .summary .coupon-recheck{margin-top:12px}
+ .gr-commerce.cart-stage .checkout-main>h2{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+ .gr-commerce.cart-stage .cartline{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(52px,auto);grid-template-areas:"image copy actions" "image qty price";gap:4px 12px;align-items:start;background:transparent;border:0;padding:16px;min-height:116px}
+ .gr-commerce.cart-stage .cartline:not(:has(img)){grid-template-columns:minmax(0,1fr) minmax(52px,auto);grid-template-areas:"copy actions" "qty price"}
+ .gr-commerce.cart-stage .cartline img{grid-area:image;width:64px;height:64px;border-radius:0;align-self:center}
+ .gr-commerce.cart-stage .cartline .line-name{display:contents}
+ .gr-commerce.cart-stage .cartline .line-copy{grid-area:copy;min-width:0;overflow-wrap:anywhere}
+ .gr-commerce.cart-stage .cartline .line-copy strong{font-weight:400}
+ .gr-commerce.cart-stage .cartline .line-actions{grid-area:actions;display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0;max-width:80px}
+ .gr-commerce.cart-stage .cartline .line-actions .link{background:var(--subtle);padding:10px 8px;min-height:44px;border-radius:8px;text-align:left;overflow-wrap:anywhere;text-decoration:none}
+ .gr-commerce.cart-stage .cartline .qty{grid-area:qty;justify-self:start;gap:0;border:1px solid var(--line);border-radius:8px;min-height:44px}
+ .gr-commerce.cart-stage .cartline .qty button{width:23px;height:42px;border:0;background:transparent;color:var(--accent)}
+ .gr-commerce.cart-stage .cartline .qty output{width:22px;line-height:42px;text-align:center;border-inline:1px solid var(--line)}
+ .gr-commerce.cart-stage .cartline .line-total{grid-area:price;align-self:center;justify-self:end;text-align:right;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+ .gr-commerce.cart-stage .cartline>.error{grid-column:1/-1}
+ .gr-commerce.cart-stage .cart-units,.gr-commerce.cart-stage .coupon-adjust,.gr-commerce.cart-stage .coupon-help{display:none}
+ .gr-commerce.checkout-view .mobile-shipping{display:block;font:var(--label);margin-top:12px}
+ .gr-commerce.cart-stage .coupon{padding:12px 15px}
+ .gr-commerce.cart-stage .coupon summary small{display:none}
+ .gr-commerce.cart-stage .coupon .inline-form{gap:10px}
+ .gr-commerce.cart-stage .coupon .inline-form>.field{flex-basis:130px}
+ .gr-commerce.cart-stage .coupon:not([open]){margin-bottom:56px}
+ .gr-commerce.checkout-view .cart-continue,.gr-commerce.checkout-view .checkout-cta{width:100%;min-width:0}
+}
+
+@media(max-width:650px){
+ .gr-commerce.cart-stage .cartline{grid-template-columns:64px 74px minmax(0,1fr) 44px;grid-template-areas:"image copy copy remove" "image qty price price" "image save save save";gap:4px 12px}
+ .gr-commerce.cart-stage .cartline:not(:has(img)){grid-template-columns:74px minmax(0,1fr) 44px;grid-template-areas:"copy copy remove" "qty price price" "save save save"}
+ .gr-commerce.cart-stage .cartline img{align-self:start}
+ .gr-commerce.cart-stage .cartline .line-actions{display:contents}
+ .gr-commerce.cart-stage .cartline .line-actions .link:first-child{grid-area:remove;justify-self:end;min-width:44px;text-align:center}
+ .gr-commerce.cart-stage .cartline .line-actions .link:nth-child(2){grid-area:save;justify-self:start;background:transparent;padding:4px 0;min-height:24px;line-height:20px;text-decoration:underline}
 }
