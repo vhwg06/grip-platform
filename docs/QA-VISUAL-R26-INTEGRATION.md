@@ -1,0 +1,7 @@
+# R26 integrated developer verification
+
+Exact R25 base `77299caf164ff9523256f8fd965e25ba40c47172`, tree `2cd4ffaf91d75fe5ad47ceaebfbaf99eadedc721`. Named-list owner head `396d90590b4bb880969472ee57819458bc22217a` from exact R24 parent. All four delta paths Git SHA and mode checked against R25 (no conflict); 485 existing tracked local files verified, 57 unchanged backend inputs. R25 binaries byte-identical, no migrations.
+
+Actual integrated production-static named-list ordinary local synthetic user at 1440/390: confirmation target name and exact scoped dialog geometry, initial cancel focus; Escape and explicit Hủy restore focus and cause zero DELETE, keyboard confirm causes exactly one DELETE for the selected named list per viewport. Default list and other named memberships retained unchanged, visible cart unchanged, Catalog products remain available. No order or review creation, no public publication or outbound. No global modal changes or other repair. FE68/68, Svelte0/0, LIVE build passed. Prior backend results from identical R24 binaries, no fresh Rust or mutating HTTP suite claim. Canonical spec-only manifests verified.
+
+Final artifact SHA256 API `40fa01d8e8920da8477f057f5d15cc97790ddd06cf8f977fc0ad0a98e702d28f`, provision `886a34909d8949eaf34ed35bf7073343d39a50161312b0debc798e2cac1a3024`, sorted static manifest `40ebc4e2f916038dd438f4c58531f1da966b068ba08f9991ebbb12c8bd415ed9`. Standard runtime only. User main /figma design pin unchanged. Developer evidence not independent visual/pixel-parity or overall acceptance.

@@ -1,6 +1,6 @@
 <script lang="ts">
  import './saved-hub.css';
- import {onMount} from 'svelte'; import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
+ import {onMount,tick} from 'svelte'; import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
  import {addSavedToCart} from './saved-cart';import {api,messageOf} from './api';import {viewer} from './session';import {refreshSaved} from './saved';
  import {savedProjection,type SavedProduct} from './product-projection';import {formatPrice} from '../storefront/catalog';
  import {configurationWithoutPack,packName,packCompositionLabel} from '../commerce/purchase-labels';
@@ -9,6 +9,12 @@
  let lists=$state<List[]>([]),remote=$state<{name:string;selections:Selection[]}|null>(null),linked=$derived(lists.find(l=>l.id===selectedId));
  let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id);return {...i,p,selected,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}));
  let manage=$state(false),expanded=$state(false);
+ let deleteTrigger=$state<HTMLButtonElement>(),deleteCancel=$state<HTMLButtonElement>();
+ async function openDelete(){if(busy||loading||!linked||linked.is_default)return;mode='delete';await tick();deleteCancel?.focus();}
+ async function closeDelete(){if(busy)return;mode='';await tick();deleteTrigger?.focus();}
+ async function confirmDelete(){const target=linked;if(!target||target.is_default||mode!=='delete'||busy)return;
+  await mutate(async()=>{await api(base+'/'+encodeURIComponent(target.id),'DELETE');location.hash='/saved'},'Đã xóa danh sách.');
+ }
  $effect(()=>{void selectedId;manage=url.searchParams.get('manage')==='1';expanded=false;mode=''});
  let inventory=$state<SavedProduct[]>([]),started=$state(false),busy=$state(false),loading=$state(true),error=$state(''),mode=$state(''),title=$state(''),note=$state(''),seq=0;
  // Owner's saved selection references are already authorized by the private list.
@@ -41,9 +47,13 @@
  {#if linked||remote}<header class="list-head"><div><h2><span class="mobile-copy">Sản phẩm trong&nbsp;</span>{share?remote?.name:linked?.is_default?'Đã lưu':linked?.name}</h2><small>{selections.length} sản phẩm</small></div>
  {#if linked&&!share}<button class="action" aria-expanded={manage} onclick={()=>manage=!manage}>{manage?'Đóng quản lý':'Xem danh sách'}</button>
  {:else if remote&&$viewer}<Button variant="secondary" onclick={()=>{mode='copy';title=(remote?.name??'Danh sách')+' (bản sao)'}}>Sao chép danh sách</Button>{:else if remote}<a href={'#/account/sign-in?returnTo='+encodeURIComponent('/saved?share='+share)} class="cta secondary">Đăng nhập để sao chép danh sách</a>{/if}</header>{/if}
- {#if manage&&linked&&!share}<div class="row list-management"><button class="link" disabled={busy||loading} onclick={()=>mode='share'}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button class="link" disabled={busy||loading} onclick={()=>mode='delete'}>Xóa danh sách</button>{/if}</div>{/if}
+ {#if manage&&linked&&!share}<div class="row list-management"><button class="link" disabled={busy||loading} onclick={()=>mode='share'}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button bind:this={deleteTrigger} class="link" aria-expanded={mode==='delete'} disabled={busy||loading} onclick={openDelete}>Xóa danh sách</button>{/if}</div>{/if}
  {#if ['copy','create','rename'].includes(mode)}<form class="panel subtle stack" onsubmit={submitName}><Input label="Tên danh sách" required maxlength={80} bind:value={title}/><div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>mode=''}>Hủy</Button></div></form>
- {:else if mode==='delete'&&linked&&!linked.is_default}<section class="panel subtle stack"><h3>Xóa danh sách “{linked.name}”?</h3><div class="row"><Button disabled={busy} onclick={()=>mutate(async()=>{await api(base+'/'+linked!.id,'DELETE');location.hash='/saved'},'Đã xóa danh sách.')}>Xóa danh sách</Button><Button variant="secondary" onclick={()=>mode=''}>Hủy</Button></div></section>
+ {:else if mode==='delete'&&linked&&!linked.is_default}<div role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="delete-list-heading" aria-describedby="delete-list-description" class="saved-delete-dialog" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeDelete();}}}>
+ <small class="delete-eyebrow">XÓA DANH SÁCH</small><h3 id="delete-list-heading">Xóa danh sách “{linked.name}”?</h3>
+ <p id="delete-list-description">Sản phẩm không bị xóa khỏi Catalog.</p>
+ <div class="delete-actions"><button bind:this={deleteCancel} disabled={busy} onclick={closeDelete}>Hủy</button><button disabled={busy} onclick={confirmDelete}>Xóa danh sách</button></div>
+ </div>
  {:else if mode==='share'&&linked}<div class="panel subtle stack"><h3>Cài đặt chia sẻ</h3><p>{linked.share_ref?'Đang cho phép xem bằng liên kết.':'Danh sách riêng tư. Chưa ai xem được bằng liên kết.'}</p>
  {#if linked.share_ref}<a class="link" href={'#/saved?share='+linked.share_ref}>Mở liên kết chỉ đọc</a><Button variant="secondary" disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:false}),'Đã thu hồi liên kết.')}>Thu hồi liên kết</Button>
  {:else}<Button disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:true}),'Đã bật chia sẻ. Mở cài đặt chia sẻ để lấy liên kết.')}>Bật chia sẻ chỉ đọc</Button>{/if}<Button variant="ghost" onclick={()=>mode=''}>Đóng</Button></div>{/if}

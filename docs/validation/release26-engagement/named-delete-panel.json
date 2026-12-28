@@ -1,0 +1,190 @@
+{
+  "base": "3762f93eb19b2fb45959fa59ea08ffb77d0151a4",
+  "source_tier": "Corroborated native-size existing local composite component crops; not direct original or full-page visual oracle. Source 1001:9452; 1004:10506 desktop 640x240 and 1004:10526 mobile 350x218. Inline component not evidence of overlay. Actual title wording kept explicit and cancel focus ring adds intentional accessibility variation. No source bytes or Figma retrieval.",
+  "before_actual": [
+    {
+      "width": 1440,
+      "panel": {
+        "x": 448,
+        "y": 408,
+        "width": 912,
+        "height": 140
+      },
+      "title": {
+        "x": 472,
+        "y": 432,
+        "width": 864,
+        "height": 24
+      },
+      "controls": [
+        {
+          "text": "Xóa danh sách",
+          "rect": {
+            "x": 472,
+            "y": 476,
+            "width": 140.609375,
+            "height": 48
+          }
+        },
+        {
+          "text": "Hủy",
+          "rect": {
+            "x": 628.609375,
+            "y": 476,
+            "width": 74.609375,
+            "height": 48
+          }
+        }
+      ],
+      "text": "Xóa danh sách “Góc đọc”?\nXóa danh sách\nHủy"
+    },
+    {
+      "width": 390,
+      "panel": {
+        "x": 24,
+        "y": 512,
+        "width": 342,
+        "height": 128
+      },
+      "title": {
+        "x": 44,
+        "y": 532,
+        "width": 302,
+        "height": 24
+      },
+      "controls": [
+        {
+          "text": "Xóa danh sách",
+          "rect": {
+            "x": 44,
+            "y": 572,
+            "width": 140.609375,
+            "height": 48
+          }
+        },
+        {
+          "text": "Hủy",
+          "rect": {
+            "x": 200.609375,
+            "y": 572,
+            "width": 74.609375,
+            "height": 48
+          }
+        }
+      ],
+      "text": "Xóa danh sách “Góc đọc”?\nXóa danh sách\nHủy"
+    }
+  ],
+  "after_actual": [
+    {
+      "phase": "confirmation geometry",
+      "width": 1440,
+      "reference": "1004:10506",
+      "panel": {
+        "x": 448,
+        "y": 408,
+        "width": 640,
+        "height": 240
+      },
+      "heading": {
+        "x": 16,
+        "y": 43,
+        "width": 172,
+        "height": 20
+      },
+      "eyebrow": {
+        "x": 16,
+        "y": 15,
+        "width": 89,
+        "height": 16
+      },
+      "description": {
+        "x": 16,
+        "y": 71,
+        "width": 218,
+        "height": 20
+      },
+      "cancel": {
+        "x": 16,
+        "y": 152,
+        "width": 100,
+        "height": 40
+      },
+      "confirm": {
+        "x": 132,
+        "y": 152,
+        "width": 150,
+        "height": 40
+      },
+      "initial_focus": "Hủy"
+    },
+    {
+      "phase": "safe cancel/confirm",
+      "width": 1440,
+      "escape_zero_delete": true,
+      "cancel_zero_delete": true,
+      "focus_restored": true,
+      "tab_confirm_exact_one_delete": true,
+      "default_and_other_memberships_unchanged": true
+    },
+    {
+      "phase": "confirmation geometry",
+      "width": 390,
+      "reference": "1004:10526",
+      "panel": {
+        "x": 20,
+        "y": 628,
+        "width": 350,
+        "height": 218
+      },
+      "heading": {
+        "x": 14,
+        "y": 41,
+        "width": 202,
+        "height": 20
+      },
+      "eyebrow": {
+        "x": 14,
+        "y": 13,
+        "width": 89,
+        "height": 16
+      },
+      "description": {
+        "x": 14,
+        "y": 69,
+        "width": 218,
+        "height": 20
+      },
+      "cancel": {
+        "x": 14,
+        "y": 136,
+        "width": 88,
+        "height": 40
+      },
+      "confirm": {
+        "x": 114,
+        "y": 136,
+        "width": 132,
+        "height": 40
+      },
+      "initial_focus": "Hủy"
+    },
+    {
+      "phase": "safe cancel/confirm",
+      "width": 390,
+      "escape_zero_delete": true,
+      "cancel_zero_delete": true,
+      "focus_restored": true,
+      "tab_confirm_exact_one_delete": true,
+      "default_and_other_memberships_unchanged": true
+    },
+    {
+      "phase": "invariants",
+      "cart_visible_snapshot_unchanged": true,
+      "catalog_products_available": true,
+      "default_saved_count": 2,
+      "retained_named_selection_count": 1,
+      "total_delete_count": 2
+    }
+  ]
+}
