@@ -1,0 +1,34 @@
+# R16 Catalog Admin — independent native structural visual comparison, final
+
+Frozen product: `ded992fde9768f2d2f95fbea86906d7ed577a2f4`. Source: 22 mapped label/geometry/visible-semantics corroborated derived composite crops. Not direct per-frame original raster exports. Compare meaningful layout/control relationships only, not fixture names/price/photos/renderer artifacts or exact pixels. Actual local R16 browser captured 1440/390 source-native viewport and full document, using ordinary synthetic Catalog fixtures. No implementation, source code, developer tests, DB/cache, launcher inspection, real records, production, outbound effects. No original bytes or detailed payload/Library IDs committed.
+
+**22/22 source states compared against real current native UI; all 22 have structural layout gaps.** Functional behaviors mostly present. This is visual mismatch in current R16, not new domain defect or pixel-score.
+
+| ID | Native source width×height | Actual document height / observed structural gap |
+|---|---|---|
+| 742:1206 | 1440×840 | 840. Actual global 3-tier nav/title top 191, source compact nav/title ~120. List columns/rows shifted, gold CTA instead of dark contextual action. Source contextual B2B card absent; repeated footer nav links instead. |
+| 790:90 | 390×1120 | 1244. Top title y286 vs source compact context header title ~24; cards touch, status low left, source spaced bordered cards/status top right; B2B card absent. |
+| 743:1257 | 1440×2240 | 5309. Actual 4 real variants/2 selection groups/3 gallery images, ready 8/8, 2 selected. Source compact basic→images→selection/scope→4-row variant table+bulk bar→information. Actual basic/warranty→merchandising→group/technical→large bulk price selector/form and long individual expander cards→primary + gallery→fixed; all variant rows/images don't fit native frame. Right rail no compact current default summary/quick data scope. |
+| 744:1386 | 390×2260 | 6933. Source mobile contextual header/preview+save at top, gallery chips and four rows, persistent bottom publish. Actual global admin nav consumes 257px, title y328, form order and lengthy stacked variant cards, buttons below fold. Native frame ends about first variant controls. |
+| 744:1460 | 1440×1636 | 2560. No options actual basic cards and separate primary/gallery late, generic add variant and typed configuration; source compact no-options empty hierarchy with images first and merchant-language options/manual add. |
+| 790:92 | 390×1790 | 4282. Same no-options structural differences, actual title y328 + form before imagery, preview/publish late in document. |
+| 744:1504 | 1440×1040 | 5074. Actual real incomplete typed Draft with missing ready/default; readiness as sidebar inside full editor, source dedicated focused task view, clear issue rows left + disabled publish rail and navigation right. Prior current empty fixture also verified missing-image blocker. Machine error keys should stay semantic, but source merchant-focused presentation. |
+| 790:93 | 390×1220 | 7078. Actual blocked tasks below lengthy authoring form, source compact explicit issue list and bottom recovery actions. |
+| 744:1545 | 1440×960 | 5074. Actual preview default Sage/3 genuine price+SKU in narrow editor rail, source dedicated full-width customer mock left plus current data rail right; contextual header/back, selection chips instead of dropdowns. |
+| 790:94 | 390×1200 | 7604. Actual preview card late after editor, source dedicated mobile customer summary, separate option controls and current data panel. |
+| 790:39 | 1440×960 | 5074. Actual normal selection Than/3 resolves distinct real SKU and price; same structural focused-preview gap. |
+| 792:349 | 390×1200 | 7604. Same resolved state semantics, buried customer preview instead of source compact state. |
+| 815:953 | 1440×960 | 5074. Actual Than/2 inactive variant resolves unavailable message, no price/SKU in preview; source explicit no-price/no-SKU current data/fallback image and choice-specific unavailable status, dedicated state. |
+| 815:1000 | 390×1200 | 7520. Actual same unavailable semantics, buried inline card, source compact unsupported state with choice chips and data panel. |
+| 757:2139 | 1440×1080 | 5074. After ordinary confirm actual product published, green state and safe guard preserved; source concise active summary of public selection/default SKU and actions, actual full editor with separate lifecycle rail. |
+| 790:95 | 390×1150 | 6313. Active genuine state; source contextual header + green public status panel, immediate preview/discontinue/default/current public choices/safe edit navigation; actual long authoring form. |
+| 757:2162 | 1440×880 | 4611. Ordinary confirmed actual archive, retained record; source terminal concise reference/default/slug summary and back, actual full editor-style layout. |
+| 790:96 | 390×1150 | 5450. Same terminal state retained, source focused read-only reference cards; actual extensive editor geometry. |
+| 756:2008 | 1440×980 | Actual selected Pack editor 1127; normal Pack list tab 980. Source left record group panel and right selected Pack details/active action in same viewport; actual six type/filter tabs then separate fullwidth form with stable code/position, valid fields. Preserve domain metadata via progressive disclosure. |
+| 790:91 | 390×900 | Actual attribute list 1241 and separate option list 1137. Source compact 2-tab grouped attribute cards with enum options inline; actual six chips and filter, first row starts ~873; option values require separate tab, not nested grouping. |
+| 1057:1327 | 1440×1280 | 1280. Generic actual promotions list/filter/create with legitimate empty fixture, source two workflow destination cards and Coupon/Automatic discount tabs, scope choice and base-price boundary copy. |
+| 1057:1328 | 390×1360 | 1360. Same missing destination grouping/cards, actual title y328 vs source ~120; source stack of workflow CTA cards. |
+
+Across captures actual horizontal width equals viewport; earlier independent current R16 BULK005 actual 320/390/768/1440 overflow and named keyboard focus PASS. No request to weaken role/session separation, Catalog readiness or lifecycle guard, SKU/varying price, stock/service separation, typed attributes, warranty, label, media and variant generation or bulk semantics. All underlying functionality to be preserved. Source lifecycle and merchant language are presentation guidance rather than alternate state transition rules.
+
+Admin developer notified early and supplied exact source frame references/deltas. R17 scope confirmed by admin dev: list and contextual workspace header/action layout only; other deeper states deferred for next candidate. Foundation notified. No implementation modified. Native screenshots retained separately on isolated workspace only, not committed.
