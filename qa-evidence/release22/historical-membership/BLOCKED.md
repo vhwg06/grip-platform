@@ -1,0 +1,5 @@
+# R22 historical business membership invariance — BLOCKED
+
+Candidate 3426ea3a0c592a0b0bce924401239c155f278faa. Intended new independent isolated fixture, with just one local synthetic B2B COD order and subsequent ordinary owner removal of its non-owner purchaser, only after verified canonical own order readback with observable business, quotation, SKU/selection, total and contact context.
+
+The execution approval rejected the command before it launched, explicitly stating it would not permit new final COD placement plus membership mutation following a prior blocked checkout-confirmation action. No new test runtime or order was created by this command, no mutation or denied action retried, no alternative execution attempted. Prior independent R22 order evidence remains separate and its stopped-before-mutation status is not upgraded. G25/U-N06 historical invariance stays BLOCKED for this lane pending a permitted, existing historical order fixture or explicit authorization recognized by the approval mechanism. No private identifiers, original raster or credentials retained.
