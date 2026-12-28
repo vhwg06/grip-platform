@@ -1,10 +1,14 @@
 <script lang="ts">
+ import {tick} from 'svelte';
  import {contentApi} from './repository';
  import {findPublic,kinds,taxonomy,type CategoryOption,type PublicItem,type Kind} from './domain';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
  import Reading from './Reading.svelte';
  import ContentAdmin from './ContentAdmin.svelte';
+ import EditorialCard from './EditorialCard.svelte';
+ import EditorialMedia from './EditorialMedia.svelte';
+ import {discoveryGroups,editorialHref,firstEditorialImage,teaserForTag} from './public-presentation';
  let {path}:{path:string}=$props();
  let tags=$state<string[]>([...taxonomy]),items=$state<PublicItem[]>([]),products=$state<CatalogProduct[]>([]),categories=$state<CategoryOption[]>([]),busy=$state(true),error=$state(''),refresh=$state(0);
  let isAdmin=$derived(path.startsWith('/admin/content'));
@@ -14,7 +18,17 @@
  let filtered=$derived(findPublic(items,q,tag,kind));
  let featured=$derived([...items].filter(x=>x.featured_rank!==null&&x.featured_rank!==undefined).sort((a,b)=>(a.featured_rank??0)-(b.featured_rank??0)));
  let doc=$derived(items.find(i=>i.slug===slug));
- function filter(key:string,value:string){const params=new URLSearchParams(u.search);if(value)params.set(key,value);else params.delete(key);location.hash='/content'+(params.size?'?'+params.toString():'');}
+ let groups=$derived(discoveryGroups(tags));
+ let chosenGuide=$derived(featured.find(x=>x.kind==='guide')??items.find(x=>x.kind==='guide'));
+ let lead=$derived(featured[0]);
+ let heroMedia=$derived(lead?firstEditorialImage(lead):undefined);
+ let general=$derived(!tag&&!q&&!kind),limit=$state(3);
+ let cardList:HTMLDivElement|undefined=$state();
+ let title=$derived(tag|| (q?'Kết quả tìm kiếm':kind==='guide'?'Hướng dẫn mua sắm':kinds[kind as Kind]??'Ý tưởng & cảm hứng'));
+ let shown=$derived(filtered.slice(0,limit));
+ $effect(()=>{const _filter=[tag,q,kind];limit=3;});
+ async function revealMore(){const previous=shown.length;limit+=3;await tick();cardList?.querySelectorAll<HTMLAnchorElement>('.editorial-card h3 a')[previous]?.focus();}
+ function filter(key:string,value:string){const params=new URLSearchParams(u.search);if(u.pathname==='/guides')params.set('kind','guide');if(value)params.set(key,value);else params.delete(key);location.hash='/content'+(params.size?'?'+params.toString():'');}
  function search(e:SubmitEvent){e.preventDefault();filter('q',String(new FormData(e.currentTarget as HTMLFormElement).get('q')??''));}
  $effect(()=>{const staff=isAdmin;const _retry=refresh;const _currentSlug=slug;if(staff)return;const ac=new AbortController();busy=true;error='';
   Promise.all([contentApi.public(ac.signal),listCatalog(ac.signal).catch(()=>[] as CatalogProduct[]),contentApi.taxonomy(ac.signal),contentApi.categories(ac.signal).catch(()=>[] as CategoryOption[])]).then(([news,goods,terms,opts])=>{if(!ac.signal.aborted){items=news;products=goods;tags=terms;categories=opts;}})
@@ -23,31 +37,61 @@
 </script>
 <svelte:head>{#if !isAdmin}<meta name="description" content={doc?.seo_description||doc?.summary||'Khám phá ý tưởng và cẩm nang nội thất GRIP.'} />{/if}</svelte:head>
 {#if isAdmin}<ContentAdmin {path} />
-{:else if busy}<div class="hub"><p role="status">Đang tải nội dung…</p></div>
+{:else if busy}<div class="hub"><h1>Ý tưởng &amp; cảm hứng</h1><p role="status">Đang tải nội dung…</p></div>
 {:else if error}<div class="hub"><h1>Chưa tải được nội dung</h1><p role="alert">{error}</p><button onclick={()=>refresh++}>Thử lại</button></div>
 {:else if slug}
  {#if doc}<div><Reading {doc} {items} {products} {categories}/></div>{:else}<div class="hub"><h1>Nội dung không khả dụng</h1><a href="#/content">Trở lại Ý tưởng</a></div>{/if}
 {:else}
  <div class="hub">
- <h1>Ý tưởng và cẩm nang</h1>
- {#if !tag&&!q&&!kind&&featured[0]}<article class="lead"><div class="label">Nội dung nổi bật · {kinds[featured[0].kind]}</div><h2>{featured[0].title}</h2><p>{featured[0].summary}</p><a href={'#/content/'+featured[0].slug}>Đọc {kinds[featured[0].kind].toLowerCase()} →</a></article>{/if}
- <section class="discover" aria-label="Khám phá theo chủ đề"><h2>Khám phá theo phòng và chủ đề</h2><div class="tags">{#each tags as t}<button aria-pressed={tag===t} onclick={()=>filter('tag',tag===t?'':t)}>{t}</button>{/each}</div></section>
- <div class="toolbar">
-  <form onsubmit={search}><label><span class="grip-sr">Tìm nội dung</span><input name="q" type="search" placeholder="Tìm ý tưởng hoặc cẩm nang" value={q} /></label><button>Tìm</button></form>
-  <label><span class="grip-sr">Loại nội dung</span><select value={kind} onchange={e=>filter('kind',e.currentTarget.value)}><option value="">Tất cả loại nội dung</option>{#each Object.entries(kinds) as [key,label]}<option value={key}>{label}</option>{/each}</select></label>
- </div>
- {#if q||tag||kind}<p class="results" aria-live="polite">{filtered.length} kết quả {tag?'· '+tag:''} <a href="#/content">Xóa bộ lọc</a></p>{/if}
- {#if filtered.length}<div class="cards">{#each filtered as item}<article><div class="label">{kinds[item.kind as Kind]}</div><h3><a href={'#/content/'+item.slug}>{item.title}</a></h3><p>{item.summary}</p><small>{item.tags.join(' · ')}</small></article>{/each}</div>
- {:else}<p class="empty">Chưa có nội dung phù hợp. Thử một phòng hoặc chủ đề khác.</p>{/if}
+ {#if !general}<nav class="crumb" aria-label="Đường dẫn"><a href="#/content">Ý tưởng</a><span aria-hidden="true"> / </span>{title}</nav>{/if}
+ <div class="page-intro"><h1>{title}</h1>{#if !general}<p class="result-count" aria-live="polite">{filtered.length} kết quả · {filtered.length} nội dung</p>{/if}</div>
+ {#if !general}<p class="intro-desc">{q?'Kết quả cho “'+q+'”':tag?'Khám phá các ý tưởng và hướng dẫn theo '+tag:kind==='guide'?'Chọn hướng dẫn phù hợp với nhu cầu của bạn.':'Khám phá nội dung theo loại đã chọn.'}</p>{/if}
+ {#if general}
+  {#if lead}
+   <article class={['lead',heroMedia&&'with-media']}>
+    {#if heroMedia}<div class="lead-media"><EditorialMedia image={heroMedia} eager /></div>{/if}
+    <div class="lead-copy"><p class="label">Nội dung nổi bật · {kinds[lead.kind]}</p><h2>{lead.title}</h2><p>{lead.summary}</p><a href={editorialHref(lead)}>Đọc {lead.kind==='guide'?'hướng dẫn':'câu chuyện'} →</a></div>
+   </article>
+  {/if}
+  {#if groups.rooms.length}
+   <section class="discovery" aria-labelledby="spaces-title"><h2 id="spaces-title">Khám phá theo không gian</h2><div class="room-tiles">{#each groups.rooms as t}<button onclick={()=>filter('tag',t)}>{t}</button>{/each}</div></section>
+  {/if}
+  {#if groups.needs.length}
+   <section class="discovery" aria-labelledby="needs-title"><h2 id="needs-title">Giải pháp theo nhu cầu</h2><div class="need-grid">{#each groups.needs as t}
+    {const item=$derived(teaserForTag(items,t,lead?.slug)??teaserForTag(items,t))}
+    <div class="need-item">{#if item}<EditorialCard {item} label={t}/><button class="topic-link" onclick={()=>filter('tag',t)}>Xem nội dung về {t} →</button>
+    {:else}<button class="empty-topic" onclick={()=>filter('tag',t)}>{t}</button>{/if}</div>
+   {/each}</div></section>
+  {/if}
+  {#if chosenGuide}
+   <section class="discovery" aria-labelledby="guide-title"><h2 id="guide-title">Hướng dẫn mua sắm</h2><p class="intro-desc">Chọn theo nhu cầu, rồi xem hướng dẫn phù hợp.</p>
+    <div class="guide-band"><div><p class="label">Hướng dẫn mua sắm</p><h3>{chosenGuide.title}</h3><p>{chosenGuide.summary}</p></div><a class="guide-action" href={editorialHref(chosenGuide)}>Xem hướng dẫn</a></div>
+   </section>
+  {/if}
+ {/if}
+ <section class="results-area" aria-label="Danh sách nội dung">
+  {#if general}<h2>Ý tưởng và cẩm nang</h2>{/if}
+  <div class="toolbar">
+   <form onsubmit={search}><label><span class="grip-sr">Tìm nội dung</span><input name="q" type="search" placeholder="Tìm ý tưởng hoặc cẩm nang" value={q} /></label><button>Tìm</button></form>
+   <label><span class="grip-sr">Loại nội dung</span><select aria-label="Loại nội dung" value={kind} onchange={e=>filter('kind',e.currentTarget.value)}><option value="">Tất cả loại nội dung</option>{#each Object.entries(kinds) as [key,label]}<option value={key}>{label}</option>{/each}</select></label>
+   {#if !general}<a class="clear" href="#/content">Xóa bộ lọc</a>{/if}
+  </div>
+  {#if !general&&tags.length}<div class="refine" aria-label="Chủ đề">{#each tags as t}<button aria-pressed={tag===t} onclick={()=>filter('tag',tag===t?'':t)}>{t}</button>{/each}</div>{/if}
+  {#if shown.length}
+   <div class="cards" bind:this={cardList}>{#each shown as item (item.id)}<EditorialCard {item}/>{/each}</div>
+   <div class="continuation"><p role="status">Hiển thị {shown.length} trong {filtered.length} nội dung</p>{#if shown.length<filtered.length}<button onclick={revealMore}>Xem thêm {Math.min(3,filtered.length-shown.length)} nội dung</button>{/if}</div>
+  {:else}<div class="empty"><h2>{general?'Chưa có nội dung':'Chưa có nội dung phù hợp'}</h2><p>Thử chọn một không gian hoặc nhu cầu khác.</p>{#if !general}<a href="#/content">Trở lại Ý tưởng</a>{/if}</div>{/if}
+ </section>
  </div>
 {/if}
 <style>
- .hub{max-width:1440px;margin:auto;padding:40px clamp(20px,4.5vw,64px) 80px}.hub h1{font:var(--page-heading);margin:0 0 28px}.label{font:var(--label);letter-spacing:.2px;color:var(--accent)}
- .lead{background:var(--subtle);padding:clamp(24px,4.4vw,64px);border-radius:12px;max-width:100%}.lead h2{font:var(--display);margin:12px 0 16px;max-width:25ch}.lead p{max-width:65ch;color:var(--muted);margin:0 0 24px}.lead a,.results a{color:var(--accent);font-weight:600}
- .discover h2{font:var(--section-heading);margin:40px 0 16px}.tags,.toolbar,.toolbar form{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
- .tags button,.toolbar button,.toolbar select,.toolbar input{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:6px;min-height:40px;font:var(--label);padding:8px 12px}.tags button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--subtle)}
- .toolbar{margin:32px 0 20px;justify-content:space-between}.toolbar form{flex:1}.toolbar input{width:min(65vw,320px)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
- .cards article{background:var(--surface);border-radius:8px;padding:24px}.cards h3{font:600 20px/26px var(--font);margin:8px 0}.cards h3 a{text-decoration:none}.cards h3 a:hover{text-decoration:underline}
- .cards p,.cards small,.empty{color:var(--muted)}.cards small{font:var(--label)}.results{display:flex;gap:12px;color:var(--muted)}.empty{padding:24px 0}
- @media(max-width:640px){.hub{padding-top:24px}.lead h2{font:var(--page-heading)}.toolbar{align-items:stretch;flex-direction:column}}
+ .hub{max-width:1440px;margin:auto;background:var(--surface);padding:20px 48px 64px;min-height:calc(100vh - 72px);overflow-wrap:anywhere}.hub h1{font:var(--page-heading);margin:0}.hub h2{font:600 22px/28px var(--font);margin:0 0 12px}.hub h3{font:600 18px/24px var(--font);margin:0 0 8px}.label{font:var(--label);color:var(--accent);margin:0 0 12px}
+ .page-intro{display:flex;align-items:center;gap:24px;justify-content:space-between;margin:0 0 12px}.crumb{font:var(--label);color:var(--muted);margin:0 0 32px}.crumb a{color:inherit}.intro-desc,.result-count{font:400 14px/20px var(--font);color:var(--muted);margin:0 0 16px}.result-count{flex-shrink:0;margin:0}
+ .lead{display:grid;grid-template-columns:1fr;align-items:start;margin:36px 0 40px;gap:48px}.lead.with-media{grid-template-columns:minmax(0,720fr) minmax(0,576fr)}.lead-media{height:280px;border-radius:14px;overflow:hidden}.lead-copy{min-width:0;padding:8px 0 20px}.lead-copy h2{font:600 28px/36px var(--font);max-width:34ch;margin:0 0 12px}.lead-copy>p:not(.label),.guide-band p:not(.label){font:400 14px/20px var(--font);color:var(--muted);margin:0 0 20px}.lead-copy>a,.clear,.topic-link{font:var(--label);color:var(--accent);font-weight:500;text-decoration:none}.lead-copy>a{display:inline-block;margin-top:24px}.lead-copy>a:hover,.clear:hover,.topic-link:hover{text-decoration:underline}
+ .discovery{margin:0 0 40px}.room-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1032px}.room-tiles button,.empty-topic{min-height:88px;text-align:left;border:0;border-radius:10px;color:var(--ink);font:600 14px/20px var(--font);background:#e4d9c9;padding:16px;cursor:pointer;overflow-wrap:anywhere}.room-tiles button:nth-child(2n){background:#e5ded2}.room-tiles button:nth-child(3n){background:var(--subtle)}.room-tiles button:hover,.empty-topic:hover{filter:brightness(.97)}
+ .need-grid,.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.need-item{min-width:0;display:grid;align-content:start;gap:6px}.need-item:nth-child(3n+2) :global(.editorial-card),.cards :global(.editorial-card:nth-child(3n+2)){background:var(--subtle)}.need-item:nth-child(3n) :global(.editorial-card),.cards :global(.editorial-card:nth-child(3n)){background:#f0e9df}.topic-link{display:block;width:fit-content;min-height:36px;padding:6px 8px;background:transparent;cursor:pointer;border:0;text-align:left}
+ .guide-band{background:var(--subtle);border:1px solid var(--line);border-radius:12px;min-height:152px;padding:24px;display:flex;gap:24px;align-items:center;justify-content:space-between}.guide-band .label{margin-bottom:8px}.guide-action,.continuation button{background:var(--accent);padding:12px 22px;border:0;border-radius:8px;color:var(--surface);font:var(--label);text-decoration:none;cursor:pointer;display:inline-block;flex-shrink:0;text-align:center}
+ .results-area{margin-top:32px}.toolbar,.toolbar form,.refine{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.toolbar{margin:20px 0;justify-content:space-between}.toolbar form{flex:1}.toolbar input{width:min(65vw,320px)}.refine{margin:0 0 24px}.toolbar button,.toolbar select,.toolbar input,.refine button{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;min-height:40px;font:var(--label);padding:8px 12px;max-width:100%;cursor:pointer}.toolbar input{cursor:text}.refine button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--subtle)}
+ .cards{gap:28px}.cards :global(.editorial-card){min-height:224px}.continuation{margin:28px 0 0}.continuation p{font:var(--label);color:var(--muted);margin:0 0 12px}.continuation button{background:var(--ink)}.empty{padding:32px;background:var(--subtle);max-width:740px;border-radius:12px}.empty p{color:var(--muted)}.empty a{color:var(--accent)}
+ @media(max-width:760px){.hub{padding:16px 24px 32px;min-height:calc(100vh - 64px)}.hub h1{font:600 24px/32px var(--font)}.hub h2{font:600 19px/25px var(--font)}.page-intro{flex-wrap:wrap;gap:4px}.lead,.lead.with-media{grid-template-columns:1fr;gap:24px;margin:32px 0}.lead-media{height:180px}.lead-copy{padding:0}.lead-copy h2{font:600 22px/28px var(--font)}.lead-copy>a{margin-top:0}.discovery{margin-bottom:32px}.room-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.room-tiles button,.empty-topic{min-height:64px;padding:14px}.need-grid,.cards{grid-template-columns:1fr;gap:16px}.guide-band{display:block;padding:16px;min-height:0}.guide-action{padding:8px 16px;min-height:36px}.toolbar{align-items:stretch;flex-direction:column}.toolbar form{flex-wrap:nowrap}.toolbar form label{min-width:0;flex:1}.toolbar input{width:100%}.cards :global(.editorial-card){min-height:192px}.continuation{margin-top:28px}}
 </style>
