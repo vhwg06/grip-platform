@@ -1,0 +1,407 @@
+## product.py
+from playwright.sync_api import sync_playwright
+import os, re, json, traceback, hashlib, csv
+from pathlib import Path
+D=Path('/workspace/shared/grip-qa-results/account-r19-visual');W=os.environ['QA_WEB_URL']
+M={x['node_id']:x for x in csv.DictReader(open('/workspace/shared/grip-private-source-intake/direct-frame-manifest.csv')) if x['owner']=='qa_account'}
+results=[]
+class App:
+ def __init__(s,b,role=None,route='/account'):
+  s.ctx=b.new_context(viewport={'width':1440,'height':900});s.p=s.ctx.new_page();s.p.set_default_timeout(12000)
+  if role:
+   s.goto(route);s.p.locator('input[type=email]').first.fill(os.environ['QA_'+role+'_EMAIL']);s.p.locator('input[type=password]').first.fill(os.environ['QA_'+role+'_PASSWORD']);s.click('Đăng nhập');s.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=18000)
+ def goto(s,p):s.p.goto(W+'/#'+p);s.p.wait_for_timeout(750)
+ def btn(s,t):return s.p.get_by_role('button',name=t,exact=True)
+ def click(s,t):s.btn(t).first.click();s.p.wait_for_timeout(650)
+ def fill(s,l,t):s.p.get_by_label(l).first.fill(t)
+ def wait(s,t):s.p.get_by_text(t,exact=False).filter(visible=True).first.wait_for(timeout=18000)
+ def body(s):return s.p.locator('body').inner_text()
+ def confirm(s):
+  if s.btn('Xác nhận').count():s.click('Xác nhận')
+ def links(s):return [(e.inner_text(),e.get_attribute('href')) for e in s.p.get_by_role('link').all() if e.is_visible()]
+ def reload(s):s.p.reload();s.p.wait_for_timeout(1000)
+def snap(a,id,state):
+ m=M[id];w=int(m['native_width']);h=int(m['native_height']);a.p.set_viewport_size({'width':w,'height':h});a.p.wait_for_timeout(950);a.p.evaluate('window.scrollTo(0,0)');a.p.wait_for_timeout(350)
+ path=D/(id.replace(':','-')+'.png')
+ a.p.screenshot(path=str(path),animations='disabled')
+ fp=D/(id.replace(':','-')+'-full.png');a.p.screenshot(path=str(fp),full_page=True,animations='disabled')
+ sizes=a.p.evaluate("()=>({width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight})")
+ route=re.sub(r'[a-f0-9-]{24,}','SYN-ID',a.p.url.split('#')[-1])
+ row={'id':id,'state':state,'route':route,'viewport':[w,h],'sizes':sizes,'screenshot_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'full_sha256':hashlib.sha256(fp.read_bytes()).hexdigest()}
+ print('CAPTURE',json.dumps(row,ensure_ascii=False),flush=True);print('VISIBLE',id,a.body()[:2000],flush=True)
+ results.append(row);(D/'capture-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+def pair(a,ids,state):
+ for i in ids:snap(a,i,state)
+def run(k,f):
+ try:f()
+ except Exception as e:print('BLOCKED',k,str(e)[:350],flush=True)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox'])
+ guest=App(b);a=App(b,'CUSTOMER');s=App(b,'STAFF','/admin')
+ def account():
+  guest.goto('/account');snap(guest,'838:1442','normal sign-in default')
+  a.goto('/orders');pair(a,['838:1454','840:2210'],'actual own order projection, fixture empty unless seed')
+  a.goto('/account/membership')
+  a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA Visual Studio');a.click('Tạo doanh nghiệp')
+  a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA Visual Office');a.click('Tạo doanh nghiệp')
+  a.reload();pair(a,['1079:20978','1109:1004'],'actual two business memberships; context chooser inside Account')
+ def intake():
+  a.goto('/business/new');pair(a,['1105:423','1105:431'],'default request intake chooser')
+  a.goto('/business/new?type=planning');pair(a,['1105:475','1105:510'],'planning request form two-business context')
+  a.goto('/business/new?type=order');pair(a,['1105:542','1105:577'],'order assistance request form two-business context')
+  # only actual entry affordances discover from product and Content
+  a.goto('/products/moc');print('ENTRY_PDP_LINKS',a.links(),flush=True)
+  opts=[e for e in a.p.get_by_role('link').all() if e.is_visible() and '/business/' in (e.get_attribute('href') or '')]
+  if opts:
+   opts[0].click();a.p.wait_for_timeout(800);pair(a,['1101:192','1101:193'],'actual linked PDP business request entry')
+  a.goto('/content');print('ENTRY_CONTENT_LINKS',a.links(),flush=True)
+  opts=[e for e in a.p.get_by_role('link').all() if e.is_visible() and '/content/' in (e.get_attribute('href') or '')]
+  if opts:
+   opts[0].click();a.p.wait_for_timeout(600);print('ENTRY_GUIDE_LINKS',a.links(),flush=True)
+   opts=[e for e in a.p.get_by_role('link').all() if e.is_visible() and '/business/' in (e.get_attribute('href') or '')]
+   if opts:opts[0].click();a.p.wait_for_timeout(700);pair(a,['1101:194','1101:195'],'actual linked Guide business request entry')
+ def create_request(title):
+  a.goto('/business/new?type=planning')
+  selectors=a.p.locator('select:visible')
+  for e in selectors.all():
+   if 'QA Visual Studio' in e.locator('option').all_text_contents():e.select_option(label='QA Visual Studio')
+  for k,v in [('Nhu cầu chính',title),('Yêu cầu chi tiết','QA consultation layout 2m x 3m'),('Không gian / mục đích sử dụng','Văn phòng'),('Số lượng / quy mô','2'),('Ngân sách dự kiến','9000000'),('Liên hệ ưu tiên','In-app QA only')]:a.fill(k,v)
+  a.click('Gửi yêu cầu');a.wait('Đã tiếp nhận yêu cầu')
+ def open_staff(title):
+  s.goto('/admin/business')
+  # actual visible list first newest request, confirm own title
+  row=s.p.get_by_text(title,exact=True).filter(visible=True).first
+  l=row.locator('..').get_by_role('link')
+  if l.count():l.first.click()
+  else:s.p.get_by_role('link',name='Mở phương án',exact=True).first.click()
+  s.wait(title);print('CURRENT_STAFF_CONTROLS',s.p.locator('button,input,select,textarea').evaluate_all("es=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,x.innerText?.slice(0,100),x.getAttribute('aria-label'),x.labels?.[0]?.innerText,x.getAttribute('type')])"),flush=True)
+ def open_customer(title):
+  a.goto('/business')
+  title_obj=a.p.get_by_text(title,exact=True).filter(visible=True).first
+  links=title_obj.locator('..').get_by_role('link')
+  if links.count():links.first.click()
+  else:
+   opts=[e for e in a.p.get_by_role('link').all() if '#/business/request/' in (e.get_attribute('href') or '')];opts[0].click()
+  a.wait(title)
+ def issue(v):
+  s.fill('Tóm tắt đề xuất','QA Phương án '+str(v));s.fill('Số lượng','2');s.click('Thêm vào đề xuất');s.click('Lưu đề xuất nháp')
+  if v==1:pair(s,['1106:795','1106:815'],'actual proposal draft saved with synthetic Catalog line')
+  s.click('Chia sẻ đề xuất');s.confirm();opts=s.p.get_by_label('Phiên bản đề xuất').locator('option').all_text_contents()
+  ix=next((i for i,x in enumerate(opts) if 'QA Phương án '+str(v) in x),len(opts)-1)
+  s.p.get_by_label('Phiên bản đề xuất').select_option(index=ix);s.fill('Hiệu lực đến','2028-12-31T10:30');s.click('Lưu báo giá nháp');s.click('Phát hành báo giá');s.confirm()
+ def life():
+  create_request('QA Tư vấn văn phòng')
+  pair(a,['1105:609','1105:625'],'actual submitted request confirmation')
+  a.goto('/business');pair(a,['1100:4','1100:5'],'actual request list one active fixture')
+  open_customer('QA Tư vấn văn phòng');pair(a,['1100:6','1100:7'],'actual active submitted request detail, prior proposal/quotation absent')
+  s.goto('/admin/business');pair(s,['1106:674','1106:682'],'actual admin loaded queue one synthetic request')
+  open_staff('QA Tư vấn văn phòng')
+  s.fill('Tóm tắt đề xuất','QA Phương án 1');s.fill('Số lượng','2');s.click('Thêm vào đề xuất')
+  pair(s,['1106:712','1106:720'],'actual editable proposal draft before save')
+  s.click('Lưu đề xuất nháp');pair(s,['1106:795','1106:815'],'actual saved draft')
+  s.click('Chia sẻ đề xuất');s.confirm();s.p.get_by_label('Phiên bản đề xuất').select_option(index=1);s.fill('Hiệu lực đến','2028-12-31T10:30');s.click('Lưu báo giá nháp');s.click('Phát hành báo giá');s.confirm()
+  pair(s,['1166:881','1167:1248'],'actual staff quotation issued')
+  s.goto('/admin/business');s.click('Chờ khách');pair(s,['1143:2','1143:48'],'actual filtered waiting customer queue')
+  open_customer('QA Tư vấn văn phòng');pair(a,['1100:6','1100:7'],'actual active issued quotation request')
+  a.click('Yêu cầu điều chỉnh');pair(a,['1167:920','1167:974'],'actual revision request form open')
+  a.fill('Nội dung cần điều chỉnh','QA adjust layout');a.click('Gửi yêu cầu điều chỉnh');a.wait('Đã yêu cầu điều chỉnh');pair(a,['1167:1128','1167:1185'],'actual submitted revision request')
+  open_staff('QA Tư vấn văn phòng');issue(2)
+  open_customer('QA Tư vấn văn phòng');a.click('Từ chối báo giá');a.confirm();a.reload();pair(a,['1167:1021','1167:1075'],'actual declined quotation request')
+  s.goto('/admin/business');s.click('Hoàn tất');pair(s,['1143:25','1143:68'],'actual completed filtered queue after decline')
+ def focused_account():
+  a.goto('/account/membership');a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA Visual Studio');a.click('Tạo doanh nghiệp')
+  a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA Visual Office');a.click('Tạo doanh nghiệp')
+  a.p.set_viewport_size({'width':390,'height':760});a.goto('/account/membership')
+  print('CHOOSER_CONTROLS',a.p.locator('button,input,select').evaluate_all("es=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,x.innerText,x.getAttribute('aria-label'),x.labels?.[0]?.innerText])"),flush=True)
+  a.p.get_by_text('QA Visual Studio',exact=True).filter(visible=True).first.click();a.click('Tiếp tục');a.p.wait_for_timeout(500)
+  print('CHOOSER_POST_CONTINUE',a.body()[:1600],flush=True);a.p.screenshot(path=str(D/'membership-mobile-continued.png'),full_page=True)
+  a.goto('/account');print('ACCOUNT_NAV_MOBILE',a.body()[:1600],flush=True);a.p.screenshot(path=str(D/'account-mobile-nav.png'),full_page=True)
+  a.goto('/products/moc');print('PRODUCT_BODY',a.body()[:3500],flush=True);print('PRODUCT_CONTROLS',a.p.locator('a,button').evaluate_all("es=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.innerText,x.getAttribute('aria-label'),x.getAttribute('href')])"),flush=True)
+  a.goto('/content');print('CONTENT_BODY',a.body()[:2000],flush=True)
+  print('CONTENT_CONTROLS',a.p.locator('a,button').evaluate_all("es=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.innerText,x.getAttribute('aria-label'),x.getAttribute('href')])"),flush=True)
+  a.goto('/account');print('ACCOUNT_LINKS',a.links(),flush=True)
+
+ def info(u,label):
+  print(label,u.body()[:3500],flush=True)
+  print(label+'_CONTROLS',u.p.locator('a,button,input,select,textarea').evaluate_all("es=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,x.innerText?.slice(0,120),x.getAttribute('aria-label'),x.labels?.[0]?.innerText,x.getAttribute('href'),x.tagName==='SELECT'?Array.from(x.options).map(o=>o.text):null])"),flush=True)
+ def contexts():
+  a.goto('/account/membership');a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA Visual Studio');a.click('Tạo doanh nghiệp');a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA Visual Office');a.click('Tạo doanh nghiệp')
+  a.p.set_viewport_size({'width':390,'height':760});a.goto('/account/membership')
+  if a.btn('Chọn doanh nghiệp').count():a.click('Chọn doanh nghiệp')
+  a.wait('QA Visual Studio');info(a,'ACTUAL_CHOOSER')
+  a.p.get_by_text('QA Visual Studio',exact=True).filter(visible=True).first.click();a.click('Tiếp tục');a.wait('QA Visual Studio');info(a,'ACTUAL_CONTEXT_AFTER_CONTINUE')
+  a.p.screenshot(path=str(D/'membership-mobile-continued.png'),full_page=True)
+  a.goto('/account');a.p.screenshot(path=str(D/'account-mobile-nav.png'),full_page=True);info(a,'ACCOUNT_COLLAPSED')
+  if a.btn('Các mục tài khoản +').count():a.click('Các mục tài khoản +');info(a,'ACCOUNT_EXPANDED')
+  a.goto('/account');opts=[x for x in a.p.get_by_role('link').all() if x.is_visible() and ('báo giá' in x.inner_text().lower() or 'tư vấn' in x.inner_text().lower())]
+  if opts:opts[0].click();a.p.wait_for_timeout(900);info(a,'ACCOUNT_CONTINUITY_ACTUAL')
+  for w in (390,1440):
+   a.p.set_viewport_size({'width':w,'height':900});a.goto('/products/moc');a.wait('Ghế băng Mộc');info(a,'PDP_'+str(w))
+   opts=[x for x in a.p.get_by_role('link').all() if x.is_visible() and 'business' in (x.get_attribute('href') or '')]
+   if opts:
+    print('PRODUCT_SOURCE_LINK',opts[0].get_attribute('href'),flush=True);opts[0].click();a.p.wait_for_timeout(700)
+    snap(a,'1101:193' if w==390 else '1101:192','actual product producer click contextual entry')
+ def decline():
+  create_request('QA Tư vấn từ chối')
+  open_staff('QA Tư vấn từ chối');issue(1);open_customer('QA Tư vấn từ chối')
+  a.click('Từ chối báo giá');a.confirm();a.reload();pair(a,['1167:1021','1167:1075'],'actual decline quote request')
+  s.goto('/admin/business');s.click('Hoàn tất');pair(s,['1143:25','1143:68'],'actual completed filtered declined queue')
+ def guide():
+  s.goto('/admin/content/new');info(s,'CMS_GUIDE_START')
+  s.fill('Tiêu đề','QA R18 Local Guide');s.fill('Slug (đường dẫn công khai)','qa-r18-local-guide');s.fill('Giới thiệu','QA synthetic guide context')
+  el=s.p.get_by_label(re.compile('^Loại nội dung'));opts=el.locator('option').all_text_contents();print('GUIDE_TYPE_OPTIONS',opts,flush=True)
+  el.select_option(label='Cẩm nang')
+  s.p.get_by_label('Phòng bếp',exact=True).check();s.p.get_by_label('Nội dung',exact=True).first.fill('QA synthetic desk layout')
+  el=s.p.get_by_label(re.compile('^Loại khối'));opts=el.locator('option').all_text_contents();print('GUIDE_BLOCK_OPTIONS',opts,flush=True)
+  for lbl in ['Tiêu đề mục','Giải pháp doanh nghiệp']:
+   el.select_option(label=lbl);s.click('Thêm khối')
+  s.p.get_by_label('Nội dung',exact=True).nth(1).fill('QA bố trí không gian')
+  info(s,'CMS_GUIDE_BLOCKS')
+  choices=s.p.locator('select:visible').all()
+  for sel in choices:
+   opts=sel.locator('option').all_text_contents()
+   if any('Business Solutions' in x for x in opts):sel.select_option(label=next(x for x in opts if 'Business Solutions' in x));break
+  info(s,'CMS_GUIDE_CTA')
+  for x in s.p.locator('input:visible').all():
+   lab=str(x.evaluate("e=>e.labels?.[0]?.innerText||''")).lower()
+   if ('cta' in lab or 'nút' in lab or 'hành động' in lab or 'lời kêu gọi' in lab or 'nhãn' in lab) and x.input_value()=='':x.fill('Nhận tư vấn giải pháp QA')
+  s.click('Lưu bản nháp');s.wait('Xuất bản ngay');s.click('Xuất bản ngay');s.confirm();s.p.wait_for_timeout(800);info(s,'CMS_GUIDE_PUBLISH')
+  guest.goto('/content');guest.wait('QA R18 Local Guide');info(guest,'PUBLIC_GUIDE_LIST')
+  guest.p.get_by_text('QA R18 Local Guide',exact=True).filter(visible=True).first.click();guest.wait('QA R18 Local Guide');info(guest,'PUBLIC_GUIDE')
+  opts=[x for x in guest.p.get_by_role('link').all() if x.is_visible() and 'business' in (x.get_attribute('href') or '')]
+  assert opts,'No normal guide business CTA'
+  href=opts[0].get_attribute('href');print('GUIDE_SOURCE_LINK',href,flush=True);opts[0].click();guest.p.wait_for_timeout(800);info(guest,'GUIDE_GUEST_RETURN_FORM')
+  guest.p.locator('input[type=email]').first.fill(os.environ['QA_CUSTOMER_EMAIL']);guest.p.locator('input[type=password]').first.fill(os.environ['QA_CUSTOMER_PASSWORD']);guest.click('Đăng nhập');guest.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=18000);guest.p.wait_for_timeout(800)
+  print('GUIDE_AUTH_RETURN',re.sub(r'[a-f0-9-]{24,}','SYN-ID',guest.p.url.split('#')[-1]),flush=True);info(guest,'GUIDE_AUTH_STATE')
+  pair(guest,['1101:194','1101:195'],'actual guide source, guest contextual auth return')
+  opts=[x for x in guest.p.get_by_role('link').all() if x.is_visible() and 'Bắt đầu yêu cầu' in x.inner_text()]
+  if opts:opts[0].click();guest.p.wait_for_timeout(700);info(guest,'GUIDE_START_ACTUAL')
+  elif guest.btn('Bắt đầu yêu cầu').count():guest.click('Bắt đầu yêu cầu');info(guest,'GUIDE_START_ACTUAL')
+  print('GUIDE_START_ROUTE',guest.p.url.split('#')[-1],flush=True)
+ old_label='Bộ 4 QA Saved'
+ def visible(app,t):app.p.get_by_text(t,exact=True).filter(visible=True).last.click();app.p.wait_for_timeout(600)
+ def form(tab,code,name,fields={}):
+  s.goto('/admin/references');visible(s,tab);visible(s,'Thêm bản ghi')
+  s.fill('Mã ổn định',code);s.fill('Tên hiển thị',name)
+  for label,val in fields.items():
+   x=s.p.get_by_label(re.compile('^'+re.escape(label))).first
+   if x.evaluate('e=>e.tagName')=='SELECT':x.select_option(label=val)
+   else:x.fill(str(val))
+  visible(s,'Lưu thay đổi');s.p.wait_for_timeout(600)
+ def sel(n,v):s.p.get_by_label(re.compile('^'+n)).first.select_option(label=v);s.p.wait_for_timeout(400)
+ def product(kind,name,slug,sku):
+  s.goto('/admin/products/new');s.fill('Tên sản phẩm',name);s.p.get_by_label('Danh mục').select_option(label='Ghế băng');s.fill('Đường dẫn',slug);s.fill('Mô tả','Synthetic saved pack regression');s.fill('Đường dẫn ảnh nội bộ','/assets/storefront/21a9cbcb40e42432.webp');s.click('Tạo bản nháp')
+  if kind=='fixed':
+   sel('Định nghĩa thuộc tính','QA Saved Pack');sel('Giá trị',old_label);s.click('Lưu thuộc tính')
+  s.click('Bắt đầu cấu hình phiên bản');s.click('Thêm nhóm')
+  if kind=='fixed':
+   sel('Định nghĩa nhóm','QA Saved Finish');sel('Vai trò','Hoàn thiện');s.p.get_by_label('QA Saved Red',exact=True).check()
+  else:
+   sel('Định nghĩa nhóm','QA Saved Pack')
+   lbls=s.p.get_by_label(re.compile('^Vai trò')).locator('option').all_text_contents();print('PACK_ROLE_OPTIONS',lbls,flush=True)
+   role=next(x for x in lbls if 'Quy cách' in x);sel('Vai trò',role);s.p.get_by_label(old_label,exact=True).check()
+  s.click('Lưu nhóm');s.click('Xem trước tổ hợp');s.p.wait_for_timeout(400)
+  options=s.p.get_by_label('Tổ hợp mới').locator('option').all_text_contents();print('COMBINATION_OPTIONS',kind,options,flush=True)
+  sel('Tổ hợp mới',next(x for x in options if ('QA Saved Red' if kind=='fixed' else old_label) in x))
+  s.p.get_by_label('SKU',exact=True).fill(sku);s.click('Tạo một phiên bản');s.click('Chỉnh sửa phiên bản');s.p.get_by_label('Giá bán (₫)',exact=True).fill('120000');s.p.get_by_label('Tồn kho từ dịch vụ thương mại',exact=True).fill('8');s.p.get_by_label('Hoạt động',exact=True).check();s.p.get_by_label('Phiên bản mặc định',exact=True).check();s.click('Lưu phiên bản');s.click('Đăng bán');s.confirm();s.reload();s.p.wait_for_timeout(400)
+
+ def typed_fixture():
+  form('Quy cách bán','qa_r18_source_pack','Bộ 4 QA Saved',{'Đơn vị bán':'bộ','Số lượng mỗi đơn vị':'4','Đơn vị cơ sở':'chiếc'})
+  form('Định nghĩa thuộc tính','qa_r18_source_fixed_pack','QA Saved Pack',{'Kiểu giá trị':'Tham chiếu dữ liệu dùng chung','Loại tham chiếu':'Quy cách bán'})
+  form('Định nghĩa thuộc tính','qa_r18_source_finish','QA Saved Finish',{'Kiểu giá trị':'Danh sách lựa chọn'})
+  form('Giá trị lựa chọn','qa_r18_source_red','QA Saved Red',{'Định nghĩa thuộc tính':'QA Saved Finish'})
+  product('fixed','QA R18 Source Product','qa-r18-source','qa-r18-source-red')
+ def product_origin(slug,typed=False):
+  u=App(b);u.p.set_viewport_size({'width':390,'height':900});u.goto('/products/'+slug);u.p.wait_for_timeout(1000)
+  if not typed:u.p.get_by_label('Gỗ tối',exact=True).check()
+  qty=u.p.get_by_label('Số lượng',exact=True);qty.fill('2');qty.press('Tab');u.p.wait_for_timeout(700);info(u,'PRODUCT_ELIGIBLE_'+slug)
+  opts=[e for e in u.p.get_by_role('link').all() if e.is_visible() and 'business' in (e.get_attribute('href') or '')]
+  if not opts:
+   print('NO_PRODUCT_CTA',slug,flush=True);return
+  href=opts[0].get_attribute('href');print('ACTUAL_PRODUCT_SOURCE_LINK',slug,href,flush=True);opts[0].click();u.p.wait_for_timeout(700);info(u,'PRODUCT_GUEST_'+slug)
+  u.p.locator('input[type=email]').first.fill(os.environ['QA_CUSTOMER_EMAIL']);u.p.locator('input[type=password]').first.fill(os.environ['QA_CUSTOMER_PASSWORD']);u.click('Đăng nhập');u.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=18000);u.p.wait_for_timeout(800)
+  print('PRODUCT_AUTH_RETURN',slug,re.sub(r'[a-f0-9-]{24,}','SYN-ID',u.p.url.split('#')[-1]),flush=True);info(u,'PRODUCT_SOURCE_STATE_'+slug)
+  if not typed:pair(u,['1101:192','1101:193'],'actual Mộc Dark qty2 producer guest login return prestart')
+  else:u.p.screenshot(path=str(D/'typed-product-origin-390.png'),full_page=True)
+  print('PRESTART_CHECK',slug,json.dumps({'has_no_request':'Chưa tạo yêu cầu' in u.body(),'has_start':'Bắt đầu yêu cầu' in u.body(),'has_submit':u.btn('Gửi yêu cầu').count(),'has_own_source':slug in u.p.url,'has_qty2':'Số lượng: 2' in u.body(),'back':[(x.inner_text(),x.get_attribute('href')) for x in u.p.get_by_role('link').all() if x.is_visible() and 'Quay lại sản phẩm' in x.inner_text()]},ensure_ascii=False),flush=True)
+  # use only observed source prestart CTA, no submission
+  opts=[x for x in u.p.get_by_role('link').all() if x.is_visible() and 'Bắt đầu yêu cầu' in x.inner_text()]
+  if opts:opts[0].click();u.p.wait_for_timeout(700);info(u,'PRODUCT_START_'+slug)
+  elif u.btn('Bắt đầu yêu cầu').count():u.click('Bắt đầu yêu cầu');info(u,'PRODUCT_START_'+slug)
+  print('PRODUCT_START_ROUTE',slug,re.sub(r'[a-f0-9-]{24,}','SYN-ID',u.p.url.split('#')[-1]),flush=True)
+  # Real Start must enter form retaining context and prefilled quantity; do not submit.
+  print('POST_START_CHECK',slug,json.dumps({'has_form':u.btn('Gửi yêu cầu').count(),'has_qty2':'Số lượng: 2' in u.body(),'qty_input':u.p.get_by_label('Số lượng / quy mô',exact=True).first.input_value() if u.p.get_by_label('Số lượng / quy mô',exact=True).count() else None,'interested':u.p.get_by_label('Sản phẩm quan tâm',exact=True).first.input_value() if u.p.get_by_label('Sản phẩm quan tâm',exact=True).count() else None,'source_back':[(x.inner_text(),x.get_attribute('href')) for x in u.p.get_by_role('link').all() if x.is_visible() and 'Quay lại sản phẩm' in x.inner_text()]},ensure_ascii=False),flush=True)
+  u.p.screenshot(path=str(D/('product-poststart-'+slug+'.png')),full_page=True)
+ a.goto('/account/membership');a.click('Tạo hồ sơ doanh nghiệp');a.fill('Tên doanh nghiệp mới','QA Visual Studio');a.click('Tạo doanh nghiệp')
+ run('actual qualified legacy product source',lambda:product_origin('moc'))
+ run('ordinary typed fixture',typed_fixture)
+ run('actual typed source normal PDP',lambda:product_origin('qa-r18-source',True))
+## account.py
+from playwright.sync_api import sync_playwright
+import os, re, json, traceback, hashlib, csv
+from pathlib import Path
+D=Path('/workspace/shared/grip-qa-results/account-r19-visual');W=os.environ['QA_WEB_URL']
+M={x['node_id']:x for x in csv.DictReader(open('/workspace/shared/grip-private-source-intake/direct-frame-manifest.csv')) if x['owner']=='qa_account'}
+results=[]
+for m in json.loads((Path('/workspace/shared/grip-qa-results/account-r18-visual/new-raster-manifest.json')).read_text()):M[m['node_id']]=m
+class App:
+ def __init__(s,b,role=None,route='/account'):
+  s.ctx=b.new_context(viewport={'width':1440,'height':900});s.p=s.ctx.new_page();s.p.set_default_timeout(12000)
+  if role:
+   s.goto(route);s.p.locator('input[type=email]').first.fill(os.environ['QA_'+role+'_EMAIL']);s.p.locator('input[type=password]').first.fill(os.environ['QA_'+role+'_PASSWORD']);s.click('Đăng nhập');s.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=18000)
+ def goto(s,p):s.p.goto(W+'/#'+p);s.p.wait_for_timeout(750)
+ def btn(s,t):return s.p.get_by_role('button',name=t,exact=True)
+ def click(s,t):s.btn(t).first.click();s.p.wait_for_timeout(650)
+ def fill(s,l,t):s.p.get_by_label(l).first.fill(t)
+ def wait(s,t):s.p.get_by_text(t,exact=False).filter(visible=True).first.wait_for(timeout=18000)
+ def body(s):return s.p.locator('body').inner_text()
+ def confirm(s):
+  if s.btn('Xác nhận').count():s.click('Xác nhận')
+ def links(s):return [(e.inner_text(),e.get_attribute('href')) for e in s.p.get_by_role('link').all() if e.is_visible()]
+ def reload(s):s.p.reload();s.p.wait_for_timeout(1000)
+def snap(a,id,state):
+ m=M[id];w=int(m['native_width']);h=int(m['native_height']);a.p.set_viewport_size({'width':w,'height':h});a.p.wait_for_timeout(950);a.p.evaluate('window.scrollTo(0,0)');a.p.wait_for_timeout(350)
+ path=D/(id.replace(':','-')+'.png')
+ a.p.screenshot(path=str(path),animations='disabled')
+ fp=D/(id.replace(':','-')+'-full.png');a.p.screenshot(path=str(fp),full_page=True,animations='disabled')
+ sizes=a.p.evaluate("()=>({width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight})")
+ route=re.sub(r'[a-f0-9-]{24,}','SYN-ID',a.p.url.split('#')[-1])
+ row={'id':id,'state':state,'route':route,'viewport':[w,h],'sizes':sizes,'screenshot_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'full_sha256':hashlib.sha256(fp.read_bytes()).hexdigest()}
+ print('CAPTURE',json.dumps(row,ensure_ascii=False),flush=True);print('VISIBLE',id,a.body()[:2000],flush=True)
+ ts=a.p.get_by_text('Tiến trình yêu cầu',exact=True).filter(visible=True)
+ if ts.count():
+  t=ts.first.evaluate_handle("e=>e.closest('section')||e.parentElement").as_element()
+  print('TIMELINE',id,json.dumps({'text':t.inner_text(),'markers':t.evaluate("e=>Array.from(e.querySelectorAll('[aria-current],[aria-selected],[data-current]')).map(x=>[x.innerText,x.getAttribute('aria-current'),x.getAttribute('aria-selected'),x.getAttribute('data-current')])"),'items':t.evaluate("e=>Array.from(e.querySelectorAll('li')).map(x=>[x.innerText,x.getAttribute('class'),x.getAttribute('aria-current')])")},ensure_ascii=False),flush=True)
+ results.append(row);(D/'capture-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+def pair(a,ids,state):
+ for i in ids:snap(a,i,state)
+def run(k,f):
+ try:f()
+ except Exception as e:print('BLOCKED',k,str(e)[:350],flush=True)
+
+
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER');o=App(b,'OTHER');m=App(b,'THIRD')
+ out=[];mutations=[]
+ a.p.on('response',lambda r:mutations.append([r.request.method,r.status,re.sub(r'[a-f0-9-]{24,}','SYN-ID',r.url.split('/api/v1/')[-1])]) if '/api/v1/' in r.url and r.request.method in ('POST','PUT','PATCH','DELETE') else None)
+ def ck(k,ok,details=''):
+  out.append([k,'PASS' if ok else 'FAIL',str(details)[:700]]);print('CASE',out[-1],flush=True);(D/'account-cases.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+ def controls(x):
+  return x.p.locator('a,button,input,select,textarea,[role=dialog]').evaluate_all("es=>es.filter(x=>x.offsetWidth||x.offsetHeight).map(x=>[x.tagName,x.innerText?.slice(0,100),x.getAttribute('aria-label'),x.labels?.[0]?.innerText,x.getAttribute('role'),x.disabled,x.getAttribute('aria-current')])")
+ def inspect(tag):
+  print(tag,a.body()[:3500],flush=True);print(tag+'_CONTROLS',controls(a),flush=True)
+  print(tag+'_FOCUS',a.p.evaluate("()=>{let e=document.activeElement;return [e?.tagName,e?.innerText?.slice(0,80),e?.getAttribute('aria-label'),e?.closest('[role=dialog],dialog')!==null]}"),flush=True)
+ def dialog():
+  p=a.p.get_by_role('dialog').filter(visible=True)
+  if p.count():return p.first
+  p=a.p.locator('dialog:visible')
+  if p.count():return p.first
+  return None
+ def button_text(t):
+  return next((x for x in a.p.get_by_role('button').all() if x.is_visible() and re.search(t,x.inner_text(),re.I)),None)
+ def focus_inside():
+  return a.p.evaluate("()=>document.activeElement?.closest('[role=dialog],dialog')!==null")
+ def focus_desc():
+  return a.p.evaluate("()=>{let e=document.activeElement;return [e?.tagName,e?.innerText?.slice(0,80),e?.getAttribute('aria-label')]}") 
+ def exact_member(name,action):
+  x=a.p.get_by_text(name,exact=True).filter(visible=True).first
+  ancestor=x.evaluate_handle("""e=>{let a=e;while(a&&a!==document.body){if(a.innerText.includes('Đổi vai trò')&&a.innerText.includes('Xóa'))return a;a=a.parentElement}return e.parentElement}""").as_element()
+  btn=next((b for b in ancestor.query_selector_all('button') if b.inner_text().strip()==action or action in (b.get_attribute('aria-label') or '')),None)
+  if not btn:raise Exception('Observed member action not available for '+name)
+  return btn
+ def cancel_modal(key,before):
+  a.p.keyboard.press(key);a.p.wait_for_timeout(650)
+  ck('Escape closes focused confirmation and does not mutate',dialog() is None and len(mutations)==before,{'focus':focus_desc(),'mutation_delta':mutations[before:]})
+ def membership():
+  a.goto('/account/membership');a.p.set_viewport_size({'width':390,'height':720});a.p.wait_for_timeout(500);inspect('MEMBERSHIP_BEFORE')
+  for u,label in [(o,'BUSINESS_ADMIN'),(m,'MEMBER')]:
+   u.goto('/account/membership');print('ROLE_CONTROLS',label,controls(u),flush=True)
+  # sole-owner row exact name and role, inspect nearest member row, no foreign direct mutation.
+  owner=a.p.get_by_text('QA Customer',exact=True).filter(visible=True).first
+  print('OWNER_ROW',owner.evaluate("e=>e.parentElement.innerText"),flush=True)
+  print('OWNER_ACTIONS',owner.evaluate("e=>Array.from(e.parentElement.querySelectorAll('button')).map(x=>x.innerText)"),flush=True)
+  ck('owner row no direct role change/remove',owner.evaluate("e=>!Array.from(e.parentElement.querySelectorAll('button')).some(x=>/Đổi vai trò|Xóa/.test(x.innerText))"))
+  before=len(mutations);act=exact_member('QA Other Customer','Đổi vai trò');act.click();a.p.wait_for_timeout(550);inspect('ROLE_MODAL');snap(a,'1080:21183','actual owner opens role confirmation, no mutation')
+  ck('role modal focused and visible',dialog() is not None and focus_inside())
+  a.p.set_viewport_size({'width':390,'height':720});a.p.keyboard.press('Tab');ck('role modal keyboard stays within dialog',focus_inside())
+  d=dialog()
+  if d is not None:
+   print('ROLE_MODAL_TEXT',d.inner_text(),flush=True)
+   old='Quản trị viên';new='Thành viên'
+   # choose actual current option to establish no-op behavior, if offered.
+   sel=d.locator('select')
+   if sel.count():
+    opts=sel.first.locator('option').all_text_contents()
+    if any(old in x for x in opts):sel.first.select_option(label=next(x for x in opts if old in x))
+   else:
+    target=d.get_by_text(re.compile(old)).filter(visible=True)
+    for x in target.all():
+     if x.evaluate("e=>e.closest('label,button,[role=radio]')!==null"):
+      x.click();a.p.wait_for_timeout(250);break
+   submit=button_text(r'Xác nhận đổi vai trò|Xác nhận')
+   if submit is not None:ck('no-op current role submit disabled',not submit.is_enabled())
+  cancel_modal('Escape',before)
+  # reopen, choose intended valid member role and use Cancel button, not submission.
+  exact_member('QA Other Customer','Đổi vai trò').click();a.p.wait_for_timeout(500);cancel=button_text(r'^Hủy$|^Giữ lại$')
+  if cancel:cancel.click();a.p.wait_for_timeout(500)
+  ck('explicit cancel role confirmation no mutation',len(mutations)==before,mutations[before:])
+  exact_member('QA Other Customer','Đổi vai trò').click();a.p.wait_for_timeout(500);d=dialog()
+  if d is None:raise Exception('Cannot safely identify focused role dialog; no mutation')
+  sel=d.locator('select')
+  if sel.count():
+   opts=sel.first.locator('option').all_text_contents();sel.first.select_option(label=next(x for x in opts if 'Thành viên' in x))
+  else:
+   radio=d.get_by_role('radio',name=re.compile('Thành viên'))
+   if radio.count():radio.first.check()
+   else:d.get_by_text(re.compile('Thành viên \(Member\)|^Thành viên$')).filter(visible=True).first.click()
+  inspect('ROLE_INTENDED_CHANGE')
+  submit=button_text(r'Xác nhận đổi vai trò|Xác nhận')
+  if submit and submit.is_enabled():
+   submit.click();a.p.wait_for_timeout(700);a.reload();o.reload();print('ROLE_MUTATION_REAL',mutations[before:],flush=True)
+   ck('intended admin→member persisted and corresponding own role read-only', 'QA Other Customer' in a.body() and 'Thành viên' in o.body() and o.btn('Mời thành viên').count()==0)
+  else:raise Exception('No enabled actual intended role confirmation')
+  # use distinct synthetic member target to remove, owner untouched.
+  before=len(mutations);exact_member('QA Third Customer','Xóa').click();a.p.wait_for_timeout(500);inspect('REMOVE_MODAL');snap(a,'1079:21039','actual member remove confirmation prior mutation')
+  ck('remove modal focused and visible',dialog() is not None and focus_inside())
+  cancel_modal('Escape',before)
+  exact_member('QA Third Customer','Xóa').click();a.p.wait_for_timeout(500);cancel=button_text(r'^Hủy$|^Giữ lại$')
+  if cancel:cancel.click();a.p.wait_for_timeout(500)
+  ck('explicit cancel removal no mutation',len(mutations)==before,mutations[before:])
+  exact_member('QA Third Customer','Xóa').click();a.p.wait_for_timeout(500);inspect('REMOVE_INTENDED')
+  submit=button_text(r'Xóa thành viên|^Xác nhận$')
+  if dialog() is None or not submit:raise Exception('Cannot safely identify intended remove modal; no mutation')
+  submit.click();a.p.wait_for_timeout(650);a.reload();m.reload();print('REMOVE_MUTATION_REAL',mutations[before:],flush=True)
+  ck('intended synthetic third removed and owner retained','QA Third Customer' not in a.body() and 'QA Customer' in a.body())
+  ck('removed member own account survives', 'QA Three Member Studio' not in m.body() and m.p.get_by_role('button',name='Đăng nhập',exact=True).count()==0)
+ def address():
+  a.goto('/account/delivery');a.p.set_viewport_size({'width':390,'height':600});a.p.wait_for_timeout(500);inspect('ADDRESS_START')
+  candidates=[e for e in a.p.get_by_role('button').all() if e.is_visible() and 'thêm' in e.inner_text().lower() and 'địa chỉ' in e.inner_text().lower()];assert candidates
+  candidates[0].click();a.p.wait_for_timeout(500)
+  for e in a.p.locator('input:visible,textarea:visible').all():
+   lab=str(e.evaluate("x=>x.labels?.[0]?.innerText||''")).lower();typ=e.get_attribute('type')
+   if 'tên địa chỉ' in lab:e.fill('QA R19 Local Address')
+   elif 'điện thoại' in lab:e.fill('0900000019')
+   elif 'địa chỉ' in lab:e.fill('QA 19 sandbox avenue')
+   elif 'người nhận' in lab or 'họ tên' in lab:e.fill('QA R19 Buyer')
+   elif typ=='email':e.fill(os.environ['QA_CUSTOMER_EMAIL'])
+  [e for e in a.p.get_by_role('button').all() if e.is_visible() and 'lưu' in e.inner_text().lower()][-1].click();a.p.wait_for_timeout(700);a.wait('QA R19 Local Address')
+  def open_delete():
+   candidates=[e for e in a.p.get_by_role('button').all() if e.is_visible() and 'xóa' in ((e.inner_text() or '')+' '+(e.get_attribute('aria-label') or '')).lower()]
+   if candidates:candidates[0].click()
+   else:a.p.get_by_text('Xóa',exact=True).filter(visible=True).first.click()
+   a.p.wait_for_timeout(650)
+  before=len(mutations);open_delete();inspect('ADDRESS_DELETE_MODAL');pair(a,['838:1450','840:2147'],'actual own fake saved delivery modal before mutation')
+  ck('address delete modal focused',dialog() is not None and focus_inside())
+  if dialog() is not None:
+   print('ADDRESS_MODAL_TEXT',dialog().inner_text(),flush=True)
+   btn=button_text(r'Xóa địa chỉ|Xóa thông tin')
+   if btn:print('DELETE_BUTTON_RENDERED_STYLE',btn.evaluate("e=>{let s=getComputedStyle(e);return {background:s.backgroundColor,color:s.color}}"),flush=True)
+  cancel_modal('Escape',before);ck('address retained after Escape','QA R19 Local Address' in a.body())
+  open_delete();cancel=button_text(r'^Hủy$|^Giữ lại$')
+  if cancel:cancel.click();a.p.wait_for_timeout(500)
+  ck('explicit cancel address confirmation no mutation and preserved','QA R19 Local Address' in a.body() and len(mutations)==before)
+  open_delete();submit=button_text(r'Xóa địa chỉ|Xóa thông tin')
+  if dialog() is None or not submit:raise Exception('Cannot safely identify intended delete modal')
+  submit.click();a.p.wait_for_timeout(700);a.reload();print('ADDRESS_MUTATION_REAL',mutations[before:],flush=True)
+  ck('explicit intended fake address deletion persisted','QA R19 Local Address' not in a.body())
+ run('membership confirmation and intended synthetic mutation',membership);run('fake address modal and explicit delete',address)
