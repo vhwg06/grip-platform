@@ -124,18 +124,29 @@ pub async fn checkout_handoff(tx:&mut Tx<'_>,actor:Uuid,biz:Uuid,handoff:Uuid)->
  .bind(handoff).bind(biz).fetch_optional(&mut **tx).await?.ok_or_else(||conflict("Báo giá đã hết hạn, đã mua hoặc không khả dụng."))?;Ok(v)}
 /// Read-only revalidation for an accepted, still-purchasable business handoff.
 /// The returned lines are current catalog facts, never a rewrite of the quotation.
-async fn handoff_current(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>)->Result<Json<Value>>{
+async fn handoff_current(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>)->Result<(StatusCode,Json<Value>)>{
  let actor=require_member(&s)?;let mut tx=a.db.begin().await?;let biz=context(&mut tx,actor,id).await?;
  let h:Uuid=sqlx::query_scalar("SELECT id FROM purchase_handoffs WHERE request_id=$1 AND business_id=$2").bind(id).bind(biz).fetch_optional(&mut *tx).await?.ok_or_else(||conflict("Chưa có báo giá được chấp nhận."))?;
  let historic=checkout_handoff(&mut tx,actor,biz,h).await?;
  let items:Vec<Item>=serde_json::from_value(historic["lines"].clone()).map_err(|_|conflict("Báo giá không hợp lệ."))?;
  let (mut lines,total)=price_lines(&mut tx,&items).await?;
- for l in &items{
+ // Only report shortages for exact accepted selections of an authorized active
+ // business. Count selling units, not the base pieces inside a Pack. Current
+ // stock is a readback, not a reservation or promise of successful checkout.
+ let mut shortages=Vec::new();
+ for (l,line) in items.iter().zip(lines.iter()){
   let qty:Option<i32>=sqlx::query_scalar("SELECT qty FROM inventory WHERE product_id=$1 AND variant_id=$2 FOR SHARE").bind(&l.product_id).bind(&l.variant_id).fetch_optional(&mut *tx).await?;
-  if qty.unwrap_or(0)<l.quantity{return Err(conflict("Cấu hình không còn đủ số lượng để mua."))}
+  let available=qty.unwrap_or(0).max(0);
+  if available<l.quantity{
+   shortages.push(json!({"product_id":l.product_id,"variant_id":l.variant_id,"name":line["name"],"sku":line["sku"],"label":line["label"],"pack":line["pack"],"pack_details":line["pack_details"],"required_quantity":l.quantity,"available_quantity":available}));
+  }
+ }
+ if !shortages.is_empty(){
+  tx.commit().await?;
+  return Ok((StatusCode::CONFLICT,Json(json!({"error":"Cấu hình không còn đủ số lượng để mua.","code":"HANDOFF_INSUFFICIENT_STOCK","shortages":shortages}))))
  }
  for line in &mut lines{let price=line.as_object_mut().and_then(|l|l.remove("quoted_unit_price_vnd")).ok_or_else(||conflict("Giá hiện tại không hợp lệ."))?;line["current_unit_price_vnd"]=price;}
- tx.commit().await?;Ok(Json(json!({"lines":lines,"quoted_total_vnd":historic["quoted_total_vnd"],"current_merchandise_vnd":total})))
+ tx.commit().await?;Ok((StatusCode::OK,Json(json!({"lines":lines,"quoted_total_vnd":historic["quoted_total_vnd"],"current_merchandise_vnd":total}))))
 }
 pub async fn mark_placed(tx:&mut Tx<'_>,handoff:Uuid,order:Uuid)->Result<()>{let req:Uuid=sqlx::query_scalar("UPDATE purchase_handoffs SET order_id=$2 WHERE id=$1 AND order_id IS NULL RETURNING request_id").bind(handoff).bind(order).fetch_optional(&mut **tx).await?.ok_or_else(||conflict("Báo giá đã được đặt."))?;change(tx,req,"purchased").await}
 pub fn customer()->Router<App>{Router::new().route("/business/requests",get(list).post(start)).route("/business/requests/{id}",get(show))
