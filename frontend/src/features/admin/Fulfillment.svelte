@@ -1,9 +1,10 @@
 <script lang="ts">
+ import {groupReference} from "../commerce/fulfillment-context";
  import OrderSchedule from "../commerce/OrderSchedule.svelte";
  import {untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {ApiError} from './adminApi';import {staff} from './request';
  type Line={line_id?:string;name:string;variant_label?:string;sku?:string};type Group={id:string;label:string;method:string;slot:string;status:string;version:number;reschedule_slots?:string[];reschedule_blocked_reason?:string|null;allocations:{line_id:string;quantity:number}[];events:{event:string;slot:string;created_at:string}[]};
  type Data={groups:Group[];history:{status:string;created_at:string}[]};
- let {id,status,lines=[],readOnly=false,refresh}:{id:string;status:string;lines?:Line[];readOnly?:boolean;refresh?:()=>void}=$props();
+ let {id,reference,status,lines=[],readOnly=false,refresh}:{id:string;reference?:string;status:string;lines?:Line[];readOnly?:boolean;refresh?:()=>void}=$props();
  let d=$state<Data>({groups:[],history:[]}),loading=$state(false),busy=$state(false),err=$state(''),msg=$state(''),gid=$state(''),act=$state(''),slot=$state(''),qty=$state<Record<string,number>>({});
  const labels:Record<string,string>={preparing:'Đang chuẩn bị',in_transit:'Đang vận chuyển',ready:'Sẵn sàng nhận',completed:'Hoàn thành',cancelled:'Đã hủy',created:'Đã tạo',split:'Đã tách nhóm',rescheduled:'Đã đổi lịch',pending:'Chờ xác nhận',confirmed:'Đã xác nhận',shipping:'Đang giao',delivered:'Đã giao'};
  const changing=$derived(gid&&act==="reschedule"?d.groups.find(g=>g.id===gid):null);
@@ -19,9 +20,9 @@
  if(split&&(!items.length||items.some(x=>!Number.isSafeInteger(x.quantity)||x.quantity>g.allocations.find(y=>y.line_id===x.line_id)!.quantity)||items.reduce((n,a)=>n+a.quantity,0)>=g.allocations.reduce((n,a)=>n+a.quantity,0))){err='Chọn số lượng hợp lệ và giữ ít nhất một sản phẩm trong nhóm gốc.';return;}
  busy=true;err='';try{d=await staff<Data>('orders/'+encodeURIComponent(id)+'/fulfillments/'+encodeURIComponent(g.id)+'/'+(split?'split':reschedule?'reschedule':'transition'),'POST',{version:g.version,...(split?{items}:reschedule?{slot}:{status:act})});gid='';msg='Đã cập nhật nhóm giao nhận.';refresh?.();}catch(e){err=(e as Error).message;if(e instanceof ApiError&&e.status===409){fresh=false;gid='';slot='';err+=' Tải lại nhóm để kiểm tra trạng thái mới.';}}finally{busy=false;}}
 </script>
-<section class={["panel",{rescheduling:!!changing}]}>
+<section class={["panel",{rescheduling:!!changing,"order-operation-focused":!!changing}]}>
 {#if changing}
- <OrderSchedule label={changing.label} status={labels[changing.status]||changing.status} current={changing.slot} days={changing.reschedule_slots||[]} bind:value={slot} {busy} keep={()=>gid=''} confirm={()=>changing&&apply(changing)}/>
+ <OrderSchedule staff reference={reference||id} ordinal={groupReference(changing,d.groups.indexOf(changing))} allocations={changing.allocations.map(a=>lineName(a.line_id)+' × '+a.quantity)} label={changing.label} status={labels[changing.status]||changing.status} current={changing.slot} days={changing.reschedule_slots||[]} bind:value={slot} {busy} keep={()=>gid=''} confirm={()=>changing&&apply(changing)}/>
  {#if err}<p role="alert">{err} <button onclick={()=>load(id)}>Tải lại</button></p>{/if}
 {:else}<h2>Nhóm giao nhận</h2>{#if err}<p class="error-msg" role="alert">{err} <button class="textlink" onclick={()=>load(id)}>Tải lại</button></p>{/if}{#if msg}<p role="status">{msg}</p>{/if}
 {#if loading}<p role="status">Đang tải nhóm giao nhận…</p>{:else}{#each d.groups as g,i (g.id)}<article class="variant"><h3>Nhóm {i+1} · {g.label}</h3><StatusBadge>{labels[g.status]??g.status}</StatusBadge><p>Lịch hẹn: {g.slot}</p>{#each g.allocations as a}<p>{lineName(a.line_id)} × {a.quantity}</p>{/each}
@@ -32,5 +33,5 @@
 <details><summary>Lịch sử đơn hàng</summary>{#each d.history as h}<p>{labels[h.status]??h.status} · {new Date(h.created_at).toLocaleString('vi-VN')}</p>{/each}</details>{/if}{/if}</section>
 
 <style>
-:global(.admin-page:has(.rescheduling)>.editor-grid),:global(.admin-page:has(.rescheduling)>.page-head),:global(.admin-page:has(.rescheduling)>.back){display:none}.rescheduling{border:0;background:none}
+:global(.admin-page:has(.rescheduling)>.editor-grid),:global(.admin-page:has(.rescheduling)>.page-head),:global(.admin-page:has(.rescheduling)>.back){display:none}.panel.rescheduling{border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none}
 </style>

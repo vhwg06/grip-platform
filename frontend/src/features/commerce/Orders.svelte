@@ -8,7 +8,7 @@
   import StatusBadge from '../../lib/foundation/StatusBadge.svelte';
   import OrderCancellation from './OrderCancellation.svelte';
   import Fulfillment from './Fulfillment.svelte';
-  import {packName,packQuantityLabel,configurationWithoutPack,packUnit,packCompositionLabel} from './purchase-labels';
+  import {historicalAllocationLabel,packName,packQuantityLabel,configurationWithoutPack,packUnit,packCompositionLabel} from './purchase-labels';
   import Input from '../../lib/foundation/Input.svelte';
   let {api,path}:{api:OrderService|null;path:string}=$props();
   const bits=$derived(path.split('/').filter(Boolean));const tracking=$derived(bits[1]==='track');
@@ -37,7 +37,7 @@
   const orderLink=(o:ApiOrder)=>'#/orders/'+encodeURIComponent(o.id);
 
 </script>
-<div class={['gr-commerce',(tracking||cancel||(!id&&!pending&&!rows.length)) && 'narrow']}>
+<div class={['gr-commerce',(tracking||cancel||(!id&&!pending&&!rows.length)) && 'narrow',cancel&&'cancel-focus']}>
   {#if cancel&&selected}<a class="back" href={orderLink(selected)}>Quay lại đơn hàng</a>{:else if id||tracking}<a class="back" href="#/orders">← Đơn hàng của tôi</a>{/if}
   {#if pending}<section class="empty" role="status"><h1>Đang tải đơn hàng…</h1></section>
   {:else if loadError}<section class="empty">{#if id&&cancelledRef===id}<h1>Yêu cầu hủy đã thành công</h1><p>Đơn đã được xác nhận hủy, nhưng chưa tải lại được chi tiết mới nhất.</p>{:else}<h1>Chưa tải được đơn hàng</h1>{/if}<p class="error" role="alert">{loadError}</p><Button onclick={()=>nonce++}>Thử lại</Button></section>
@@ -47,7 +47,7 @@
     {#if found}<div class="panel"><h2>{found.code}</h2><p>{dateText(found.created_at)} · {statusLabel[found.status]||found.status}</p><ul>{#each found.items as it}<li>{it.name} · {it.variant_label||''} × {it.quantity}</li>{/each}</ul><strong>{money(found.total_vnd)}</strong>{#if found.fulfillment_groups?.length}<h3>Nhóm giao nhận</h3><ul>{#each found.fulfillment_groups as g}<li>{g.label} · {g.slot} · {({preparing:"Đang chuẩn bị",ready:"Sẵn sàng để nhận",in_transit:"Đang vận chuyển",completed:"Hoàn thành",cancelled:"Đã hủy"} as Record<string,string>)[g.status]||g.status}</li>{/each}</ul>{/if}</div>{/if}
   {:else if id&&!selected}<div class="empty"><h1>Đơn hàng không khả dụng</h1><p class="muted">Không tìm thấy đơn trong phiên này.</p><a href="#/orders">Về danh sách đơn hàng</a></div>
   {:else if selected && cancel}
-    <OrderCancellation reference={selected.code||selected.id} status={statusLabel[selected.status]||selected.status} eligible={canCancel(selected)} {busy} keep={()=>navigate('/orders/'+encodeURIComponent(selected.id))} confirm={confirmCancel}/>
+    <OrderCancellation reference={selected.code||selected.id} status={statusLabel[selected.status]||selected.status} eligible={canCancel(selected)} {busy} loadContext={api?()=>api.fulfillment(id):undefined} labelAllocation={a=>selected?historicalAllocationLabel(selected.items,a):''} keep={()=>navigate('/orders/'+encodeURIComponent(selected.id))} confirm={confirmCancel}/>
     {#if actionError}<p class="error" role="alert">{actionError}</p>{#if refreshRequired}<p>Chưa xác nhận được trạng thái mới nhất.</p><Button variant="secondary" onclick={()=>nonce++}>Tải lại đơn hàng</Button>{/if}{/if}
   {:else if selected}
     <div class="page-title"><div class="eyebrow">CHI TIẾT ĐƠN HÀNG</div><h1>{selected.code||selected.id}</h1><p class="muted">Ngày đặt: {dateText(selected.created_at)}</p></div>
@@ -68,3 +68,7 @@
     <a href="#/aftersales">Yêu cầu sau mua</a>
   {/if}
 </div>
+
+<style>
+.gr-commerce.cancel-focus{max-width:720px;padding:24px 64px 80px;background:var(--surface)}@media(max-width:600px){.gr-commerce.cancel-focus{padding:24px 24px 60px}}
+</style>

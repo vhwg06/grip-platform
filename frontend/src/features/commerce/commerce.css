@@ -226,3 +226,23 @@
 
 .gr-commerce.checkout-view .purchase-context-card strong{margin-left:4px}
 @media(max-width:650px){.gr-commerce.review-stage .summary .rows>div.total{display:grid;gap:6px}.gr-commerce.review-stage .summary .rows>div.total dd{text-align:left;font:var(--page-heading)}}
+
+/* Corroborated invalid-coupon component 1031:571/642. Preserve the real failed
+ * code and disabled Continue; color alone is never the error indicator. */
+.gr-commerce.cart-stage .coupon.coupon-error{background:color-mix(in srgb,var(--danger) 12%,var(--surface));border-color:color-mix(in srgb,var(--danger) 46%,var(--surface))}
+.gr-commerce.cart-stage .coupon.coupon-error #coupon-validation{font:var(--label);margin:0 0 8px;color:var(--danger)}
+.gr-commerce.cart-stage .coupon.coupon-error summary{min-height:auto;margin-bottom:4px}
+.gr-commerce.cart-stage .handoff-lock-guidance{font:var(--label);color:var(--muted);padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--canvas);margin:12px 0 16px}
+@media(max-width:650px){
+ .gr-commerce.checkout-view .progress .review-progress-note{display:block;color:var(--muted);font:var(--body)}
+ .gr-commerce.checkout-view .progress .review-progress-note::before{content:none}
+}
+
+/* Source 1077:20749/20762: real persisted purchase provenance in confirmation.
+ * Long backend quotation references remain fully visible and selectable. */
+.gr-commerce.checkout-view .receipt-context{max-width:360px;margin:0 0 16px;background:var(--surface);border:1px solid color-mix(in srgb,var(--success) 28%,var(--surface));border-radius:var(--radius-control);padding:10px 12px}
+.gr-commerce.checkout-view .receipt-context dl{display:grid;gap:4px;font:var(--label)}
+.gr-commerce.checkout-view .receipt-context dl>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.gr-commerce.checkout-view .receipt-context dt{color:var(--muted)}
+.gr-commerce.checkout-view .receipt-context dd{min-width:0;max-width:100%;overflow-wrap:anywhere;color:var(--ink)}
+.gr-commerce.checkout-view .receipt-context dl>div:last-child dd{color:var(--accent)}

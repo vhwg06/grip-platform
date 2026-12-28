@@ -8,6 +8,9 @@ from playwright.sync_api import sync_playwright,expect
 url=(os.environ.get("GRIP_URL") or os.environ["QA_WEB_URL"]).rstrip("/")
 assert urlsplit(url).hostname in ("127.0.0.1","localhost") and ("QA_WEB_URL" in os.environ or urlsplit(os.environ["DATABASE_URL"]).path.endswith("_test"))
 screens=Path(os.environ.get("GRIP_SCREENSHOTS",os.getcwd()));screens.mkdir(parents=True,exist_ok=True)
+PLACE_FAKE="--place-fake-cod" in sys.argv
+if PLACE_FAKE:
+ assert "QA_WEB_URL" in os.environ and urlsplit(url).hostname in ("127.0.0.1","localhost"),"Only isolated QA fake COD"
 ACK="Tôi đã kiểm tra và chấp nhận các điều kiện hiện tại."
 PAY="Tôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị."
 def button(page,name):return page.get_by_role("button",name=name,exact=True)
@@ -48,6 +51,15 @@ with sync_playwright() as p:
   def cart_pack_qty():
    return page.evaluate("() => JSON.parse(localStorage.getItem('grip.commerce.v1')).cart[0].packDetails.quantity")
   assert cart_pack_qty()==4
+  locked=page.locator("#handoff-lock-guidance")
+  expect(locked).to_contain_text("Sản phẩm và số lượng theo báo giá đã chấp nhận.")
+  expect(locked.get_by_role("link",name="quay về báo giá doanh nghiệp",exact=True)).to_be_visible()
+  expect(page.get_by_text("Thay đổi hoặc xóa sản phẩm trước khi đặt hàng.",exact=True)).to_have_count(0)
+  row=page.locator(".cartline")
+  for label in ("Giảm số lượng","Tăng số lượng","Xóa "+name):
+   expect(row.get_by_role("button",name=label,exact=True)).to_be_disabled()
+  expect(row.get_by_role("group",name="Số lượng "+name)).to_have_attribute("aria-describedby","handoff-lock-guidance")
+  page.screenshot(path=screens/f"pack-handoff-locked-{width}.png",full_page=True)
   expect(page.locator(".cartline").get_by_text("2 bộ × Bộ 4 QA",exact=True)).to_be_visible()
   button(page,"Tiếp tục").click();buyer(page)
   # Supplier updates actual canonical pack composition after handoff Cart;
@@ -84,15 +96,41 @@ with sync_playwright() as p:
   button(page,"Tiếp tục thanh toán").click();to_review(page)
   expect(consent).not_to_be_checked();expect(button(page,"Đặt hàng")).to_be_disabled()
   consent.check()
-  if "QA_WEB_URL" not in os.environ:
+  if "QA_WEB_URL" not in os.environ or PLACE_FAKE:
+   before_orders=len(req(customer,"GET","/orders"))
    with page.expect_response(lambda x:x.url.endswith("/api/v1/orders") and x.request.method=="POST") as placed:
     button(page,"Đặt hàng").click()
-   assert placed.value.ok and placed.value.request.post_data_json["handoff_revalidation_accepted"] is True
+   assert placed.value.ok and placed.value.request.post_data_json["handoff_revalidation_accepted"] is True and placed.value.request.post_data_json["payment_method"]=="cod"
    order=placed.value.json();assert order["items"][0]["pack_details"]["quantity"]==5 and order["items"][0]["quantity"]==2
    h=order["checkout_snapshot"]["handoff"]
    assert h["revalidation_accepted"] is True and h["lines"]==issued["lines"] and order["total_vnd"]==320000
    expect(page.get_by_role("heading",name="Đã đặt hàng thành công")).to_be_visible()
    expect(page.get_by_text("2 bộ × Bộ 4 QA",exact=False).first).to_be_visible()
+   actual_business=order["checkout_snapshot"]["business"]["business_name"]
+   actual_quotation=h["quotation_ref"]
+   assert actual_business==org["name"] and actual_quotation==quote["id"]
+   assert len(req(customer,"GET","/orders"))==before_orders+1
+   def receipt_context(w):
+    receipt=page.get_by_role("region",name="Ngữ cảnh mua hàng đã xác nhận",exact=True)
+    expect(receipt.get_by_text(actual_business,exact=True)).to_be_visible()
+    expect(receipt.get_by_text(actual_quotation,exact=True)).to_be_visible()
+    expect(page.get_by_role("link",name="Xem chi tiết đơn hàng",exact=True)).to_have_attribute("href","#/orders/"+order["id"])
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.screenshot(path=screens/f"receipt-context-{w}.png",full_page=True)
+   receipt_context(width)
+   if PLACE_FAKE:
+    # One order only; inspect the SAME owner-scoped persisted receipt after
+    # reload at the other width (lastReceipt in-memory cache is no longer used).
+    other=1440 if width==390 else 390
+    page.set_viewport_size({"width":other,"height":900})
+    with page.expect_response(lambda x:x.url.endswith("/api/v1/orders/"+order["id"]) and x.request.method=="GET") as loaded:
+     page.reload()
+    assert loaded.value.ok
+    persisted=loaded.value.json()
+    assert persisted["checkout_snapshot"]["business"]["business_name"]==actual_business and persisted["checkout_snapshot"]["handoff"]["quotation_ref"]==actual_quotation
+    receipt_context(other)
+    assert len(req(customer,"GET","/orders"))==before_orders+1
+    print("PASS one isolated fake COD order; actual persisted business/quotation visible at both 390 and 1440 after reload",flush=True)
    page.get_by_role("link",name="Xem chi tiết đơn hàng").click()
    expect(page.get_by_text("2 bộ × Bộ 4 QA",exact=False).first).to_be_visible()
   else:

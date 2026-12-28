@@ -1,4 +1,5 @@
 <script lang="ts">
+  import {groupReference,fulfillmentDate} from './fulfillment-context';
   import {ServiceError} from './api';
   import type {ApiOrder, ApiReturn, ApiCase, FulfillmentView, OrderService} from './api';
   import {orders,afterSaleRequests,submitMockAfterSale} from './cart';
@@ -40,11 +41,11 @@
      }catch(e){if(path!==scope)return;failure=errText(e);stale=e instanceof ServiceError&&e.status===409;if(api){try{const [o,r,c,f]=await Promise.all([api.detail(order.id),api.returns(),api.cases(),api.fulfillment(order.id)]);if(path===scope){liveOrders=[o];liveCases=r;supportCases=c;fulfill=f}}catch{if(path===scope)refreshRequired=true;}}}finally{busy=false;}
   }
 </script>
-<div class={["gr-commerce",{narrow:!creating}]}>
+<div class={["gr-commerce",{narrow:!creating||!!intent,"aftersales-focused":!!intent||!!caseId}]}>
   {#if creating&&intent&&order}<a class="back" href={'#/aftersales/new/'+encodeURIComponent(order.id)}>Hỗ trợ sau mua</a>{:else}<a class="back" href={order?'#/orders/'+encodeURIComponent(order.id):'#/orders'}>← {order?'Quay về đơn hàng':'Đơn hàng của tôi'}</a>{/if}
   {#if pending}<h1>Đang tải yêu cầu…</h1>
   {:else if error}<div class="case-detail"><h1>{caseId?'Không thể tải hồ sơ':'Chưa tải được thông tin'}</h1>
-    <section class="next-panel"><h2>{caseId?'Hồ sơ hỗ trợ chưa sẵn sàng':'Không tải được'}</h2><p class="error" role="alert">{error}</p>{#if caseId}<p>Mã yêu cầu: {caseId}</p>{/if}</section>
+    <section class="next-panel"><h2>{caseId?'Hồ sơ hỗ trợ chưa sẵn sàng':'Không tải được'}</h2><p class="error" role="alert">{error}</p>{#if caseId}<small>Mã yêu cầu</small><strong class="case-ref">{caseId}</strong>{/if}</section>
     <Button onclick={()=>nonce++}>Thử lại</Button> <a href="#/aftersales">Về hỗ trợ sau mua</a></div>
   {:else if creating}
     {#if !order}<div class="empty"><h2>Không tìm thấy đơn hàng</h2><a href="#/orders">Chọn đơn hàng</a></div>
@@ -59,7 +60,7 @@
           {:else}<strong>{item.name}</strong>{#if item.variant_label}<p>{item.variant_label}</p>{/if}{/if}
           <p class="order-meta">Đơn hàng {order.code||order.id} · {dateText(order.created_at)}</p>
           <dl><div><dt>Số lượng đã mua</dt><dd>{item.quantity}</dd></div>{#if intent==='return'}<div><dt>Có thể trả</dt><dd>{order.can_return?remaining:0}</dd></div>{/if}</dl>
-          {#if permitted&&(api||intent==='return')}<label class="field">{intent==='return'?'Số lượng trả':'Số lượng bị ảnh hưởng'}<input type="number" min="1" max={limit} bind:value={quantity} step="1" required/></label>{/if}
+          {#if permitted&&(api||intent==='return')}<div class="qty-field"><label for="aftersales-quantity">{intent==='return'?'Số lượng trả':'Số lượng bị ảnh hưởng'}</label><div class="stepper"><button type="button" aria-label="Giảm số lượng" disabled={busy||quantity<=1} onclick={()=>quantity=Math.max(1,(quantity||1)-1)}>−</button><input id="aftersales-quantity" type="number" min="1" max={limit} bind:value={quantity} step="1" required/><button type="button" aria-label="Tăng số lượng" disabled={busy||quantity>=limit} onclick={()=>quantity=Math.min(limit,(quantity||0)+1)}>+</button></div></div>{/if}
         </section>
         {/if}
         <div class="next-stack">
@@ -68,8 +69,8 @@
           <section class="next-panel"><h2>Chưa thể gửi trực tuyến</h2><p>Giữ lại mã đơn khi liên hệ hỗ trợ. Chưa có yêu cầu nào được gửi.</p></section>
          {:else}
           {#if intent==='missing'}<section class="group-panel"><h2>Các đợt giao của đơn hàng</h2>
-           {#each fulfill?.groups||[] as g}<div class="group-line"><strong>{g.label}</strong><span class={{complete:g.status==='completed'}}>{groupLabels[g.status]||g.status}{g.slot?' · '+g.slot:''}</span>
-           {#if g.allocations.some(a=>a.line_id===item?.line_id)}<small>Có sản phẩm đã chọn</small>{/if}</div>{:else}<p>Chưa có nhóm giao nhận được ghi nhận.</p>{/each}
+           {#each fulfill?.groups||[] as g,i(g.id)}<div class="group-line"><strong>{groupReference(g,i)} · {g.label}</strong><span class={{complete:g.status==='completed'}}>{groupLabels[g.status]||g.status}{g.slot?' · '+fulfillmentDate(g.slot):''}</span>
+           {#if g.allocations.some(a=>a.line_id===item?.line_id)}<small>Có sản phẩm đã chọn · Số lượng: {g.allocations.filter(a=>a.line_id===item?.line_id).reduce((total,a)=>total+a.quantity,0)}</small>{/if}</div>{:else}<p>Chưa có nhóm giao nhận được ghi nhận.</p>{/each}
            {#if activeGroups.length}<p>Sản phẩm này vẫn thuộc nhóm đang giao nhận.</p>{/if}
           </section>{/if}
           {#if !permitted}
@@ -93,11 +94,11 @@
       </div>
     {/if}
   {:else if caseId}
-    {#if card}<div class="case-detail"><h1>{card.intent==='return'?'Yêu cầu trả hàng':'Hồ sơ hỗ trợ sau mua'}</h1><p class="muted">Mã yêu cầu: {card.id} · {dateText(card.created_at)}</p>
-      <section class="next-panel"><h2>Trạng thái yêu cầu</h2><StatusBadge>{card.status==='received'?'Đã nhận':statusLabel[card.status]||card.status}</StatusBadge>
-       <dl><dt>Loại yêu cầu</dt><dd>{intents.find(i=>i[0]===card.intent)?.[1]}</dd>{#if cardItem}<dt>Sản phẩm</dt><dd>{cardItem.name} · {cardItem.variant_label||''}</dd>{/if}
-        {#if card.quantity}<dt>Số lượng</dt><dd>{card.quantity}</dd>{/if}<dt>{card.intent==='return'?'Lý do trả hàng':'Mô tả vấn đề'}</dt><dd>{card.reason}</dd></dl>
-      </section>{#if card.next_step}<section class="reason-panel"><h2>Bước tiếp theo</h2><p>{card.next_step}</p></section>{/if}
+    {#if card}<div class="case-detail"><header><h1>{card.intent==='return'?'Yêu cầu trả hàng':'Hồ sơ hỗ trợ sau mua'}</h1><p class="muted">Mã này liên kết với đơn hàng và sản phẩm.</p></header>
+      <section class="next-panel case-status"><small>Mã yêu cầu</small><strong class="case-ref">{card.id}</strong><small>Trạng thái yêu cầu</small><StatusBadge>{card.status==='received'?'Đã nhận':statusLabel[card.status]||card.status}</StatusBadge><small>Ngày gửi: {dateText(card.created_at)}</small></section>
+      <section class="reason-panel"><h2>Sản phẩm liên quan</h2>{#if cardItem}<p>{cardItem.name} · {cardItem.variant_label||''}{card.quantity?' · Số lượng: '+card.quantity:''}</p>{:else}<p>Thông tin sản phẩm chưa khả dụng.</p>{/if}
+        {#if cardOrder}<p class="muted">Đơn hàng {cardOrder.code||cardOrder.id}</p>{/if}<dl><dt>Loại yêu cầu</dt><dd>{intents.find(i=>i[0]===card.intent)?.[1]||'Yêu cầu hỗ trợ'}</dd><dt>{card.intent==='return'?'Lý do trả hàng':'Mô tả vấn đề'}</dt><dd>{card.reason}</dd></dl>
+      </section>{#if card.next_step}<section class="next-panel"><h2>Bước tiếp theo</h2><p>{card.next_step}</p></section>{/if}
       <a class="action-link" href={'#/orders/'+encodeURIComponent(card.order_id)}>Về đơn hàng</a></div>
     {:else}<h1>Yêu cầu không khả dụng</h1><p>Chưa tìm thấy mã yêu cầu {caseId} trong phiên này.</p><a href="#/aftersales">Về danh sách yêu cầu</a>{/if}
   {:else}
@@ -110,4 +111,12 @@
 <style>
 .intake{min-width:0}.intake header p,.intake small,.case-detail .muted{color:var(--muted)}.intake-grid{margin:36px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:start}.intake-grid section,.case-detail section{padding:20px 24px;border-radius:10px;min-width:0;overflow-wrap:anywhere}.item-card,.next-panel{background:#f0ebe4}.reason-panel,.failure-panel{background:#faf4eb}.group-panel{border:1px solid #dbcec2}.intake-grid h2,.case-detail h2{font-size:18px;margin:0 0 10px}.intake-grid .order-meta{font-size:14px;color:var(--muted);margin:20px 0}.item-card dl{margin:20px 0}.item-card dl>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.intake-grid dt,.reason-panel label span,.case-detail dt{font-size:14px;color:var(--muted)}.next-stack,.case-detail{display:grid;gap:20px;min-width:0}.intake-grid .field{margin:12px 0 0}.reason-panel textarea{resize:vertical;background:var(--surface)}.group-line{display:grid;gap:4px;margin:16px 0 24px}.group-line span{color:var(--accent)}.group-line .complete{color:#27674d}.action-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:var(--accent);border-radius:8px;color:white!important;text-decoration:none}.case-detail dt{margin:16px 0 4px}.case-detail dd{overflow-wrap:anywhere}.intake-grid .failure-panel{border-left:3px solid #a83d33}.next-stack>:global(button){justify-self:start;max-width:100%}
 @media(max-width:760px){.intake-grid{grid-template-columns:1fr;gap:20px;margin-top:32px}.intake-grid section,.case-detail section{padding:20px}.next-stack>:global(button){width:100%}}
+
+.gr-commerce.aftersales-focused{max-width:720px;padding:24px 64px 80px;background:var(--surface)}
+.aftersales-focused .intake-grid{grid-template-columns:minmax(0,1fr);margin:20px 0;gap:18px}
+.aftersales-focused .item-card,.aftersales-focused .next-panel,.aftersales-focused .reason-panel{padding:20px}
+.aftersales-focused .item-card .order-meta{margin:10px 0;font-size:13px}.aftersales-focused .item-card dl{margin:10px 0}.aftersales-focused .item-card dl>div{padding:3px 0}.aftersales-focused .item-card select{min-height:40px;padding:8px 10px;font-size:14px}.aftersales-focused .item-card .field{margin:8px 0 0}
+.qty-field{display:grid;gap:6px;font:var(--label);margin-top:8px}.stepper{display:grid;grid-template-columns:44px 1fr 44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.stepper button,.stepper input{font:var(--body);border:0;color:var(--ink);background:transparent;min-width:0;text-align:center}.stepper button{cursor:pointer}.stepper button:last-child{color:var(--accent)}.stepper button:disabled{opacity:.5}.stepper input{width:100%;appearance:textfield}.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{appearance:none}
+.aftersales-focused .group-line{margin:12px 0 16px;display:grid;gap:4px}.group-line strong{font-size:14px}.group-line span{font-size:14px}.case-status{display:grid;gap:8px;justify-items:start}.case-status small{color:var(--muted);font-size:13px}.case-ref{display:block;max-width:100%;font-size:24px;font-weight:600;line-height:1.2;overflow-wrap:anywhere;margin:2px 0 12px}.case-detail{gap:16px}.case-detail .action-link{justify-self:start}.case-detail .reason-panel dd{margin-bottom:8px}
+@media(max-width:600px){.gr-commerce.aftersales-focused{padding:24px 24px 60px}.aftersales-focused .intake-grid{margin:18px 0}.case-detail .action-link{width:100%}}
 </style>
