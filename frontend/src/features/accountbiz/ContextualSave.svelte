@@ -14,7 +14,10 @@
   const r=trigger.getBoundingClientRect(),h=panel.offsetHeight,w=panel.offsetWidth;
   left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));
   const above=r.top-8-h,below=r.bottom+8;
-  top=below+h<=window.innerHeight-8?below:above>=8?above:Math.max(8,Math.min(below,window.innerHeight-h-8));
+  // The anchor can be offscreen after a native modal restores focus/scroll.
+  // Clamp either placement candidate; an "above" candidate alone is not bounded.
+  const preferred=below+h<=window.innerHeight-8?below:above;
+  top=Math.max(8,Math.min(preferred,window.innerHeight-h-8));
  }
  let pdp=$derived(surface==='pdp');
  async function show(next:typeof phase,key:string){if(!active||key!==current)return;stateKey=key;phase=next;await tick();if(panel&&next){trigger?.scrollIntoView({block:'nearest'});position();panel.focus({preventScroll:true})}}

@@ -56,8 +56,24 @@ with sync_playwright() as pw:
    p.wait_for_url('**/#'+expected)
    panel=scope.get_by_role('dialog',name='Quay lại sản phẩm');expect(panel).to_be_visible();expect(scope.locator('.trigger')).to_have_attribute('aria-pressed','true')
    rect=panel.bounding_box();assert rect and rect['x']>=0 and rect['x']+rect['width']<=w and rect['y']>=0 and rect['y']+rect['height']<=980,rect
-   panel.get_by_role('button',name='Đã lưu',exact=True).click()
+   extra={}
+   if w==390 and label=='bare':
+    p.get_by_role('button',name='Lọc sản phẩm',exact=True).click()
+    modal=p.get_by_role('dialog',name='Lọc sản phẩm');expect(modal).to_be_visible()
+    assert modal.evaluate('(d)=>d.contains(document.activeElement)')
+    modal.get_by_role('button',name='Đóng bộ lọc').click();expect(modal).not_to_be_visible()
+    # Native dialog restores focus to the toolbar and scrolls the anchor well offscreen.
+    # The still-open contextual popover must stay inside viewport, and its button clickable.
+    after=panel.bounding_box()
+    assert after and after['x']>=0 and after['x']+after['width']<=w and after['y']>=0 and after['y']+after['height']<=980,after
+    extra['after_mobile_filter_close']=after
+   if label=='root-hash':
+    panel.get_by_role('button',name='Đã lưu',exact=True).focus()
+    p.keyboard.press('Escape');extra['keyboard_dismiss']='Escape'
+   else:panel.get_by_role('button',name='Đã lưu',exact=True).click();extra['keyboard_dismiss']='button'
    expect(panel).to_have_count(0)
+   expect(scope.locator('.trigger')).to_be_focused()
+   extra['focus_restored']=True
    if label=='pdp':
     expect(p.get_by_role('radio',name='Gỗ tối',exact=True)).to_be_checked();expect(p.locator('#purchase-quantity')).to_have_value('2')
    else:
@@ -81,7 +97,7 @@ with sync_playwright() as pw:
    p.reload()
    expect(p.get_by_role('dialog',name='Quay lại sản phẩm')).to_have_count(0)
    assert writes==[exact] and not errors,(writes,errors)
-   rows.append(dict(width=w,entry=entry,after_auth=expected,exact_put=exact,exact_membership=1,return_panel=True,context='dark qty2' if label=='pdp' else 'price-asc page2; query' if label=='search' else 'price-asc page2; maximum price filter'))
+   rows.append(dict(width=w,entry=entry,after_auth=expected,exact_put=exact,exact_membership=1,return_panel=True,context='dark qty2' if label=='pdp' else 'price-asc page2; query' if label=='search' else 'price-asc page2; maximum price filter',**extra))
    print('PASS',json.dumps(rows[-1],ensure_ascii=False),flush=True);c.close()
  b.close()
 pathlib.Path('r18-root-return-results.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
