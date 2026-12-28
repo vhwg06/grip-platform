@@ -48,6 +48,15 @@ with sync_playwright() as p:
   def cart_pack_qty():
    return page.evaluate("() => JSON.parse(localStorage.getItem('grip.commerce.v1')).cart[0].packDetails.quantity")
   assert cart_pack_qty()==4
+  locked=page.locator("#handoff-lock-guidance")
+  expect(locked).to_contain_text("Sản phẩm và số lượng theo báo giá đã chấp nhận.")
+  expect(locked.get_by_role("link",name="quay về báo giá doanh nghiệp",exact=True)).to_be_visible()
+  expect(page.get_by_text("Thay đổi hoặc xóa sản phẩm trước khi đặt hàng.",exact=True)).to_have_count(0)
+  row=page.locator(".cartline")
+  for label in ("Giảm số lượng","Tăng số lượng","Xóa "+name):
+   expect(row.get_by_role("button",name=label,exact=True)).to_be_disabled()
+  expect(row.get_by_role("group",name="Số lượng "+name)).to_have_attribute("aria-describedby","handoff-lock-guidance")
+  page.screenshot(path=screens/f"pack-handoff-locked-{width}.png",full_page=True)
   expect(page.locator(".cartline").get_by_text("2 bộ × Bộ 4 QA",exact=True)).to_be_visible()
   button(page,"Tiếp tục").click();buyer(page)
   # Supplier updates actual canonical pack composition after handoff Cart;
