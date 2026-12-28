@@ -18,6 +18,12 @@
  let rows=$derived<Entry[]>(isLive?remote:ret?$afterSaleRequests.map(r=>({id:r.id,order_id:r.orderId,order_code:$orders.find(o=>o.id===r.orderId)?.id,status:r.status,reason:r.reason,created_at:r.createdAt})):
   $orders.map(o=>({id:o.id,status:o.status,total_vnd:o.total,created_at:o.createdAt,items:o.lines.map(l=>({name:l.name,quantity:l.quantity,unit_price_vnd:l.price}))})));
  let row=$derived(rows.find(x=>x.id===id)),shown=$derived(area==='orders'?visibleAdminOrders(rows,q,filter):rows.filter(x=>(!filter||x.status===filter)&&(!q||[x.id,x.code,x.order_id,x.order_code,x.customer_name].join(' ').toLowerCase().includes(q.trim().toLowerCase()))));
+ let orderQueue=$derived(area==='orders'&&!id);
+ let restricted=$derived(Boolean(q.trim())||Boolean(filter&&filter!==QUEUE_FIRST));
+ let countKnown=$derived(!isLive||projectionFresh);
+ let emptyQueue=$derived(orderQueue&&countKnown&&!shown.length);
+ let orderQueueDescription=$derived(emptyQueue?(restricted?(q.trim()?'Không có kết quả cho “'+q.trim()+'”.':'Không có kết quả với bộ lọc hiện tại.'):'Cửa hàng chưa có đơn hàng.'): 'Theo dõi và xử lý đơn hàng.');
+ function resetQueue(){q='';filter=QUEUE_FIRST;}
  let next=$derived.by(()=>{const available=area==='checkout'||!row?[]:ret&&row.intent?({submitted:['in_review'],in_review:['closed']} as Record<string,string[]>)[row.status]||[]:ret?({submitted:['approved'],requested:['approved','rejected'],approved:isLive?['received']:['closed']} as Record<string,string[]>)[row.status]||[]:({pending:['confirmed','cancelled'],confirmed:['shipping','cancelled'],processing:['shipping','cancelled'],shipping:['delivered']} as Record<string,string[]>)[row.status]||[];
  // Cancellation eligibility is authoritative on the live order, not inferred
  // from the parent status when individual fulfillment groups have started.
@@ -32,13 +38,29 @@
   if(id===target&&area===section){notice='Đã cập nhật trạng thái.';choice='';await load();}
  }catch(e){if(id===target&&area===section){const message=(e as Error).message;choice='';if(isLive&&e instanceof ApiError&&e.status===409){const refreshed=await load();if(id===target&&area===section){error=message+(refreshed?' Dữ liệu đơn hàng đã được tải lại.':' Không thể tải lại trạng thái mới; vui lòng thử lại.');notice='';}}else error=message;}}finally{busy=false;}}
 </script>
-<div class={["admin-page",{"cancel-focused":choice==="cancelled"&&next.includes(choice)}]}><a class="back" href={id?'#/admin/'+area:'#/admin/products'} onclick={(e)=>{if(choice==="cancelled"&&next.includes(choice)){e.preventDefault();choice="";}}}>← {choice==="cancelled"&&next.includes(choice)?"Quay lại đơn hàng":id?title:'Sản phẩm'}</a>
- <div class="page-head"><div><h1>{id?(ret?'Hồ sơ hậu mãi'+(row?.order_code?' · '+row.order_code:''):(row?.code||row?.id||'Chi tiết')):title}</h1><p class="muted">{ret?'Tìm hồ sơ bằng mã yêu cầu hoặc mã đơn hàng.':area==='checkout'?'Tra cứu đơn hàng; màn này chỉ đọc.':'Theo dõi và xử lý đơn hàng.'}</p></div></div>
+<div class={["admin-page",{"cancel-focused":choice==="cancelled"&&next.includes(choice),"order-queue-empty":emptyQueue}]}><a class="back" href={id?'#/admin/'+area:'#/admin/products'} onclick={(e)=>{if(choice==="cancelled"&&next.includes(choice)){e.preventDefault();choice="";}}}>← {choice==="cancelled"&&next.includes(choice)?"Quay lại đơn hàng":id?title:'Sản phẩm'}</a>
+ <div class="page-head"><div><h1>{id?(ret?'Hồ sơ hậu mãi'+(row?.order_code?' · '+row.order_code:''):(row?.code||row?.id||'Chi tiết')):title}</h1><p class="muted">{ret?'Tìm hồ sơ bằng mã yêu cầu hoặc mã đơn hàng.':area==='checkout'?'Tra cứu đơn hàng; màn này chỉ đọc.':orderQueue?orderQueueDescription:'Theo dõi và xử lý đơn hàng.'}</p></div></div>
  {#if error}<p class="error-msg" role="alert">{error} <button class="textlink" onclick={()=>load()}>Thử lại</button></p>{/if}{#if notice}<p class="success-msg" role="status">{notice}</p>{/if}
  {#if loading}<p role="status">Đang tải…</p>{:else if !id}
  <div class="filter-bar"><Input label="Tìm kiếm" hideLabel type="search" placeholder={area==='orders'?'Tìm theo mã, tên, email hoặc SĐT…':'Tìm theo mã hoặc tên…'} bind:value={q}/><label><span class="grip-sr">Lọc trạng thái</span><select bind:value={filter}>{#if area==='orders'}<option value={QUEUE_FIRST}>Ưu tiên đơn đang xử lý</option><option value={ACTIVE_ONLY}>Chỉ đơn đang xử lý</option>{/if}<option value="">Tất cả trạng thái</option>{#each [...new Set(rows.map(x=>x.status))] as s}<option value={s}>{names[s]||s}</option>{/each}</select></label><span class="count">{shown.length} kết quả</span></div>
  {#if area==='orders'&&filter===QUEUE_FIRST&&shown.some(row=>activeOrder(row.status))}<p class="muted queue-hint">Đơn cần xử lý hiển thị trước; lịch sử vẫn có trong danh sách.</p>{/if}
- {#each shown as x}<article class="queue-row"><div><a class="row-name" href={'#/admin/'+area+'/'+x.id}>{ret?(x.order_code||'Hồ sơ hậu mãi'):(x.code||x.id)}</a><small>{ret?((x.intent?intents[x.intent]||'Yêu cầu hỗ trợ':x.reason||'Yêu cầu trả hàng')):(x.order_id||x.customer_name||(x.total_vnd!=null?money(x.total_vnd):''))}</small></div><StatusBadge>{names[x.status]||x.status}</StatusBadge><a href={'#/admin/'+area+'/'+x.id}>Xem chi tiết</a></article>{:else}<div class="empty"><h2>{rows.length?'Không tìm thấy kết quả':'Chưa có dữ liệu'}</h2>{#if area==='orders'&&rows.length}<Button compact variant="secondary" onclick={()=>{q='';filter=QUEUE_FIRST}}>Xóa tìm kiếm và bộ lọc</Button>{/if}{#if !isLive&&!ret&&!rows.length}<Button compact variant="secondary" onclick={addDeliveredExample}>Thêm đơn hàng minh họa đã giao</Button>{/if}</div>{/each}
+ {#each shown as x}<article class="queue-row"><div><a class="row-name" href={'#/admin/'+area+'/'+x.id}>{ret?(x.order_code||'Hồ sơ hậu mãi'):(x.code||x.id)}</a><small>{ret?((x.intent?intents[x.intent]||'Yêu cầu hỗ trợ':x.reason||'Yêu cầu trả hàng')):(x.order_id||x.customer_name||(x.total_vnd!=null?money(x.total_vnd):''))}</small></div><StatusBadge>{names[x.status]||x.status}</StatusBadge><a href={'#/admin/'+area+'/'+x.id}>Xem chi tiết</a></article>{:else}
+ {#if orderQueue}
+  {#if !countKnown}<div class="empty"><h2>Chưa tải được danh sách đơn hàng</h2><p class="muted">Tải lại để xác định có đơn hàng phù hợp hay không.</p></div>
+  {:else if restricted}
+   <section class="empty order-no-results" aria-label="Kết quả tìm kiếm đơn hàng" data-design-reference="968:5922 968:5923">
+    <h2>Không tìm thấy đơn hàng</h2><p class="muted">Thử xóa bộ lọc hoặc tìm bằng mã đơn, tên, email hay số điện thoại khác.</p>
+    <Button onclick={resetQueue}>Xóa tìm kiếm và bộ lọc</Button>
+   </section>
+  {:else if !rows.length}
+   <section class="empty order-true-empty" aria-label="Danh sách đơn hàng trống" data-design-reference="970:6906 970:6923">
+    <div class="empty-lead"><span class="zero-count" aria-hidden="true">0</span><div><h2>Không có đơn hàng để hiển thị.</h2><p class="muted">Khi có đơn đầu tiên, danh sách sẽ xuất hiện tại đây.</p></div></div>
+    <p class="empty-state-note">Đây là trạng thái cửa hàng trống, không phải kết quả tìm kiếm không khớp.</p><p class="muted">Bộ lọc và tìm kiếm sẽ hữu ích khi có dữ liệu.</p>
+    {#if !isLive}<Button compact variant="secondary" onclick={addDeliveredExample}>Thêm đơn hàng minh họa đã giao</Button>{/if}
+   </section>
+  {/if}
+ {:else}<div class="empty"><h2>{rows.length?'Không tìm thấy kết quả':'Chưa có dữ liệu'}</h2>{#if !isLive&&!ret&&!rows.length}<Button compact variant="secondary" onclick={addDeliveredExample}>Thêm đơn hàng minh họa đã giao</Button>{/if}</div>{/if}
+ {/each}
  {:else if row&&choice==="cancelled"&&next.includes(choice)}<OrderCancellation staff reference={row.code||row.id} status={names[row.status]||row.status} eligible={true} {busy} loadContext={isLive?()=>staff<FulfillmentView>('orders/'+encodeURIComponent(id)+'/fulfillment'):undefined} labelAllocation={a=>{const l=row?.items?.find(x=>x.line_id===a.line_id);return l?[l.name,l.variant_label,l.sku].filter(Boolean).join(' · ')+' × '+a.quantity:'Dòng sản phẩm đã mua × '+a.quantity}} keep={()=>choice=''} confirm={apply}/>{:else if row}<div class="editor-grid"><section class="panel"><h2>{ret?'Thông tin hồ sơ':'Chi tiết đơn hàng'}</h2><StatusBadge>{names[row.status]||row.status}</StatusBadge>{#if row.order_id}<p>Đơn hàng: <a href={'#/admin/orders/'+row.order_id}>{row.order_code||relatedOrder?.code||'Xem đơn hàng'}</a></p>{/if}{#if row.intent}<p>Yêu cầu: {intents[row.intent]||'Hỗ trợ'} · {row.quantity} sản phẩm</p><p>{row.description}</p>{#if row.next_step}<p>Bước tiếp theo: {row.next_step}</p>{/if}{/if}{#if row.reason}<p>Lý do: {row.reason}</p>{/if}
  {#if !ret&&row.customer_name}<h3>Người mua</h3><p>{row.customer_name}{row.phone?' · '+row.phone:''}</p>{#if row.customer_email}<p>Email đặt hàng: {row.customer_email}</p>{/if}{#if row.delivery_address}<p>{row.delivery_address}</p>{/if}{#if row.note}<p>Ghi chú: {row.note}</p>{/if}{/if}
  {#if row.created_at}<p>Thời gian: {new Date(row.created_at).toLocaleString('vi-VN')}</p>{/if}{#each row.items||[] as line}<p>{line.name} × {line.quantity} · {money(line.unit_price_vnd*line.quantity)}<small>{line.variant_label||''} {line.sku?'· SKU '+line.sku:''} · {money(line.unit_price_vnd)} / sản phẩm</small></p>{/each}
@@ -51,6 +73,16 @@
  {:else}<p class="empty">Không tìm thấy hồ sơ này.</p>{/if}</div>
 
 <style>
+ .order-queue-empty{max-width:720px;padding-inline:clamp(24px,8.9vw,64px);overflow-wrap:anywhere}
+ .order-queue-empty .page-head{margin-bottom:24px}.order-queue-empty .page-head h1{font-size:28px;line-height:34px}.order-queue-empty .page-head p{font-size:14px;line-height:20px;margin:6px 0 0}
+ .order-queue-empty .filter-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;margin:18px 0 24px}.order-queue-empty .filter-bar>:first-child{grid-column:1/-1}.order-queue-empty .filter-bar .count{justify-self:end;align-self:center}
+ .order-queue-empty .empty{border-radius:12px;padding:24px;background:var(--subtle);min-width:0}
+ .order-queue-empty .empty h2{font:600 21px/27px var(--font);margin:0 0 10px}.order-queue-empty .empty p{font-size:14px;line-height:21px;margin:0 0 16px}.order-no-results :global(button){margin-top:16px;min-height:44px;white-space:normal;text-align:left}
+ .order-true-empty{border:1px solid var(--line)}.empty-lead{display:flex;align-items:flex-start;gap:18px}.zero-count{display:grid;place-items:center;flex:0 0 52px;height:52px;border-radius:10px;background:var(--accent);color:#fff;font:600 34px/40px var(--font)}
+ .empty-lead>div{min-width:0}.order-true-empty .empty-state-note{color:var(--accent);font-size:13px;margin:20px 0!important}
+ @media(max-width:600px){.order-queue-empty{padding-inline:24px}}
+ @media(max-width:760px){.order-queue-empty .page-head{margin-bottom:18px}.order-queue-empty .filter-bar{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;margin:12px 0 24px}.order-queue-empty .filter-bar label{min-width:0}.order-queue-empty .filter-bar select{max-width:100%;min-width:0}.order-queue-empty .empty{padding:20px}.order-queue-empty .empty h2{font-size:19px;line-height:25px}.empty-lead{gap:12px}.order-true-empty .empty-state-note{margin:16px 0!important}}
+
 :global(.admin-page:has(.order-operation-focused)),.cancel-focused{max-width:720px!important;padding:24px 64px 80px!important;background:var(--surface)}
 :global(.admin-mode:has(~.admin-page.cancel-focused)),:global(.admin-navigation:has(~.admin-page.cancel-focused)),:global(.admin-mode:has(~.admin-page .order-operation-focused)),:global(.admin-navigation:has(~.admin-page .order-operation-focused)),.cancel-focused>.page-head{display:none!important}
 @media(max-width:600px){:global(.admin-page:has(.order-operation-focused)),.cancel-focused{padding:24px 24px 60px!important}}
