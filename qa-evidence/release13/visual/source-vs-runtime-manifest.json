@@ -1,0 +1,140 @@
+{
+  "candidate": "62817142841b09a52be9623484fde964145579b5",
+  "browser": "158.0.8127.0",
+  "source": {
+    "node_id": "1031:445",
+    "file": "original/1031-445__Checkout_Coupon_Applied_Desktop.png",
+    "width": 1440,
+    "height": 1080,
+    "sha256": "5b813d3b28af3e05ade1118e95c2bd56eb159638d50443efc4366c1c5b29a676",
+    "bytes": 105738
+  },
+  "actual": {
+    "file": "actual/coupon-applied-1440.png",
+    "width": 1440,
+    "height": 1080,
+    "sha256": "f4a55f7d6873e68443ca97abe89f2984ab707d3cd31eadb2a886bacc27652117",
+    "bytes": 111268
+  },
+  "comparison_status": "PARTIAL_STATE_MATCH_EXACT_VISUAL_BLOCKED",
+  "matched": "Actual supported cart stage, two lines qty1+2, one applied 5% GRIP10 coupon, no shipping selection, 1440×1080 native viewport.",
+  "not_matched": "Canonical original POÄNG/LÖVBACKEN product names/prices/icons differ from runtime seeded Mộc/Noma. Pixel score not calculated; exact parity not accepted.",
+  "actual_fixture": {
+    "subtotal": 8150000,
+    "discount": 407500,
+    "total": 7742500,
+    "coupon": "GRIP10",
+    "qty": [
+      1,
+      2
+    ]
+  },
+  "reference_fixture": {
+    "subtotal": 6410000,
+    "discount": 320500,
+    "total": 6089500,
+    "coupon": "GRIP10",
+    "qty": [
+      1,
+      2
+    ]
+  },
+  "actual_geometry": {
+    "width": 1440,
+    "height": 1080,
+    "scrollWidth": 1440,
+    "scrollHeight": 1080,
+    "title": "Giỏ hàng của bạn · GRIP",
+    "headings": [
+      {
+        "text": "Giỏ hàng của bạn",
+        "rect": [
+          64,
+          161,
+          820.03125,
+          38
+        ]
+      },
+      {
+        "text": "Tóm tắt đơn hàng",
+        "rect": [
+          996.96875,
+          190,
+          350.03125,
+          30
+        ]
+      },
+      {
+        "text": "Sản phẩm",
+        "rect": [
+          64,
+          267,
+          820.03125,
+          30
+        ]
+      }
+    ],
+    "coupon": [
+      {
+        "text": "Mã khuyến mãi· GRIP10",
+        "rect": [
+          64,
+          636,
+          820.03125,
+          24
+        ],
+        "role": null
+      },
+      {
+        "text": "Mã khuyến mãi",
+        "rect": [
+          64,
+          672,
+          252,
+          52
+        ],
+        "role": null
+      },
+      {
+        "text": "Áp dụng",
+        "rect": [
+          328,
+          678,
+          87.40625,
+          40
+        ],
+        "role": null
+      },
+      {
+        "text": "Gỡ mã",
+        "rect": [
+          427.40625,
+          689,
+          39,
+          18
+        ],
+        "role": null
+      },
+      {
+        "text": "Đã áp dụng GRIP10.",
+        "rect": [
+          64,
+          724,
+          820.03125,
+          24
+        ],
+        "role": "status"
+      },
+      {
+        "text": "Tiếp tục đặt hàng",
+        "rect": [
+          64,
+          807,
+          158.40625,
+          48
+        ],
+        "role": null
+      }
+    ]
+  }
+}

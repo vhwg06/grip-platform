@@ -1,0 +1,108 @@
+{
+  "candidate": "62817142841b09a52be9623484fde964145579b5",
+  "browser": "158.0.8127.0",
+  "cart": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - navigation \"Điều hướng chính\":\n    - link \"Khám phá\":\n      - /url: \"#/catalog\"\n    - link \"Bộ sưu tập\":\n      - /url: \"#/collections\"\n    - link \"Về GRIP\":\n      - /url: \"#/content\"\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Tài khoản\":\n      - /url: \"#/account\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Giỏ hàng, 3 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"3\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm Ghế băng Mộc× 1\n    - strong: Đang xác nhận…\n    - text: Ghế băng Noma× 2\n    - strong: Đang xác nhận…\n    - term: Tạm tính\n    - definition: Đang xác nhận…\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: Đang xác nhận…\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - strong: 4.960.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng\n  - group: Mã khuyến mãi\n  - button \"Tiếp tục đặt hàng\" [disabled]",
+  "couponOpen": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - navigation \"Điều hướng chính\":\n    - link \"Khám phá\":\n      - /url: \"#/catalog\"\n    - link \"Bộ sưu tập\":\n      - /url: \"#/collections\"\n    - link \"Về GRIP\":\n      - /url: \"#/content\"\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Tài khoản\":\n      - /url: \"#/account\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Giỏ hàng, 3 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"3\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm Ghế băng Mộc× 1\n    - strong: 3.190.000 ₫\n    - text: Ghế băng Noma× 2\n    - strong: 4.960.000 ₫\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - strong: 4.960.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng\n  - group:\n    - text: Mã khuyến mãi Mã khuyến mãi\n    - textbox \"Mã khuyến mãi\":\n      - /placeholder: Nhập mã khuyến mãi\n    - button \"Áp dụng\"\n  - button \"Tiếp tục đặt hàng\"",
+  "promotionList": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Sản phẩm\":\n    - /url: \"#/admin/products\"\n  - heading \"Khuyến mãi\" [level=1]\n  - paragraph: Quản lý mã khuyến mãi và giảm giá tự động.\n  - link \"Tạo khuyến mãi\":\n    - /url: \"#/admin/promotions/new\"\n  - text: Tìm kiếm\n  - searchbox \"Tìm kiếm\"\n  - text: Trạng thái\n  - combobox \"Trạng thái\":\n    - option \"Tất cả trạng thái\" [selected]\n    - option \"Đang áp dụng\"\n    - option \"Sắp tới\"\n    - option \"Đã hết hạn\"\n    - option \"Đã tắt\"\n  - text: Chưa có khuyến mãi phù hợp.\n  - link \"Tạo khuyến mãi\":\n    - /url: \"#/admin/promotions/new\"",
+  "promotionSaved": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Khuyến mãi\":\n    - /url: \"#/admin/promotions\"\n  - heading \"QA Figma coupon pilot\" [level=1]\n  - paragraph: Quản lý mã khuyến mãi và giảm giá tự động.\n  - status: Đã lưu khuyến mãi.\n  - heading \"GRIP10\" [level=2]\n  - text: Đã tắt\n  - term: Giảm\n  - definition: −5%\n  - term: Áp dụng cho\n  - definition: Tất cả sản phẩm\n  - term: Đơn tối thiểu\n  - definition: 0 ₫\n  - term: Thời gian\n  - definition: 07:52:00 28/12/2026 → 08:52:00 29/12/2026\n  - term: Đã sử dụng\n  - definition: 0 / không giới hạn\n  - button \"Chỉnh sửa\"\n  - button \"Kích hoạt\"",
+  "promotionActivated": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Khuyến mãi\":\n    - /url: \"#/admin/promotions\"\n  - heading \"QA Figma coupon pilot\" [level=1]\n  - paragraph: Quản lý mã khuyến mãi và giảm giá tự động.\n  - status: Đã kích hoạt.\n  - heading \"GRIP10\" [level=2]\n  - text: Đang áp dụng\n  - term: Giảm\n  - definition: −5%\n  - term: Áp dụng cho\n  - definition: Tất cả sản phẩm\n  - term: Đơn tối thiểu\n  - definition: 0 ₫\n  - term: Thời gian\n  - definition: 07:52:00 28/12/2026 → 08:52:00 29/12/2026\n  - term: Đã sử dụng\n  - definition: 0 / không giới hạn\n  - button \"Chỉnh sửa\" [disabled]\n  - button \"Tắt khuyến mãi\"",
+  "applied": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - navigation \"Điều hướng chính\":\n    - link \"Khám phá\":\n      - /url: \"#/catalog\"\n    - link \"Bộ sưu tập\":\n      - /url: \"#/collections\"\n    - link \"Về GRIP\":\n      - /url: \"#/content\"\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Tài khoản\":\n      - /url: \"#/account\"\n    - link \"Đã lưu\":\n      - /url: \"#/account/saved\"\n    - link \"Giỏ hàng, 3 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"3\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm Ghế băng Mộc× 1\n    - strong: 3.030.500 ₫\n    - text: Ghế băng Noma× 2\n    - strong: 4.712.000 ₫\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n    - term: Giảm giá\n    - definition: −407.500 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 7.742.500 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - text: 3.190.000 ₫ · Ưu đãi\n      - strong: 3.030.500 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - text: 4.960.000 ₫ · Ưu đãi\n      - strong: 4.712.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng\n  - group:\n    - text: Mã khuyến mãi· GRIP10 Mã khuyến mãi\n    - textbox \"Mã khuyến mãi\":\n      - /placeholder: Nhập mã khuyến mãi\n      - text: GRIP10\n    - button \"Áp dụng\"\n    - button \"Gỡ mã\"\n    - status: Đã áp dụng GRIP10.\n  - button \"Tiếp tục đặt hàng\"",
+  "geometry": {
+    "width": 1440,
+    "height": 1080,
+    "scrollWidth": 1440,
+    "scrollHeight": 1080,
+    "title": "Giỏ hàng của bạn · GRIP",
+    "headings": [
+      {
+        "text": "Giỏ hàng của bạn",
+        "rect": [
+          64,
+          161,
+          820.03125,
+          38
+        ]
+      },
+      {
+        "text": "Tóm tắt đơn hàng",
+        "rect": [
+          996.96875,
+          190,
+          350.03125,
+          30
+        ]
+      },
+      {
+        "text": "Sản phẩm",
+        "rect": [
+          64,
+          267,
+          820.03125,
+          30
+        ]
+      }
+    ],
+    "coupon": [
+      {
+        "text": "Mã khuyến mãi· GRIP10",
+        "rect": [
+          64,
+          636,
+          820.03125,
+          24
+        ],
+        "role": null
+      },
+      {
+        "text": "Mã khuyến mãi",
+        "rect": [
+          64,
+          672,
+          252,
+          52
+        ],
+        "role": null
+      },
+      {
+        "text": "Áp dụng",
+        "rect": [
+          328,
+          678,
+          87.40625,
+          40
+        ],
+        "role": null
+      },
+      {
+        "text": "Gỡ mã",
+        "rect": [
+          427.40625,
+          689,
+          39,
+          18
+        ],
+        "role": null
+      },
+      {
+        "text": "Đã áp dụng GRIP10.",
+        "rect": [
+          64,
+          724,
+          820.03125,
+          24
+        ],
+        "role": "status"
+      },
+      {
+        "text": "Tiếp tục đặt hàng",
+        "rect": [
+          64,
+          807,
+          158.40625,
+          48
+        ],
+        "role": null
+      }
+    ]
+  }
+}

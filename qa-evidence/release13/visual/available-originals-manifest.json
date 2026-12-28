@@ -1,0 +1,75 @@
+{
+  "source_file": "GRIP Website Design",
+  "file_key": "r97OCOJfsB5eZ6ja7M6M2P",
+  "full_screen_ledger_count": 517,
+  "available_full_screen_rasters": 2,
+  "missing_full_screen_originals": 515,
+  "component_rasters_separate": 2,
+  "coverage": "Only available originals, not all frames; old scaled exports remain unchanged. Official next screenshot 1031:571 returned Starter-plan limit; no further calls.",
+  "files": [
+    {
+      "node": "864:4562",
+      "name": "Public catalog / Browse / Loaded / Mobile 390",
+      "kind": "full-screen",
+      "native_frame_dimensions": [
+        390,
+        2220
+      ],
+      "original_export_png_dimensions": [
+        180,
+        1024
+      ],
+      "archive_filename": "864-4562__Public_catalog___Browse___Loaded___Mobile_390.png",
+      "bytes": 127938,
+      "sha256": "e4f906917d4f417f0fa793dc340c39aee27e7897ca2c62d7c2e45b9bd701af35"
+    },
+    {
+      "node": "1031:445",
+      "name": "Checkout / Manage Shopping Bag / Coupon applied / Desktop 1440",
+      "kind": "full-screen",
+      "native_frame_dimensions": [
+        1440,
+        1080
+      ],
+      "original_export_png_dimensions": [
+        1440,
+        1080
+      ],
+      "archive_filename": "1031-445__Checkout___Manage_Shopping_Bag___Coupon_applied___Desktop_1440.png",
+      "bytes": 105738,
+      "sha256": "5b813d3b28af3e05ade1118e95c2bd56eb159638d50443efc4366c1c5b29a676"
+    },
+    {
+      "node": "637:103",
+      "name": "Desktop header component",
+      "kind": "component",
+      "native_frame_dimensions": [
+        1408,
+        72
+      ],
+      "original_export_png_dimensions": [
+        1024,
+        53
+      ],
+      "archive_filename": "637-103__Desktop_header_component.png",
+      "bytes": 3961,
+      "sha256": "0109ed861c3bfb93e2ab32efd5f5841029bcf7281650facf7d9c1c1aee901d56"
+    },
+    {
+      "node": "637:104",
+      "name": "Mobile header component",
+      "kind": "component",
+      "native_frame_dimensions": [
+        390,
+        64
+      ],
+      "original_export_png_dimensions": [
+        390,
+        64
+      ],
+      "archive_filename": "637-104__Mobile_header_component.png",
+      "bytes": 2046,
+      "sha256": "49660aa3479d1ef2be12332cc78367e4bb0217887d98eae2ef9751658fc97d5a"
+    }
+  ]
+}
