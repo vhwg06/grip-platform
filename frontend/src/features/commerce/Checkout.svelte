@@ -248,11 +248,14 @@
       {/if}
       <div id="checkout-summary-details" hidden={compactSummary&&!summaryOpen}>
       <div class={['summary-items',step!==0&&$cartLines.some(l=>packName(displayPack(l)))?'pack-lines':'']}>{#each $cartLines as l (l.key)}<div><span>{l.name}{#if packName(displayPack(l))}{#if displayConfiguration(l)}<small>{displayConfiguration(l)}</small>{/if}<small>{packQuantityLabel(l.quantity,displayPack(l),displayPackDetails(l))}</small>{#if packCompositionLabel(displayPack(l),displayPackDetails(l))}<small>{packCompositionLabel(displayPack(l),displayPackDetails(l))}</small>{/if}{:else} × {l.quantity}{/if}</span><strong>{shownPricing||!api?money(lineTotal(l)):'Đang xác nhận…'}</strong></div>{/each}</div>
-      <dl class="rows"><div><dt>Tạm tính</dt><dd>{api&&!shownPricing?'Đang xác nhận…':money(shownPricing?.regular_merchandise_vnd??$cartSubtotal)}</dd></div>{#if shownPricing && (shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)>0}<div><dt>Giảm giá{#if appliedCoupon}<small class="coupon-summary-code">Mã khuyến mãi · {appliedCoupon.code}{#if shownPricing.automatic_discount_vnd} · và ưu đãi tự động{/if}</small>{/if}</dt><dd>−{money(shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)}</dd></div>{/if}<div><dt>Giao/nhận hàng</dt><dd>{displayedShipping}</dd></div>{#if displayedAssembly}<div><dt>Lắp đặt</dt><dd>{money(displayedAssembly)}{#if !$acceptedQuote} · dự kiến{/if}</dd></div>{/if}<div class="total"><dt>{step===0?'Tổng tạm tính':step===3&&$acceptedQuote?'Tổng thanh toán':!$acceptedQuote&&previewOption?'Tổng dự kiến':'Tổng hiện tại'}</dt><dd>{api&&!shownPricing?'Đang xác nhận…':money(displayedTotal)}</dd></div></dl>
+      <dl class="rows"><div><dt>Tạm tính</dt><dd>{api&&!shownPricing?'Đang xác nhận…':money(shownPricing?.regular_merchandise_vnd??$cartSubtotal)}</dd></div>{#if step===0&&shownPricing}
+        {#if shownPricing.automatic_discount_vnd>0}<div class="cart-promo-breakdown automatic-breakdown"><dt>Ưu đãi sản phẩm</dt><dd>Tự động · Giảm {money(shownPricing.automatic_discount_vnd)}</dd></div>{/if}
+        {#if appliedCoupon||shownPricing.coupon_discount_vnd>0}<div class="cart-promo-breakdown coupon-breakdown"><dt>Mã khuyến mãi</dt><dd>{appliedCoupon?.code?appliedCoupon.code+' · ':''}{shownPricing.coupon_discount_vnd>0?'Giảm '+money(shownPricing.coupon_discount_vnd):'Kiểm tra hiệu lực khi chọn dịch vụ'}</dd></div>{/if}
+      {:else if shownPricing&&(shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)>0}<div><dt>Giảm giá</dt><dd>−{money(shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)}</dd></div>{/if}<div><dt>Giao/nhận hàng</dt><dd>{displayedShipping}</dd></div>{#if displayedAssembly}<div><dt>Lắp đặt</dt><dd>{money(displayedAssembly)}{#if !$acceptedQuote} · dự kiến{/if}</dd></div>{/if}<div class="total"><dt>{step===0?'Tổng tạm tính':step===3&&$acceptedQuote?'Tổng thanh toán':!$acceptedQuote&&previewOption?'Tổng dự kiến':'Tổng hiện tại'}</dt><dd>{api&&!shownPricing?'Đang xác nhận…':money(displayedTotal)}</dd></div></dl>
       {#if previewOption&&!$acceptedQuote}<p class="coupon-recheck">Phí theo dịch vụ đã chọn;{#if $couponCode} ưu đãi vận chuyển (nếu có) và{/if} tổng tiền sẽ được xác nhận trước khi thanh toán.</p>{/if}
       {#if $acceptedQuote&&step!==0}<p class="checkout-schedule">Lịch đã chọn: {$acceptedQuote.snapshot.fulfillment.slot}</p>{/if}
       {#if step===3&&validBuyer&&!unresolvedAdds}<div class="review-placement"><Button class="checkout-cta" disabled={busy||!$draft.accepted||(Boolean(api)&&!$acceptedQuote)||($acceptedQuote?.snapshot.handoff?.revalidation_required&&!handoffAccepted)} onclick={submit}>{busy?'Đang đặt hàng…':'Đặt hàng'}</Button><p>Sau khi đặt, đơn hàng được tạo và Checkout kết thúc.</p></div>{/if}
-      {#if step===0}<p class="coupon-recheck">{appliedCoupon?'Mã được kiểm tra lại khi giỏ hàng đổi.':'Giá và khả năng giao sẽ được kiểm tra lại trước khi đặt.'}</p>{/if}
+      {#if step===0}<p class="coupon-recheck">{$couponCode?'Mã được kiểm tra lại khi giỏ hàng đổi.':'Giá và khả năng giao sẽ được kiểm tra lại trước khi đặt.'}</p>{/if}
       </div>
     </aside>
     {/if}
@@ -294,7 +297,7 @@
       <div bind:this={couponArea} class="coupon-area">
         {#if appliedCoupon}
           <div class="coupon-resolved">
-            <div><span>Mã khuyến mãi</span><p role="status">Đã áp dụng {appliedCoupon.code}{#if appliedAmount>0} · Giảm {money(appliedAmount)}{:else} · Kiểm tra hiệu lực khi chọn dịch vụ{/if}</p></div>
+            <div><span>Mã khuyến mãi</span><p role="status">{#if mobileCheckout.current}<span class="grip-sr">Mã đã áp dụng: </span>{appliedCoupon.code}{:else}{appliedCoupon.code+' đã áp dụng'}{/if}{appliedAmount>0?' · Giảm '+money(appliedAmount):' · Kiểm tra hiệu lực khi chọn dịch vụ'}</p></div>
             <button type="button" class="link" onclick={removeCoupon}>Xóa mã</button>
           </div>
         {:else}
@@ -302,7 +305,7 @@
         {/if}
       </div>
       <Button class="cart-continue" disabled={promoBusy||blockCart||!!checkingLine||Boolean($promoSnapshot?.coupon_error)} onclick={()=>go(1)}>Tiếp tục</Button>
-      <p class="muted coupon-next">{mobileCheckout.current?'Giá sẽ được kiểm tra lại trước khi đặt.':'Bạn vẫn có thể kiểm tra lại trước khi đặt hàng.'}</p>
+      <p class="muted coupon-next">{mobileCheckout.current?($couponCode?'Mã được kiểm tra lại khi giỏ hàng đổi.':'Giá sẽ được kiểm tra lại trước khi đặt.'):'Bạn vẫn có thể kiểm tra lại trước khi đặt hàng.'}</p>
     {:else if unresolvedAdds}
       <div class="panel stack"><h2>Giỏ hàng chưa được xác nhận đầy đủ</h2><p>Hoàn tất hoặc bỏ yêu cầu thêm sản phẩm trước khi tiếp tục.</p><a href="#/cart">Về giỏ hàng</a></div>
     {:else if step===1}
