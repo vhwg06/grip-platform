@@ -1,0 +1,89 @@
+{
+  "candidate": "ded992fde9768f2d2f95fbea86906d7ed577a2f4",
+  "tree": "fc6ae7299c379927413aad6090df32ab73ad9677",
+  "frame": "1031:445",
+  "comparison": "partial; actual fixture Mộc/Noma not source POÄNG/LÖVBACKEN; no pixel parity claim",
+  "files": [
+    {
+      "path": "source/1031-445.png",
+      "sha256": "5b813d3b28af3e05ade1118e95c2bd56eb159638d50443efc4366c1c5b29a676",
+      "bytes": 105738,
+      "size": [
+        1440,
+        1080
+      ]
+    },
+    {
+      "path": "actual/applied-1440.png",
+      "sha256": "e02f6e2e89e335f0cc19e78754f98988113f141f21ab7e72221a12645b256765",
+      "bytes": 111692,
+      "size": [
+        1440,
+        1080
+      ]
+    },
+    {
+      "path": "actual/applied-390.png",
+      "sha256": "683032243c290c3f5be53ffcad752f203cffe04f58265579d2df2e23ffd4d258",
+      "bytes": 89862,
+      "size": [
+        390,
+        1385
+      ]
+    },
+    {
+      "path": "actual/reprice-plus-390.png",
+      "sha256": "ac50d3313b1d6cb7bbc8ccee19f49c4575defa8de5bfe0002bf81228e9a3c4f7",
+      "bytes": 88541,
+      "size": [
+        390,
+        1385
+      ]
+    },
+    {
+      "path": "actual/reprice-back-1440.png",
+      "sha256": "f4d96a2a0effc128489d9baece1974bee7d5e93af64a517f629e2763c4c626e6",
+      "bytes": 112145,
+      "size": [
+        1440,
+        1080
+      ]
+    },
+    {
+      "path": "actual/removed-1440.png",
+      "sha256": "127fe7da15fa35d7401eb0270c91260f30125127622fbfcc2fb9306c66bd44e2",
+      "bytes": 97083,
+      "size": [
+        1440,
+        1080
+      ]
+    },
+    {
+      "path": "actual/invalid-1440.png",
+      "sha256": "08470babb7babd273efc20619870083507905699e58519f25ca711094ecb7d0d",
+      "bytes": 101967,
+      "size": [
+        1440,
+        1080
+      ]
+    },
+    {
+      "path": "actual/invalid-390.png",
+      "sha256": "78bf7970bb7fe9cadfefb0c095bc4a2a4f32ecf7c13a830898e9dc6b5861b301",
+      "bytes": 72304,
+      "size": [
+        390,
+        1269
+      ]
+    },
+    {
+      "path": "actual/reapplied-390.png",
+      "sha256": "ac890f574aed7ca7e0cc72a9b7d2addb03e6b40974c2428e9f21a5616c75dafb",
+      "bytes": 88829,
+      "size": [
+        390,
+        1385
+      ]
+    }
+  ]
+}
