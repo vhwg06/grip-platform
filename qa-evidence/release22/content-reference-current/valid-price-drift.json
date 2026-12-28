@@ -1,0 +1,219 @@
+{
+  "candidate": "3426ea3a0c592a0b0bce924401239c155f278faa",
+  "cases": [
+    {
+      "id": "catalog-fixture-public",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "title": "QA R22 Reference Product",
+        "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / QA R22 Danh mục / QA R22 Reference Product\nQA R22 Reference Product\n\nSản phẩm tổng hợp dùng kiểm tra tham chiếu\n\n120.000₫\n\nHoàn thiện\nQA Gỗ tối\nLựa chọn hiện tại\nQA Gỗ tối\nMã sản phẩm:\nQA-R22-DARK\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nTạm hết hàng. Kiểm tra lại\n\nHết hàng\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nSản phẩm tổng hợp dùng kiểm tra tham chiếu\n\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá",
+        "note": "Public legacy variant sale-ready projection but actual current stock eligibility OOS; reference-valid, not initially purchasable for saved-specific test."
+      }
+    },
+    {
+      "id": "valid-private-preview",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Quay lại bản nháp\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nQA R22 Reference Product\n\nSản phẩm tổng hợp dùng kiểm tra tham chiếu\n\n120.000₫\nTạm hết hàng.\nLưu sản phẩm\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá QA R22 Danh mục →\nQA heading after Catalog blocks",
+        "links": [
+          [
+            "A",
+            "",
+            "Xem chi tiết",
+            null,
+            "#/products/moc"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "public-baseline-1440",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Actual published story includes current valid product and group, category",
+        "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nQA R22 Reference Product\n\nSản phẩm tổng hợp dùng kiểm tra tham chiếu\n\n120.000₫\nTạm hết hàng.\nLưu sản phẩm\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá QA R22 Danh mục →\nQA heading after Catalog blocks",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/catalog"
+          ],
+          [
+            "Khám phá",
+            "#/catalog"
+          ],
+          [
+            "Bộ sưu tập",
+            "#/collections"
+          ],
+          [
+            "Về GRIP",
+            "#/content"
+          ],
+          [
+            "Tìm kiếm",
+            "#/search"
+          ],
+          [
+            "Ý tưởng",
+            "#/content"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "QA R22 Reference Product",
+            "#/products/qa-r22-ref-product"
+          ],
+          [
+            "Ghế băng Mộc",
+            "#/products/moc"
+          ],
+          [
+            "Xem chi tiết",
+            "#/products/moc"
+          ],
+          [
+            "Khám phá QA R22 Danh mục →",
+            "#/catalog?category=QA%20R22%20Danh%20m%E1%BB%A5c"
+          ]
+        ],
+        "sha256": "6d187c290d612da5412f086237cb107f549dce9d3cae5f54cb8fd4242f3d4ff4",
+        "viewport": [
+          1440,
+          1314
+        ],
+        "scroll_width": 1440
+      }
+    },
+    {
+      "id": "public-baseline-390",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Same actual native mobile",
+        "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nQA R22 Reference Product\n\nSản phẩm tổng hợp dùng kiểm tra tham chiếu\n\n120.000₫\nTạm hết hàng.\nLưu sản phẩm\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá QA R22 Danh mục →\nQA heading after Catalog blocks",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/catalog"
+          ],
+          [
+            "Ý tưởng",
+            "#/content"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "QA R22 Reference Product",
+            "#/products/qa-r22-ref-product"
+          ],
+          [
+            "Ghế băng Mộc",
+            "#/products/moc"
+          ],
+          [
+            "Xem chi tiết",
+            "#/products/moc"
+          ],
+          [
+            "Khám phá QA R22 Danh mục →",
+            "#/catalog?category=QA%20R22%20Danh%20m%E1%BB%A5c"
+          ]
+        ],
+        "sha256": "2ad4197fcdc04820e3a4397ceb70d4a77e4dd544ba59f9b5ea8e586f08a0bcda",
+        "viewport": [
+          390,
+          1764
+        ],
+        "scroll_width": 390
+      }
+    },
+    {
+      "id": "category-canonical-valid",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "url": "http://127.0.0.1:5311/#/catalog?category=QA%20R22%20Danh%20m%E1%BB%A5c",
+        "body": "Đến nội dung chính\nGRIP\nKhám phá / QA R22 Danh mục\nQA R22 Danh mục\n\nKhám phá QA R22 Danh mục theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nQA R22 Danh mục\nQA R22 Danh mục\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n1 sản phẩm\n\nQA R22 Reference Product\n\nSản phẩm tổng hợp dùng kiểm tra tham chiếu\n\n120.000₫\nTạm hết hàng.\nLưu sản phẩm\nHiển thị 1 / 1"
+      }
+    },
+    {
+      "id": "current-price-no-editorial-republish",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "api_price": 149000,
+        "article": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nQA R22 Reference Product\n\nSản phẩm tổng hợp dùng kiểm tra tham chiếu\n\n149.000₫\nTạm hết hàng.\nLưu sản phẩm\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá QA R22 Danh mục →\nQA heading after Catalog blocks",
+        "old_price_visible": false
+      }
+    },
+    {
+      "id": "public-price-drift-390",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Price drift 120k→149k reflected without CMS publish",
+        "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nQA R22 Reference Product\n\nSản phẩm tổng hợp dùng kiểm tra tham chiếu\n\n149.000₫\nTạm hết hàng.\nLưu sản phẩm\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nTiếp tục chọn sản phẩm\nKhám phá QA R22 Danh mục →\nQA heading after Catalog blocks",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/catalog"
+          ],
+          [
+            "Ý tưởng",
+            "#/content"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "QA R22 Reference Product",
+            "#/products/qa-r22-ref-product"
+          ],
+          [
+            "Ghế băng Mộc",
+            "#/products/moc"
+          ],
+          [
+            "Xem chi tiết",
+            "#/products/moc"
+          ],
+          [
+            "Khám phá QA R22 Danh mục →",
+            "#/catalog?category=QA%20R22%20Danh%20m%E1%BB%A5c"
+          ]
+        ],
+        "sha256": "c4c62f9d3c306516623095428fdafba40a917a70d9a148578dfafcb2677c6188",
+        "viewport": [
+          390,
+          1764
+        ],
+        "scroll_width": 390
+      }
+    }
+  ]
+}
