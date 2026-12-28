@@ -4,9 +4,11 @@
   import {dateText,errText,statusLabel} from './order-view';
   import {refreshOrderDetail} from './order-refresh';
   import {historicalAllocationLabel} from './purchase-labels';
+  import OrderSchedule from "./OrderSchedule.svelte";
   import Button from '../../lib/foundation/Button.svelte';
   let {api,order,orderId,onRefreshStart,onRefreshComplete}:{api:OrderService;order:ApiOrder;orderId:string;onRefreshStart:(id:string)=>void;onRefreshComplete:(order:ApiOrder)=>void}=$props();
   let view=$state<FulfillmentView|null>(null),error=$state(''),notice=$state(''),busy=$state(false),refreshRequired=$state(true),loading=$state(false),groupId=$state(''),slot=$state('');
+  const group=$derived(view?.groups.find(g=>g.id===groupId));
   let epoch=0;
   const names:Record<string,string>={created:'Đã tạo',preparing:'Đang chuẩn bị',in_transit:'Đang vận chuyển',ready:'Sẵn sàng để nhận',completed:'Đã hoàn thành',cancelled:'Đã hủy',split:'Tách nhóm giao nhận',rescheduled:'Đã đổi lịch'};
   async function refreshCombined(id:string,preserveError=false){
@@ -45,7 +47,10 @@
     const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='xac-nhan-'+r.reference+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }catch(e){error=errText(e)}finally{busy=false}}
 </script>
-<section class="panel stack"><h2>Nhóm giao nhận</h2>
+<section class={["panel stack",{editing:!!groupId}]}>
+{#if group}
+  <OrderSchedule label={group.label} status={names[group.status]||group.status} current={group.slot} days={group.reschedule_slots} bind:value={slot} busy={busy||loading||refreshRequired} keep={()=>{groupId='';slot=''}} confirm={()=>group&&reschedule(group)}/>
+{:else}<h2>Nhóm giao nhận</h2>
 {#if view}
   {#if !view.groups.length}<p>Đơn này chưa có thông tin giao nhận.</p>{/if}
   {#each view.groups as g,i(g.id)}
@@ -54,16 +59,21 @@
     <details><summary>Lịch sử nhóm</summary><ol>{#each g.events as ev}<li>{dateText(ev.created_at)} · {names[ev.event]||ev.event}{ev.slot?' · '+ev.slot:''}</li>{/each}</ol></details>
     {#if g.reschedule_blocked_reason==='ASSEMBLY_REPLAN_REQUIRED'}<p class="muted">Nhóm có lịch lắp đặt đã xác nhận. Liên hệ hỗ trợ để lập lại cả hai lịch.</p>{/if}
     {#if g.reschedule_slots.length&&!refreshRequired}
-      {#if groupId===g.id}<form class="stack" onsubmit={(e)=>{e.preventDefault();reschedule(g)}}><label class="field">Lịch mới<select required bind:value={slot}><option value="">Chọn ngày</option>{#each g.reschedule_slots as day}<option value={day}>{day}</option>{/each}</select></label><small>Lịch hiện tại được giữ cho tới khi xác nhận thành công.</small><div class="actions"><Button type="submit" disabled={busy||loading||!slot}>Xác nhận đổi lịch</Button><Button variant="secondary" disabled={busy} onclick={()=>{groupId='';slot=''}}>Giữ lịch cũ</Button></div></form>
-      {:else}<Button variant="secondary" disabled={busy||loading} onclick={()=>{groupId=g.id;slot='';notice=''}}>Đổi lịch giao nhận</Button>{/if}
+      <Button variant="secondary" disabled={busy||loading} onclick={()=>{groupId=g.id;slot='';notice=''}}>Đổi lịch giao nhận</Button>
     {/if}
    </article>
   {/each}
   {#if view.history.length}<details><summary>Lịch sử đơn hàng</summary><ol>{#each view.history as ev}<li>{dateText(ev.created_at)} · {statusLabel[ev.status]||ev.status}</li>{/each}</ol></details>{/if}
 {:else if !error}<p role="status">Đang tải thông tin giao nhận…</p>{/if}
+{/if}
 {#if notice}<p role="status">{notice}</p>{/if}
 {#if error}<p class="error" role="alert">{error}</p>{/if}
 {#if refreshRequired&&!loading}<p role="status">Chưa xác nhận được lịch và trạng thái đơn hàng mới nhất. Hãy tải lại trước khi thực hiện thao tác.</p>{/if}
-<Button variant="secondary" disabled={busy||loading} onclick={()=>refreshCombined(orderId)}>{loading?'Đang tải lại thông tin…':'Tải lại thông tin'}</Button>
-<Button variant="secondary" disabled={busy||loading} onclick={receipt}>Tải xác nhận đơn hàng (.json)</Button><small>Không phải hóa đơn thuế hoặc chứng từ thanh toán.</small>
+{#if !groupId}<Button variant="secondary" disabled={busy||loading} onclick={()=>refreshCombined(orderId)}>{loading?'Đang tải lại thông tin…':'Tải lại thông tin'}</Button>
+<Button variant="secondary" disabled={busy||loading} onclick={receipt}>Tải xác nhận đơn hàng (.json)</Button><small>Không phải hóa đơn thuế hoặc chứng từ thanh toán.</small>{/if}
 </section>
+
+<style>
+:global(.gr-commerce:has(.editing)>.page-title),:global(.gr-commerce:has(.editing)>.back),:global(.detail-grid:has(.editing)>aside),:global(.detail-grid:has(.editing)>section>.panel:not(.editing)){display:none}
+:global(.detail-grid:has(.editing)){display:block}.editing{border:0;background:none;padding:0;max-width:720px;margin:auto}
+</style>

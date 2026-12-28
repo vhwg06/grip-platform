@@ -6,6 +6,7 @@
   import {dateText,errText,navigate,statusLabel,toView} from './order-view';
   import Button from '../../lib/foundation/Button.svelte';
   import StatusBadge from '../../lib/foundation/StatusBadge.svelte';
+  import OrderCancellation from './OrderCancellation.svelte';
   import Fulfillment from './Fulfillment.svelte';
   import {packName,packQuantityLabel,configurationWithoutPack,packUnit,packCompositionLabel} from './purchase-labels';
   import Input from '../../lib/foundation/Input.svelte';
@@ -37,7 +38,7 @@
 
 </script>
 <div class={['gr-commerce',(tracking||cancel||(!id&&!pending&&!rows.length)) && 'narrow']}>
-  {#if id||tracking}<a class="back" href="#/orders">← Đơn hàng của tôi</a>{/if}
+  {#if cancel&&selected}<a class="back" href={orderLink(selected)}>Quay lại đơn hàng</a>{:else if id||tracking}<a class="back" href="#/orders">← Đơn hàng của tôi</a>{/if}
   {#if pending}<section class="empty" role="status"><h1>Đang tải đơn hàng…</h1></section>
   {:else if loadError}<section class="empty">{#if id&&cancelledRef===id}<h1>Yêu cầu hủy đã thành công</h1><p>Đơn đã được xác nhận hủy, nhưng chưa tải lại được chi tiết mới nhất.</p>{:else}<h1>Chưa tải được đơn hàng</h1>{/if}<p class="error" role="alert">{loadError}</p><Button onclick={()=>nonce++}>Thử lại</Button></section>
   {:else if tracking}
@@ -46,10 +47,7 @@
     {#if found}<div class="panel"><h2>{found.code}</h2><p>{dateText(found.created_at)} · {statusLabel[found.status]||found.status}</p><ul>{#each found.items as it}<li>{it.name} · {it.variant_label||''} × {it.quantity}</li>{/each}</ul><strong>{money(found.total_vnd)}</strong>{#if found.fulfillment_groups?.length}<h3>Nhóm giao nhận</h3><ul>{#each found.fulfillment_groups as g}<li>{g.label} · {g.slot} · {({preparing:"Đang chuẩn bị",ready:"Sẵn sàng để nhận",in_transit:"Đang vận chuyển",completed:"Hoàn thành",cancelled:"Đã hủy"} as Record<string,string>)[g.status]||g.status}</li>{/each}</ul>{/if}</div>{/if}
   {:else if id&&!selected}<div class="empty"><h1>Đơn hàng không khả dụng</h1><p class="muted">Không tìm thấy đơn trong phiên này.</p><a href="#/orders">Về danh sách đơn hàng</a></div>
   {:else if selected && cancel}
-    <h1>Hủy đơn hàng?</h1><p class="muted">{selected.code||selected.id}</p>
-    <div class="panel"><h2>Điều gì sẽ xảy ra?</h2><p>Đơn sẽ được đánh dấu đã hủy. Thao tác này không thể hoàn tác.</p></div>
-    {#if canCancel(selected)}<div class="actions"><Button disabled={busy} onclick={confirmCancel}>{busy?'Đang hủy…':'Xác nhận hủy đơn'}</Button><a href={orderLink(selected)}>Giữ đơn hàng</a></div>
-    {:else}<p>Đơn không còn đủ điều kiện hủy.</p><a href={orderLink(selected)}>Về đơn hàng</a>{/if}
+    <OrderCancellation reference={selected.code||selected.id} status={statusLabel[selected.status]||selected.status} eligible={canCancel(selected)} {busy} keep={()=>navigate('/orders/'+encodeURIComponent(selected.id))} confirm={confirmCancel}/>
     {#if actionError}<p class="error" role="alert">{actionError}</p>{#if refreshRequired}<p>Chưa xác nhận được trạng thái mới nhất.</p><Button variant="secondary" onclick={()=>nonce++}>Tải lại đơn hàng</Button>{/if}{/if}
   {:else if selected}
     <div class="page-title"><div class="eyebrow">CHI TIẾT ĐƠN HÀNG</div><h1>{selected.code||selected.id}</h1><p class="muted">Ngày đặt: {dateText(selected.created_at)}</p></div>
