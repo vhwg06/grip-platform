@@ -4,9 +4,9 @@ Only the transport delay/failure is controlled; successful requests reach the ac
 import asyncio, os
 from pathlib import Path
 from playwright.async_api import async_playwright,expect
-url=os.environ["GRIP_URL"].rstrip("/")
+url=(os.environ.get("GRIP_URL") or os.environ["QA_WEB_URL"]).rstrip("/")
 assert url.startswith(("http://127.0.0.1:","http://localhost:"))
-screens=Path(os.environ.get("GRIP_SCREENSHOTS","/tmp/grip-commerce-qa2"));screens.mkdir(parents=True,exist_ok=True)
+screens=Path(os.environ.get("GRIP_SCREENSHOTS",os.getcwd()));screens.mkdir(parents=True,exist_ok=True)
 key="grip.commerce.v1"
 async def cart(page):
     return await page.evaluate("(key)=>JSON.parse(localStorage.getItem(key)||'{\"cart\":[]}').cart",key)
@@ -46,7 +46,7 @@ async def main():
                     panel=page.get_by_role("region",name="Yêu cầu thêm vào giỏ")
                     await expect(panel.get_by_role("status").filter(has_text="Đang thêm vào giỏ")).to_be_visible()
                     await expect(panel.get_by_text("Gỗ tối · Số lượng: 2",exact=False)).to_be_visible()
-                    await expect(page.get_by_role("button",name="Tiếp tục đặt hàng")).to_be_disabled()
+                    await expect(page.get_by_role("button",name="Tiếp tục")).to_be_disabled()
                     await wait_cart(page,[("natural",1)])
                     await page.screenshot(path=screens/f"pending-{width}-{mode}.png",full_page=True)
                     # A direct route must not bypass the unresolved cart operation.
@@ -67,9 +67,10 @@ async def main():
                     await expect(panel).to_have_count(0)
                     await expect(page.get_by_role("button",name="Tiếp tục thanh toán")).to_be_visible()
                     await page.evaluate("location.hash='/cart'")
-                    await expect(page.get_by_role("button",name="Tiếp tục đặt hàng")).to_be_enabled()
+                    await expect(page.get_by_role("button",name="Tiếp tục")).to_be_enabled()
                     await wait_cart(page,expected)
-                    await expect(page.locator("header a.cart")).to_have_attribute("aria-label",f"Giỏ hàng, {sum(x[1] for x in expected)} sản phẩm")
+                    await expect(page.get_by_role("link",name="Thoát",exact=True)).to_be_visible()
+                    await expect(page.locator("header a.cart")).to_have_count(0)
                     assert 200 in responses and not errors,errors
                     assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                     await page.screenshot(path=screens/f"resolved-{width}-{mode}.png",full_page=True)
