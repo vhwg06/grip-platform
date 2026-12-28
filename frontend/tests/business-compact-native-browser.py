@@ -55,6 +55,37 @@ def measure(p,node,width,height,selectors):
     if node=='1105-625':
         card=result['card'][0];near(card['x'],24);near(card['y'],170);near(card['w'],342);near(card['h'],480)
         near(result['cta'][0]['x'],48);near(result['cta'][0]['w'],294);near(result['cta'][0]['h'],44)
+    if node=='1106-712':
+        c=result['context'][0];near(c['x'],64);near(c['y'],220);near(c['w'],1312);near(c['h'],96)
+        for i,panel in enumerate(result['panels']):
+            near(panel['x'],64 if i==0 else 664);near(panel['y'],352);near(panel['w'],560 if i==0 else 712);near(panel['h'],690)
+        near(result['search'][0]['h'],48);near(result['search'][0]['y'],456)
+        near(result['options'][0]['h'],308)
+        assert result['footer_cta'][0]['y']+result['footer_cta'][0]['h']<=height
+    if node=='1106-720':
+        # Legitimate UUID/request expansion, explicit variant/quantity/add,
+        # summary and notes differ from static source; no forced clipping.
+        assert result['context'][0]['h']<=130
+        assert result['panels'][0]['y']<=390
+        assert result['panels'][1]['y']>=result['panels'][0]['y']+result['panels'][0]['h']
+        for panel in result['panels']:near(panel['x'],24);near(panel['w'],342)
+        near(result['search'][0]['h'],44);near(result['options'][0]['h'],270)
+        assert result['footer_cta'][0]['y']+result['footer_cta'][0]['h']<=height
+        assert result['scroll'][1]<=1800 # baseline 2307 with real controls retained
+    if node in ('1106-795','1106-815'):
+        panel=result['panels'][0];near(panel['x'],64 if width==1440 else 24);near(panel['y'],236)
+        near(panel['w'],832 if width==1440 else 342);near(panel['h'],430 if width==1440 else 500)
+        c1,c2=result['ctas'];assert c1['y']+c1['h']<c2['y']
+        near(c1['w'],190 if width==1440 else 294);near(c2['w'],200 if width==1440 else 294);near(c1['h'],44);near(c2['h'],44)
+        assert c2['y']+c2['h']<=panel['y']+panel['h']
+    if node=='1166-881':
+        left,right=result['panels'];near(left['x'],64);near(right['x'],928);near(left['w'],832);near(right['w'],448)
+        for panel in (left,right):near(panel['y'],236);near(panel['h'],430)
+        cta=result['ctas'][0];near(cta['x'],88);near(cta['y'],542);near(cta['w'],200);near(cta['h'],44)
+    if node=='1167-1248':
+        left,right=result['panels'];near(left['x'],24);near(right['x'],24);near(left['w'],342);near(right['w'],342)
+        near(left['y'],236);near(left['h'],500);near(right['y'],772);near(right['h'],430)
+        cta=result['ctas'][0];near(cta['x'],48);near(cta['y'],562);near(cta['w'],294);near(cta['h'],44)
     if evidence:p.screenshot(path=str(Path(evidence)/(node+'.png')),full_page=True)
     print('MEASURE',node,json.dumps(result,ensure_ascii=False),flush=True)
 with sync_playwright() as pw:
@@ -99,6 +130,15 @@ with sync_playwright() as pw:
     staff=browser.new_page(viewport={'width':1440,'height':1320});staff.set_default_timeout(15000);watch(staff)
     go(staff,'/admin/business/'+rid);btn(staff,'Dùng mã thiết lập quản trị').click();staff.get_by_label('Mã truy cập quản trị').fill(os.environ['ADMIN_TOKEN']);btn(staff,'Đăng nhập').click()
     expect(h(staff,'Phương án v1: Bản nháp')).to_be_visible()
+    details=staff.locator('.request-context-details')
+    expect(details).not_to_have_attribute('open','')
+    details.locator('summary').click()
+    expect(details).to_contain_text('Có thể bổ sung sau khi GRIP liên hệ.')
+    expect(details).to_contain_text('Trao đổi trong ứng dụng')
+    expect(details).to_contain_text('Chưa cung cấp')
+    details.locator('summary').click()
+    expect(details).not_to_have_attribute('open','')
+
     staff.get_by_label('Tóm tắt đề xuất').fill('Phương án văn phòng')
     staff.get_by_label('Ghi chú phương án').fill('Ưu tiên giao theo cùng một đợt.')
     select=staff.get_by_label('Phiên bản đang bán');select.select_option('moc/natural')

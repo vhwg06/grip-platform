@@ -66,23 +66,23 @@
   <a class="biz-back" href="#/admin/business">Quay lại yêu cầu doanh nghiệp</a>
   {#if loading}<h1>Yêu cầu doanh nghiệp</h1><p role="status">Đang tải…</p>{:else if row}
    <header class="biz-heading detail-title"><h1>{stageTitle}</h1><p>{reqName(row)}{row.summary?' · '+row.summary:''}</p><small>Mã yêu cầu: {row.id}</small></header>
-   {#if error}<p class="error" role="alert">{error}</p>{/if}{#if notice}<p class="notice" role="status">{notice}</p>{/if}
+   {#if error}<p class="error" role="alert">{error}</p>{/if}{#if notice&&stage!=='saved'&&stage!=='issued'}<p class="notice" role="status">{notice}</p>{/if}
    {#if stage==='builder'}
-    <section class="context warm"><p class="eyebrow">Yêu cầu khách hàng</p><h2>{reqName(row)}</h2><p>{statusName(row.status)}</p>{#if row.requirements||row.brief}<p>{row.requirements||row.brief}</p>{/if}{#if row.acting_display_name||row.contact_name}<small>{row.acting_display_name||row.contact_name}{row.preferred_contact||row.email?' · '+(row.preferred_contact||row.email):''}</small>{/if}{#if row.budget_note}<p>{row.budget_note}</p>{/if}</section>
+    <section class="context warm compact-context"><div class="context-main"><p class="eyebrow">Yêu cầu khách hàng</p><h2>{reqName(row)}</h2><p class="ownership-note">Business Solutions giữ phương án; Account giữ ngữ cảnh doanh nghiệp.</p></div><details class="request-context-details"><summary>Xem nội dung yêu cầu · {statusName(row.status)}</summary><div class="context-facts">{#if row.requirements||row.brief}<p>{row.requirements||row.brief}</p>{/if}{#if row.acting_display_name||row.contact_name}<small>{row.acting_display_name||row.contact_name}{row.preferred_contact||row.email?' · '+(row.preferred_contact||row.email):''}</small>{/if}{#if row.budget_note}<p>{row.budget_note}</p>{/if}</div></details></section>
     <div class="biz-panels builder">
      <section class="work-panel catalog-picker"><h2>Thêm sản phẩm từ Catalog</h2><p class="muted">Tìm theo tên sản phẩm hoặc SKU.</p><Input hideLabel label="Tìm sản phẩm hoặc SKU" type="search" placeholder="Tìm sản phẩm hoặc SKU" bind:value={catalogQuery}/>
       <div class="catalog-options" aria-label="Sản phẩm trong Catalog">{#each filteredOptions as o (o.id)}<button class="catalog-choice" aria-pressed={selection===o.id} onclick={()=>selection=o.id}><span><strong>{o.name}</strong><small>{[o.label,o.pack,o.sku?'SKU '+o.sku:''].filter(Boolean).join(' · ')}</small></span><span class="choice-price">{money(o.price)}</span></button>{:else}<p class="muted">Không tìm thấy phiên bản phù hợp.</p>{/each}</div>
       <div class="picker-fields"><label>Phiên bản đang bán<select bind:value={selection}>{#each opts as o}<option value={o.id}>{businessSelectionLabel(o.name,o.label,o.pack)} · {money(o.price)} {businessUnitLabel(o.pack,o.pack_details)}</option>{/each}</select></label><label>Số lượng<input type="number" min="1" max="99" bind:value={qty}/></label></div>
       <Button disabled={!opts.length||busy} onclick={add}>Thêm vào đề xuất</Button>
      </section>
-     <section class="work-panel proposal-panel"><h2>Đề xuất sản phẩm</h2><p class="section-subtitle">Sản phẩm trong phương án</p><Input label="Tóm tắt đề xuất" bind:value={summary}/>
-      <div class="proposal-lines">{#each draftLines as l,i}<article class="proposal-line"><div><strong>{businessSelectionLabel(l.option.name,l.option.label,l.option.pack)}</strong><p>{businessLineLabel({name:l.option.name,label:l.option.label,pack:l.option.pack,pack_details:l.option.pack_details,quantity:l.qty})} · {money(l.qty*l.option.price)}</p></div><button class="quiet" onclick={()=>draftLines=draftLines.filter((_,j)=>i!==j)}>Bỏ</button></article>{:else}<p class="muted">Chưa có sản phẩm trong phương án.</p>{/each}</div>
+     <section class="work-panel proposal-panel"><h2>{isLive?'Sản phẩm trong phương án':'Đề xuất sản phẩm'}</h2>{#if !isLive}<p class="section-subtitle">Sản phẩm trong phương án</p>{/if}<Input label="Tóm tắt đề xuất" bind:value={summary}/>
+      <div class="proposal-lines">{#each draftLines as l,i}<article class="proposal-line"><div><strong>{businessSelectionLabel(l.option.name,l.option.label,l.option.pack)}</strong><p>{l.option.pack?businessLineLabel({name:'',label:'',pack:l.option.pack,pack_details:l.option.pack_details,quantity:l.qty}).replace(/^ · /,''):'Số lượng: '+l.qty} · {money(l.qty*l.option.price)}{#if l.option.sku} · SKU {l.option.sku}{/if}</p></div><button class="quiet" onclick={()=>draftLines=draftLines.filter((_,j)=>i!==j)}>Bỏ</button></article>{:else}<p class="muted">Chưa có sản phẩm trong phương án.</p>{/each}</div>
       {#if isLive}<label>Ghi chú phương án<textarea rows="3" maxlength="3000" bind:value={proposalNotes}></textarea></label>{/if}
       <div class="proposal-footer"><p><strong>Tổng dự kiến: {money(total)}</strong></p><Button disabled={busy||!draftLines.length} onclick={()=>action('proposal')}>{isLive?'Lưu đề xuất nháp':'Gửi báo giá demo'}</Button>{#if currentDraft}<Button variant="secondary" onclick={()=>editingDraft=false}>Quay lại bản đã lưu</Button>{/if}</div>
      </section>
     </div>
    {:else if stage==='saved'&&currentDraft}
-    <section class="work-panel confirmation-panel"><h2 class="success-title">Đã lưu bản nháp</h2><span class="status-label">Nháp riêng tư</span><h3>{currentDraft.summary}</h3>{#each currentDraft.lines??[] as l}<p>{businessLineLabel(l)}</p>{/each}{#if currentDraft.notes}<p class="muted">{currentDraft.notes}</p>{/if}<p class="muted">Catalog giữ sản phẩm và khả năng bán; Business Solutions giữ phương án.</p>
+    <section class="work-panel confirmation-panel proposal-saved-panel"><h2 class="success-title">Đã lưu bản nháp</h2>{#if notice}<p class="notice stage-notice" role="status">{notice}</p>{/if}<span class="status-label">Nháp riêng tư</span><h3>{currentDraft.summary}</h3>{#each currentDraft.lines??[] as l}<p>{businessLineLabel(l)}</p>{/each}{#if currentDraft.notes}<p class="muted">{currentDraft.notes}</p>{/if}<p class="muted">Catalog giữ sản phẩm và khả năng bán; Business Solutions giữ phương án.</p>
      <div class="stage-actions"><Button variant="secondary" disabled={busy} onclick={()=>openDraft(currentDraft!)}>Sửa bản nháp</Button><Button disabled={busy} onclick={()=>publication={kind:'proposal',id:currentDraft!.id}}>Chia sẻ đề xuất</Button></div>
     </section>
    {:else if stage==='quote-builder'}
@@ -90,7 +90,7 @@
    {:else if stage==='quote-saved'&&draftQuote}
     <div class="biz-panels quote-grid"><section class="work-panel confirmation-panel"><h2>Đã lưu báo giá nháp</h2><p>Báo giá nháp{draftQuote.total_vnd!=null?' · '+money(draftQuote.total_vnd):''}</p>{#each draftQuote.lines??[] as l}<p>{businessLineLabel(l)} · {money(l.quantity*l.quoted_unit_price_vnd)}</p>{/each}<p class="muted">Chưa gửi khách hàng.</p><div class="stage-actions"><Button variant="secondary" disabled={busy} onclick={()=>editQuote(draftQuote!)}>Sửa báo giá nháp</Button><Button disabled={busy} onclick={()=>publication={kind:'quotation',id:draftQuote!.id}}>Phát hành báo giá</Button></div></section><section class="work-panel warm"><h2>Báo giá nháp</h2><p class="muted">Hiệu lực đến: {date(draftQuote.valid_until)}</p>{#if draftQuote.total_vnd!=null}<p><strong>Tổng: {money(draftQuote.total_vnd)}</strong></p>{/if}</section></div>
    {:else if stage==='issued'&&latestQuote}
-    <div class="biz-panels quote-grid"><section class="work-panel confirmation-panel"><h2 class={{'success-title':latestQuote.status==='issued'}}>{latestQuote.status==='issued'?'Đã phát hành báo giá':displayStatus(latestQuote.status)}</h2>{#each latestQuote.lines??[] as l}<p>{businessLineLabel(l)} · {money(l.quantity*l.quoted_unit_price_vnd)}</p>{/each}<p class="muted">Catalog giữ sản phẩm và khả năng bán; Business Solutions giữ phương án.</p><div class="stage-actions"><Button onclick={()=>showHistory=true}>Theo dõi phản hồi khách</Button></div></section><section class="work-panel warm"><h2>Báo giá</h2><p>{displayStatus(latestQuote.status)}</p><p class="reference">Mã báo giá: {latestQuote.id}</p><p class="muted">Hiệu lực đến: {date(latestQuote.valid_until)}</p>{#if latestQuote.total_vnd!=null}<p><strong>Tổng: {money(latestQuote.total_vnd)}</strong></p>{/if}<p>{statusName(row.status)}</p><Button variant="secondary" onclick={()=>showHistory=true}>Xem lịch sử yêu cầu</Button></section></div>
+    <div class="biz-panels quote-grid issued-grid"><section class="work-panel confirmation-panel"><h2 class={{'success-title':latestQuote.status==='issued'}}>{latestQuote.status==='issued'?'Đã phát hành báo giá':displayStatus(latestQuote.status)}</h2>{#if notice}<p class="notice stage-notice" role="status">{notice}</p>{/if}{#each latestQuote.lines??[] as l}<p>{businessLineLabel(l)} · {money(l.quantity*l.quoted_unit_price_vnd)}</p>{/each}<p class="muted">Catalog giữ sản phẩm và khả năng bán; Business Solutions giữ phương án.</p><div class="stage-actions"><Button onclick={()=>showHistory=true}>Theo dõi phản hồi khách</Button></div></section><section class="work-panel warm"><h2>Báo giá</h2><p class={{"issued-status":latestQuote.status==='issued'}}>{displayStatus(latestQuote.status)}</p><p class="reference">Mã báo giá: {latestQuote.id}</p><p class="muted">Hiệu lực đến: {date(latestQuote.valid_until)}</p>{#if latestQuote.total_vnd!=null}<p><strong>Tổng: {money(latestQuote.total_vnd)}</strong></p>{/if}<p class="muted">{latestQuote.status==='issued'?'Khách có thể xem và phản hồi trên trang yêu cầu.':statusName(row.status)}</p><Button variant="secondary" onclick={()=>showHistory=true}>Xem lịch sử yêu cầu</Button></section></div>
    {/if}
    {#if publication}<section class="work-panel publish-confirm" aria-label="Xác nhận phát hành"><h2>{publication.kind==='proposal'?'Chia sẻ đề xuất nháp này với khách hàng?':'Phát hành báo giá nháp này cho khách hàng?'}</h2><p>Khách sẽ thấy phiên bản này; việc phát hành không tự động đặt đơn hàng.</p><div class="stage-actions"><Button disabled={busy} onclick={publish}>Xác nhận</Button><Button variant="secondary" onclick={()=>publication=null}>Hủy</Button></div></section>{/if}
    {#if stage==='history'}<div class="work-panel request-history"><h2>{reqName(row)}</h2><p>{statusName(row.status)}</p><p>{row.requirements||row.brief}</p>{#if row.acting_display_name||row.contact_name}<p>{row.acting_display_name||row.contact_name} · {row.preferred_contact||row.email}</p>{/if}{#if row.budget_note}<p>{row.budget_note}</p>{/if}{#each detail?.revisions||[] as revision}<p>Khách yêu cầu điều chỉnh: {revision.note}</p>{/each}{#if detail?.handoff?.order_id}<a href={'#/admin/orders/'+detail.handoff.order_id}>Xem đơn hàng đã đặt</a>{/if}{#if showHistory}<Button variant="secondary" onclick={()=>showHistory=false}>Quay lại phương án / báo giá</Button>{/if}</div>{/if}
@@ -114,5 +114,104 @@
  .proposal-lines{margin:12px 0 24px}.proposal-line{border-bottom:1px solid var(--line);padding:20px 0;display:flex;justify-content:space-between;gap:16px;align-items:start}.proposal-line .quiet{flex:none;white-space:nowrap}.proposal-line p{color:var(--muted);font-size:14px;margin:6px 0}.proposal-footer{margin-top:auto;padding-top:20px}.proposal-footer :global(button){margin:0 8px 8px 0}
  .confirmation-panel{max-width:832px;min-height:430px;padding:24px}.quote-grid .confirmation-panel{max-width:none}.confirmation-panel h2.success-title{color:#48652c}.confirmation-panel h3{font:600 17px/23px var(--font);margin:20px 0 8px}.status-label{font:var(--label);color:var(--accent)}.stage-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}.stage-actions :global(button){min-width:180px}.publish-confirm{margin-top:16px;max-width:832px}.history-link{display:inline-block;margin:8px 0 20px}.consultation,.request-history,.history{margin-top:24px}.form-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.notice,.error{padding:0;margin:0 0 12px;color:var(--success);font:var(--label)}.error{padding:12px 16px;background:var(--subtle);border-radius:8px;color:var(--danger)}.consult-record summary{cursor:pointer;color:var(--accent);font:var(--label);margin:12px 0}
  @media(max-width:760px){.biz-admin{padding:16px 24px 56px}.biz-detail{padding-top:8px}.queue-search :global(input){background:var(--surface);border-radius:0}.biz-heading h1,.biz-admin>h1{font-size:28px;line-height:34px}.biz-heading p{font-size:14px;line-height:20px}.biz-heading{margin-bottom:36px}.queue-summary{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px;min-height:116px}.queue-summary h2{font-size:16px}.queue-tabs{grid-row:3;gap:8px 18px}.queue-count{grid-row:2;color:var(--muted);margin:0}.queue-list{margin-top:32px}.biz-row{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;min-height:0}.row-info h3{font-size:19px;margin:16px 0 10px}.gold-link{width:100%}.biz-panels,.quote-grid{grid-template-columns:minmax(0,1fr);gap:12px}.builder>.work-panel{min-height:0}.work-panel,.warm{padding:16px}.context{padding:16px;margin-bottom:36px}.catalog-options{margin:16px 0;max-height:360px}.catalog-choice{padding:12px;gap:8px;flex-wrap:wrap}.choice-price{flex:0 1 auto}.confirmation-panel{min-height:400px;padding:24px}.stage-actions{flex-direction:column;align-items:stretch;margin-top:32px}.stage-actions :global(button){width:100%;min-width:0}.form-fields{grid-template-columns:minmax(0,1fr)}.picker-fields{grid-template-columns:minmax(0,1fr) 82px}.proposal-footer :global(button){width:100%;margin-right:0}}
+
+ /* Direct native proposal builder 1106:712/720, saved 1106:795/815,
+    issued 1166:881/1167:1248. Extra actual controls and UUIDs remain readable. */
+ .biz-detail{padding-top:0}.biz-detail .biz-back{margin-bottom:12px}
+ .biz-detail .detail-title{margin-bottom:28px}
+ .biz-detail .detail-title small{overflow-wrap:anywhere}
+ .biz-detail .compact-context{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:start;min-height:96px;background:#f0ebe2;padding:16px 20px;margin-bottom:36px}
+ .context-main{display:grid;gap:3px;min-width:0}
+ .compact-context .eyebrow,.compact-context h2,.compact-context .ownership-note{margin:0}
+ .compact-context .eyebrow{font-size:14px;line-height:20px}
+ .compact-context h2{font-size:16px;line-height:22px}
+ .compact-context .ownership-note{font-size:13px;line-height:19px}
+ .request-context-details{min-width:0;margin-top:4px;color:var(--muted)}
+ .request-context-details summary{cursor:pointer;color:var(--accent);font:var(--label);padding:6px 0}
+ .request-context-details[open]{grid-column:1/-1}
+ .context-facts{padding-top:6px;border-top:1px solid var(--line)}
+ .context-facts p{font-size:14px;line-height:20px}
+ .biz-detail .builder{grid-template-columns:minmax(0,560fr) minmax(0,712fr)}
+ .builder>.work-panel{min-height:690px;background:#f4f0ea}
+ .builder .work-panel h2{margin:0 0 12px}
+ .builder .catalog-picker>p{margin:0 0 18px}
+ .catalog-picker :global(input[type=search]){height:48px;font-size:14px}
+ .catalog-picker .catalog-options{max-height:308px;gap:16px;margin:24px 0 16px}
+ .catalog-picker .catalog-choice{min-height:92px;padding:16px}
+ .builder .picker-fields{gap:12px;margin-bottom:8px}
+ .builder .work-panel label{margin-bottom:8px}
+ .builder .work-panel select,.builder .work-panel input[type=number]{padding:9px 12px;min-height:44px}
+ .builder .catalog-picker :global(button.primary),.builder .proposal-footer :global(button){min-height:44px;justify-content:flex-start}
+ .builder .proposal-panel :global(.field input){height:48px}
+ .builder .proposal-lines{margin:8px 0 16px}
+ .builder .proposal-line{padding:14px 0;gap:12px}
+ .builder .proposal-line strong{font-size:15px;line-height:21px}
+ .builder .proposal-line p{font-size:13px;line-height:19px;margin:4px 0}
+ .builder .proposal-panel textarea{min-height:76px;height:76px}
+ .builder .proposal-footer{padding-top:16px}
+ .builder .proposal-footer p{margin:4px 0 12px}
+ .biz-detail .consultation{margin-top:12px;padding:16px}
+ .biz-detail .consultation h2{margin-bottom:6px;font-size:18px}
+ .biz-detail .consultation .consult-record summary{margin:4px 0}
+ .biz-detail .proposal-saved-panel,.biz-detail .issued-grid>.work-panel{background:#f4f0ea}
+ .biz-detail .proposal-saved-panel,.biz-detail .issued-grid .confirmation-panel{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:430px}
+ .biz-detail .proposal-saved-panel h2,.biz-detail .issued-grid h2,.biz-detail .proposal-saved-panel h3{margin:0}
+ .biz-detail .proposal-saved-panel p,.biz-detail .issued-grid .confirmation-panel p{margin:0;font-size:14px;line-height:20px}
+ .biz-detail .stage-notice{color:var(--success);font-size:13px;line-height:18px}
+ .biz-detail .proposal-saved-panel .stage-actions{display:grid;grid-template-columns:minmax(0,200px);gap:12px;width:100%;margin-top:24px}
+ .biz-detail .proposal-saved-panel .stage-actions :global(button),.biz-detail .issued-grid :global(button){min-height:44px;justify-content:flex-start;padding-inline:16px}
+ .biz-detail .proposal-saved-panel .stage-actions :global(button:first-child){width:190px;min-width:0}
+ .biz-detail .proposal-saved-panel .stage-actions :global(button:last-child){width:200px;min-width:0}
+ .biz-detail .issued-grid{grid-template-columns:minmax(0,832fr) minmax(0,448fr);gap:32px}
+ .biz-detail .issued-grid .confirmation-panel .stage-actions{margin-top:28px}
+ .biz-detail .issued-grid>.work-panel.warm{background:#f0ebe2}
+ .biz-detail .issued-grid .issued-status{color:#48652c}
+ .biz-detail .issued-grid .work-panel.warm{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ .biz-detail .issued-grid .work-panel.warm p{margin:0;font-size:14px;line-height:20px;overflow-wrap:anywhere}
+ .biz-detail .issued-grid .work-panel.warm :global(button){margin-top:auto}
+ @media(min-width:761px){.biz-detail .detail-title p{display:inline}.biz-detail .detail-title small{display:inline;margin-left:12px}}
+ @media(max-width:760px){
+  .biz-detail .detail-title{margin-bottom:22px}
+  .biz-detail .compact-context{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 16px;margin-bottom:28px}
+  .context-main{gap:2px}.compact-context .ownership-note{font-size:12px;line-height:17px}
+  .request-context-details{margin:0}.request-context-details summary{padding:4px 0}
+  .biz-detail .builder,.biz-detail .issued-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .builder>.work-panel{min-height:0;padding:15px;margin-bottom:20px}
+  .builder .work-panel h2{font-size:18px;line-height:24px;margin-bottom:10px}
+  .builder .catalog-picker>p{font-size:13px;line-height:18px;margin-bottom:14px}
+  .catalog-picker :global(input[type=search]){height:44px}
+  .catalog-picker .catalog-options{max-height:270px;gap:12px;margin:18px 0 12px}
+  .catalog-picker .catalog-choice{min-height:82px;padding:12px 15px}
+  .builder .proposal-panel :global(.field input){height:44px}
+  .builder .proposal-line{padding:10px 0}
+  .builder .proposal-line p{font-size:13px;line-height:18px}
+  .builder .proposal-footer{padding-top:10px}
+  .biz-detail .proposal-saved-panel,.biz-detail .issued-grid .confirmation-panel{min-height:500px;padding:23px;gap:12px}
+  .biz-detail .proposal-saved-panel .stage-actions{grid-template-columns:minmax(0,1fr);margin-top:24px}
+  .biz-detail .proposal-saved-panel .stage-actions :global(button:first-child),.biz-detail .proposal-saved-panel .stage-actions :global(button:last-child){width:100%}
+  .biz-detail .issued-grid>.work-panel.warm{min-height:430px}
+  .biz-detail .issued-grid .stage-actions{width:100%}
+ }
+
+ /* Native stage-specific anchoring. Required request UUID and real content can
+    add height on narrow screens; do not overlap or remove them. */
+ .biz-detail .proposal-saved-panel{gap:8px}
+ .biz-detail .proposal-saved-panel .stage-actions{margin-top:20px}
+ .biz-detail .issued-grid .confirmation-panel{padding-bottom:79px}
+ .biz-detail .issued-grid .confirmation-panel .stage-actions{margin-top:auto}
+ .biz-detail .issued-grid .confirmation-panel .stage-actions :global(button){width:200px;min-width:200px}
+ @media(min-width:761px){
+  .biz-detail:has(.builder) .detail-title{margin-bottom:21px}
+  .biz-detail .compact-context{padding-block:14px}
+  .biz-detail:has(.proposal-saved-panel) .detail-title,.biz-detail:has(.issued-grid) .detail-title{margin-bottom:37px}
+ }
+ @media(max-width:760px){
+  .biz-detail:has(.builder) .detail-title{margin-bottom:14px}
+  .biz-detail:has(.proposal-saved-panel) .detail-title,.biz-detail:has(.issued-grid) .detail-title{margin-bottom:18px}
+  .compact-context .context-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px}
+  .compact-context .context-main .ownership-note{flex-basis:100%}
+  .biz-detail .issued-grid .confirmation-panel{padding-bottom:129px}
+  .biz-detail .issued-grid .confirmation-panel .stage-actions :global(button){width:100%;min-width:0}
+ }
 </style>
 
