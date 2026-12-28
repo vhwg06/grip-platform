@@ -1,0 +1,67 @@
+<script lang="ts">
+ import {onMount,type Snippet} from 'svelte';
+ let {title,description,confirmLabel,cancelLabel='Hủy',tone='dark',kind='member',busy=false,disabled=false,error='',onCancel,onConfirm,children}:{
+  title:string;description:string;confirmLabel:string;cancelLabel?:string;tone?:'dark'|'danger'|'soft-danger';kind?:'address'|'member'|'role';
+  busy?:boolean;disabled?:boolean;error?:string;onCancel:()=>void;onConfirm:()=>void;children?:Snippet
+ }=$props();
+ const uid=$props.id();
+ let dialog:HTMLDialogElement;let cancelButton:HTMLButtonElement;
+ onMount(()=>{
+  const opener=document.activeElement instanceof HTMLElement?document.activeElement:null;
+  const fallback=opener?.closest('.account-page')?.querySelector<HTMLElement>('[data-account-confirm-focus]')??null;
+  dialog.showModal();cancelButton.focus();
+  return ()=>{
+   if(dialog.open)dialog.close();
+   queueMicrotask(()=>{
+    if(document.querySelector('dialog[open]'))return;
+    if(opener?.isConnected&&!opener.hasAttribute('disabled'))opener.focus({preventScroll:true});
+    else if(fallback?.isConnected)fallback.focus({preventScroll:true});
+   });
+  };
+ });
+ function cancel(e?:Event){e?.preventDefault();if(!busy)onCancel()}
+</script>
+<dialog bind:this={dialog} class={['account-confirm',kind]} aria-labelledby={uid+'-title'} aria-describedby={uid+'-description'} oncancel={cancel}>
+ <div class="confirm-body">
+  <h2 id={uid+'-title'}>{title}</h2>
+  <p id={uid+'-description'}>{description}</p>
+  {#if children}{@render children()}{/if}
+  {#if error}<p class="confirm-error" role="alert">{error}</p>{/if}
+ </div>
+ <div class="confirm-actions">
+  <button class="confirm-cancel" bind:this={cancelButton} type="button" disabled={busy} onclick={() => cancel()}>{cancelLabel}</button>
+  <button class={['confirm-action',tone]} type="button" disabled={busy||disabled} onclick={onConfirm}>{busy?'Đang xử lý…':confirmLabel}</button>
+ </div>
+</dialog>
+<style>
+ dialog.account-confirm{box-sizing:border-box;border:1px solid var(--line);border-radius:8px;width:min(624px,calc(100vw - 48px));max-width:624px;min-height:min(472px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);padding:44px 39px 46px;background:var(--surface);color:var(--ink);margin:auto;overflow:auto;text-align:left}
+ dialog.account-confirm[open]{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+ dialog.account-confirm::backdrop{background:rgba(36,33,29,.88)}
+ .confirm-body{display:grid;gap:18px;overflow-wrap:anywhere}
+ dialog h2{font-size:24px;line-height:30px;margin:0}
+ dialog p{font-size:15px;line-height:22px;margin:0;color:var(--muted)}
+ dialog .confirm-error{color:var(--danger)}
+ .confirm-actions{display:flex;justify-content:flex-end;gap:20px;flex-wrap:wrap}
+ .confirm-actions button{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:10px 24px;min-width:140px;font:var(--label);color:var(--ink);background:var(--surface);cursor:pointer}
+ .confirm-actions .dark{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+ .confirm-actions .danger{background:#a3392c;color:#fff;border-color:#a3392c}
+ .confirm-actions .soft-danger{background:#f5e6e0;color:#a32e24;border-color:#e9b7ae}
+ .confirm-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ .confirm-actions button:disabled{opacity:.55;cursor:not-allowed}
+ dialog.member,dialog.role{max-width:520px;min-height:min(480px,calc(100dvh - 48px))}
+ dialog.role{background:#f4f0ea;min-height:0}
+ dialog.role .confirm-actions{display:grid;grid-template-columns:1fr;gap:8px}
+ dialog.role .confirm-action{order:-1}
+ @media(max-width:800px){
+  dialog.account-confirm{width:calc(100vw - 48px);min-height:min(400px,calc(100dvh - 48px));padding:32px 23px 20px;gap:24px}
+  dialog h2{font-size:22px;line-height:28px}
+  dialog p{font-size:13px;line-height:19px}
+  dialog.address .confirm-actions{display:grid;grid-template-columns:1fr;gap:8px}
+  dialog.address .confirm-cancel{border-color:transparent}
+  dialog.address .confirm-actions button{width:100%;min-width:0;min-height:48px}
+  dialog.member{width:min(390px,calc(100vw - 24px));min-height:min(540px,calc(100dvh - 48px));padding:44px 23px}
+  dialog.member .confirm-actions{display:grid;grid-template-columns:1fr 1.55fr;gap:16px}
+  dialog.member .confirm-actions button{min-width:0;padding:8px 12px}
+  dialog.role{width:min(390px,calc(100vw - 24px));min-height:0;padding:32px 23px}
+ }
+</style>
