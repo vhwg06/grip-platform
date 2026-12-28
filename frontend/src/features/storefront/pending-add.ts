@@ -1,6 +1,6 @@
 import {derived,get,writable} from 'svelte/store';
 import {addToCart,cartLines} from '../commerce/cart';
-import {MAX_QUANTITY,type ProductSelection,type PackDetails} from '../commerce/domain';
+import {MAX_QUANTITY,lineKey,type ProductSelection,type PackDetails} from '../commerce/domain';
 import {advisoryMessage,cartEligibility,checkConfiguration,getCatalogDetail,type Advisory} from './repository';
 import type {CatalogVariant} from './catalog';
 
@@ -17,6 +17,11 @@ export interface PendingAdd {
  phase:'pending'|'failed'; message:string; locallyPresented:boolean;
 }
 export type AddResult = {ok:true;message:string;advisory?:Advisory}|{ok:false;message:string;advisory?:Advisory;requiresReload?:boolean};
+/** One local canonical preview, opened only after an actual committed Add.
+ * Detached Add keeps the existing navigation-safe feedback path. */
+export type LocalCartPreview={key:string;productId:string;variantId:string;quantity:number;route:string};
+export const localCartPreview=writable<LocalCartPreview|null>(null);
+export const closeCartPreview=()=>localCartPreview.set(null);
 const rows=writable<PendingAdd[]>([]);
 export const pendingAdds=derived(rows,r=>r);
 export const hasPendingAdds=derived(rows,r=>r.some(x=>x.phase==='pending'));
@@ -99,6 +104,14 @@ async function perform(id:string,i:AddIntent):Promise<AddResult>{
   // Refuse stale validation rather than cap/truncate the customer's explicit qty.
   if(countFor(i)!==previous)throw Error('Giỏ hàng đã thay đổi. Hãy thử lại để giữ đúng số lượng.');
   addToCart(line);
+  if(owners.has(id)&&typeof window!=='undefined'){
+   const route=window.location.hash.slice(1),path=route.split('?')[0];
+   if(!path||path==='/'||/^\/(?:catalog|collections|search|products)(?:\/|$)/.test(path)){
+    const key=lineKey(line.id,line.variantId??line.variant,line.configuration,line.pack,line.packDetails);
+    const committed=get(cartLines).find(l=>l.key===key||lineKey(l.id,l.variantId??l.variant,l.configuration,l.pack,l.packDetails)===key);
+    if(committed)localCartPreview.set({key:committed.key,productId:i.productId,variantId:i.variantId,quantity:i.quantity,route});
+   }
+  }
   // Announce only the actual committed cart addition and only if its original
   // local notice detached; Cart/Checkout have their own accepted-line feedback.
   announceDetachedSuccess(id,shown);

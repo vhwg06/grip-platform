@@ -43,13 +43,13 @@ try {for (const width of [390,1440]){
    else if(mode==='rapid-real')await openCart(p);
    else {
     await Promise.race([g.entered,sleep(5000).then(()=>{throw Error('Resolver was not called')})]);
-    await p.getByRole('button',{name:'Đang thêm…',exact:true}).waitFor();
-    assert.ok(await p.getByRole('button',{name:'Đang thêm…',exact:true}).isDisabled(),'Repeated pending Add must be disabled');
+    await p.getByRole('button',{name:'Đang thêm vào giỏ',exact:true}).waitFor();
+    assert.ok(await p.getByRole('button',{name:'Đang thêm vào giỏ',exact:true}).isDisabled(),'Repeated pending Add must be disabled');
     await openCart(p);assert.equal((await lines(p)).length,0,'Do not show a committed cart line before validation');
     await p.getByText(/Đang thêm vào giỏ/).first().waitFor();
     if(mode==='rapid-delayed'){
       // Back to the PDP during the same pending click; the same variant must stay locked after remount.
-      await p.goBack();await p.getByRole('heading',{name:'Ghế băng Mộc',level:1}).waitFor();await p.getByText('Gỗ tối',{exact:true}).click();await p.getByRole('button',{name:'Đang thêm…',exact:true}).waitFor();assert.ok(await p.getByRole('button',{name:'Đang thêm…',exact:true}).isDisabled());await openCart(p);
+      await p.goBack();await p.getByRole('heading',{name:'Ghế băng Mộc',level:1}).waitFor();await p.getByText('Gỗ tối',{exact:true}).click();await p.getByRole('button',{name:'Đang thêm vào giỏ',exact:true}).waitFor();assert.ok(await p.getByRole('button',{name:'Đang thêm vào giỏ',exact:true}).isDisabled());await openCart(p);
     }
     g.release();
     if(mode==='failed-retry'){

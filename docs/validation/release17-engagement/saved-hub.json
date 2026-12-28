@@ -1,0 +1,34 @@
+{
+  "1440": {
+    "firstImage": {
+      "x": 448,
+      "y": 368,
+      "width": 342,
+      "height": 170
+    },
+    "listRail": {
+      "x": 48,
+      "y": 236,
+      "width": 320,
+      "height": 404
+    },
+    "visible": 2
+  },
+  "390": {
+    "firstImage": {
+      "x": 24,
+      "y": 560,
+      "width": 342,
+      "height": 170
+    },
+    "listRail": {
+      "x": 24,
+      "y": 204,
+      "width": 342,
+      "height": 248
+    },
+    "visible": 1
+  },
+  "local_share": "localhost fake accounts: read-only view → independent copy → revoke; copy retained and revoked URL no longer opens",
+  "assignment": "exact saved Mộc retained in Phòng khách; private sharing panel observed; no external sharing"
+}

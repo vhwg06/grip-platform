@@ -1,19 +1,22 @@
 <script lang="ts">
   import {contentApi} from '../content/repository';import {findPublic,type PublicItem} from '../content/domain';
-  import { tick, onDestroy } from 'svelte';
+  import { tick, onDestroy,untrack } from 'svelte';
   import {ASSETS, selectProducts, type CatalogProduct, type Category, type Sort} from './catalog';
   import { isLive } from '../../lib/api-config';
   import { curatedSuggestions,listCatalogPage,categoryOptions,categoryLabel } from './repository';
-  import ProductCard from './ProductCard.svelte'; import Recommendations from './Recommendations.svelte'; import Filters from './Filters.svelte';
+  import {storeListingReturn,takeListingReturn} from './listing-return';import ProductCard from './ProductCard.svelte'; import Recommendations from './Recommendations.svelte'; import Filters from './Filters.svelte';
   let { all, page='catalog', initialQuery='',initialCategory='' }: {all:CatalogProduct[];page?:'catalog'|'search'|'collections';initialQuery?:string;initialCategory?:string}=$props();
-  let category=$state<Category|'all'>('bench'), material=$state(''), maxPrice=$state<number|null>(null), sort=$state<Sort>('relevant'), query=$state(''), limit=$state(6);
+  const start=untrack(()=>{const restored=typeof location==='undefined'?undefined:takeListingReturn(location.hash.slice(1));return {filters:restored?.filters??{category:initialCategory||(page==='search'?'all':'bench'),material:'',maxPrice:null,sort:'relevant',q:initialQuery},pages:restored?.pages??1,limit:restored?.limit??6}});
+  let category=$state<Category|'all'>(start.filters.category as Category|'all'), material=$state(start.filters.material), maxPrice=$state<number|null>(start.filters.maxPrice), sort=$state<Sort>(start.filters.sort as Sort), query=$state(start.filters.q), limit=$state(start.limit);
+  let restorePages=start.pages;
   let filterDialog:HTMLDialogElement, resultsEl:HTMLElement;
-  $effect(()=>{ query=initialQuery; category=initialCategory||(page==='search'?'all':'bench'); });
   let remote=$state<CatalogProduct[]>([]), total=$state(0),more=$state(false),remotePage=$state(0),busy=$state(false),fault=$state(''),revision=$state(0);
   let controller:AbortController|undefined;
   let filters=$derived({category,material,maxPrice,q:query,sort}), key=$derived(JSON.stringify(filters));
   $effect(()=>{void revision;const f=JSON.parse(key);if(!isLive)return;controller?.abort();const ctl=new AbortController();controller=ctl;busy=true;fault='';more=false;
-    listCatalogPage(f,1,ctl.signal).then(r=>{if(!ctl.signal.aborted){remote=r.items;total=r.total;more=r.hasMore;remotePage=1}})
+    const pages=restorePages;restorePages=1;
+    (async()=>{let r=await listCatalogPage(f,1,ctl.signal),items=r.items;for(let n=2;n<=pages&&r.hasMore&&!ctl.signal.aborted;n++){r=await listCatalogPage(f,n,ctl.signal);const ids=new Set(items.map(p=>p.id));items=[...items,...r.items.filter(p=>!ids.has(p.id))];}
+      if(!ctl.signal.aborted){remote=items;total=r.total;more=r.hasMore;remotePage=r.page}})()
     .catch(e=>{if(!ctl.signal.aborted){remote=[];total=0;fault=e instanceof Error?e.message:'Không tải được sản phẩm.'}})
     .finally(()=>{if(!ctl.signal.aborted)busy=false});return()=>ctl.abort();});
   onDestroy(()=>controller?.abort());
@@ -24,6 +27,7 @@
   let title=$derived(page==='search'?'Tìm kiếm':page==='collections'?'Bộ sưu tập':category==='all'?'Tất cả sản phẩm':categoryLabel(category));
   let categoryHelper=$derived(category==='bench'?'Ghế băng có thể chọn theo hoàn thiện, kích thước và quy cách.':category==='sofa'?'Chọn ghế sofa phù hợp không gian sống và nhu cầu thư giãn.':category==='all'?'Sản phẩm có thể chọn theo hoàn thiện, kích thước và quy cách.':'Khám phá '+categoryLabel(category)+' theo hoàn thiện, kích thước và quy cách.');
   let actualCategories=$state<{key:string;label:string}[]>([]);$effect(()=>{if(!isLive)return;const ctl=new AbortController();categoryOptions(ctl.signal).then(r=>{if(!ctl.signal.aborted)actualCategories=r}).catch(()=>{});return()=>ctl.abort()});
+  function preserveListing(){storeListingReturn(location.hash.slice(1),{...filters},Math.max(1,remotePage),limit)}
   function reset(){category=initialCategory||(page==='search'?'all':'bench');material='';maxPrice=null;sort='relevant';query='';limit=6}
   async function showResults(){await tick();resultsEl?.scrollIntoView({behavior:'smooth',block:'start'});}
   function applyReading(){category='bench';material='Vải dệt';showResults()}
@@ -50,7 +54,7 @@
     <p aria-live="polite">{count} sản phẩm</p>
   </div>
   <div class="catalog-results"><aside aria-label="Bộ lọc máy tính"><Filters bind:category bind:material bind:maxPrice categories={actualCategories} {reset}/></aside>
-    <div>{#if busy && !result.length}<p class="loading" role="status">Đang tải sản phẩm…</p>{:else if fault && !result.length}<div class="empty"><p role="alert">{fault}</p><button onclick={()=>revision++}>Thử lại</button></div>{:else if result.length}<div class="grid">{#each visible as p (p.id)}<ProductCard product={p}/>{/each}</div>
+    <div>{#if busy && !result.length}<p class="loading" role="status">Đang tải sản phẩm…</p>{:else if fault && !result.length}<div class="empty"><p role="alert">{fault}</p><button onclick={()=>revision++}>Thử lại</button></div>{:else if result.length}<div class="grid">{#each visible as p (p.id)}<ProductCard product={p} beforeAuthenticate={preserveListing}/>{/each}</div>
     <div class="continuation"><span>Hiển thị {visible.length} / {count}</span>{#if isLive?more:result.length>limit}<button disabled={busy} onclick={loadMore}>{busy?'Đang tải…':'Xem thêm'}</button>{/if}</div>
     {#if fault}<p role="alert">{fault}</p>{/if}
     {:else}<div class="empty"><h2>Chưa có sản phẩm phù hợp</h2><p>Thử chọn danh mục khác hoặc xóa bộ lọc để tiếp tục.</p><button onclick={reset}>Xóa bộ lọc</button></div>{/if}</div>

@@ -17,7 +17,7 @@ export async function refreshSavedSelections(){
  try{const rows=await api<DefaultList[]>('/engagement/lists');savedSelections.set((rows.find(r=>r.id==='default')?.selections??[]).filter(s=>s.variant_id).map(s=>({productId:s.product_id,variantId:s.variant_id})))}
  catch(e){if(e instanceof ApiError&&e.status===401){savedSelections.set([]);return}throw e}
 }
-function remember(p:string,v:string,context?:SaveContext){
+export function signInToSave(p:string,v:string,context?:SaveContext){
  const back=localReturnPath(location.hash.slice(1)),intent=buildSaveIntent(p,v,back,context);
  restoredInMemory=undefined;
  try{sessionStorage.removeItem(restoredKey);sessionStorage.setItem(pendingKey,JSON.stringify(intent))}catch{throw Error('Đăng nhập rồi thử lại để lưu lựa chọn này.')}
@@ -28,10 +28,19 @@ async function mutate(p:string,v:string,remove:boolean){
  else if(remove)removeDemoSelection(p,v);
  else demoSelections.update(items=>{const next=items.some(x=>x.productId===p&&x.variantId===v)?items:[...items,{productId:p,variantId:v}];saveValue('grip:v1:demo-saved-selections',next);return next});
 }
+// Set a known state: a retry after an interrupted response must not invert a successful write.
+export async function setSavedSelection(productId:string,variantId:string,wanted:boolean){
+ if(!productId||!variantId)throw Error('Vui lòng chọn đầy đủ biến thể.');
+ await mutate(productId,variantId,!wanted);
+}
+let listingRefresh:Promise<void>|undefined;
+export function refreshListingSelections(){
+ return listingRefresh??=(refreshSavedSelections().finally(()=>{listingRefresh=undefined}));
+}
 export async function toggleSavedSelection(productId:string,variantId:string,context?:SaveContext){
  if(!productId||!variantId)throw Error('Vui lòng chọn đầy đủ biến thể.');
- try{if(!await refreshViewer()){remember(productId,variantId,context);return};await refreshSavedSelections();await mutate(productId,variantId,selected(productId,variantId));}
- catch(e){if(e instanceof ApiError&&e.status===401){remember(productId,variantId,context);return}throw e}
+ try{if(!await refreshViewer()){signInToSave(productId,variantId,context);return};await refreshSavedSelections();await mutate(productId,variantId,selected(productId,variantId));}
+ catch(e){if(e instanceof ApiError&&e.status===401){signInToSave(productId,variantId,context);return}throw e}
 }
 export async function resumeSavedSelection(back:string){
  let raw:string|null=null;
@@ -47,8 +56,9 @@ export async function resumeSavedSelection(back:string){
 }
 export function consumeRestoredSelection(productId:string,path=location.hash.slice(1)):SaveContext&{variantId:string}|undefined{
  let raw:string|null=null;
- try{raw=sessionStorage.getItem(restoredKey);sessionStorage.removeItem(restoredKey)}catch{/* same-SPA memory fallback */}
+ try{raw=sessionStorage.getItem(restoredKey)}catch{/* same-SPA memory fallback */}
  const item=raw??(restoredInMemory?JSON.stringify(restoredInMemory):null);
- restoredInMemory=undefined;
- return takeRestoredIntent(item,productId,localReturnPath(path));
+ const result=takeRestoredIntent(item,productId,localReturnPath(path));
+ if(result){restoredInMemory=undefined;try{sessionStorage.removeItem(restoredKey)}catch{/* ephemeral */}}
+ return result;
 }

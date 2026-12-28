@@ -1,0 +1,109 @@
+{
+  "base_note": "Developer-only independent fixture of integrated R17 static build copied from integration 10:06 UTC. No changes to runtime; previous test checked dialog instantaneously, allowing a race. New test bounded on actual prompt, then asserts secure sign-in route, exact product route, and one authenticated SKU write.",
+  "build_index_sha256": "d8f4ee55cfa667393bfd40ee1b25f83cd719e518de0532dc5648b8093443a578",
+  "api_sha256": "a0101bf8500459ad7e47524429cdf396ae996583c03f4ddf1b7da2813f4da3e1",
+  "javascript_builds": {
+    "assets/AccountBiz-uYZJTiBo.js": "790a6342f74e51f96f8c4095867e27ad793f35c3bdeb7cfdfd61d7546a6f3744",
+    "assets/AdminApp-DTVg7UK9.js": "dc75dc09f0a768c07a4f5aef83f3c9f3637d8dd9bc2a9c596c798287d02186f6",
+    "assets/Commerce-Dc7qX-TC.js": "0469fead19d5655d41f20d67c8047001f892fe7a9c9c47d0061e89b9305154d2",
+    "assets/Content-COP8J1Ts.js": "fbf3a3044637555a23b344329e01062919ecf10fc18980ac3b4c36da56a9ebf1",
+    "assets/Input-DDu7WR37.js": "a4ef8fe22e19c13450f5e10ce8f62b6eeb38944b9e5ef6cb9fd74c9693dac387",
+    "assets/OrderSchedule-BrNUljzS.js": "03a9269bc65eea35fc6458fbc92188d274b6101ead75a57bba8709c3b445b10e",
+    "assets/ProductCard-DMLY-Ulv.js": "a3ab294338b6de296ac1e481be23b229b3a18366c38ec45cd9a34b5393b29937",
+    "assets/StatusBadge-D6yEwDyY.js": "28c18234b3c8dc98a68dda0d8492113f3f5127397915a35e2d58cd53cdf84606",
+    "assets/Storefront-Bd2Tkp8s.js": "6217c968c81c0249eae3f090d431917764f71c330673d5d12dd82569ed0905d4",
+    "assets/api-DJlnmmH9.js": "25538ca7a7335ea4295c11d5738a18fb1dace4c6f18de5139cce054d341da594",
+    "assets/business-pack-Bd0sbKFG.js": "568c4961853dca0049f5d08b8e218442de5a1acd496942226d7f03db5562ec8a",
+    "assets/cart-save-CI5OEjfM.js": "66f2f36c56eaa3a34adc5d206f49edc6146ced69515e8c30657d7b8cdf6073d7",
+    "assets/checkout-state-BXhSHGNS.js": "00dd844255646208f92e4976f643657ad30a7e92d37c0f864bc50cb622a7989d",
+    "assets/index-f53nBiCQ.js": "7a3f93933598879ab95099d56c6ac88f13f76fb62485fc87b45d1dee337f8028",
+    "assets/input-CK0HxSJn.js": "532eed9c582a2d633569fc5c6b6223f340af5790dd1333a7db697b108bfc0bf7",
+    "assets/purchase-labels-C8L3N6r6.js": "f11951e249394da1db1cd0e6f705c0adc3d05047f33061a9a707f56994d12c1e",
+    "assets/repository-Dr9X0PeT.js": "938a8c767a9922acd4bbd77cea7954f83e390ac10eafde36206f7aa3d7bdcaba",
+    "assets/session-BmHRAYvl.js": "3402d085c93c025c7edeb2399558e5b65fd55dc82cf04a9a9de955626bfd3176"
+  },
+  "runs": [
+    {
+      "journey_width": 390,
+      "exact_auth_return": {
+        "route": "/products/moc",
+        "writes": [
+          "/engagement/lists/default/items/moc?variant_id=natural"
+        ]
+      },
+      "1440": {
+        "firstImage": {
+          "x": 448,
+          "y": 368,
+          "width": 342,
+          "height": 170
+        },
+        "listRail": {
+          "x": 48,
+          "y": 236,
+          "width": 320,
+          "height": 404
+        },
+        "visible": 2
+      },
+      "390": {
+        "firstImage": {
+          "x": 24,
+          "y": 560,
+          "width": 342,
+          "height": 170
+        },
+        "listRail": {
+          "x": 24,
+          "y": 204,
+          "width": 342,
+          "height": 248
+        },
+        "visible": 1
+      },
+      "local_share": "localhost fake accounts: read-only view → independent copy → revoke; copy retained and revoked URL no longer opens",
+      "assignment": "exact saved Mộc retained in Phòng khách; private sharing panel observed; no external sharing"
+    },
+    {
+      "journey_width": 1440,
+      "exact_auth_return": {
+        "route": "/products/moc",
+        "writes": [
+          "/engagement/lists/default/items/moc?variant_id=natural"
+        ]
+      },
+      "1440": {
+        "firstImage": {
+          "x": 448,
+          "y": 368,
+          "width": 342,
+          "height": 170
+        },
+        "listRail": {
+          "x": 48,
+          "y": 236,
+          "width": 320,
+          "height": 404
+        },
+        "visible": 2
+      },
+      "390": {
+        "firstImage": {
+          "x": 24,
+          "y": 560,
+          "width": 342,
+          "height": 170
+        },
+        "listRail": {
+          "x": 24,
+          "y": 204,
+          "width": 342,
+          "height": 248
+        },
+        "visible": 1
+      },
+      "local_share": "localhost fake accounts: read-only view → independent copy → revoke; copy retained and revoked URL no longer opens",
+      "assignment": "exact saved Mộc retained in Phòng khách; private sharing panel observed; no external sharing"
+    }
+  ]
+}

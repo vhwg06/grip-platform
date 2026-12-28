@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {onMount,untrack} from 'svelte';
+  import {onMount,untrack,tick} from 'svelte';
   import Merchandising from './Merchandising.svelte';
   import StorefrontPreview from './StorefrontPreview.svelte';
   import MediaEditor from './MediaEditor.svelte';
@@ -61,19 +61,20 @@
     }catch(e){if(e instanceof ApiError&&e.readiness){readiness=e.readiness;confirmRemove=false;error='PRODUCT_NOT_PUBLISHABLE · Sản phẩm chưa đủ điều kiện đăng bán.';}else{showError(e);confirmRemove=false;}}finally{busy=false;}
   }
   async function refreshTyped(){try{const fresh=(await api.products()).find(x=>x.id===editId);if(fresh){rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;savedImage=fresh.image;await refreshReadiness(editId);}}catch(e){showError(e);}}
+  async function togglePreview(){preview=!preview;if(preview){await tick();document.getElementById('product-preview')?.scrollIntoView({block:'start',behavior:'instant'});}}
   async function readImage(e:Event){const file=(e.currentTarget as HTMLInputElement).files?.[0];if(!file)return;
     if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>850000){error='Chọn ảnh PNG, JPEG hoặc WebP dưới 850 KB cho bản demo.';return;}
     const data=await new Promise<string>((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(String(reader.result));reader.onerror=()=>no(Error('Không đọc được ảnh.'));reader.readAsDataURL(file);});draft.primaryImage=data;
   }
   function applyBulk(){if(typeof bulk!=='number'||!Number.isSafeInteger(bulk)||bulk<0){error='Nhập giá là số nguyên không âm.';return;}draft.variants=draft.variants.map(v=>selected.includes(v.id)?{...v,price:bulk!}:v);error='';selected=[];bulk=undefined;}
 </script>
-<div class="admin-page" data-design-reference={editId?(creating?'748:1897':'743:1257'):'742:1206'}>
-  {#if notice}<p class="success-msg" role="status">{notice}</p>{/if}
+<div class={["admin-page","catalog-admin",editId?"catalog-workspace":"catalog-list"]} data-design-reference={editId?(creating?'748:1897':'743:1257'):'742:1206'}>
+  {#if notice&&!editId}<p class="success-msg" role="status">{notice}</p>{/if}
   {#if error}<div class="error-msg" role="alert">{error} <button class="textlink" onclick={()=>load(editId)}>Tải lại</button></div>{/if}
   {#if loading}<p role="status">Đang tải sản phẩm…</p>
   {:else if notFound}<h1>Không tìm thấy sản phẩm</h1><a href="#/admin/products">Về danh sách sản phẩm</a>
   {:else if !editId}
-    <div class="page-head"><div><h1>Sản phẩm</h1><p class="muted">Quản lý sản phẩm, phiên bản và trạng thái đăng bán.</p></div><a class="action" href="#/admin/products/new">Thêm sản phẩm</a></div>
+    <div class="page-head"><div><h1>Sản phẩm</h1><p class="muted">Tạo, chỉnh sửa và đưa sản phẩm lên cửa hàng.</p></div><a class="action" href="#/admin/products/new">Thêm sản phẩm</a></div>
     <div class="filter-bar">
       <Input label="Tìm sản phẩm" hideLabel type="search" placeholder="Tìm tên, đường dẫn, SKU…" bind:value={q}/>
       <label class="compact-label"><span class="grip-sr">Lọc trạng thái</span><select bind:value={status}><option value="">Tất cả trạng thái</option>{#each statuses as s}<option value={s}>{statusLabel[s]}</option>{/each}</select></label>
@@ -82,17 +83,27 @@
     <div class="product-table" role="region" aria-label="Danh sách sản phẩm">
       <div class="table-labels" aria-hidden="true"><span>Sản phẩm</span><span>Danh mục</span><span>Phiên bản</span><span>Trạng thái</span><span></span></div>
       {#each filtered as p (p.id)}
-        <article class="product-row"><div><a class="row-name" href={'#/admin/products/'+encodeURIComponent(p.id)}>{p.name||'Bản nháp chưa có tên'}</a><small>{p.slug}</small></div><span class="cell">{p.category||'Chưa phân loại'}</span>
-          <span class="cell">{p.variants.length} phiên bản</span><div><StatusBadge tone={p.status==='published'?'success':p.status==='draft'?'accent':'neutral'}>{statusLabel[p.status]}</StatusBadge>
-          {#if p.status==='draft'}<small>{#if live}{#if readinessMap[p.id]}{readinessMap[p.id].ready?'Sẵn sàng đăng bán':'Chưa sẵn sàng'} · {readinessMap[p.id].passed_count}/{readinessMap[p.id].total_count} đạt{#if readinessMap[p.id].blockers.length} · {readinessMap[p.id].blockers.length} mục cần xử lý{/if}{:else}Chưa có kết quả kiểm tra{/if}{:else}{missingForPublish(p).length?'Chưa sẵn sàng':'Sẵn sàng đăng bán'}{/if}</small>{/if}</div>
+        <article class="product-row"><div class="product-name"><a class="row-name" href={'#/admin/products/'+encodeURIComponent(p.id)}>{p.name||'Bản nháp chưa có tên'}</a><small>{p.slug}</small></div><span class="cell product-category">{p.category||'Chưa phân loại'}</span>
+          <span class="cell product-count">{p.variants.length} phiên bản</span><div class="product-state"><div class="product-badge"><StatusBadge tone={p.status==='published'?'success':p.status==='draft'?'accent':'neutral'}>{statusLabel[p.status]}</StatusBadge></div>
+          {#if p.status==='draft'}<small class={{"product-readiness":true,blocked:live?!!readinessMap[p.id]?.blockers.length:!!missingForPublish(p).length}}>{#if live}{#if readinessMap[p.id]}{readinessMap[p.id].ready?'Sẵn sàng đăng bán':'Chưa sẵn sàng'} · {readinessMap[p.id].passed_count}/{readinessMap[p.id].total_count} đạt{#if readinessMap[p.id].blockers.length} · {readinessMap[p.id].blockers.length} mục cần xử lý{/if}{:else}Chưa có kết quả kiểm tra{/if}{:else}{missingForPublish(p).length?'Chưa sẵn sàng':'Sẵn sàng đăng bán'}{/if}</small>{/if}</div>
           <a class="textlink open" href={'#/admin/products/'+encodeURIComponent(p.id)}>Mở sản phẩm<span aria-hidden="true"> →</span></a></article>
       {:else}<div class="empty"><h2>Không tìm thấy sản phẩm</h2><p>Thử từ khóa khác hoặc bỏ bộ lọc.</p><Button variant="secondary" compact onclick={()=>{q='';status='';}}>Xóa bộ lọc</Button></div>{/each}
     </div>
-    <nav class="related" aria-label="Quản trị liên quan"><a href="#/admin/references">Danh mục & thuộc tính</a><a href="#/admin/promotions">Khuyến mãi</a><a href="#/admin/business">Giải pháp doanh nghiệp</a><a href="#/admin/orders">Đơn hàng</a><a href="#/admin/aftersales">Hậu mãi</a><a href="#/admin/reviews">Đánh giá</a><a href="#/admin/customers">Khách hàng</a><a href="#/admin/access">Quyền truy cập</a><a href="#/admin/content">Nội dung</a><a href="#/admin/checkout">Tra cứu checkout</a><a href="#/admin/membership">Hồ sơ doanh nghiệp</a></nav>
+    <div class="list-foot"><p>Danh sách sản phẩm</p><small>Thông tin hiển thị dựa trên trạng thái và số phiên bản hiện có.</small></div>
+    <section class="business-bridge"><div><small>BUSINESS SOLUTIONS</small><h2>Chọn sản phẩm cho phương án doanh nghiệp</h2><p>Catalog giữ sản phẩm và khả năng bán; phương án mở trong Business Solutions.</p></div><a class="business-link" href="#/admin/business">Mở Business Solutions</a></section>
+    <details class="related-tools"><summary>Quản trị liên quan</summary><nav class="related" aria-label="Quản trị liên quan"><a href="#/admin/references">Danh mục & thuộc tính</a><a href="#/admin/promotions">Khuyến mãi</a><a href="#/admin/business">Giải pháp doanh nghiệp</a><a href="#/admin/orders">Đơn hàng</a><a href="#/admin/aftersales">Hậu mãi</a><a href="#/admin/reviews">Đánh giá</a><a href="#/admin/customers">Khách hàng</a><a href="#/admin/access">Quyền truy cập</a><a href="#/admin/content">Nội dung</a><a href="#/admin/checkout">Tra cứu checkout</a><a href="#/admin/membership">Hồ sơ doanh nghiệp</a></nav></details>
   {:else}
-    <a class="back" href="#/admin/products">← Sản phẩm</a>
-    <div class="page-head"><div><h1>{creating?'Thêm sản phẩm':draft.name||'Bản nháp chưa có tên'}</h1><p class="muted">{creating?'Tạo bản nháp, sau đó thêm phiên bản.':'Không gian làm việc sản phẩm'}</p></div><StatusBadge tone={draft.status==='published'?'success':'accent'}>{statusLabel[draft.status]}</StatusBadge></div>
     <form onsubmit={(e)=>{e.preventDefault();void save();}}>
+      <div class="workspace-top"><a class="back" href="#/admin/products">← Sản phẩm{#if !creating} / {draft.name||'Bản nháp chưa có tên'}{/if}</a><div class="workspace-state"><StatusBadge tone={draft.status==='published'?'success':draft.status==='archived'?'neutral':'accent'}>{statusLabel[draft.status]}</StatusBadge></div></div>
+      <div class="page-head workspace-heading"><div><h1>{creating?'Thêm sản phẩm':draft.name||'Bản nháp chưa có tên'}</h1><p class="muted">{creating?'Tạo bản nháp, sau đó thêm phiên bản.':'Không gian làm việc sản phẩm'}</p></div>
+       <div class="workspace-actions">
+        {#if !creating}<Button variant="secondary" onclick={togglePreview}>{preview?'Đóng xem trước':'Xem trước'}</Button>{/if}
+        <Button type="submit" variant={creating?'primary':'secondary'} disabled={busy || draft.status==='archived'||live&&!creating&&!typedKnown}>{busy?'Đang lưu…':creating?'Tạo bản nháp':'Lưu thay đổi'}</Button>
+        {#if !creating && draft.status!=='archived'}<Button class={draft.status==='draft'?'lifecycle-action':'stop-action'} disabled={busy || live&&!typedKnown || (draft.status==='draft' && (live?readinessBusy||!readiness?.ready:missingForPublish(draft).length>0))} onclick={()=>confirmRemove=true}>{draft.status==='draft'?'Đăng bán':'Ngừng kinh doanh'}</Button>{/if}
+       </div>
+      </div>
+      {#if notice}<p class="workspace-notice" role="status">{notice}</p>{/if}
+      {#if confirmRemove}<section class="confirmation top-confirm" aria-label="Xác nhận vòng đời"><p>Xác nhận chuyển trạng thái sản phẩm?</p><div class="actions"><Button compact variant="secondary" onclick={()=>confirmRemove=false}>Hủy</Button><Button compact disabled={busy} onclick={()=>save(draft.status==='draft'?'published':'archived')}>Xác nhận</Button></div></section>{/if}
       <div class="editor-grid"><div class="panels">
         <section id="product-overview" class="panel" tabindex="-1"><h2>Thông tin cơ bản</h2><div class="form-grid">
           <Input label="Tên sản phẩm" required={!live||draft.status!=='draft'} maxlength={160} bind:value={draft.name}/>{#if live&&draft.status==='draft'}<p class="muted">Có thể lưu bản nháp chưa có tên nếu nhập đường dẫn riêng và chọn danh mục đang hoạt động.</p>{/if}{#if live}<label>Danh mục<select bind:value={draft.category}><option value="">Chọn danh mục</option>{#each categories.filter(c=>c.active||c.name===draft.category) as c}<option value={c.name}>{c.name}{c.active?'':' · ngừng dùng'}</option>{/each}</select></label>{:else}<Input label="Danh mục" bind:value={draft.category}/>{/if}
@@ -123,9 +134,7 @@
         <p>{statusLabel[draft.status]}</p>
         {#if !creating&&(!live||typedRevision===0)}<label>Phiên bản mặc định<select bind:value={draft.defaultVariantId}><option value="">Chưa chọn</option>{#each draft.variants as v}<option value={v.id}>{v.label}</option>{/each}</select></label>
         <p class="muted">{live?'Lưu thay đổi để kiểm tra điều kiện đăng bán.':missingForPublish(draft).length?'Còn thiếu: '+missingForPublish(draft).join(', '):'Đã đủ thông tin để đăng bán.'}</p>{/if}
-        <div class="actions"><Button type="submit" disabled={busy || draft.status==='archived'||live&&!creating&&!typedKnown}>{busy?'Đang lưu…':creating?'Tạo bản nháp':'Lưu thay đổi'}</Button>
-        {#if !creating}<Button variant="secondary" onclick={()=>preview=!preview}>{preview?'Đóng xem trước':'Xem trước'}</Button>{/if}</div>
-        {#if preview&&live}<StorefrontPreview id={editId} close={()=>preview=false}/>{:else if preview}<div class="preview"><b>{draft.name}</b><p>{draft.category}</p>{#each draft.variants as v}<p>{v.label} · {money(v.price)}</p>{/each}</div>{/if}
+        {#if preview}<div id="product-preview">{#if live}<StorefrontPreview id={editId} close={()=>preview=false}/>{:else}<div class="preview"><b>{draft.name}</b><p>{draft.category}</p>{#each draft.variants as v}<p>{v.label} · {money(v.price)}</p>{/each}</div>{/if}</div>{/if}
       </section>{#if live&&!creating&&draft.status==='draft'}<section class="panel publish-readiness" data-design-reference="744:1504 790:93" aria-label="Điều kiện đăng bán"><h2>Điều kiện đăng bán</h2>
         {#if readinessBusy&&!readiness}<p role="status">Đang kiểm tra…</p>{:else if readinessError}<p role="alert" class="error-msg">{readinessError}</p><Button compact variant="secondary" onclick={()=>refreshReadiness(editId)}>Kiểm tra lại</Button>
         {:else if readiness}<StatusBadge tone={readiness.ready?'success':'neutral'}>{readiness.ready?'Sẵn sàng đăng bán':'Chưa sẵn sàng đăng bán'}</StatusBadge>
@@ -136,8 +145,31 @@
         {/if}</section>{/if}
       {#if !creating && draft.status!=='archived'}<section class="panel"><h2>Vòng đời</h2>
         <p class="muted">{draft.status==='draft'?'Đăng bán chỉ khi đủ điều kiện.':'Ngừng kinh doanh là trạng thái cuối cùng.'}</p>
-        <Button compact variant="secondary" disabled={busy || live&&!typedKnown || (draft.status==='draft' && (live?readinessBusy||!readiness?.ready:missingForPublish(draft).length>0))} onclick={()=>confirmRemove=true}>{draft.status==='draft'?'Đăng bán':'Ngừng kinh doanh'}</Button>
-        {#if confirmRemove}<p>Xác nhận chuyển trạng thái sản phẩm?</p><div class="actions"><Button compact variant="secondary" onclick={()=>confirmRemove=false}>Hủy</Button><Button compact disabled={busy} onclick={()=>save(draft.status==='draft'?'published':'archived')}>Xác nhận</Button></div>{/if}</section>{/if}</aside></div>
+        <p class="muted">Thao tác vòng đời nằm ở đầu không gian làm việc.</p></section>{/if}</aside></div>
     </form>
   {/if}
 </div>
+
+<style>
+ .catalog-admin{background:var(--surface);min-height:calc(100vh - 94px);padding-top:24px;overflow-wrap:anywhere}
+ .catalog-list .page-head{align-items:center}.catalog-list .action{background:var(--ink);border-color:var(--ink);min-width:208px;justify-content:flex-start}
+ .catalog-list .filter-bar{gap:24px;margin:24px 0 20px}.catalog-list .filter-bar :global(input[type=search]){background:var(--subtle);min-height:44px;height:44px}
+ .catalog-list .filter-bar select{min-height:44px;padding:10px 16px}
+ .catalog-list .table-labels,.catalog-list .product-row{grid-template-columns:minmax(0,2.25fr) minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.5fr) minmax(90px,.5fr);gap:24px;padding:12px 0}
+ .catalog-list .product-row{min-height:70px}.catalog-list .product-count{font-weight:500}
+ .catalog-list .product-readiness{font-size:12px;line-height:17px}.catalog-list .product-badge :global(.badge.success){background:#e2ece4;color:var(--success)}.catalog-list .product-badge :global(.badge.accent){background:var(--subtle)}.catalog-list .product-readiness.blocked{background:#f3e3df;color:var(--danger);border-radius:6px;padding:4px 8px;width:fit-content;max-width:100%}
+ .catalog-list .open{text-align:right}.list-foot{border-top:1px solid var(--line);padding-top:24px;margin-top:24px}.list-foot p{font:var(--label);margin:0 0 4px}
+ .business-bridge{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,232px);gap:24px;align-items:center;margin:0 0 24px;min-height:160px}
+ .business-bridge small{color:var(--accent);font:var(--label);margin:0 0 10px}.business-bridge h2{font:600 18px/24px var(--font);margin:0 0 10px}.business-bridge p{font-size:13px;color:var(--muted);margin:0}
+ .business-link{display:flex;min-height:44px;align-items:center;padding:12px 16px;background:var(--accent);color:var(--surface);font:var(--label);border-radius:8px;text-decoration:none}
+ .related-tools summary{cursor:pointer;color:var(--accent);font:var(--label)}.related-tools .related{margin-top:12px}
+ .catalog-workspace{padding-top:14px}.workspace-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--canvas);margin:0 0 28px;padding:12px 16px;border-radius:8px}.workspace-top .back{margin:0;overflow-wrap:anywhere}.workspace-state{flex:none}
+ .workspace-heading{align-items:flex-start}.workspace-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-end}.workspace-actions :global(button){min-height:44px;padding-inline:16px}
+ .workspace-actions :global(.lifecycle-action:not(:disabled)){background:var(--ink);border-color:var(--ink)}
+ .workspace-actions :global(.stop-action:not(:disabled)){background:var(--danger);border-color:var(--danger)}
+ .workspace-notice{color:var(--success);font:var(--label);margin:0 0 16px}.catalog-workspace .top-confirm{margin:0 0 24px;padding:16px}
+ @media(max-width:760px){.catalog-admin{padding:16px 24px 56px}.catalog-list .page-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:0 0 16px}.catalog-list .page-head>div{display:contents}.catalog-list .page-head h1{font:600 24px/30px var(--font);grid-column:1;grid-row:1;margin:0}.catalog-list .page-head .muted{font-size:13px;margin:0;grid-column:1/-1;grid-row:2}.catalog-list .action{min-width:0;min-height:40px;padding-inline:14px;grid-column:2;grid-row:1}
+ .catalog-list .filter-bar{gap:10px;margin:16px 0 12px}.catalog-list .filter-bar :global(input[type=search]){background:var(--surface);border-radius:0}.catalog-list .table-labels{display:none}
+ .catalog-list .product-table{display:grid;gap:20px}.catalog-list .product-row{border:1px solid var(--line);padding:16px;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:start}.catalog-list .product-row .product-name{grid-area:1/1/2/2}.catalog-list .product-state{display:contents}.catalog-list .product-badge{grid-area:1/2/2/3}.catalog-list .product-category,.catalog-list .product-count,.catalog-list .product-readiness,.catalog-list .open{grid-column:1/-1}.catalog-list .product-category{color:var(--muted)}.catalog-list .product-readiness{background:var(--subtle);padding:6px 8px;border-radius:6px}.catalog-list .product-readiness.blocked{background:#f3e3df}.catalog-list .open{padding-top:4px}.business-bridge{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.business-link{justify-self:start;max-width:100%}
+ .catalog-workspace{padding-top:10px}.workspace-top{margin-bottom:18px;padding:12px;align-items:flex-start}.workspace-heading{flex-direction:column;gap:12px;margin-bottom:24px}.workspace-heading h1{font-size:28px;line-height:34px}.workspace-heading p{margin:4px 0}.workspace-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-content:stretch}.workspace-actions :global(button){width:100%;min-width:0;white-space:normal}.workspace-actions :global(.lifecycle-action),.workspace-actions :global(.stop-action){grid-column:1/-1}.catalog-workspace .editor-grid{grid-template-columns:minmax(0,1fr)}}
+ </style>

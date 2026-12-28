@@ -7,7 +7,7 @@
   $effect(()=>{const route=active;untrack(()=>{if(route.startsWith('/admin'))void refresh();});});
   const links=[{label:'Sản phẩm',href:'/admin/products'},{label:'Khuyến mãi',href:'/admin/promotions'},{label:'Business Solutions',href:'/admin/business'}];
 </script>
-<header class={["admin-bar",{"business-shell":active.startsWith('/admin/business')}]} data-figma="742:1207">
+<header class={["admin-bar",{"business-shell":active.startsWith('/admin/business'),"catalog-shell":active.startsWith('/admin/products'),"catalog-workspace-shell":/^\/admin\/products\/[^/?]+/.test(active)}]} data-figma="742:1207">
   <div class="inside">
     <a class="brand" href="#/admin/products" aria-label="GRIP, quản trị sản phẩm">{active.startsWith('/admin/business')?'GRIP Admin':'GRIP'}</a>
     <nav aria-label="Quản trị">{#each (identity?.role==='support'?[{label:'Khách hàng',href:'/admin/customers'}]:links) as link}<a href={'#' + link.href} aria-current={active.startsWith(link.href) ? 'page' : undefined}>{link.label}</a>{/each}</nav>
@@ -39,4 +39,6 @@
  .business-shell .operator{padding-right:min(5vw,72px);color:var(--accent)}
  .business-module{display:none}
  @media(max-width:700px){.business-shell .inside{display:flex;min-height:63px;height:auto;gap:12px;padding:12px 20px}.business-shell nav{display:none}.business-module{display:block;margin-left:auto;color:var(--accent);font:var(--label)}.business-shell .operator{padding:0;margin-left:0;max-width:96px;min-width:0;text-align:right}.business-shell .brand{white-space:nowrap;font-size:18px}}
+ .catalog-workspace-shell .inside{height:44px;gap:14px;justify-content:space-between}.catalog-workspace-shell nav{display:none}
+ @media(max-width:700px){.catalog-shell .inside{display:flex;height:54px;min-height:54px;padding:8px 24px;gap:12px;justify-content:space-between}.catalog-shell nav{display:none}.catalog-shell .operator{padding:0;margin-left:auto}}
 </style>

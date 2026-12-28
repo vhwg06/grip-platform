@@ -18,9 +18,9 @@ try{
    await p.waitForFunction(()=>document.querySelector('#purchase-quantity')?.value==='2'&&!document.querySelector('.actions button')?.disabled);
    await p.route('**/api/v1/catalog/products/moc/resolve',async r=>{first.seen();await first.hold;if(target==='account')await r.abort('failed');else await r.continue()},{times:1});
    await p.getByRole('button',{name:'Thêm vào giỏ',exact:true}).click();await first.entered;
-   await p.getByRole('button',{name:'Đang thêm…',exact:true}).waitFor();
+   await p.getByRole('button',{name:'Đang thêm vào giỏ',exact:true}).waitFor();
    assert.equal(await global.count(),0,'PDP owns its local pending notice while mounted');
-   if(target==='catalog')await p.locator('header a.brand').click();
+   if(target==='catalog')await p.getByRole('link',{name:'GRIP, trang chủ',exact:true}).click();
    else{
     if(width===390)await p.getByRole('button',{name:'Mở menu',exact:true}).click();
     await p.locator(width===390?'#grip-menu':'header').getByRole('link',{name:target==='content'?'Về GRIP':'Tài khoản',exact:true}).click();
@@ -45,7 +45,7 @@ try{
    await global.waitFor({state:'detached'});await p.waitForFunction(k=>{const a=JSON.parse(localStorage.getItem(k)).cart;return a.length===1&&a[0].variantId==='dark'&&a[0].quantity===2},key);
    await p.locator('header a.cart').click();await p.getByRole('heading',{name:'Giỏ hàng của bạn',level:1}).waitFor();
    assert.equal(await global.count(),0,'Cart owns its own feedback surface');assert.equal(await completed.count(),0,'No duplicate detached success in Cart');const final=await lines(p);assert.equal(final.length,1);assert.equal(final[0].quantity,2);assert.equal(final[0].variantId,'dark');assert.equal(responses.filter(s=>s===200).length,1);assert.deepEqual(errors,[]);
-   await p.locator('header a.brand').click();await p.getByRole('heading',{name:'Ghế băng',level:1}).waitFor();
+   await p.getByRole('link',{name:'GRIP, trang chủ',exact:true}).click();await p.getByRole('heading',{name:'Ghế băng',level:1}).waitFor();
    assert.equal(await completed.count(),0,'A previously announced completion must not reappear after Cart');
    console.log('PASS SF-04 shell',width,target,target==='account'?'detached network failure → retry':'detached success','dark ×2, one explicit live-region success, no stale notice');
   }finally{first.release();second.release();await p.close()}
