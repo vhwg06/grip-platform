@@ -1,0 +1,2066 @@
+{
+  "views": {
+    "initial1440": {
+      "width": [
+        1440,
+        1440,
+        1367
+      ],
+      "focus": {
+        "tag": "MAIN",
+        "name": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\n",
+        "valid": null,
+        "id": "grip-main"
+      },
+      "route": "/checkout",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\nNhập dữ liệu cần để liên hệ và giao đúng đơn này.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng hiện tại\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua và giao hàng",
+          "text": "Thông tin người mua và giao hàng",
+          "rect": [
+            64,
+            160,
+            820.03,
+            38
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            64,
+            562,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            64,
+            900,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            64,
+            1006,
+            820.03,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "text": "Tiếp tục thanh toán",
+          "rect": [
+            64,
+            1239,
+            260,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "filled1440": {
+      "width": [
+        1440,
+        1440,
+        1367
+      ],
+      "focus": {
+        "tag": "INPUT",
+        "name": "Địa chỉ giao hàng",
+        "valid": true,
+        "id": "buyer-address"
+      },
+      "route": "/checkout",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\nNhập dữ liệu cần để liên hệ và giao đúng đơn này.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng hiện tại\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua và giao hàng",
+          "text": "Thông tin người mua và giao hàng",
+          "rect": [
+            64,
+            160,
+            820.03,
+            38
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            64,
+            562,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            64,
+            900,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            64,
+            1006,
+            820.03,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "text": "Tiếp tục thanh toán",
+          "rect": [
+            64,
+            1239,
+            260,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "invalid1440": {
+      "width": [
+        1440,
+        1440,
+        1419
+      ],
+      "focus": {
+        "tag": "INPUT",
+        "name": "Số điện thoại",
+        "valid": true,
+        "id": "buyer-phone"
+      },
+      "route": "/checkout",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nCập nhật thông tin người mua\n\nSửa các trường báo lỗi để tiếp tục.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng hiện tại\n3.190.000 ₫\nSửa các trường báo lỗi để tiếp tục.\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nSố điện thoại chưa hợp lệ.\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nVui lòng chọn khu vực nhận hàng.\nGhi chú (không bắt buộc)\nCập nhật thông tin",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Cập nhật thông tin người mua",
+          "text": "Cập nhật thông tin người mua",
+          "rect": [
+            64,
+            160,
+            820.03,
+            38
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            64,
+            562,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-phone-error",
+          "described": [
+            [
+              "buyer-phone-error",
+              "Số điện thoại chưa hợp lệ.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            64,
+            926,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            64,
+            1032,
+            820.03,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-zone-error",
+          "described": [
+            [
+              "buyer-zone-error",
+              "Vui lòng chọn khu vực nhận hàng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Cập nhật thông tin",
+          "text": "Cập nhật thông tin",
+          "rect": [
+            64,
+            1291,
+            260,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "invalid390": {
+      "width": [
+        390,
+        390,
+        1524
+      ],
+      "focus": {
+        "tag": "INPUT",
+        "name": "Số điện thoại",
+        "valid": true,
+        "id": "buyer-phone"
+      },
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nSửa các trường báo lỗi để tiếp tục.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nSửa các trường báo lỗi để tiếp tục.\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nSố điện thoại chưa hợp lệ.\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nVui lòng chọn khu vực nhận hàng.\nGhi chú (không bắt buộc)\nCập nhật thông tin",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            177,
+            342,
+            34
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            24,
+            707,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-phone-error",
+          "described": [
+            [
+              "buyer-phone-error",
+              "Số điện thoại chưa hợp lệ.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            24,
+            1059,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            24,
+            1161,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-zone-error",
+          "described": [
+            [
+              "buyer-zone-error",
+              "Vui lòng chọn khu vực nhận hàng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Cập nhật thông tin",
+          "text": "Cập nhật thông tin",
+          "rect": [
+            24,
+            1416,
+            342,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "phoneCorrectedAddressEmpty390": {
+      "width": [
+        390,
+        390,
+        1524
+      ],
+      "focus": {
+        "tag": "INPUT",
+        "name": "Số điện thoại",
+        "valid": true,
+        "id": "buyer-phone"
+      },
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nSửa các trường báo lỗi để tiếp tục.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nSửa các trường báo lỗi để tiếp tục.\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nVui lòng nhập địa chỉ giao hàng.\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nVui lòng chọn khu vực nhận hàng.\nGhi chú (không bắt buộc)\nCập nhật thông tin",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            177,
+            342,
+            34
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            24,
+            707,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            24,
+            1033,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-address-error",
+          "described": [
+            [
+              "buyer-address-error",
+              "Vui lòng nhập địa chỉ giao hàng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            24,
+            1161,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-zone-error",
+          "described": [
+            [
+              "buyer-zone-error",
+              "Vui lòng chọn khu vực nhận hàng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Cập nhật thông tin",
+          "text": "Cập nhật thông tin",
+          "rect": [
+            24,
+            1416,
+            342,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "invalidAddress390": {
+      "width": [
+        390,
+        390,
+        1524
+      ],
+      "focus": {
+        "tag": "INPUT",
+        "name": "Địa chỉ giao hàng",
+        "valid": false,
+        "id": "buyer-address"
+      },
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nSửa các trường báo lỗi để tiếp tục.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nSửa các trường báo lỗi để tiếp tục.\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nVui lòng nhập địa chỉ giao hàng.\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nVui lòng chọn khu vực nhận hàng.\nGhi chú (không bắt buộc)\nCập nhật thông tin",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            177,
+            342,
+            34
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            24,
+            707,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            24,
+            1033,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-address-error",
+          "described": [
+            [
+              "buyer-address-error",
+              "Vui lòng nhập địa chỉ giao hàng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            24,
+            1161,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-zone-error",
+          "described": [
+            [
+              "buyer-zone-error",
+              "Vui lòng chọn khu vực nhận hàng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Cập nhật thông tin",
+          "text": "Cập nhật thông tin",
+          "rect": [
+            24,
+            1416,
+            342,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "zoneCorrected390": {
+      "width": [
+        390,
+        390,
+        1623
+      ],
+      "focus": {
+        "tag": "INPUT",
+        "name": "Địa chỉ giao hàng",
+        "valid": false,
+        "id": "buyer-address"
+      },
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nSửa các trường báo lỗi để tiếp tục.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nSửa các trường báo lỗi để tiếp tục.\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nVui lòng nhập địa chỉ giao hàng.\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nVui lòng chọn hình thức nhận hàng.\nGhi chú (không bắt buộc)\nCập nhật thông tin",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            177,
+            342,
+            34
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            24,
+            707,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            24,
+            1033,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-address-error",
+          "described": [
+            [
+              "buyer-address-error",
+              "Vui lòng nhập địa chỉ giao hàng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            24,
+            1161,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-service",
+          "type": "select-one",
+          "label": "Hình thức nhận hàng",
+          "text": "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          "rect": [
+            24,
+            1260,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-service-error",
+          "described": [
+            [
+              "buyer-service-error",
+              "Vui lòng chọn hình thức nhận hàng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Cập nhật thông tin",
+          "text": "Cập nhật thông tin",
+          "rect": [
+            24,
+            1515,
+            342,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "invalidService390": {
+      "width": [
+        390,
+        390,
+        1597
+      ],
+      "focus": {
+        "tag": "SELECT",
+        "name": "Hình thức nhận hàng",
+        "valid": false,
+        "id": "buyer-service"
+      },
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nSửa các trường báo lỗi để tiếp tục.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nSửa các trường báo lỗi để tiếp tục.\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nVui lòng chọn hình thức nhận hàng.\nGhi chú (không bắt buộc)\nCập nhật thông tin",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            177,
+            342,
+            34
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            24,
+            707,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            24,
+            1033,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            24,
+            1135,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-service",
+          "type": "select-one",
+          "label": "Hình thức nhận hàng",
+          "text": "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          "rect": [
+            24,
+            1234,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-service-error",
+          "described": [
+            [
+              "buyer-service-error",
+              "Vui lòng chọn hình thức nhận hàng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Cập nhật thông tin",
+          "text": "Cập nhật thông tin",
+          "rect": [
+            24,
+            1489,
+            342,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "serviceCorrected390": {
+      "width": [
+        390,
+        390,
+        1977
+      ],
+      "focus": {
+        "tag": "SELECT",
+        "name": "Hình thức nhận hàng",
+        "valid": true,
+        "id": "buyer-service"
+      },
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nSửa các trường báo lỗi để tiếp tục.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\n80.000 ₫ · dự kiến\n\n3.270.000 ₫\nSửa các trường báo lỗi để tiếp tục.\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nPhí dịch vụ dự kiến: 80.000 ₫\nKiểm tra lại phí và lịch trước khi thanh toán.\nLịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06\nVui lòng chọn lịch khả dụng.\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nGhi chú (không bắt buộc)\nCập nhật thông tin",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            177,
+            342,
+            34
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            24,
+            707,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            24,
+            1033,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            24,
+            1135,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-service",
+          "type": "select-one",
+          "label": "Hình thức nhận hàng",
+          "text": "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          "rect": [
+            24,
+            1234,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-slot",
+          "type": "select-one",
+          "label": "Lịch khả dụng",
+          "text": "Chọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          "rect": [
+            24,
+            1464.98,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-slot-error",
+          "described": [
+            [
+              "buyer-slot-error",
+              "Vui lòng chọn lịch khả dụng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": [
+            "Chọn ngày",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-04",
+            "2027-01-05",
+            "2027-01-06"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Cập nhật thông tin",
+          "text": "Cập nhật thông tin",
+          "rect": [
+            24,
+            1868.98,
+            342,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "invalidSlot390": {
+      "width": [
+        390,
+        390,
+        1977
+      ],
+      "focus": {
+        "tag": "SELECT",
+        "name": "Lịch khả dụng",
+        "valid": false,
+        "id": "buyer-slot"
+      },
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nSửa các trường báo lỗi để tiếp tục.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\n80.000 ₫ · dự kiến\n\n3.270.000 ₫\nSửa các trường báo lỗi để tiếp tục.\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nPhí dịch vụ dự kiến: 80.000 ₫\nKiểm tra lại phí và lịch trước khi thanh toán.\nLịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06\nVui lòng chọn lịch khả dụng.\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nGhi chú (không bắt buộc)\nCập nhật thông tin",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            177,
+            342,
+            34
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            24,
+            707,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            24,
+            1033,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            24,
+            1135,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-service",
+          "type": "select-one",
+          "label": "Hình thức nhận hàng",
+          "text": "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          "rect": [
+            24,
+            1234,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-slot",
+          "type": "select-one",
+          "label": "Lịch khả dụng",
+          "text": "Chọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          "rect": [
+            24,
+            1464.98,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": "true",
+          "desc": "buyer-slot-error",
+          "described": [
+            [
+              "buyer-slot-error",
+              "Vui lòng chọn lịch khả dụng.",
+              "rgb(166, 61, 50)"
+            ]
+          ],
+          "valid": false,
+          "options": [
+            "Chọn ngày",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-04",
+            "2027-01-05",
+            "2027-01-06"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Cập nhật thông tin",
+          "text": "Cập nhật thông tin",
+          "rect": [
+            24,
+            1868.98,
+            342,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "correctedStop390": {
+      "width": [
+        390,
+        390,
+        1979
+      ],
+      "focus": {
+        "tag": "SELECT",
+        "name": "Lịch khả dụng",
+        "valid": true,
+        "id": "buyer-slot"
+      },
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\n80.000 ₫ · dự kiến\n\n3.270.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nPhí dịch vụ dự kiến: 80.000 ₫\nLịch đã chọn: 2026-12-30\nKiểm tra lại phí và lịch trước khi thanh toán.\nLịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua",
+          "text": "Thông tin người mua",
+          "rect": [
+            24,
+            177,
+            342,
+            34
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            24,
+            707,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            24,
+            1033,
+            342,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            24,
+            1135,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-service",
+          "type": "select-one",
+          "label": "Hình thức nhận hàng",
+          "text": "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          "rect": [
+            24,
+            1234,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-slot",
+          "type": "select-one",
+          "label": "Lịch khả dụng",
+          "text": "Chọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          "rect": [
+            24,
+            1492.98,
+            342,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn ngày",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-04",
+            "2027-01-05",
+            "2027-01-06"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "text": "Tiếp tục thanh toán",
+          "rect": [
+            24,
+            1870.98,
+            342,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    },
+    "correctedStop1440": {
+      "width": [
+        1440,
+        1440,
+        1880
+      ],
+      "focus": {
+        "tag": "SELECT",
+        "name": "Lịch khả dụng",
+        "valid": true,
+        "id": "buyer-slot"
+      },
+      "route": "/checkout",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\nNhập dữ liệu cần để liên hệ và giao đúng đơn này.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\n80.000 ₫ · dự kiến\nTổng dự kiến\n3.270.000 ₫\n\nPhí theo dịch vụ đã chọn; tổng tiền sẽ được xác nhận trước khi thanh toán.\n\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\n\nĐăng nhập để dùng thông tin giao hàng đã lưu\n\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nHình thức nhận hàng\nChọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫\nGiao tiêu chuẩn · TP. Hồ Chí Minh\nPhí dịch vụ dự kiến: 80.000 ₫\nLịch đã chọn: 2026-12-30\nKiểm tra lại phí và lịch trước khi thanh toán.\nLịch khả dụng\nChọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06\nLắp đặt theo sản phẩm · 150.000 ₫/sp\nLắp đặt Ghế băng Mộc · Gỗ tự nhiên\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "H1",
+          "id": "",
+          "type": null,
+          "label": "Thông tin người mua và giao hàng",
+          "text": "Thông tin người mua và giao hàng",
+          "rect": [
+            64,
+            160,
+            820.03,
+            38
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": null,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": null,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "text": null,
+          "rect": [
+            64,
+            562,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "text": null,
+          "rect": [
+            64,
+            900,
+            820.03,
+            52
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "text": "Chọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác",
+          "rect": [
+            64,
+            1006,
+            820.03,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-service",
+          "type": "select-one",
+          "label": "Hình thức nhận hàng",
+          "text": "Chọn dịch vụ\nGiao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫\nNhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫",
+          "rect": [
+            64,
+            1109,
+            820.03,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn dịch vụ",
+            "Giao tiêu chuẩn · TP. Hồ Chí Minh · 80.000 ₫",
+            "Nhận tại điểm GRIP mẫu · TP. Hồ Chí Minh · 0 ₫"
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-slot",
+          "type": "select-one",
+          "label": "Lịch khả dụng",
+          "text": "Chọn ngày\n2026-12-30\n2026-12-31\n2027-01-01\n2027-01-02\n2027-01-03\n2027-01-04\n2027-01-05\n2027-01-06",
+          "rect": [
+            64,
+            1375.98,
+            820.03,
+            49
+          ],
+          "border": "rgb(217, 208, 197)",
+          "color": "rgb(36, 33, 29)",
+          "outline": "solid",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": [
+            "Chọn ngày",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-04",
+            "2027-01-05",
+            "2027-01-06"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "text": "Tiếp tục thanh toán",
+          "rect": [
+            64,
+            1751.98,
+            260,
+            48
+          ],
+          "border": "rgb(36, 33, 29)",
+          "color": "rgb(255, 253, 249)",
+          "outline": "none",
+          "disabled": false,
+          "invalid": null,
+          "desc": null,
+          "described": null,
+          "valid": true,
+          "options": null
+        }
+      ]
+    }
+  },
+  "network": [
+    {
+      "method": "GET",
+      "route": "/api/v1/catalog/products/moc",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/promotions/catalog-prices",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/products/moc/reviews",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/catalog/products/moc/recommendations",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/catalog/products/moc/resolve",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/checkout/options",
+      "status": 200
+    }
+  ],
+  "unexpected_blocked_requests": [],
+  "local_screenshot_sha256": {
+    "initial1440.png": "ed01b8a4bbb83bdb0b65bfa2b4e91f413febd2163f052ca444e800540bffee1b",
+    "filled1440.png": "636ab4becd159d9ee37b42713da20b9db106f123eeccae7ee8ace319354475ed",
+    "invalid1440.png": "868853079ecad072b07a333444973278ea2b418e93bdb8faf0df4d408987cade",
+    "invalid390.png": "fc3a8df254884abc900af8d11e0abc2795a673b7d80b7032900e85da609befb7",
+    "phoneCorrectedAddressEmpty390.png": "f7c6b97510e60be5c727857a6f63f26b85d12cb74035a35341194d26882cea7f",
+    "invalidAddress390.png": "edddf1bdba9b6cef4b22e715ceebf85b35c2c0d2334c668f515d24e017095426",
+    "zoneCorrected390.png": "ebf1d6114644a6b61887e93321c080177dfee6edd17cf58a0c2c72c580f92034",
+    "invalidService390.png": "22cdc176249a67b899e46106874aac37187289e8fc95db6bbc2884fedd6626f7",
+    "serviceCorrected390.png": "ed0b1833d672b5b470cd0d471cbccbf324436d9834c12175f1b4e658f8b9e5f4",
+    "invalidSlot390.png": "42eeb66262d3afdbe8d31f4fc727b82c6a8cc5c0a4c748f97be6587276ddcf79",
+    "correctedStop390.png": "092b610d73c0133c5de84cfa808c4342b4eb9c060c962c1615766685e1872196",
+    "correctedStop1440.png": "c1edc7b5102efbf0bb70eb50c0b089ff031d86d0cc0b9131db811994f35cc56e"
+  },
+  "extras": {
+    "retained": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "dangerStyle": [
+      [
+        "buyer-phone",
+        "rgb(217, 208, 197)",
+        "rgb(166, 61, 50)",
+        "2px",
+        "none"
+      ],
+      [
+        "buyer-zone",
+        "rgb(217, 208, 197)",
+        "rgb(166, 61, 50)",
+        "2px",
+        "none"
+      ]
+    ],
+    "allFieldDanger": [
+      [
+        "buyer-slot",
+        "rgb(217, 208, 197)",
+        "rgb(166, 61, 50)",
+        "2px",
+        "none"
+      ]
+    ]
+  }
+}
