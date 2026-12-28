@@ -1,10 +1,12 @@
 <script lang="ts">
+ import './account-visual.css';
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
  import {savedSelections,refreshSavedSelections} from './selection-saved';import {myBusinesses,type Business} from './membership';import { onMount } from 'svelte'; import * as data from './account-data'; import {viewer} from './session';
  import {api,LIVE, messageOf } from './api'; import { signOut, type Person } from './session'; import { savedIds,refreshSaved } from './saved';import {orders as demoOrders} from '../commerce/cart';import {formatPrice} from '../storefront/catalog';
  import { loadValue, saveValue, isRecord } from './storage';
  import Membership from './Membership.svelte';
  let {url,person}:{url:URL;person:Person}=$props();
+ let navOpen=$state(false);
  let section=$derived(url.pathname.split('/')[2]||'overview');
  const sections = [['overview','Tổng quan'],['orders','Đơn hàng'],['delivery','Thông tin giao hàng'],['saved','Đã lưu'],['personal','Thông tin cá nhân'],['security','Đăng nhập & bảo mật'],['membership','Doanh nghiệp']];
  const hrefFor=(slug:string)=>slug==='overview'?'#/account':slug==='orders'?'#/orders':'#/account/'+slug;
@@ -41,8 +43,9 @@
 </script>
 <section class={['ab account-page',{overview:section==='overview'}]}>
  <div class="account-grid">
- <nav class="nav" aria-label="Tài khoản"><strong style="padding:8px 24px">Tài khoản của tôi</strong>
- {#each sections as s}<a href={hrefFor(s[0])} class={{active:section===s[0]}} aria-current={section===s[0]?'page':undefined}>{s[1]}</a>{/each}
+ <div class="account-mobile-nav"><a href="#/account">← Tài khoản</a><button type="button" aria-expanded={navOpen} aria-controls="account-navigation" onclick={()=>navOpen=!navOpen}>Các mục tài khoản {navOpen?'−':'+'}</button></div>
+ <nav class={['nav',{expanded:navOpen}]} id="account-navigation" aria-label="Tài khoản"><strong style="padding:8px 24px">Tài khoản của tôi</strong>
+ {#each sections as s}<a href={hrefFor(s[0])} class={{active:section===s[0]}} aria-current={section===s[0]?'page':undefined} onclick={()=>navOpen=false}>{s[1]}</a>{/each}
  <button onclick={logout}>Đăng xuất</button></nav>
  <article class="stack">
  {#if section==='overview'}
