@@ -1,0 +1,3 @@
+# R27 Catalog integration checkpoint
+
+Exact R26 base `0094d3e3f7802212b13d80f5745fd0e64cc49ba1`, owner head `5d6b4e9c4293855996b556ab99f98b5ba6834334` from R25; all four delta paths disjoint from R26. FE runtime and test blobs checked locally; owner docs blob verified remote. Integrated FE68/68, Svelte0/0, production LIVE build. Actual local Catalog rail 390/1440 passed persisted scope counts including inactive SKU, true fixed values/dimensions/technical/default, Pack refresh, keyboard mobile disclosure, desktop open, unchanged private product and no overflow. Ordinary isolated synthetic staff draft/SKU only. No order/review/publication or outbound. B2B, PDP and Content final heads pending; this is incremental checkpoint, not full release. Backend unchanged R26.
