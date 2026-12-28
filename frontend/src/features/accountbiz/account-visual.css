@@ -40,11 +40,6 @@
  .account-page:not(.overview) .nav strong{display:none}
  .account-page:not(.overview) .nav a,.account-page:not(.overview) .nav button{white-space:normal;padding:10px 16px;min-height:44px}
  .account-page:has(.membership-context-chooser) .account-mobile-nav{display:none}
- .ab .membership-context-chooser{padding:32px 23px 44px;min-height:560px;gap:24px}
- .ab .membership-context-chooser legend{margin-bottom:12px}
- .ab .membership-context-chooser .context-choice{padding:12px 19px}
- .ab .context-note{margin:0 0 8px}
- .ab .context-continue{width:100%}
 }
 /* Focused member confirmation for 1079:21039 / 1080:21183. Modal styles scoped to Account. */
 .account-confirm .member-confirm-note{color:var(--muted);font-size:14px;line-height:20px;margin:0}
@@ -111,4 +106,14 @@
  .auth-grid .auth-card .auth-mobile-help{display:block;font-size:13px;line-height:19px;margin:68px 0 0;overflow-wrap:anywhere}
  .auth-grid .auth-card .auth-note+.auth-mobile-help{margin-top:12px}
  .auth-grid .auth-card .auth-submit,.auth-grid .auth-card .auth-note+.auth-submit{margin-top:auto;padding-top:20px}
+}
+
+/* Direct context chooser frames 1079:20978 (720px) and 1109:1004 (390px).
+   Use the existing compact desktop chooser at 720; only phone widths stretch Continue. */
+@media(max-width:639px){
+ .ab .membership-context-chooser{padding:32px 23px 44px;min-height:560px;gap:24px}
+ .ab .membership-context-chooser legend{margin-bottom:12px}
+ .ab .membership-context-chooser .context-choice{padding:12px 19px}
+ .ab .context-note{margin:0 0 8px}
+ .ab .context-continue{width:100%}
 }
