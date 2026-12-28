@@ -1,0 +1,8 @@
+# R32 Add address future-use footer
+Frozen 918f347ab57acbbf5a84247742a9ff456d39bdb5. Existing normal synthetic signed-in account, standard opaque runtime; actual ordinary UI only, no saved address/account/password/order/review/outbound, app source/dev tests/DB/cache/launcher internals, source retrieval. Prior R30 independently identified mobile Add text omission in existing Foundation-derived 840:2111 (390×780) source. R32 current **27/27 scoped independent assertions PASS**.
+
+- At 320×780 and 390×780, ordinary empty delivery → Thêm địa chỉ opens unsubmitted Add; exact “Thông tin này có thể dùng cho các lần mua sau.” visible exactly once below save/cancel. At 320 footer x24,y729,w272,h38, natural 2 lines; at 390 x24,y729,w342,h19, one line; all actual text ranges inside viewport. Screenshot inspected: footer below inline form, source explanatory copy restored, no claim of unrelated geometry/pixel parity. 320 no native reference.
+- At 720×780 and 1440×900, Add footer absent as intended (desktop derived Add has no such footer); no duplicate mobile/desktop leakage.
+- At all four widths current supported nickname, recipient/contact, address, default checkbox, Save and Cancel visible; controls inside horizontal viewport. No actual save invoked.
+- Opening Add has zero observed Account/order mutation; ordinary Hủy restores empty state and exactly one normal empty-delivery future-use footer; zero writes after cancellation at each width. Entire scoped flow no Account/order writes.
+- Current local QA evidence /workspace/shared/grip-qa-results/account-r32-add-footer/ and adjacent metadata actual screenshot hashes/geometry. No original bytes or private data archived. No account mutation, no order, no 100% SRS/Figma or full visual-parity claim.
