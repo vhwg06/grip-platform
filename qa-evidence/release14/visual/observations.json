@@ -1,0 +1,2348 @@
+{
+  "candidate": "14bc230ab7f3fca270db276daf8b34639a7e3c96",
+  "browser": "158.0.8127.0",
+  "promotionActivated": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, quản trị sản phẩm\":\n    - /url: \"#/admin/products\"\n    - text: GRIP\n  - navigation \"Quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n  - text: QA admin Quản trị\n- main:\n  - text: Phiên quản trị\n  - button \"Đăng xuất\"\n  - navigation \"Nghiệp vụ quản trị\":\n    - link \"Sản phẩm\":\n      - /url: \"#/admin/products\"\n    - link \"Danh mục & thuộc tính\":\n      - /url: \"#/admin/references\"\n    - link \"Khuyến mãi\":\n      - /url: \"#/admin/promotions\"\n    - link \"Đơn hàng\":\n      - /url: \"#/admin/orders\"\n    - link \"Checkout\":\n      - /url: \"#/admin/checkout\"\n    - link \"Hậu mãi\":\n      - /url: \"#/admin/aftersales\"\n    - link \"Business Solutions\":\n      - /url: \"#/admin/business\"\n    - link \"Khách hàng\":\n      - /url: \"#/admin/customers\"\n    - link \"Doanh nghiệp\":\n      - /url: \"#/admin/membership\"\n    - link \"Đánh giá\":\n      - /url: \"#/admin/reviews\"\n    - link \"Nội dung\":\n      - /url: \"#/admin/content\"\n    - link \"Quyền truy cập\":\n      - /url: \"#/admin/access\"\n  - link \"← Khuyến mãi\":\n    - /url: \"#/admin/promotions\"\n  - heading \"QA Figma coupon pilot\" [level=1]\n  - paragraph: Quản lý mã khuyến mãi và giảm giá tự động.\n  - status: Đã kích hoạt.\n  - heading \"GRIP10\" [level=2]\n  - text: Đang áp dụng\n  - term: Giảm\n  - definition: −5%\n  - term: Áp dụng cho\n  - definition: Tất cả sản phẩm\n  - term: Đơn tối thiểu\n  - definition: 0 ₫\n  - term: Thời gian\n  - definition: 08:10:00 28/12/2026 → 09:10:00 29/12/2026\n  - term: Đã sử dụng\n  - definition: 0 / không giới hạn\n  - button \"Chỉnh sửa\" [disabled]\n  - button \"Tắt khuyến mãi\"",
+  "applied": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - text: Checkout\n  - link \"Thoát\":\n    - /url: \"#/catalog\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm Ghế băng Mộc× 1\n    - strong: 3.030.500 ₫\n    - text: Ghế băng Noma× 2\n    - strong: 4.712.000 ₫\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n    - term: Giảm giá Mã khuyến mãi · GRIP10\n    - definition: −407.500 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 7.742.500 ₫\n    - paragraph: Mã được kiểm tra lại khi giỏ hàng đổi.\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - text: 3.190.000 ₫ · Ưu đãi\n      - strong: 3.030.500 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - text: 4.960.000 ₫ · Ưu đãi\n      - strong: 4.712.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng· 2 mặt hàng\n  - paragraph: Điều chỉnh số lượng\n  - paragraph: Thay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n  - text: Mã khuyến mãi\n  - status: Đã áp dụng GRIP10· Giảm 407.500 ₫\n  - button \"Gỡ mã\"\n  - button \"Tiếp tục đặt hàng\"\n  - paragraph: Bạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+  "states": [
+    {
+      "name": "applied",
+      "width": 1440,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - text: Checkout\n  - link \"Thoát\":\n    - /url: \"#/catalog\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm Ghế băng Mộc× 1\n    - strong: 3.030.500 ₫\n    - text: Ghế băng Noma× 2\n    - strong: 4.712.000 ₫\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n    - term: Giảm giá Mã khuyến mãi · GRIP10\n    - definition: −407.500 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 7.742.500 ₫\n    - paragraph: Mã được kiểm tra lại khi giỏ hàng đổi.\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - text: 3.190.000 ₫ · Ưu đãi\n      - strong: 3.030.500 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - text: 4.960.000 ₫ · Ưu đãi\n      - strong: 4.712.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng· 2 mặt hàng\n  - paragraph: Điều chỉnh số lượng\n  - paragraph: Thay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n  - text: Mã khuyến mãi\n  - status: Đã áp dụng GRIP10· Giảm 407.500 ₫\n  - button \"Gỡ mã\"\n  - button \"Tiếp tục đặt hàng\"\n  - paragraph: Bạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "geometry": {
+        "w": 1440,
+        "h": 1080,
+        "sw": 1440,
+        "sh": 1080,
+        "title": "Giỏ hàng của bạn · GRIP",
+        "nodes": [
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "GRIP\nCheckout\nThoát",
+            "rect": [
+              0,
+              0,
+              1440,
+              64
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "",
+            "weight": "400"
+          },
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "Giỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.",
+            "rect": [
+              64,
+              160,
+              820.03125,
+              82
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "H1",
+            "role": null,
+            "text": "Giỏ hàng của bạn",
+            "rect": [
+              64,
+              160,
+              820.03125,
+              38
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "ASIDE",
+            "role": null,
+            "text": "Tóm tắt đơn hàng\n3 sản phẩm\nGhế băng Mộc× 1\n3.030.500 ₫\nGhế băng Noma× 2\n4.712.000 ₫\nTạm tính\n8.150.000 ₫\nGiảm giá\nMã khuyến mãi · GRIP10\n−407.500 ₫\nGiao/nhận hàng\nTính sau khi chọ",
+            "rect": [
+              967.96875,
+              160,
+              408.03125,
+              720
+            ],
+            "bg": "rgb(241, 236, 228)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Tóm tắt đơn hàng",
+            "rect": [
+              991.96875,
+              192,
+              360.03125,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Sản phẩm",
+            "rect": [
+              64,
+              266,
+              820.03125,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              160,
+              381.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              194,
+              381.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              660.796875,
+              350,
+              28,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              703.796875,
+              350,
+              28,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              160,
+              509.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              194,
+              509.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              656.796875,
+              478,
+              28,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              699.796875,
+              478,
+              28,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "text": "Mã khuyến mãi\n\nĐã áp dụng GRIP10· Giảm 407.500 ₫\n\nGỡ mã",
+            "rect": [
+              64,
+              680,
+              820.03125,
+              68.1875
+            ],
+            "bg": "color(srgb 0.902118 0.923451 0.896941)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid color(srgb 0.779765 0.837569 0.797529)",
+            "weight": "400"
+          },
+          {
+            "tag": "P",
+            "role": "status",
+            "text": "Đã áp dụng GRIP10· Giảm 407.500 ₫",
+            "rect": [
+              84,
+              717,
+              219.03125,
+              18.1875
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(47, 107, 80)",
+            "border": "0px none rgb(47, 107, 80)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Gỡ mã",
+            "rect": [
+              801.03125,
+              694.09375,
+              63,
+              40
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Tiếp tục đặt hàng",
+            "rect": [
+              64,
+              804.1875,
+              220,
+              48
+            ],
+            "bg": "rgb(36, 33, 29)",
+            "fg": "rgb(255, 253, 249)",
+            "border": "1px solid rgb(36, 33, 29)",
+            "weight": "500"
+          }
+        ],
+        "main": 1
+      }
+    },
+    {
+      "name": "applied",
+      "width": 390,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng, 3 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"3\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": \"Xem đơn Tiếp theo: Người mua & giao hàng\"\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n    - term: Giảm giá Mã khuyến mãi · GRIP10\n    - definition: −407.500 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 7.742.500 ₫\n    - paragraph: Mã được kiểm tra lại khi giỏ hàng đổi.\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - text: 3.190.000 ₫ · Ưu đãi\n      - strong: 3.030.500 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - text: 4.960.000 ₫ · Ưu đãi\n      - strong: 4.712.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng· 2 mặt hàng\n  - paragraph: Điều chỉnh số lượng\n  - paragraph: Thay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n  - text: Mã khuyến mãi\n  - status: Đã áp dụng GRIP10· Giảm 407.500 ₫\n  - button \"Gỡ mã\"\n  - button \"Tiếp tục đặt hàng\"\n  - paragraph: Bạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "geometry": {
+        "w": 390,
+        "h": 844,
+        "sw": 390,
+        "sh": 1385,
+        "title": "Giỏ hàng của bạn · GRIP",
+        "nodes": [
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "GRIP\n3",
+            "rect": [
+              0,
+              0,
+              390,
+              64
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "",
+            "weight": "400"
+          },
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "Giỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.",
+            "rect": [
+              24,
+              169,
+              342,
+              78
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "H1",
+            "role": null,
+            "text": "Giỏ hàng của bạn",
+            "rect": [
+              24,
+              169,
+              342,
+              34
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "ASIDE",
+            "role": null,
+            "text": "Tóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n8.150.000 ₫\nGiảm giá\nMã khuyến mãi · GRIP10\n−407.500 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n7.742.500 ₫\n\nMã được kiểm tra lại khi ",
+            "rect": [
+              24,
+              271,
+              342,
+              314
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Tóm tắt đơn hàng",
+            "rect": [
+              43,
+              290,
+              304,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Sản phẩm",
+            "rect": [
+              24,
+              609,
+              342,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              105,
+              719.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              127,
+              719.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              105,
+              753.96875,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              160,
+              753.96875,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              105,
+              889.953125,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              127,
+              889.953125,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              105,
+              923.9375,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              160,
+              923.9375,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "text": "Mã khuyến mãi\n\nĐã áp dụng GRIP10· Giảm 407.500 ₫\n\nGỡ mã",
+            "rect": [
+              24,
+              1130.9375,
+              342,
+              68.1875
+            ],
+            "bg": "color(srgb 0.902118 0.923451 0.896941)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid color(srgb 0.779765 0.837569 0.797529)",
+            "weight": "400"
+          },
+          {
+            "tag": "P",
+            "role": "status",
+            "text": "Đã áp dụng GRIP10· Giảm 407.500 ₫",
+            "rect": [
+              44,
+              1167.9375,
+              219.03125,
+              18.1875
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(47, 107, 80)",
+            "border": "0px none rgb(47, 107, 80)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Gỡ mã",
+            "rect": [
+              283,
+              1145.03125,
+              63,
+              40
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Tiếp tục đặt hàng",
+            "rect": [
+              24,
+              1223.125,
+              342,
+              48
+            ],
+            "bg": "rgb(128, 95, 36)",
+            "fg": "rgb(255, 253, 249)",
+            "border": "1px solid rgba(0, 0, 0, 0)",
+            "weight": "500"
+          }
+        ],
+        "main": 1
+      }
+    },
+    {
+      "name": "reprice-plus",
+      "width": 390,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng, 4 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"4\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": \"Xem đơn Tiếp theo: Người mua & giao hàng\"\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 4 sản phẩm\n    - term: Tạm tính\n    - definition: 10.630.000 ₫\n    - term: Giảm giá Mã khuyến mãi · GRIP10\n    - definition: −531.500 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 10.098.500 ₫\n    - paragraph: Mã được kiểm tra lại khi giỏ hàng đổi.\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - text: 3.190.000 ₫ · Ưu đãi\n      - strong: 3.030.500 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"3\"\n        - button \"Tăng số lượng\": +\n      - text: 7.440.000 ₫ · Ưu đãi\n      - strong: 7.068.000 ₫\n  - paragraph: 4 sản phẩm trong giỏ hàng· 2 mặt hàng\n  - paragraph: Điều chỉnh số lượng\n  - paragraph: Thay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n  - text: Mã khuyến mãi\n  - status: Đã áp dụng GRIP10· Giảm 531.500 ₫\n  - button \"Gỡ mã\"\n  - button \"Tiếp tục đặt hàng\"\n  - paragraph: Bạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "geometry": {
+        "w": 390,
+        "h": 844,
+        "sw": 390,
+        "sh": 1385,
+        "title": "Giỏ hàng của bạn · GRIP",
+        "nodes": [
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "GRIP\n4",
+            "rect": [
+              0,
+              0,
+              390,
+              64
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "",
+            "weight": "400"
+          },
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "Giỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.",
+            "rect": [
+              24,
+              169,
+              342,
+              78
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "H1",
+            "role": null,
+            "text": "Giỏ hàng của bạn",
+            "rect": [
+              24,
+              169,
+              342,
+              34
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "ASIDE",
+            "role": null,
+            "text": "Tóm tắt đơn hàng\n4 sản phẩm\nTạm tính\n10.630.000 ₫\nGiảm giá\nMã khuyến mãi · GRIP10\n−531.500 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n10.098.500 ₫\n\nMã được kiểm tra lại kh",
+            "rect": [
+              24,
+              271,
+              342,
+              314
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Tóm tắt đơn hàng",
+            "rect": [
+              43,
+              290,
+              304,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Sản phẩm",
+            "rect": [
+              24,
+              609,
+              342,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              105,
+              719.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              127,
+              719.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              105,
+              753.96875,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              160,
+              753.96875,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              105,
+              889.953125,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              127,
+              889.953125,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              105,
+              923.9375,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              160,
+              923.9375,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "text": "Mã khuyến mãi\n\nĐã áp dụng GRIP10· Giảm 531.500 ₫\n\nGỡ mã",
+            "rect": [
+              24,
+              1130.9375,
+              342,
+              68.1875
+            ],
+            "bg": "color(srgb 0.902118 0.923451 0.896941)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid color(srgb 0.779765 0.837569 0.797529)",
+            "weight": "400"
+          },
+          {
+            "tag": "P",
+            "role": "status",
+            "text": "Đã áp dụng GRIP10· Giảm 531.500 ₫",
+            "rect": [
+              44,
+              1167.9375,
+              218.03125,
+              18.1875
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(47, 107, 80)",
+            "border": "0px none rgb(47, 107, 80)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Gỡ mã",
+            "rect": [
+              283,
+              1145.03125,
+              63,
+              40
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Tiếp tục đặt hàng",
+            "rect": [
+              24,
+              1223.125,
+              342,
+              48
+            ],
+            "bg": "rgb(128, 95, 36)",
+            "fg": "rgb(255, 253, 249)",
+            "border": "1px solid rgba(0, 0, 0, 0)",
+            "weight": "500"
+          }
+        ],
+        "main": 1
+      }
+    },
+    {
+      "name": "reprice-back",
+      "width": 1440,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - text: Checkout\n  - link \"Thoát\":\n    - /url: \"#/catalog\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm Ghế băng Mộc× 1\n    - strong: 3.030.500 ₫\n    - text: Ghế băng Noma× 2\n    - strong: 4.712.000 ₫\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n    - term: Giảm giá Mã khuyến mãi · GRIP10\n    - definition: −407.500 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 7.742.500 ₫\n    - paragraph: Mã được kiểm tra lại khi giỏ hàng đổi.\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - text: 3.190.000 ₫ · Ưu đãi\n      - strong: 3.030.500 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - text: 4.960.000 ₫ · Ưu đãi\n      - strong: 4.712.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng· 2 mặt hàng\n  - paragraph: Điều chỉnh số lượng\n  - paragraph: Thay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n  - text: Mã khuyến mãi\n  - status: Đã áp dụng GRIP10· Giảm 407.500 ₫\n  - button \"Gỡ mã\"\n  - button \"Tiếp tục đặt hàng\"\n  - paragraph: Bạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "geometry": {
+        "w": 1440,
+        "h": 1080,
+        "sw": 1440,
+        "sh": 1080,
+        "title": "Giỏ hàng của bạn · GRIP",
+        "nodes": [
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "GRIP\nCheckout\nThoát",
+            "rect": [
+              0,
+              0,
+              1440,
+              64
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "",
+            "weight": "400"
+          },
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "Giỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.",
+            "rect": [
+              64,
+              160,
+              820.03125,
+              82
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "H1",
+            "role": null,
+            "text": "Giỏ hàng của bạn",
+            "rect": [
+              64,
+              160,
+              820.03125,
+              38
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "ASIDE",
+            "role": null,
+            "text": "Tóm tắt đơn hàng\n3 sản phẩm\nGhế băng Mộc× 1\n3.030.500 ₫\nGhế băng Noma× 2\n4.712.000 ₫\nTạm tính\n8.150.000 ₫\nGiảm giá\nMã khuyến mãi · GRIP10\n−407.500 ₫\nGiao/nhận hàng\nTính sau khi chọ",
+            "rect": [
+              967.96875,
+              160,
+              408.03125,
+              720
+            ],
+            "bg": "rgb(241, 236, 228)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Tóm tắt đơn hàng",
+            "rect": [
+              991.96875,
+              192,
+              360.03125,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Sản phẩm",
+            "rect": [
+              64,
+              266,
+              820.03125,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              160,
+              381.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              194,
+              381.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              660.796875,
+              350,
+              28,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              703.796875,
+              350,
+              28,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              160,
+              509.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              194,
+              509.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              656.796875,
+              478,
+              28,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              699.796875,
+              478,
+              28,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "text": "Mã khuyến mãi\n\nĐã áp dụng GRIP10· Giảm 407.500 ₫\n\nGỡ mã",
+            "rect": [
+              64,
+              680,
+              820.03125,
+              68.1875
+            ],
+            "bg": "color(srgb 0.902118 0.923451 0.896941)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid color(srgb 0.779765 0.837569 0.797529)",
+            "weight": "400"
+          },
+          {
+            "tag": "P",
+            "role": "status",
+            "text": "Đã áp dụng GRIP10· Giảm 407.500 ₫",
+            "rect": [
+              84,
+              717,
+              219.03125,
+              18.1875
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(47, 107, 80)",
+            "border": "0px none rgb(47, 107, 80)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Gỡ mã",
+            "rect": [
+              801.03125,
+              694.09375,
+              63,
+              40
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Tiếp tục đặt hàng",
+            "rect": [
+              64,
+              804.1875,
+              220,
+              48
+            ],
+            "bg": "rgb(36, 33, 29)",
+            "fg": "rgb(255, 253, 249)",
+            "border": "1px solid rgb(36, 33, 29)",
+            "weight": "500"
+          }
+        ],
+        "main": 1
+      }
+    },
+    {
+      "name": "removed",
+      "width": 1440,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - text: Checkout\n  - link \"Thoát\":\n    - /url: \"#/catalog\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm Ghế băng Mộc× 1\n    - strong: 3.190.000 ₫\n    - text: Ghế băng Noma× 2\n    - strong: 4.960.000 ₫\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - strong: 4.960.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng\n  - group:\n    - text: Mã khuyến mãi Mã khuyến mãi\n    - textbox \"Mã khuyến mãi\":\n      - /placeholder: Nhập mã khuyến mãi\n    - button \"Áp dụng\"\n  - button \"Tiếp tục đặt hàng\"",
+      "geometry": {
+        "w": 1440,
+        "h": 1080,
+        "sw": 1440,
+        "sh": 1080,
+        "title": "Giỏ hàng của bạn · GRIP",
+        "nodes": [
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "GRIP\nCheckout\nThoát",
+            "rect": [
+              0,
+              0,
+              1440,
+              64
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "",
+            "weight": "400"
+          },
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "Giỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.",
+            "rect": [
+              64,
+              153,
+              820.03125,
+              82
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "H1",
+            "role": null,
+            "text": "Giỏ hàng của bạn",
+            "rect": [
+              64,
+              153,
+              820.03125,
+              38
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "ASIDE",
+            "role": null,
+            "text": "Tóm tắt đơn hàng\n3 sản phẩm\nGhế băng Mộc× 1\n3.190.000 ₫\nGhế băng Noma× 2\n4.960.000 ₫\nTạm tính\n8.150.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n8.150.000 ₫",
+            "rect": [
+              967.96875,
+              153,
+              408.03125,
+              371
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Tóm tắt đơn hàng",
+            "rect": [
+              996.96875,
+              182,
+              350.03125,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Sản phẩm",
+            "rect": [
+              64,
+              259,
+              820.03125,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              173,
+              372.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              195,
+              372.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              659.640625,
+              339,
+              36,
+              36
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              722.640625,
+              339,
+              36,
+              36
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              173,
+              496.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              195,
+              496.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              659.640625,
+              463,
+              36,
+              36
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              722.640625,
+              463,
+              36,
+              36
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "SUMMARY",
+            "role": null,
+            "text": "Mã khuyến mãi",
+            "rect": [
+              64,
+              628,
+              820.03125,
+              24
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "INPUT",
+            "role": null,
+            "text": "Nhập mã khuyến mãi",
+            "rect": [
+              64,
+              664,
+              252,
+              52
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Áp dụng",
+            "rect": [
+              328,
+              670,
+              87.40625,
+              40
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Tiếp tục đặt hàng",
+            "rect": [
+              64,
+              763,
+              158.40625,
+              48
+            ],
+            "bg": "rgb(128, 95, 36)",
+            "fg": "rgb(255, 253, 249)",
+            "border": "1px solid rgba(0, 0, 0, 0)",
+            "weight": "500"
+          }
+        ],
+        "main": 1
+      }
+    },
+    {
+      "name": "invalid",
+      "width": 1440,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - text: Checkout\n  - link \"Thoát\":\n    - /url: \"#/catalog\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": Xem đơn Người mua & giao hàng Thanh toán Kiểm tra & đặt\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm Ghế băng Mộc× 1\n    - strong: 3.190.000 ₫\n    - text: Ghế băng Noma× 2\n    - strong: 4.960.000 ₫\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - strong: 4.960.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng\n  - group:\n    - text: Mã khuyến mãi· QA-NOT-VALID Mã khuyến mãi\n    - textbox \"Mã khuyến mãi\":\n      - /placeholder: Nhập mã khuyến mãi\n      - text: QA-NOT-VALID\n    - button \"Áp dụng\"\n    - button \"Gỡ mã\"\n    - status: Mã không hợp lệ.\n  - button \"Tiếp tục đặt hàng\" [disabled]",
+      "geometry": {
+        "w": 1440,
+        "h": 1080,
+        "sw": 1440,
+        "sh": 1080,
+        "title": "Giỏ hàng của bạn · GRIP",
+        "nodes": [
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "GRIP\nCheckout\nThoát",
+            "rect": [
+              0,
+              0,
+              1440,
+              64
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "",
+            "weight": "400"
+          },
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "Giỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.",
+            "rect": [
+              64,
+              153,
+              820.03125,
+              82
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "H1",
+            "role": null,
+            "text": "Giỏ hàng của bạn",
+            "rect": [
+              64,
+              153,
+              820.03125,
+              38
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "ASIDE",
+            "role": null,
+            "text": "Tóm tắt đơn hàng\n3 sản phẩm\nGhế băng Mộc× 1\n3.190.000 ₫\nGhế băng Noma× 2\n4.960.000 ₫\nTạm tính\n8.150.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n8.150.000 ₫",
+            "rect": [
+              967.96875,
+              153,
+              408.03125,
+              371
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Tóm tắt đơn hàng",
+            "rect": [
+              996.96875,
+              182,
+              350.03125,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Sản phẩm",
+            "rect": [
+              64,
+              259,
+              820.03125,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              173,
+              372.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              195,
+              372.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              659.640625,
+              339,
+              36,
+              36
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              722.640625,
+              339,
+              36,
+              36
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              173,
+              496.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              195,
+              496.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              659.640625,
+              463,
+              36,
+              36
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              722.640625,
+              463,
+              36,
+              36
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "SUMMARY",
+            "role": null,
+            "text": "Mã khuyến mãi· QA-NOT-VALID",
+            "rect": [
+              64,
+              628,
+              820.03125,
+              24
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "INPUT",
+            "role": null,
+            "text": "Nhập mã khuyến mãi",
+            "rect": [
+              64,
+              664,
+              252,
+              52
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Áp dụng",
+            "rect": [
+              328,
+              670,
+              87.40625,
+              40
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(111, 103, 94)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Gỡ mã",
+            "rect": [
+              427.40625,
+              681,
+              39,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "P",
+            "role": "status",
+            "text": "Mã không hợp lệ.",
+            "rect": [
+              64,
+              716,
+              820.03125,
+              24
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Tiếp tục đặt hàng",
+            "rect": [
+              64,
+              799,
+              158.40625,
+              48
+            ],
+            "bg": "rgb(241, 236, 228)",
+            "fg": "rgb(111, 103, 94)",
+            "border": "1px solid rgba(0, 0, 0, 0)",
+            "weight": "500"
+          }
+        ],
+        "main": 1
+      }
+    },
+    {
+      "name": "invalid",
+      "width": 390,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng, 3 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"3\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": \"Xem đơn Tiếp theo: Người mua & giao hàng\"\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - strong: 3.190.000 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - strong: 4.960.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng\n  - group:\n    - text: Mã khuyến mãi· QA-NOT-VALID Mã khuyến mãi\n    - textbox \"Mã khuyến mãi\":\n      - /placeholder: Nhập mã khuyến mãi\n      - text: QA-NOT-VALID\n    - button \"Áp dụng\"\n    - button \"Gỡ mã\"\n    - status: Mã không hợp lệ.\n  - button \"Tiếp tục đặt hàng\" [disabled]",
+      "geometry": {
+        "w": 390,
+        "h": 844,
+        "sw": 390,
+        "sh": 1269,
+        "title": "Giỏ hàng của bạn · GRIP",
+        "nodes": [
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "GRIP\n3",
+            "rect": [
+              0,
+              0,
+              390,
+              64
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "",
+            "weight": "400"
+          },
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "Giỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.",
+            "rect": [
+              24,
+              169,
+              342,
+              78
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "H1",
+            "role": null,
+            "text": "Giỏ hàng của bạn",
+            "rect": [
+              24,
+              169,
+              342,
+              34
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "ASIDE",
+            "role": null,
+            "text": "Tóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n8.150.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n8.150.000 ₫",
+            "rect": [
+              24,
+              271,
+              342,
+              206
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Tóm tắt đơn hàng",
+            "rect": [
+              43,
+              290,
+              304,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Sản phẩm",
+            "rect": [
+              24,
+              501,
+              342,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              105,
+              611.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              127,
+              611.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              105,
+              639.984375,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              160,
+              639.984375,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              105,
+              769.96875,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              127,
+              769.96875,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              105,
+              797.96875,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              160,
+              797.96875,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "SUMMARY",
+            "role": null,
+            "text": "Mã khuyến mãi· QA-NOT-VALID",
+            "rect": [
+              24,
+              937.96875,
+              342,
+              24
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "INPUT",
+            "role": null,
+            "text": "Nhập mã khuyến mãi",
+            "rect": [
+              24,
+              973.96875,
+              252,
+              52
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Áp dụng",
+            "rect": [
+              24,
+              1037.96875,
+              87.40625,
+              40
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Gỡ mã",
+            "rect": [
+              123.40625,
+              1048.96875,
+              39,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "P",
+            "role": "status",
+            "text": "Mã không hợp lệ.",
+            "rect": [
+              24,
+              1077.96875,
+              342,
+              24
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Tiếp tục đặt hàng",
+            "rect": [
+              24,
+              1160.96875,
+              342,
+              48
+            ],
+            "bg": "rgb(241, 236, 228)",
+            "fg": "rgb(111, 103, 94)",
+            "border": "1px solid rgba(0, 0, 0, 0)",
+            "weight": "500"
+          }
+        ],
+        "main": 1
+      }
+    },
+    {
+      "name": "reapplied",
+      "width": 390,
+      "ax": "- link \"Đến nội dung chính\":\n  - /url: \"#grip-main\"\n- banner:\n  - link \"GRIP, trang chủ\":\n    - /url: \"#/catalog\"\n    - text: GRIP\n  - link \"Tìm kiếm\":\n    - /url: \"#/search\"\n  - navigation \"Tiện ích\":\n    - link \"Giỏ hàng, 3 sản phẩm\":\n      - /url: \"#/cart\"\n      - text: \"3\"\n    - button \"Mở menu\"\n- main:\n  - navigation \"Tiến trình đặt hàng\": \"Xem đơn Tiếp theo: Người mua & giao hàng\"\n  - heading \"Giỏ hàng của bạn\" [level=1]\n  - paragraph: Kiểm tra sản phẩm và số lượng trong giỏ hàng.\n  - complementary \"Tóm tắt đơn hàng\":\n    - heading \"Tóm tắt đơn hàng\" [level=2]\n    - text: 3 sản phẩm\n    - term: Tạm tính\n    - definition: 8.150.000 ₫\n    - term: Giảm giá Mã khuyến mãi · GRIP10\n    - definition: −407.500 ₫\n    - term: Giao/nhận hàng\n    - definition: Tính sau khi chọn dịch vụ\n    - term: Tạm tính\n    - definition: 7.742.500 ₫\n    - paragraph: Mã được kiểm tra lại khi giỏ hàng đổi.\n  - heading \"Sản phẩm\" [level=2]\n  - list:\n    - listitem:\n      - strong: Ghế băng Mộc\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Mộc\": Xóa\n      - button \"Lưu để mua sau Ghế băng Mộc\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Mộc\":\n        - button \"Giảm số lượng\" [disabled]: −\n        - status: \"1\"\n        - button \"Tăng số lượng\": +\n      - text: 3.190.000 ₫ · Ưu đãi\n      - strong: 3.030.500 ₫\n    - listitem:\n      - strong: Ghế băng Noma\n      - text: Gỗ tự nhiên\n      - button \"Xóa Ghế băng Noma\": Xóa\n      - button \"Lưu để mua sau Ghế băng Noma\": Lưu để mua sau\n      - group \"Số lượng Ghế băng Noma\":\n        - button \"Giảm số lượng\": −\n        - status: \"2\"\n        - button \"Tăng số lượng\": +\n      - text: 4.960.000 ₫ · Ưu đãi\n      - strong: 4.712.000 ₫\n  - paragraph: 3 sản phẩm trong giỏ hàng· 2 mặt hàng\n  - paragraph: Điều chỉnh số lượng\n  - paragraph: Thay đổi hoặc xóa sản phẩm trước khi đặt hàng.\n  - text: Mã khuyến mãi\n  - status: Đã áp dụng GRIP10· Giảm 407.500 ₫\n  - button \"Gỡ mã\"\n  - button \"Tiếp tục đặt hàng\"\n  - paragraph: Bạn vẫn có thể kiểm tra lại trước khi đặt hàng.",
+      "geometry": {
+        "w": 390,
+        "h": 844,
+        "sw": 390,
+        "sh": 1385,
+        "title": "Giỏ hàng của bạn · GRIP",
+        "nodes": [
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "GRIP\n3",
+            "rect": [
+              0,
+              0,
+              390,
+              64
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "",
+            "weight": "400"
+          },
+          {
+            "tag": "HEADER",
+            "role": null,
+            "text": "Giỏ hàng của bạn\n\nKiểm tra sản phẩm và số lượng trong giỏ hàng.",
+            "rect": [
+              24,
+              169,
+              342,
+              78
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "400"
+          },
+          {
+            "tag": "H1",
+            "role": null,
+            "text": "Giỏ hàng của bạn",
+            "rect": [
+              24,
+              169,
+              342,
+              34
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "ASIDE",
+            "role": null,
+            "text": "Tóm tắt đơn hàng\n3 sản phẩm\nTạm tính\n8.150.000 ₫\nGiảm giá\nMã khuyến mãi · GRIP10\n−407.500 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTạm tính\n7.742.500 ₫\n\nMã được kiểm tra lại khi ",
+            "rect": [
+              24,
+              271,
+              342,
+              314
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Tóm tắt đơn hàng",
+            "rect": [
+              43,
+              290,
+              304,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "H2",
+            "role": null,
+            "text": "Sản phẩm",
+            "rect": [
+              24,
+              609,
+              342,
+              30
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "0px none rgb(36, 33, 29)",
+            "weight": "600"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              105,
+              719.984375,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              127,
+              719.984375,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              105,
+              753.96875,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              160,
+              753.96875,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Xóa",
+            "rect": [
+              105,
+              889.953125,
+              22,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Lưu để mua sau",
+            "rect": [
+              127,
+              889.953125,
+              97,
+              18
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "−",
+            "rect": [
+              105,
+              923.9375,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "+",
+            "rect": [
+              160,
+              923.9375,
+              32,
+              32
+            ],
+            "bg": "rgb(255, 253, 249)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid rgb(217, 208, 197)",
+            "weight": "400"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "text": "Mã khuyến mãi\n\nĐã áp dụng GRIP10· Giảm 407.500 ₫\n\nGỡ mã",
+            "rect": [
+              24,
+              1130.9375,
+              342,
+              68.1875
+            ],
+            "bg": "color(srgb 0.902118 0.923451 0.896941)",
+            "fg": "rgb(36, 33, 29)",
+            "border": "1px solid color(srgb 0.779765 0.837569 0.797529)",
+            "weight": "400"
+          },
+          {
+            "tag": "P",
+            "role": "status",
+            "text": "Đã áp dụng GRIP10· Giảm 407.500 ₫",
+            "rect": [
+              44,
+              1167.9375,
+              219.03125,
+              18.1875
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(47, 107, 80)",
+            "border": "0px none rgb(47, 107, 80)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Gỡ mã",
+            "rect": [
+              283,
+              1145.03125,
+              63,
+              40
+            ],
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(128, 95, 36)",
+            "border": "0px none rgb(128, 95, 36)",
+            "weight": "500"
+          },
+          {
+            "tag": "BUTTON",
+            "role": null,
+            "text": "Tiếp tục đặt hàng",
+            "rect": [
+              24,
+              1223.125,
+              342,
+              48
+            ],
+            "bg": "rgb(128, 95, 36)",
+            "fg": "rgb(255, 253, 249)",
+            "border": "1px solid rgba(0, 0, 0, 0)",
+            "weight": "500"
+          }
+        ],
+        "main": 1
+      }
+    }
+  ]
+}

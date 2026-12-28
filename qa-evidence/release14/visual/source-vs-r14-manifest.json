@@ -1,0 +1,91 @@
+{
+  "candidate": "14bc230ab7f3fca270db276daf8b34639a7e3c96",
+  "source_node": "1031:445",
+  "status": "TARGETED_BEHAVIOR_AND_LAYOUT_PASS_EXACT_VISUAL_BLOCKED_BY_FIXTURE",
+  "source_fixture": "POÄNG / LÖVBACKEN qty1+2, subtotal6,410,000, coupon5%, no selected shipping",
+  "actual_fixture": "Mộc / Noma qty1+2 subtotal8,150,000 coupon5% no selected shipping",
+  "source_mobile": "unavailable; mobile runtime screenshot not a Figma comparison",
+  "files": [
+    {
+      "path": "original/1031-445__Checkout_Coupon_Applied_Desktop.png",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "bytes": 105738,
+      "sha256": "5b813d3b28af3e05ade1118e95c2bd56eb159638d50443efc4366c1c5b29a676"
+    },
+    {
+      "path": "actual/applied-1440.png",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "bytes": 110829,
+      "sha256": "791a0f1001ef6f6c13bee81573b23955f4e7d4686a59b84d2eecf032332666a7"
+    },
+    {
+      "path": "actual/applied-390.png",
+      "dimensions": [
+        390,
+        1385
+      ],
+      "bytes": 88735,
+      "sha256": "e3cfc7884e520245e1908a1503ed9815c9c8fe232a0fc13636e57de6bd9ed3d1"
+    },
+    {
+      "path": "actual/reprice-plus-390.png",
+      "dimensions": [
+        390,
+        1385
+      ],
+      "bytes": 88541,
+      "sha256": "ac50d3313b1d6cb7bbc8ccee19f49c4575defa8de5bfe0002bf81228e9a3c4f7"
+    },
+    {
+      "path": "actual/reprice-back-1440.png",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "bytes": 110829,
+      "sha256": "791a0f1001ef6f6c13bee81573b23955f4e7d4686a59b84d2eecf032332666a7"
+    },
+    {
+      "path": "actual/removed-1440.png",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "bytes": 97049,
+      "sha256": "64ea35ed1c98fce8e8d83e43c6503443cd740d50833a146f7698ba2b4560529b"
+    },
+    {
+      "path": "actual/invalid-1440.png",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "bytes": 101967,
+      "sha256": "08470babb7babd273efc20619870083507905699e58519f25ca711094ecb7d0d"
+    },
+    {
+      "path": "actual/invalid-390.png",
+      "dimensions": [
+        390,
+        1269
+      ],
+      "bytes": 72304,
+      "sha256": "78bf7970bb7fe9cadfefb0c095bc4a2a4f32ecf7c13a830898e9dc6b5861b301"
+    },
+    {
+      "path": "actual/reapplied-390.png",
+      "dimensions": [
+        390,
+        1385
+      ],
+      "bytes": 88735,
+      "sha256": "e3cfc7884e520245e1908a1503ed9815c9c8fe232a0fc13636e57de6bd9ed3d1"
+    }
+  ]
+}
