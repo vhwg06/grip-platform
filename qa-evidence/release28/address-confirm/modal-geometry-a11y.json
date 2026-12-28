@@ -1,0 +1,194 @@
+{
+  "confirm-720": {
+    "nameRefs": [
+      "Xóa thông tin giao hàng?"
+    ],
+    "describedRefs": [
+      "Thông tin Văn phòng sẽ bị xóa khỏi các lần mua sau."
+    ],
+    "ariaLabel": null,
+    "isModal": true,
+    "backdrop": "rgb(36, 33, 29)",
+    "card": "rgb(255, 253, 249)",
+    "borderRadius": "8px",
+    "scrollWidth": 622,
+    "clientWidth": 622,
+    "scrollHeight": 470,
+    "clientHeight": 470,
+    "box": {
+      "x": 48,
+      "y": 44,
+      "w": 624,
+      "h": 472
+    },
+    "cancel": {
+      "x": 320,
+      "y": 378,
+      "width": 140,
+      "height": 44
+    },
+    "delete": {
+      "x": 480,
+      "y": 378,
+      "width": 144,
+      "height": 44
+    },
+    "destructive_color": "rgb(166, 61, 50)",
+    "dialog_text": "Xóa thông tin giao hàng?\n\nThông tin Văn phòng sẽ bị xóa khỏi các lần mua sau.\n\nĐơn hàng đã tạo sẽ không thay đổi.\n\nHủy\nXóa thông tin",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Hủy",
+      "inside": true,
+      "docFocus": true
+    },
+    "viewport": [
+      720,
+      560
+    ],
+    "aria_snapshot": "- dialog \"Xóa thông tin giao hàng?\":\n  - heading \"Xóa thông tin giao hàng?\" [level=2]\n  - paragraph: Thông tin Văn phòng sẽ bị xóa khỏi các lần mua sau.\n  - paragraph: Đơn hàng đã tạo sẽ không thay đổi.\n  - button \"Hủy\"\n  - button \"Xóa thông tin\""
+  },
+  "confirm-390": {
+    "nameRefs": [
+      "Xóa thông tin giao hàng?"
+    ],
+    "describedRefs": [
+      "Văn phòng sẽ không còn dùng cho lần mua sau."
+    ],
+    "ariaLabel": null,
+    "isModal": true,
+    "backdrop": "rgb(36, 33, 29)",
+    "card": "rgb(255, 253, 249)",
+    "borderRadius": "8px",
+    "scrollWidth": 340,
+    "clientWidth": 340,
+    "scrollHeight": 398,
+    "clientHeight": 398,
+    "box": {
+      "x": 24,
+      "y": 100,
+      "w": 342,
+      "h": 400
+    },
+    "cancel": {
+      "x": 48,
+      "y": 390,
+      "width": 294,
+      "height": 48
+    },
+    "delete": {
+      "x": 48,
+      "y": 446,
+      "width": 294,
+      "height": 48
+    },
+    "destructive_color": "rgb(166, 61, 50)",
+    "dialog_text": "Xóa thông tin giao hàng?\n\nVăn phòng sẽ không còn dùng cho lần mua sau.\n\nĐơn hàng đã tạo sẽ không thay đổi.\n\nHủy\nXóa thông tin",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Hủy",
+      "inside": true,
+      "docFocus": true
+    },
+    "viewport": [
+      390,
+      600
+    ],
+    "aria_snapshot": "- dialog \"Xóa thông tin giao hàng?\":\n  - heading \"Xóa thông tin giao hàng?\" [level=2]\n  - paragraph: Văn phòng sẽ không còn dùng cho lần mua sau.\n  - paragraph: Đơn hàng đã tạo sẽ không thay đổi.\n  - button \"Hủy\"\n  - button \"Xóa thông tin\""
+  },
+  "confirm-1440": {
+    "nameRefs": [
+      "Xóa thông tin giao hàng?"
+    ],
+    "describedRefs": [
+      "Thông tin Văn phòng sẽ bị xóa khỏi các lần mua sau."
+    ],
+    "ariaLabel": null,
+    "isModal": true,
+    "backdrop": "rgb(36, 33, 29)",
+    "card": "rgb(255, 253, 249)",
+    "borderRadius": "8px",
+    "scrollWidth": 622,
+    "clientWidth": 622,
+    "scrollHeight": 470,
+    "clientHeight": 470,
+    "box": {
+      "x": 408,
+      "y": 214,
+      "w": 624,
+      "h": 472
+    },
+    "cancel": {
+      "x": 680,
+      "y": 548,
+      "width": 140,
+      "height": 44
+    },
+    "delete": {
+      "x": 840,
+      "y": 548,
+      "width": 144,
+      "height": 44
+    },
+    "destructive_color": "rgb(166, 61, 50)",
+    "dialog_text": "Xóa thông tin giao hàng?\n\nThông tin Văn phòng sẽ bị xóa khỏi các lần mua sau.\n\nĐơn hàng đã tạo sẽ không thay đổi.\n\nHủy\nXóa thông tin",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Hủy",
+      "inside": true,
+      "docFocus": true
+    },
+    "viewport": [
+      1440,
+      900
+    ],
+    "aria_snapshot": "- dialog \"Xóa thông tin giao hàng?\":\n  - heading \"Xóa thông tin giao hàng?\" [level=2]\n  - paragraph: Thông tin Văn phòng sẽ bị xóa khỏi các lần mua sau.\n  - paragraph: Đơn hàng đã tạo sẽ không thay đổi.\n  - button \"Hủy\"\n  - button \"Xóa thông tin\""
+  },
+  "confirm-320": {
+    "nameRefs": [
+      "Xóa thông tin giao hàng?"
+    ],
+    "describedRefs": [
+      "QA Địa chỉ văn phòng dài để kiểm tra xuống dòng màn hình nhỏ sẽ không còn dùng cho lần mua sau."
+    ],
+    "ariaLabel": null,
+    "isModal": true,
+    "backdrop": "rgb(36, 33, 29)",
+    "card": "rgb(255, 253, 249)",
+    "borderRadius": "8px",
+    "scrollWidth": 270,
+    "clientWidth": 270,
+    "scrollHeight": 398,
+    "clientHeight": 398,
+    "box": {
+      "x": 24,
+      "y": 120,
+      "w": 272,
+      "h": 400
+    },
+    "cancel": {
+      "x": 48,
+      "y": 410,
+      "width": 224,
+      "height": 48
+    },
+    "delete": {
+      "x": 48,
+      "y": 466,
+      "width": 224,
+      "height": 48
+    },
+    "destructive_color": "rgb(166, 61, 50)",
+    "dialog_text": "Xóa thông tin giao hàng?\n\nQA Địa chỉ văn phòng dài để kiểm tra xuống dòng màn hình nhỏ sẽ không còn dùng cho lần mua sau.\n\nĐơn hàng đã tạo sẽ không thay đổi.\n\nHủy\nXóa thông tin",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Hủy",
+      "inside": true,
+      "docFocus": true
+    },
+    "viewport": [
+      320,
+      640
+    ],
+    "aria_snapshot": "- dialog \"Xóa thông tin giao hàng?\":\n  - heading \"Xóa thông tin giao hàng?\" [level=2]\n  - paragraph: QA Địa chỉ văn phòng dài để kiểm tra xuống dòng màn hình nhỏ sẽ không còn dùng cho lần mua sau.\n  - paragraph: Đơn hàng đã tạo sẽ không thay đổi.\n  - button \"Hủy\"\n  - button \"Xóa thông tin\""
+  }
+}
