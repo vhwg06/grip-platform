@@ -1,16 +1,25 @@
 <script lang="ts">
+ import OrderScheduleResult from '../commerce/OrderScheduleResult.svelte';
  import {groupReference} from "../commerce/fulfillment-context";
  import OrderSchedule from "../commerce/OrderSchedule.svelte";
  import {untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {ApiError} from './adminApi';import {staff} from './request';
  type Line={line_id?:string;name:string;variant_label?:string;sku?:string};type Group={id:string;label:string;method:string;slot:string;status:string;version:number;reschedule_slots?:string[];reschedule_blocked_reason?:string|null;allocations:{line_id:string;quantity:number}[];events:{event:string;slot:string;created_at:string}[]};
  type Data={groups:Group[];history:{status:string;created_at:string}[]};
- let {id,reference,status,lines=[],readOnly=false,refresh}:{id:string;reference?:string;status:string;lines?:Line[];readOnly?:boolean;refresh?:()=>void}=$props();
+ let {id,reference,status,lines=[],readOnly=false,refresh}:{id:string;reference?:string;status:string;lines?:Line[];readOnly?:boolean;refresh?:(focused?:boolean)=>Promise<boolean>}=$props();
  let d=$state<Data>({groups:[],history:[]}),loading=$state(false),busy=$state(false),err=$state(''),msg=$state(''),gid=$state(''),act=$state(''),slot=$state(''),qty=$state<Record<string,number>>({});
  const labels:Record<string,string>={preparing:'Đang chuẩn bị',in_transit:'Đang vận chuyển',ready:'Sẵn sàng nhận',completed:'Hoàn thành',cancelled:'Đã hủy',created:'Đã tạo',split:'Đã tách nhóm',rescheduled:'Đã đổi lịch',pending:'Chờ xác nhận',confirmed:'Đã xác nhận',shipping:'Đang giao',delivered:'Đã giao'};
+ let outcome=$state<{orderId:string;groupId:string;ordinal:string;oldDate:string;acceptedDate:string}|null>(null),verified=$state(false),verifying=$state(false);
+ const outcomeGroup=$derived(verified&&outcome?d.groups.find(g=>g.id===outcome?.groupId):undefined);
+ async function verifyResult(key:string){
+   verifying=true;verified=false;try{
+    const [orderFresh,groupsFresh]=await Promise.all([refresh?.(true)??Promise.resolve(false),staff<Data>('orders/'+encodeURIComponent(key)+'/fulfillment')]);
+    if(id===key){d=groupsFresh;fresh=!!orderFresh;verified=!!orderFresh;}
+   }catch{if(id===key)fresh=false;}finally{if(id===key)verifying=false}
+ }
  const changing=$derived(gid&&act==="reschedule"?d.groups.find(g=>g.id===gid):null);
  let fresh=$state(false),seq=0;
  async function load(key:string){const n=++seq;loading=true;fresh=false;err='';gid='';try{const v=await staff<Data>('orders/'+encodeURIComponent(key)+'/fulfillment');if(n===seq){d=v;fresh=true;}}catch(e){if(n===seq)err=(e as Error).message;}finally{if(n===seq)loading=false;}}
- $effect(()=>{const key=id;untrack(()=>{void load(key);});});
+ $effect(()=>{const key=id;untrack(()=>{outcome=null;void load(key);});});
  // Resolve allocation identity against immutable purchase-time lines, never
  // current Catalog labels or a ProductModel-only fallback.
  const lineName=(key:string)=>{const line=lines.find(x=>x.line_id===key);return line?[line.name,line.variant_label,line.sku?'SKU '+line.sku:''].filter(Boolean).join(' · '):'Không tìm thấy dòng sản phẩm đã đặt';};
@@ -18,10 +27,14 @@
  function choose(g:Group,a:string){gid=g.id;act=a;slot='';qty={};err='';msg='';}
  async function apply(g:Group){if(busy||!fresh||gid!==g.id)return;const split=act==='split',reschedule=act==='reschedule';if(reschedule&&!g.reschedule_slots?.includes(slot)){err='Chọn lịch khả dụng.';return;}const items=g.allocations.filter(a=>qty[a.line_id]>0).map(a=>({line_id:a.line_id,quantity:qty[a.line_id]}));
  if(split&&(!items.length||items.some(x=>!Number.isSafeInteger(x.quantity)||x.quantity>g.allocations.find(y=>y.line_id===x.line_id)!.quantity)||items.reduce((n,a)=>n+a.quantity,0)>=g.allocations.reduce((n,a)=>n+a.quantity,0))){err='Chọn số lượng hợp lệ và giữ ít nhất một sản phẩm trong nhóm gốc.';return;}
- busy=true;err='';try{d=await staff<Data>('orders/'+encodeURIComponent(id)+'/fulfillments/'+encodeURIComponent(g.id)+'/'+(split?'split':reschedule?'reschedule':'transition'),'POST',{version:g.version,...(split?{items}:reschedule?{slot}:{status:act})});gid='';msg='Đã cập nhật nhóm giao nhận.';refresh?.();}catch(e){err=(e as Error).message;if(e instanceof ApiError&&e.status===409){fresh=false;gid='';slot='';err+=' Tải lại nhóm để kiểm tra trạng thái mới.';}}finally{busy=false;}}
+ const key=id,ordinal=groupReference(g,d.groups.findIndex(x=>x.id===g.id)),oldDate=g.slot;busy=true;err='';try{const updated=await staff<Data>('orders/'+encodeURIComponent(id)+'/fulfillments/'+encodeURIComponent(g.id)+'/'+(split?'split':reschedule?'reschedule':'transition'),'POST',{version:g.version,...(split?{items}:reschedule?{slot}:{status:act})});if(id!==key)return;d=updated;gid='';
+ if(reschedule){outcome={orderId:key,groupId:g.id,ordinal,oldDate,acceptedDate:updated.groups.find(x=>x.id===g.id)?.slot||''};fresh=false;await verifyResult(key);}
+ else{msg='Đã cập nhật nhóm giao nhận.';void refresh?.();}}catch(e){err=(e as Error).message;if(e instanceof ApiError&&e.status===409){fresh=false;gid='';slot='';err+=' Tải lại nhóm để kiểm tra trạng thái mới.';}}finally{busy=false;}}
 </script>
-<section class={["panel",{rescheduling:!!changing,"order-operation-focused":!!changing}]}>
-{#if changing}
+<section class={["panel",{rescheduling:!!changing||!!outcome,"order-operation-focused":!!changing||!!outcome}]}>
+{#if outcome}
+ <OrderScheduleResult kind="success" reference={reference||id} ordinal={outcome.ordinal} oldDate={outcome.oldDate} acceptedDate={outcome.acceptedDate} current={outcomeGroup} orderStatus={labels[status]||status} {verified} loading={verifying} openOrder={()=>{outcome=null;if(!fresh)void load(id)}} openList={()=>{location.hash='/admin/orders'}} retry={()=>verifyResult(id)}/>
+{:else if changing}
  <OrderSchedule staff reference={reference||id} ordinal={groupReference(changing,d.groups.indexOf(changing))} allocations={changing.allocations.map(a=>lineName(a.line_id)+' × '+a.quantity)} label={changing.label} status={labels[changing.status]||changing.status} current={changing.slot} days={changing.reschedule_slots||[]} bind:value={slot} {busy} keep={()=>gid=''} confirm={()=>changing&&apply(changing)}/>
  {#if err}<p role="alert">{err} <button onclick={()=>load(id)}>Tải lại</button></p>{/if}
 {:else}<h2>Nhóm giao nhận</h2>{#if err}<p class="error-msg" role="alert">{err} <button class="textlink" onclick={()=>load(id)}>Tải lại</button></p>{/if}{#if msg}<p role="status">{msg}</p>{/if}

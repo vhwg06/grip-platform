@@ -1,5 +1,7 @@
 <script lang="ts">
   import {onMount} from 'svelte';
+  import {ServiceError} from './api';
+  import OrderScheduleResult from './OrderScheduleResult.svelte';
   import type {OrderService,ApiOrder,FulfillmentView,FulfillmentGroup} from './api';
   import {dateText,errText,statusLabel} from './order-view';
   import {refreshOrderDetail} from './order-refresh';
@@ -9,6 +11,8 @@
   import Button from '../../lib/foundation/Button.svelte';
   let {api,order,orderId,onRefreshStart,onRefreshComplete}:{api:OrderService;order:ApiOrder;orderId:string;onRefreshStart:(id:string)=>void;onRefreshComplete:(order:ApiOrder)=>void}=$props();
   let view=$state<FulfillmentView|null>(null),error=$state(''),notice=$state(''),busy=$state(false),refreshRequired=$state(true),loading=$state(false),groupId=$state(''),slot=$state('');
+  let staleAction=$state<{groupId:string;ordinal:string;oldDate:string;message:string}|null>(null);
+  const staleCurrent=$derived(!refreshRequired&&staleAction?view?.groups.find(g=>g.id===staleAction?.groupId):undefined);
   const group=$derived(view?.groups.find(g=>g.id===groupId));
   let epoch=0;
   const names:Record<string,string>={created:'Đã tạo',preparing:'Đang chuẩn bị',in_transit:'Đang vận chuyển',ready:'Sẵn sàng để nhận',completed:'Đã hoàn thành',cancelled:'Đã hủy',split:'Tách nhóm giao nhận',rescheduled:'Đã đổi lịch'};
@@ -41,15 +45,19 @@
       await refreshCombined(id,true);
     }catch(e){
       if(orderId!==id||generation!==epoch)return;
-      error=errText(e);await refreshCombined(id,true);
+      error=errText(e);
+      if(e instanceof ServiceError&&e.status===409)staleAction={groupId:g.id,ordinal:groupReference(g,view?.groups.findIndex(x=>x.id===g.id)??0),oldDate:g.slot,message:error};
+      await refreshCombined(id,true);
     }finally{busy=false;}
   }
   async function receipt(){if(busy||loading)return;busy=true;error='';try{const r=await api.receipt(orderId);
     const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='xac-nhan-'+r.reference+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }catch(e){error=errText(e)}finally{busy=false}}
 </script>
-<section class={["panel stack",{editing:!!groupId}]}>
-{#if group}
+<section class={["panel stack",{editing:!!groupId||!!staleAction}]}>
+{#if staleAction}
+  <OrderScheduleResult kind="stale" reference={order.code||order.id} ordinal={staleAction.ordinal} oldDate={staleAction.oldDate} current={staleCurrent} orderStatus={statusLabel[order.status]||order.status} verified={!refreshRequired} {loading} message={staleAction.message} openOrder={()=>{staleAction=null;error=''}} retry={()=>refreshCombined(orderId,true)} selectDate={()=>{if(staleCurrent?.reschedule_slots.length){groupId=staleCurrent.id;slot='';staleAction=null;error=''}}}/>
+{:else if group}
   <OrderSchedule reference={order.code||order.id} ordinal={groupReference(group,view?.groups.indexOf(group)??0)} allocations={group.allocations.map(a=>historicalAllocationLabel(order.items,a))} label={group.label} status={names[group.status]||group.status} current={group.slot} days={group.reschedule_slots} bind:value={slot} busy={busy||loading||refreshRequired} keep={()=>{groupId='';slot=''}} confirm={()=>group&&reschedule(group)}/>
 {:else}<h2>Nhóm giao nhận</h2>
 {#if view}
@@ -67,11 +75,11 @@
   {#if view.history.length}<details><summary>Lịch sử đơn hàng</summary><ol>{#each view.history as ev}<li>{dateText(ev.created_at)} · {statusLabel[ev.status]||ev.status}</li>{/each}</ol></details>{/if}
 {:else if !error}<p role="status">Đang tải thông tin giao nhận…</p>{/if}
 {/if}
-{#if notice}<p role="status">{notice}</p>{/if}
+{#if !staleAction}{#if notice}<p role="status">{notice}</p>{/if}
 {#if error}<p class="error" role="alert">{error}</p>{/if}
 {#if refreshRequired&&!loading}<p role="status">Chưa xác nhận được lịch và trạng thái đơn hàng mới nhất. Hãy tải lại trước khi thực hiện thao tác.</p>{/if}
 {#if !groupId}<Button variant="secondary" disabled={busy||loading} onclick={()=>refreshCombined(orderId)}>{loading?'Đang tải lại thông tin…':'Tải lại thông tin'}</Button>
-<Button variant="secondary" disabled={busy||loading} onclick={receipt}>Tải xác nhận đơn hàng (.json)</Button><small>Không phải hóa đơn thuế hoặc chứng từ thanh toán.</small>{/if}
+<Button variant="secondary" disabled={busy||loading} onclick={receipt}>Tải xác nhận đơn hàng (.json)</Button><small>Không phải hóa đơn thuế hoặc chứng từ thanh toán.</small>{/if}{/if}
 </section>
 
 <style>
