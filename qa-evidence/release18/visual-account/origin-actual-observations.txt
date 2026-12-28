@@ -1,0 +1,10 @@
+ACTUAL_PRODUCT_SOURCE_LINK moc #/business/new?type=order&source=product&product=moc&variant=dark&qty=2&slug=moc
+PRODUCT_AUTH_RETURN moc /business/new?type=order&source=product&product=moc&variant=dark&qty=2&slug=moc
+PRODUCT_START_ROUTE moc /business/new?type=order&source=product&product=moc&variant=dark&qty=2&slug=moc
+ACTUAL_PRODUCT_SOURCE_LINK qa-r18-source #/business/new?type=order&source=product&product=qa-r18-source&variant=SYNTHETIC-VARIANT&qty=2&slug=qa-r18-source
+PRODUCT_AUTH_RETURN qa-r18-source /business/new?type=order&source=product&product=qa-r18-source&variant=SYN-ID&qty=2&slug=qa-r18-source
+PRODUCT_START_ROUTE qa-r18-source /business/new?type=order&source=product&product=qa-r18-source&variant=SYN-ID&qty=2&slug=qa-r18-source
+GUIDE_SOURCE_LINK #/business/new?source=guide&slug=qa-r18-local-guide
+GUIDE_AUTH_RETURN /business/new?source=guide&slug=qa-r18-local-guide
+GUIDE_START_ROUTE /business/new?source=guide&slug=qa-r18-local-guide&step=purpose
+868929ff2a450f35b074b618c560cde1e10fbce8c018989552f90e901b734104  typed-product-origin-390.png
