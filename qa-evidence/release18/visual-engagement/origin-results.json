@@ -1,0 +1,1054 @@
+[
+  {
+    "id": "R18-SAVE-bare-1440",
+    "status": "PASS",
+    "detail": {
+      "initial": "/",
+      "auth": "/#/account/sign-in?returnTo=%2Fcatalog",
+      "actual": "/#/catalog",
+      "source_slug": "moc",
+      "selected_sku_before": null,
+      "selected_sku_after": null,
+      "body_before_excerpt": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nHiển thị 12 / 13\nXem thêm\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "body_after_excerpt": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nĐã lưu\nSAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nHiển thị 12 / 13\nXem thêm\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "visible_cards_before": [
+        "moc",
+        "noma",
+        "cella",
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08"
+      ],
+      "visible_cards_after": [
+        "moc",
+        "noma",
+        "cella",
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08"
+      ],
+      "sort_before": "relevant",
+      "sort_after": "relevant",
+      "page_before": {
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "relevant"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 1,
+        "total": 13,
+        "ids": [
+          "moc",
+          "noma",
+          "cella",
+          "r18-save-qa-00",
+          "r18-save-qa-01",
+          "r18-save-qa-02",
+          "r18-save-qa-03",
+          "r18-save-qa-04",
+          "r18-save-qa-05",
+          "r18-save-qa-06",
+          "r18-save-qa-07",
+          "r18-save-qa-08"
+        ]
+      },
+      "page_after": {
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "relevant"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 1,
+        "total": 13,
+        "ids": [
+          "moc",
+          "noma",
+          "cella",
+          "r18-save-qa-00",
+          "r18-save-qa-01",
+          "r18-save-qa-02",
+          "r18-save-qa-03",
+          "r18-save-qa-04",
+          "r18-save-qa-05",
+          "r18-save-qa-06",
+          "r18-save-qa-07",
+          "r18-save-qa-08"
+        ]
+      },
+      "return_panel": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+      "dialog_role": "dialog",
+      "signed_box": {
+        "x": 312,
+        "y": 516.125,
+        "width": 320,
+        "height": 220
+      },
+      "return_box": {
+        "x": 312,
+        "y": 716.125,
+        "width": 320,
+        "height": 220
+      },
+      "focus_open": {
+        "tag": "DIV",
+        "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+        "aria": "Quay lại sản phẩm"
+      },
+      "escaped": true,
+      "focus_restored": {
+        "tag": "BUTTON",
+        "text": "Đã lưu",
+        "aria": null
+      },
+      "member_before_reload": [
+        {
+          "slug": "moc",
+          "text": "Ghế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "member_after_reload": [
+        {
+          "slug": "moc",
+          "text": "Ghế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "mutation_count_before_reload": 1,
+      "mutation_count_after_reload": 1,
+      "saves": [
+        {
+          "method": "PUT",
+          "status": 204,
+          "path": "/api/v1/engagement/lists/default/items/moc",
+          "data": {}
+        }
+      ],
+      "filter_close": null
+    }
+  },
+  {
+    "id": "R18-SAVE-hash-root-1440",
+    "status": "PASS",
+    "detail": {
+      "initial": "/#/",
+      "auth": "/#/account/sign-in?returnTo=%2Fcatalog",
+      "actual": "/#/catalog",
+      "source_slug": "noma",
+      "selected_sku_before": null,
+      "selected_sku_after": null,
+      "body_before_excerpt": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nHiển thị 12 / 13\nXem thêm\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "body_after_excerpt": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nĐã lưu\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nĐã lưu\nSAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nHiển thị 12 / 13\nXem thêm\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "visible_cards_before": [
+        "moc",
+        "noma",
+        "cella",
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08"
+      ],
+      "visible_cards_after": [
+        "moc",
+        "noma",
+        "cella",
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08"
+      ],
+      "sort_before": "relevant",
+      "sort_after": "relevant",
+      "page_before": {
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "relevant"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 1,
+        "total": 13,
+        "ids": [
+          "moc",
+          "noma",
+          "cella",
+          "r18-save-qa-00",
+          "r18-save-qa-01",
+          "r18-save-qa-02",
+          "r18-save-qa-03",
+          "r18-save-qa-04",
+          "r18-save-qa-05",
+          "r18-save-qa-06",
+          "r18-save-qa-07",
+          "r18-save-qa-08"
+        ]
+      },
+      "page_after": {
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "relevant"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 1,
+        "total": 13,
+        "ids": [
+          "moc",
+          "noma",
+          "cella",
+          "r18-save-qa-00",
+          "r18-save-qa-01",
+          "r18-save-qa-02",
+          "r18-save-qa-03",
+          "r18-save-qa-04",
+          "r18-save-qa-05",
+          "r18-save-qa-06",
+          "r18-save-qa-07",
+          "r18-save-qa-08"
+        ]
+      },
+      "return_panel": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+      "dialog_role": "dialog",
+      "signed_box": {
+        "x": 536,
+        "y": 516.125,
+        "width": 320,
+        "height": 220
+      },
+      "return_box": {
+        "x": 536,
+        "y": 716.125,
+        "width": 320,
+        "height": 220
+      },
+      "focus_open": {
+        "tag": "DIV",
+        "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+        "aria": "Quay lại sản phẩm"
+      },
+      "escaped": true,
+      "focus_restored": {
+        "tag": "BUTTON",
+        "text": "Đã lưu",
+        "aria": null
+      },
+      "member_before_reload": [
+        {
+          "slug": "noma",
+          "text": "Ghế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "member_after_reload": [
+        {
+          "slug": "noma",
+          "text": "Ghế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "mutation_count_before_reload": 1,
+      "mutation_count_after_reload": 1,
+      "saves": [
+        {
+          "method": "PUT",
+          "status": 204,
+          "path": "/api/v1/engagement/lists/default/items/noma",
+          "data": {}
+        }
+      ],
+      "filter_close": null
+    }
+  },
+  {
+    "id": "R18-SAVE-page2-1440",
+    "status": "PASS",
+    "detail": {
+      "initial": "/#/catalog",
+      "auth": "/#/account/sign-in?returnTo=%2Fcatalog",
+      "actual": "/#/catalog",
+      "source_slug": "r18-save-qa-09",
+      "selected_sku_before": null,
+      "selected_sku_after": null,
+      "body_before_excerpt": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-09\n\nVariant QA\n\n3.500.000₫\nThêm vào giỏ\nLưu sản phẩm\nHiển thị 13 / 13",
+      "body_after_excerpt": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nBộ lọc\nDanh mục\nChất liệu\nGiá\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nĐã lưu\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nĐã lưu\nr18-save-qa-09\n\nVariant QA\n\n3.500.000₫\nThêm vào giỏ\nĐã lưu\nSAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.\nHiển thị 13 / 13",
+      "visible_cards_before": [
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08",
+        "noma",
+        "cella",
+        "moc",
+        "r18-save-qa-09"
+      ],
+      "visible_cards_after": [
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08",
+        "noma",
+        "cella",
+        "moc",
+        "r18-save-qa-09"
+      ],
+      "sort_before": "price-asc",
+      "sort_after": "price-asc",
+      "page_before": {
+        "query": {
+          "page": [
+            "2"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "price-asc"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 2,
+        "total": 13,
+        "ids": [
+          "r18-save-qa-09"
+        ]
+      },
+      "page_after": {
+        "query": {
+          "page": [
+            "2"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "price-asc"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 2,
+        "total": 13,
+        "ids": [
+          "r18-save-qa-09"
+        ]
+      },
+      "return_panel": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+      "dialog_role": "dialog",
+      "signed_box": {
+        "x": 760,
+        "y": 535.390625,
+        "width": 320,
+        "height": 220
+      },
+      "return_box": {
+        "x": 760,
+        "y": 716.390625,
+        "width": 320,
+        "height": 220
+      },
+      "focus_open": {
+        "tag": "DIV",
+        "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+        "aria": "Quay lại sản phẩm"
+      },
+      "escaped": true,
+      "focus_restored": {
+        "tag": "BUTTON",
+        "text": "Đã lưu",
+        "aria": null
+      },
+      "member_before_reload": [
+        {
+          "slug": "r18-save-qa-09",
+          "text": "r18-save-qa-09\n\nVariant QA\n\n3.500.000₫\n1 lựa chọn\nXem chi tiết\nBiến thể: Oak\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "member_after_reload": [
+        {
+          "slug": "r18-save-qa-09",
+          "text": "r18-save-qa-09\n\nVariant QA\n\n3.500.000₫\n1 lựa chọn\nXem chi tiết\nBiến thể: Oak\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "mutation_count_before_reload": 1,
+      "mutation_count_after_reload": 1,
+      "saves": [
+        {
+          "method": "PUT",
+          "status": 204,
+          "path": "/api/v1/engagement/lists/default/items/r18-save-qa-09",
+          "data": {}
+        }
+      ],
+      "filter_close": null
+    }
+  },
+  {
+    "id": "R18-SAVE-pdp-1440",
+    "status": "PASS",
+    "detail": {
+      "initial": "/#/products/noma",
+      "auth": "/#/account/sign-in?returnTo=%2Fproducts%2Fnoma",
+      "actual": "/#/products/noma",
+      "source_slug": "noma",
+      "selected_sku_before": "Mã sản phẩm: NOMA-DARK",
+      "selected_sku_after": "Mã sản phẩm: NOMA-DARK",
+      "body_before_excerpt": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Noma\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tối\nMã sản phẩm:\nNOMA-DARK\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng cho không gian sống.\n\nChất liệu và hoàn thiện\nVải dệt · bề mặt mờ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\n\nCác lựa chọn khác trong danh mục.\n\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "body_after_excerpt": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nKhám phá / Ghế băng / Ghế băng Noma\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tối\nMã sản phẩm:\nNOMA-DARK\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nĐã lưu\nSAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nĐã giữ lại sản phẩm đang xem.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng cho không gian sống.\n\nChất liệu và hoàn thiện\nVải dệt · bề mặt mờ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\n\nCác lựa chọn khác trong danh mục.\n\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "visible_cards_before": [],
+      "visible_cards_after": [],
+      "sort_before": null,
+      "sort_after": null,
+      "page_before": null,
+      "page_after": null,
+      "return_panel": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nĐã giữ lại sản phẩm đang xem.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+      "dialog_role": "dialog",
+      "signed_box": {
+        "x": 880,
+        "y": 619,
+        "width": 320,
+        "height": 230
+      },
+      "return_box": {
+        "x": 880,
+        "y": 619,
+        "width": 320,
+        "height": 230
+      },
+      "focus_open": {
+        "tag": "DIV",
+        "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nĐã giữ lại sản phẩm đang xem.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+        "aria": "Quay lại sản phẩm"
+      },
+      "escaped": true,
+      "focus_restored": {
+        "tag": "BUTTON",
+        "text": "Đã lưu",
+        "aria": null
+      },
+      "member_before_reload": [
+        {
+          "slug": "noma",
+          "text": "Ghế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tối\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "member_after_reload": [
+        {
+          "slug": "noma",
+          "text": "Ghế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tối\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "mutation_count_before_reload": 1,
+      "mutation_count_after_reload": 1,
+      "saves": [
+        {
+          "method": "PUT",
+          "status": 204,
+          "path": "/api/v1/engagement/lists/default/items/noma",
+          "data": {}
+        }
+      ],
+      "filter_close": null
+    }
+  },
+  {
+    "id": "R18-SAVE-bare-390",
+    "status": "PASS",
+    "detail": {
+      "initial": "/",
+      "auth": "/#/account/sign-in?returnTo=%2Fcatalog",
+      "actual": "/#/catalog",
+      "source_slug": "moc",
+      "selected_sku_before": null,
+      "selected_sku_after": null,
+      "body_before_excerpt": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nHiển thị 12 / 13\nXem thêm\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "body_after_excerpt": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nĐã lưu\nSAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nHiển thị 12 / 13\nXem thêm\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "visible_cards_before": [
+        "moc",
+        "noma",
+        "cella",
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08"
+      ],
+      "visible_cards_after": [
+        "moc",
+        "noma",
+        "cella",
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08"
+      ],
+      "sort_before": "relevant",
+      "sort_after": "relevant",
+      "page_before": {
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "relevant"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 1,
+        "total": 13,
+        "ids": [
+          "moc",
+          "noma",
+          "cella",
+          "r18-save-qa-00",
+          "r18-save-qa-01",
+          "r18-save-qa-02",
+          "r18-save-qa-03",
+          "r18-save-qa-04",
+          "r18-save-qa-05",
+          "r18-save-qa-06",
+          "r18-save-qa-07",
+          "r18-save-qa-08"
+        ]
+      },
+      "page_after": {
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "relevant"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 1,
+        "total": 13,
+        "ids": [
+          "moc",
+          "noma",
+          "cella",
+          "r18-save-qa-00",
+          "r18-save-qa-01",
+          "r18-save-qa-02",
+          "r18-save-qa-03",
+          "r18-save-qa-04",
+          "r18-save-qa-05",
+          "r18-save-qa-06",
+          "r18-save-qa-07",
+          "r18-save-qa-08"
+        ]
+      },
+      "return_panel": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+      "dialog_role": "dialog",
+      "signed_box": {
+        "x": 40,
+        "y": 910,
+        "width": 342,
+        "height": 144
+      },
+      "return_box": {
+        "x": 40,
+        "y": 910,
+        "width": 342,
+        "height": 144
+      },
+      "focus_open": {
+        "tag": "DIV",
+        "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+        "aria": "Quay lại sản phẩm"
+      },
+      "escaped": true,
+      "focus_restored": {
+        "tag": "BUTTON",
+        "text": "Đã lưu",
+        "aria": null
+      },
+      "member_before_reload": [
+        {
+          "slug": "moc",
+          "text": "Ghế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "member_after_reload": [
+        {
+          "slug": "moc",
+          "text": "Ghế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "mutation_count_before_reload": 1,
+      "mutation_count_after_reload": 1,
+      "saves": [
+        {
+          "method": "PUT",
+          "status": 204,
+          "path": "/api/v1/engagement/lists/default/items/moc",
+          "data": {}
+        }
+      ],
+      "filter_close": null
+    }
+  },
+  {
+    "id": "R18-SAVE-hash-root-390",
+    "status": "PASS",
+    "detail": {
+      "initial": "/#/",
+      "auth": "/#/account/sign-in?returnTo=%2Fcatalog",
+      "actual": "/#/catalog",
+      "source_slug": "noma",
+      "selected_sku_before": null,
+      "selected_sku_after": null,
+      "body_before_excerpt": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nHiển thị 12 / 13\nXem thêm\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "body_after_excerpt": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nĐã lưu\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nĐã lưu\nSAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nHiển thị 12 / 13\nXem thêm\nGợi ý theo lựa chọn của bạn\n\nCùng chất liệu vải dệt để so sánh.\n\nGhế băng Noma\nCùng chất liệu vải dệt để so sánh.\n2.480.000₫\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "visible_cards_before": [
+        "moc",
+        "noma",
+        "cella",
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08"
+      ],
+      "visible_cards_after": [
+        "moc",
+        "noma",
+        "cella",
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08"
+      ],
+      "sort_before": "relevant",
+      "sort_after": "relevant",
+      "page_before": {
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "relevant"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 1,
+        "total": 13,
+        "ids": [
+          "moc",
+          "noma",
+          "cella",
+          "r18-save-qa-00",
+          "r18-save-qa-01",
+          "r18-save-qa-02",
+          "r18-save-qa-03",
+          "r18-save-qa-04",
+          "r18-save-qa-05",
+          "r18-save-qa-06",
+          "r18-save-qa-07",
+          "r18-save-qa-08"
+        ]
+      },
+      "page_after": {
+        "query": {
+          "page": [
+            "1"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "relevant"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 1,
+        "total": 13,
+        "ids": [
+          "moc",
+          "noma",
+          "cella",
+          "r18-save-qa-00",
+          "r18-save-qa-01",
+          "r18-save-qa-02",
+          "r18-save-qa-03",
+          "r18-save-qa-04",
+          "r18-save-qa-05",
+          "r18-save-qa-06",
+          "r18-save-qa-07",
+          "r18-save-qa-08"
+        ]
+      },
+      "return_panel": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+      "dialog_role": "dialog",
+      "signed_box": {
+        "x": 40,
+        "y": 586,
+        "width": 342,
+        "height": 144
+      },
+      "return_box": {
+        "x": 40,
+        "y": 932,
+        "width": 342,
+        "height": 144
+      },
+      "focus_open": {
+        "tag": "DIV",
+        "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+        "aria": "Quay lại sản phẩm"
+      },
+      "escaped": true,
+      "focus_restored": {
+        "tag": "BUTTON",
+        "text": "Đã lưu",
+        "aria": null
+      },
+      "member_before_reload": [
+        {
+          "slug": "noma",
+          "text": "Ghế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "member_after_reload": [
+        {
+          "slug": "noma",
+          "text": "Ghế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "mutation_count_before_reload": 1,
+      "mutation_count_after_reload": 1,
+      "saves": [
+        {
+          "method": "PUT",
+          "status": 204,
+          "path": "/api/v1/engagement/lists/default/items/noma",
+          "data": {}
+        }
+      ],
+      "filter_close": null
+    }
+  },
+  {
+    "id": "R18-SAVE-page2-390",
+    "status": "FAIL",
+    "detail": {
+      "initial": "/#/catalog",
+      "auth": "/#/account/sign-in?returnTo=%2Fcatalog",
+      "actual": "/#/catalog",
+      "source_slug": "r18-save-qa-09",
+      "selected_sku_before": null,
+      "selected_sku_after": null,
+      "body_before_excerpt": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-09\n\nVariant QA\n\n3.500.000₫\nThêm vào giỏ\nLưu sản phẩm\nHiển thị 13 / 13",
+      "body_after_excerpt": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng\nGhế băng\n\nGhế băng có thể chọn theo hoàn thiện, kích thước và quy cách.\n\nGhế băng\nGhế sofa\nGhế băng cho góc đọc\n\nChọn chất liệu và kích thước phù hợp.\n\nGóc đọc\nXem lựa chọn\nLọc sản phẩm\nSắp xếp\nSắp xếp\nGiá: thấp đến cao\nGiá: cao đến thấp\nTên: A đến Z\n\n13 sản phẩm\n\nr18-save-qa-00\n\nVariant QA\n\n100.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-01\n\nVariant QA\n\n200.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nr18-save-qa-02\n\nVariant QA\n\n300.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-03\n\nVariant QA\n\n400.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-04\n\nVariant QA\n\n500.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-05\n\nVariant QA\n\n600.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-06\n\nVariant QA\n\n700.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-07\n\nVariant QA\n\n800.000₫\nThêm vào giỏ\nLưu sản phẩm\nr18-save-qa-08\n\nVariant QA\n\n900.000₫\nThêm vào giỏ\nLưu sản phẩm\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nĐã lưu\nGhế băng Cella\n\nGhế băng Cella.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nĐã lưu\nr18-save-qa-09\n\nVariant QA\n\n3.500.000₫\nThêm vào giỏ\nĐã lưu\nSAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.\nHiển thị 13 / 13",
+      "visible_cards_before": [
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08",
+        "noma",
+        "cella",
+        "moc",
+        "r18-save-qa-09"
+      ],
+      "visible_cards_after": [
+        "r18-save-qa-00",
+        "r18-save-qa-01",
+        "r18-save-qa-02",
+        "r18-save-qa-03",
+        "r18-save-qa-04",
+        "r18-save-qa-05",
+        "r18-save-qa-06",
+        "r18-save-qa-07",
+        "r18-save-qa-08",
+        "noma",
+        "cella",
+        "moc",
+        "r18-save-qa-09"
+      ],
+      "sort_before": "price-asc",
+      "sort_after": "price-asc",
+      "page_before": {
+        "query": {
+          "page": [
+            "2"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "price-asc"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 2,
+        "total": 13,
+        "ids": [
+          "r18-save-qa-09"
+        ]
+      },
+      "page_after": {
+        "query": {
+          "page": [
+            "2"
+          ],
+          "limit": [
+            "12"
+          ],
+          "sort": [
+            "price-asc"
+          ],
+          "category": [
+            "Ghế băng"
+          ]
+        },
+        "page": 2,
+        "total": 13,
+        "ids": [
+          "r18-save-qa-09"
+        ]
+      },
+      "return_panel": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+      "dialog_role": "dialog",
+      "signed_box": {
+        "x": 40,
+        "y": 814,
+        "width": 342,
+        "height": 144
+      },
+      "return_box": {
+        "x": 40,
+        "y": 932,
+        "width": 342,
+        "height": 144
+      },
+      "focus_open": {
+        "tag": "DIV",
+        "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+        "aria": "Quay lại sản phẩm"
+      },
+      "escaped": false,
+      "focus_restored": {
+        "tag": "BUTTON",
+        "text": "Lọc sản phẩm",
+        "aria": null
+      },
+      "member_before_reload": [
+        {
+          "slug": "r18-save-qa-09",
+          "text": "r18-save-qa-09\n\nVariant QA\n\n3.500.000₫\n1 lựa chọn\nXem chi tiết\nBiến thể: Oak\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "member_after_reload": [
+        {
+          "slug": "r18-save-qa-09",
+          "text": "r18-save-qa-09\n\nVariant QA\n\n3.500.000₫\n1 lựa chọn\nXem chi tiết\nBiến thể: Oak\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "mutation_count_before_reload": 1,
+      "mutation_count_after_reload": 1,
+      "saves": [
+        {
+          "method": "PUT",
+          "status": 204,
+          "path": "/api/v1/engagement/lists/default/items/r18-save-qa-09",
+          "data": {}
+        }
+      ],
+      "filter_close": {
+        "close_label": "observed close control",
+        "panel_box": {
+          "x": 40,
+          "y": 968,
+          "width": 342,
+          "height": 144
+        },
+        "action_box": {
+          "x": 168,
+          "y": 1038,
+          "width": 126,
+          "height": 40
+        },
+        "viewport": [
+          390,
+          1120
+        ],
+        "fully_in_view": true,
+        "action_in_view": true
+      }
+    }
+  },
+  {
+    "id": "R18-SAVE-pdp-390",
+    "status": "PASS",
+    "detail": {
+      "initial": "/#/products/noma",
+      "auth": "/#/account/sign-in?returnTo=%2Fproducts%2Fnoma",
+      "actual": "/#/products/noma",
+      "source_slug": "noma",
+      "selected_sku_before": "Mã sản phẩm: NOMA-DARK",
+      "selected_sku_after": "Mã sản phẩm: NOMA-DARK",
+      "body_before_excerpt": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Noma\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tối\nMã sản phẩm: NOMA-DARK\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nLưu sản phẩm\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng cho không gian sống.\n\nChất liệu và hoàn thiện\nVải dệt · bề mặt mờ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\n\nCác lựa chọn khác trong danh mục.\n\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "body_after_excerpt": "Đến nội dung chính\nGRIP\nKhám phá / Ghế băng / Ghế băng Noma\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n\n2 lựa chọn\n\nHoàn thiện\nGỗ tự nhiên\nGỗ tối\nLựa chọn hiện tại\nGỗ tối\nMã sản phẩm: NOMA-DARK\nGiao hàng\nChọn khu vực để xem thời gian giao\n→\nNhận tại cửa hàng\nChọn khu vực để xem điểm nhận\n→\nSố lượng\n−\n+\n\nKhả năng giao hàng được xác nhận khi thanh toán.\n\nCần mua số lượng?\nThêm vào giỏ\nĐã lưu\nSAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.\nHỗ trợ sau mua và đổi trả\nThông tin sản phẩm\nChi tiết sản phẩm\n\nGhế băng cho không gian sống.\n\nChất liệu và hoàn thiện\nVải dệt · bề mặt mờ\nĐánh giá của khách hàng\n\nChưa có đánh giá được hiển thị.\n\nXem tất cả đánh giá\nSản phẩm tương tự\n\nCác lựa chọn khác trong danh mục.\n\nGhế băng Cella\nCùng chất liệu vải dệt để so sánh.\n3.190.000₫",
+      "visible_cards_before": [],
+      "visible_cards_after": [],
+      "sort_before": null,
+      "sort_after": null,
+      "page_before": null,
+      "page_after": null,
+      "return_panel": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+      "dialog_role": "dialog",
+      "signed_box": {
+        "x": 24,
+        "y": 590,
+        "width": 350,
+        "height": 144
+      },
+      "return_box": {
+        "x": 24,
+        "y": 924,
+        "width": 350,
+        "height": 144
+      },
+      "focus_open": {
+        "tag": "DIV",
+        "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+        "aria": "Quay lại sản phẩm"
+      },
+      "escaped": true,
+      "focus_restored": {
+        "tag": "BUTTON",
+        "text": "Đã lưu",
+        "aria": null
+      },
+      "member_before_reload": [
+        {
+          "slug": "noma",
+          "text": "Ghế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tối\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "member_after_reload": [
+        {
+          "slug": "noma",
+          "text": "Ghế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tối\nThêm vào giỏ hàng\nXóa khỏi danh sách"
+        }
+      ],
+      "mutation_count_before_reload": 1,
+      "mutation_count_after_reload": 1,
+      "saves": [
+        {
+          "method": "PUT",
+          "status": 204,
+          "path": "/api/v1/engagement/lists/default/items/noma",
+          "data": {}
+        }
+      ],
+      "filter_close": null
+    }
+  }
+]
