@@ -11,6 +11,9 @@
  let manage=$state(false),expanded=$state(false);
  $effect(()=>{void selectedId;manage=url.searchParams.get('manage')==='1';expanded=false;mode=''});
  let inventory=$state<SavedProduct[]>([]),started=$state(false),busy=$state(false),loading=$state(true),error=$state(''),mode=$state(''),title=$state(''),note=$state(''),seq=0;
+ // Owner's saved selection references are already authorized by the private list.
+ // When Catalog no longer projects the product, never infer a title, SKU or image.
+ const savedReference=(p:string,v:string)=>'Sản phẩm '+p+(v?' · Biến thể '+v:'');
  const base='/engagement/lists', itemPath=(l:string,p:string,v:string)=>base+'/'+encodeURIComponent(l)+'/items/'+encodeURIComponent(p)+(v?'?variant_id='+encodeURIComponent(v):'');
  async function load(token:string|null){const v=++seq;loading=true;error='';remote=null;try{
   const result=token?await api<{name:string;selections:Selection[]}>('/engagement/shared/'+encodeURIComponent(token)):await api<List[]>(base);
@@ -51,10 +54,11 @@
  <a class="photo" href={'#/products/'+encodeURIComponent(p.slug)} aria-label={'Xem '+p.name}>{#if image}<img src={image} alt={p.name}/>{:else}<span>Chưa có ảnh</span>{/if}</a>
  <div class="card-copy"><h3>{p.name}</h3><p>{p.description}</p><strong>{formatPrice(selected?.price_vnd??p.price)}</strong><div class="card-bottom"><small>{p.variants.length} lựa chọn</small><a href={'#/products/'+encodeURIComponent(p.slug)}>Xem chi tiết</a></div>
  {#if variant_id}{#if selected}{#if choice}<small>Biến thể: {choice}</small>{/if}{#if pack}<small>Quy cách: {pack+(composition?' · '+composition:'')}</small>{/if}{:else}<small>Biến thể: Không còn khả dụng</small>{/if}{/if}</div>
- {:else}<h3>Sản phẩm không còn khả dụng</h3><small>Không thể mua sản phẩm này từ danh mục hiện tại.</small>{/if}
+ {:else}<h3>Sản phẩm không còn khả dụng</h3><small>Không thể mua sản phẩm này từ danh mục hiện tại.</small>
+ {#if !share&&linked}<small class="saved-reference">Tham chiếu đã lưu: {savedReference(product_id,variant_id)}</small>{/if}{/if}
  {#if manage||share}<div class="stack sm">{#if p}{#if (variant_id||p.variants.length===1)&&p.variants.some(v=>v.id===(variant_id||p.defaultVariantId)&&v.available!==false)}<Button disabled={busy} onclick={()=>add(p,variant_id)}>Thêm vào giỏ hàng</Button>{/if}
  {/if}
- {#if !share&&linked}<button class="link" disabled={busy} onclick={()=>mutate(()=>api(itemPath(linked!.id,product_id,variant_id),'DELETE'),'Đã xóa lựa chọn khỏi danh sách.')}>Xóa khỏi danh sách</button>
+ {#if !share&&linked}<button class="link" aria-label={!p?'Xóa khỏi danh sách: '+savedReference(product_id,variant_id):undefined} disabled={busy} onclick={()=>mutate(()=>api(itemPath(linked!.id,product_id,variant_id),'DELETE'),'Đã xóa lựa chọn khỏi danh sách.')}>Xóa khỏi danh sách</button>
  {#if lists.length>1}<label>Thêm vào danh sách khác<select disabled={busy} onchange={e=>{const dest=e.currentTarget.value;e.currentTarget.value='';if(dest)void mutate(()=>api(itemPath(dest,product_id,variant_id),'PUT'),'Đã thêm vào danh sách.')}}><option value="">Chọn danh sách</option>{#each lists.filter(l=>l.id!==linked?.id) as l}<option value={l.id}>{l.name}</option>{/each}</select></label>{/if}{/if}
  </div>{/if}
  </article>{/each}</div>

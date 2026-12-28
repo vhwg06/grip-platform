@@ -10,7 +10,7 @@ const base='/business/requests';
 export const listRequests=(business:string)=>api<RequestDto[]>(base+'?business_id='+encodeURIComponent(business));
 export const createRequest=(body:IntakeDto)=>api<RequestDto>(base,'POST',body);
 export const readRequest=(id:string)=>api<Detail>(base+'/'+encodeURIComponent(id));
-export const currentHandoff=(id:string)=>api<{lines:CurrentHandoffLine[];quoted_total_vnd:number;current_merchandise_vnd:number}>(base+'/'+encodeURIComponent(id)+'/handoff/current');
+export const currentHandoff=(id:string)=>api<{lines:CurrentHandoffLine[];quoted_total_vnd:number;current_merchandise_vnd:number}>(base+'/'+encodeURIComponent(id)+'/handoff/current','GET',undefined,true);
 export const reviseRequest=(id:string,note:string)=>api<Detail>(base+'/'+encodeURIComponent(id)+'/revisions','POST',{note});
 export const decide=(id:string,quote:string,accept:boolean)=>api<Detail>(base+'/'+encodeURIComponent(id)+'/'+(accept?'accept':'decline'),'POST',{quotation_id:quote});
 export {displayStatus,displayChannel} from './business-labels';
