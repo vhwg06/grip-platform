@@ -1,18 +1,19 @@
 <script lang="ts">
- import {onMount,untrack} from 'svelte';import {Input,Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';
+ import {onMount,untrack,tick} from 'svelte';import {Input,Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';
  import {isLive} from '../../lib/api-config';import {products as demoProducts} from '../storefront/catalog';import {money} from './catalog';import {type Promo,type PromoInput,newPromo,promoStatus,validatePromo} from './promoModel';
  let {id=''}:{id?:string}=$props();let rows=$state<Promo[]>([]),products=$state<{id:string;name:string;category:string}[]>([]),ready=$state(false),busy=$state(false),error=$state(''),notice=$state(''),q=$state(''),filter=$state(''),editing=$state(false),confirm=$state(false);
- let d=$state<PromoInput>(newPromo('coupon')),start=$state(''),end=$state(''),lookup=$state('');let current=$derived(rows.find(p=>p.id===id)),loading=$state(false);
- const key='grip.demo.admin.promotions.v2',enc=encodeURIComponent,items=$derived(rows.filter(p=>(!q||(p.name+' '+(p.code||'')).toLowerCase().includes(q.toLowerCase()))&&(!filter||promoStatus(p)===filter)));
+ let d=$state<PromoInput>(newPromo('coupon')),start=$state(''),end=$state(''),lookup=$state('');let current=$derived(rows.find(p=>p.id===id)),loading=$state(false),kindFilter=$state<''|Promo['kind']>('');
+ const key='grip.demo.admin.promotions.v2',enc=encodeURIComponent,items=$derived(rows.filter(p=>(!q||(p.name+' '+(p.code||'')).toLowerCase().includes(q.toLowerCase()))&&(!filter||promoStatus(p)===filter)&&(!kindFilter||p.kind===kindFilter)));
  const labels={coupon:'Mã khuyến mãi',automatic:'Giảm giá tự động'},effectLabel=(p:PromoInput)=>p.effect==='percent'?'−'+p.value+'%':p.effect==='free_shipping'?'Miễn phí vận chuyển':'−'+money(p.value);
  function datetime(x:string|null){if(!x)return '';const date=new Date(x);return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);}
- function refreshDraft(p?:Promo){d=p?structuredClone($state.snapshot(p)):newPromo('coupon');start=datetime(d.valid_from);end=datetime(d.valid_until);lookup='';}
+ function refreshDraft(p?:Promo){d=p?structuredClone($state.snapshot(p)):newPromo(kindFilter||'coupon');start=datetime(d.valid_from);end=datetime(d.valid_until);lookup='';}
  let seq=0;
  async function load(k:string){const n=++seq;loading=true;error='';confirm=false;try{
   const [r,ps]=isLive?await Promise.all([staff<Promo[]>('promotions'),staff<{id:string;name:string;category:string}[]>('products')]):[JSON.parse(localStorage.getItem(key)||'[]') as Promo[],demoProducts.map(p=>({id:p.id,name:p.name,category:p.category}))];
   if(n!==seq)return;rows=r;products=ps;refreshDraft(r.find(p=>p.id===k));editing=k==='new';
  }catch(e){if(n===seq)error=(e as Error).message;}finally{if(n===seq)loading=false;}}
  onMount(()=>{ready=true;});$effect(()=>{const k=id;if(ready)untrack(()=>{void load(k);});});
+ async function openKind(k:Promo['kind']){kindFilter=k;await tick();const el=document.getElementById('promo-list-heading');el?.scrollIntoView({block:'start',behavior:'instant'});el?.focus({preventScroll:true});}
  function saveMock(row:Promo){const list=[row,...rows.filter(p=>p.id!==row.id)];localStorage.setItem(key,JSON.stringify(list));rows=list;}
  async function save(){if(busy)return;error='';busy=true;try{
   const src=structuredClone($state.snapshot(d));src.valid_from=start?new Date(start).toISOString():null;src.valid_until=end?new Date(end).toISOString():null;
@@ -23,11 +24,17 @@
  }catch(e){error=(e as Error).message;}finally{busy=false;}}
  async function toggle(){if(!current||busy)return;busy=true;try{const next=!current.active;const row=isLive?await staff<Promo>('promotions/'+enc(id)+'/'+(next?'activate':'deactivate'),'POST'):{...current,active:next};if(!isLive)saveMock(row);await load(id);notice=next?'Đã kích hoạt.':'Đã tắt. Đơn hàng đã đặt không thay đổi.';}catch(e){error=(e as Error).message;}finally{busy=false;}}
 </script>
-<div class="admin-page" data-design-reference="1057:1327"><a class="back" href={id?'#/admin/promotions':'#/admin/products'}>← {id?'Khuyến mãi':'Sản phẩm'}</a>
+<div class="admin-page promo-admin" data-design-reference="1057:1327 1057:1328"><a class="back" href={id?'#/admin/promotions':'#/admin/products'}>← {id?'Khuyến mãi':'Sản phẩm'}</a>
 <div class="page-head"><div><h1>{!id?'Khuyến mãi':id==='new'?'Tạo khuyến mãi':current?.name||'Khuyến mãi'}</h1><p class="muted">Quản lý mã khuyến mãi và giảm giá tự động.</p></div>{#if !id}<a href="#/admin/promotions/new" class="action">Tạo khuyến mãi</a>{/if}</div>
 {#if error}<p class="error-msg" role="alert">{error}</p>{/if}{#if notice}<p class="success-msg" role="status">{notice}</p>{/if}
-{#if loading}<p>Đang tải…</p>{:else if !id}<div class="filter-bar"><Input label="Tìm kiếm" type="search" placeholder="Tìm theo tên hoặc mã" hideLabel bind:value={q}/><label><span class="grip-sr">Trạng thái</span><select bind:value={filter}><option value="">Tất cả trạng thái</option>{#each ['Đang áp dụng','Sắp tới','Đã hết hạn','Đã tắt'] as s}<option>{s}</option>{/each}</select></label></div>
- {#each items as p}<article class="queue-row"><div><a class="row-name" href={'#/admin/promotions/'+p.id}>{p.name}</a><small>{p.code||labels[p.kind]} · {effectLabel(p)}</small></div><StatusBadge>{promoStatus(p)}</StatusBadge><a href={'#/admin/promotions/'+p.id}>Xem chi tiết</a></article>{:else}<div class="empty">Chưa có khuyến mãi phù hợp. <a href="#/admin/promotions/new">Tạo khuyến mãi</a></div>{/each}
+{#if loading}<p>Đang tải…</p>{:else if !id}<section class="promo-destination" aria-label="Nghiệp vụ khuyến mãi">
+ <div class="promo-kinds" role="group" aria-label="Loại khuyến mãi"><button class={{chosen:kindFilter===''}} aria-pressed={kindFilter===''} onclick={()=>kindFilter=''}>Tất cả</button>{#each ['coupon','automatic'] as k}<button class={{chosen:kindFilter===k}} aria-pressed={kindFilter===k} onclick={()=>kindFilter=k as Promo['kind']}>{labels[k as Promo['kind']]}</button>{/each}</div>
+ <div class="promo-workflows">
+ <article class="promo-workflow"><h2>Mã khuyến mãi</h2><p class="muted">Quản lý mã áp dụng cho đơn hàng.</p><p class="workflow-detail"><small>Quy trình</small><strong>{rows.filter(p=>p.kind==='coupon').length} mã khuyến mãi</strong></p><button class="workflow-action" onclick={()=>openKind('coupon')}>Mở mã khuyến mãi</button></article>
+ <article class="promo-workflow"><h2>Giảm giá tự động</h2><p class="muted">Giá hiệu lực tính từ giá gốc.</p><p class="workflow-detail"><small>Áp dụng cho</small><strong>Sản phẩm hoặc danh mục</strong><small>{rows.filter(p=>p.kind==='automatic').length} giảm giá tự động</small></p><button class="workflow-action" onclick={()=>openKind('automatic')}>Mở giảm giá tự động</button></article>
+ </div><p class="promo-boundary">Giá gốc vẫn do Catalog quản lý. Khuyến mãi cung cấp kết quả giảm giá hiệu lực.</p>
+ </section><section class="promo-list" aria-labelledby="promo-list-heading"><h2 id="promo-list-heading" tabindex="-1">{kindFilter?labels[kindFilter]:'Tất cả khuyến mãi'}</h2><div class="filter-bar"><Input label="Tìm kiếm" type="search" placeholder="Tìm theo tên hoặc mã" hideLabel bind:value={q}/><label><span class="grip-sr">Trạng thái</span><select bind:value={filter}><option value="">Tất cả trạng thái</option>{#each ['Đang áp dụng','Sắp tới','Đã hết hạn','Đã tắt'] as s}<option>{s}</option>{/each}</select></label></div>
+ {#each items as p}<article class="queue-row"><div><a class="row-name" href={'#/admin/promotions/'+p.id}>{p.name}</a><small>{p.code||labels[p.kind]} · {effectLabel(p)}</small></div><StatusBadge>{promoStatus(p)}</StatusBadge><a href={'#/admin/promotions/'+p.id}>Xem chi tiết</a></article>{:else}<div class="empty">Chưa có khuyến mãi phù hợp. <a href="#/admin/promotions/new">Tạo khuyến mãi</a></div>{/each}</section>
 {:else if editing}
  <form class="panel" onsubmit={(e)=>{e.preventDefault();void save();}}>{#if id==='new'}<h2>Chọn loại khuyến mãi</h2><div class="pills">{#each ['coupon','automatic'] as k}<button type="button" class="pill" aria-pressed={d.kind===k} onclick={()=>{d=newPromo(k as Promo['kind']);start='';end='';}}>{labels[k as Promo['kind']]}</button>{/each}</div>{/if}
  <div class="form-grid"><Input required label="Tên nội bộ" bind:value={d.name}/>{#if d.kind==='coupon'}<label>Mã khuyến mãi<input required type="text" bind:value={d.code}/></label>{/if}
@@ -44,3 +51,8 @@
  <div class="actions"><Button variant="secondary" compact disabled={current.active} onclick={()=>{refreshDraft(current);editing=true;}}>Chỉnh sửa</Button><Button compact onclick={()=>confirm=true}>{current.active?'Tắt khuyến mãi':'Kích hoạt'}</Button></div>
  {#if confirm}<p>Thay đổi sẽ áp dụng cho lượt mua mới. Các đơn hàng đã đặt không thay đổi.</p><div class="actions"><Button compact disabled={busy} onclick={toggle}>Xác nhận</Button><Button compact variant="ghost" onclick={()=>confirm=false}>Hủy</Button></div>{/if}</section>
 {:else}<p>Không tìm thấy khuyến mãi.</p>{/if}</div>
+
+<style>
+ .promo-destination{margin:20px 0 32px;min-width:0}.promo-kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.promo-kinds button{border:1px solid var(--line);padding:10px 20px;border-radius:8px;background:var(--surface);font:var(--label);min-height:44px;text-align:left}.promo-kinds .chosen{background:var(--ink);color:white;border-color:var(--ink)}.promo-workflows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.promo-workflow{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--canvas);padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.promo-workflow:nth-child(2){background:var(--surface)}.promo-workflow h2{font:600 21px/27px var(--font);margin:0!important}.promo-workflow p{margin:0}.workflow-detail{display:grid;gap:4px;padding:14px 0;flex:1}.workflow-detail small{color:var(--muted)}.workflow-action{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;font:var(--label);padding:10px 16px;min-height:44px;text-align:left}.promo-boundary{color:var(--muted);font-size:14px;line-height:22px;margin-top:24px}.promo-list{border-top:1px solid var(--line);padding-top:20px}.promo-list h2{font:600 20px/26px var(--font);margin:0 0 16px}
+ @media(max-width:760px){.promo-kinds{display:grid;gap:8px;margin-bottom:18px}.promo-workflows{grid-template-columns:minmax(0,1fr);gap:16px}.promo-workflow{padding:20px}.workflow-detail{padding:10px 0}.promo-destination{margin:16px 0 24px}.promo-boundary{margin-top:18px}.promo-list{padding-top:16px}}
+</style>
