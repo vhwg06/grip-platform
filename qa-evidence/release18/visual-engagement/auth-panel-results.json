@@ -1,0 +1,784 @@
+[
+  {
+    "source_id": "1005-10589",
+    "stage": "signed-out",
+    "width": 1440,
+    "actual_dim": [
+      320,
+      221
+    ],
+    "native_dim": [
+      320,
+      220
+    ],
+    "box": {
+      "x": 312,
+      "y": 515.78125,
+      "width": 320,
+      "height": 220
+    },
+    "actual_hash": "0703e9ade0eda38220f26a1ea3ec8e22adc4e6295f3d276782bb21b73f8ec8b5",
+    "pixel_metric": null,
+    "panel_text": "CHƯA ĐĂNG NHẬP\nĐăng nhập để lưu\n\nLưu sản phẩm sau khi đăng nhập.\n\nĐăng nhập để lưu\nGiữ lại sản phẩm đang xem.",
+    "role": "dialog",
+    "aria_label": "Đăng nhập để lưu",
+    "active": {
+      "tag": "DIV",
+      "text": "CHƯA ĐĂNG NHẬP\nĐăng nhập để lưu\n\nLưu sản phẩm sau khi đăng nhập.\n\nĐăng nhập để lưu\nGiữ lại sản phẩm đang xem.",
+      "aria": "Đăng nhập để lưu"
+    }
+  },
+  {
+    "kind": "keyboard",
+    "width": 1440,
+    "surface": "listing",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Đăng nhập để lưu"
+    }
+  },
+  {
+    "source_id": "1005-10596",
+    "stage": "return",
+    "width": 1440,
+    "actual_dim": [
+      320,
+      221
+    ],
+    "native_dim": [
+      320,
+      220
+    ],
+    "box": {
+      "x": 312,
+      "y": 715.78125,
+      "width": 320,
+      "height": 220
+    },
+    "actual_hash": "514aca1246b569d66af78b3eef55f81d3abaed1c694ec68953759a5582bab205",
+    "pixel_metric": null,
+    "panel_text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+    "role": "dialog",
+    "aria_label": "Quay lại sản phẩm",
+    "active": {
+      "tag": "DIV",
+      "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+      "aria": "Quay lại sản phẩm"
+    }
+  },
+  {
+    "kind": "route-return",
+    "width": 1440,
+    "surface": "listing",
+    "initial": "/",
+    "actual": "/#/catalog",
+    "selected_before": [],
+    "selected_after": [],
+    "return_count": 0,
+    "saved_message": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định."
+  },
+  {
+    "stage": "listing-hub-after-save",
+    "width": 1440,
+    "path": "/account/saved",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để quay lại khi bạn sẵn sàng mua.\n\nDanh sách của bạn\nĐã lưu\n1 sản phẩm\n\nDanh sách mới là riêng tư cho đến khi bạn bật chia sẻ.\n\nĐã lưu\n1 sản phẩm\nXem danh sách\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên",
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null,
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Khám phá",
+        null,
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Bộ sưu tập",
+        null,
+        "#/collections",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Về GRIP",
+        null,
+        "#/content",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Tìm kiếm",
+        "Tìm kiếm",
+        "#/search",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tài khoản",
+        "#/account",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Đã lưu",
+        "#/account/saved",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "+ Tạo danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu\n1 sản phẩm",
+        null,
+        "#/saved?list=default",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Xem danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Mộc",
+        "#/products/moc",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/moc",
+        null,
+        null
+      ]
+    ],
+    "actual_sha256": "866fcb71aeb87d07ec54b11805a29278f319f25f0d5128294c3f60949cea9d34"
+  },
+  {
+    "source_id": "1005-10615",
+    "stage": "signed-out",
+    "width": 1440,
+    "actual_dim": [
+      320,
+      230
+    ],
+    "native_dim": [
+      320,
+      230
+    ],
+    "box": {
+      "x": 880,
+      "y": 582,
+      "width": 320,
+      "height": 230
+    },
+    "actual_hash": "03651c46fee0ab76e79b2194c5dbec7e4014f7f53cb243246eac3c969e3f2058",
+    "pixel_metric": {
+      "mean_absolute_rgb": 10.482,
+      "exact_rgb_pixels": 87.779
+    },
+    "panel_text": "CHƯA ĐĂNG NHẬP\nĐăng nhập để lưu\n\nLưu sản phẩm sau khi đăng nhập.\n\nĐăng nhập để lưu\nQuay lại đúng trang sản phẩm.",
+    "role": "dialog",
+    "aria_label": "Đăng nhập để lưu",
+    "active": {
+      "tag": "DIV",
+      "text": "CHƯA ĐĂNG NHẬP\nĐăng nhập để lưu\n\nLưu sản phẩm sau khi đăng nhập.\n\nĐăng nhập để lưu\nQuay lại đúng trang sản phẩm.",
+      "aria": "Đăng nhập để lưu"
+    }
+  },
+  {
+    "kind": "keyboard",
+    "width": 1440,
+    "surface": "pdp",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Đăng nhập để lưu"
+    }
+  },
+  {
+    "source_id": "1005-10622",
+    "stage": "return",
+    "width": 1440,
+    "actual_dim": [
+      320,
+      230
+    ],
+    "native_dim": [
+      320,
+      230
+    ],
+    "box": {
+      "x": 880,
+      "y": 582,
+      "width": 320,
+      "height": 230
+    },
+    "actual_hash": "401cd09a7e61d3ce56564120f550907de9d8795afe1eaea28007c942c5df5e58",
+    "pixel_metric": {
+      "mean_absolute_rgb": 10.149,
+      "exact_rgb_pixels": 88.056
+    },
+    "panel_text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nĐã giữ lại sản phẩm đang xem.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+    "role": "dialog",
+    "aria_label": "Quay lại sản phẩm",
+    "active": {
+      "tag": "DIV",
+      "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nĐã giữ lại sản phẩm đang xem.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+      "aria": "Quay lại sản phẩm"
+    }
+  },
+  {
+    "kind": "route-return",
+    "width": 1440,
+    "surface": "pdp",
+    "initial": "/#/products/noma",
+    "actual": "/#/products/noma",
+    "selected_before": [
+      "Mã sản phẩm:"
+    ],
+    "selected_after": [
+      "Mã sản phẩm:"
+    ],
+    "return_count": 0,
+    "saved_message": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nĐã giữ lại sản phẩm đang xem.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định."
+  },
+  {
+    "stage": "pdp-hub-after-save",
+    "width": 1440,
+    "path": "/account/saved",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để quay lại khi bạn sẵn sàng mua.\n\nDanh sách của bạn\nĐã lưu\n2 sản phẩm\n\nDanh sách mới là riêng tư cho đến khi bạn bật chia sẻ.\n\nĐã lưu\n2 sản phẩm\nXem danh sách\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\nGhế băng Noma\n\nGhế băng cho không gian sống.\n\n2.480.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tối",
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null,
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Khám phá",
+        null,
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Bộ sưu tập",
+        null,
+        "#/collections",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Về GRIP",
+        null,
+        "#/content",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Tìm kiếm",
+        "Tìm kiếm",
+        "#/search",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tài khoản",
+        "#/account",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Đã lưu",
+        "#/account/saved",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "+ Tạo danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu\n2 sản phẩm",
+        null,
+        "#/saved?list=default",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Xem danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Mộc",
+        "#/products/moc",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/moc",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Noma",
+        "#/products/noma",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/noma",
+        null,
+        null
+      ]
+    ],
+    "actual_sha256": "6a46270134ee03b8d60ad31bf053f36dd94ace5aad9df3dee4e626ae65df9dea"
+  },
+  {
+    "source_id": "1005-10603",
+    "stage": "signed-out",
+    "width": 390,
+    "actual_dim": [
+      342,
+      144
+    ],
+    "native_dim": [
+      342,
+      144
+    ],
+    "box": {
+      "x": 40,
+      "y": 910,
+      "width": 342,
+      "height": 144
+    },
+    "actual_hash": "6b800fbfba091a338615b4c8a8cdb763fe268a6cb84d3d0fbe5ac2a50ba1a32f",
+    "pixel_metric": {
+      "mean_absolute_rgb": 15.375,
+      "exact_rgb_pixels": 84.747
+    },
+    "panel_text": "CHƯA ĐĂNG NHẬP\nĐăng nhập để lưu\nĐăng nhập để lưu\nGiữ lại sản phẩm đang xem.",
+    "role": "dialog",
+    "aria_label": "Đăng nhập để lưu",
+    "active": {
+      "tag": "DIV",
+      "text": "CHƯA ĐĂNG NHẬP\nĐăng nhập để lưu\nĐăng nhập để lưu\nGiữ lại sản phẩm đang xem.",
+      "aria": "Đăng nhập để lưu"
+    }
+  },
+  {
+    "kind": "keyboard",
+    "width": 390,
+    "surface": "listing",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Đăng nhập để lưu"
+    }
+  },
+  {
+    "source_id": "1005-10609",
+    "stage": "return",
+    "width": 390,
+    "actual_dim": [
+      342,
+      144
+    ],
+    "native_dim": [
+      342,
+      144
+    ],
+    "box": {
+      "x": 40,
+      "y": 910,
+      "width": 342,
+      "height": 144
+    },
+    "actual_hash": "f064b827e6a84f689b66295e59237f71c100c79d601d884eb227a35416d701d7",
+    "pixel_metric": {
+      "mean_absolute_rgb": 14.108,
+      "exact_rgb_pixels": 83.705
+    },
+    "panel_text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+    "role": "dialog",
+    "aria_label": "Quay lại sản phẩm",
+    "active": {
+      "tag": "DIV",
+      "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+      "aria": "Quay lại sản phẩm"
+    }
+  },
+  {
+    "kind": "route-return",
+    "width": 390,
+    "surface": "listing",
+    "initial": "/",
+    "actual": "/#/catalog",
+    "selected_before": [],
+    "selected_after": [],
+    "return_count": 0,
+    "saved_message": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định."
+  },
+  {
+    "stage": "listing-hub-after-save",
+    "width": 390,
+    "path": "/account/saved",
+    "body": "Đến nội dung chính\nGRIP\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n1 sản phẩm\nSản phẩm trong Đã lưu\n1 sản phẩm\nXem danh sách\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên",
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null,
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tìm kiếm",
+        "#/search",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "",
+        "Mở menu",
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "+ Tạo danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu\n1 sản phẩm",
+        null,
+        "#/saved?list=default",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Xem danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Mộc",
+        "#/products/moc",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/moc",
+        null,
+        null
+      ]
+    ],
+    "actual_sha256": "c9077c1897f03621607b702c8214785ef721bcc885835c7a32b2a1fdcc410cfb"
+  },
+  {
+    "source_id": "1005-10629",
+    "stage": "signed-out",
+    "width": 390,
+    "actual_dim": [
+      350,
+      144
+    ],
+    "native_dim": [
+      350,
+      144
+    ],
+    "box": {
+      "x": 24,
+      "y": 590,
+      "width": 350,
+      "height": 144
+    },
+    "actual_hash": "6705efb61676a53ca2f0eb851f6ab9e53840eb64c29eda699f2e48c1dd2701ff",
+    "pixel_metric": {
+      "mean_absolute_rgb": 15.234,
+      "exact_rgb_pixels": 84.833
+    },
+    "panel_text": "CHƯA ĐĂNG NHẬP\nĐăng nhập để lưu\nĐăng nhập để lưu\nQuay lại đúng trang sản phẩm.",
+    "role": "dialog",
+    "aria_label": "Đăng nhập để lưu",
+    "active": {
+      "tag": "DIV",
+      "text": "CHƯA ĐĂNG NHẬP\nĐăng nhập để lưu\nĐăng nhập để lưu\nQuay lại đúng trang sản phẩm.",
+      "aria": "Đăng nhập để lưu"
+    }
+  },
+  {
+    "kind": "keyboard",
+    "width": 390,
+    "surface": "pdp",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Đăng nhập để lưu"
+    }
+  },
+  {
+    "source_id": "1005-10635",
+    "stage": "return",
+    "width": 390,
+    "actual_dim": [
+      350,
+      144
+    ],
+    "native_dim": [
+      350,
+      144
+    ],
+    "box": {
+      "x": 24,
+      "y": 924,
+      "width": 350,
+      "height": 144
+    },
+    "actual_hash": "034bfc06100fb09fa9be78238ec6a908bf59ba29f6a6eab484f1038774452fde",
+    "pixel_metric": {
+      "mean_absolute_rgb": 13.79,
+      "exact_rgb_pixels": 84.077
+    },
+    "panel_text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+    "role": "dialog",
+    "aria_label": "Quay lại sản phẩm",
+    "active": {
+      "tag": "DIV",
+      "text": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+      "aria": "Quay lại sản phẩm"
+    }
+  },
+  {
+    "kind": "route-return",
+    "width": 390,
+    "surface": "pdp",
+    "initial": "/#/products/noma",
+    "actual": "/#/products/noma",
+    "selected_before": [
+      "Mã sản phẩm: NOMA-DARK"
+    ],
+    "selected_after": [
+      "Mã sản phẩm: NOMA-DARK"
+    ],
+    "return_count": 0,
+    "saved_message": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định."
+  },
+  {
+    "stage": "pdp-hub-after-save",
+    "width": 390,
+    "path": "/account/saved",
+    "body": "Đến nội dung chính\nGRIP\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n2 sản phẩm\nSản phẩm trong Đã lưu\n2 sản phẩm\nXem danh sách\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nBiến thể: Gỗ tự nhiên\n+ 1 sản phẩm khác",
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null,
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tìm kiếm",
+        "#/search",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "",
+        "Mở menu",
+        null,
+        null,
+        false
+      ],
+      [
+        "BUTTON",
+        "+ Tạo danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đã lưu\n2 sản phẩm",
+        null,
+        "#/saved?list=default",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Xem danh sách",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "",
+        "Xem Ghế băng Mộc",
+        "#/products/moc",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Xem chi tiết",
+        null,
+        "#/products/moc",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "+ 1 sản phẩm khác",
+        null,
+        null,
+        null,
+        false
+      ]
+    ],
+    "actual_sha256": "9a501e03af56b6561b4c828724b9ae4e8908562d86405980c4c560792102f836"
+  }
+]
