@@ -1,0 +1,92 @@
+{
+  "candidate": "afad78999a11e90a4c5f4880810786f962e6f1c3",
+  "source_node": "1031:445",
+  "status": "TARGETED_LAYOUT_KEYBOARD_BEHAVIOR_PASS_EXACT_VISUAL_BLOCKED_BY_FIXTURE",
+  "source_fixture": "POÄNG / LÖVBACKEN qty1+2, subtotal6,410,000, coupon5%, no selected shipping",
+  "actual_fixture": "Mộc / Noma qty1+2 subtotal8,150,000 coupon5% no selected shipping",
+  "source_mobile": "unavailable; mobile runtime screenshot not a Figma comparison",
+  "actual_mobile_note": "applied-390 shows intentional keyboard-visible skip focus from preceding real Tab test; reapplied-390 shows focused remove control after apply.",
+  "files": [
+    {
+      "path": "original/1031-445__Checkout_Coupon_Applied_Desktop.png",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "bytes": 105738,
+      "sha256": "5b813d3b28af3e05ade1118e95c2bd56eb159638d50443efc4366c1c5b29a676"
+    },
+    {
+      "path": "actual/applied-1440.png",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "bytes": 112929,
+      "sha256": "041b0c4fe56a389b8121f9c93fdb7c950de5a99f097d76663db41d224b292724"
+    },
+    {
+      "path": "actual/applied-390.png",
+      "dimensions": [
+        390,
+        1385
+      ],
+      "bytes": 89862,
+      "sha256": "683032243c290c3f5be53ffcad752f203cffe04f58265579d2df2e23ffd4d258"
+    },
+    {
+      "path": "actual/reprice-plus-390.png",
+      "dimensions": [
+        390,
+        1385
+      ],
+      "bytes": 88541,
+      "sha256": "ac50d3313b1d6cb7bbc8ccee19f49c4575defa8de5bfe0002bf81228e9a3c4f7"
+    },
+    {
+      "path": "actual/reprice-back-1440.png",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "bytes": 113377,
+      "sha256": "f6ce32a72fb05a9fbbed69fbb0f01577eb19136e85778636eb186fc87c6483c8"
+    },
+    {
+      "path": "actual/removed-1440.png",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "bytes": 97083,
+      "sha256": "127fe7da15fa35d7401eb0270c91260f30125127622fbfcc2fb9306c66bd44e2"
+    },
+    {
+      "path": "actual/invalid-1440.png",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "bytes": 101967,
+      "sha256": "08470babb7babd273efc20619870083507905699e58519f25ca711094ecb7d0d"
+    },
+    {
+      "path": "actual/invalid-390.png",
+      "dimensions": [
+        390,
+        1269
+      ],
+      "bytes": 72304,
+      "sha256": "78bf7970bb7fe9cadfefb0c095bc4a2a4f32ecf7c13a830898e9dc6b5861b301"
+    },
+    {
+      "path": "actual/reapplied-390.png",
+      "dimensions": [
+        390,
+        1385
+      ],
+      "bytes": 88829,
+      "sha256": "ac890f574aed7ca7e0cc72a9b7d2addb03e6b40974c2428e9f21a5616c75dafb"
+    }
+  ]
+}
