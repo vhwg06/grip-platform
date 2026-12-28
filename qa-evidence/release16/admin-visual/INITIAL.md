@@ -1,0 +1,16 @@
+# R16 Catalog Admin visual comparison — initial scoped findings
+
+Frozen product `ded992fde9768f2d2f95fbea86906d7ed577a2f4` actual independent local UI. Source reference: foundation's 22 mapped native-geometry/visible-semantics corroborated derived composite viewport crops, not original individual frame exports. Renderer artifacts and fixture text/photos excluded from parity claims. No original bytes or private asset IDs included.
+
+| Source frame | Source native | Actual current R16 observation | Visual disposition |
+|---|---|---|---|
+| 742:1206 | 1440×840 | actual list title bounding top 191, source visible title around 120; extra stacked global admin nav, actual search and 3 rows, different horizontal status/table column positions, generic links instead of source contextual Business Solutions CTA card | layout gap |
+| 790:90 | 390×1120 | actual list title top 286; source compact header title at ~24 with direct contextual actions. Actual scroll height 1244, touching flat rows with status lower-left vs source spaced bordered cards with status top-right, contextual Business Solutions card absent | layout gap |
+| 744:1460 | 1440×1636 | actual no-options workspace title top 233 and basic heading 376; content height 2560. Source context header ~72 and title y120; source images before options/variants, compact missing-image treatment, merchant-language option empty state, publication rail. Actual authoring cards start with basic/warranty then merchandising, options/variants, duplicated primary + gallery, fixed; readiness appears in side rail. | layout gap |
+| 790:92 | 390×1790 | actual no-options workspace title top 328, basic heading 495, scroll height 4282. Source compact contextual header, image panel followed by options/variants and focused authority actions; actual global three-tier navigation consumes ~258px, publication controls late in scrolling editor. | layout gap |
+| 1057:1327 | 1440×1280 | actual promotions destination is generic filter/create/list (empty legitimate fixture), source shows Coupon/Automatic discount tabs and two explicit workflow CTA cards plus price ownership explanation. Meaningful even if no configured discount records. | layout gap |
+| 1057:1328 | 390×1360 | analogous missing source stacked coupon/automatic workflow cards, global nav title starts 328 vs source ~120. | layout gap |
+
+Shared source/workspace observations based on prior actual R16 screenshots (current exact rich-state capture pending): preview source dedicated contextual view with customer mock left + data panel right, actual inline card in narrow publication rail; active/discontinued source concise lifecycle summary/terminal retained record vs full editor; source mobile ready preview/save above fields + prominent bottom publish, actual actions late after long form. Do not remove functional role identity, warranty, merchandising, stock/service separation, typed validation or semantic errors. Prefer progressive disclosure and merchant language. No exact raster or original-Figma acceptance claim.
+
+Reported early to admin development and foundation. Actual screenshot bytes remain isolated (not committed).
