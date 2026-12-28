@@ -1,0 +1,16 @@
+# R24 independent quote-only checkout
+
+Frozen 3762f93eb19b2fb45959fa59ea08ffb77d0151a4, standard isolated synthetic runtime, actual Chromium mobile390/desktop1440. No order confirmation/creation, actual payment, shipment, reserve/charge, provider, outbound or real data. Only supported UI, observed quote HTTP; no implementation/dev tests/persistence/launcher internals.
+
+## Delivery and line-level assembly (390)
+- Actual eligible MOC-NATURAL and NOMA-NATURAL qty1 each, base 3,190,000 +2,480,000 =5,670,000 VND. Selecting HCM shows distinct delivery80,000 / pickup0 service options with current dates. Actual delivery date selected, delivery provisional total5,750,000.
+- Two eligible assembly checkboxes independently offered. Selected Mộc only (qty1); Noma unselected. Fee150,000, total5,900,000. Without accepting current fee/date/line terms, "Tiếp tục thanh toán" remains on buyer/delivery stage with explicit acceptance requirement. Checking consent then changing selected delivery date 12-30→12-31 reset consent (actual unchecked).
+- Reaccepted service terms, actual POST /checkout/quote 200 with exact two SKU/qty/price lines, delivery method/HCM fee80,000 slot2026-12-31, only MOC-NATURAL assembly qty1 unit150,000 total150,000, assembly_consent=true, separately represented assembly_service schedule_mode=same_day_delivery slot2026-12-31, total5,900,000.
+- Payment actual local COD option; terms unchecked => "Xem lại đơn hàng" disabled. Checked terms and arrived at review with exact line(s), service fee, assembly cost/date and total. Unchecked review consent => actual "Đặt hàng" disabled and explicit warning. Did not click. Same-day assembly is the only supplied fixture service; independent alternate assembly date/provider terms, ineligible lines and provider operations not certified.
+
+## Collection / alternate collector (1440)
+- New separate synthetic guest chose actual MOC-NATURAL qty1, HCM pickup venue displayed as local sample pickup point, zero fee, selected 2026-12-29. Explicit "Chỉ đến điểm nhận sau khi có xác nhận sẵn sàng." No assembly offered in pickup flow.
+- Actual current buyer name/primary phone and one optional alternate collector text field, no separate alternate phone field. Entered synthetic alternate name. Quote200 with exact pickup venue/service/method, HCM, zero fee, date, item qty1 total3,190,000 and fulfillment.alternate_collector actual string matching entered name. Payment terms guard verified; review clearly shows buyer/contact and separate alternate name. 
+- Actual review "Sửa thông tin giao nhận" retained the entered alternate. Cleared optional field and continued: new quote200 same item/venue/date/fee/total, alternate_collector=null, terms acknowledgment reset (review continuation disabled). Stopped at payment form. No order confirmation attempted.
+
+PASS scoped current separate line-level assembly/consent, same-day scheduling representation, exact quote calculation, terms gating, pickup and alternate collector pre-placement editing, readiness copy. Distinct alternate phone independent entry not offered and not certified, no claim of downstream fulfillment, actual availability reservation, provider, final payment/placement or overall SRS/Figma. Actual observed checkout/order network yielded zero POST /orders. Sanitized quote/control evidence in observations.json.
