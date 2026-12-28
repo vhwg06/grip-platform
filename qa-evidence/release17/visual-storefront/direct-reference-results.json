@@ -1,0 +1,205 @@
+{
+  "candidate": "88653b7816e01016b2ddae8fd90d24cce789bd22",
+  "frames": [
+    {
+      "node_id": "952:874",
+      "frame": "Public catalog / Product detail / Add to cart / Pending / Desktop 1440",
+      "dimensions": [
+        1440,
+        1800
+      ],
+      "source_svg_sha256": "971c7d26aec119dc3d99eceaacbba2b0c90341945067a64486aef4d71eecd8b8",
+      "reference_raster_sha256": "7da649bbd401cd2c44f3ca6d87778422587da39020d5848c87ce72fd9e6eb561",
+      "actual_screenshot": "1440-pending-natural.png",
+      "actual_sha256": "62b204110627e4c4e3ac69f193c28b02708f6872c1f5edd214e1924c6b07b136",
+      "state_operational": "PASS",
+      "exact_pixel_status": "PARTIAL_DIFFERENT_FIXTURE",
+      "cta": [
+        {
+          "text": "Đang thêm vào giỏ",
+          "aria": null,
+          "disabled": true,
+          "value": null,
+          "box": [
+            880,
+            777,
+            512.015625,
+            48
+          ],
+          "bg": "rgb(111, 103, 94)"
+        }
+      ]
+    },
+    {
+      "node_id": "952:1003",
+      "frame": "Public catalog / Product detail / Add to cart / Pending / Mobile 390",
+      "dimensions": [
+        390,
+        2600
+      ],
+      "source_svg_sha256": "3c362b460f13ae6eac3fe46df6be9d2a7d4c0ed6532d2e9f39e9c092d49e9d6d",
+      "reference_raster_sha256": "89aebe2e5577056625d251aff370cb5d03f04751427422b4a22ec821d0f7bd4b",
+      "actual_screenshot": "390-pending-natural.png",
+      "actual_sha256": "a209c91f6957e11caabf2bc9f07a76cb44a88949fe75304f3c8c09b755218e53",
+      "state_operational": "PASS",
+      "exact_pixel_status": "PARTIAL_DIFFERENT_FIXTURE",
+      "cta": [
+        {
+          "text": "Đang thêm vào giỏ",
+          "aria": null,
+          "disabled": true,
+          "value": null,
+          "box": [
+            24,
+            1218,
+            342,
+            48
+          ],
+          "bg": "rgb(111, 103, 94)"
+        }
+      ]
+    },
+    {
+      "node_id": "952:1116",
+      "frame": "Public catalog / Product detail / Add to cart / Success / Desktop 1440",
+      "dimensions": [
+        1440,
+        1800
+      ],
+      "source_svg_sha256": "29914913ef0382d5ede629979347eb89d405713bd6a24a2fc20e2adbefc7b3b7",
+      "reference_raster_sha256": "42d6f01cbd07d041f2bf08db48a7ad5cc49f039c4663c6f988683f4bd8d08f99",
+      "actual_screenshot": "1440-success.png",
+      "actual_sha256": "bf0cb8557ea9b0f9fb85c826e881364f9193db29810bd195b9e9f4b1f2637c57",
+      "state_operational": "PASS",
+      "exact_pixel_status": "PARTIAL_DIFFERENT_FIXTURE",
+      "cta": [
+        {
+          "text": "Đã thêm vào giỏ",
+          "aria": null,
+          "disabled": true,
+          "value": null,
+          "box": [
+            880,
+            777,
+            512.015625,
+            48
+          ],
+          "bg": "rgb(47, 107, 80)"
+        },
+        {
+          "text": "DIALOG",
+          "aria": null,
+          "disabled": null,
+          "value": null,
+          "box": [
+            1008,
+            96,
+            400,
+            485
+          ],
+          "bg": "rgb(255, 253, 249)"
+        }
+      ]
+    },
+    {
+      "node_id": "952:1245",
+      "frame": "Public catalog / Product detail / Add to cart / Success / Mobile 390",
+      "dimensions": [
+        390,
+        2600
+      ],
+      "source_svg_sha256": "84a7395a9a78f1b2a73d1412c1f261893ebb21656c35edc04184f8454d5f6e54",
+      "reference_raster_sha256": "3f70c4efdfde84a8beeb5fb4477bc4fbc73f84cab135ffe9f8142ff0104e82ab",
+      "actual_screenshot": "390-success.png",
+      "actual_sha256": "fd84e96eb8261e8106d05c204bc095c48bbc5ca3e809eeb667ac910856a2ca29",
+      "state_operational": "PASS",
+      "exact_pixel_status": "PARTIAL_DIFFERENT_FIXTURE",
+      "cta": [
+        {
+          "text": "Đã thêm vào giỏ",
+          "aria": null,
+          "disabled": true,
+          "value": null,
+          "box": [
+            24,
+            1218,
+            342,
+            48
+          ],
+          "bg": "rgb(47, 107, 80)"
+        },
+        {
+          "text": "DIALOG",
+          "aria": null,
+          "disabled": null,
+          "value": null,
+          "box": [
+            24,
+            96,
+            342,
+            515
+          ],
+          "bg": "rgb(255, 253, 249)"
+        }
+      ]
+    },
+    {
+      "node_id": "952:1358",
+      "frame": "Public catalog / Product detail / Add to cart / Error / Desktop 1440",
+      "dimensions": [
+        1440,
+        1800
+      ],
+      "source_svg_sha256": "400b8527e771e5c00db42ab4aa09c0ff19cca6b9d14c304608450d184cf44b26",
+      "reference_raster_sha256": "160aadf882be860cd7ca8d50427aa8ba413d009d5b5340f7af26bdd9a39a6afa",
+      "actual_screenshot": "1440-error.png",
+      "actual_sha256": "635a7dc5953bc3204b67131c8e2367ffd6b3752d6c0dafd27b031a775344044a",
+      "state_operational": "PASS",
+      "exact_pixel_status": "PARTIAL_DIFFERENT_FIXTURE",
+      "cta": [
+        {
+          "text": "Thử lại",
+          "aria": null,
+          "disabled": false,
+          "value": null,
+          "box": [
+            880,
+            777,
+            512.015625,
+            48
+          ],
+          "bg": "rgb(166, 61, 50)"
+        }
+      ]
+    },
+    {
+      "node_id": "952:1487",
+      "frame": "Public catalog / Product detail / Add to cart / Error / Mobile 390",
+      "dimensions": [
+        390,
+        2600
+      ],
+      "source_svg_sha256": "2983bc73a936262ab2f9d142a8eaf18cda504a25b28856dc10dba2f2e62b75d3",
+      "reference_raster_sha256": "9c992d0c51c88a1583a89070e56235c709ffd437c8efb53bf98c7b9c54c315bc",
+      "actual_screenshot": "390-error.png",
+      "actual_sha256": "3f565004215cf980524e88c253c3c1dc300e68fdec8b427d9513ddf1f0ff00d4",
+      "state_operational": "PASS",
+      "exact_pixel_status": "PARTIAL_DIFFERENT_FIXTURE",
+      "cta": [
+        {
+          "text": "Thử lại",
+          "aria": null,
+          "disabled": false,
+          "value": null,
+          "box": [
+            24,
+            1218,
+            342,
+            48
+          ],
+          "bg": "rgb(166, 61, 50)"
+        }
+      ]
+    }
+  ]
+}
