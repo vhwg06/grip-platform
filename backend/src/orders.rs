@@ -1,6 +1,6 @@
 mod fulfillment_address;
 use crate::{common::*,model::*};
-use axum::{Extension,Json,extract::{Path,State},http::{HeaderMap,StatusCode}};
+use axum::{Extension,Json,extract::{Path,Query,State},http::{HeaderMap,StatusCode}};
 use serde::{Deserialize,Serialize};
 use serde_json::{json,Value};
 use std::collections::BTreeMap;
@@ -71,7 +71,65 @@ pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderM
  sqlx::query("INSERT INTO order_events(order_id,status,actor) VALUES($1,'pending','customer')").bind(id).execute(&mut *tx).await?;
  let o=sqlx::query_as::<_,Order>(&format!("{} WHERE o.id=$1",query_order())).bind(id).fetch_one(&mut *tx).await?;tx.commit().await?;increment_catalog(&a).await;Ok((StatusCode::CREATED,Json(o)))
 }
-pub async fn mine(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Vec<Order>>>{Ok(Json(sqlx::query_as(&format!("{} WHERE o.owner_id=$1 ORDER BY created_at DESC",query_order())).bind(s.owner).fetch_all(&a.db).await?))}
+pub async fn mine(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Vec<Order>>>{Ok(Json(sqlx::query_as(&format!("{} WHERE o.owner_id=$1 ORDER BY o.created_at DESC,o.id DESC",query_order())).bind(s.owner).fetch_all(&a.db).await?))}
+
+/// Additive bounded own-history contract; legacy array endpoint remains supported.
+#[derive(Deserialize)]pub struct OrderPageQuery{limit:Option<String>,cursor:Option<String>}
+#[derive(Serialize)]pub struct OrderPage{orders:Vec<Order>,next_cursor:Option<String>}
+type HistoryKey=(chrono::DateTime<chrono::Utc>,Uuid);
+fn history_limit(raw:Option<&str>)->Result<usize>{
+ let limit=match raw{None=>10,Some(v)=>v.parse::<usize>().map_err(|_|bad("Kích thước trang đơn hàng không hợp lệ."))?};
+ if !(1..=100).contains(&limit){return Err(bad("Kích thước trang đơn hàng không hợp lệ."))}
+ Ok(limit)
+}
+fn history_cursor(raw:Option<&str>)->Result<Option<HistoryKey>>{
+ let Some(value)=raw else{return Ok(None)};
+ let invalid=||bad("Trang tiếp theo của đơn hàng không hợp lệ.");
+ if value.len()>100{return Err(invalid())}
+ let (date,id)=value.split_once('~').ok_or_else(invalid)?;
+ let at=chrono::DateTime::parse_from_rfc3339(date).map_err(|_|invalid())?.with_timezone(&chrono::Utc);
+ let id=Uuid::parse_str(id).map_err(|_|invalid())?;
+ Ok(Some((at,id)))
+}
+fn history_page<T>(mut rows:Vec<T>,limit:usize,key:impl Fn(&T)->HistoryKey)->(Vec<T>,Option<String>){
+ let more=rows.len()>limit;
+ rows.truncate(limit);
+ let next=if more{rows.last().map(|row|{let(at,id)=key(row);format!("{}~{}",at.to_rfc3339(),id)})}else{None};
+ (rows,next)
+}
+pub async fn mine_page(State(a):State<App>,Extension(s):Extension<Session>,Query(q):Query<OrderPageQuery>)->Result<Json<OrderPage>>{
+ let limit=history_limit(q.limit.as_deref())?;
+ let cursor=history_cursor(q.cursor.as_deref())?;
+ // Both queries apply the existing owner boundary. A cursor is a position,
+ // never permission to read another customer's order.
+ let rows:Vec<Order>=if let Some((created,id))=cursor{
+  sqlx::query_as(&format!("{} WHERE o.owner_id=$1 AND (o.created_at,o.id)<($2,$3) ORDER BY o.created_at DESC,o.id DESC LIMIT $4",query_order())).bind(s.owner).bind(created).bind(id).bind((limit+1) as i64).fetch_all(&a.db).await?
+ }else{
+  sqlx::query_as(&format!("{} WHERE o.owner_id=$1 ORDER BY o.created_at DESC,o.id DESC LIMIT $2",query_order())).bind(s.owner).bind((limit+1) as i64).fetch_all(&a.db).await?
+ };
+ let (orders,next_cursor)=history_page(rows,limit,|o|(o.created_at,o.id));Ok(Json(OrderPage{orders,next_cursor}))
+}
+#[cfg(test)]
+mod history_page_tests{
+ use super::*;
+ fn key(t:i64,id:u128)->HistoryKey{(chrono::DateTime::from_timestamp_micros(t).unwrap(),Uuid::from_u128(id))}
+ #[test]fn bounded_limit_and_cursor_validation(){
+  assert_eq!(history_limit(None).ok(),Some(10));assert_eq!(history_limit(Some("1")).ok(),Some(1));assert_eq!(history_limit(Some("100")).ok(),Some(100));
+  for bad in ["0","101","-1","bad",""]{assert!(history_limit(Some(bad)).is_err())}
+  for bad in ["bad","2026-12-28T08:00:00Z~bad","~00000000-0000-0000-0000-000000000001",""]{assert!(history_cursor(Some(bad)).is_err())}
+  assert!(history_cursor(None).ok().flatten().is_none());
+ }
+ #[test]fn page_boundary_retains_timestamp_precision_and_tie_key(){
+  // Pure dummy ordering, no records created. SQL uses the same strict tuple ordering.
+  let rows=vec![key(1000001,5),key(1000001,4),key(1000001,3),key(1000000,9)];
+  let (first,next)=history_page(rows[..3].to_vec(),2,|v|*v);
+  assert_eq!(first,rows[..2]);let cursor=history_cursor(next.as_deref()).ok().flatten().unwrap();assert_eq!(cursor,rows[1]);
+  let remainder=rows.iter().copied().filter(|v|*v<cursor).collect();
+  let (last,next)=history_page(remainder,2,|v|*v);assert_eq!(last,rows[2..]);assert!(next.is_none());
+  let (none,next)=history_page(Vec::<HistoryKey>::new(),2,|v|*v);assert!(none.is_empty()&&next.is_none());
+ }
+}
+
 pub async fn detail(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>)->Result<Json<Order>>{Ok(Json(sqlx::query_as(&format!("{} WHERE o.id=$1 AND o.owner_id=$2",query_order())).bind(id).bind(s.owner).fetch_one(&a.db).await?))}
 pub async fn staff_orders(State(a):State<App>)->Result<Json<Vec<Order>>>{Ok(Json(sqlx::query_as(&format!("{} ORDER BY created_at DESC",query_order())).fetch_all(&a.db).await?))}
 async fn transition(a:&App,id:Uuid,owner:Option<Uuid>,to:&str,actor:&str)->Result<Json<Order>>{
