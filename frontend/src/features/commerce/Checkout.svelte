@@ -1,6 +1,7 @@
 <script lang="ts">
   import { get } from 'svelte/store';
   import { tick } from 'svelte';
+  import { MediaQuery } from 'svelte/reactivity';
   import {pendingAdds,hasPendingAdds,retryAdd,dismissAdd} from '../storefront/pending-add';
   import {saveCartLineForLater,cartSaveNotice} from '../accountbiz/cart-save';
   import type {CartLine} from './domain';
@@ -50,6 +51,8 @@
   const shownPricing=$derived($acceptedQuote?.snapshot.commercial||$promoSnapshot);
   // Only a resolved, current, server-confirmed coupon is rendered as applied.
   const appliedCoupon=$derived(step===0&&!promoBusy&&!shownPricing?.coupon_error&&$couponCode&&shownPricing?.coupon?.code===$couponCode?shownPricing.coupon:null);
+  const desktopCart=new MediaQuery('min-width: 1024px');
+  const appliedDesktop=$derived(!!appliedCoupon&&desktopCart.current);
   const appliedAmount=$derived(appliedCoupon?(shownPricing?.coupon_discount_vnd??0)+(shownPricing?.shipping_discount_vnd??0):0);
   let couponArea=$state<HTMLElement>();
   let couponAppliedFocus=false;
@@ -155,12 +158,12 @@
   {:else}<h1>Không tìm thấy xác nhận</h1><p>{receiptError||'Không có đơn hàng tương ứng với phiên này.'}</p><a href="#/orders">Về đơn hàng của tôi</a>{/if}
 </div>
 {:else}
-<div class={["gr-commerce",appliedCoupon&&"coupon-applied"]} data-figma-node={['864:4553','864:4868','864:5014','864:5240'][step]}>
+<div class={["gr-commerce",appliedCoupon&&"coupon-applied"]} data-figma-node={appliedDesktop?'1031:445':['864:4553','864:4868','864:5014','864:5240'][step]}>
   <nav class="progress" aria-label="Tiến trình đặt hàng">
     {#each steps as s,i}{#if i<step}<a href={'#'+hrefs[i]}>{s}</a>{:else}<span aria-current={i===step?'step':undefined}>{s}</span>{/if}{/each}
   </nav>
   <div class="checkout-grid">
-    <header class="page-title">{#if $purchaseContext}<div class="eyebrow">Mua cho: {$purchaseContext.businessName||'Doanh nghiệp'}{#if $purchaseContext.quotationRef} · Từ báo giá: {$purchaseContext.quotationRef}{/if}</div>{#if $purchaseContext.handoffId}<a class="back" href={'#'+handoffReturnPath($purchaseContext.returnTo)}>Quay về báo giá doanh nghiệp</a>{/if}{/if}<h1>{titles[step]}</h1><p class="muted">{subtitles[step]}</p></header>
+    <header class="page-title">{#if $purchaseContext}<div class="eyebrow">Mua cho: {$purchaseContext.businessName||'Doanh nghiệp'}{#if $purchaseContext.quotationRef} · Từ báo giá: {$purchaseContext.quotationRef}{/if}</div>{#if $purchaseContext.handoffId}<a class="back" href={'#'+handoffReturnPath($purchaseContext.returnTo)}>Quay về báo giá doanh nghiệp</a>{/if}{/if}<h1>{appliedDesktop?'Kiểm tra đơn hàng':titles[step]}</h1><p class="muted">{appliedDesktop?'Xác nhận sản phẩm, số lượng và giá trước khi tiếp tục.':subtitles[step]}</p></header>
     {#if $cartLines.length}
     <aside class="summary" aria-label="Tóm tắt đơn hàng"><h2>Tóm tắt đơn hàng</h2><span class="muted">{unitsLabel}</span>
       <div class={['summary-items',step!==0&&$cartLines.some(l=>packName(displayPack(l)))?'pack-lines':'']}>{#each $cartLines as l (l.key)}<div><span>{l.name}{#if packName(displayPack(l))}{#if displayConfiguration(l)}<small>{displayConfiguration(l)}</small>{/if}<small>{packQuantityLabel(l.quantity,displayPack(l),displayPackDetails(l))}</small>{#if packCompositionLabel(displayPack(l),displayPackDetails(l))}<small>{packCompositionLabel(displayPack(l),displayPackDetails(l))}</small>{/if}{:else} × {l.quantity}{/if}</span><strong>{shownPricing||!api?money(lineTotal(l)):'Đang xác nhận…'}</strong></div>{/each}</div>
@@ -195,7 +198,7 @@
       <h2>Sản phẩm</h2>
       <ul class="lines">{#each $cartLines as l (l.key)}
         <li class="cartline">{#if l.image}<img src={l.image} alt=""/>{/if}
-          <div class="line-name"><strong>{l.name}</strong>{#if displayConfiguration(l)}<small>{displayConfiguration(l)}</small>{/if}{#if packName(displayPack(l))}<small>{packQuantityLabel(l.quantity,displayPack(l),displayPackDetails(l))}</small>{#if packCompositionLabel(displayPack(l),displayPackDetails(l))}<small>{packCompositionLabel(displayPack(l),displayPackDetails(l))}</small>{/if}{/if}<button class="link" aria-label={'Xóa '+l.name} disabled={!!$purchaseContext?.handoffId} onclick={()=>removeLine(l.key)}>Xóa</button>{#if !$purchaseContext?.handoffId}<button class="link" disabled={!!savingLine} aria-label={'Lưu để mua sau '+l.name} onclick={()=>saveLater(l)}>{savingLine===l.key?'Đang lưu…':'Lưu để mua sau'}</button>{/if}</div>
+          <div class="line-name"><span class="line-copy"><strong>{l.name}</strong>{#if displayConfiguration(l)}<small>{displayConfiguration(l)}</small>{/if}{#if packName(displayPack(l))}<small>{packQuantityLabel(l.quantity,displayPack(l),displayPackDetails(l))}</small>{#if packCompositionLabel(displayPack(l),displayPackDetails(l))}<small>{packCompositionLabel(displayPack(l),displayPackDetails(l))}</small>{/if}{/if}</span><span class="line-actions"><button class="link" aria-label={'Xóa '+l.name} disabled={!!$purchaseContext?.handoffId} onclick={()=>removeLine(l.key)}>Xóa</button>{#if !$purchaseContext?.handoffId}<button class="link" disabled={!!savingLine} aria-label={'Lưu để mua sau '+l.name} onclick={()=>saveLater(l)}>{savingLine===l.key?'Đang lưu…':'Lưu để mua sau'}</button>{/if}</span></div>
           <div class="qty" role="group" aria-label={'Số lượng '+l.name}><button aria-label="Giảm số lượng" disabled={l.quantity<=1||!!$purchaseContext?.handoffId||!!checkingLine} onclick={()=>changeQty(l,l.quantity-1)}>−</button><output>{l.quantity}</output><button aria-label="Tăng số lượng" disabled={l.quantity>=99||!!$purchaseContext?.handoffId||!!checkingLine} onclick={()=>changeQty(l,l.quantity+1)}>+</button></div>
           <div class="line-total">{#if quoteLine(l)&&quoteLine(l)!.base_unit_vnd!==l.price}<small>Đơn giá đã cập nhật: {money(quoteLine(l)!.base_unit_vnd)}</small>{/if}{#if quoteLine(l)?.automatic_vnd||quoteLine(l)?.coupon_vnd}<small><s>{money((quoteLine(l)?.base_unit_vnd??l.price)*l.quantity)}</s> · {quoteLine(l)?.automatic?.name||'Ưu đãi'}</small>{/if}<strong>{money(lineTotal(l))}</strong></div>{#if cartIssues[l.key]}<p class="error" role="status">{cartIssues[l.key]}</p>{/if}
         </li>{/each}</ul>

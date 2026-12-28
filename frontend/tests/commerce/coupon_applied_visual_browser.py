@@ -1,4 +1,4 @@
-"""Developer R14 desktop coupon visual + adjacent live behavior. Isolated synthetic QA only."""
+"""Developer R15 desktop coupon visual + adjacent live behavior. Isolated synthetic QA only."""
 import os,json,re
 from pathlib import Path
 from datetime import datetime,timedelta
@@ -54,6 +54,7 @@ with sync_playwright() as pw:
   expect(p.get_by_role("status").filter(has_text="Mã không hợp lệ")).to_be_visible()
   expect(button(p,"Tiếp tục đặt hàng")).to_be_disabled()
   expect(p.locator(".coupon-resolved")).to_have_count(0)
+  expect(p.get_by_role("heading",name="Giỏ hàng của bạn",exact=True)).to_be_visible()
   p.screenshot(path=screens/f"coupon-invalid-{width}.png")
   coupon.fill("GRIP10");button(p,"Áp dụng").click()
   strip=p.locator(".coupon-resolved")
@@ -63,31 +64,55 @@ with sync_playwright() as pw:
   expect(button(p,"Tiếp tục đặt hàng")).to_be_enabled()
   expect(p.get_by_role("complementary").get_by_text("7.742.500",exact=False)).to_be_visible()
   expect(button(p,"Gỡ mã")).to_be_focused()
-  geom=p.evaluate("""()=>{const rect=s=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);return{x:r.x,y:r.y,w:r.width,h:r.height,bg:c.backgroundColor}};return{header:rect('.grip-header'),summary:rect('.summary'),strip:rect('.coupon-resolved'),cta:rect('.cart-continue'),scrollWidth:document.documentElement.scrollWidth,width:innerWidth}}""")
+  expected_h1="Kiểm tra đơn hàng" if desktop else "Giỏ hàng của bạn"
+  expect(p.get_by_role("heading",name=expected_h1,level=1,exact=True)).to_be_visible()
+  expect(p.locator("h1")).to_have_count(1)
+  expect(p).to_have_title(expected_h1+" · GRIP")
+  if desktop:expect(p.get_by_text("Xác nhận sản phẩm, số lượng và giá trước khi tiếp tục.",exact=True)).to_be_visible()
+  geom=p.evaluate("""()=>{const rect=s=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);return{x:r.x,y:r.y,w:r.width,h:r.height,bg:c.backgroundColor}};return{header:rect('.grip-header'),summary:rect('.summary'),strip:rect('.coupon-resolved'),cta:rect('.cart-continue'),copy:rect('.cartline .line-copy'),qty:rect('.cartline .qty'),actions:rect('.cartline .line-actions'),remove:rect('.cartline .line-actions button'),scrollWidth:document.documentElement.scrollWidth,width:innerWidth}}""")
   assert geom["scrollWidth"]==width,geom
   if desktop:
    assert geom["header"]["h"]==64 and geom["summary"]["h"]>=720 and abs(geom["summary"]["x"]-968)<2 and abs(geom["summary"]["y"]-160)<12,geom
    assert geom["summary"]["bg"]=="rgb(241, 236, 228)" and geom["cta"]["w"]==220 and geom["cta"]["h"]==48 and geom["cta"]["bg"]=="rgb(36, 33, 29)",geom
    assert geom["strip"]["h"]<=80,geom
+   assert abs(geom["qty"]["x"]-geom["copy"]["x"])<1 and geom["qty"]["y"]>=geom["copy"]["y"]+geom["copy"]["h"],geom
+   assert geom["remove"]["x"]>geom["copy"]["x"]+150 and geom["actions"]["x"]>geom["qty"]["x"]+geom["qty"]["w"],geom
+   assert geom["qty"]["w"]<=78 and geom["qty"]["h"]==32,geom
   p.screenshot(path=screens/f"coupon-applied-{width}.png")
   (screens/f"geometry-{width}.json").write_text(json.dumps(geom,indent=2))
   # Real quantity repricing, never retain stale coupon amount.
-  p.locator(".cartline").filter(has_text="Ghế băng Mộc").get_by_role("button",name="Tăng số lượng").click()
+  row=p.locator(".cartline").filter(has_text="Ghế băng Mộc")
+  remove=row.get_by_role("button",name="Xóa Ghế băng Mộc",exact=True)
+  save=row.get_by_role("button",name="Lưu để mua sau Ghế băng Mộc",exact=True)
+  plus=row.get_by_role("button",name="Tăng số lượng",exact=True)
+  expect(remove).to_be_visible();expect(save).to_be_visible()
+  remove.focus();p.keyboard.press("Tab");expect(save).to_be_focused()
+  p.keyboard.press("Tab");expect(plus).to_be_focused()
+  p.keyboard.press("Space")
   expect(strip.get_by_role("status")).to_contain_text("567.000")
   expect(p.get_by_role("complementary").get_by_text("10.773.000",exact=False)).to_be_visible()
-  button(p,"Gỡ mã").click()
+  button(p,"Gỡ mã").focus();p.keyboard.press("Enter")
   expect(strip).to_have_count(0)
   expect(coupon).to_be_focused()
+  expect(p.get_by_role("heading",name="Giỏ hàng của bạn",level=1,exact=True)).to_be_visible()
   expect(p.get_by_role("complementary").get_by_text("11.340.000",exact=False).first).to_be_visible()
   expect(button(p,"Tiếp tục đặt hàng")).to_be_enabled()
   p.screenshot(path=screens/f"coupon-removed-{width}.png")
   coupon.fill("GRIP10");button(p,"Áp dụng").click()
   expect(strip.get_by_role("status")).to_contain_text("567.000")
-  button(p,"Tiếp tục đặt hàng").click()
+  button(p,"Tiếp tục đặt hàng").focus();p.keyboard.press("Enter")
   expect(p.get_by_role("heading",name="Thông tin người mua & giao hàng")).to_be_visible()
   expect(strip).to_have_count(0)
   expect(p.get_by_role("complementary").get_by_text("10.773.000",exact=False)).to_be_visible()
   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth") and not errors,errors
-  print("PASS coupon applied/invalid/remove/reprice/next",width,geom,flush=True)
+  # Return to cart and exercise product removal using keyboard (no order).
+  go(p,"cart")
+  expect(strip.get_by_role("status")).to_contain_text("567.000")
+  p.locator(".cartline").filter(has_text="Ghế băng Noma").get_by_role("button",name="Xóa Ghế băng Noma",exact=True).focus()
+  p.keyboard.press("Enter")
+  expect(p.locator(".cartline")).to_have_count(1)
+  expect(strip.get_by_role("status")).to_contain_text("319.000")
+  expect(p.get_by_role("complementary").locator(".total dd")).to_contain_text("6.061.000")
+  print("PASS coupon applied/invalid/remove/reprice/next + keyboard controls",width,geom,flush=True)
   p.close()
  b.close()

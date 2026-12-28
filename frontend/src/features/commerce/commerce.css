@@ -61,3 +61,30 @@
  .gr-commerce.coupon-applied .cart-continue:not(:disabled){background:var(--ink);color:var(--surface);border-color:var(--ink)}
  .gr-commerce.coupon-applied .cart-continue{min-width:220px}
 }
+
+/* 1031:445 desktop resolved coupon: copy, quantity and actions align to the
+ * observed purchase row. The same controls remain mounted during quote refresh;
+ * all other state/mobile layout uses the existing flex/grid structure. */
+@media(min-width:1024px){
+ .gr-commerce.coupon-applied .cartline{
+  display:grid;grid-template-columns:64px minmax(0,1fr) minmax(76px,80px) minmax(112px,188px);
+  grid-template-areas:"image copy actions price" "image qty actions price";
+  gap:4px 16px;align-content:center;align-items:start
+ }
+ .gr-commerce.coupon-applied .cartline:not(:has(img)){
+  grid-template-columns:minmax(0,1fr) minmax(76px,80px) minmax(112px,188px);
+  grid-template-areas:"copy actions price" "qty actions price"
+ }
+ .gr-commerce.coupon-applied .cartline img{grid-area:image;align-self:start}
+ .gr-commerce.coupon-applied .cartline .line-name{display:contents}
+ .gr-commerce.coupon-applied .cartline .line-copy{grid-area:copy;min-width:0;overflow-wrap:anywhere}
+ .gr-commerce.coupon-applied .cartline .line-actions{grid-area:actions;align-self:end;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+ .gr-commerce.coupon-applied .cartline .line-actions .link{margin:0;text-align:left;min-height:24px;overflow-wrap:anywhere}
+ .gr-commerce.coupon-applied .cartline .qty{grid-area:qty;justify-self:start;gap:0;border:1px solid var(--line);border-radius:var(--radius-control);min-height:32px}
+ .gr-commerce.coupon-applied .cartline .qty button{width:24px;height:30px;border:0;background:transparent;color:var(--accent);border-radius:var(--radius-control)}
+ .gr-commerce.coupon-applied .cartline .qty button:disabled{color:var(--muted)}
+ .gr-commerce.coupon-applied .cartline .qty button:focus-visible{outline-offset:-2px}
+ .gr-commerce.coupon-applied .cartline .qty output{width:24px;line-height:30px;text-align:center;border-inline:1px solid var(--line)}
+ .gr-commerce.coupon-applied .cartline .line-total{grid-area:price;align-self:center;justify-self:end;text-align:right;overflow-wrap:anywhere}
+ .gr-commerce.coupon-applied .cartline>.error{grid-column:1/-1}
+}
