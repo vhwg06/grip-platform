@@ -1,0 +1,6 @@
+# R20 owner alternatives, original BDD preserved
+
+Exact frozen `948a06fa166f6db0cec0db598e9e847802c20572`. Current actual independent local QA on normal synthetic UI/API only.
+- MODEL007: actual blank-name explicit-slug Draft with valid active category then legitimate category deactivation. 422 PRODUCT_NOT_PUBLISHABLE structured MISSING_NAME, INVALID_CATEGORY, MISSING_PRIMARY_MEDIA, NO_SALE_READY_VARIANT (+ default as applicable), includes scope/target/field/section/message. Before/after aggregate identical, still private Draft. Current actual mobile blocker display, recalculated counts/absence exposed persisted percentage observed. Original physical nonpersistence clause unobservable without forbidden storage/source inspection, strict PARTIAL; Hien-approved observable alternative PASS.
+- MODEL016: current actual legitimate typed zero-price explicit default assignment denied 409 DEFAULT_VARIANT_NOT_SALE_READY, valid positive default accepted; later zero-price/inactivation refused 409 and aggregate unchanged. Original already-persisted invalid Given blocked by protective business rule, strict BLOCKED; Hien-approved early protective alternative PASS. Current normal legacy UI supplemental check pending (do not force invalid state).
+No storage/internal inference and no prior release result substituted.
