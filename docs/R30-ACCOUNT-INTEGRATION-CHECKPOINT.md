@@ -1,0 +1,3 @@
+# R30 Account integrated partial checkpoint
+
+Exact three disjoint Account product and scoped test blobs from `80866b35b82cf26fbcb530f4a138fc74853db597`. Shared old developer order pagination history test needs combined Tracking/Account assertions, not overwritten; owner coordination pending. Actual integrated 320/390/720/1440 Delivery empty guidance and Personal read-first profile, unchanged unsubmitted form/cancel with no persistence PASS, FE68/68 Svelte0/0 LIVE build. Prior R29 baseline optional history read-only PASS both widths; current stage timeout still pending diagnosis. Other R30 lanes pending; no final freeze.

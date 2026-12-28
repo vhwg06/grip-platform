@@ -61,3 +61,32 @@
 .account-confirm .member-role-choice.selected small,.account-confirm .member-role-impact{color:var(--accent)}
 .account-confirm .member-role-choice:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .account-confirm .member-role-impact{font-size:14px;line-height:20px;margin:0}
+
+/* Corroborated native composite crops 838:1447/845:2541 and 838:1451/840:2156.
+   Keep the real site navigation, nickname/contact/default form and read-only email. */
+#grip-main:has(.account-page .delivery-empty){background:#f4f0ea}
+.account-page .delivery-empty{width:100%;max-width:624px;gap:24px}
+.account-page .delivery-empty-group{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:32px 31px;min-block-size:300px;display:grid;align-content:space-between;gap:24px;min-width:0}
+.account-page .delivery-empty-copy{gap:16px;overflow-wrap:anywhere}
+.account-page .delivery-empty-copy h2{font-size:22px;line-height:28px}
+.account-page .delivery-empty-copy p{font-size:14px;line-height:20px}
+.account-page .delivery-empty-add:not(:disabled){background:var(--ink);color:var(--surface);width:220px;max-width:100%;min-height:44px}
+.account-page .account-future-note{font-size:13px;line-height:19px;overflow-wrap:anywhere}
+.account-page .personal-read-first{max-width:640px;width:100%;gap:24px}
+.account-page .personal-rows{display:grid;gap:16px;margin:0;padding:0}
+.account-page .personal-row{border:1px solid var(--line);border-radius:8px;min-block-size:64px;padding:10px 23px;background:#f4f0ea;display:grid;gap:3px;align-content:center;overflow-wrap:anywhere;min-width:0}
+.account-page .personal-row dt{font-size:13px;line-height:18px;color:var(--muted)}
+.account-page .personal-row dd{font-size:15px;line-height:21px;font-weight:600;margin:0}
+.account-page .personal-edit:not(:disabled){width:fit-content;max-width:100%;background:#f0ebe2;color:var(--accent);min-height:44px;padding:0 16px}
+@media(max-width:800px){
+ .account-page .account-detail-heading:is(h1),.account-page .account-detail-heading h1{font-size:26px;line-height:32px}
+ .account-page .personal-row{padding:10px 19px;background:#f0ebe2;border:1px solid transparent}
+ .account-page .personal-row:nth-child(2n){background:#f4f0ea}
+ .account-page .personal-read-first{gap:28px}
+}
+@media(max-width:639px){
+ .account-page .delivery-empty-group{background:transparent;border:0;padding:0;min-block-size:0;gap:28px}
+ .account-page .delivery-empty-copy{min-block-size:230px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:29px 23px;gap:16px}
+ .account-page .delivery-empty-copy h2{font-size:19px;line-height:26px}
+ .account-page .delivery-empty-add:not(:disabled){width:100%;min-height:48px}
+}
