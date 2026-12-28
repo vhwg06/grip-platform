@@ -1,0 +1,363 @@
+[
+  {
+    "id": "SC-GREEN-VARIANT-013",
+    "status": "PASS",
+    "detail": {
+      "before": {
+        "active": true,
+        "canonical": "vqa-color=t:red",
+        "label": "red",
+        "pack": "VQA Pack",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "VQA Pack",
+          "quantity": 4,
+          "reference_id": "d112dc09-8c11-4c66-9927-a7d12c76fa52",
+          "selling_unit": "box"
+        },
+        "price_vnd": 99000,
+        "selection": {
+          "e4a06bad-6e04-4c1d-8edd-ad3e715241b8": "red"
+        },
+        "sku": "vqa-r20-013-red",
+        "stock": 3,
+        "variant_id": "6d67e58c8e9143448e3c50948891f3c6"
+      },
+      "after": {
+        "active": false,
+        "canonical": "vqa-color=t:red",
+        "label": "red",
+        "pack": "VQA Pack",
+        "pack_details": {
+          "base_unit": "piece",
+          "name": "VQA Pack",
+          "quantity": 4,
+          "reference_id": "d112dc09-8c11-4c66-9927-a7d12c76fa52",
+          "selling_unit": "box"
+        },
+        "price_vnd": 99000,
+        "selection": {
+          "e4a06bad-6e04-4c1d-8edd-ad3e715241b8": "red"
+        },
+        "sku": "vqa-r20-013-red",
+        "stock": 3,
+        "variant_id": "6d67e58c8e9143448e3c50948891f3c6"
+      },
+      "inactivation": [
+        200,
+        {
+          "active": false,
+          "price_vnd": 99000,
+          "revision": 9,
+          "stock": 3,
+          "variant_id": "6d67e58c8e9143448e3c50948891f3c6"
+        }
+      ],
+      "public_before": {
+        "fixed_values": [
+          {
+            "definition_id": "ed64aeb2-d7cb-43a9-8f4b-7eaac52b8332",
+            "label": "VQA Pack Definition",
+            "reference_name": "VQA Pack",
+            "value": "d112dc09-8c11-4c66-9927-a7d12c76fa52"
+          }
+        ],
+        "typed_dimensions": [
+          {
+            "definition_id": "e4a06bad-6e04-4c1d-8edd-ad3e715241b8",
+            "code": "vqa-color",
+            "label": "VQA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "text",
+            "values": [
+              {
+                "value": "black",
+                "label": "black",
+                "key": "t:black",
+                "active": true
+              },
+              {
+                "value": "red",
+                "label": "red",
+                "key": "t:red",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "vqa-r20-013",
+          "slug": "vqa-r20-013",
+          "name": "vqa-r20-013",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "5ce2f6cc4d704f4faac3fe4dad0b9461",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 99000,
+          "variant_count": 2,
+          "merchandising": null,
+          "warranty_summary": null
+        },
+        "variants": [
+          {
+            "id": "5ce2f6cc4d704f4faac3fe4dad0b9461",
+            "sku": "vqa-r20-013-black",
+            "label": "black",
+            "price_vnd": 99000,
+            "finish": "black",
+            "size": "",
+            "pack": "VQA Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "VQA Pack",
+              "quantity": 4,
+              "reference_id": "d112dc09-8c11-4c66-9927-a7d12c76fa52",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "e4a06bad-6e04-4c1d-8edd-ad3e715241b8": "black"
+            },
+            "technical": []
+          },
+          {
+            "id": "6d67e58c8e9143448e3c50948891f3c6",
+            "sku": "vqa-r20-013-red",
+            "label": "red",
+            "price_vnd": 99000,
+            "finish": "red",
+            "size": "",
+            "pack": "VQA Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "VQA Pack",
+              "quantity": 4,
+              "reference_id": "d112dc09-8c11-4c66-9927-a7d12c76fa52",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "e4a06bad-6e04-4c1d-8edd-ad3e715241b8": "red"
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "ffc0dbac-3ca4-4dbf-8439-d814f848d7ba",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "public_after": {
+        "fixed_values": [
+          {
+            "definition_id": "ed64aeb2-d7cb-43a9-8f4b-7eaac52b8332",
+            "label": "VQA Pack Definition",
+            "reference_name": "VQA Pack",
+            "value": "d112dc09-8c11-4c66-9927-a7d12c76fa52"
+          }
+        ],
+        "typed_dimensions": [
+          {
+            "definition_id": "e4a06bad-6e04-4c1d-8edd-ad3e715241b8",
+            "code": "vqa-color",
+            "label": "VQA Color",
+            "role": "finish",
+            "active": true,
+            "kind": "text",
+            "values": [
+              {
+                "value": "black",
+                "label": "black",
+                "key": "t:black",
+                "active": true
+              }
+            ]
+          }
+        ],
+        "model": {
+          "id": "vqa-r20-013",
+          "slug": "vqa-r20-013",
+          "name": "vqa-r20-013",
+          "description": "Variant QA",
+          "category": "Ghế băng",
+          "default_variant_id": "5ce2f6cc4d704f4faac3fe4dad0b9461",
+          "image": "/assets/storefront/21a9cbcb40e42432.webp",
+          "price_vnd": 99000,
+          "variant_count": 1,
+          "merchandising": null,
+          "warranty_summary": null
+        },
+        "variants": [
+          {
+            "id": "5ce2f6cc4d704f4faac3fe4dad0b9461",
+            "sku": "vqa-r20-013-black",
+            "label": "black",
+            "price_vnd": 99000,
+            "finish": "black",
+            "size": "",
+            "pack": "VQA Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "VQA Pack",
+              "quantity": 4,
+              "reference_id": "d112dc09-8c11-4c66-9927-a7d12c76fa52",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "e4a06bad-6e04-4c1d-8edd-ad3e715241b8": "black"
+            },
+            "technical": []
+          }
+        ],
+        "dimensions": [],
+        "gallery": [
+          {
+            "id": "ffc0dbac-3ca4-4dbf-8439-d814f848d7ba",
+            "path": "/assets/storefront/21a9cbcb40e42432.webp",
+            "alt": "VQA one",
+            "primary_image": true
+          }
+        ],
+        "information": [],
+        "related": []
+      },
+      "duplicate_sku": [
+        409,
+        {
+          "error": "SKU_ALREADY_EXISTS"
+        }
+      ],
+      "resolve_before": [
+        200,
+        {
+          "variant": {
+            "id": "6d67e58c8e9143448e3c50948891f3c6",
+            "sku": "vqa-r20-013-red",
+            "label": "red",
+            "price_vnd": 99000,
+            "finish": "red",
+            "size": "",
+            "pack": "VQA Pack",
+            "pack_details": {
+              "base_unit": "piece",
+              "name": "VQA Pack",
+              "quantity": 4,
+              "reference_id": "d112dc09-8c11-4c66-9927-a7d12c76fa52",
+              "selling_unit": "box"
+            },
+            "image": "/assets/storefront/21a9cbcb40e42432.webp",
+            "typed_selection": {
+              "e4a06bad-6e04-4c1d-8edd-ad3e715241b8": "red"
+            },
+            "technical": []
+          },
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "e4a06bad-6e04-4c1d-8edd-ad3e715241b8",
+              "code": "vqa-color",
+              "label": "VQA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                },
+                {
+                  "value": "red",
+                  "label": "red",
+                  "key": "t:red",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "resolve_after": [
+        200,
+        {
+          "variant": null,
+          "compatible": [],
+          "typed_compatible": [
+            {
+              "definition_id": "e4a06bad-6e04-4c1d-8edd-ad3e715241b8",
+              "code": "vqa-color",
+              "label": "VQA Color",
+              "role": "finish",
+              "active": true,
+              "kind": "text",
+              "values": [
+                {
+                  "value": "black",
+                  "label": "black",
+                  "key": "t:black",
+                  "active": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "history_before": [
+        {
+          "variant_id": "6d67e58c8e9143448e3c50948891f3c6",
+          "sku": "vqa-r20-013-red",
+          "variant_label": "red",
+          "finish": "red",
+          "size": "",
+          "pack": "VQA Pack",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "VQA Pack",
+            "quantity": 4,
+            "reference_id": "d112dc09-8c11-4c66-9927-a7d12c76fa52",
+            "selling_unit": "box"
+          },
+          "product_id": "vqa-r20-013",
+          "name": "vqa-r20-013",
+          "quantity": 1,
+          "unit_price_vnd": 99000
+        }
+      ],
+      "history_after": [
+        {
+          "variant_id": "6d67e58c8e9143448e3c50948891f3c6",
+          "sku": "vqa-r20-013-red",
+          "variant_label": "red",
+          "finish": "red",
+          "size": "",
+          "pack": "VQA Pack",
+          "pack_details": {
+            "base_unit": "piece",
+            "name": "VQA Pack",
+            "quantity": 4,
+            "reference_id": "d112dc09-8c11-4c66-9927-a7d12c76fa52",
+            "selling_unit": "box"
+          },
+          "product_id": "vqa-r20-013",
+          "name": "vqa-r20-013",
+          "quantity": 1,
+          "unit_price_vnd": 99000
+        }
+      ],
+      "history_error": null,
+      "history_proved": true,
+      "history_before_sha256": "b075c7eca794abfafa6f0495348d1bc8b20d903e5383f50bcacbc50b2b474d3d",
+      "history_after_sha256": "b075c7eca794abfafa6f0495348d1bc8b20d903e5383f50bcacbc50b2b474d3d"
+    }
+  }
+]
