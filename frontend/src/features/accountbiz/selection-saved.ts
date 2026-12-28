@@ -1,6 +1,7 @@
 import {get,writable} from 'svelte/store';
 import {LIVE,api,ApiError} from './api';
 import {viewer,refreshViewer,localReturnPath} from './session';
+import {canonicalCatalogEntryPath} from './return-path';
 import {demoSelections,removeDemoSelection} from './cart-save';
 import {saveValue} from './storage';
 import {buildSaveIntent,parseSaveIntent,takeRestoredIntent,type ExactSaveIntent,type SaveContext} from './selection-intent';
@@ -18,7 +19,7 @@ export async function refreshSavedSelections(){
  catch(e){if(e instanceof ApiError&&e.status===401){savedSelections.set([]);return}throw e}
 }
 export function signInToSave(p:string,v:string,context?:SaveContext){
- const back=localReturnPath(location.hash.slice(1)),intent=buildSaveIntent(p,v,back,context);
+ const back=localReturnPath(canonicalCatalogEntryPath(location.hash.slice(1))),intent=buildSaveIntent(p,v,back,context);
  restoredInMemory=undefined;
  try{sessionStorage.removeItem(restoredKey);sessionStorage.setItem(pendingKey,JSON.stringify(intent))}catch{throw Error('Đăng nhập rồi thử lại để lưu lựa chọn này.')}
  location.hash='/account/sign-in?returnTo='+encodeURIComponent(back);
@@ -58,7 +59,7 @@ export function consumeRestoredSelection(productId:string,path=location.hash.sli
  let raw:string|null=null;
  try{raw=sessionStorage.getItem(restoredKey)}catch{/* same-SPA memory fallback */}
  const item=raw??(restoredInMemory?JSON.stringify(restoredInMemory):null);
- const result=takeRestoredIntent(item,productId,localReturnPath(path));
+ const result=takeRestoredIntent(item,productId,localReturnPath(canonicalCatalogEntryPath(path)));
  if(result){restoredInMemory=undefined;try{sessionStorage.removeItem(restoredKey)}catch{/* ephemeral */}}
  return result;
 }

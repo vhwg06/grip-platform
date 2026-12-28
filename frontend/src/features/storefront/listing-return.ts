@@ -1,4 +1,5 @@
 import type {Filters} from './catalog';
+import {canonicalCatalogEntryPath} from '../accountbiz/return-path.ts';
 const key='grip:v1:catalog-save-listing-return',ttl=15*60*1000;
 type ListingReturn={path:string;at:number;filters:Filters;pages:number;limit:number};
 const sorts=new Set(['relevant','price-asc','price-desc','name']);
@@ -13,8 +14,8 @@ function valid(v:unknown,path:string,now:number):v is ListingReturn{
  * Never store product/price authority or user credentials. Exact route + TTL,
  * single use on return; all result pages are reloaded from current catalog. */
 export function storeListingReturn(path:string,filters:Filters,pages:number,limit:number){
- try{const v={path,filters,pages,limit,at:Date.now()};if(valid(v,path,v.at))sessionStorage.setItem(key,JSON.stringify(v));}catch{/* ordinary route remains available */}
+ try{const canonical=canonicalCatalogEntryPath(path),v={path:canonical,filters,pages,limit,at:Date.now()};if(valid(v,canonical,v.at))sessionStorage.setItem(key,JSON.stringify(v));}catch{/* ordinary route remains available */}
 }
 export function takeListingReturn(path:string):ListingReturn|undefined{
- try{const raw=sessionStorage.getItem(key);if(!raw)return;const v=JSON.parse(raw);if(v?.path!==path)return;sessionStorage.removeItem(key);return valid(v,path,Date.now())?v:undefined;}catch{return undefined}
+ try{const canonical=canonicalCatalogEntryPath(path),raw=sessionStorage.getItem(key);if(!raw)return;const v=JSON.parse(raw);if(v?.path!==canonical)return;sessionStorage.removeItem(key);return valid(v,canonical,Date.now())?v:undefined;}catch{return undefined}
 }
