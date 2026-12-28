@@ -1,0 +1,113 @@
+{
+  "candidate": "62817142841b09a52be9623484fde964145579b5",
+  "severity": "S2 functional release blocker for normal category CTA content publication",
+  "canonical": "CNT-BLK-004, CNT-ADM-EDT-005/006, CNT-PUB-ART-001–003; G46",
+  "repro": "Staff create normal Idea Article QA R13 Zinnia Article; paragraph, heading reordered before paragraph, image internal resource with valid alt, product Mộc, Category block choose ordinary Ghế băng. Save reload; private preview renders canonical category CTA #/catalog?category=bench and Mộc 3.19m; actual public categories includes Ghế băng. Publish local confirmed; 422 category reference no longer available. Reload exact draft, select current available Ghế băng option bench, save, ordinary publish again; same actual HTTP 422. Draft preserved and guest content unavailable. No further retries or bypass.",
+  "cases": [
+    {
+      "id": "G46-invalid-alt-blocked",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nĐã lưu bản nháp.\n\n← Kho nội dung\n\nBản nháp\n\nQA R13 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nTiêu đề SEO\nMô tả SEO\nLưu bản nháp\nXuất bản\nBản nháp\nHình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "G46-reorder-persist",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung\n\nBản nháp\n\nQA R13 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "G46-private-preview-exact",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Quay lại bản nháp\nÝ tưởng/Bài viết\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nBài viết\n\nQA R13 Zinnia Article\n\nQA bài viết chọn ghế\n\nPhòng bếp\nQA bước đo và chọn\n\nQA bước 1 đo không gian.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nKhám phá ghế băng →"
+    },
+    {
+      "id": "G46-draft-private",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nNội dung không khả dụng\nTrở lại Ý tưởng"
+    },
+    {
+      "id": "G46-local-publish",
+      "status": "FAIL",
+      "observed": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nDanh mục tham chiếu không còn khả dụng. Tải lại\n\n← Kho nội dung\n\nBản nháp\n\nQA R13 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung"
+    },
+    {
+      "id": "G46-public-order-media",
+      "status": "FAIL",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nNội dung không khả dụng\nTrở lại Ý tưởng",
+        "geom": {
+          "width": 1440,
+          "scroll": 1440,
+          "headings": [
+            [
+              "H1",
+              "Nội dung không khả dụng"
+            ]
+          ],
+          "img": [
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ],
+            [
+              "",
+              24,
+              24,
+              true
+            ]
+          ],
+          "detail": []
+        }
+      }
+    },
+    {
+      "id": "G46-valid-category-publish-retry",
+      "status": "FAIL",
+      "observed": {
+        "body": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n\nDanh mục tham chiếu không còn khả dụng. Tải lại\n\n← Kho nội dung\n\nBản nháp\n\nQA R13 Zinnia Article\nXem trước bản đã lưu →\nBản nháp\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nTiêu đề\nSlug (đường dẫn công khai)\nGiới thiệu\nPhòng và chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nKhối nội dung\n\nDùng liên kết sản phẩm thay vì chép giá hoặc tồn kho. Giá và tình trạng hàng được lấy từ Catalog khi hiển thị.\n\nLọc sản phẩm theo tên\n1. Tiêu đề mục\n↑↓Xóa\nNội dung\n2. Đoạn văn\n↑↓Xóa\nNội dung\n3. Hình ảnh\n↑↓Xóa\nẢnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)\nTài nguyên ảnh\nMô tả thay thế\n4. Sản phẩm\n↑↓Xóa\nSản phẩm\nChọn sản phẩm\nGhế băng Mộc\nGhế băng Noma\nGhế băng Cella\n5. Danh mục\n↑↓Xóa\nDanh mục\nTất cả sản phẩm\nGhế băng\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nThông tin tìm kiếm (SEO)\nLưu bản nháp\nXuất bản\nBản nháp\nXuất bản ngay\nLên lịch\nLưu trữ nội dung",
+        "responses": [
+          {
+            "url": "http://127.0.0.1:5221/api/v1/admin/content/52155ecf-a1e8-4aa0-a433-eca0134f780c/publish",
+            "status": 422,
+            "body": {
+              "error": "Danh mục tham chiếu không còn khả dụng."
+            }
+          }
+        ],
+        "category_options": [
+          [
+            "all",
+            "Tất cả sản phẩm",
+            false
+          ],
+          [
+            "bench",
+            "Ghế băng",
+            true
+          ]
+        ],
+        "public_categories": [
+          "Ghế băng"
+        ]
+      }
+    },
+    {
+      "id": "G46-failed-publish-stays-private",
+      "status": "PASS",
+      "observed": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nNội dung không khả dụng\nTrở lại Ý tưởng"
+    }
+  ]
+}
