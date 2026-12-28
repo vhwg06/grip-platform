@@ -64,4 +64,24 @@
   dialog.member .confirm-actions button{min-width:0;padding:8px 12px}
   dialog.role{width:min(390px,calc(100vw - 24px));min-height:0;padding:32px 23px}
  }
+ /* Address confirmation only: native 838:1450 (720×560) and 840:2147 (390×600).
+    A narrow desktop frame still uses the inline desktop actions. Keep true native modal behavior. */
+ dialog.account-confirm.address::backdrop{background:var(--ink)}
+ dialog.address .confirm-actions .danger{background:var(--danger);border-color:var(--danger)}
+ dialog.address .confirm-body{gap:6px}
+ dialog.address .confirm-body :global(p){font-size:14px;line-height:22px;color:var(--muted);margin:0}
+ dialog.address .confirm-body .confirm-error{color:var(--danger)}
+ @media(min-width:640px){
+  dialog.account-confirm.address{width:min(624px,calc(100vw - 48px));min-height:min(472px,calc(100dvh - 48px));padding:48px 47px 93px 39px}
+  dialog.address h2{font-size:24px;line-height:30px;margin-bottom:18px}
+  dialog.address .confirm-actions{display:flex;justify-content:flex-end;gap:20px}
+  dialog.address .confirm-actions button{width:auto;min-width:0;min-height:44px}
+  dialog.address .confirm-actions .confirm-cancel{width:140px;border-color:var(--line)}
+  dialog.address .confirm-actions .confirm-action{width:144px}
+ }
+ @media(max-width:639px){
+  dialog.account-confirm.address{padding:32px 23px 5px}
+  dialog.address h2{margin-bottom:14px}
+  dialog.address .confirm-body :global(p){font-size:13px;line-height:19px}
+ }
 </style>
