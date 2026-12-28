@@ -1,0 +1,212 @@
+[
+  {
+    "id": "E001",
+    "qa_evidence_release": 18,
+    "qa_branch_commit": "d59a0758cdd66ea3e7ed0fee4e7ed83c6e557c55",
+    "path": "qa-evidence/release18/admin-visual/FINAL.md",
+    "scope": "explicit structural table actual comparison"
+  },
+  {
+    "id": "E002",
+    "qa_evidence_release": 27,
+    "qa_branch_commit": "45c466400983fed0d295cf2a8fffd524bd900083",
+    "path": "qa-evidence/release27/admin-rail/FINAL.md",
+    "scope": "structural rail comparison only"
+  },
+  {
+    "id": "E003",
+    "qa_evidence_release": 20,
+    "qa_branch_commit": "1fb36219db6aad507600ccebf3ee85b5c24d3301",
+    "path": "qa-evidence/release20/visual-account/REPORT.md",
+    "scope": "explicit historical actual-source comparison in report"
+  },
+  {
+    "id": "E004",
+    "qa_evidence_release": 18,
+    "qa_branch_commit": "6f5e6ccb629f91a5c02085d99cdca4dc3a3982ed",
+    "path": "qa-evidence/release18/visual-account/frame-ledger.json",
+    "scope": "node ledger actual capture and comparison"
+  },
+  {
+    "id": "E005",
+    "qa_evidence_release": 19,
+    "qa_branch_commit": "e2cccb00ac357aac0436c17cb8391b9a16bbd24e",
+    "path": "qa-evidence/release19/visual-account/native-frame-ledger.json",
+    "scope": "node ledger actual capture and comparison"
+  },
+  {
+    "id": "E006",
+    "qa_evidence_release": 18,
+    "qa_branch_commit": "ecf458074c1cb1423ec6e6a90336c211352255e4",
+    "path": "qa-evidence/release18/visual-content/hub-taxonomy.json",
+    "scope": "node-identified actual structural capture"
+  },
+  {
+    "id": "E007",
+    "qa_evidence_release": 25,
+    "qa_branch_commit": "6f979a6194e7e77daf6996444d1ffd33d523ec0f",
+    "path": "qa-evidence/release25/content-visual-keyboard/FINAL.md",
+    "scope": "derived native component comparison"
+  },
+  {
+    "id": "E008",
+    "qa_evidence_release": 18,
+    "qa_branch_commit": "ecf458074c1cb1423ec6e6a90336c211352255e4",
+    "path": "qa-evidence/release18/visual-content/public-content-2.json",
+    "scope": "node-identified actual structural capture"
+  },
+  {
+    "id": "E009",
+    "qa_evidence_release": 18,
+    "qa_branch_commit": "ecf458074c1cb1423ec6e6a90336c211352255e4",
+    "path": "qa-evidence/release18/visual-content/public-content-1.json",
+    "scope": "node-identified actual structural capture"
+  },
+  {
+    "id": "E010",
+    "qa_evidence_release": 16,
+    "qa_branch_commit": "3ad741de2cf48e939981d39401a272833b0e9668",
+    "path": "qa-evidence/release16/visual-content/frame-state-inventory.json",
+    "scope": "explicit report limitation"
+  },
+  {
+    "id": "E011",
+    "qa_evidence_release": 19,
+    "qa_branch_commit": "cdbbe97e1b149fe9a3e8d8d1a06d5a61e6e37f18",
+    "path": "qa-evidence/release19/content-admin/inventory-schedule-lifecycle-1.json",
+    "scope": "node-identified actual structural capture"
+  },
+  {
+    "id": "E012",
+    "qa_evidence_release": 19,
+    "qa_branch_commit": "cdbbe97e1b149fe9a3e8d8d1a06d5a61e6e37f18",
+    "path": "qa-evidence/release19/content-admin/inventory-schedule-lifecycle-2.json",
+    "scope": "node-identified actual structural capture"
+  },
+  {
+    "id": "E013",
+    "qa_evidence_release": 27,
+    "qa_branch_commit": "4ee143fe8a032aeec2b9bed9944598d566abbec4",
+    "path": "qa-evidence/release27/content-chooser/FINAL.md",
+    "scope": "derived native component comparison"
+  },
+  {
+    "id": "E014",
+    "qa_evidence_release": 19,
+    "qa_branch_commit": "cdbbe97e1b149fe9a3e8d8d1a06d5a61e6e37f18",
+    "path": "qa-evidence/release19/content-admin/inventory-schedule-lifecycle-3.json",
+    "scope": "node-identified actual structural capture"
+  },
+  {
+    "id": "E015",
+    "qa_evidence_release": 19,
+    "qa_branch_commit": "cdbbe97e1b149fe9a3e8d8d1a06d5a61e6e37f18",
+    "path": "qa-evidence/release19/content-admin/compact-editor-guards.json",
+    "scope": "node-identified actual structural capture"
+  },
+  {
+    "id": "E016",
+    "qa_evidence_release": 19,
+    "qa_branch_commit": "cdbbe97e1b149fe9a3e8d8d1a06d5a61e6e37f18",
+    "path": "qa-evidence/release19/content-admin/recovery-conflict-publication.json",
+    "scope": "node-identified actual structural capture"
+  },
+  {
+    "id": "E017",
+    "qa_evidence_release": 16,
+    "qa_branch_commit": "3ad741de2cf48e939981d39401a272833b0e9668",
+    "path": "qa-evidence/release16/visual-content/frame-state-inventory.json",
+    "scope": "node-identified actual structural capture"
+  },
+  {
+    "id": "E018",
+    "qa_evidence_release": 27,
+    "qa_branch_commit": "20a8aa216193a956d5f2f7d8d2c229827a3fdbf4",
+    "path": "qa-evidence/release27/pdp-readonly/FINAL.md",
+    "scope": "actual read-only PDP derived structural comparison"
+  },
+  {
+    "id": "E019",
+    "qa_evidence_release": 19,
+    "qa_branch_commit": "aec6030912d521cb5fcbb89f8297a93aba4c82ef",
+    "path": "qa-evidence/release19/visual-storefront/FINAL.md",
+    "scope": "actual PDP pending/success/error direct comparison"
+  },
+  {
+    "id": "E020",
+    "qa_evidence_release": 18,
+    "qa_branch_commit": "49e73465249397c351b9d34f52c0ef21d944b7ec",
+    "path": "qa-evidence/release18/visual-checkout/FINAL.md",
+    "scope": "native direct stage comparison; fixture differences"
+  },
+  {
+    "id": "E021",
+    "qa_evidence_release": 17,
+    "qa_branch_commit": "6490d6a2eed3850953ca2b005c7914a0750ffc12",
+    "path": "qa-evidence/release17/visual-checkout/CORE-REPORT.md",
+    "scope": "standard Buyer/Payment/Review and cart actual comparison"
+  },
+  {
+    "id": "E022",
+    "qa_evidence_release": 19,
+    "qa_branch_commit": "635c754f14fef78e8b6ff527727c9b6f34d0fe59",
+    "path": "qa-evidence/release19/visual-checkout/actual-receipt-observations.json",
+    "scope": "node-identified actual capture; no pixel acceptance"
+  },
+  {
+    "id": "E023",
+    "qa_evidence_release": 22,
+    "qa_branch_commit": "08cea99c3cd0af4e9718add3d2a696e072559305",
+    "path": "qa-evidence/release22/quote-shortage/FINAL.md",
+    "scope": "actual shortage guard and native revalidation comparison"
+  },
+  {
+    "id": "E024",
+    "qa_evidence_release": 21,
+    "qa_branch_commit": "7dca5c52898bb099327c6f82e2ec007439db1e43",
+    "path": "qa-evidence/release21/visual-checkout/FINAL.md",
+    "scope": "explicit historical actual-source comparison in report"
+  },
+  {
+    "id": "E025",
+    "qa_evidence_release": 16,
+    "qa_branch_commit": "4f78dab870630fcd0d15c51c6e19a0aa0c0f2724",
+    "path": "qa-evidence/release16/visual-commerce/observed-first.json",
+    "scope": "node-identified actual screenshot plus listed reference"
+  },
+  {
+    "id": "E026",
+    "qa_evidence_release": 26,
+    "qa_branch_commit": "41c341fc2dff5842901d66dff6a5aab00b90c110",
+    "path": "qa-evidence/release26/named-delete-panel/FINAL.md",
+    "scope": "derived only actual confirmation panel"
+  },
+  {
+    "id": "E027",
+    "qa_evidence_release": 18,
+    "qa_branch_commit": "d17c1738b3c3f3eaa20dba195a688022aa4ec9ec",
+    "path": "qa-evidence/release18/visual-engagement/FINAL.md",
+    "scope": "direct native panels or hub structural/fixture comparison"
+  },
+  {
+    "id": "E028",
+    "qa_evidence_release": 25,
+    "qa_branch_commit": "191267232037b7dac8c31f93aa6e2175ebeb6aea",
+    "path": "qa-evidence/release25/b2b-visual/native-capture-metadata.json",
+    "scope": "node-identified actual capture; no pixel acceptance"
+  },
+  {
+    "id": "E029",
+    "qa_evidence_release": 27,
+    "qa_branch_commit": "5f19cd581c757f502d3806fd35779e57ee8a6d5d",
+    "path": "qa-evidence/release27/b2b-intake/REPORT.md",
+    "scope": "actual intake source copy checked on direct references"
+  },
+  {
+    "id": "E030",
+    "qa_evidence_release": 18,
+    "qa_branch_commit": "6f5e6ccb629f91a5c02085d99cdca4dc3a3982ed",
+    "path": "qa-evidence/release18/visual-account/frame-ledger.json",
+    "scope": "explicit report limitation"
+  }
+]
