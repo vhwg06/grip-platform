@@ -8,7 +8,8 @@
   import {money} from './domain'; import {draft,errText} from './order-view';
   import {onMount,type Snippet} from 'svelte';
   import {viewer,refreshViewer} from '../accountbiz/session';
-  let {api,children}:{api:OrderService;children?:Snippet}=$props();
+  import type {BuyerFieldErrors} from './buyer-validation';
+  let {api,children,errors}:{api:OrderService;children?:Snippet;errors?:BuyerFieldErrors}=$props();
   let options=$state<DeliveryOption[]>([]),error=$state(''),pending=$state(false),retry=$state(0);
   let business=$state<{id:string;name:string;status:string}[]>([]),addresses=$state<{id:string;label:string;contact:string;address:string;primary:boolean}[]>([]);
   let chosenAddress=$state(''),offeredAddress=$state(''),addressNotice=$state(''),addressLoading=$state(true),businessLoaded=$state(false);
@@ -46,15 +47,20 @@
 {#if offeredAddress&&$fulfillment.method!=='pickup'}<div class="panel"><p>Thay địa chỉ và người nhận trong đơn này bằng thông tin đã lưu?</p><button type="button" class="link" onclick={()=>applyAddress(offeredAddress)}>Dùng địa chỉ này</button> · <button type="button" class="link" onclick={cancelAddress}>Giữ thông tin hiện tại</button></div>{/if}
 {#if addressNotice&&$fulfillment.method!=='pickup'}<small role="status">{addressNotice}</small>{/if}
 {@render children?.()}
-<label class="field">Khu vực nhận hàng<select required value={$fulfillment.zone} onchange={e=>area(e.currentTarget.value)}><option value="">Chọn khu vực</option><option value="HCM">TP. Hồ Chí Minh</option><option value="HN">Hà Nội</option><option value="VN">Tỉnh thành khác</option></select></label>
+<div class="field"><label for="buyer-zone">Khu vực nhận hàng</label><select id="buyer-zone" aria-invalid={errors?.zone?true:undefined} aria-describedby={errors?.zone?'buyer-zone-error':undefined} required value={$fulfillment.zone} onchange={e=>area(e.currentTarget.value)}><option value="">Chọn khu vực</option><option value="HCM">TP. Hồ Chí Minh</option><option value="HN">Hà Nội</option><option value="VN">Tỉnh thành khác</option></select>{#if errors?.zone}<small id="buyer-zone-error" class="field-error">{errors.zone}</small>{/if}</div>
 {#if pending}<p role="status">Đang tải lựa chọn nhận hàng…</p>{:else if error}<p class="error" role="alert">{error} <button type="button" class="link" onclick={()=>retry++}>Thử lại</button></p>
-{:else if $fulfillment.zone}<label class="field">Hình thức nhận hàng<select required value={$fulfillment.option_id} onchange={e=>service(e.currentTarget.value)}><option value="">Chọn dịch vụ</option>{#each options as o}<option value={o.id} disabled={!o.slots.length}>{o.label} · {money(o.fee_vnd)}</option>{/each}</select></label>{/if}
+{:else if $fulfillment.zone}<div class="field"><label for="buyer-service">Hình thức nhận hàng</label><select id="buyer-service" aria-invalid={errors?.service?true:undefined} aria-describedby={errors?.service?'buyer-service-error':undefined} required value={$fulfillment.option_id} onchange={e=>service(e.currentTarget.value)}><option value="">Chọn dịch vụ</option>{#each options as o}<option value={o.id} disabled={!o.slots.length}>{o.label} · {money(o.fee_vnd)}</option>{/each}</select>{#if errors?.service}<small id="buyer-service-error" class="field-error">{errors.service}</small>{/if}</div>{/if}
 {#if option}
  <div class="delivery-estimate" role="status"><strong>{option.label}</strong><span>Phí dịch vụ dự kiến: {money(option.fee_vnd)}</span>{#if $fulfillment.slot}<span>Lịch đã chọn: {$fulfillment.slot}</span>{/if}<small>Kiểm tra lại phí và lịch trước khi thanh toán.</small></div>
- <label class="field">Lịch khả dụng<select required bind:value={$fulfillment.slot}><option value="">Chọn ngày</option>{#each option.slots as s}<option value={s}>{s}</option>{/each}</select></label>
+ <div class="field"><label for="buyer-slot">Lịch khả dụng</label><select id="buyer-slot" aria-invalid={errors?.slot?true:undefined} aria-describedby={errors?.slot?'buyer-slot-error':undefined} required bind:value={$fulfillment.slot}><option value="">Chọn ngày</option>{#each option.slots as s}<option value={s}>{s}</option>{/each}</select>{#if errors?.slot}<small id="buyer-slot-error" class="field-error">{errors.slot}</small>{/if}</div>
  {#if option.method==='pickup'}<p><strong>Điểm nhận:</strong> {option.venue||option.label}</p><label class="field">Người nhận thay (nếu có)<input bind:value={$fulfillment.alternate_collector} maxlength="100"/></label><small>Chỉ đến điểm nhận sau khi có xác nhận sẵn sàng.</small>{/if}
  {#if option.assembly_vnd!=null&&eligible.length}<fieldset class="panel stack"><legend>Lắp đặt theo sản phẩm · {money(option.assembly_vnd)}/sp</legend>{#each eligible as l(l.key)}
    <label class="check"><input type="checkbox" checked={selectedQty(l)>0} onchange={e=>setAssembly(l,e.currentTarget.checked?l.quantity:0)}/>Lắp đặt {l.name} · {l.variant||l.variantId}</label>
    {#if selectedQty(l)>0}<label class="field">Số lượng lắp đặt · {l.name} · {l.variant||l.variantId}<select value={selectedQty(l)} onchange={e=>setAssembly(l,Number(e.currentTarget.value))}>{#each Array.from({length:l.quantity},(_,i)=>i+1) as n}<option value={n}>{n}</option>{/each}</select></label>{/if}
-  {/each}{#if $fulfillment.assembly_lines.length}<p>Phí lắp đặt dự kiến: {money($fulfillment.assembly_lines.reduce((n,l)=>n+l.quantity,0)*option.assembly_vnd)}</p><p>Lịch lắp đặt cùng ngày giao đã chọn: {$fulfillment.slot||'Chưa chọn ngày'}</p><label class="check"><input type="checkbox" required checked={consentCurrent} disabled={pending||!assemblyConsentKey($fulfillment,$cartLines)} onchange={e=>acknowledge(e.currentTarget.checked)}/>Tôi đồng ý phí và lịch lắp đặt đã chọn.</label>{#if !consentCurrent}<small role="status">Vui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại trước khi tiếp tục.</small>{/if}{/if}</fieldset>{/if}
+  {/each}{#if $fulfillment.assembly_lines.length}<p>Phí lắp đặt dự kiến: {money($fulfillment.assembly_lines.reduce((n,l)=>n+l.quantity,0)*option.assembly_vnd)}</p><p>Lịch lắp đặt cùng ngày giao đã chọn: {$fulfillment.slot||'Chưa chọn ngày'}</p><label class="check"><input id="buyer-assembly" aria-invalid={errors?.assembly?true:undefined} aria-describedby={!consentCurrent?'buyer-assembly-error':undefined} type="checkbox" required checked={consentCurrent} disabled={pending||!assemblyConsentKey($fulfillment,$cartLines)} onchange={e=>acknowledge(e.currentTarget.checked)}/>Tôi đồng ý phí và lịch lắp đặt đã chọn.</label>{#if !consentCurrent}<small id="buyer-assembly-error" class={errors?.assembly?"field-error":""} role="status">Vui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại trước khi tiếp tục.</small>{/if}{/if}</fieldset>{/if}
 {/if}
+
+<style>
+.field-error{color:var(--danger)}
+.field select[aria-invalid=true]{outline:2px solid var(--danger);outline-offset:-2px}
+</style>

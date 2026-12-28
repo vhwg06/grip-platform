@@ -7,6 +7,7 @@
   const desktop=new MediaQuery('min-width: 760px');
   let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),attempting=$state(false);
   let priceOffer=$state<Offer|undefined>(),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
+  let reviewEmpty=$derived(!reviewError&&(!live||review?.count===0));
   let restoredVariantId=$state<string|undefined>();
   let addPhase=$state<'idle'|'error'|'success'>('idle'),addedQuantity=$state(0),addedUnit=$state('sản phẩm');
   let photo=$state(''), addedVariant=$state(''), preferredVariantId=$state<string|undefined>(), unavailableRestored=$state(false),needsRefresh=$state(false),refreshing=$state(false);let mounted=true;const addOwner=Symbol('PDP add');
@@ -122,7 +123,12 @@
 {#each product.information??[] as row (row.key)}<details><summary>{row.title} <small>{row.summary}</small></summary><p>{row.body||row.summary}</p></details>{/each}
 {#if sel?.technical?.length}<details class="technical"><summary>Thông số kỹ thuật</summary>{#each sel.technical as row}<p>{row.label}: {row.reference_name??technicalValue(row.value)}</p>{/each}</details>{/if}</div>
 </section>
-<section class="review"><h2>Đánh giá của khách hàng</h2><p>{#if review?.count && review.average!==null}<Icon name="star" size={16}/> {review.average.toFixed(1)} / 5 · {review.count} đánh giá{:else if reviewError}Chưa tải được đánh giá.{:else if live && !review}Đang tải đánh giá…{:else}Chưa có đánh giá được hiển thị.{/if}</p><a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}>Xem tất cả đánh giá <span aria-hidden="true">›</span></a></section>
+<section class={['review',{'review-empty':reviewEmpty}]}><h2>Đánh giá của khách hàng</h2>
+ {#if reviewEmpty}<p class="review-empty-message">Chưa có đánh giá được hiển thị.</p>
+ <div class="review-empty-explainer"><p>Nội dung sẽ xuất hiện sau khi có đánh giá được duyệt.</p><small>Chỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể viết đánh giá.</small></div>
+ <div class="review-empty-next"><p>Kiểm tra quyền đánh giá hoặc xem nếu bạn đã gửi đánh giá tại trang đánh giá sản phẩm.</p><a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}>Xem tất cả đánh giá <span aria-hidden="true">›</span></a></div>
+ {:else}<p>{#if review?.count}{#if review.average!==null}<Icon name="star" size={16}/> {review.average.toFixed(1)} / 5 · {review.count} đánh giá{:else}{review.count} đánh giá{/if}{:else if reviewError}Chưa tải được đánh giá.{:else}Đang tải đánh giá…{/if}</p><a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}>Xem tất cả đánh giá <span aria-hidden="true">›</span></a>{/if}
+ </section>
 <Similar items={alternatives}/></div>
 <style>
 .service-link,.price-proof a{color:var(--muted);font-size:12px}.service-link{display:inline-block;margin-top:12px}.price-proof{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.product-detail{max-width:1440px;margin:auto;min-height:80vh;padding:32px 24px 56px;background:var(--surface);color:var(--ink)}
@@ -133,4 +139,15 @@ nav{font-size:12px;line-height:16px;color:var(--muted);margin-bottom:18px}nav a{
 @media(min-width:760px){.thumbs{margin-top:30px}.thumbs button{width:112px;height:88px}}.choices .unavailable{opacity:.55;text-decoration:line-through;cursor:not-allowed}.spec .warranty-summary{white-space:pre-line;overflow-wrap:anywhere}.spec summary small{display:block;margin-top:12px;font-size:13px;line-height:18px;color:var(--muted);font-weight:400}.review{border-top:1px solid var(--line);padding:14px 0 0;margin:6px 16px 0}.review h2{font-size:15px;line-height:20px;font-weight:600}.review p,.promoprice{color:var(--muted);font-size:13px;line-height:18px}.review a,.summary button{color:var(--accent);font-size:13px;line-height:18px}.review a{text-decoration:none}.review a:hover{text-decoration:underline}.summary button{border:0;background:none;text-decoration:underline}.review p{margin:4px 0}
 @media(max-width:759px){.spec{margin-left:16px;padding-top:24px}.spec details{padding:24px 0}.review{margin-top:14px}}
 @media(min-width:760px){.review{margin:6px 48px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}.review h2{grid-column:1;grid-row:1}.review p{grid-column:1;grid-row:2}.review a{grid-column:2;grid-row:1;margin-right:32px}}.promoprice{margin-top:4px}
+ /* Corroborated PDP no-published-reviews component; do not infer Write eligibility. */
+ .review.review-empty{display:block;box-sizing:border-box;max-width:720px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:23px;margin-top:24px;overflow-wrap:anywhere}
+ .review.review-empty h2{font:600 20px/28px var(--font);margin:0 0 8px}
+ .review.review-empty .review-empty-message{font:400 16px/22px var(--font);margin:0;color:var(--muted)}
+ .review-empty-explainer{box-sizing:border-box;background:var(--subtle);border-radius:8px;padding:24px;min-height:164px;margin-top:28px}
+ .review-empty-explainer p{font:500 13px/20px var(--font);color:var(--ink);margin:0 0 8px}
+ .review-empty-explainer small{font:400 13px/19px var(--font);color:var(--muted)}
+ .review-empty-next{margin-top:28px}
+ .review-empty-next p{font:400 13px/19px var(--font);color:var(--muted);margin:0 0 12px}
+ .review.review-empty .review-empty-next a{display:inline-flex;align-items:center;color:var(--accent);font:var(--label);min-height:40px;padding:8px 0;margin:0;gap:6px}
+ @media(max-width:599px){.review.review-empty{padding:20px 15px}.review-empty-explainer{padding:0;min-height:0;background:transparent;margin-top:24px}.review-empty-next{margin-top:26px}}
 </style>
