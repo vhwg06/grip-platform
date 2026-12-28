@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount,type Snippet} from 'svelte';
- let {title,description,confirmLabel,cancelLabel='Hủy',tone='dark',kind='member',busy=false,disabled=false,error='',onCancel,onConfirm,children}:{
-  title:string;description:string;confirmLabel:string;cancelLabel?:string;tone?:'dark'|'danger'|'soft-danger';kind?:'address'|'member'|'role';
+ let {title,description,compactDescription,confirmLabel,cancelLabel='Hủy',tone='dark',kind='member',busy=false,disabled=false,error='',onCancel,onConfirm,children}:{
+  title:string;description:string;compactDescription?:string;confirmLabel:string;cancelLabel?:string;tone?:'dark'|'danger'|'soft-danger';kind?:'address'|'member'|'role';
   busy?:boolean;disabled?:boolean;error?:string;onCancel:()=>void;onConfirm:()=>void;children?:Snippet
  }=$props();
  const uid=$props.id();
@@ -24,7 +24,7 @@
 <dialog bind:this={dialog} class={['account-confirm',kind]} aria-labelledby={uid+'-title'} aria-describedby={uid+'-description'} oncancel={cancel}>
  <div class="confirm-body">
   <h2 id={uid+'-title'}>{title}</h2>
-  <p id={uid+'-description'}>{description}</p>
+  <p id={uid+'-description'}>{#if compactDescription}<span class="description-full">{description}</span><span class="description-compact">{compactDescription}</span>{:else}{description}{/if}</p>
   {#if children}{@render children()}{/if}
   {#if error}<p class="confirm-error" role="alert">{error}</p>{/if}
  </div>
@@ -38,6 +38,7 @@
  dialog.account-confirm[open]{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
  dialog.account-confirm::backdrop{background:rgba(36,33,29,.88)}
  .confirm-body{display:grid;gap:18px;overflow-wrap:anywhere}
+ .description-compact{display:none}
  dialog h2{font-size:24px;line-height:30px;margin:0}
  dialog p{font-size:15px;line-height:22px;margin:0;color:var(--muted)}
  dialog .confirm-error{color:var(--danger)}
@@ -83,5 +84,8 @@
   dialog.account-confirm.address{padding:32px 23px 5px}
   dialog.address h2{margin-bottom:14px}
   dialog.address .confirm-body :global(p){font-size:13px;line-height:19px}
+  dialog.address .description-full{display:none}
+  dialog.address .description-compact{display:inline}
+  dialog.address .confirm-body :global(p + p){margin-top:8px}
  }
 </style>
