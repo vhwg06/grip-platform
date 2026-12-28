@@ -1,0 +1,58 @@
+[
+  {
+    "width": 390,
+    "origin": "/",
+    "returned": "/catalog",
+    "dialog": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\nĐã lưu\nĐổi danh sách\nVào Danh sách mặc định.",
+    "box": {
+      "x": 40,
+      "y": 910,
+      "width": 342,
+      "height": 144
+    },
+    "mutations_before_reload": [
+      [
+        "PUT",
+        204
+      ]
+    ],
+    "mutations_after_reload": [
+      [
+        "PUT",
+        204
+      ]
+    ],
+    "focus": "Đã lưu",
+    "escape": true,
+    "own_moc_rows": 1,
+    "own_moc_variant": true
+  },
+  {
+    "width": 1440,
+    "origin": "/#/",
+    "returned": "/catalog",
+    "dialog": "SAU KHI ĐĂNG NHẬP\nQuay lại sản phẩm\n\nVị trí xem được giữ nguyên.\n\nĐã lưu\nĐổi danh sách\nĐã lưu vào Danh sách mặc định.",
+    "box": {
+      "x": 312,
+      "y": 855.78125,
+      "width": 320,
+      "height": 220
+    },
+    "mutations_before_reload": [
+      [
+        "PUT",
+        204
+      ]
+    ],
+    "mutations_after_reload": [
+      [
+        "PUT",
+        204
+      ]
+    ],
+    "focus": "Đã lưu",
+    "escape": true,
+    "own_moc_rows": 1,
+    "own_moc_variant": true
+  }
+]
