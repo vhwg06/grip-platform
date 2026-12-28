@@ -31,6 +31,7 @@ def run(base, out):
         errors=[];page.on('pageerror',lambda ex:errors.append(str(ex)))
         page.goto(base+'/#/admin/content')
         page.get_by_role('link',name='Tạo nội dung').click()
+        page.get_by_role('link',name='Chọn Bài viết ý tưởng',exact=True).click()
         page.get_by_label('Tiêu đề',exact=True).fill('Nội dung thử nghiệm')
         page.get_by_label('Slug (đường dẫn công khai)').fill('smoke-editorial')
         page.get_by_label('Giới thiệu',exact=True).fill('Bản thử nghiệm lúc phát triển.')

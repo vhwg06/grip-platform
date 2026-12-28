@@ -9,7 +9,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
   const call=async(ctx,method,path,data,want=200)=>{const r=await ctx.request.fetch(api+path,{method,...(data===undefined?{}:{data})});assert.equal(r.status(),want,method+' '+path);return r.status()===204?null:await r.json();};
   await page.goto(base+'#/admin/products');await page.getByRole('button',{name:'Dùng mã thiết lập quản trị'}).click();await page.getByLabel('Mã truy cập quản trị').fill(process.env.ADMIN_TOKEN);await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();await page.getByRole('heading',{name:'Sản phẩm',exact:true}).waitFor();
   const slug='cms-category-ui-'+key,title='Synthetic category article '+key;
-  await page.goto(base+'#/admin/content');await page.getByRole('link',{name:'Tạo nội dung',exact:true}).click();
+  await page.goto(base+'#/admin/content');await page.getByRole('link',{name:'Tạo nội dung',exact:true}).click();await page.getByRole('link',{name:'Chọn Bài viết ý tưởng',exact:true}).click();
   await page.getByLabel('Tiêu đề',{exact:true}).fill(title);await page.getByLabel('Slug (đường dẫn công khai)').fill(slug);await page.getByLabel('Giới thiệu',{exact:true}).fill('Synthetic CMS regression summary');
   await page.locator('.block textarea').fill('Synthetic paragraph');const add=async kind=>{await page.getByLabel('Loại khối').selectOption(kind);await page.getByRole('button',{name:'Thêm khối',exact:true}).click();};
   await add('heading');await page.locator('.block').last().locator('textarea').fill('Synthetic heading');await page.getByRole('button',{name:'Di chuyển khối 2 lên',exact:true}).click();
