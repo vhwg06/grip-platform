@@ -1,0 +1,226 @@
+## address.py
+from playwright.sync_api import sync_playwright
+import os, re, json, traceback, hashlib, csv
+from pathlib import Path
+D=Path('/workspace/shared/grip-qa-results/account-r20-visual');W=os.environ['QA_WEB_URL']
+M={x['node_id']:x for x in csv.DictReader(open('/workspace/shared/grip-private-source-intake/direct-frame-manifest.csv')) if x['owner']=='qa_account'}
+results=[]
+for m in json.loads((Path('/workspace/shared/grip-qa-results/account-r18-visual/new-raster-manifest.json')).read_text()):M[m['node_id']]=m
+class App:
+ def __init__(s,b,role=None,route='/account'):
+  s.ctx=b.new_context(viewport={'width':1440,'height':900});s.p=s.ctx.new_page();s.p.set_default_timeout(12000)
+  if role:
+   s.goto(route);s.p.locator('input[type=email]').first.fill(os.environ['QA_'+role+'_EMAIL']);s.p.locator('input[type=password]').first.fill(os.environ['QA_'+role+'_PASSWORD']);s.click('Đăng nhập');s.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=18000)
+ def goto(s,p):s.p.goto(W+'/#'+p);s.p.wait_for_timeout(750)
+ def btn(s,t):return s.p.get_by_role('button',name=t,exact=True)
+ def click(s,t):s.btn(t).first.click();s.p.wait_for_timeout(650)
+ def fill(s,l,t):s.p.get_by_label(l).first.fill(t)
+ def wait(s,t):s.p.get_by_text(t,exact=False).filter(visible=True).first.wait_for(timeout=18000)
+ def body(s):return s.p.locator('body').inner_text()
+ def confirm(s):
+  if s.btn('Xác nhận').count():s.click('Xác nhận')
+ def links(s):return [(e.inner_text(),e.get_attribute('href')) for e in s.p.get_by_role('link').all() if e.is_visible()]
+ def reload(s):s.p.reload();s.p.wait_for_timeout(1000)
+def snap(a,id,state):
+ m=M[id];w=int(m['native_width']);h=int(m['native_height']);a.p.set_viewport_size({'width':w,'height':h});a.p.wait_for_timeout(950);a.p.evaluate('window.scrollTo(0,0)');a.p.wait_for_timeout(350)
+ path=D/(id.replace(':','-')+'.png')
+ a.p.screenshot(path=str(path),animations='disabled')
+ fp=D/(id.replace(':','-')+'-full.png');a.p.screenshot(path=str(fp),full_page=True,animations='disabled')
+ sizes=a.p.evaluate("()=>({width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight})")
+ route=re.sub(r'[a-f0-9-]{24,}','SYN-ID',a.p.url.split('#')[-1])
+ row={'id':id,'state':state,'route':route,'viewport':[w,h],'sizes':sizes,'screenshot_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'full_sha256':hashlib.sha256(fp.read_bytes()).hexdigest()}
+ print('CAPTURE',json.dumps(row,ensure_ascii=False),flush=True);print('VISIBLE',id,a.body()[:2000],flush=True)
+ ts=a.p.get_by_text('Tiến trình yêu cầu',exact=True).filter(visible=True)
+ if ts.count():
+  t=ts.first.evaluate_handle("e=>e.closest('section')||e.parentElement").as_element()
+  print('TIMELINE',id,json.dumps({'text':t.inner_text(),'markers':t.evaluate("e=>Array.from(e.querySelectorAll('[aria-current],[aria-selected],[data-current]')).map(x=>[x.innerText,x.getAttribute('aria-current'),x.getAttribute('aria-selected'),x.getAttribute('data-current')])"),'items':t.evaluate("e=>Array.from(e.querySelectorAll('li')).map(x=>[x.innerText,x.getAttribute('class'),x.getAttribute('aria-current')])")},ensure_ascii=False),flush=True)
+ results.append(row);(D/'capture-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+def pair(a,ids,state):
+ for i in ids:snap(a,i,state)
+def run(k,f):
+ try:f()
+ except Exception as e:print('BLOCKED',k,str(e)[:350],flush=True)
+
+
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER')
+ cases=[];mutations=[];geometries=[]
+ a.p.on('response',lambda r:mutations.append([r.request.method,r.status,re.sub(r'[a-f0-9-]{24,}','SYN-ID',r.url.split('/api/v1/')[-1])]) if '/api/v1/' in r.url and r.request.method in ('POST','PUT','PATCH','DELETE') else None)
+ def ck(k,ok,d=None):
+  row=[k,'PASS' if ok else 'FAIL',d];cases.append(row);print('CASE',json.dumps(row,ensure_ascii=False),flush=True);(D/'cases.json').write_text(json.dumps(cases,ensure_ascii=False,indent=2))
+ def dialog():
+  p=a.p.get_by_role('dialog').filter(visible=True);return p.first if p.count() else None
+ def focus():
+  return a.p.evaluate("()=>{let e=document.activeElement;return [e?.tagName,e?.innerText?.trim().slice(0,80),e?.getAttribute('aria-label'),e?.closest('[role=dialog],dialog')!==null]}")
+ def focus_is_target():
+  return a.p.evaluate("()=>{let e=document.activeElement;return e?.tagName==='BUTTON'&&/Xóa/.test(e.innerText||e.getAttribute('aria-label')||'')}")
+ def add(name,street):
+  a.goto('/account/delivery');a.click('Thêm địa chỉ')
+  for e in a.p.locator('input:visible,textarea:visible').all():
+   lab=str(e.evaluate("x=>x.labels?.[0]?.innerText||''")).lower();typ=e.get_attribute('type')
+   if 'tên địa chỉ' in lab:e.fill(name)
+   elif 'điện thoại' in lab:e.fill('0900000020')
+   elif 'địa chỉ' in lab:e.fill(street)
+   elif 'người nhận' in lab or 'họ tên' in lab:e.fill('QA R20 Buyer')
+   elif typ=='email':e.fill(os.environ['QA_CUSTOMER_EMAIL'])
+  [e for e in a.p.get_by_role('button').all() if e.is_visible() and 'lưu' in e.inner_text().lower()][-1].click();a.p.wait_for_timeout(650);a.wait(name)
+ def target_trigger():
+  x=a.p.get_by_text('QA R20 Delete Address',exact=True).filter(visible=True).first
+  row=x.evaluate_handle("""e=>{let n=e;while(n&&n!==document.body){if(n.querySelector('button')&&Array.from(n.querySelectorAll('button')).some(b=>/Xóa/.test(b.innerText||b.getAttribute('aria-label')||'')))return n;n=n.parentElement}return e.parentElement}""").as_element()
+  btn=next((b for b in row.query_selector_all('button') if re.search('Xóa',b.inner_text() or b.get_attribute('aria-label') or '')),None)
+  if btn is None:raise Exception('actual target row delete control absent')
+  return btn
+ def open_delete():
+  btn=target_trigger();btn.click();a.p.wait_for_timeout(500);d=dialog()
+  if d is None:raise Exception('No actual accessible delete dialog; no mutation')
+  return d
+ def geom(d,w,h):
+  cancel=d.get_by_role('button',name='Hủy',exact=True);delete=d.get_by_role('button',name='Xóa thông tin',exact=True)
+  db=d.bounding_box();cb=cancel.bounding_box();xb=delete.bounding_box()
+  styles=d.evaluate("""e=>{let s=getComputedStyle(e),p=e.parentElement,anc=[];for(let i=p;i&&i!==document.body;i=i.parentElement){let a=getComputedStyle(i);anc.push({background:a.backgroundColor,position:a.position,opacity:a.opacity,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height})}return {card:s.backgroundColor,radius:s.borderRadius,ancestors:anc}}""")
+  delete_style=delete.evaluate("e=>{let s=getComputedStyle(e);return {background:s.backgroundColor,color:s.color}}")
+  result={'viewport':[w,h],'modal':db,'cancel':cb,'delete':xb,'style':styles,'delete_style':delete_style}
+  geometries.append(result);print('GEOMETRY',json.dumps(result,ensure_ascii=False),flush=True)
+  aligned=abs(cb['y']-xb['y'])<5 and xb['x']>cb['x']+cb['width']-1
+  stacked=xb['y']>=cb['y']+cb['height']-1 and abs(xb['x']-cb['x'])<4
+  ck(str(w)+' expected action geometry '+('stack' if w<700 else 'inline'),stacked if w<700 else aligned,{'cancel':cb,'delete':xb})
+  ck(f'{w} modal foreground fits viewport',db['x']>=0 and db['y']>=0 and db['x']+db['width']<=w+1 and db['y']+db['height']<=h+1,db)
+  ck(f'{w} explicit historical consequence and red action','Đơn hàng đã tạo sẽ không thay đổi' in d.inner_text() and delete_style['background']=='rgb(163, 57, 44)',delete_style)
+  ck(f'{w} focused initial cancel',focus()[1]=='Hủy' and focus()[3],focus())
+  seq=[]
+  for _ in range(5):a.p.keyboard.press('Tab');seq.append(focus())
+  for _ in range(3):a.p.keyboard.press('Shift+Tab');seq.append(focus())
+  ck(f'{w} full Tab/Shift+Tab focus trap stays inside dialog',all(z[3] for z in seq),seq)
+  cancel.focus()
+ def test():
+  add('QA R20 Keep Address','QA 20 retained avenue');add('QA R20 Delete Address','QA 20 removable avenue')
+  ck('two actual own fake addresses persisted','QA R20 Keep Address' in a.body() and 'QA R20 Delete Address' in a.body())
+  for w,h,id in [(390,600,'840:2147'),(720,560,'838:1450'),(1440,900,None)]:
+   a.p.set_viewport_size({'width':w,'height':h});a.p.wait_for_timeout(350);before=len(mutations);d=open_delete();print('ADDRESS_MODAL',w,d.inner_text(),flush=True);geom(d,w,h)
+   ck(f'{w} confirmation identifies correct target','QA R20 Delete Address' in d.inner_text())
+   if id:snap(a,id,'actual own selected fake address delete confirmation')
+   else:a.p.screenshot(path=str(D/'address-confirm-1440-900.png'),animations='disabled');print('ACTUAL_1440_SHA',hashlib.sha256((D/'address-confirm-1440-900.png').read_bytes()).hexdigest(),flush=True)
+   a.p.keyboard.press('Escape');a.p.wait_for_timeout(550)
+   ck(f'{w} Escape closes/zero mutation/trigger restored',dialog() is None and len(mutations)==before and focus_is_target(),{'focus':focus(),'delta':mutations[before:]})
+   ck(f'{w} Escape retains both addresses','QA R20 Keep Address' in a.body() and 'QA R20 Delete Address' in a.body())
+   d=open_delete();d.get_by_role('button',name='Hủy',exact=True).click();a.p.wait_for_timeout(550)
+   ck(f'{w} cancel closes/zero mutation/trigger restored',dialog() is None and len(mutations)==before and focus_is_target(),{'focus':focus(),'delta':mutations[before:]})
+  before=len(mutations);d=open_delete();target=d.get_by_role('button',name='Xóa thông tin',exact=True);assert 'QA R20 Delete Address' in d.inner_text()
+  target.click();a.p.wait_for_timeout(650);a.reload();print('OBSERVED_INTENDED_MUTATION',mutations[before:],flush=True)
+  ck('explicit intended fake deletion only, other address preserved after reload','QA R20 Delete Address' not in a.body() and 'QA R20 Keep Address' in a.body() and len(mutations[before:])==1 and mutations[before:][0][0]=='DELETE' and mutations[before:][0][1]==204,mutations[before:])
+  (D/'geometries.json').write_text(json.dumps(geometries,ensure_ascii=False,indent=2))
+ run('R20 selected fake address exact responsive modal and guarded delete',test)
+## focus-check.py
+from playwright.sync_api import sync_playwright
+import os, re, json, traceback, hashlib, csv
+from pathlib import Path
+D=Path('/workspace/shared/grip-qa-results/account-r20-visual');W=os.environ['QA_WEB_URL']
+M={x['node_id']:x for x in csv.DictReader(open('/workspace/shared/grip-private-source-intake/direct-frame-manifest.csv')) if x['owner']=='qa_account'}
+results=[]
+for m in json.loads((Path('/workspace/shared/grip-qa-results/account-r18-visual/new-raster-manifest.json')).read_text()):M[m['node_id']]=m
+class App:
+ def __init__(s,b,role=None,route='/account'):
+  s.ctx=b.new_context(viewport={'width':1440,'height':900});s.p=s.ctx.new_page();s.p.set_default_timeout(12000)
+  if role:
+   s.goto(route);s.p.locator('input[type=email]').first.fill(os.environ['QA_'+role+'_EMAIL']);s.p.locator('input[type=password]').first.fill(os.environ['QA_'+role+'_PASSWORD']);s.click('Đăng nhập');s.p.locator('input[type=password]').first.wait_for(state='hidden',timeout=18000)
+ def goto(s,p):s.p.goto(W+'/#'+p);s.p.wait_for_timeout(750)
+ def btn(s,t):return s.p.get_by_role('button',name=t,exact=True)
+ def click(s,t):s.btn(t).first.click();s.p.wait_for_timeout(650)
+ def fill(s,l,t):s.p.get_by_label(l).first.fill(t)
+ def wait(s,t):s.p.get_by_text(t,exact=False).filter(visible=True).first.wait_for(timeout=18000)
+ def body(s):return s.p.locator('body').inner_text()
+ def confirm(s):
+  if s.btn('Xác nhận').count():s.click('Xác nhận')
+ def links(s):return [(e.inner_text(),e.get_attribute('href')) for e in s.p.get_by_role('link').all() if e.is_visible()]
+ def reload(s):s.p.reload();s.p.wait_for_timeout(1000)
+def snap(a,id,state):
+ m=M[id];w=int(m['native_width']);h=int(m['native_height']);a.p.set_viewport_size({'width':w,'height':h});a.p.wait_for_timeout(950);a.p.evaluate('window.scrollTo(0,0)');a.p.wait_for_timeout(350)
+ path=D/(id.replace(':','-')+'.png')
+ a.p.screenshot(path=str(path),animations='disabled')
+ fp=D/(id.replace(':','-')+'-full.png');a.p.screenshot(path=str(fp),full_page=True,animations='disabled')
+ sizes=a.p.evaluate("()=>({width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight})")
+ route=re.sub(r'[a-f0-9-]{24,}','SYN-ID',a.p.url.split('#')[-1])
+ row={'id':id,'state':state,'route':route,'viewport':[w,h],'sizes':sizes,'screenshot_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'full_sha256':hashlib.sha256(fp.read_bytes()).hexdigest()}
+ print('CAPTURE',json.dumps(row,ensure_ascii=False),flush=True);print('VISIBLE',id,a.body()[:2000],flush=True)
+ ts=a.p.get_by_text('Tiến trình yêu cầu',exact=True).filter(visible=True)
+ if ts.count():
+  t=ts.first.evaluate_handle("e=>e.closest('section')||e.parentElement").as_element()
+  print('TIMELINE',id,json.dumps({'text':t.inner_text(),'markers':t.evaluate("e=>Array.from(e.querySelectorAll('[aria-current],[aria-selected],[data-current]')).map(x=>[x.innerText,x.getAttribute('aria-current'),x.getAttribute('aria-selected'),x.getAttribute('data-current')])"),'items':t.evaluate("e=>Array.from(e.querySelectorAll('li')).map(x=>[x.innerText,x.getAttribute('class'),x.getAttribute('aria-current')])")},ensure_ascii=False),flush=True)
+ results.append(row);(D/'capture-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+def pair(a,ids,state):
+ for i in ids:snap(a,i,state)
+def run(k,f):
+ try:f()
+ except Exception as e:print('BLOCKED',k,str(e)[:350],flush=True)
+
+
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);a=App(b,'CUSTOMER')
+ cases=[];mutations=[];geometries=[]
+ a.p.on('response',lambda r:mutations.append([r.request.method,r.status,re.sub(r'[a-f0-9-]{24,}','SYN-ID',r.url.split('/api/v1/')[-1])]) if '/api/v1/' in r.url and r.request.method in ('POST','PUT','PATCH','DELETE') else None)
+ def ck(k,ok,d=None):
+  row=[k,'PASS' if ok else 'FAIL',d];cases.append(row);print('CASE',json.dumps(row,ensure_ascii=False),flush=True);(D/'cases.json').write_text(json.dumps(cases,ensure_ascii=False,indent=2))
+ def dialog():
+  p=a.p.get_by_role('dialog').filter(visible=True);return p.first if p.count() else None
+ def focus():
+  return a.p.evaluate("()=>{let e=document.activeElement;return [e?.tagName,e?.innerText?.trim().slice(0,80),e?.getAttribute('aria-label'),e?.closest('[role=dialog],dialog')!==null]}")
+ def focus_is_target():
+  return a.p.evaluate("()=>{let e=document.activeElement;return e?.tagName==='BUTTON'&&/Xóa/.test(e.innerText||e.getAttribute('aria-label')||'')}")
+ def add(name,street):
+  a.goto('/account/delivery');a.click('Thêm địa chỉ')
+  for e in a.p.locator('input:visible,textarea:visible').all():
+   lab=str(e.evaluate("x=>x.labels?.[0]?.innerText||''")).lower();typ=e.get_attribute('type')
+   if 'tên địa chỉ' in lab:e.fill(name)
+   elif 'điện thoại' in lab:e.fill('0900000020')
+   elif 'địa chỉ' in lab:e.fill(street)
+   elif 'người nhận' in lab or 'họ tên' in lab:e.fill('QA R20 Buyer')
+   elif typ=='email':e.fill(os.environ['QA_CUSTOMER_EMAIL'])
+  [e for e in a.p.get_by_role('button').all() if e.is_visible() and 'lưu' in e.inner_text().lower()][-1].click();a.p.wait_for_timeout(650);a.wait(name)
+ def target_trigger():
+  x=a.p.get_by_text('QA R20 Delete Address',exact=True).filter(visible=True).first
+  row=x.evaluate_handle("""e=>{let n=e;while(n&&n!==document.body){if(n.querySelector('button')&&Array.from(n.querySelectorAll('button')).some(b=>/Xóa/.test(b.innerText||b.getAttribute('aria-label')||'')))return n;n=n.parentElement}return e.parentElement}""").as_element()
+  btn=next((b for b in row.query_selector_all('button') if re.search('Xóa',b.inner_text() or b.get_attribute('aria-label') or '')),None)
+  if btn is None:raise Exception('actual target row delete control absent')
+  return btn
+ def open_delete():
+  btn=target_trigger();btn.click();a.p.wait_for_timeout(500);d=dialog()
+  if d is None:raise Exception('No actual accessible delete dialog; no mutation')
+  return d
+ def geom(d,w,h):
+  cancel=d.get_by_role('button',name='Hủy',exact=True);delete=d.get_by_role('button',name='Xóa thông tin',exact=True)
+  db=d.bounding_box();cb=cancel.bounding_box();xb=delete.bounding_box()
+  styles=d.evaluate("""e=>{let s=getComputedStyle(e),p=e.parentElement,anc=[];for(let i=p;i&&i!==document.body;i=i.parentElement){let a=getComputedStyle(i);anc.push({background:a.backgroundColor,position:a.position,opacity:a.opacity,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height})}return {card:s.backgroundColor,radius:s.borderRadius,ancestors:anc}}""")
+  delete_style=delete.evaluate("e=>{let s=getComputedStyle(e);return {background:s.backgroundColor,color:s.color}}")
+  result={'viewport':[w,h],'modal':db,'cancel':cb,'delete':xb,'style':styles,'delete_style':delete_style}
+  geometries.append(result);print('GEOMETRY',json.dumps(result,ensure_ascii=False),flush=True)
+  aligned=abs(cb['y']-xb['y'])<5 and xb['x']>cb['x']+cb['width']-1
+  stacked=xb['y']>=cb['y']+cb['height']-1 and abs(xb['x']-cb['x'])<4
+  ck(str(w)+' expected action geometry '+('stack' if w<700 else 'inline'),stacked if w<700 else aligned,{'cancel':cb,'delete':xb})
+  ck(f'{w} modal foreground fits viewport',db['x']>=0 and db['y']>=0 and db['x']+db['width']<=w+1 and db['y']+db['height']<=h+1,db)
+  ck(f'{w} explicit historical consequence and red action','Đơn hàng đã tạo sẽ không thay đổi' in d.inner_text() and delete_style['background']=='rgb(163, 57, 44)',delete_style)
+  ck(f'{w} focused initial cancel',focus()[1]=='Hủy' and focus()[3],focus())
+  seq=[]
+  for _ in range(5):a.p.keyboard.press('Tab');seq.append(focus())
+  for _ in range(3):a.p.keyboard.press('Shift+Tab');seq.append(focus())
+  ck(f'{w} full Tab/Shift+Tab focus trap stays inside dialog',all(z[3] for z in seq),seq)
+  cancel.focus()
+
+ def test_focus():
+  add('QA R20 Delete Address','QA visual only avenue')
+  for w,h in [(390,600),(720,560),(1440,900)]:
+   a.p.set_viewport_size({'width':w,'height':h});a.p.wait_for_timeout(350);trigger=target_trigger();before=len(mutations);d=open_delete()
+   print('NATIVE_MODAL',w,d.evaluate("e=>({tag:e.tagName,open:e.open,modal:e.matches(':modal'),aria:e.getAttribute('aria-modal'),backdrop:getComputedStyle(e,'::backdrop').backgroundColor})"),flush=True)
+   def state():
+    return a.p.evaluate("()=>({hasFocus:document.hasFocus(),activeTag:document.activeElement?.tagName,activeText:document.activeElement?.tagName==='BODY'?'BODY':document.activeElement?.innerText?.trim().slice(0,70),inside:!!document.activeElement?.closest('[role=dialog],dialog'),modal:!!document.querySelector(':modal')})")
+   events=[state()]
+   for _ in range(5):a.p.keyboard.press('Tab');events.append(state())
+   for _ in range(4):a.p.keyboard.press('Shift+Tab');events.append(state())
+   print('ACTUAL_FOCUS_CYCLE',w,json.dumps(events,ensure_ascii=False),flush=True)
+   # Ask the actual underlying target element to receive focus, without clicking or mutating. Native modal should block it.
+   d.get_by_role('button',name='Hủy',exact=True).focus()
+   trigger.evaluate("e=>e.focus()");after=state()
+   print('BACKGROUND_FOCUS_ATTEMPT',w,json.dumps(after,ensure_ascii=False),flush=True)
+   ck(f'{w} modal keyboard navigation never reaches a background interactive element',all(z['inside'] or z['activeTag']=='BODY' for z in events) and after['inside'],{'focus':after})
+   a.p.keyboard.press('Escape');a.p.wait_for_timeout(500)
+   ck(f'{w} Escape restores own trigger and zero writes',dialog() is None and len(mutations)==before and focus_is_target(),focus())
+ run('R20 native modal focus boundary/no background interaction',test_focus)
