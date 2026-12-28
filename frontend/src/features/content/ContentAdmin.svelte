@@ -197,15 +197,15 @@
   {:else if query.trim()||typeFilter||tagFilter||statusFilter!=='active'}<section class="inventory-empty"><h2>Không tìm thấy nội dung phù hợp.</h2><p>Thử từ khóa khác hoặc xóa bộ lọc.</p><Button variant="secondary" onclick={()=>{query='';typeFilter='';tagFilter='';statusFilter='active';}}>Xóa bộ lọc</Button></section>
   {:else}<section class="inventory-empty inventory-initial"><h2>Chưa có nội dung nào</h2><p>Bài viết ý tưởng · Hướng dẫn · Trang biên tập</p>
    <div class="inventory-empty-message"><strong>Bắt đầu từ một nhu cầu của khách hàng</strong><p>Sau đó thêm cấu trúc, media và tham chiếu Catalog khi cần.</p></div>
-   <a class="primary" href={url('new')}>Chọn loại nội dung</a>
+   <a class="primary" href={url('new')} aria-label="Tạo nội dung từ kho trống">Tạo nội dung</a>
    <small>Không tạo nội dung bằng template kỹ thuật.</small>
   </section>{/if}
   <div class="inventory-footer"><p class="inventory-note">Trạng thái xuất bản và lịch tương lai được hiển thị riêng. Nội dung đã lưu trữ không xuất hiện trong danh sách mặc định.</p>
   <details class="taxonomy-settings"><summary>Quản lý phân loại</summary><p>Chủ đề đã duyệt: {tags.join(' · ')}</p><Input label="Tên phân loại mới" bind:value={tagName} maxlength={80}/><Button compact variant="secondary" disabled={working||!tagName.trim()} onclick={createTag}>Thêm phân loại</Button></details></div>
  {:else if typeChoosing}
-  <div class="choose-head"><nav class="back" aria-label="Đường dẫn nội dung"><a href="#/admin/content">Nội dung</a> / Tạo mới</nav><a class="secondary-link" href="#/admin/content">Hủy</a></div>
+  <div class="chooser-workspace"><div class="choose-head"><nav class="back" aria-label="Đường dẫn nội dung"><a href="#/admin/content">Nội dung</a> / Tạo mới</nav><a class="secondary-link" href="#/admin/content">Hủy</a></div>
   <section class="type-chooser"><h1>Chọn loại nội dung</h1><p class="muted">Chọn một kiểu để mở trình biên tập phù hợp.</p>
-  <div class="type-cards">{#each typeChoices as t}<a class="type-card" href={url('new')+'?kind='+t.kind} aria-label={'Chọn '+t.label}><div><h2>{t.label}</h2><p>{t.description}</p></div><span>Chọn</span></a>{/each}</div><p class="inventory-note">Nổi bật là curation riêng, không phải loại nội dung.</p></section>
+  <div class="type-cards">{#each typeChoices as t}<a class="type-card" href={url('new')+'?kind='+t.kind} aria-label={'Chọn '+t.label}><div><h2>{t.label}</h2><p>{t.description}</p></div><span>Chọn</span></a>{/each}</div><p class="inventory-note">Nổi bật là curation riêng, không phải loại nội dung.</p></section></div>
  {:else if preview&&source}
   <a class="back" href={url(id)}>← Quay lại bản nháp</a><Reading doc={source} items={published} products={catalog} {categories} preview />
  {:else if editing&&(creating||source)}
@@ -335,5 +335,20 @@
   .type-chooser .type-card>span{margin-left:15px;margin-bottom:6px}
   .type-chooser>.muted{font:400 13px/19px var(--font)}
   .type-chooser .inventory-note{margin-top:18px}
+ }
+ /* Local chooser bar follows the corroborated 720/390 component, without changing the Admin shell. */
+ .inventory-empty.inventory-initial>a.primary{box-sizing:border-box;width:160px;min-width:0;max-width:100%}
+ .cms:has(.chooser-workspace){padding:0 0 40px}
+ .chooser-workspace{max-width:768px;margin:0 auto}
+ .chooser-workspace .choose-head{box-sizing:border-box;min-height:64px;padding:12px 24px;gap:16px;margin:0;background:var(--canvas);display:flex;align-items:center;justify-content:space-between}
+ .chooser-workspace .choose-head nav{margin:0;color:var(--ink);font:var(--label)}
+ .chooser-workspace .choose-head nav a{color:inherit;text-decoration:none}
+ .chooser-workspace .choose-head nav a:hover{text-decoration:underline}
+ .chooser-workspace .choose-head .secondary-link{box-sizing:border-box;display:inline-flex;align-items:center;min-width:86px;min-height:38px;padding:8px 16px;background:var(--surface);color:var(--ink);border-radius:8px;text-decoration:none;font:var(--label)}
+ .chooser-workspace .type-chooser{margin:28px 24px 32px}
+ @media(max-width:480px){
+  .chooser-workspace .choose-head{display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:4px;min-height:92px;padding:12px 16px 10px}
+  .chooser-workspace .choose-head .secondary-link{justify-self:end;min-width:70px}
+  .chooser-workspace .type-chooser{margin:20px 16px 24px}
  }
 </style>

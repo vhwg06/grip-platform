@@ -171,3 +171,11 @@
  .public-business .business-sent{min-height:480px;margin-top:40px;padding:23px}
  .public-business .business-sent .cta{min-width:0;width:100%;margin-top:24px}
 }
+/* Native mobile intake references 1105:510/577: the one-line planning
+   and two-line order subtitles share the same form start. Reserve only
+   two lines of heading capacity; longer text remains free to grow. */
+@media(max-width:800px){
+ .public-business:has(.business-form-grid) .business-heading{min-block-size:82px;gap:6px;margin-bottom:0;align-content:start}
+ .public-business:has(.business-form-grid) .business-heading h1{font-size:30px;line-height:36px}
+ .public-business:has(.business-form-grid) .business-heading .muted{font-size:15px;line-height:20px}
+}
