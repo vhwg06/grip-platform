@@ -1,0 +1,407 @@
+{
+  "base": "f8839b009fd94f0267ac92c71c1580db3a46c447",
+  "source_tier": "Existing corroborated native-size composite derivatives, not direct originals. Desktop create/empty 720x520; mobile 390x620 includes illustrative 64px header, actual body-relative 390x556 with current GRIP header/rail maintained. No source retrieval/transfers or bytes in repository.",
+  "nodes": {
+    "create": [
+      "1004:10560",
+      "1004:10572"
+    ],
+    "default_empty": [
+      "1004:10478",
+      "1004:10486"
+    ],
+    "named_empty": [
+      "1013:11188",
+      "1013:11196"
+    ]
+  },
+  "before_actual": [
+    {
+      "width": 1440,
+      "state": "default_empty",
+      "text": "Danh sách trống. Khám phá danh mục",
+      "rect": {
+        "x": 448,
+        "y": 408,
+        "width": 912,
+        "height": 24
+      },
+      "cta": {
+        "x": 575,
+        "y": 409,
+        "width": 151,
+        "height": 21
+      }
+    },
+    {
+      "width": 1440,
+      "state": "create",
+      "rect": {
+        "x": 448,
+        "y": 408,
+        "width": 912,
+        "height": 192
+      },
+      "input": {
+        "x": 472,
+        "y": 456,
+        "width": 864,
+        "height": 52
+      },
+      "buttons": [
+        {
+          "label": "Lưu",
+          "rect": {
+            "x": 472,
+            "y": 528,
+            "width": 74.609375,
+            "height": 48
+          }
+        },
+        {
+          "label": "Hủy",
+          "rect": {
+            "x": 562.609375,
+            "y": 528,
+            "width": 74.609375,
+            "height": 48
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "state": "cancel",
+      "focus": "BODY"
+    },
+    {
+      "width": 390,
+      "state": "default_empty",
+      "text": "Danh sách trống. Khám phá danh mục",
+      "rect": {
+        "x": 24,
+        "y": 424,
+        "width": 342,
+        "height": 24
+      },
+      "cta": {
+        "x": 151,
+        "y": 425,
+        "width": 151,
+        "height": 21
+      }
+    },
+    {
+      "width": 390,
+      "state": "create",
+      "rect": {
+        "x": 24,
+        "y": 424,
+        "width": 342,
+        "height": 180
+      },
+      "input": {
+        "x": 44,
+        "y": 468,
+        "width": 302,
+        "height": 52
+      },
+      "buttons": [
+        {
+          "label": "Lưu",
+          "rect": {
+            "x": 44,
+            "y": 536,
+            "width": 74.609375,
+            "height": 48
+          }
+        },
+        {
+          "label": "Hủy",
+          "rect": {
+            "x": 134.609375,
+            "y": 536,
+            "width": 74.609375,
+            "height": 48
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "state": "cancel",
+      "focus": "BODY"
+    },
+    {
+      "width": 1440,
+      "state": "named_empty",
+      "text": "Danh sách trống. Khám phá danh mục",
+      "rect": null,
+      "cta": {
+        "x": 575,
+        "y": 369,
+        "width": 151,
+        "height": 21
+      }
+    },
+    {
+      "width": 390,
+      "state": "named_empty",
+      "text": "Danh sách trống. Khám phá danh mục",
+      "rect": {
+        "x": 24,
+        "y": 500,
+        "width": 342,
+        "height": 24
+      },
+      "cta": {
+        "x": 151,
+        "y": 501,
+        "width": 151,
+        "height": 21
+      }
+    }
+  ],
+  "after_actual": [
+    {
+      "width": 1440,
+      "state": "empty_default",
+      "source": "1004:10478",
+      "panel": {
+        "x": 448,
+        "y": 408,
+        "width": 720,
+        "height": 520
+      },
+      "heading": {
+        "x": 40,
+        "y": 33,
+        "width": 228.41,
+        "height": 34
+      },
+      "eyebrow": {
+        "x": 40,
+        "y": 75,
+        "width": 122,
+        "height": 16
+      },
+      "privacy": {
+        "x": 40,
+        "y": 223,
+        "width": 172,
+        "height": 17
+      },
+      "cta": {
+        "x": 40,
+        "y": 382,
+        "width": 184,
+        "height": 40
+      }
+    },
+    {
+      "width": 1440,
+      "state": "create",
+      "source": "1004:10560",
+      "panel": {
+        "x": 448,
+        "y": 408,
+        "width": 720,
+        "height": 520
+      },
+      "heading": {
+        "x": 40,
+        "y": 73,
+        "width": 247.31,
+        "height": 34
+      },
+      "eyebrow": {
+        "x": 40,
+        "y": 33,
+        "width": 87,
+        "height": 16
+      },
+      "input": {
+        "x": 40,
+        "y": 193,
+        "width": 440,
+        "height": 44
+      },
+      "privacy": {
+        "x": 40,
+        "y": 261,
+        "width": 117,
+        "height": 17
+      },
+      "cancel": {
+        "x": 40,
+        "y": 382,
+        "width": 110,
+        "height": 40
+      },
+      "submit": {
+        "x": 166,
+        "y": 382,
+        "width": 154,
+        "height": 40
+      },
+      "initial_focus": "Tên danh sách"
+    },
+    {
+      "width": 1440,
+      "state": "empty_named",
+      "source": "1013:11188",
+      "panel": {
+        "x": 448,
+        "y": 368,
+        "width": 720,
+        "height": 520
+      },
+      "heading": {
+        "x": 40,
+        "y": 33,
+        "width": 109.31,
+        "height": 34
+      },
+      "privacy": {
+        "x": 40,
+        "y": 223,
+        "width": 293,
+        "height": 17
+      },
+      "cta": {
+        "x": 40,
+        "y": 382,
+        "width": 184,
+        "height": 40
+      },
+      "escape_and_cancel_zero_POST": true,
+      "focus_return": true,
+      "explicit_create_exact_one_POST": true,
+      "private_empty": true
+    },
+    {
+      "width": 390,
+      "state": "empty_default",
+      "source": "1004:10486",
+      "panel": {
+        "x": 0,
+        "y": 512,
+        "width": 390,
+        "height": 556
+      },
+      "heading": {
+        "x": 20,
+        "y": 20,
+        "width": 228.41,
+        "height": 34
+      },
+      "eyebrow": {
+        "x": 20,
+        "y": 58,
+        "width": 122,
+        "height": 16
+      },
+      "privacy": {
+        "x": 20,
+        "y": 202,
+        "width": 172,
+        "height": 17
+      },
+      "cta": {
+        "x": 20,
+        "y": 408,
+        "width": 174,
+        "height": 40
+      }
+    },
+    {
+      "width": 390,
+      "state": "create",
+      "source": "1004:10572",
+      "panel": {
+        "x": 0,
+        "y": 512,
+        "width": 390,
+        "height": 556
+      },
+      "heading": {
+        "x": 20,
+        "y": 58,
+        "width": 247.31,
+        "height": 34
+      },
+      "eyebrow": {
+        "x": 20,
+        "y": 20,
+        "width": 87,
+        "height": 16
+      },
+      "input": {
+        "x": 20,
+        "y": 174,
+        "width": 350,
+        "height": 40
+      },
+      "privacy": {
+        "x": 20,
+        "y": 232,
+        "width": 117,
+        "height": 17
+      },
+      "cancel": {
+        "x": 20,
+        "y": 390,
+        "width": 100,
+        "height": 40
+      },
+      "submit": {
+        "x": 136,
+        "y": 390,
+        "width": 150,
+        "height": 40
+      },
+      "initial_focus": "Tên danh sách"
+    },
+    {
+      "width": 390,
+      "state": "empty_named",
+      "source": "1013:11196",
+      "panel": {
+        "x": 0,
+        "y": 589,
+        "width": 390,
+        "height": 556
+      },
+      "heading": {
+        "x": 20,
+        "y": 20,
+        "width": 174.91,
+        "height": 34
+      },
+      "privacy": {
+        "x": 20,
+        "y": 222,
+        "width": 293,
+        "height": 17
+      },
+      "cta": {
+        "x": 20,
+        "y": 408,
+        "width": 174,
+        "height": 40
+      },
+      "escape_and_cancel_zero_POST": true,
+      "focus_return": true,
+      "explicit_create_exact_one_POST": true,
+      "private_empty": true
+    },
+    {
+      "state": "delete regression",
+      "default_empty_unchanged": true,
+      "other_named_empty_unchanged": true,
+      "exact_one_delete": true,
+      "escape_restores_focus": true
+    }
+  ],
+  "limitations": "Owner-only; named and default privacy copy uses real share_ref (private fixture verified), no share action or external link performed. Named delete safeguard retained. Not full-shell pixel parity."
+}

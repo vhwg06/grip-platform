@@ -31,7 +31,7 @@ with sync_playwright() as pw:
  p.goto(base+'/#/products/noma');p.get_by_role('button',name='Lưu sản phẩm',exact=True).click();p.get_by_role('button',name='Đã lưu',exact=True).wait_for()
  p.goto(base+'/#/account/saved')
  for name in ['Phòng khách','Bàn làm việc']:
-  p.get_by_role('button',name='Tạo danh sách').click();p.get_by_label('Tên danh sách').fill(name);p.get_by_role('button',name='Lưu',exact=True).click();p.wait_for_url('**/#/saved?list=*');p.get_by_role('navigation',name='Danh sách').get_by_role('link',name='Đã lưu').click()
+  p.get_by_role('button',name='+ Tạo danh sách',exact=True).click();dialog=p.get_by_role('dialog',name='Tạo danh sách mới',exact=True);dialog.get_by_label('Tên danh sách').fill(name);dialog.get_by_role('button',name='Tạo danh sách',exact=True).click();p.wait_for_url('**/#/saved?list=*');p.get_by_role('navigation',name='Danh sách').get_by_role('link',name='Đã lưu').click()
  for w,h in [(1440,980),(390,1120)]:
   p.set_viewport_size({'width':w,'height':h});p.get_by_role('heading',name='Ghế băng Mộc').wait_for()
   expect(p.get_by_text('Đang tải danh sách…')).to_have_count(0);p.evaluate('document.fonts.ready');imgs=p.locator('.hub-cards article:visible img');expect(imgs).to_have_count(2 if w==1440 else 1)

@@ -29,3 +29,66 @@
 .saved-hub .delete-actions button:hover:not(:disabled){background:var(--surface)}
 .saved-hub .delete-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:480px){.saved-hub .saved-delete-dialog{width:min(calc(100% + 8px),350px);margin-inline:-4px;padding:12px 13px 41px;min-height:218px}.saved-hub .delete-actions{gap:12px}.saved-hub .delete-actions button{min-width:88px}.saved-hub .delete-actions button:last-child{min-width:132px}}
+
+/* Named creation and owner empty states: existing corroborated crop components.
+   The real Saved shell/rail remains; mobile artwork's own miniature header is not duplicated. */
+.saved-hub .saved-state-panel{box-sizing:border-box;width:min(100%,720px);min-height:520px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:32px 39px 97px;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere;margin:16px 0}
+.ab.saved-hub .saved-state-panel h2{font:600 28px/34px var(--font);margin:0}
+.saved-hub .saved-state-panel .state-eyebrow{font:400 11px/16px var(--font);color:var(--muted)}
+.ab.saved-hub .saved-state-panel .state-helper{font:400 13px/20px var(--font);color:var(--muted);margin:8px 0 0}
+.saved-hub .saved-state-panel .state-privacy{font:400 11px/17px var(--font);color:var(--muted)}
+.saved-hub .saved-create-panel .state-eyebrow{color:var(--accent);margin-bottom:24px}
+.saved-hub .create-list-form{display:flex;flex-direction:column;flex:1;align-items:flex-start;width:100%;min-width:0;margin-top:34px}
+.saved-hub .create-list-form .create-name-field{width:min(100%,440px)}
+.saved-hub .create-list-form .create-name-field input{height:44px;background:var(--subtle);font:400 13px/20px var(--font);padding:0 15px}
+.saved-hub .create-list-form .state-privacy{margin-top:24px;margin-bottom:16px}
+.saved-hub .create-list-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto}
+.saved-hub .create-list-actions button,.saved-hub .empty-list-cta{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;border-radius:8px;font:500 13px/20px var(--font);text-decoration:none;padding:8px 14px;color:var(--ink);background:var(--subtle);border:1px solid var(--line);text-align:left}
+.saved-hub .create-list-actions button:first-child{min-width:110px}
+.saved-hub .create-list-actions button:last-child{min-width:154px;color:var(--surface);background:var(--accent);border-color:var(--accent)}
+.saved-hub .create-list-actions button:disabled{opacity:.65;cursor:not-allowed}
+.saved-hub .create-list-actions button:focus-visible,.saved-hub .empty-list-cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.saved-hub .saved-empty-panel .state-eyebrow{margin-top:8px}
+.ab.saved-hub .empty-state-title{font:500 14px/20px var(--font);margin:28px 0 0}
+.ab.saved-hub .saved-empty-panel .state-helper{margin-top:16px}
+.saved-hub .saved-empty-panel .state-privacy{margin:48px 0 16px}
+.saved-hub .empty-list-cta{margin-top:auto;min-width:184px;color:var(--surface);background:var(--accent);border-color:var(--accent)}
+@media(max-width:480px){
+ .saved-hub .saved-state-panel{width:min(calc(100% + 48px),390px);min-height:556px;margin-inline:-24px;padding:19px 19px 125px}
+ .saved-hub .saved-create-panel .state-eyebrow{margin-bottom:22px}
+ .saved-hub .create-list-form{margin-top:30px}
+ .saved-hub .create-list-form .create-name-field input{height:40px;padding:0 13px}
+ .saved-hub .create-list-form .state-privacy{margin-top:18px}
+ .saved-hub .create-list-actions button:first-child{min-width:100px}
+ .saved-hub .create-list-actions button:last-child{min-width:150px}
+ .saved-hub .saved-empty-panel{padding-bottom:107px}
+ .saved-hub .saved-empty-panel .state-eyebrow{margin-top:4px}
+ .ab.saved-hub .empty-state-title{margin-top:24px}
+ .saved-hub .empty-list-cta{min-width:174px}
+}
+
+/* Share settings: corroborated component crop structure, local owner controls only. */
+.saved-hub .saved-share-panel{box-sizing:border-box;width:min(100%,720px);min-height:520px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 23px 32px;margin:16px 0;overflow-wrap:anywhere}
+.ab.saved-hub .saved-share-panel h3{font:600 20px/28px var(--font);margin:0 0 10px}
+.ab.saved-hub .saved-share-panel .share-intro{font:400 16px/22px var(--font);color:var(--muted);margin:0}
+.saved-hub .share-explanation{box-sizing:border-box;background:var(--subtle);border-radius:8px;padding:20px;min-height:92px;margin-top:28px;display:grid;align-content:center;gap:6px}
+.ab.saved-hub .share-explanation p{font:500 13px/20px var(--font);margin:0}
+.saved-hub .share-explanation small{font:400 13px/18px var(--font);color:var(--muted)}
+.saved-hub .share-enabled .share-explanation{background:#e5eee8;border:1px solid #bddbc9;color:var(--success)}
+.saved-hub .share-primary-actions,.saved-hub .share-secondary-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
+.saved-hub .share-primary-actions button{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid var(--line);border-radius:8px;font:500 13px/20px var(--font);text-align:left;background:var(--subtle);color:var(--ink)}
+.saved-hub .share-primary-actions .enable-share{background:var(--accent);border-color:var(--accent);color:var(--surface);min-width:224px}
+.saved-hub .share-primary-actions .copy-share{min-width:184px}
+.saved-hub .share-primary-actions .revoke-share{background:var(--surface);border-color:transparent;color:var(--accent)}
+.saved-hub .share-primary-actions button:focus-visible,.saved-hub .share-secondary-actions :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.saved-hub .share-secondary-actions{margin-top:18px}
+.ab.saved-hub .saved-share-panel .copy-feedback{font:var(--label);color:var(--muted);margin:12px 0 0;min-height:0}
+.ab.saved-hub .saved-share-panel .copy-feedback:empty{margin:0}
+@media(max-width:480px){
+ .saved-hub .saved-share-panel{width:min(calc(100% + 48px),390px);margin-inline:-24px;min-height:620px;padding:22px 23px 32px}
+ .saved-hub .share-explanation{background:transparent;min-height:0;padding:0;margin-top:24px;border:0}
+ .saved-hub .share-enabled .share-explanation{background:transparent;border:0}
+ .saved-hub .share-explanation small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .saved-hub .share-primary-actions{display:grid;justify-items:start;gap:16px;margin-top:14px}
+ .saved-hub .share-primary-actions .revoke-share{border-color:var(--line);min-width:128px}
+}

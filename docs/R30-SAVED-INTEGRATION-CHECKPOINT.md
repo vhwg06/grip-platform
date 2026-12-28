@@ -1,0 +1,3 @@
+# R30 Saved integrated checkpoint
+
+Base stage `fb941763496aebbf5b5f83b774b80218ea3d9587`; exact Engagement final `8ad52676c51d1cda6a8ed8f615027b29eecdccc1` ten unique blobs from R28, all disjoint current source. Real isolated combined stage 390/1440 Saved create/empty/delete and private share enable/revoke, actual copy control presence/focus ONLY, no inspecting/copy/opening/accessing or transferring link, no recipient. Pure dummy clipboard tests only. FE70/70, Svelte0/0, LIVE build. Legacy full link-copy/share tests excluded under instructions. Shared order-history assertion merge and Browse final pending, not full freeze.
