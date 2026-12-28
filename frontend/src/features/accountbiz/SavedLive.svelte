@@ -1,7 +1,7 @@
 <script lang="ts">
  import './saved-hub.css';
  import {onMount,tick} from 'svelte'; import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
- import {addSavedToCart} from './saved-cart';import {api,messageOf} from './api';import {viewer} from './session';import {refreshSaved} from './saved';
+ import {addSavedToCart} from './saved-cart';import {copyShareLink} from './share-clipboard';import {api,messageOf} from './api';import {viewer} from './session';import {refreshSaved} from './saved';
  import {savedProjection,type SavedProduct} from './product-projection';import {formatPrice} from '../storefront/catalog';
  import {configurationWithoutPack,packName,packCompositionLabel} from '../commerce/purchase-labels';
  type Selection={product_id:string;variant_id:string};type List={id:string;name:string;is_default:boolean;share_ref:string|null;items:string[];selections:Selection[]};
@@ -12,6 +12,17 @@
  let createTrigger=$state<HTMLButtonElement>(),createPanel=$state<HTMLDivElement>();
  async function openCreate(){if(busy||loading||share)return;mode='create';title='';await tick();createPanel?.querySelector('input')?.focus();}
  async function closeCreate(){if(busy)return;mode='';title='';await tick();createTrigger?.focus();}
+ let shareTrigger=$state<HTMLButtonElement>(),copyNotice=$state(''),copyBusy=$state(false);
+ function openShare(){if(busy||loading||!linked||share)return;copyNotice='';mode='share';}
+ async function closeShare(){if(busy)return;mode='';copyNotice='';await tick();shareTrigger?.focus();}
+ async function copyCurrentShare(){
+  const target=linked;if(!target?.share_ref||share||busy||copyBusy)return;
+  copyBusy=true;copyNotice='';
+  try{const clipboard=typeof navigator!=='undefined'?navigator.clipboard:undefined;
+   const ok=await copyShareLink(location.href,target.share_ref,clipboard?.writeText?text=>clipboard.writeText(text):undefined);
+   if(mode==='share'&&linked?.id===target.id&&linked.share_ref===target.share_ref)copyNotice=ok?'Đã sao chép liên kết.':'Không thể sao chép liên kết trong trình duyệt này. Bạn vẫn có thể mở liên kết chỉ đọc.';
+  }finally{copyBusy=false;}
+ }
  let deleteTrigger=$state<HTMLButtonElement>(),deleteCancel=$state<HTMLButtonElement>();
  async function openDelete(){if(busy||loading||!linked||linked.is_default)return;mode='delete';await tick();deleteCancel?.focus();}
  async function closeDelete(){if(busy)return;mode='';await tick();deleteTrigger?.focus();}
@@ -50,7 +61,7 @@
  {#if linked||remote}<header class="list-head"><div><h2><span class="mobile-copy">Sản phẩm trong&nbsp;</span>{share?remote?.name:linked?.is_default?'Đã lưu':linked?.name}</h2><small>{selections.length} sản phẩm</small></div>
  {#if linked&&!share}<button class="action" aria-expanded={manage} onclick={()=>manage=!manage}>{manage?'Đóng quản lý':'Xem danh sách'}</button>
  {:else if remote&&$viewer}<Button variant="secondary" onclick={()=>{mode='copy';title=(remote?.name??'Danh sách')+' (bản sao)'}}>Sao chép danh sách</Button>{:else if remote}<a href={'#/account/sign-in?returnTo='+encodeURIComponent('/saved?share='+share)} class="cta secondary">Đăng nhập để sao chép danh sách</a>{/if}</header>{/if}
- {#if manage&&linked&&!share}<div class="row list-management"><button class="link" disabled={busy||loading} onclick={()=>mode='share'}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button bind:this={deleteTrigger} class="link" aria-expanded={mode==='delete'} disabled={busy||loading} onclick={openDelete}>Xóa danh sách</button>{/if}</div>{/if}
+ {#if manage&&linked&&!share}<div class="row list-management"><button bind:this={shareTrigger} class="link" aria-expanded={mode==='share'} disabled={busy||loading} onclick={openShare}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button bind:this={deleteTrigger} class="link" aria-expanded={mode==='delete'} disabled={busy||loading} onclick={openDelete}>Xóa danh sách</button>{/if}</div>{/if}
  {#if mode==='create'&&!share}<div bind:this={createPanel} role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="create-list-heading" aria-describedby="create-list-privacy" class="saved-create-panel saved-state-panel" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeCreate();}}}>
  <small class="state-eyebrow">TẠO DANH SÁCH</small><h2 id="create-list-heading">Tạo danh sách mới</h2>
  <p class="state-helper">Tên danh sách giúp bạn gom sản phẩm theo ý định.</p>
@@ -65,9 +76,17 @@
  <p id="delete-list-description">Sản phẩm không bị xóa khỏi Catalog.</p>
  <div class="delete-actions"><button bind:this={deleteCancel} disabled={busy} onclick={closeDelete}>Hủy</button><button disabled={busy} onclick={confirmDelete}>Xóa danh sách</button></div>
  </div>
- {:else if mode==='share'&&linked}<div class="panel subtle stack"><h3>Cài đặt chia sẻ</h3><p>{linked.share_ref?'Đang cho phép xem bằng liên kết.':'Danh sách riêng tư. Chưa ai xem được bằng liên kết.'}</p>
- {#if linked.share_ref}<a class="link" href={'#/saved?share='+linked.share_ref}>Mở liên kết chỉ đọc</a><Button variant="secondary" disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:false}),'Đã thu hồi liên kết.')}>Thu hồi liên kết</Button>
- {:else}<Button disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:true}),'Đã bật chia sẻ. Mở cài đặt chia sẻ để lấy liên kết.')}>Bật chia sẻ chỉ đọc</Button>{/if}<Button variant="ghost" onclick={()=>mode=''}>Đóng</Button></div>{/if}
+ {:else if mode==='share'&&linked}<section aria-labelledby="share-panel-heading" class={['saved-share-panel',{'share-enabled':!!linked.share_ref}]}>
+ <h3 id="share-panel-heading">{linked.share_ref?'Đã bật chia sẻ':'Chia sẻ danh sách'}</h3>
+ <p class="share-intro">{linked.share_ref?'Người có liên kết có thể xem danh sách.':'Danh sách riêng tư. Hiện chỉ mình bạn xem được.'}</p>
+ {#if linked.share_ref}<div class="share-explanation"><p>Họ không thể đổi tên, thêm hoặc xóa sản phẩm.</p><small>Nguồn chia sẻ không chuyển quyền sở hữu.</small></div>
+ <div class="share-primary-actions"><button class="copy-share" disabled={busy||copyBusy} onclick={copyCurrentShare}>Sao chép liên kết</button><button class="revoke-share" disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:false}),'Đã thu hồi liên kết.')}>Thu hồi liên kết</button></div>
+ <p class="copy-feedback" role="status">{copyNotice}</p>
+ <div class="share-secondary-actions"><a class="link" href={'#/saved?share='+linked.share_ref}>Mở liên kết chỉ đọc</a><button class="link" disabled={busy} onclick={closeShare}>Đóng</button></div>
+ {:else}<div class="share-explanation"><p>Chia sẻ chỉ mở quyền xem danh sách.</p><small>Bạn có thể tắt liên kết bất kỳ lúc nào.</small></div>
+ <div class="share-primary-actions"><button class="enable-share" disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:true}),'Đã bật chia sẻ. Mở cài đặt chia sẻ để lấy liên kết.')}>Bật chia sẻ chỉ đọc</button></div>
+ <div class="share-secondary-actions"><button class="link" disabled={busy} onclick={closeShare}>Đóng</button></div>{/if}
+ </section>{/if}
  
  {#if !selections.length&&!loading&&!error&&mode!=='create'}
  {#if linked&&!share}<section aria-labelledby="empty-list-heading" class="saved-empty-panel saved-state-panel">

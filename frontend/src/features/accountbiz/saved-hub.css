@@ -66,3 +66,29 @@
  .ab.saved-hub .empty-state-title{margin-top:24px}
  .saved-hub .empty-list-cta{min-width:174px}
 }
+
+/* Share settings: corroborated component crop structure, local owner controls only. */
+.saved-hub .saved-share-panel{box-sizing:border-box;width:min(100%,720px);min-height:520px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 23px 32px;margin:16px 0;overflow-wrap:anywhere}
+.ab.saved-hub .saved-share-panel h3{font:600 20px/28px var(--font);margin:0 0 10px}
+.ab.saved-hub .saved-share-panel .share-intro{font:400 16px/22px var(--font);color:var(--muted);margin:0}
+.saved-hub .share-explanation{box-sizing:border-box;background:var(--subtle);border-radius:8px;padding:20px;min-height:92px;margin-top:28px;display:grid;align-content:center;gap:6px}
+.ab.saved-hub .share-explanation p{font:500 13px/20px var(--font);margin:0}
+.saved-hub .share-explanation small{font:400 13px/18px var(--font);color:var(--muted)}
+.saved-hub .share-enabled .share-explanation{background:#e5eee8;border:1px solid #bddbc9;color:var(--success)}
+.saved-hub .share-primary-actions,.saved-hub .share-secondary-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
+.saved-hub .share-primary-actions button{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid var(--line);border-radius:8px;font:500 13px/20px var(--font);text-align:left;background:var(--subtle);color:var(--ink)}
+.saved-hub .share-primary-actions .enable-share{background:var(--accent);border-color:var(--accent);color:var(--surface);min-width:224px}
+.saved-hub .share-primary-actions .copy-share{min-width:184px}
+.saved-hub .share-primary-actions .revoke-share{background:var(--surface);border-color:transparent;color:var(--accent)}
+.saved-hub .share-primary-actions button:focus-visible,.saved-hub .share-secondary-actions :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.saved-hub .share-secondary-actions{margin-top:18px}
+.ab.saved-hub .saved-share-panel .copy-feedback{font:var(--label);color:var(--muted);margin:12px 0 0;min-height:0}
+.ab.saved-hub .saved-share-panel .copy-feedback:empty{margin:0}
+@media(max-width:480px){
+ .saved-hub .saved-share-panel{width:min(calc(100% + 48px),390px);margin-inline:-24px;min-height:620px;padding:22px 23px 32px}
+ .saved-hub .share-explanation{background:transparent;min-height:0;padding:0;margin-top:24px;border:0}
+ .saved-hub .share-enabled .share-explanation{background:transparent;border:0}
+ .saved-hub .share-explanation small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .saved-hub .share-primary-actions{display:grid;justify-items:start;gap:16px;margin-top:14px}
+ .saved-hub .share-primary-actions .revoke-share{border-color:var(--line);min-width:128px}
+}
