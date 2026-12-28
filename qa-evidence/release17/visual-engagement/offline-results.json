@@ -1,0 +1,626 @@
+[
+  {
+    "kind": "root-return",
+    "width": 1440,
+    "auth_route": "/#/account/sign-in?returnTo=%2Faccount",
+    "actual": "/#/account",
+    "return_panel": 0,
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nTài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nTài khoản của tôi\n\nThông tin và hoạt động của bạn tại GRIP.\n\nXin chào, QA Customer\nĐơn hàng gần đây\n\nBạn chưa có đơn hàng.\n\nXem đơn hàng của tôi\nĐã lưu\n1 lựa chọn trong danh sách\nMở danh sách\nThông tin giao hàng\n\nChưa có địa chỉ hiển thị.\n\nQuản lý địa chỉ\nThông tin cá nhân\n\nQA Customer\n\nqa-customer@example.test\nQuản lý\nDoanh nghiệp\nChưa có doanh nghiệp đang hoạt động.\nQuản lý doanh nghiệp\nYêu cầu tư vấn và báo giá",
+    "hub_after": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ]
+  },
+  {
+    "stage": "root-return",
+    "width": 1440,
+    "path": "/account",
+    "body": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nTài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nTài khoản của tôi\n\nThông tin và hoạt động của bạn tại GRIP.\n\nXin chào, QA Customer\nĐơn hàng gần đây\n\nBạn chưa có đơn hàng.\n\nXem đơn hàng của tôi\nĐã lưu\n1 lựa chọn trong danh sách\nMở danh sách\nThông tin giao hàng\n\nChưa có địa chỉ hiển thị.\n\nQuản lý địa chỉ\nThông tin cá nhân\n\nQA Customer\n\nqa-customer@example.test\nQuản lý\nDoanh nghiệp\nChưa có doanh nghiệp đang hoạt động.\nQuản lý doanh nghiệp\nYêu cầu tư vấn và báo giá",
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null,
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Khám phá",
+        null,
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Bộ sưu tập",
+        null,
+        "#/collections",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Về GRIP",
+        null,
+        "#/content",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Tìm kiếm",
+        "Tìm kiếm",
+        "#/search",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tài khoản",
+        "#/account",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Đã lưu",
+        "#/account/saved",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Tổng quan",
+        null,
+        "#/account",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Đơn hàng",
+        null,
+        "#/orders",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Thông tin giao hàng",
+        null,
+        "#/account/delivery",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Đã lưu",
+        null,
+        "#/account/saved",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Thông tin cá nhân",
+        null,
+        "#/account/personal",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Đăng nhập & bảo mật",
+        null,
+        "#/account/security",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Doanh nghiệp",
+        null,
+        "#/account/membership",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Đăng xuất",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Xem đơn hàng của tôi",
+        null,
+        "#/orders",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Mở danh sách",
+        null,
+        "#/account/saved",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Quản lý địa chỉ",
+        null,
+        "#/account/delivery",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Quản lý",
+        null,
+        "#/account/personal",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Quản lý doanh nghiệp",
+        null,
+        "#/account/membership",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Yêu cầu tư vấn và báo giá",
+        null,
+        "#/business",
+        null,
+        null
+      ]
+    ],
+    "actual_sha256": "cfa4bb814c9c3530a13e9f70d5cb9a0ca3fa6bef17adfcd771c52b53a6d3e8fc"
+  },
+  {
+    "source_id": "1015-11293",
+    "stage": "failure",
+    "width": 1440,
+    "actual_dim": [
+      321,
+      221
+    ],
+    "native_dim": [
+      320,
+      220
+    ],
+    "box": {
+      "x": 685.328125,
+      "y": 715.796875,
+      "width": 320,
+      "height": 220
+    },
+    "actual_hash": "603e5572c4f301c2884634e8f0d1c623e962ba3254bed28820084195da47d403",
+    "pixel_metric": null,
+    "panel_text": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+    "role": "dialog",
+    "aria_label": "Chưa thể lưu sản phẩm",
+    "active": {
+      "tag": "DIV",
+      "text": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+      "aria": "Chưa thể lưu sản phẩm"
+    }
+  },
+  {
+    "kind": "offline-retry",
+    "width": 1440,
+    "surface": "listing",
+    "status": "PASS",
+    "failure_state": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+    "url": "/",
+    "before": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ],
+    "after_failure": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ],
+    "after_retry": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn",
+      "Ghế băng Noma",
+      "Ghế băng cho không gian sống.",
+      "2 lựa chọn"
+    ],
+    "retry_feedback": [
+      "Đã lưu",
+      "Đã lưu",
+      "Đã lưu vào Danh sách mặc định.",
+      "Đã lưu",
+      "Đã lưu lựa chọn.",
+      "Lưu sản phẩm"
+    ]
+  },
+  {
+    "source_id": "1015-11295",
+    "stage": "failure",
+    "width": 1440,
+    "actual_dim": [
+      320,
+      230
+    ],
+    "native_dim": [
+      320,
+      230
+    ],
+    "box": {
+      "x": 880,
+      "y": 582,
+      "width": 320,
+      "height": 230
+    },
+    "actual_hash": "945a68d971ca3fddbeda52b05528b9bfa6c615ea5c0d7e7107bd41a6e5318adf",
+    "pixel_metric": {
+      "mean_absolute_rgb": 9.232,
+      "exact_rgb_pixels": 5.599
+    },
+    "panel_text": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+    "role": "dialog",
+    "aria_label": "Chưa thể lưu sản phẩm",
+    "active": {
+      "tag": "DIV",
+      "text": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+      "aria": "Chưa thể lưu sản phẩm"
+    }
+  },
+  {
+    "kind": "offline-retry",
+    "width": 1440,
+    "surface": "pdp",
+    "status": "PASS",
+    "failure_state": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+    "url": "/#/products/cella",
+    "before": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn",
+      "Ghế băng Noma",
+      "Ghế băng cho không gian sống.",
+      "2 lựa chọn"
+    ],
+    "after_failure": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn",
+      "Ghế băng Noma",
+      "Ghế băng cho không gian sống.",
+      "2 lựa chọn"
+    ],
+    "after_retry": [
+      "Ghế băng Cella",
+      "Ghế băng Cella.",
+      "2 lựa chọn",
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ],
+    "retry_feedback": [
+      "Đã lưu",
+      "Đã lưu lựa chọn."
+    ]
+  },
+  {
+    "kind": "root-return",
+    "width": 390,
+    "auth_route": "/#/account/sign-in?returnTo=%2Faccount",
+    "actual": "/#/account",
+    "return_panel": 0,
+    "body": "Đến nội dung chính\nGRIP\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nTài khoản của tôi\n\nThông tin và hoạt động của bạn tại GRIP.\n\nXin chào, QA Other Customer\nĐơn hàng gần đây\n\nBạn chưa có đơn hàng.\n\nXem đơn hàng của tôi\nĐã lưu\n1 lựa chọn trong danh sách\nMở danh sách\nThông tin giao hàng\n\nChưa có địa chỉ hiển thị.\n\nQuản lý địa chỉ\nThông tin cá nhân\n\nQA Other Customer\n\nqa-other@example.test\nQuản lý\nDoanh nghiệp\nChưa có doanh nghiệp đang hoạt động.\nQuản lý doanh nghiệp\nYêu cầu tư vấn và báo giá",
+    "hub_after": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ]
+  },
+  {
+    "stage": "root-return",
+    "width": 390,
+    "path": "/account",
+    "body": "Đến nội dung chính\nGRIP\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nTài khoản của tôi\n\nThông tin và hoạt động của bạn tại GRIP.\n\nXin chào, QA Other Customer\nĐơn hàng gần đây\n\nBạn chưa có đơn hàng.\n\nXem đơn hàng của tôi\nĐã lưu\n1 lựa chọn trong danh sách\nMở danh sách\nThông tin giao hàng\n\nChưa có địa chỉ hiển thị.\n\nQuản lý địa chỉ\nThông tin cá nhân\n\nQA Other Customer\n\nqa-other@example.test\nQuản lý\nDoanh nghiệp\nChưa có doanh nghiệp đang hoạt động.\nQuản lý doanh nghiệp\nYêu cầu tư vấn và báo giá",
+    "controls": [
+      [
+        "A",
+        "Đến nội dung chính",
+        null,
+        "#grip-main",
+        null,
+        null
+      ],
+      [
+        "A",
+        "GRIP",
+        "GRIP, trang chủ",
+        "#/catalog",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Tìm kiếm",
+        "#/search",
+        null,
+        null
+      ],
+      [
+        "A",
+        "",
+        "Giỏ hàng",
+        "#/cart",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "",
+        "Mở menu",
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Đơn hàng",
+        null,
+        "#/orders",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Thông tin giao hàng",
+        null,
+        "#/account/delivery",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Đã lưu",
+        null,
+        "#/account/saved",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Thông tin cá nhân",
+        null,
+        "#/account/personal",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Đăng nhập & bảo mật",
+        null,
+        "#/account/security",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Doanh nghiệp",
+        null,
+        "#/account/membership",
+        null,
+        null
+      ],
+      [
+        "BUTTON",
+        "Đăng xuất",
+        null,
+        null,
+        null,
+        false
+      ],
+      [
+        "A",
+        "Xem đơn hàng của tôi",
+        null,
+        "#/orders",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Mở danh sách",
+        null,
+        "#/account/saved",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Quản lý địa chỉ",
+        null,
+        "#/account/delivery",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Quản lý",
+        null,
+        "#/account/personal",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Quản lý doanh nghiệp",
+        null,
+        "#/account/membership",
+        null,
+        null
+      ],
+      [
+        "A",
+        "Yêu cầu tư vấn và báo giá",
+        null,
+        "#/business",
+        null,
+        null
+      ]
+    ],
+    "actual_sha256": "d839cbf871fbad0644d25e636879c1b0de09d00ef49a84e1cc8524b88a01cf3e"
+  },
+  {
+    "source_id": "1015-11294",
+    "stage": "failure",
+    "width": 390,
+    "actual_dim": [
+      342,
+      180
+    ],
+    "native_dim": [
+      342,
+      180
+    ],
+    "box": {
+      "x": 40,
+      "y": 586,
+      "width": 342,
+      "height": 180
+    },
+    "actual_hash": "4fd3a3e91e1aa7c2761ea95981f204f84049c8004185ca9f717a338089903bd5",
+    "pixel_metric": {
+      "mean_absolute_rgb": 16.24,
+      "exact_rgb_pixels": 5.159
+    },
+    "panel_text": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+    "role": "dialog",
+    "aria_label": "Chưa thể lưu sản phẩm",
+    "active": {
+      "tag": "DIV",
+      "text": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+      "aria": "Chưa thể lưu sản phẩm"
+    }
+  },
+  {
+    "kind": "offline-retry",
+    "width": 390,
+    "surface": "listing",
+    "status": "CHECK",
+    "failure_state": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+    "url": "/",
+    "before": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ],
+    "after_failure": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ],
+    "after_retry": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ],
+    "retry_feedback": [
+      "Đã lưu",
+      "Đã lưu",
+      "Đã lưu",
+      "Đã lưu lựa chọn.",
+      "Lưu sản phẩm"
+    ]
+  },
+  {
+    "source_id": "1015-11296",
+    "stage": "failure",
+    "width": 390,
+    "actual_dim": [
+      350,
+      180
+    ],
+    "native_dim": [
+      350,
+      180
+    ],
+    "box": {
+      "x": 24,
+      "y": 590,
+      "width": 350,
+      "height": 180
+    },
+    "actual_hash": "bdef02c041c8354a11b7b14653a739dc3f93561f5d4891fe83eabdc45757664c",
+    "pixel_metric": {
+      "mean_absolute_rgb": 15.891,
+      "exact_rgb_pixels": 5.041
+    },
+    "panel_text": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+    "role": "dialog",
+    "aria_label": "Chưa thể lưu sản phẩm",
+    "active": {
+      "tag": "DIV",
+      "text": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+      "aria": "Chưa thể lưu sản phẩm"
+    }
+  },
+  {
+    "kind": "offline-retry",
+    "width": 390,
+    "surface": "pdp",
+    "status": "PASS",
+    "failure_state": "KHÔNG THỂ LƯU\nChưa thể lưu sản phẩm.\n\nSản phẩm vẫn ở đây. Hãy thử lại.\n\nThử lại\nKhông rời khỏi sản phẩm.",
+    "url": "/#/products/cella",
+    "before": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ],
+    "after_failure": [
+      "Ghế băng Mộc",
+      "Ghế băng gỗ tự nhiên.",
+      "2 lựa chọn"
+    ],
+    "after_retry": [
+      "Ghế băng Cella",
+      "Ghế băng Cella.",
+      "2 lựa chọn"
+    ],
+    "retry_feedback": [
+      "Đã lưu",
+      "Đã lưu lựa chọn."
+    ]
+  }
+]
