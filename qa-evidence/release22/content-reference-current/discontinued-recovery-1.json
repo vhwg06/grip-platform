@@ -1,0 +1,288 @@
+{
+  "candidate": "3426ea3a0c592a0b0bce924401239c155f278faa",
+  "cases": [
+    {
+      "id": "saved-before-discontinue",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "Đến nội dung chính\nGRIP\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n1 sản phẩm\nSản phẩm trong Đã lưu\n1 sản phẩm\nXem danh sách\nQA R22 Reference Product\n\nSản phẩm tổng hợp dùng kiểm tra tham chiếu\n\n149.000₫\n1 lựa chọn\nXem chi tiết\nBiến thể: QA R22 Gỗ tối",
+        "note": "Already OOS but public, saved exact SKU label QA Gỗ tối; this is not purchasable→unavailable case"
+      }
+    },
+    {
+      "id": "catalog-terminal-discontinue",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "staff": "Đến nội dung chính\nGRIP\nQA admin\nQuản trị\nMenu quản trị\n\nĐã lưu QA R22 Reference Product.\n\n← Quay lại danh sách\nQA R22 Reference Product\nNgừng kinh doanh\nXem dữ liệu sản phẩm\nXem trước\nSản phẩm không còn hiển thị trên cửa hàng.\n\nThông tin và slug vẫn được giữ để tham chiếu.\n\nVòng đời\n\nĐã ngừng hiển thị\n\nKhông thể chuyển lại sang Đang hiển thị.\n\nPhiên bản mặc định cuối cùng\n\nQA R22 Gỗ tối\n\n149.000 ₫\n\nSKU: QA-R22-DARK\nĐường dẫn\n\nqa-r22-ref-product\n\nTham chiếu\n\nBản ghi vẫn có thể đọc.\n\nSản phẩm không xuất hiện trong danh sách công khai.\n\nQuay lại danh sách",
+        "public_HTTP": 404
+      }
+    },
+    {
+      "id": "public-discontinued-390",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Fresh article after terminal product discontinue, category still active",
+        "text": "Đến nội dung chính\nGRIP\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nQA heading after Catalog blocks",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/catalog"
+          ],
+          [
+            "Ý tưởng",
+            "#/content"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Ghế băng Mộc",
+            "#/products/moc"
+          ],
+          [
+            "Xem chi tiết",
+            "#/products/moc"
+          ]
+        ],
+        "sha256": "8eb778ef7349981d4872d68d35ca4f6db8b827b8be8b78dfac163aa2333ffe10",
+        "viewport": [
+          390,
+          1764
+        ],
+        "scroll_width": 390
+      }
+    },
+    {
+      "id": "public-discontinued-1440",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Same public degraded article, current category still valid",
+        "text": "Đến nội dung chính\nGRIP\nKhám phá\nBộ sưu tập\nVề GRIP\nTìm kiếm\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\nQA heading after Catalog blocks",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/catalog"
+          ],
+          [
+            "Khám phá",
+            "#/catalog"
+          ],
+          [
+            "Bộ sưu tập",
+            "#/collections"
+          ],
+          [
+            "Về GRIP",
+            "#/content"
+          ],
+          [
+            "Tìm kiếm",
+            "#/search"
+          ],
+          [
+            "Ý tưởng",
+            "#/content"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Ghế băng Mộc",
+            "#/products/moc"
+          ],
+          [
+            "Xem chi tiết",
+            "#/products/moc"
+          ]
+        ],
+        "sha256": "5c4dd32be797a9227449f894567e62f36e00438aa36f914bb717d42a242b9bec",
+        "viewport": [
+          1440,
+          1314
+        ],
+        "scroll_width": 1440
+      }
+    },
+    {
+      "id": "saved-after-discontinue",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "Đến nội dung chính\nGRIP\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n1 sản phẩm\nSản phẩm trong Đã lưu\n1 sản phẩm\nXem danh sách\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.",
+        "controls": [
+          [
+            "",
+            "Mở menu",
+            false
+          ],
+          [
+            "+ Tạo danh sách",
+            null,
+            false
+          ],
+          [
+            "Xem danh sách",
+            null,
+            false
+          ]
+        ],
+        "product_links": []
+      }
+    },
+    {
+      "id": "saved-list-after-discontinue",
+      "status": "PASS_SCOPED",
+      "observed": {
+        "text": "Đến nội dung chính\nGRIP\nĐã lưu\n+ Tạo danh sách\n\nLưu sản phẩm để xem lại sau.\n\nĐã lưu\n1 sản phẩm\nSản phẩm trong Đã lưu\n1 sản phẩm\nĐóng quản lý\nChia sẻ\nSản phẩm không còn khả dụng\nKhông thể mua sản phẩm này từ danh mục hiện tại.\nXóa khỏi danh sách",
+        "controls": [
+          [
+            "",
+            "Mở menu",
+            false
+          ],
+          [
+            "+ Tạo danh sách",
+            null,
+            false
+          ],
+          [
+            "Đóng quản lý",
+            null,
+            false
+          ],
+          [
+            "Chia sẻ",
+            null,
+            false
+          ],
+          [
+            "Xóa khỏi danh sách",
+            null,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "staff-invalid-reference-720",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Reopened published article after discontinued product, warning expected",
+        "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Kho nội dung/ Bài viết ý tưởng\nĐã xuất bản\nXem trước bản đã lưu →\nLưu bản nháp\nLên lịch\nXuất bản ngay\nBiên tập bài viết ý tưởng\n\nNội dung được xây từ các khối ngữ nghĩa theo đúng thứ tự đọc.\n\nĐã xuất bản · Không có thay đổi\n\nBản đã lưu đang đồng bộ với bản công khai. Chỉnh sửa và lưu bản nháp không tự xuất bản thay đổi.\n\nTiêu đề\nSlug (đường dẫn công khai)\nLoại nội dung\nBài viết\nCẩm nang\nBộ chủ đề\nGiới thiệu\nPhòng / Chủ đề\nPhòng bếp\nSửa phân loại\nCấu trúc nội dung\n\nDùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.\n\n1. Đoạn văn\nLên\nXuống\n\nQA prose retained, choose furniture based on actual Catalog.\n\nXóa\nSửa\n2. Sản phẩm\nLên\nXuống\n\nSản phẩm không khả dụng\n\nXóa\nSửa\n3. Nhóm sản phẩm\nLên\nXuống\n\nGhế băng Mộc · Sản phẩm không khả dụng\n\nXóa\nSửa\n4. Danh mục\nLên\nXuống\n\nDanh mục không khả dụng\n\nXóa\nSửa\n5. Tiêu đề mục\nLên\nXuống\n\nQA heading after Catalog blocks\n\nXóa\nSửa\nLoại khối\nTiêu đề mục\nĐoạn văn\nGhi chú\nSản phẩm\nNhóm sản phẩm\nHình ảnh\nDanh mục\nNội dung liên quan\nGiải pháp doanh nghiệp\nThêm khối\nChỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.\nThiết lập nội dung\nMục lục block\n01\nĐoạn văn\n02\nSản phẩm\n03\nNhóm sản phẩm\n04\nDanh mục\n05\nTiêu đề mục\nThứ tự đọc từ trên xuống.\nPhân loại\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\nSEO\nTiêu đề SEO\nMô tả SEO\nXuất bản\nĐã xuất bản\n\nBản công khai chỉ thay đổi khi xuất bản.\n\nChưa sẵn sàng xuất bản\nKhối sản phẩm tham chiếu mục không còn khả dụng.\nKhối 4: Danh mục tham chiếu không còn khả dụng. Chọn danh mục khác.\nNgừng xuất bản\nLên lịch\nVị trí nổi bật\nLưu trữ nội dung",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/admin/products"
+          ],
+          [
+            "Sản phẩm",
+            "#/admin/products"
+          ],
+          [
+            "Khuyến mãi",
+            "#/admin/promotions"
+          ],
+          [
+            "Business Solutions",
+            "#/admin/business"
+          ],
+          [
+            "← Kho nội dung",
+            "#/admin/content"
+          ],
+          [
+            "Xem trước bản đã lưu →",
+            "#/admin/content/[synthetic-id]/preview"
+          ]
+        ],
+        "sha256": "a9497a2ccd90ec64b77731269f9c1c088f47f8bd70db47381e861f568c183965",
+        "viewport": [
+          720,
+          750
+        ],
+        "scroll_width": 720
+      }
+    },
+    {
+      "id": "staff-degraded-preview",
+      "status": "OBSERVED",
+      "observed": {
+        "note": "Saved staff preview after product discontinued, no stale commerce card",
+        "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\n← Quay lại bản nháp\n\nBản xem trước riêng tư · Chưa thay đổi trang công khai\n\nÝ tưởng/Phòng bếp\nQA R22 Reference Story\n\nNội dung độc lập còn nguyên khi Catalog đổi\n\nPhòng bếp\n\nQA prose retained, choose furniture based on actual Catalog.\n\nSản phẩm trong câu chuyện\n\nGiá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.\n\nGhế băng Mộc\n\nGhế băng gỗ tự nhiên.\n\n3.190.000₫\n2 lựa chọn\nXem chi tiết\nLưu sản phẩm\n\nSản phẩm tham chiếu không khả dụng: qa-r22-ref-product\n\nTiếp tục với GRIP\nDanh mục không khả dụng.\nQA heading after Catalog blocks",
+        "links": [
+          [
+            "Đến nội dung chính",
+            "#grip-main"
+          ],
+          [
+            "GRIP",
+            "#/admin/products"
+          ],
+          [
+            "Sản phẩm",
+            "#/admin/products"
+          ],
+          [
+            "Khuyến mãi",
+            "#/admin/promotions"
+          ],
+          [
+            "Business Solutions",
+            "#/admin/business"
+          ],
+          [
+            "← Quay lại bản nháp",
+            "#/admin/content/[synthetic-id]"
+          ],
+          [
+            "Ý tưởng",
+            "#/content"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Phòng bếp",
+            "#/content?tag=Ph%C3%B2ng%20b%E1%BA%BFp"
+          ],
+          [
+            "Ghế băng Mộc",
+            "#/products/moc"
+          ],
+          [
+            "Xem chi tiết",
+            "#/products/moc"
+          ]
+        ],
+        "sha256": "1a331918ee8be0c4645397971467e0b7d82561afa55f6fd72e5d4b59e174bae3",
+        "viewport": [
+          1440,
+          1500
+        ],
+        "scroll_width": 1440
+      }
+    }
+  ]
+}
