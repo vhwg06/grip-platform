@@ -9,6 +9,9 @@
  let lists=$state<List[]>([]),remote=$state<{name:string;selections:Selection[]}|null>(null),linked=$derived(lists.find(l=>l.id===selectedId));
  let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id);return {...i,p,selected,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}));
  let manage=$state(false),expanded=$state(false);
+ let createTrigger=$state<HTMLButtonElement>(),createPanel=$state<HTMLDivElement>();
+ async function openCreate(){if(busy||loading||share)return;mode='create';title='';await tick();createPanel?.querySelector('input')?.focus();}
+ async function closeCreate(){if(busy)return;mode='';title='';await tick();createTrigger?.focus();}
  let deleteTrigger=$state<HTMLButtonElement>(),deleteCancel=$state<HTMLButtonElement>();
  async function openDelete(){if(busy||loading||!linked||linked.is_default)return;mode='delete';await tick();deleteCancel?.focus();}
  async function closeDelete(){if(busy)return;mode='';await tick();deleteTrigger?.focus();}
@@ -37,7 +40,7 @@
 </script>
 <section class="ab saved-hub">
  <header class="hub-head"><h1>{share?'Danh sách được chia sẻ':'Đã lưu'}</h1>
- {#if !share}<button class="create" disabled={busy||loading} onclick={()=>{mode='create';title=''}}>+ Tạo danh sách</button>{/if}
+ {#if !share}<button bind:this={createTrigger} class="create" aria-expanded={mode==='create'} disabled={busy||loading} onclick={openCreate}>+ Tạo danh sách</button>{/if}
  <p>{#if share}Người nhận chỉ xem được các sản phẩm trong danh sách.{:else}<span class="desktop-copy">Lưu sản phẩm để quay lại khi bạn sẵn sàng mua.</span><span class="mobile-copy">Lưu sản phẩm để xem lại sau.</span>{/if}</p></header>
  {#if loading}<p aria-busy="true">Đang tải danh sách…</p>{/if}{#if error}<p class="warning" role="alert">{error}</p>{/if}
  <div class={['hub-layout',{shared:!!share}]}>{#if !share}<nav class="hub-rail" aria-label="Danh sách"><h3>Danh sách của bạn</h3>
@@ -48,7 +51,15 @@
  {#if linked&&!share}<button class="action" aria-expanded={manage} onclick={()=>manage=!manage}>{manage?'Đóng quản lý':'Xem danh sách'}</button>
  {:else if remote&&$viewer}<Button variant="secondary" onclick={()=>{mode='copy';title=(remote?.name??'Danh sách')+' (bản sao)'}}>Sao chép danh sách</Button>{:else if remote}<a href={'#/account/sign-in?returnTo='+encodeURIComponent('/saved?share='+share)} class="cta secondary">Đăng nhập để sao chép danh sách</a>{/if}</header>{/if}
  {#if manage&&linked&&!share}<div class="row list-management"><button class="link" disabled={busy||loading} onclick={()=>mode='share'}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button bind:this={deleteTrigger} class="link" aria-expanded={mode==='delete'} disabled={busy||loading} onclick={openDelete}>Xóa danh sách</button>{/if}</div>{/if}
- {#if ['copy','create','rename'].includes(mode)}<form class="panel subtle stack" onsubmit={submitName}><Input label="Tên danh sách" required maxlength={80} bind:value={title}/><div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>mode=''}>Hủy</Button></div></form>
+ {#if mode==='create'&&!share}<div bind:this={createPanel} role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="create-list-heading" aria-describedby="create-list-privacy" class="saved-create-panel saved-state-panel" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeCreate();}}}>
+ <small class="state-eyebrow">TẠO DANH SÁCH</small><h2 id="create-list-heading">Tạo danh sách mới</h2>
+ <p class="state-helper">Tên danh sách giúp bạn gom sản phẩm theo ý định.</p>
+ <form class="create-list-form" onsubmit={submitName}>
+  <div class="create-name-field"><Input label="Tên danh sách" required maxlength={80} bind:value={title} disabled={busy}/></div>
+  <small id="create-list-privacy" class="state-privacy">Riêng tư theo mặc định</small>
+  <div class="create-list-actions"><button type="button" disabled={busy} onclick={closeCreate}>Hủy</button><button type="submit" disabled={busy||!title.trim()}>Tạo danh sách</button></div>
+ </form></div>
+ {:else if ['copy','rename'].includes(mode)}<form class="panel subtle stack" onsubmit={submitName}><Input label="Tên danh sách" required maxlength={80} bind:value={title}/><div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>mode=''}>Hủy</Button></div></form>
  {:else if mode==='delete'&&linked&&!linked.is_default}<div role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="delete-list-heading" aria-describedby="delete-list-description" class="saved-delete-dialog" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeDelete();}}}>
  <small class="delete-eyebrow">XÓA DANH SÁCH</small><h3 id="delete-list-heading">Xóa danh sách “{linked.name}”?</h3>
  <p id="delete-list-description">Sản phẩm không bị xóa khỏi Catalog.</p>
@@ -58,7 +69,16 @@
  {#if linked.share_ref}<a class="link" href={'#/saved?share='+linked.share_ref}>Mở liên kết chỉ đọc</a><Button variant="secondary" disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:false}),'Đã thu hồi liên kết.')}>Thu hồi liên kết</Button>
  {:else}<Button disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:true}),'Đã bật chia sẻ. Mở cài đặt chia sẻ để lấy liên kết.')}>Bật chia sẻ chỉ đọc</Button>{/if}<Button variant="ghost" onclick={()=>mode=''}>Đóng</Button></div>{/if}
  
- {#if !selections.length&&!loading&&!error}<p>Danh sách trống. <a class="link" href="#/catalog">Khám phá danh mục</a></p>{/if}
+ {#if !selections.length&&!loading&&!error&&mode!=='create'}
+ {#if linked&&!share}<section aria-labelledby="empty-list-heading" class="saved-empty-panel saved-state-panel">
+  <h2 id="empty-list-heading">{linked.is_default?'Danh sách đã lưu':linked.name}</h2>
+  <small class="state-eyebrow">{linked.is_default?'DANH SÁCH MẶC ĐỊNH':'DANH SÁCH CÓ TÊN'}</small>
+  <p class="empty-state-title">{linked.is_default?'Chưa có sản phẩm đã lưu':'Chưa có sản phẩm trong danh sách này'}</p>
+  <p class="state-helper">{linked.is_default?'Lưu sản phẩm từ Catalog để giữ lại ý định mua.':'Thêm sản phẩm từ cửa hàng vào danh sách “'+linked.name+'”.'}</p>
+  <small class="state-privacy">{linked.share_ref?'Danh sách đang cho phép xem bằng liên kết.':linked.is_default?'Danh sách riêng tư theo mặc định.':'Danh sách có tên này riêng tư cho đến khi bạn bật chia sẻ.'}</small>
+  <a class="empty-list-cta" href="#/catalog">Khám phá sản phẩm</a>
+ </section>{:else}<p>Danh sách trống. <a class="link" href="#/catalog">Khám phá danh mục</a></p>{/if}
+ {/if}
  <div class={['hub-cards',{expanded:expanded||manage||!!share}]}>{#each visible as {product_id,variant_id,p,selected,image,choice,pack,composition} (product_id+'|'+variant_id)}<article>
  {#if p}
  <a class="photo" href={'#/products/'+encodeURIComponent(p.slug)} aria-label={'Xem '+p.name}>{#if image}<img src={image} alt={p.name}/>{:else}<span>Chưa có ảnh</span>{/if}</a>
