@@ -112,3 +112,13 @@
 .public-business .quote-reference summary{cursor:pointer;padding:12px;color:var(--accent);font:var(--label)}
 .public-business .quote-reference>div{padding:0 12px 12px}
 .public-business .quote-reference summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* Accepted quote remains immutable: availability warning uses the supplied
+   1087 revalidation amber palette, not a simulated cart or automatic qty edit. */
+.public-business .handoff-availability{border:1px solid #c58b3a;border-radius:8px;background:#f9f0df;padding:16px;gap:10px;overflow-wrap:anywhere;color:var(--ink)}
+.public-business .handoff-availability:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.public-business .handoff-availability h3{font-size:17px;line-height:23px}
+.public-business .handoff-availability p{font-size:14px;line-height:20px;color:var(--ink)}
+.public-business .handoff-shortages{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.public-business .handoff-shortages li{display:grid;gap:5px;border-top:1px solid #c58b3a;padding-top:12px}
+.public-business .handoff-shortages strong{font-size:14px}
+.public-business .handoff-shortages p strong{color:var(--accent)}

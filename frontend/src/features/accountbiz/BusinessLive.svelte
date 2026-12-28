@@ -1,9 +1,9 @@
 <script lang="ts">
  import './business-visual.css';
  import {onMount,tick} from 'svelte';import {get} from 'svelte/store';import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
- import {viewer} from './session'; import {messageOf} from './api';import * as mem from './membership';import * as svc from './b2b-api';
+ import {viewer} from './session'; import {ApiError,messageOf} from './api';import * as mem from './membership';import * as svc from './b2b-api';
  import {formatPrice,type CatalogProduct} from '../storefront/catalog';import {getCatalogDetail} from '../storefront/repository';import {contentApi} from '../content/repository';import type {PublicItem} from '../content/domain';import {purchaseHandoff} from '../commerce/checkout-state';import {cartLines} from '../commerce/cart';
- import {businessLineLabel,handoffSelections} from './business-pack';import {requestTimeline} from './business-timeline';
+ import {businessLineLabel,businessSelectionLabel,handoffSelections} from './business-pack';import {parseHandoffShortages,shortageUnit,type HandoffShortage} from './handoff-availability';import {requestTimeline} from './business-timeline';
  let {url}:{url:URL}=$props();let parts=$derived(url.pathname.split('/').filter(Boolean)),page=$derived(parts[1]??'list'),id=$derived(parts[2]??'');
  let type=$derived(url.searchParams.get('type')),source=$derived(url.searchParams.get('source')??'');
  let contextProduct=$state<CatalogProduct|undefined>(undefined),contextGuide=$state<PublicItem|undefined>(undefined),productLoading=$state(false),guideLoading=$state(false);
@@ -28,8 +28,9 @@
  let title=$state(''),requirements=$state(''),budget=$state(''),contact=$state(''),revision=$state(''),usage=$state(''),qty=$state('');
  $effect(()=>{const src=source,product=url.searchParams.get('product'),variant=url.searchParams.get('variant'),count=url.searchParams.get('qty');if(src==='product'){usage=[product,variant].filter(Boolean).join(' · ').slice(0,200);qty=(count??'').slice(0,120)}});
  let quotation=$derived(detail?.quotations?.at(-1));let timeline=$derived(detail?requestTimeline(detail):[]);
+ let handoffProblem=$state<{title:string;message:string;shortages:HandoffShortage[]}|null>(null);let handoffAlert=$state<HTMLElement|undefined>(undefined);
  let seq=0, mounted=$state(false);
- async function load(p:string,rid:string,business:string){const turn=++seq;ready=false;err='';action='';
+ async function load(p:string,rid:string,business:string){const turn=++seq;ready=false;err='';action='';handoffProblem=null;
   try{let list:svc.RequestDto[]=[],d:svc.Detail|null=null;if(p==='request'||p==='sent'){if(!rid)throw Error('missing');d=await svc.readRequest(rid)}
    else if(business&&p==='list')list=await svc.listRequests(business);if(turn!==seq)return;rows=list;detail=d;}
   catch(e){if(turn===seq)err=messageOf(e)}finally{if(turn===seq)ready=true}}
@@ -43,10 +44,17 @@
  async function checkout(confirmed:boolean){if(busy||!detail?.handoff||!quotation||detail.handoff.order_id)return;
   const h=detail.handoff;const quote=detail.quotations.find(q=>q.id===h.quotation_id);if(!quote||quote.status!=='accepted')return;
   if(get(cartLines).length&&!confirmed){action='replace';return}
-  busy=true;err='';const origin=id,requestId=detail.request.id;
+  busy=true;err='';handoffProblem=null;const origin=id,requestId=detail.request.id;
   try{const current=await svc.currentHandoff(requestId);if(id!==origin||detail?.handoff?.id!==h.id)return;
+   // A personal cart might have changed while the availability check was running.
+   if(get(cartLines).length&&!confirmed){action='replace';return}
    purchaseHandoff({businessId:h.business_id,businessName:businesses.find(b=>b.id===h.business_id)?.name,handoffId:h.id,quotationRef:quote.id,returnTo:'/business/request/'+encodeURIComponent(requestId)},handoffSelections(quote.lines,current.lines),confirmed);
-  }catch(e){err=e instanceof Error?e.message:messageOf(e)}finally{busy=false}}
+  }catch(e){if(id!==origin||detail?.handoff?.id!==h.id)return;
+   action='';const shortages=e instanceof ApiError&&e.status===409?parseHandoffShortages(e.body,quote.lines):null;
+   handoffProblem=shortages?{title:'Số lượng hiện tại không đủ',message:'Chưa thể chuyển toàn bộ số lượng trong báo giá sang giỏ hàng.',shortages}:{
+    title:'Chưa thể tiếp tục từ báo giá',message:e instanceof ApiError&&(e.status===401||e.status===403||e.status===404)?'Không thể xác nhận quyền truy cập yêu cầu trong ngữ cảnh hiện tại.':e instanceof ApiError&&e.status===409?'Điều kiện mua hiện tại không còn phù hợp hoặc chưa thể xác nhận.':'Chưa thể kiểm tra điều kiện mua hiện tại. Vui lòng thử lại.',shortages:[]};
+   await tick();handoffAlert?.focus();
+  }finally{busy=false}}
 </script>
 {#snippet quoteFacts(quote:svc.Quote)}{#each quote.lines as l}<div class="between"><span>{businessLineLabel(l)}</span><strong>{formatPrice(l.quoted_unit_price_vnd*l.quantity)}</strong></div>{/each}<hr/><div class="between"><strong>Tổng báo giá</strong><strong>{formatPrice(quote.total_vnd)}</strong></div><small>Hiệu lực đến {quote.valid_until?new Date(quote.valid_until).toLocaleString('vi-VN'):'không đặt thời hạn'}. Quy cách, giá và tồn kho sẽ được xác nhận lại ở bước thanh toán.</small>{/snippet}
 <section class="ab public-business"><div class="stack business-shell">
@@ -70,7 +78,9 @@
  {#if detail.revisions.length}<section class="stack sm history-block"><h3>Lịch sử điều chỉnh</h3>{#each detail.revisions as r}<p>{r.note}</p>{/each}</section>{/if}
  </div><aside class="panel stack business-quote"><h2>{action==='revision'?(quotation?'Phản hồi về báo giá':'Phản hồi về phương án'):'Báo giá'}</h2>{#if quotation}<span class="pill">{svc.displayStatus(quotation.status)}</span>{#if action==='revision'||detail.request.status==='revision_requested'}<details class="quote-reference"><summary>{detail.request.status==='revision_requested'?'Xem báo giá trước đó':'Chi tiết báo giá hiện tại'}</summary><div class="stack sm">{@render quoteFacts(quotation)}</div></details>{:else}{@render quoteFacts(quotation)}{/if}
  {#if quotation.status==='issued'&&action!=='revision'}<div class="quote-actions"><Button onclick={()=>action='accept'}>Chấp nhận báo giá</Button><Button variant="secondary" onclick={()=>action='decline'}>Từ chối báo giá</Button><Button variant="secondary" onclick={openRevision}>Yêu cầu điều chỉnh</Button></div>
- {:else if detail.handoff&&!detail.handoff.order_id&&(!quotation.valid_until||Date.parse(quotation.valid_until)>Date.now())}{#if quotation.lines.some(l=>typeof l.pack!=='string')}<p class="muted">Báo giá cũ chưa ghi nhận quy cách bán. Giỏ hàng sẽ hiển thị quy cách hiện tại của đúng mã sản phẩm để bạn kiểm tra trước khi đặt.</p>{/if}<Button disabled={busy} onclick={()=>checkout(false)}>Tiếp tục mua từ báo giá</Button>
+ {:else if detail.handoff&&!detail.handoff.order_id&&(!quotation.valid_until||Date.parse(quotation.valid_until)>Date.now())}{#if quotation.lines.some(l=>typeof l.pack!=='string')}<p class="muted">Báo giá cũ chưa ghi nhận quy cách bán. Giỏ hàng sẽ hiển thị quy cách hiện tại của đúng mã sản phẩm để bạn kiểm tra trước khi đặt.</p>{/if}{#if handoffProblem}<section class="handoff-availability stack sm" bind:this={handoffAlert} tabindex="-1" role="alert" aria-labelledby="handoff-availability-title"><h3 id="handoff-availability-title">{handoffProblem.title}</h3><p>{handoffProblem.message}</p>{#if handoffProblem.shortages.length}<ul class="handoff-shortages">{#each handoffProblem.shortages as shortage (shortage.product_id+'|'+shortage.variant_id)}<li><strong>{businessSelectionLabel(shortage.name,shortage.label,shortage.pack)}</strong><small>Mã sản phẩm: {shortage.sku}</small>{#if shortage.pack_details}<small>Mỗi {shortage.pack_details.selling_unit} gồm {shortage.pack_details.quantity} {shortage.pack_details.base_unit} (quy cách hiện tại).</small>{/if}<p>Cần <strong>{shortage.required_quantity} {shortageUnit(shortage)}</strong> · Hiện có <strong>{shortage.available_quantity} {shortageUnit(shortage)}</strong></p></li>{/each}</ul>{/if}<small>Báo giá đã chấp nhận và giỏ hàng chưa thay đổi. Không tự giảm số lượng.</small></section>
+ <Button disabled={busy} onclick={()=>checkout(false)}>{busy?'Đang kiểm tra…':'Kiểm tra lại và tiếp tục mua'}</Button><a class="link" href="#/business/new?type=order">Tạo yêu cầu mới nếu cần đổi số lượng</a>
+ {:else}<Button disabled={busy} onclick={()=>checkout(false)}>{busy?'Đang kiểm tra…':'Tiếp tục mua từ báo giá'}</Button>{/if}
  {:else if detail.handoff?.order_id}<a href={'#/orders/'+detail.handoff.order_id} class="link">Xem đơn hàng</a>{/if}
  {:else}<p class="muted">Chưa có báo giá được phát hành.</p>{/if} {#if action==='revision'}<form class="stack sm business-revision" onsubmit={e=>{e.preventDefault();void confirm()}}><h2>Yêu cầu điều chỉnh</h2><p class="muted">Mô tả nội dung cần thay đổi để GRIP chuẩn bị phiên bản mới.</p><label>Nội dung cần điều chỉnh<textarea required minlength={2} maxlength={2000} bind:value={revision}></textarea></label><div class="row"><Button disabled={busy} type="submit">Gửi yêu cầu điều chỉnh</Button><Button variant="secondary" onclick={()=>action=''}>Hủy</Button></div></form>{/if}</aside>
  <section class="panel stack business-progress"><h2>Tiến trình yêu cầu</h2><ol>{#each timeline as stage (stage.key)}<li class={{"progress-current":stage.current}} aria-current={stage.current?"step":undefined}>{stage.label}{#if stage.at}<small>{new Date(stage.at).toLocaleDateString('vi-VN')}</small>{/if}</li>{/each}</ol><p class="muted">Xem tiến độ và tiếp tục khi bạn sẵn sàng.</p></section></div><a class="link" href="#/business">Xem tất cả yêu cầu</a>
