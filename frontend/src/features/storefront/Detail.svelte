@@ -2,10 +2,11 @@
   import {onDestroy,onMount} from 'svelte';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';
   import {formatPrice, type CatalogProduct,type CatalogVariant,type Offer} from './catalog';
   import {getCatalogDetail,curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding,detachAddOwner,dismissAdd,localCartPreview,closeCartPreview} from './pending-add';
-  import {savedSelections,refreshSavedSelections,toggleSavedSelection,consumeRestoredSelection} from '../accountbiz/selection-saved';import Button from '../../lib/foundation/Button.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
+  import {refreshSavedSelections,consumeRestoredSelection} from '../accountbiz/selection-saved';import ContextualSave from '../accountbiz/ContextualSave.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
   let {product,items,live}:{product:CatalogProduct;items:CatalogProduct[];live:boolean}=$props();
-  let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),saving=$state(false),attempting=$state(false);
+  let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),attempting=$state(false);
   let priceOffer=$state<Offer|undefined>(),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
+  let restoredVariantId=$state<string|undefined>();
   let addPhase=$state<'idle'|'error'|'success'>('idle'),addedQuantity=$state(0),addedUnit=$state('sản phẩm');
   let photo=$state(''), addedVariant=$state(''), preferredVariantId=$state<string|undefined>(), unavailableRestored=$state(false),needsRefresh=$state(false),refreshing=$state(false);let mounted=true;const addOwner=Symbol('PDP add');
   function technicalValue(v:unknown):string{if(typeof v==='boolean')return v?'Có':'Không';if(v&&typeof v==='object'&&'mm'in v)return String(v.mm)+' mm';if(v&&typeof v==='object'&&'millimetres_scaled'in v&&'scale'in v)return (Number(v.millimetres_scaled)/Number(v.scale)).toLocaleString('vi-VN')+' mm';return String(v??'')}
@@ -25,7 +26,7 @@
   $effect(()=>{if(addPhase==='success'&&!$localCartPreview)addPhase='idle'});
   function clearAddFeedback(){if(sel)dismissAdd(JSON.stringify([product.id,sel.id]));addPhase='idle';status='';error=false;if($localCartPreview?.productId===product.id)closeCartPreview();}
   function retryAvailability(){clearAddFeedback();advisoryRetry++}
-  function defaults(){clearAddFeedback();detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=def?.id;chosen=Object.fromEntries(used.map(d=>[d.key,def?chosenKey(def,d):'']));qty=1;error=false;status=''}
+  function defaults(){restoredVariantId=undefined;clearAddFeedback();detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=def?.id;chosen=Object.fromEntries(used.map(d=>[d.key,def?chosenKey(def,d):'']));qty=1;error=false;status=''}
   // Storefront keys Detail by loaded ProductModel id. The authenticated Save return
   // context is consumed once after that exact product and its current variants load.
   // Never replay the Save request or silently select a different/default SKU.
@@ -38,10 +39,10 @@
     unavailableRestored=true;chosen={};error=true;status='Lựa chọn đã lưu hiện không còn khả dụng. Hãy chọn cấu hình phù hợp khác.';return;
    }
    preferredVariantId=target.id;chosen=Object.fromEntries(used.map(group=>[group.key,chosenKey(target,group)]));
-   error=false;status='Đã lưu lựa chọn.';
+   restoredVariantId=target.id;error=false;status='';
   });
   function choose(k:string,value:string){
-   clearAddFeedback();detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=undefined;
+   restoredVariantId=undefined;clearAddFeedback();detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=undefined;
    const next={...chosen,[k]:value};let prefix:Record<string,string>={};
    for(const d of used){const dk=d.key;if(!next[dk])continue;
     if(vs.some(v=>Object.entries(prefix).every(([a,b])=>{const grp=used.find(d=>d.key===a);return grp&&chosenKey(v,grp)===b})&&chosenKey(v,d)===next[dk]))prefix[dk]=next[dk];else next[dk]='';
@@ -53,7 +54,7 @@
   $effect(()=>{const v=sel;priceOffer=undefined;if(!live||!v)return;const ctl=new AbortController();
     fetchOffers([{product_id:product.id,variant_id:v.id}],ctl.signal).then(m=>{if(!ctl.signal.aborted)priceOffer=m.get(product.id+'|'+v.id)}).catch(()=>{});return()=>ctl.abort();});
   $effect(()=>{const id=product.id;review=undefined;reviewError=false;if(!live)return;const ctl=new AbortController();reviews(id,ctl.signal).then(r=>{if(!ctl.signal.aborted)review=r}).catch(()=>{if(!ctl.signal.aborted)reviewError=true});return()=>ctl.abort();});
-  onDestroy(()=>{mounted=false;detachAddOwner(addOwner)});$effect(()=>{if(live)void refreshSavedSelections().catch(()=>{})});let isSaved=$derived(!!sel&&$savedSelections.some(s=>s.productId===product.id&&s.variantId===sel?.id));
+  onDestroy(()=>{mounted=false;detachAddOwner(addOwner)});$effect(()=>{if(live)void refreshSavedSelections().catch(()=>{})});
   async function add(){
    if(adding||blocked||!sel||addPhase==='success'||(!retryable&&(checking||checkError||advisory?.eligible===false)))return;
    const selected=sel,config={...chosen},n=qty,oldPrice=price,label=selection;
@@ -85,12 +86,6 @@
    }catch(e){if(mounted){status=e instanceof Error?e.message:'Không tải được sản phẩm.';error=true}}
    finally{if(mounted)refreshing=false}
   }
-  async function save(){
-   const selected=sel;if(!selected||saving)return;const before=location.hash,n=qty;saving=true;
-   try{await toggleSavedSelection(product.id,selected.id,{quantity:n});if(!mounted||location.hash!==before)return;
-    status=$savedSelections.some(s=>s.productId===product.id&&s.variantId===selected.id)?'Đã lưu lựa chọn.':'Đã bỏ lưu lựa chọn.';error=false
-   }catch(e){if(mounted){error=true;status=e instanceof Error?e.message:'Không thể lưu sản phẩm.'}}finally{if(mounted)saving=false}
-  }
   let alternatives=$state<CatalogProduct[]>([]);
   $effect(()=>{const id=product.id,slug=product.slug??id;if(!live){alternatives=items.filter(p=>p.id!==id&&p.category===product.category).slice(0,3).map(p=>({...p,reason:'Cùng danh mục với '+product.name+'.'}));return}
    alternatives=[];const ctl=new AbortController();curatedSuggestions(slug,ctl.signal).then(r=>{if(!ctl.signal.aborted)alternatives=r}).catch(()=>{});return()=>ctl.abort()});
@@ -115,7 +110,7 @@
     <div class="actions">
       <button class={['purchase-cta',adding?'pending':addPhase==='success'?'success':retryable?'retry':'']} aria-busy={adding} disabled={adding||addPhase==='success'||blocked||(!retryable&&(checking||checkError||advisory?.eligible===false))} onclick={add}>{adding?'Đang thêm vào giỏ':addPhase==='success'?'Đã thêm vào giỏ':retryable?'Thử lại':advisory?.reason==='unavailable'?'Không khả dụng':stockBlocked?'Hết hàng':'Thêm vào giỏ'}</button>
       <div class={['notice',{error,pending:adding}]} aria-live="polite">{status} {#if needsRefresh}<button class="refresh-selection" disabled={refreshing} onclick={refreshPurchase}>{refreshing?'Đang tải…':'Tải lại thông tin sản phẩm'}</button>{/if} {#if status==='Đã thêm vào giỏ hàng.'}Đã thêm {addedQuantity} {addedUnit}{addedVariant?' · '+addedVariant:''}{/if}</div>
-      <Button variant="secondary" disabled={saving||!sel} aria-pressed={isSaved} onclick={save}>{isSaved?'Đã lưu':'Lưu sản phẩm'}</Button></div>
+      <ContextualSave productId={product.id} variantId={sel?.id} surface="pdp" quantity={qty} restored={!!sel&&restoredVariantId===sel.id}/></div>
     <a class="service-link" href="#/aftersales">Hỗ trợ sau mua và đổi trả</a>
   </div>
 </div>

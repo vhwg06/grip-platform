@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';import {cartLines} from '../commerce/cart';import {cartEligibility,advisoryMessage,type Advisory} from './repository';import {beginAdd,pendingAdds,isAdding,detachAddOwner} from './pending-add';import {isLive} from '../../lib/api-config';
-  import { formatPrice, type CatalogProduct } from './catalog';
-  let { product }: { product: CatalogProduct } = $props();
+  import { formatPrice, type CatalogProduct } from './catalog';import ContextualSave from '../accountbiz/ContextualSave.svelte';
+  let { product,beforeAuthenticate }: { product: CatalogProduct;beforeAuthenticate?:()=>void } = $props();
   let direct=$derived((product.variantCount??product.variants?.length)===1),attempting=$state(false),notice=$state(''),ok=$state(false),advice=$state<Advisory|undefined>();let mounted=true;const addOwner=Symbol('Catalog card add');
   let pending=$derived(attempting||isAdding($pendingAdds,product.id,product.defaultVariantId));
   $effect(()=>{const id=product.id,v=product.defaultVariantId,n=$cartLines.filter(x=>x.id===id&&x.variantId===v).reduce((sum,x)=>sum+x.quantity,0)+1;advice=undefined;if(!direct||!isLive||!v)return;const ctl=new AbortController();cartEligibility(id,v,n,ctl.signal).then(r=>{if(!ctl.signal.aborted)advice=r}).catch(()=>{});return()=>ctl.abort()});
@@ -19,11 +19,11 @@
   <div class="copy">{#if product.merchandising}<span class="merch">{product.merchandising==='new'?'Mới':product.merchandising==='hot'?'Nổi bật':'Bán chạy'}</span>{/if}<h3><a href={'#/products/'+encodeURIComponent(product.slug??product.id)}>{product.name}</a></h3>
     <p>{product.description}</p><strong>{formatPrice(product.offer?.effective??product.price)}</strong>
     {#if product.offer}<div class="offer"><s>{formatPrice(product.offer.base)}</s> · Tiết kiệm {formatPrice(product.offer.base-product.offer.effective)}</div>{/if}
-    <div class="bottom"><small>{product.options}</small>{#if direct}<button class="direct" disabled={pending||advice?.eligible===false} onclick={add}>{pending?'Đang thêm…':advice?.eligible===false?advisoryMessage(advice.reason):'Thêm vào giỏ'}</button>{:else}<a class="detail" href={'#/products/'+encodeURIComponent(product.slug??product.id)}>Xem chi tiết</a>{/if}</div>{#if notice}<div class="tile-notice" role="status">{notice} {#if ok}<a href="#/cart">Xem giỏ hàng</a>{/if}</div>{/if}
+    <div class="bottom"><small>{product.options}</small>{#if direct}<button class="direct" disabled={pending||advice?.eligible===false} onclick={add}>{pending?'Đang thêm…':advice?.eligible===false?advisoryMessage(advice.reason):'Thêm vào giỏ'}</button>{:else}<a class="detail" href={'#/products/'+encodeURIComponent(product.slug??product.id)}>Xem chi tiết</a>{/if}</div><ContextualSave productId={product.id} variantId={product.defaultVariantId} surface="listing" {beforeAuthenticate}/>{#if notice}<div class="tile-notice" role="status">{notice} {#if ok}<a href="#/cart">Xem giỏ hàng</a>{/if}</div>{/if}
   </div>
 </article>
 <style>
-  .merch{font-size:12px;font-weight:600;color:var(--accent);display:block;margin-bottom:5px}.direct{border:1px solid var(--accent);color:var(--accent);background:var(--surface);border-radius:6px;font-size:12px;min-height:32px;padding:4px 10px;cursor:pointer}.direct:hover:not(:disabled){background:var(--canvas)}.direct:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.direct:disabled{opacity:.65;cursor:not-allowed}.tile-notice{font-size:12px;color:var(--muted);margin-top:4px}.offer{font-size:12px;color:var(--muted);margin:4px 0}.catalog-card{min-width:0;color:var(--ink,#24211d)}
+  .merch{font-size:12px;font-weight:600;color:var(--accent);display:block;margin-bottom:5px}.direct{border:1px solid var(--accent);color:var(--accent);background:var(--surface);border-radius:6px;font-size:12px;min-height:32px;padding:4px 10px;cursor:pointer}.direct:hover:not(:disabled){background:var(--canvas)}.direct:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.direct:disabled{opacity:.65;cursor:not-allowed}.copy :global(.contextual-save){margin-top:10px}.tile-notice{font-size:12px;color:var(--muted);margin-top:4px}.offer{font-size:12px;color:var(--muted);margin:4px 0}.catalog-card{min-width:0;color:var(--ink,#24211d)}
   .photo{display:block;overflow:hidden;border-radius:8px;background:var(--subtle,#f1ece4)}
   .no-photo{display:grid;place-items:center;aspect-ratio:342/170;color:var(--muted);font-size:13px}.photo img{display:block;width:100%;height:auto;aspect-ratio:342/170;object-fit:cover}
   h3,p,.bottom,.copy strong{margin:0}.copy{padding:16px 16px 6px;min-height:122px}
