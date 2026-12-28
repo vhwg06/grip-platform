@@ -1,0 +1,412 @@
+{
+  "views": {
+    "ownAccount1440": {
+      "w": 1440,
+      "docWidth": 1440,
+      "docHeight": 1000,
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nTài khoản của tôi\n\nThông tin và hoạt động của bạn tại GRIP.\n\nXin chào, QA Customer\nĐơn hàng gần đây\n\nBạn chưa có đơn hàng.\n\nXem đơn hàng của tôi\nĐã lưu\n0 lựa chọn trong danh sách\nMở danh sách\nThông tin giao hàng\n\nChưa có địa chỉ hiển thị.\n\nQuản lý địa chỉ\nThông tin cá nhân\n\nQA Customer\n\n[synthetic contact]\nQuản lý\nDoanh nghiệp\nChưa có doanh nghiệp đang hoạt động.\nQuản lý doanh nghiệp\nYêu cầu tư vấn và báo giá",
+      "controls": [
+        {
+          "tag": "A",
+          "label": "Tổng quan",
+          "aria": null,
+          "href": "#/account",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Đơn hàng",
+          "aria": null,
+          "href": "#/orders",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Thông tin giao hàng",
+          "aria": null,
+          "href": "#/account/delivery",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Đã lưu",
+          "aria": null,
+          "href": "#/account/saved",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Thông tin cá nhân",
+          "aria": null,
+          "href": "#/account/personal",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Đăng nhập & bảo mật",
+          "aria": null,
+          "href": "#/account/security",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Doanh nghiệp",
+          "aria": null,
+          "href": "#/account/membership",
+          "disabled": null
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Đăng xuất",
+          "aria": null,
+          "href": null,
+          "disabled": false
+        },
+        {
+          "tag": "A",
+          "label": "Xem đơn hàng của tôi",
+          "aria": null,
+          "href": "#/orders",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Mở danh sách",
+          "aria": null,
+          "href": "#/account/saved",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Quản lý địa chỉ",
+          "aria": null,
+          "href": "#/account/delivery",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Quản lý",
+          "aria": null,
+          "href": "#/account/personal",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Quản lý doanh nghiệp",
+          "aria": null,
+          "href": "#/account/membership",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Yêu cầu tư vấn và báo giá",
+          "aria": null,
+          "href": "#/business",
+          "disabled": null
+        }
+      ],
+      "route": "/account"
+    },
+    "ownHistory1440": {
+      "w": 1440,
+      "docWidth": 1440,
+      "docHeight": 1000,
+      "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nBạn chưa có đơn hàng\n\nĐơn hàng mới sẽ xuất hiện tại đây.\n\nKhám phá sản phẩm\nYêu cầu sau mua",
+      "controls": [
+        {
+          "tag": "A",
+          "label": "Tra cứu đơn hàng",
+          "aria": null,
+          "href": "#/orders/track",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Khám phá sản phẩm",
+          "aria": null,
+          "href": "#/catalog",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Yêu cầu sau mua",
+          "aria": null,
+          "href": "#/aftersales",
+          "disabled": null
+        }
+      ],
+      "route": "/orders"
+    },
+    "ownHistory390": {
+      "w": 390,
+      "docWidth": 390,
+      "docHeight": 900,
+      "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nBạn chưa có đơn hàng\n\nĐơn hàng mới sẽ xuất hiện tại đây.\n\nKhám phá sản phẩm\nYêu cầu sau mua",
+      "controls": [
+        {
+          "tag": "A",
+          "label": "Tra cứu đơn hàng",
+          "aria": null,
+          "href": "#/orders/track",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Khám phá sản phẩm",
+          "aria": null,
+          "href": "#/catalog",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Yêu cầu sau mua",
+          "aria": null,
+          "href": "#/aftersales",
+          "disabled": null
+        }
+      ],
+      "route": "/orders"
+    },
+    "ownAftersales390": {
+      "w": 390,
+      "docWidth": 390,
+      "docHeight": 900,
+      "text": "← Đơn hàng của tôi\nYêu cầu sau mua\n\nTra cứu yêu cầu liên quan đến đơn đã mua.\n\nChưa có yêu cầu\n\nMở một đơn hàng để xem hỗ trợ và điều kiện trả sản phẩm.\n\nXem đơn hàng",
+      "controls": [
+        {
+          "tag": "A",
+          "label": "← Đơn hàng của tôi",
+          "aria": null,
+          "href": "#/orders",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Xem đơn hàng",
+          "aria": null,
+          "href": "#/orders",
+          "disabled": null
+        }
+      ],
+      "route": "/aftersales"
+    },
+    "ownAftersales720": {
+      "w": 720,
+      "docWidth": 720,
+      "docHeight": 960,
+      "text": "← Đơn hàng của tôi\nYêu cầu sau mua\n\nTra cứu yêu cầu liên quan đến đơn đã mua.\n\nChưa có yêu cầu\n\nMở một đơn hàng để xem hỗ trợ và điều kiện trả sản phẩm.\n\nXem đơn hàng",
+      "controls": [
+        {
+          "tag": "A",
+          "label": "← Đơn hàng của tôi",
+          "aria": null,
+          "href": "#/orders",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Xem đơn hàng",
+          "aria": null,
+          "href": "#/orders",
+          "disabled": null
+        }
+      ],
+      "route": "/aftersales"
+    },
+    "ownAftersalesReload720": {
+      "w": 720,
+      "docWidth": 720,
+      "docHeight": 960,
+      "text": "← Đơn hàng của tôi\nYêu cầu sau mua\n\nTra cứu yêu cầu liên quan đến đơn đã mua.\n\nChưa có yêu cầu\n\nMở một đơn hàng để xem hỗ trợ và điều kiện trả sản phẩm.\n\nXem đơn hàng",
+      "controls": [
+        {
+          "tag": "A",
+          "label": "← Đơn hàng của tôi",
+          "aria": null,
+          "href": "#/orders",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Xem đơn hàng",
+          "aria": null,
+          "href": "#/orders",
+          "disabled": null
+        }
+      ],
+      "route": "/aftersales"
+    },
+    "backHistory720": {
+      "w": 720,
+      "docWidth": 720,
+      "docHeight": 960,
+      "text": "Đơn hàng của tôi\n\nTheo dõi trạng thái và xem lại các đơn đã đặt.\n\nTra cứu đơn hàng\nBạn chưa có đơn hàng\n\nĐơn hàng mới sẽ xuất hiện tại đây.\n\nKhám phá sản phẩm\nYêu cầu sau mua",
+      "controls": [
+        {
+          "tag": "A",
+          "label": "Tra cứu đơn hàng",
+          "aria": null,
+          "href": "#/orders/track",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Khám phá sản phẩm",
+          "aria": null,
+          "href": "#/catalog",
+          "disabled": null
+        },
+        {
+          "tag": "A",
+          "label": "Yêu cầu sau mua",
+          "aria": null,
+          "href": "#/aftersales",
+          "disabled": null
+        }
+      ],
+      "route": "/orders"
+    }
+  },
+  "network": [
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/orders/page",
+      "status": 200,
+      "query": {
+        "limit": [
+          "2"
+        ]
+      },
+      "shape": [
+        "orders",
+        "next_cursor"
+      ],
+      "count": 0,
+      "meta": {}
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/orders/page",
+      "status": 200,
+      "query": {
+        "limit": [
+          "10"
+        ]
+      },
+      "shape": [
+        "orders",
+        "next_cursor"
+      ],
+      "count": 0,
+      "meta": {}
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/returns",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/support-cases",
+      "status": 200,
+      "query": {},
+      "shape": "array",
+      "count": 0
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/orders",
+      "status": 200,
+      "query": {},
+      "shape": "array",
+      "count": 0
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/returns",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/orders",
+      "status": 200,
+      "query": {},
+      "shape": "array",
+      "count": 0
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/support-cases",
+      "status": 200,
+      "query": {},
+      "shape": "array",
+      "count": 0
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/orders/page",
+      "status": 200,
+      "query": {
+        "limit": [
+          "10"
+        ]
+      },
+      "shape": [
+        "orders",
+        "next_cursor"
+      ],
+      "count": 0,
+      "meta": {}
+    }
+  ],
+  "unexpected_blocked_requests": [],
+  "local_screenshot_sha256": {
+    "ownAccount1440.png": "bc1fcc6149c480b0fb42572fd4776be592404395ed5254a6baf74f888141e356",
+    "ownHistory1440.png": "7c4a81135a19d7eb4cac57c2035e478c223f4336d4fd9d3cbeb7d197280d8682",
+    "ownHistory390.png": "59c011c491ae8de6e10ab9fb79af89f3587c4bd86469e81ae1546661e4e4a289",
+    "ownAftersales390.png": "156fc56aaf81bb1b6252798cde04284b393cf5fa78c191b60c70c23ef6e57818",
+    "ownAftersales720.png": "2bfc9e415c4d0bafe692cab2439d4d0ad6d846dee28641830eaa8aac2e2bb951",
+    "ownAftersalesReload720.png": "2bfc9e415c4d0bafe692cab2439d4d0ad6d846dee28641830eaa8aac2e2bb951",
+    "backHistory720.png": "e3bd149fbcdab0176cae0ec0eb1352ca2f15446cea887a6510711c05842647e9"
+  }
+}
