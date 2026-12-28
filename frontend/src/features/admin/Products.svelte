@@ -2,6 +2,7 @@
   import {onMount,untrack,tick} from 'svelte';
   import Merchandising from './Merchandising.svelte';
   import StorefrontPreview from './StorefrontPreview.svelte';
+  import CatalogScopeSummary from './CatalogScopeSummary.svelte';
   import CatalogReadiness from './CatalogReadiness.svelte';import CatalogLifecycle from './CatalogLifecycle.svelte';
   import MediaEditor from './MediaEditor.svelte';
   import TypedVariants from './TypedVariants.svelte';
@@ -151,6 +152,7 @@
         {#if readiness.warnings.length}<h3>Lưu ý</h3>{#each readiness.warnings as warning}<p>{warning.message} <small>{warning.code}</small></p>{/each}{/if}
         <p class="muted">Kết quả tính lại từ bản đã lưu. Hoàn thiện các mục, lưu thay đổi, rồi đăng bán.</p><Button compact variant="secondary" disabled={readinessBusy} onclick={()=>refreshReadiness(editId)}>Kiểm tra lại</Button>
         {/if}</section>{/if}
+{#if live&&!creating&&typedKnown}<CatalogScopeSummary id={editId} productRevision={rev} {typedRevision} legacyVariants={rows.find(r=>r.id===editId)?.variants??[]} defaultId={typedRevision>0?(draft.defaultVariantId??''):(rows.find(r=>r.id===editId)?.defaultVariantId??'')}/>{/if}
 </aside></div></fieldset>
     </form>
     {#if preview}<div id="product-preview">{#if live}<StorefrontPreview id={editId} {readiness} close={togglePreview}/>{:else}<div class="preview"><h1 id="preview-heading" tabindex="-1">Xem trước cửa hàng</h1><Button variant="secondary" onclick={togglePreview}>Đóng xem trước</Button><b>{draft.name}</b><p>{draft.category}</p>{#each draft.variants as v}<p>{v.label} · {money(v.price)}</p>{/each}</div>{/if}</div>
