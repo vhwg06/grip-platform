@@ -1,0 +1,5 @@
+# R21 G49 explicit cancellation checkpoint
+
+Separate disposable current R21 candidate `b00340ddda739608a66653c353ac2513c97e1221`, independent valid synthetic Draft article. Actual real pending publish due `2026-12-28 11:52 Asia/Bangkok`. Before cancellation: `Bản nháp`, `Đã lên lịch`, exact due label, guest `Nội dung không khả dụng`; six observed ordinary browser public Content GET collection responses 200, none contained own synthetic slug.
+
+Actual mobile 390 UI: `Hủy lịch` opens confirmation **`Hủy lịch xuất bản và gỡ đang chờ?`** with separate named actions **`Xác nhận hủy lịch`** and `Giữ lịch`. Clicked actual explicit confirm. At natural `11:50:24 ICT`, reloaded editor: `Bản nháp`, not publicly visible, no `Đã lên lịch` or `Hủy lịch`, `Lên lịch` still available, editable. Guest canonical detail remained unavailable; all three normal public Content GET collection reads omit own synthetic slug. 2/2 checkpoints PASS. Earlier primary harness generic confirm locator did not complete cancellation and is not used as evidence; no product defect inferred. Past-due wait in progress, no clock manipulation.
