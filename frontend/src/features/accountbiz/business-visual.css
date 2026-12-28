@@ -1,0 +1,54 @@
+/* Source-driven public Business Solutions, 1105:423/431/475/510/542/577/609/625 and
+   1100:6/7, 1167:1021/1075/1128/1185. State comes from real API, not reference fixtures. */
+#grip-main:has(.public-business){background:var(--surface);min-height:calc(100dvh - 72px)}
+.ab.public-business{padding:24px clamp(24px,4.45vw,64px) 80px}
+.public-business .business-shell{gap:28px;min-width:0}
+.public-business .business-back{font:var(--label);text-decoration:none;width:fit-content}
+.public-business .business-heading h1{font-size:32px;line-height:38px}
+.public-business .business-heading{gap:8px;margin:0 0 12px}
+.public-business .business-heading .muted{font-size:16px}
+.public-business .panel{border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.public-business .business-context{border:0;background:#f0ebe2;padding:24px}
+.public-business .business-context h3{font-size:16px}
+.public-business .business-info{background:#f4f0ea;padding:22px;min-height:300px;align-content:start}
+.public-business .business-info h2,.public-business .business-form h2{font-size:18px;line-height:24px}
+.public-business .business-info small{color:var(--accent);margin-top:32px}
+.public-business .business-intake,.public-business .business-detail{grid-template-columns:minmax(0,832fr) minmax(0,448fr);gap:32px;align-items:start}
+.public-business .business-intake>.stack{gap:32px}
+.public-business .business-options{gap:32px}
+.public-business .business-options .panel{min-height:184px;padding:23px}
+.public-business .business-options .cta{margin-top:12px;justify-content:flex-start;min-width:160px}
+.public-business .business-form{background:#f4f0ea;padding:24px;min-height:700px;gap:16px}
+.public-business .business-form .two{gap:12px 16px}
+.public-business .business-form .intake-submit{margin-top:54px;min-width:196px;width:fit-content;justify-content:flex-start}
+.public-business .business-sent{background:#f4f0ea;max-width:650px;width:100%;margin:48px auto 40px;padding:40px;min-height:480px;gap:24px}
+.public-business .business-sent small{color:var(--accent)}
+.public-business .business-sent .cta{margin-top:28px;min-width:200px;justify-content:flex-start}
+.public-business .business-detail-content{min-height:190px}
+.public-business .business-quote,.public-business .business-progress{background:#f0ebe2;border:0;align-content:start}
+.public-business .business-quote button{width:100%}
+.public-business .business-progress{grid-column:1;min-height:190px}
+.public-business .business-progress ol{padding:0;display:flex;flex-wrap:wrap;gap:18px 32px;list-style:none;margin:0;font-size:13px;color:var(--muted)}
+.public-business .business-progress li{display:grid;gap:4px}
+.public-business .business-progress li:before{content:'';width:12px;height:12px;border-radius:50%;background:var(--muted)}
+.public-business .business-progress .progress-current{color:var(--accent);font-weight:600}
+.public-business .business-progress .progress-current:before{background:var(--accent)}
+.public-business .business-revision{max-width:832px;background:#f4f0ea}
+@media(max-width:800px){
+ .ab.public-business{padding:24px 24px 64px}
+ .public-business .business-heading h1{font-size:28px;line-height:34px}
+ .public-business .business-shell{gap:24px}
+ .public-business .business-intake,.public-business .business-detail{grid-template-columns:minmax(0,1fr);gap:24px}
+ .public-business .business-options{gap:24px}
+ .public-business .business-options .panel{min-height:150px;padding:16px}
+ .public-business .business-form,.public-business .business-info,.public-business .business-context{padding:20px}
+ .public-business .business-form{min-height:700px;gap:14px}
+ .public-business .business-form .intake-submit{width:100%;margin-top:8px}
+ .public-business .business-info{min-height:200px}
+ .public-business .business-info small{margin-top:12px}
+ .public-business .business-sent{padding:24px;min-height:480px;margin:36px auto 0}
+ .public-business .business-sent .cta{width:100%}
+ .public-business .business-progress ol{display:grid;gap:12px}
+ .public-business .business-progress li{display:block}
+ .public-business .business-progress li:before{display:none}
+}
