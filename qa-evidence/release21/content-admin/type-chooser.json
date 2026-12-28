@@ -1,0 +1,1047 @@
+{
+  "candidate": "b00340ddda739608a66653c353ac2513c97e1221",
+  "cases": [
+    {
+      "case": "320-empty-inventory",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung\n\nTạo, chỉnh sửa và đưa nội dung hữu ích lên cửa hàng.\n\nTạo nội dung\nNội dung nổi bật\nTìm theo tiêu đề hoặc slug\nLọc theo loại, trạng thái, chủ đề\n\n0 nội dung\n\nChưa có nội dung nào\n\nBắt đầu từ một nhu cầu của khách hàng.\n\nChọn loại nội dung\n\nTrạng thái xuất bản và lịch tương lai được hiển thị riêng. Nội dung đã lưu trữ không xuất hiện trong danh sách mặc định.\n\nQuản lý phân loại",
+      "geometry": {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 760,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              164,
+              52,
+              106,
+              18
+            ],
+            "scroll": 106,
+            "client": 106,
+            "choose": []
+          },
+          {
+            "text": "Chọn loại nội dung",
+            "aria": null,
+            "box": [
+              53,
+              583,
+              172,
+              45
+            ],
+            "scroll": 0,
+            "client": 0,
+            "choose": []
+          }
+        ]
+      },
+      "file": "320-empty-inventory.png",
+      "sha256": "c3b8cded8eab153ae58eb0e93c9782fc8614664445f120edb9daa0f9166b8be9",
+      "viewport": {
+        "width": 320,
+        "height": 760
+      }
+    },
+    {
+      "case": "320-chooser",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung / Tạo mới\nHủy\nChọn loại nội dung\n\nChọn một kiểu để mở trình biên tập phù hợp.\n\nBài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn\nHướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn\nTrang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn\n\nNổi bật là curation riêng, không phải loại nội dung.",
+      "geometry": {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 760,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              164,
+              52,
+              106,
+              18
+            ],
+            "scroll": 106,
+            "client": 106,
+            "choose": []
+          },
+          {
+            "text": "Bài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn",
+            "aria": "Chọn Bài viết ý tưởng",
+            "box": [
+              41,
+              274,
+              238,
+              124
+            ],
+            "scroll": 236,
+            "client": 236,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    231,
+                    365,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  231,
+                  365,
+                  33,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Hướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn",
+            "aria": "Chọn Hướng dẫn",
+            "box": [
+              41,
+              410,
+              238,
+              124
+            ],
+            "scroll": 236,
+            "client": 236,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    231,
+                    501,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  231,
+                  501,
+                  33,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Trang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn",
+            "aria": "Chọn Trang biên tập",
+            "box": [
+              41,
+              546,
+              238,
+              124
+            ],
+            "scroll": 236,
+            "client": 236,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    231,
+                    637,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  231,
+                  637,
+                  33,
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "file": "320-chooser.png",
+      "sha256": "d6f399e40bbd059be202a30b4890102045577544528506e94778421873361f76",
+      "viewport": {
+        "width": 320,
+        "height": 760
+      }
+    },
+    {
+      "case": "320-Chọn Bài viết ý tưởng-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=article",
+      "heading": "Biên tập bài viết ý tưởng",
+      "expected": "Biên tập bài viết ý tưởng",
+      "focus": [
+        "Chọn Bài viết ý tưởng",
+        "#/admin/content/new?kind=article"
+      ]
+    },
+    {
+      "case": "320-Chọn Hướng dẫn-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=guide",
+      "heading": "Biên tập hướng dẫn",
+      "expected": "Biên tập hướng dẫn",
+      "focus": [
+        "Chọn Hướng dẫn",
+        "#/admin/content/new?kind=guide"
+      ]
+    },
+    {
+      "case": "320-Chọn Trang biên tập-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=landing",
+      "heading": "Biên tập trang biên tập",
+      "expected": "Biên tập trang biên tập",
+      "focus": [
+        "Chọn Trang biên tập",
+        "#/admin/content/new?kind=landing"
+      ]
+    },
+    {
+      "case": "320-article-click",
+      "heading": "Biên tập bài viết ý tưởng",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=article",
+      "geometry": {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 760,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              164,
+              52,
+              106,
+              18
+            ],
+            "scroll": 106,
+            "client": 106,
+            "choose": []
+          }
+        ]
+      }
+    },
+    {
+      "case": "390-empty-inventory",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung\n\nTạo, chỉnh sửa và đưa nội dung hữu ích lên cửa hàng.\n\nTạo nội dung\nNội dung nổi bật\nTìm theo tiêu đề hoặc slug\nLọc theo loại, trạng thái, chủ đề\n\n0 nội dung\n\nChưa có nội dung nào\n\nBắt đầu từ một nhu cầu của khách hàng.\n\nChọn loại nội dung\n\nTrạng thái xuất bản và lịch tương lai được hiển thị riêng. Nội dung đã lưu trữ không xuất hiện trong danh sách mặc định.\n\nQuản lý phân loại",
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 760,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              164,
+              52,
+              106,
+              18
+            ],
+            "scroll": 106,
+            "client": 106,
+            "choose": []
+          },
+          {
+            "text": "Chọn loại nội dung",
+            "aria": null,
+            "box": [
+              53,
+              511,
+              172,
+              45
+            ],
+            "scroll": 0,
+            "client": 0,
+            "choose": []
+          }
+        ]
+      },
+      "file": "390-empty-inventory.png",
+      "sha256": "a601bb9329745902e82ae6becc72c73a3a96f56f3e66c60b006153a32423637f",
+      "viewport": {
+        "width": 390,
+        "height": 760
+      }
+    },
+    {
+      "case": "390-chooser",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung / Tạo mới\nHủy\nChọn loại nội dung\n\nChọn một kiểu để mở trình biên tập phù hợp.\n\nBài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn\nHướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn\nTrang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn\n\nNổi bật là curation riêng, không phải loại nội dung.",
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 760,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              164,
+              52,
+              106,
+              18
+            ],
+            "scroll": 106,
+            "client": 106,
+            "choose": []
+          },
+          {
+            "text": "Bài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn",
+            "aria": "Chọn Bài viết ý tưởng",
+            "box": [
+              41,
+              250,
+              308,
+              108
+            ],
+            "scroll": 306,
+            "client": 306,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    301,
+                    295,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  301,
+                  295,
+                  33,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Hướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn",
+            "aria": "Chọn Hướng dẫn",
+            "box": [
+              41,
+              370,
+              308,
+              108
+            ],
+            "scroll": 306,
+            "client": 306,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    301,
+                    415,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  301,
+                  415,
+                  33,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Trang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn",
+            "aria": "Chọn Trang biên tập",
+            "box": [
+              41,
+              490,
+              308,
+              108
+            ],
+            "scroll": 306,
+            "client": 306,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    301,
+                    535,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  301,
+                  535,
+                  33,
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "file": "390-chooser.png",
+      "sha256": "67ea8042971306ed77d112c4f6331b79ae065b9d82245726422a7f17f8ba24bf",
+      "viewport": {
+        "width": 390,
+        "height": 760
+      }
+    },
+    {
+      "case": "390-Chọn Bài viết ý tưởng-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=article",
+      "heading": "Biên tập bài viết ý tưởng",
+      "expected": "Biên tập bài viết ý tưởng",
+      "focus": [
+        "Chọn Bài viết ý tưởng",
+        "#/admin/content/new?kind=article"
+      ]
+    },
+    {
+      "case": "390-Chọn Hướng dẫn-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=guide",
+      "heading": "Biên tập hướng dẫn",
+      "expected": "Biên tập hướng dẫn",
+      "focus": [
+        "Chọn Hướng dẫn",
+        "#/admin/content/new?kind=guide"
+      ]
+    },
+    {
+      "case": "390-Chọn Trang biên tập-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=landing",
+      "heading": "Biên tập trang biên tập",
+      "expected": "Biên tập trang biên tập",
+      "focus": [
+        "Chọn Trang biên tập",
+        "#/admin/content/new?kind=landing"
+      ]
+    },
+    {
+      "case": "390-article-click",
+      "heading": "Biên tập bài viết ý tưởng",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=article",
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 760,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              164,
+              52,
+              106,
+              18
+            ],
+            "scroll": 106,
+            "client": 106,
+            "choose": []
+          }
+        ]
+      }
+    },
+    {
+      "case": "720-empty-inventory",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung\n\nTạo, chỉnh sửa và đưa nội dung hữu ích lên cửa hàng.\n\nTạo nội dung\nNội dung nổi bật\nTìm theo tiêu đề hoặc slug\nLọc theo loại, trạng thái, chủ đề\n\n0 nội dung\n\nChưa có nội dung nào\n\nBắt đầu từ một nhu cầu của khách hàng.\n\nChọn loại nội dung\n\nTrạng thái xuất bản và lịch tương lai được hiển thị riêng. Nội dung đã lưu trữ không xuất hiện trong danh sách mặc định.\n\nQuản lý phân loại",
+      "geometry": {
+        "width": 720,
+        "scrollWidth": 720,
+        "height": 620,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              262.21875,
+              22.5,
+              119,
+              18
+            ],
+            "scroll": 119,
+            "client": 119,
+            "choose": []
+          },
+          {
+            "text": "Chọn loại nội dung",
+            "aria": null,
+            "box": [
+              53,
+              496,
+              172,
+              45
+            ],
+            "scroll": 0,
+            "client": 0,
+            "choose": []
+          }
+        ]
+      },
+      "file": "720-empty-inventory.png",
+      "sha256": "af939d4d875e9be01cbd53304473662e209435888dcf1cbcc7d8513802dc446c",
+      "viewport": {
+        "width": 720,
+        "height": 620
+      }
+    },
+    {
+      "case": "720-chooser",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung / Tạo mới\nHủy\nChọn loại nội dung\n\nChọn một kiểu để mở trình biên tập phù hợp.\n\nBài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn\nHướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn\nTrang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn\n\nNổi bật là curation riêng, không phải loại nội dung.",
+      "geometry": {
+        "width": 720,
+        "scrollWidth": 720,
+        "height": 620,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              262.21875,
+              22.5,
+              119,
+              18
+            ],
+            "scroll": 119,
+            "client": 119,
+            "choose": []
+          },
+          {
+            "text": "Bài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn",
+            "aria": "Chọn Bài viết ý tưởng",
+            "box": [
+              41,
+              235,
+              638,
+              108
+            ],
+            "scroll": 636,
+            "client": 636,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    631,
+                    280,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  631,
+                  280,
+                  33,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Hướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn",
+            "aria": "Chọn Hướng dẫn",
+            "box": [
+              41,
+              355,
+              638,
+              108
+            ],
+            "scroll": 636,
+            "client": 636,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    631,
+                    400,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  631,
+                  400,
+                  33,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Trang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn",
+            "aria": "Chọn Trang biên tập",
+            "box": [
+              41,
+              475,
+              638,
+              108
+            ],
+            "scroll": 636,
+            "client": 636,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    631,
+                    520,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  631,
+                  520,
+                  33,
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "file": "720-chooser.png",
+      "sha256": "5bbf46746ccbdfe9b427ca001c07f4a4a0d188fabd1000c114eff448a11479c1",
+      "viewport": {
+        "width": 720,
+        "height": 620
+      }
+    },
+    {
+      "case": "720-Chọn Bài viết ý tưởng-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=article",
+      "heading": "Biên tập bài viết ý tưởng",
+      "expected": "Biên tập bài viết ý tưởng",
+      "focus": [
+        "Chọn Bài viết ý tưởng",
+        "#/admin/content/new?kind=article"
+      ]
+    },
+    {
+      "case": "720-Chọn Hướng dẫn-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=guide",
+      "heading": "Biên tập hướng dẫn",
+      "expected": "Biên tập hướng dẫn",
+      "focus": [
+        "Chọn Hướng dẫn",
+        "#/admin/content/new?kind=guide"
+      ]
+    },
+    {
+      "case": "720-Chọn Trang biên tập-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=landing",
+      "heading": "Biên tập trang biên tập",
+      "expected": "Biên tập trang biên tập",
+      "focus": [
+        "Chọn Trang biên tập",
+        "#/admin/content/new?kind=landing"
+      ]
+    },
+    {
+      "case": "720-article-click",
+      "heading": "Biên tập bài viết ý tưởng",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=article",
+      "geometry": {
+        "width": 720,
+        "scrollWidth": 720,
+        "height": 620,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              262.21875,
+              22.5,
+              119,
+              18
+            ],
+            "scroll": 119,
+            "client": 119,
+            "choose": []
+          }
+        ]
+      }
+    },
+    {
+      "case": "1440-empty-inventory",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung\n\nTạo, chỉnh sửa và đưa nội dung hữu ích lên cửa hàng.\n\nTạo nội dung\nNội dung nổi bật\nTìm theo tiêu đề hoặc slug\nLoại\nTất cả loại\nBài viết\nCẩm nang\nBộ chủ đề\nTrạng thái\nĐang quản lý (trừ lưu trữ)\nTất cả trạng thái\nBản nháp\nĐã xuất bản\nĐã ngừng xuất bản\nĐã lưu trữ\nPhân loại\nTất cả chủ đề\nGóc làm việc\nKhông gian nhỏ\nLàm việc tại nhà\nPhòng bếp\nPhòng khách\nPhòng ngủ\nSắp xếp & lưu trữ\n\n0 nội dung\n\nChưa có nội dung nào\n\nBắt đầu từ một nhu cầu của khách hàng.\n\nChọn loại nội dung\n\nTrạng thái xuất bản và lịch tương lai được hiển thị riêng. Nội dung đã lưu trữ không xuất hiện trong danh sách mặc định.\n\nQuản lý phân loại",
+      "geometry": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 900,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              339.5,
+              22.5,
+              119,
+              18
+            ],
+            "scroll": 119,
+            "client": 119,
+            "choose": []
+          },
+          {
+            "text": "Chọn loại nội dung",
+            "aria": null,
+            "box": [
+              79,
+              396,
+              172,
+              45
+            ],
+            "scroll": 0,
+            "client": 0,
+            "choose": []
+          }
+        ]
+      },
+      "file": "1440-empty-inventory.png",
+      "sha256": "fb50f7d9ee385b181311c2063f09a4b0b5d3aaf0ee5ad61e3b93bf018d056309",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "case": "1440-chooser",
+      "text": "Đến nội dung chính\nGRIP\nSản phẩm\nKhuyến mãi\nBusiness Solutions\nQA admin\nQuản trị\nNội dung / Tạo mới\nHủy\nChọn loại nội dung\n\nChọn một kiểu để mở trình biên tập phù hợp.\n\nBài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn\nHướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn\nTrang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn\n\nNổi bật là curation riêng, không phải loại nội dung.",
+      "geometry": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 900,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              339.5,
+              22.5,
+              119,
+              18
+            ],
+            "scroll": 119,
+            "client": 119,
+            "choose": []
+          },
+          {
+            "text": "Bài viết ý tưởng\n\nCâu chuyện, ngữ cảnh và sản phẩm liên quan.\n\nChọn",
+            "aria": "Chọn Bài viết ý tưởng",
+            "box": [
+              385,
+              263,
+              670,
+              110
+            ],
+            "scroll": 668,
+            "client": 668,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    1003,
+                    309,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  1003,
+                  309,
+                  33,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Hướng dẫn\n\nGiúp người đọc đưa ra một quyết định cụ thể.\n\nChọn",
+            "aria": "Chọn Hướng dẫn",
+            "box": [
+              385,
+              385,
+              670,
+              110
+            ],
+            "scroll": 668,
+            "client": 668,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    1003,
+                    431,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  1003,
+                  431,
+                  33,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Trang biên tập\n\nTuyển chọn nội dung đã xuất bản và điểm đến phù hợp.\n\nChọn",
+            "aria": "Chọn Trang biên tập",
+            "box": [
+              385,
+              507,
+              670,
+              110
+            ],
+            "scroll": 668,
+            "client": 668,
+            "choose": [
+              {
+                "text": "Chọn",
+                "rect": [
+                  [
+                    1003,
+                    553,
+                    33,
+                    17
+                  ]
+                ],
+                "box": [
+                  1003,
+                  553,
+                  33,
+                  18
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "file": "1440-chooser.png",
+      "sha256": "c24ab82a63838b56f8c41b4ad95bfa640cdb06e9f809daa7137cc46bbd189009",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "case": "1440-Chọn Bài viết ý tưởng-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=article",
+      "heading": "Biên tập bài viết ý tưởng",
+      "expected": "Biên tập bài viết ý tưởng",
+      "focus": [
+        "Chọn Bài viết ý tưởng",
+        "#/admin/content/new?kind=article"
+      ]
+    },
+    {
+      "case": "1440-Chọn Hướng dẫn-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=guide",
+      "heading": "Biên tập hướng dẫn",
+      "expected": "Biên tập hướng dẫn",
+      "focus": [
+        "Chọn Hướng dẫn",
+        "#/admin/content/new?kind=guide"
+      ]
+    },
+    {
+      "case": "1440-Chọn Trang biên tập-keyboard",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=landing",
+      "heading": "Biên tập trang biên tập",
+      "expected": "Biên tập trang biên tập",
+      "focus": [
+        "Chọn Trang biên tập",
+        "#/admin/content/new?kind=landing"
+      ]
+    },
+    {
+      "case": "1440-article-click",
+      "heading": "Biên tập bài viết ý tưởng",
+      "url": "http://127.0.0.1:5301/#/admin/content/new?kind=article",
+      "geometry": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 900,
+        "links": [
+          {
+            "text": "Business Solutions",
+            "aria": null,
+            "box": [
+              339.5,
+              22.5,
+              119,
+              18
+            ],
+            "scroll": 119,
+            "client": 119,
+            "choose": []
+          }
+        ]
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "cta": [
+        {
+          "label": "Chọn Bài viết ý tưởng",
+          "rects": [
+            [
+              231,
+              365,
+              33,
+              17
+            ]
+          ]
+        },
+        {
+          "label": "Chọn Hướng dẫn",
+          "rects": [
+            [
+              231,
+              501,
+              33,
+              17
+            ]
+          ]
+        },
+        {
+          "label": "Chọn Trang biên tập",
+          "rects": [
+            [
+              231,
+              637,
+              33,
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "cta": [
+        {
+          "label": "Chọn Bài viết ý tưởng",
+          "rects": [
+            [
+              301,
+              295,
+              33,
+              17
+            ]
+          ]
+        },
+        {
+          "label": "Chọn Hướng dẫn",
+          "rects": [
+            [
+              301,
+              415,
+              33,
+              17
+            ]
+          ]
+        },
+        {
+          "label": "Chọn Trang biên tập",
+          "rects": [
+            [
+              301,
+              535,
+              33,
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 720,
+      "scroll": 720,
+      "cta": [
+        {
+          "label": "Chọn Bài viết ý tưởng",
+          "rects": [
+            [
+              631,
+              280,
+              33,
+              17
+            ]
+          ]
+        },
+        {
+          "label": "Chọn Hướng dẫn",
+          "rects": [
+            [
+              631,
+              400,
+              33,
+              17
+            ]
+          ]
+        },
+        {
+          "label": "Chọn Trang biên tập",
+          "rects": [
+            [
+              631,
+              520,
+              33,
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "cta": [
+        {
+          "label": "Chọn Bài viết ý tưởng",
+          "rects": [
+            [
+              1003,
+              309,
+              33,
+              17
+            ]
+          ]
+        },
+        {
+          "label": "Chọn Hướng dẫn",
+          "rects": [
+            [
+              1003,
+              431,
+              33,
+              17
+            ]
+          ]
+        },
+        {
+          "label": "Chọn Trang biên tập",
+          "rects": [
+            [
+              1003,
+              553,
+              33,
+              17
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
