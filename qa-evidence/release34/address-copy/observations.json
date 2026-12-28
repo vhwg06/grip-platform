@@ -1,0 +1,2091 @@
+{
+  "views": {
+    "accountInitial1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "route": "/account",
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nTài khoản của tôi\n\nThông tin và hoạt động của bạn tại GRIP.\n\nXin chào, QA Customer\nĐơn hàng gần đây\n\nBạn chưa có đơn hàng.\n\nXem đơn hàng của tôi\nĐã lưu\n0 lựa chọn trong danh sách\nMở danh sách\nThông tin giao hàng\n\nChưa có địa chỉ hiển thị.\n\nQuản lý địa chỉ\nThông tin cá nhân\n\nQA Customer\n\n[synthetic contact]\nQuản lý\nDoanh nghiệp\nChưa có doanh nghiệp đang hoạt động.\nQuản lý doanh nghiệp\nYêu cầu tư vấn và báo giá",
+      "controls": []
+    },
+    "emptyDelivery1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "route": "/account/delivery",
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nThông tin giao hàng\nBạn chưa lưu thông tin giao hàng.\n\nThêm thông tin để lần sau không phải nhập lại.\n\nThêm địa chỉ\n\nThông tin này có thể dùng cho các lần mua sau.",
+      "controls": []
+    },
+    "addForm1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "route": "/account/delivery",
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nThông tin giao hàng\nThêm địa chỉ\nTên địa chỉ\nNgười nhận và liên hệ\nĐịa chỉ\nĐặt làm mặc định\nLưu địa chỉ\nHủy",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "c3",
+          "type": "text",
+          "label": "Tên địa chỉ",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận và liên hệ",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Địa chỉ",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "type": "checkbox",
+          "label": "Đặt làm mặc định",
+          "aria": null,
+          "href": null,
+          "value": "on",
+          "checked": true,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "savedA1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "route": "/account/delivery",
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "controls": []
+    },
+    "savedAB390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/account/delivery",
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "controls": []
+    },
+    "editB390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/account/delivery",
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\nChỉnh sửa địa chỉ\nTên địa chỉ\nNgười nhận và liên hệ\nĐịa chỉ\nĐặt làm mặc định\nLưu địa chỉ\nHủy",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "c7",
+          "type": "text",
+          "label": "Tên địa chỉ",
+          "aria": null,
+          "href": null,
+          "value": "QA Address B",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "c8",
+          "type": "text",
+          "label": "Người nhận và liên hệ",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver B",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Địa chỉ",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "type": "checkbox",
+          "label": "Đặt làm mặc định",
+          "aria": null,
+          "href": null,
+          "value": "on",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "savedBEdited390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/account/delivery",
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "controls": []
+    },
+    "refreshAB390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/account/delivery",
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "controls": []
+    },
+    "defaultB390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/account/delivery",
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address B\nMặc định\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address A\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "controls": []
+    },
+    "defaultA390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/account/delivery",
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "controls": []
+    },
+    "checkoutDefaultA390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\nChọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh\nĐã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "buyer-name",
+          "type": "text",
+          "label": "Họ tên",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-email",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "type": "select-one",
+          "label": "Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Nhập mới",
+            "QA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh",
+            "QA Address B · QA Street B revised, TP. Hồ Chí Minh"
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver A",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "aria": null,
+          "href": null,
+          "value": "QA Street A, TP. Hồ Chí Minh",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "pendingB390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\nChọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh\n\nThay địa chỉ và người nhận trong đơn này bằng thông tin đã lưu?\n\nDùng địa chỉ này · Giữ thông tin hiện tại\nĐã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "buyer-name",
+          "type": "text",
+          "label": "Họ tên",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-email",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "type": "select-one",
+          "label": "Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Nhập mới",
+            "QA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh",
+            "QA Address B · QA Street B revised, TP. Hồ Chí Minh"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "button",
+          "label": "Dùng địa chỉ này",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "button",
+          "label": "Giữ thông tin hiện tại",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver A",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "aria": null,
+          "href": null,
+          "value": "QA Street A, TP. Hồ Chí Minh",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "cancelB390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\nChọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh\nĐã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "buyer-name",
+          "type": "text",
+          "label": "Họ tên",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-email",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "type": "select-one",
+          "label": "Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Nhập mới",
+            "QA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh",
+            "QA Address B · QA Street B revised, TP. Hồ Chí Minh"
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver A",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "aria": null,
+          "href": null,
+          "value": "QA Street A, TP. Hồ Chí Minh",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "pendingB1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "route": "/checkout",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\nNhập dữ liệu cần để liên hệ và giao đúng đơn này.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng hiện tại\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\nChọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh\n\nThay địa chỉ và người nhận trong đơn này bằng thông tin đã lưu?\n\nDùng địa chỉ này · Giữ thông tin hiện tại\nĐã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "buyer-name",
+          "type": "text",
+          "label": "Họ tên",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-email",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "type": "select-one",
+          "label": "Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Nhập mới",
+            "QA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh",
+            "QA Address B · QA Street B revised, TP. Hồ Chí Minh"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "button",
+          "label": "Dùng địa chỉ này",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "button",
+          "label": "Giữ thông tin hiện tại",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver A",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "aria": null,
+          "href": null,
+          "value": "QA Street A, TP. Hồ Chí Minh",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "copiedB1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "route": "/checkout",
+      "text": "Xem đơn\nNgười mua & giao hàng\nThanh toán\nKiểm tra & đặt\nThông tin người mua và giao hàng\n\nNhập dữ liệu cần để liên hệ và giao đúng đơn này.\n\nĐơn hàng\n1 sản phẩm\nTạm tính\n3.190.000 ₫\nGiao/nhận hàng\nTính sau khi chọn dịch vụ\nTổng hiện tại\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\nChọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh\nĐã sao chép thông tin. Sửa đơn này không thay đổi sổ địa chỉ.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "buyer-name",
+          "type": "text",
+          "label": "Họ tên",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-email",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "type": "select-one",
+          "label": "Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Nhập mới",
+            "QA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh",
+            "QA Address B · QA Street B revised, TP. Hồ Chí Minh"
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver B",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "aria": null,
+          "href": null,
+          "value": "QA Street B revised, TP. Hồ Chí Minh",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "checkoutEditedC390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\nChọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh\nĐã sao chép thông tin. Sửa đơn này không thay đổi sổ địa chỉ.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "buyer-name",
+          "type": "text",
+          "label": "Họ tên",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-email",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "type": "select-one",
+          "label": "Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Nhập mới",
+            "QA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh",
+            "QA Address B · QA Street B revised, TP. Hồ Chí Minh"
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver C",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "aria": null,
+          "href": null,
+          "value": "QA Street C only, TP. Hồ Chí Minh",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "pendingAWithC390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\nChọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh\n\nThay địa chỉ và người nhận trong đơn này bằng thông tin đã lưu?\n\nDùng địa chỉ này · Giữ thông tin hiện tại\nĐã sao chép thông tin. Sửa đơn này không thay đổi sổ địa chỉ.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "buyer-name",
+          "type": "text",
+          "label": "Họ tên",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-email",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "type": "select-one",
+          "label": "Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Nhập mới",
+            "QA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh",
+            "QA Address B · QA Street B revised, TP. Hồ Chí Minh"
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "button",
+          "label": "Dùng địa chỉ này",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "button",
+          "label": "Giữ thông tin hiện tại",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver C",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "aria": null,
+          "href": null,
+          "value": "QA Street C only, TP. Hồ Chí Minh",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "cancelAWithC390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\nChọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh\nĐã sao chép thông tin. Sửa đơn này không thay đổi sổ địa chỉ.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "buyer-name",
+          "type": "text",
+          "label": "Họ tên",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-email",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "type": "select-one",
+          "label": "Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Nhập mới",
+            "QA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh",
+            "QA Address B · QA Street B revised, TP. Hồ Chí Minh"
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver C",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "aria": null,
+          "href": null,
+          "value": "QA Street C only, TP. Hồ Chí Minh",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "freshAccountAfterC390": {
+      "width": [
+        1440,
+        1440
+      ],
+      "route": "/account/delivery",
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "controls": []
+    },
+    "freshAccountAfterC1440": {
+      "width": [
+        1440,
+        1440
+      ],
+      "route": "/account/delivery",
+      "text": "Tài khoản của tôi\nTổng quan\nĐơn hàng\nThông tin giao hàng\nĐã lưu\nThông tin cá nhân\nĐăng nhập & bảo mật\nDoanh nghiệp\nĐăng xuất\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "controls": []
+    },
+    "checkoutStillC390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\nChọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh\nĐã sao chép thông tin. Sửa đơn này không thay đổi sổ địa chỉ.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "buyer-name",
+          "type": "text",
+          "label": "Họ tên",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-email",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "type": "select-one",
+          "label": "Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Nhập mới",
+            "QA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh",
+            "QA Address B · QA Street B revised, TP. Hồ Chí Minh"
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver C",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "aria": null,
+          "href": null,
+          "value": "QA Street C only, TP. Hồ Chí Minh",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    },
+    "actualFreshAccountAfterC390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/account/delivery",
+      "text": "← Tài khoản\nCác mục tài khoản +\nThông tin giao hàng\n\nQuản lý địa chỉ nhận hàng.\n\nQA Address A\nMặc định\nQA Receiver A\n\nQA Street A, TP. Hồ Chí Minh\n\nChỉnh sửa\nXóa\nQA Address B\nQA Receiver B\n\nQA Street B revised, TP. Hồ Chí Minh\n\nĐặt mặc định\nChỉnh sửa\nXóa\nThêm địa chỉ",
+      "controls": []
+    },
+    "checkoutRefresh390": {
+      "width": [
+        390,
+        390
+      ],
+      "route": "/checkout",
+      "text": "Người mua & giao hàng\nThanh toán\nThông tin người mua\n\nThêm dữ liệu để giao đúng đơn này.\n\nĐơn hàng · 1 sản phẩm\nXem chi tiết\nGhế băng Mộc× 1\n\nVận chuyển\nTính sau khi chọn dịch vụ\n\n3.190.000 ₫\nThông tin người mua\nHọ tên\nEmail (không bắt buộc)\nSố điện thoại\nGiao đến đâu?\nChọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh\nĐã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.\nNgười nhận (nếu khác người mua)\nĐịa chỉ giao hàng\nKhu vực nhận hàng\nChọn khu vực\nTP. Hồ Chí Minh\nHà Nội\nTỉnh thành khác\nGhi chú (không bắt buộc)\nTiếp tục thanh toán",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "buyer-name",
+          "type": "text",
+          "label": "Họ tên",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-email",
+          "type": "email",
+          "label": "Email (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-phone",
+          "type": "tel",
+          "label": "Số điện thoại",
+          "aria": null,
+          "href": null,
+          "value": "",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "type": "select-one",
+          "label": "Chọn địa chỉ đã lưu\nNhập mới\nQA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh\nQA Address B · QA Street B revised, TP. Hồ Chí Minh",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Nhập mới",
+            "QA Address A (Mặc định) · QA Street A, TP. Hồ Chí Minh",
+            "QA Address B · QA Street B revised, TP. Hồ Chí Minh"
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "id": "c4",
+          "type": "text",
+          "label": "Người nhận (nếu khác người mua)",
+          "aria": null,
+          "href": null,
+          "value": "QA Receiver A",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "buyer-address",
+          "type": "text",
+          "label": "Địa chỉ giao hàng",
+          "aria": null,
+          "href": null,
+          "value": "QA Street A, TP. Hồ Chí Minh",
+          "checked": false,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "buyer-zone",
+          "type": "select-one",
+          "label": "Khu vực nhận hàng",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": [
+            "Chọn khu vực",
+            "TP. Hồ Chí Minh",
+            "Hà Nội",
+            "Tỉnh thành khác"
+          ]
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "",
+          "type": "textarea",
+          "label": "Ghi chú (không bắt buộc)",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "type": "submit",
+          "label": "Tiếp tục thanh toán",
+          "aria": null,
+          "href": null,
+          "value": null,
+          "checked": null,
+          "disabled": false,
+          "options": null
+        }
+      ]
+    }
+  },
+  "network": [
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/orders/page",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 0
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/me/addresses",
+      "status": 201,
+      "shape": [
+        "id",
+        "label",
+        "contact",
+        "address",
+        "primary"
+      ],
+      "count": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/me/addresses",
+      "status": 201,
+      "shape": [
+        "id",
+        "label",
+        "contact",
+        "address",
+        "primary"
+      ],
+      "count": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/me/addresses/[synthetic-id]",
+      "status": 200,
+      "shape": [
+        "id",
+        "label",
+        "contact",
+        "address",
+        "primary"
+      ],
+      "count": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/me/addresses/[synthetic-id]",
+      "status": 200,
+      "shape": [
+        "id",
+        "label",
+        "contact",
+        "address",
+        "primary"
+      ],
+      "count": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/me/addresses/[synthetic-id]",
+      "status": 200,
+      "shape": [
+        "id",
+        "label",
+        "contact",
+        "address",
+        "primary"
+      ],
+      "count": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/catalog/products/moc",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/products/moc/reviews",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/promotions/catalog-prices",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/catalog/products/moc/recommendations",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/catalog/products/moc/resolve",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cart/eligibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/engagement/lists",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/promotions/quote",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/membership/businesses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/addresses",
+      "status": 200,
+      "shape": "array",
+      "count": 2
+    }
+  ],
+  "unexpected_blocked_requests": [],
+  "local_screenshot_sha256": {
+    "accountInitial1440.png": "bc1fcc6149c480b0fb42572fd4776be592404395ed5254a6baf74f888141e356",
+    "emptyDelivery1440.png": "cc51c3b75971a35b1d816ce35501911410dc16326010679da05ef4892cc5d5cf",
+    "addForm1440.png": "34d5f2bb7289f7f846c837edc5052cdf4763555e6055919e49f73527cd923dc8",
+    "savedA1440.png": "336ccd0db774193f0fd33f71fca092256bddeb292348ee0503fdb2b384e0a5ae",
+    "savedAB390.png": "f00a3b2064adf770bc31180849a46a3bcf262da4274b21ab699807c3e2a4cac1",
+    "editB390.png": "625848f798e17dafcdb6c28db10ea6c3af015a0856097c79b1ab8c5dea0b33d7",
+    "savedBEdited390.png": "6684343afffe3316ad3b1052f25a2390f9bb654e37e96c4977ca45e30be6b674",
+    "refreshAB390.png": "6684343afffe3316ad3b1052f25a2390f9bb654e37e96c4977ca45e30be6b674",
+    "defaultB390.png": "bfd317e0ea96b9292ba4fe00388482c21c4dfe8995216cd7c3552d0145bf6113",
+    "defaultA390.png": "6684343afffe3316ad3b1052f25a2390f9bb654e37e96c4977ca45e30be6b674",
+    "checkoutDefaultA390.png": "9427511566eb8d28f4c87f35d0e7378231456f3bdacf4a35f47f067cdcaccacc",
+    "pendingB390.png": "873326017c8af2233782d5ea1ce808feb50aae8567c460d3b2ca22456e532f5a",
+    "cancelB390.png": "9427511566eb8d28f4c87f35d0e7378231456f3bdacf4a35f47f067cdcaccacc",
+    "pendingB1440.png": "294a221901fa88cd00c91343e107b7c050d8dc6a6f232f8f84d49c5e8a1d89ae",
+    "copiedB1440.png": "ef197769686bcc618e264be9d0fc2bca5cf28a62808aa9528ece419679464ffd",
+    "checkoutEditedC390.png": "b4555f38a57c5a774888977c4327fc259c5adcf015696308d96f38ebc46285fa",
+    "pendingAWithC390.png": "e835a27d2d62ed00d0f4f4fcf079dd5fbbcc6e30652c1952ae4b785035ddb9d3",
+    "cancelAWithC390.png": "5e76f3287990ec2da9cb8f9cea07a4f1828ebd5e150109e694692a133ba2b822",
+    "freshAccountAfterC390.png": "5d43be6e30eea081ed5433624711167dc6e56056808d9293c7efb7800e77ac3f",
+    "freshAccountAfterC1440.png": "5d43be6e30eea081ed5433624711167dc6e56056808d9293c7efb7800e77ac3f",
+    "checkoutStillC390.png": "5e76f3287990ec2da9cb8f9cea07a4f1828ebd5e150109e694692a133ba2b822",
+    "actualFreshAccountAfterC390.png": "1f4e4a43dde8e3ba79b370a94401a4d2f3adb5214a6105f7b53139e9cecdf497",
+    "checkoutRefresh390.png": "9427511566eb8d28f4c87f35d0e7378231456f3bdacf4a35f47f067cdcaccacc"
+  },
+  "extras": {
+    "addressReads": [
+      {
+        "method": "GET",
+        "status": 200,
+        "records": [
+          {
+            "label": "QA Address B",
+            "contact": "QA Receiver B",
+            "address": "QA Street B revised, TP. Hồ Chí Minh",
+            "primary": true
+          },
+          {
+            "label": "QA Address A",
+            "contact": "QA Receiver A",
+            "address": "QA Street A, TP. Hồ Chí Minh",
+            "primary": false
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "records": [
+          {
+            "label": "QA Address A",
+            "contact": "QA Receiver A",
+            "address": "QA Street A, TP. Hồ Chí Minh",
+            "primary": true
+          },
+          {
+            "label": "QA Address B",
+            "contact": "QA Receiver B",
+            "address": "QA Street B revised, TP. Hồ Chí Minh",
+            "primary": false
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "records": [
+          {
+            "label": "QA Address A",
+            "contact": "QA Receiver A",
+            "address": "QA Street A, TP. Hồ Chí Minh",
+            "primary": true
+          },
+          {
+            "label": "QA Address B",
+            "contact": "QA Receiver B",
+            "address": "QA Street B revised, TP. Hồ Chí Minh",
+            "primary": false
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "records": [
+          {
+            "label": "QA Address A",
+            "contact": "QA Receiver A",
+            "address": "QA Street A, TP. Hồ Chí Minh",
+            "primary": true
+          },
+          {
+            "label": "QA Address B",
+            "contact": "QA Receiver B",
+            "address": "QA Street B revised, TP. Hồ Chí Minh",
+            "primary": false
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "records": [
+          {
+            "label": "QA Address A",
+            "contact": "QA Receiver A",
+            "address": "QA Street A, TP. Hồ Chí Minh",
+            "primary": true
+          },
+          {
+            "label": "QA Address B",
+            "contact": "QA Receiver B",
+            "address": "QA Street B revised, TP. Hồ Chí Minh",
+            "primary": false
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "records": [
+          {
+            "label": "QA Address A",
+            "contact": "QA Receiver A",
+            "address": "QA Street A, TP. Hồ Chí Minh",
+            "primary": true
+          },
+          {
+            "label": "QA Address B",
+            "contact": "QA Receiver B",
+            "address": "QA Street B revised, TP. Hồ Chí Minh",
+            "primary": false
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "records": [
+          {
+            "label": "QA Address A",
+            "contact": "QA Receiver A",
+            "address": "QA Street A, TP. Hồ Chí Minh",
+            "primary": true
+          },
+          {
+            "label": "QA Address B",
+            "contact": "QA Receiver B",
+            "address": "QA Street B revised, TP. Hồ Chí Minh",
+            "primary": false
+          }
+        ]
+      }
+    ],
+    "checkoutRetainedC": true,
+    "postCheckoutAddressReadsEqual": true,
+    "addressMutationCount": 5
+  }
+}
