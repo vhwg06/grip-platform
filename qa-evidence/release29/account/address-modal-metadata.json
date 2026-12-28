@@ -1,0 +1,262 @@
+{
+  "confirm-720-geometry-a11y": {
+    "nameRefs": [
+      "Xóa thông tin giao hàng?"
+    ],
+    "describedRefs": [
+      "Thông tin Văn phòng sẽ bị xóa khỏi các lần mua sau.",
+      "Đơn hàng đã tạo sẽ không thay đổi."
+    ],
+    "ariaLabel": null,
+    "isModal": true,
+    "backdrop": "rgb(36, 33, 29)",
+    "card": "rgb(255, 253, 249)",
+    "borderRadius": "8px",
+    "scrollWidth": 622,
+    "clientWidth": 622,
+    "scrollHeight": 470,
+    "clientHeight": 470,
+    "box": {
+      "x": 48,
+      "y": 44,
+      "w": 624,
+      "h": 472
+    },
+    "cancel": {
+      "x": 320,
+      "y": 378,
+      "width": 140,
+      "height": 44
+    },
+    "delete": {
+      "x": 480,
+      "y": 378,
+      "width": 144,
+      "height": 44
+    },
+    "destructive_color": "rgb(166, 61, 50)",
+    "dialog_text": "Xóa thông tin giao hàng?\n\nThông tin Văn phòng sẽ bị xóa khỏi các lần mua sau.\n\nĐơn hàng đã tạo sẽ không thay đổi.\n\nHủy\nXóa thông tin",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Hủy",
+      "inside": true,
+      "docFocus": true
+    },
+    "viewport": [
+      720,
+      560
+    ],
+    "aria_snapshot": "- dialog \"Xóa thông tin giao hàng?\":\n  - heading \"Xóa thông tin giao hàng?\" [level=2]\n  - paragraph: Thông tin Văn phòng sẽ bị xóa khỏi các lần mua sau.\n  - paragraph: Đơn hàng đã tạo sẽ không thay đổi.\n  - button \"Hủy\"\n  - button \"Xóa thông tin\""
+  },
+  "confirm-720": {
+    "sha256": "c69af3543323cd646392721e2ab775ca4006c9e98eb5ed4c93e98c1af9e02dc4",
+    "viewport": {
+      "width": 720,
+      "height": 560
+    },
+    "scrollWidth": 720
+  },
+  "confirm-720-native": {
+    "sha256": "0f1ce718c01760d064d405ee90de362ca9b4545588f4a1e87b220b774974d6e8",
+    "viewport": [
+      720,
+      560
+    ]
+  },
+  "confirm-390-geometry-a11y": {
+    "nameRefs": [
+      "Xóa thông tin giao hàng?"
+    ],
+    "describedRefs": [
+      "Văn phòng sẽ không còn dùng cho lần mua sau.",
+      "Đơn hàng đã tạo sẽ không thay đổi."
+    ],
+    "ariaLabel": null,
+    "isModal": true,
+    "backdrop": "rgb(36, 33, 29)",
+    "card": "rgb(255, 253, 249)",
+    "borderRadius": "8px",
+    "scrollWidth": 340,
+    "clientWidth": 340,
+    "scrollHeight": 398,
+    "clientHeight": 398,
+    "box": {
+      "x": 24,
+      "y": 100,
+      "w": 342,
+      "h": 400
+    },
+    "cancel": {
+      "x": 48,
+      "y": 390,
+      "width": 294,
+      "height": 48
+    },
+    "delete": {
+      "x": 48,
+      "y": 446,
+      "width": 294,
+      "height": 48
+    },
+    "destructive_color": "rgb(166, 61, 50)",
+    "dialog_text": "Xóa thông tin giao hàng?\n\nVăn phòng sẽ không còn dùng cho lần mua sau.\n\nĐơn hàng đã tạo sẽ không thay đổi.\n\nHủy\nXóa thông tin",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Hủy",
+      "inside": true,
+      "docFocus": true
+    },
+    "viewport": [
+      390,
+      600
+    ],
+    "aria_snapshot": "- dialog \"Xóa thông tin giao hàng?\":\n  - heading \"Xóa thông tin giao hàng?\" [level=2]\n  - paragraph: Văn phòng sẽ không còn dùng cho lần mua sau.\n  - paragraph: Đơn hàng đã tạo sẽ không thay đổi.\n  - button \"Hủy\"\n  - button \"Xóa thông tin\""
+  },
+  "confirm-390": {
+    "sha256": "03fbfa2698fa2a1a688c608d81f000e92193702020abfbda3a4f623b751c51b8",
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "scrollWidth": 390
+  },
+  "confirm-390-native": {
+    "sha256": "37ebcf97557a6c7d77c89a552f524c434569e1029b4f0574779481609045fb64",
+    "viewport": [
+      390,
+      600
+    ]
+  },
+  "confirm-1440-geometry-a11y": {
+    "nameRefs": [
+      "Xóa thông tin giao hàng?"
+    ],
+    "describedRefs": [
+      "Thông tin Văn phòng sẽ bị xóa khỏi các lần mua sau.",
+      "Đơn hàng đã tạo sẽ không thay đổi."
+    ],
+    "ariaLabel": null,
+    "isModal": true,
+    "backdrop": "rgb(36, 33, 29)",
+    "card": "rgb(255, 253, 249)",
+    "borderRadius": "8px",
+    "scrollWidth": 622,
+    "clientWidth": 622,
+    "scrollHeight": 470,
+    "clientHeight": 470,
+    "box": {
+      "x": 408,
+      "y": 214,
+      "w": 624,
+      "h": 472
+    },
+    "cancel": {
+      "x": 680,
+      "y": 548,
+      "width": 140,
+      "height": 44
+    },
+    "delete": {
+      "x": 840,
+      "y": 548,
+      "width": 144,
+      "height": 44
+    },
+    "destructive_color": "rgb(166, 61, 50)",
+    "dialog_text": "Xóa thông tin giao hàng?\n\nThông tin Văn phòng sẽ bị xóa khỏi các lần mua sau.\n\nĐơn hàng đã tạo sẽ không thay đổi.\n\nHủy\nXóa thông tin",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Hủy",
+      "inside": true,
+      "docFocus": true
+    },
+    "viewport": [
+      1440,
+      900
+    ],
+    "aria_snapshot": "- dialog \"Xóa thông tin giao hàng?\":\n  - heading \"Xóa thông tin giao hàng?\" [level=2]\n  - paragraph: Thông tin Văn phòng sẽ bị xóa khỏi các lần mua sau.\n  - paragraph: Đơn hàng đã tạo sẽ không thay đổi.\n  - button \"Hủy\"\n  - button \"Xóa thông tin\""
+  },
+  "confirm-1440": {
+    "sha256": "e639e185e0e4b2f9b7c5a6e6a48faef0de6524a4b385fb266c0918206bb87cb5",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollWidth": 1440
+  },
+  "confirm-1440-native": {
+    "sha256": "e639e185e0e4b2f9b7c5a6e6a48faef0de6524a4b385fb266c0918206bb87cb5",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "confirm-320-geometry-a11y": {
+    "nameRefs": [
+      "Xóa thông tin giao hàng?"
+    ],
+    "describedRefs": [
+      "QA Địa chỉ văn phòng dài để kiểm tra xuống dòng màn hình nhỏ sẽ không còn dùng cho lần mua sau.",
+      "Đơn hàng đã tạo sẽ không thay đổi."
+    ],
+    "ariaLabel": null,
+    "isModal": true,
+    "backdrop": "rgb(36, 33, 29)",
+    "card": "rgb(255, 253, 249)",
+    "borderRadius": "8px",
+    "scrollWidth": 270,
+    "clientWidth": 270,
+    "scrollHeight": 398,
+    "clientHeight": 398,
+    "box": {
+      "x": 24,
+      "y": 120,
+      "w": 272,
+      "h": 400
+    },
+    "cancel": {
+      "x": 48,
+      "y": 410,
+      "width": 224,
+      "height": 48
+    },
+    "delete": {
+      "x": 48,
+      "y": 466,
+      "width": 224,
+      "height": 48
+    },
+    "destructive_color": "rgb(166, 61, 50)",
+    "dialog_text": "Xóa thông tin giao hàng?\n\nQA Địa chỉ văn phòng dài để kiểm tra xuống dòng màn hình nhỏ sẽ không còn dùng cho lần mua sau.\n\nĐơn hàng đã tạo sẽ không thay đổi.\n\nHủy\nXóa thông tin",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Hủy",
+      "inside": true,
+      "docFocus": true
+    },
+    "viewport": [
+      320,
+      640
+    ],
+    "aria_snapshot": "- dialog \"Xóa thông tin giao hàng?\":\n  - heading \"Xóa thông tin giao hàng?\" [level=2]\n  - paragraph: QA Địa chỉ văn phòng dài để kiểm tra xuống dòng màn hình nhỏ sẽ không còn dùng cho lần mua sau.\n  - paragraph: Đơn hàng đã tạo sẽ không thay đổi.\n  - button \"Hủy\"\n  - button \"Xóa thông tin\""
+  },
+  "confirm-320": {
+    "sha256": "bf5afdadf41165796d389cdbcd07c110fbd60dc71d55a7b24f0697b4fcafc0b7",
+    "viewport": {
+      "width": 320,
+      "height": 640
+    },
+    "scrollWidth": 320
+  },
+  "confirm-320-native": {
+    "sha256": "b2dfce54959ddbcad8dd522dfd410177e21a8bf793a29a851513c87d075cacb7",
+    "viewport": [
+      320,
+      640
+    ]
+  },
+  "fresh-own-addresses": {
+    "status": 200,
+    "both_retained": true
+  }
+}
