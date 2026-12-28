@@ -27,7 +27,7 @@
   {:else if b.kind==='category'}
     {const category = $derived(resolveCategory(b.value,categories))}
     {#if b.value==='all'||category}<a class="cta" href={b.value==='all'?'#/catalog':'#/catalog?category='+encodeURIComponent(category!.key)}>Khám phá {b.value==='all'?'danh mục sản phẩm':category!.key==='bench'?'ghế băng':category!.key==='sofa'?'ghế sofa':category!.label} →</a>{:else if preview}<span class="warning">Danh mục không khả dụng.</span>{/if}
-  {:else if b.kind==='business'}<a class="cta" href="#/business">{b.value} →</a>
+  {:else if b.kind==='business'}<a class="cta" href={!preview&&doc.kind==='guide'?'#/business/new?source=guide&slug='+encodeURIComponent(doc.slug):'#/business'}>{b.value} →</a>
   {:else if b.kind==='related'}
     {const related = $derived(items.find(i=>(i.id===b.value||i.slug===b.value)&&i.slug!==doc.slug))}
     {#if related}<section class="related"><p class="eyebrow">Đọc tiếp</p><a href={'#/content/'+encodeURIComponent(related.slug)}>{related.title} →</a></section>{/if}
