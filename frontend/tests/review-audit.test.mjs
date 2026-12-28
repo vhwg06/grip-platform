@@ -12,3 +12,15 @@ test('audit actor/time preserve actual historical record and never invent missin
  const exact='2026-12-26T10:00:00.123456+00:00';assert.equal(moderationTime(exact).iso,exact);
  assert.equal(moderationTime(undefined),undefined);assert.equal(moderationTime('not-a-date'),undefined);
 });
+import {submittedDayBoundary} from '../src/features/admin/review-audit.ts';
+test('submitted day matches displayed Vietnamese timezone, includes same-day edges only',()=>{
+ assert.equal(submittedDayBoundary('2026-12-28'),'2026-12-27T17:00:00.000Z');
+ assert.equal(submittedDayBoundary('2026-12-28',true),'2026-12-28T17:00:00.000Z');
+ assert.equal(submittedDayBoundary('2026-12-31',true),'2026-12-31T17:00:00.000Z');
+ assert.equal(submittedDayBoundary('2028-02-29',true),'2028-02-29T17:00:00.000Z');
+ for(const day of ['', '2026-02-30','2026-13-01','2026-1-1'])assert.equal(submittedDayBoundary(day),undefined);
+ const start=Date.parse(submittedDayBoundary('2026-12-28')),end=Date.parse(submittedDayBoundary('2026-12-28',true));
+ const included=(stamp)=>Date.parse(stamp)>=start&&Date.parse(stamp)<end;
+ assert.ok(!included('2026-12-27T16:59:59.999Z'));assert.ok(included('2026-12-27T17:00:00.000Z'));
+ assert.ok(included('2026-12-28T16:59:59.999Z'));assert.ok(!included('2026-12-28T17:00:00.000Z'));
+});

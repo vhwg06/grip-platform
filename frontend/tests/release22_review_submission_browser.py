@@ -1,0 +1,123 @@
+"""Actual authorized review submission → staff queue/detail → moderation history.
+Only a disposable loopback GRIP test stack; no external payment/shipment/message."""
+import os,json,pathlib,time,uuid
+from datetime import datetime,timedelta,timezone
+from urllib.parse import urlsplit,parse_qs,urlencode
+from playwright.sync_api import sync_playwright,expect
+W=os.environ['QA_WEB_URL'];A=os.environ['QA_API_URL']
+assert urlsplit(W).hostname==urlsplit(A).hostname=='127.0.0.1'
+VN=timezone(timedelta(hours=7));results=[]
+def dt(value):return datetime.fromisoformat(value.replace('Z','+00:00'))
+def creds(role):return {'email':os.environ['QA_'+role+'_EMAIL'],'password':os.environ['QA_'+role+'_PASSWORD']}
+def login(page,role):
+ page.goto(W+'/#/admin/reviews');page.locator('input[type=email]:visible').fill(creds(role)['email']);page.locator('input[type=password]:visible').fill(creds(role)['password']);page.get_by_role('button',name='Đăng nhập',exact=True).click()
+ expect(page.get_by_role('heading',name='Kiểm duyệt đánh giá',exact=True)).to_be_visible()
+def req(ctx,method,path,data=None,want=200,headers=None):
+ opts={'method':method}
+ if data is not None:opts['data']=data
+ if headers:opts['headers']=headers
+ r=ctx.fetch(A+path,**opts);assert r.status==want,(method,path,r.status,want)
+ return r.json() if r.status!=204 else None
+def query(ctx,state='pending',**kwargs):
+ return req(ctx,'GET','/admin/engagement/reviews?'+urlencode({'state':state,**kwargs}))
+def matched_queue(page,title):
+ row=page.locator('article.queue-row').filter(has_text=title);expect(row).to_have_count(1);return row
+def original(container,record):
+ line=container.locator('.submitted-time');expect(line).to_have_count(1);expect(line).to_contain_text('Ngày gửi:')
+ t=line.locator('time');expect(t).to_have_attribute('datetime',record['submitted_at'])
+ expected=t.evaluate('e=>new Intl.DateTimeFormat("vi-VN",{dateStyle:"medium",timeStyle:"medium",timeZone:"Asia/Ho_Chi_Minh"}).format(new Date(e.dateTime))+" (giờ Việt Nam)"')
+ expect(t).to_have_text(expected);assert 'Không ghi nhận' not in line.inner_text()
+ return expected
+def fits(page):
+ assert page.locator('body').evaluate('(b)=>b.scrollWidth<=innerWidth')
+with sync_playwright() as pw:
+ customer=pw.request.new_context();staff=pw.request.new_context();public=pw.request.new_context();support=pw.request.new_context()
+ req(customer,'POST','/auth/login',creds('CUSTOMER'));req(staff,'POST','/admin/session',creds('STAFF'),204);req(support,'POST','/admin/session',creds('SUPPORT'),204)
+ req(public,'GET','/admin/engagement/reviews?state=pending',want=401)
+ req(customer,'GET','/admin/engagement/reviews?state=pending',want=401)
+ req(support,'GET','/admin/engagement/reviews?state=pending',want=403)
+ # Minimal one authorized COD fixture containing two products; no provider/payment/shipment outside sandbox.
+ items=[{'product_id':p,'variant_id':'natural','quantity':1} for p in ('moc','noma')]
+ opt=next(x for x in req(customer,'GET','/checkout/options?zone=HCM')['options'] if x['id']=='hcm-delivery')
+ q=req(customer,'POST','/checkout/quote',{'items':items,'zone':'HCM','option_id':opt['id'],'slot':opt['slots'][0]})
+ order=req(customer,'POST','/orders',{'items':items,'quote_id':q['id'],'customer_name':'Synthetic Review Fixture','phone':'0900000000','delivery_address':'Synthetic local test fixture','payment_method':'cod'},201,{'Idempotency-Key':str(uuid.uuid4())})
+ for state in ('confirmed','shipping','delivered'):req(staff,'PATCH','/admin/orders/'+order['id'],{'status':state})
+ fixtures=[]
+ for pid,rating in [('moc',4),('noma',2)]:
+  rp='/engagement/products/'+pid
+  assert req(customer,'GET',rp+'/eligibility')['eligible']
+  title='R22 submission '+pid
+  req(customer,'POST',rp+'/reviews',{'rating':rating,'title':title,'body':'Synthetic local review timestamp test'},201)
+  r=next(v for v in query(staff,q=title) if v['title']==title)
+  assert r['verified_purchase'] and r['submitted_at'] and r['state']=='pending'
+  assert req(public,'GET',rp+'/reviews')['count']==0
+  assert 'phone' not in r and 'email' not in r
+  fixtures.append(r)
+ # Verify real API inclusive start/exclusive end at the *actual* authoritative submitted timestamp.
+ for r in fixtures:
+  stamp=r['submitted_at'];k={'q':r['title']}
+  assert len(query(staff,submitted_after=stamp,**k))==1
+  assert query(staff,submitted_before=stamp,**k)==[]
+ results.append({'case':'exact API submitted timestamp boundary','inclusive_after':True,'exclusive_before':True,'records':len(fixtures),'role_denied':[401,401,403]})
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox'])
+ pages=[]
+ for width in (390,1440):
+  c=b.new_context(viewport={'width':width,'height':900});p=c.new_page();p.set_default_timeout(15000);errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+  login(p,'STAFF');pages.append((width,c,p,errs))
+  for r in fixtures:
+   row=matched_queue(p,r['title']);label=original(row,r);fits(p)
+   row.get_by_role('button',name='Xem đánh giá',exact=True).click()
+   detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=r['title'],exact=True));expect(detail).to_be_visible();assert original(detail,r)==label
+   expect(detail.get_by_text('Chưa có lịch sử.',exact=True)).to_be_visible();fits(p)
+   p.get_by_role('button',name='Về danh sách',exact=True).click()
+   results.append({'case':'pending queue & detail','width':width,'product':r['product_id'],'original_iso':r['submitted_at'],'localized':label,'verified_purchase':True})
+  # Filter same observed local day and verify prior local day excludes. Inspect actual request bounds.
+  selected_day=dt(fixtures[0]['submitted_at']).astimezone(VN).date()
+  for day,found in [(selected_day-timedelta(days=1),False),(selected_day,True)]:
+   p.get_by_label('Từ ngày',exact=True).fill(day.isoformat());p.get_by_label('Đến ngày',exact=True).fill(day.isoformat())
+   with p.expect_response(lambda r:'/admin/engagement/reviews?' in r.url and 'submitted_after' in r.url) as pending:
+    p.get_by_role('button',name='Lọc đánh giá',exact=True).click()
+   resp=pending.value;assert resp.ok
+   params=parse_qs(urlsplit(resp.url).query)
+   start=datetime.combine(day,datetime.min.time(),tzinfo=VN).astimezone(timezone.utc)
+   end=start+timedelta(days=1)
+   assert dt(params['submitted_after'][0])==start and dt(params['submitted_before'][0])==end
+   expect(p.locator('article.queue-row')).to_have_count(2 if found else 0)
+   results.append({'case':'observed local date filter','width':width,'day':day.isoformat(),'visible':2 if found else 0,'inclusive_after':params['submitted_after'][0],'exclusive_before':params['submitted_before'][0]})
+  assert not errs,errs
+ # Let real clock progress to verify timestamp distinction, then moderate through actual staff UI.
+ time.sleep(1.2)
+ _,_,p,_=pages[1]
+ for r in fixtures:
+  matched_queue(p,r['title']).get_by_role('button',name='Xem đánh giá',exact=True).click()
+  action='Phê duyệt' if r['product_id']=='moc' else 'Từ chối'
+  p.get_by_role('button',name=action,exact=True).click()
+  if action=='Từ chối':p.get_by_label('Lý do').select_option('off_topic')
+  p.get_by_role('button',name='Xác nhận',exact=True).click()
+  expect(p.locator('article.queue-row').filter(has_text=r['title'])).to_have_count(0)
+ for width,c,p,errs in pages:
+  p.reload();expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá')).to_be_visible()
+  for r in fixtures:
+   state='published' if r['product_id']=='moc' else 'rejected'
+   label='Đã đăng' if state=='published' else 'Đã từ chối'
+   p.get_by_role('button',name=label,exact=True).click()
+   current=next(v for v in query(staff,state,q=r['title']) if v['title']==r['title'])
+   assert current['submitted_at']==r['submitted_at']
+   row=matched_queue(p,r['title']);original(row,r);row.get_by_role('button',name='Xem đánh giá',exact=True).click()
+   detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=r['title'],exact=True));original(detail,r)
+   events=req(staff,'GET','/admin/engagement/reviews/'+r['id']+'/history')
+   assert len(events)==1 and dt(events[0]['acted_at'])>dt(r['submitted_at'])
+   actiontime=detail.locator('.moderation-event time');expect(actiontime).to_have_attribute('datetime',events[0]['acted_at'])
+   assert actiontime.get_attribute('datetime')!=detail.locator('.submitted-time time').get_attribute('datetime')
+   fits(p);p.get_by_role('button',name='Về danh sách',exact=True).click()
+   results.append({'case':'moderated original vs action time','width':width,'product':r['product_id'],'state':state,'submitted_iso':r['submitted_at'],'moderated_iso':events[0]['acted_at'],'distinct':True})
+  assert not errs,errs;c.close()
+ b.close()
+ pub=req(public,'GET','/engagement/products/moc/reviews');assert pub['count']==1 and pub['average']==4 and len(pub['reviews'])==1
+ row=pub['reviews'][0];assert row['verified_purchase'] and row['author_display']=='Khách hàng GRIP'
+ assert not set(row).intersection({'submitted_at','owner_id','order_id','email','phone','delivery_address','acted_at','actor_id'})
+ assert req(public,'GET','/engagement/products/noma/reviews')['count']==0
+ results.append({'case':'public aggregate privacy unchanged','published_count':1,'average':4,'rejected_count':0,'staff_time_private':True})
+ for ctx in (customer,staff,public,support):ctx.dispose()
+print(json.dumps(results,ensure_ascii=False,indent=2))
+pathlib.Path('r22-review-submission-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')

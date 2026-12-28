@@ -21,3 +21,13 @@ export function moderationTime(value:ModerationEvent['acted_at']):{iso:string;la
  // PostgreSQL records microseconds; HTML time keeps the original validated timestamp.
  return {iso:value,label:new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Ho_Chi_Minh'}).format(date)+' (giờ Việt Nam)'};
 }
+
+/** Date inputs are calendar days in the same Việt Nam timezone as displayed times.
+ * Convert start to inclusive midnight and end to the next exclusive midnight.
+ * Vietnam currently uses UTC+07:00 year-round. Never infer a missing date. */
+export function submittedDayBoundary(day:string,endExclusive=false):string|undefined{
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;
+ const utcDay=new Date(day+'T00:00:00Z');
+ if(Number.isNaN(utcDay.getTime())||utcDay.toISOString().slice(0,10)!==day)return;
+ return new Date(utcDay.getTime()-7*60*60*1000+(endExclusive?24*60*60*1000:0)).toISOString();
+}
