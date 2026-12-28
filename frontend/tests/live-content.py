@@ -26,6 +26,7 @@ try:
   page.get_by_role('button',name='Thêm phân loại').click()
   expect(page.get_by_role('status').filter(has_text='Đã tạo phân loại')).to_be_visible()
   page.get_by_role('link',name='Tạo nội dung').click()
+  page.get_by_role('link',name='Chọn Bài viết ý tưởng',exact=True).click()
   page.get_by_role('checkbox',name=newtag,exact=True).check()
   page.get_by_label('Tiêu đề',exact=True).fill('Bài viết thử thực tế');page.get_by_label('Slug (đường dẫn công khai)').fill(slug)
   page.get_by_label('Giới thiệu',exact=True).fill('Mẫu kiểm thử tích hợp cục bộ.');page.locator('.block textarea').fill('Bản ghi kiểm thử tổng hợp.')
