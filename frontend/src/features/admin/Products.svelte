@@ -61,7 +61,7 @@
     }catch(e){if(e instanceof ApiError&&e.readiness){readiness=e.readiness;confirmRemove=false;error='PRODUCT_NOT_PUBLISHABLE · Sản phẩm chưa đủ điều kiện đăng bán.';}else{showError(e);confirmRemove=false;}}finally{busy=false;}
   }
   async function refreshTyped(){try{const fresh=(await api.products()).find(x=>x.id===editId);if(fresh){rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;savedImage=fresh.image;await refreshReadiness(editId);}}catch(e){showError(e);}}
-  async function togglePreview(){preview=!preview;if(preview){await tick();document.getElementById('product-preview')?.scrollIntoView({block:'start',behavior:'instant'});}}
+  async function togglePreview(){preview=!preview;await tick();if(preview){window.scrollTo({top:0,behavior:'instant'});document.getElementById('preview-heading')?.focus({preventScroll:true});}else{document.getElementById('product-preview-trigger')?.focus({preventScroll:true});}}
   async function readImage(e:Event){const file=(e.currentTarget as HTMLInputElement).files?.[0];if(!file)return;
     if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>850000){error='Chọn ảnh PNG, JPEG hoặc WebP dưới 850 KB cho bản demo.';return;}
     const data=await new Promise<string>((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(String(reader.result));reader.onerror=()=>no(Error('Không đọc được ảnh.'));reader.readAsDataURL(file);});draft.primaryImage=data;
@@ -93,11 +93,11 @@
     <section class="business-bridge"><div><small>BUSINESS SOLUTIONS</small><h2>Chọn sản phẩm cho phương án doanh nghiệp</h2><p>Catalog giữ sản phẩm và khả năng bán; phương án mở trong Business Solutions.</p></div><a class="business-link" href="#/admin/business">Mở Business Solutions</a></section>
     <details class="related-tools"><summary>Quản trị liên quan</summary><nav class="related" aria-label="Quản trị liên quan"><a href="#/admin/references">Danh mục & thuộc tính</a><a href="#/admin/promotions">Khuyến mãi</a><a href="#/admin/business">Giải pháp doanh nghiệp</a><a href="#/admin/orders">Đơn hàng</a><a href="#/admin/aftersales">Hậu mãi</a><a href="#/admin/reviews">Đánh giá</a><a href="#/admin/customers">Khách hàng</a><a href="#/admin/access">Quyền truy cập</a><a href="#/admin/content">Nội dung</a><a href="#/admin/checkout">Tra cứu checkout</a><a href="#/admin/membership">Hồ sơ doanh nghiệp</a></nav></details>
   {:else}
-    <form onsubmit={(e)=>{e.preventDefault();void save();}}>
+    <form hidden={preview} onsubmit={(e)=>{e.preventDefault();void save();}}>
       <div class="workspace-top"><a class="back" href="#/admin/products">← Sản phẩm{#if !creating} / {draft.name||'Bản nháp chưa có tên'}{/if}</a><div class="workspace-state"><StatusBadge tone={draft.status==='published'?'success':draft.status==='archived'?'neutral':'accent'}>{statusLabel[draft.status]}</StatusBadge></div></div>
       <div class="page-head workspace-heading"><div><h1>{creating?'Thêm sản phẩm':draft.name||'Bản nháp chưa có tên'}</h1><p class="muted">{creating?'Tạo bản nháp, sau đó thêm phiên bản.':'Không gian làm việc sản phẩm'}</p></div>
        <div class="workspace-actions">
-        {#if !creating}<Button variant="secondary" onclick={togglePreview}>{preview?'Đóng xem trước':'Xem trước'}</Button>{/if}
+        {#if !creating}<Button id="product-preview-trigger" variant="secondary" onclick={togglePreview}>{preview?'Đóng xem trước':'Xem trước'}</Button>{/if}
         <Button type="submit" variant={creating?'primary':'secondary'} disabled={busy || draft.status==='archived'||live&&!creating&&!typedKnown}>{busy?'Đang lưu…':creating?'Tạo bản nháp':'Lưu thay đổi'}</Button>
         {#if !creating && draft.status!=='archived'}<Button class={draft.status==='draft'?'lifecycle-action':'stop-action'} disabled={busy || live&&!typedKnown || (draft.status==='draft' && (live?readinessBusy||!readiness?.ready:missingForPublish(draft).length>0))} onclick={()=>confirmRemove=true}>{draft.status==='draft'?'Đăng bán':'Ngừng kinh doanh'}</Button>{/if}
        </div>
@@ -134,7 +134,7 @@
         <p>{statusLabel[draft.status]}</p>
         {#if !creating&&(!live||typedRevision===0)}<label>Phiên bản mặc định<select bind:value={draft.defaultVariantId}><option value="">Chưa chọn</option>{#each draft.variants as v}<option value={v.id}>{v.label}</option>{/each}</select></label>
         <p class="muted">{live?'Lưu thay đổi để kiểm tra điều kiện đăng bán.':missingForPublish(draft).length?'Còn thiếu: '+missingForPublish(draft).join(', '):'Đã đủ thông tin để đăng bán.'}</p>{/if}
-        {#if preview}<div id="product-preview">{#if live}<StorefrontPreview id={editId} close={()=>preview=false}/>{:else}<div class="preview"><b>{draft.name}</b><p>{draft.category}</p>{#each draft.variants as v}<p>{v.label} · {money(v.price)}</p>{/each}</div>{/if}</div>{/if}
+        
       </section>{#if live&&!creating&&draft.status==='draft'}<section class="panel publish-readiness" data-design-reference="744:1504 790:93" aria-label="Điều kiện đăng bán"><h2>Điều kiện đăng bán</h2>
         {#if readinessBusy&&!readiness}<p role="status">Đang kiểm tra…</p>{:else if readinessError}<p role="alert" class="error-msg">{readinessError}</p><Button compact variant="secondary" onclick={()=>refreshReadiness(editId)}>Kiểm tra lại</Button>
         {:else if readiness}<StatusBadge tone={readiness.ready?'success':'neutral'}>{readiness.ready?'Sẵn sàng đăng bán':'Chưa sẵn sàng đăng bán'}</StatusBadge>
@@ -147,6 +147,7 @@
         <p class="muted">{draft.status==='draft'?'Đăng bán chỉ khi đủ điều kiện.':'Ngừng kinh doanh là trạng thái cuối cùng.'}</p>
         <p class="muted">Thao tác vòng đời nằm ở đầu không gian làm việc.</p></section>{/if}</aside></div>
     </form>
+    {#if preview}<div id="product-preview">{#if live}<StorefrontPreview id={editId} {readiness} close={togglePreview}/>{:else}<div class="preview"><h1 id="preview-heading" tabindex="-1">Xem trước cửa hàng</h1><Button variant="secondary" onclick={togglePreview}>Đóng xem trước</Button><b>{draft.name}</b><p>{draft.category}</p>{#each draft.variants as v}<p>{v.label} · {money(v.price)}</p>{/each}</div>{/if}</div>{/if}
   {/if}
 </div>
 
@@ -163,7 +164,7 @@
  .business-bridge small{color:var(--accent);font:var(--label);margin:0 0 10px}.business-bridge h2{font:600 18px/24px var(--font);margin:0 0 10px}.business-bridge p{font-size:13px;color:var(--muted);margin:0}
  .business-link{display:flex;min-height:44px;align-items:center;padding:12px 16px;background:var(--accent);color:var(--surface);font:var(--label);border-radius:8px;text-decoration:none}
  .related-tools summary{cursor:pointer;color:var(--accent);font:var(--label)}.related-tools .related{margin-top:12px}
- .catalog-workspace{padding-top:14px}.workspace-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--canvas);margin:0 0 28px;padding:12px 16px;border-radius:8px}.workspace-top .back{margin:0;overflow-wrap:anywhere}.workspace-state{flex:none}
+ .catalog-workspace{padding-top:14px}.catalog-workspace form[hidden]{display:none}.workspace-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--canvas);margin:0 0 28px;padding:12px 16px;border-radius:8px}.workspace-top .back{margin:0;overflow-wrap:anywhere}.workspace-state{flex:none}
  .workspace-heading{align-items:flex-start}.workspace-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-end}.workspace-actions :global(button){min-height:44px;padding-inline:16px}
  .workspace-actions :global(.lifecycle-action:not(:disabled)){background:var(--ink);border-color:var(--ink)}
  .workspace-actions :global(.stop-action:not(:disabled)){background:var(--danger);border-color:var(--danger)}
