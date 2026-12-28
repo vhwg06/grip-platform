@@ -16,7 +16,13 @@
     { href: '#/account/saved', label: 'Đã lưu' }, { href: '#/account', label: 'Tài khoản' },
     { href: '#/orders', label: 'Đơn hàng' }, { href: '#/business', label: 'Business Solutions' }
   ];
-  function isActive(href: string) { const route = href.slice(1); return (route === '/catalog' && active === '/') || active.split('?')[0].startsWith(route); }
+  function currentOf(href: string):'page'|'location'|undefined {
+    const route=href.slice(1),path=active.split('?')[0];
+    // PDP belongs to Explore without falsely labeling the catalog list as the
+    // exact current page. Preserve the source's highlighted section.
+    if(route==='/catalog'&&/^\/products?(?:\/|$)/.test(path))return 'location';
+    return (route==='/catalog'&&path==='/')||path.startsWith(route)?'page':undefined;
+  }
   function closeMenu(focus = false) { if (!menuOpen) return; menuOpen = false; if (focus) menuButton?.focus(); }
   function handleKey(e: KeyboardEvent) { if (e.key === 'Escape') closeMenu(true); }
 </script>
@@ -32,7 +38,7 @@
   <div class="bar">
     <a href="#/catalog" class="brand" aria-label="GRIP, trang chủ">GRIP</a>
     <nav class="primary" aria-label="Điều hướng chính">{#each primary as link}
-      <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>
+      <a href={link.href} aria-current={currentOf(link.href)}>{link.label}</a>
     {/each}</nav>
     <a href="#/search" class="search" aria-label="Tìm kiếm"><Icon name="search" /><span>Tìm kiếm</span></a>
     <nav class="utility" aria-label="Tiện ích">
@@ -49,7 +55,7 @@
   {#if menuOpen}
     <nav class="drawer" id="grip-menu" aria-label="Điều hướng di động">
       {#each [...primary,...mobileExtra] as link}
-        <a href={link.href} onclick={() => closeMenu()} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>
+        <a href={link.href} onclick={() => closeMenu()} aria-current={currentOf(link.href)}>{link.label}</a>
       {/each}
     </nav>
   {/if}
