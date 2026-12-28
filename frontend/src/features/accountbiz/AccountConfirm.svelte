@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount,type Snippet} from 'svelte';
- let {title,description,compactDescription,confirmLabel,cancelLabel='Hủy',tone='dark',kind='member',busy=false,disabled=false,error='',onCancel,onConfirm,children}:{
-  title:string;description:string;compactDescription?:string;confirmLabel:string;cancelLabel?:string;tone?:'dark'|'danger'|'soft-danger';kind?:'address'|'member'|'role';
+ let {title,description,compactDescription,consequence,confirmLabel,cancelLabel='Hủy',tone='dark',kind='member',busy=false,disabled=false,error='',onCancel,onConfirm,children}:{
+  title:string;description:string;compactDescription?:string;consequence?:string;confirmLabel:string;cancelLabel?:string;tone?:'dark'|'danger'|'soft-danger';kind?:'address'|'member'|'role';
   busy?:boolean;disabled?:boolean;error?:string;onCancel:()=>void;onConfirm:()=>void;children?:Snippet
  }=$props();
  const uid=$props.id();
@@ -21,10 +21,11 @@
  });
  function cancel(e?:Event){e?.preventDefault();if(!busy)onCancel()}
 </script>
-<dialog bind:this={dialog} class={['account-confirm',kind]} aria-labelledby={uid+'-title'} aria-describedby={uid+'-description'} oncancel={cancel}>
+<dialog bind:this={dialog} class={['account-confirm',kind]} aria-labelledby={uid+'-title'} aria-describedby={uid+'-description'+(consequence?' '+uid+'-consequence':'')} oncancel={cancel}>
  <div class="confirm-body">
   <h2 id={uid+'-title'}>{title}</h2>
   <p id={uid+'-description'}>{#if compactDescription}<span class="description-full">{description}</span><span class="description-compact">{compactDescription}</span>{:else}{description}{/if}</p>
+  {#if consequence}<p id={uid+'-consequence'}>{consequence}</p>{/if}
   {#if children}{@render children()}{/if}
   {#if error}<p class="confirm-error" role="alert">{error}</p>{/if}
  </div>
