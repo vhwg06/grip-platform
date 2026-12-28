@@ -6,8 +6,22 @@ use serde_json::{json,Value};
 use std::collections::BTreeMap;
 use uuid::Uuid;
 #[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct RequestLine{product_id:String,variant_id:String,quantity:i32}
-#[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct NewOrder{items:Vec<RequestLine>,quote_id:Uuid,customer_name:String,phone:String,#[serde(default)]delivery_address:String,payment_method:String,payment_attempt_id:Option<Uuid>,#[serde(default,skip_serializing_if="is_false")]handoff_revalidation_accepted:bool,#[serde(default)]note:String}
+#[derive(Serialize,Deserialize)]#[serde(deny_unknown_fields)]pub struct NewOrder{items:Vec<RequestLine>,quote_id:Uuid,customer_name:String,phone:String,#[serde(default,skip_serializing_if="Option::is_none")]customer_email:Option<String>,#[serde(default)]delivery_address:String,payment_method:String,payment_attempt_id:Option<Uuid>,#[serde(default,skip_serializing_if="is_false")]handoff_revalidation_accepted:bool,#[serde(default)]note:String}
 fn is_false(v:&bool)->bool{!*v}
+/// A captured optional contact, not the account identity. Normalize only
+/// whitespace around the address and domain case; retain mailbox case.
+fn captured_email(value:Option<&str>)->Result<Option<String>>{
+ let Some(raw)=value else{return Ok(None)};let address=raw.trim();
+ if address.is_empty(){return Ok(None)}
+ let invalid=||bad("Email người mua không hợp lệ.");
+ let (local,domain)=address.split_once('@').ok_or_else(invalid)?;
+ if address.len()>254||local.len()>64||local.is_empty()||local.starts_with('.')||local.ends_with('.')||local.contains("..")
+  ||!local.bytes().all(|c|c.is_ascii_alphanumeric()||b".!#$%&'*+-/=?^_`{|}~".contains(&c))
+  ||!domain.contains('.')||domain.split('.').any(|label|label.is_empty()||label.len()>63||label.starts_with('-')||label.ends_with('-')||!label.bytes().all(|c|c.is_ascii_alphanumeric()||c==b'-')){
+  return Err(invalid())
+ }
+ Ok(Some(format!("{}@{}",local,domain.to_ascii_lowercase())))
+}
 #[derive(Deserialize)]pub struct NewReturn{line_id:Option<Uuid>,product_id:Option<String>,quantity:i32,reason:String}
 #[derive(Deserialize)]pub struct Change{pub status:String}
 fn query_order()->&'static str{"SELECT o.*,(o.status IN ('pending','confirmed') AND NOT EXISTS(SELECT 1 FROM order_fulfillments f WHERE f.order_id=o.id AND f.status NOT IN ('preparing','cancelled'))) AS can_cancel,
@@ -18,7 +32,8 @@ fn prepare(b:&NewOrder)->Result<BTreeMap<(String,String),i32>>{
  let mut m=BTreeMap::new();for x in &b.items{if !valid_id(&x.product_id)||!valid_id(&x.variant_id)||!(1..=99).contains(&x.quantity){return Err(bad("Biến thể/số lượng không hợp lệ."));}
  if m.insert((x.product_id.clone(),x.variant_id.clone()),x.quantity).is_some(){return Err(bad("Trùng cấu hình trong giỏ."));}}Ok(m)
 }
-pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderMap,Json(b):Json<NewOrder>)->Result<(StatusCode,Json<Order>)>{
+pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderMap,Json(mut b):Json<NewOrder>)->Result<(StatusCode,Json<Order>)>{
+ b.customer_email=captured_email(b.customer_email.as_deref())?;
  let lines=prepare(&b)?;let key=h.get("idempotency-key").and_then(|v|v.to_str().ok()).filter(|s|(16..=120).contains(&s.len())&&s.bytes().all(|b|b.is_ascii_alphanumeric()||b"-_.".contains(&b))).ok_or_else(||bad("Thiếu khóa xác nhận đơn hợp lệ."))?;
  let body=serde_json::to_value(&b).expect("typed order JSON");
  let mut tx=a.db.begin().await?;sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))").bind(format!("{}:{key}",s.owner)).execute(&mut *tx).await?;
@@ -50,8 +65,8 @@ pub async fn place(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderM
  let mut checkout_snapshot=settlement.snapshot.clone();if revalidation{checkout_snapshot["handoff"]["revalidation_accepted"]=json!(true);}checkout_snapshot["payment"]=json!({"method":b.payment_method,"status":if payment_attempt.is_some(){"sandbox_authorized"}else{"cash_on_delivery"},"attempt_id":payment_attempt});
  let handoff=settlement.snapshot.pointer("/handoff/handoff_id").and_then(Value::as_str).and_then(|x|Uuid::parse_str(x).ok());
  let id=Uuid::new_v4();let code=format!("GR-{}",&id.simple().to_string()[..12].to_ascii_uppercase()); 
- sqlx::query("INSERT INTO orders(id,code,owner_id,idempotency_key,status,total_vnd,items,customer_name,phone,delivery_address,payment_method,note,request_body,checkout_snapshot) VALUES($1,$2,$3,$4,'pending',$5,$6,$7,$8,$9,$10,$11,$12,$13)")
- .bind(id).bind(code).bind(s.owner).bind(key).bind(total).bind(sqlx::types::Json(&snapshots)).bind(b.customer_name.trim()).bind(b.phone.trim()).bind(delivery_address).bind(b.payment_method).bind(b.note.trim()).bind(body).bind(checkout_snapshot).execute(&mut *tx).await?;
+ sqlx::query("INSERT INTO orders(id,code,owner_id,idempotency_key,status,total_vnd,items,customer_name,phone,delivery_address,payment_method,note,request_body,checkout_snapshot,customer_email) VALUES($1,$2,$3,$4,'pending',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)")
+ .bind(id).bind(code).bind(s.owner).bind(key).bind(total).bind(sqlx::types::Json(&snapshots)).bind(b.customer_name.trim()).bind(b.phone.trim()).bind(delivery_address).bind(b.payment_method).bind(b.note.trim()).bind(body).bind(checkout_snapshot).bind(b.customer_email.as_deref()).execute(&mut *tx).await?;
  if let Some(attempt)=payment_attempt{crate::sandbox_payment::consume(&mut tx,attempt,id).await?;}crate::promotions::record_order(&mut tx,id,&settlement.promotion).await?;if let Some(h)=handoff{crate::business::mark_placed(&mut tx,h,id).await?;}
  sqlx::query("INSERT INTO order_events(order_id,status,actor) VALUES($1,'pending','customer')").bind(id).execute(&mut *tx).await?;
  let o=sqlx::query_as::<_,Order>(&format!("{} WHERE o.id=$1",query_order())).bind(id).fetch_one(&mut *tx).await?;tx.commit().await?;increment_catalog(&a).await;Ok((StatusCode::CREATED,Json(o)))
@@ -84,3 +99,28 @@ pub async fn update_return(State(a):State<App>,Path(id):Path<Uuid>,Json(body):Js
  let to=body.status;let from=match to.as_str(){"approved"|"rejected"=>"requested","received"=>"approved",_=>return Err(bad("Trạng thái yêu cầu không hợp lệ."))};
  Ok(Json(sqlx::query_as("UPDATE return_requests SET status=$3 WHERE id=$1 AND status=$2 RETURNING *").bind(id).bind(from).bind(to).fetch_optional(&a.db).await?.ok_or_else(||conflict("Yêu cầu không đủ điều kiện thay đổi."))?))}
 pub async fn review_purchase(app:&App,owner:Uuid,product:&str)->Result<Option<Uuid>>{Ok(sqlx::query_scalar("SELECT id FROM orders WHERE owner_id=$1 AND status='delivered' AND items @> $2::jsonb ORDER BY created_at DESC LIMIT 1").bind(owner).bind(json!([{"product_id":product}])).fetch_optional(&app.db).await?)}
+
+
+#[cfg(test)]
+mod email_snapshot_tests {
+ use super::*;
+ #[test]
+ fn optional_email_is_normalized_without_inference() {
+  assert_eq!(captured_email(None).ok().unwrap(),None);
+  assert_eq!(captured_email(Some("  ")).ok().unwrap(),None);
+  assert_eq!(captured_email(Some("  QA+Case@EXAMPLE.TEST  ")).ok().unwrap().as_deref(),Some("QA+Case@example.test"));
+ }
+ #[test]
+ fn rejects_invalid_email_before_consuming_checkout() {
+  for value in ["not-email","x@@example.test","x@.test","x@example.","x@y","x..y@example.test","x@-example.test","x@example..test","x y@example.test","x@exa_mple.test","x\0@example.test"] {
+   assert!(captured_email(Some(value)).is_err(),"{value}");
+  }
+  assert!(captured_email(Some(&format!("{}@example.test","x".repeat(65)))).is_err());
+ }
+ #[test]
+ fn omitted_email_does_not_change_legacy_idempotency_payload() {
+  let raw=json!({"items":[],"quote_id":"00000000-0000-0000-0000-000000000001","customer_name":"Synthetic QA","phone":"0900000000","delivery_address":"","payment_method":"cod","payment_attempt_id":null,"note":""});
+  let b:NewOrder=serde_json::from_value(raw.clone()).unwrap();
+  assert_eq!(serde_json::to_value(b).unwrap(),raw);
+ }
+}

@@ -8,7 +8,7 @@
   import { cartLines,cartSubtotal,updateQuantity,removeLine,placeMockOrder,consumeCart,orders,replaceCart } from './cart';
   import { draft,startDraft,lastReceipt,navigate,toView,checkoutComplete,errText } from './order-view';
   import { money } from './domain';
-  import {ServiceError,type OrderService,type ApiOrder,type TenderMethod} from './api';
+  import {ServiceError,isOrderEmailValid,type OrderService,type ApiOrder,type TenderMethod} from './api';
   import Delivery from './Delivery.svelte';
   import {currentAssemblyConsent,assemblyQuoteMatches} from './assembly-consent';
   import {packName,packQuantityLabel,configurationWithoutPack,quotePurchaseLine,purchasePacksMatchQuote,cartUnitsLabel,describePack,packCompositionLabel,refreshPackSelections} from './purchase-labels';
@@ -55,7 +55,7 @@
   $effect(()=>{void path;message='';packRecovery=null;});
   const go=(n:number)=>navigate(hrefs[n]);
   const isPickup=$derived($fulfillment.method==='pickup');
-  const validBuyer=$derived(checkoutComplete($draft,!isPickup));
+  const validBuyer=$derived(checkoutComplete($draft,!isPickup)&&isOrderEmailValid($draft.email));
   const shownPricing=$derived($acceptedQuote?.snapshot.commercial||$promoSnapshot);
   // Only a resolved, current, server-confirmed coupon is rendered as applied.
   const appliedCoupon=$derived(step===0&&!promoBusy&&!shownPricing?.coupon_error&&$couponCode&&shownPricing?.coupon?.code===$couponCode?shownPricing.coupon:null);
@@ -143,7 +143,7 @@
     try{const q=await api.quote(lines,f,get(couponCode),get(purchaseContext));if(key!==quoteKey()||get(pendingAdds).length)throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');if(!purchasePacksMatchQuote(lines,q.snapshot.lines,requireCurrentPackDetails)){acceptedQuote.set(null);if(!requireCurrentPackDetails&&refreshPackSelections(lines,q.snapshot.lines))packRecovery={quote:q,key};message=packRecoveryMessage();return;}if(!assemblyQuoteMatches(f,lines,q.snapshot)){fulfillment.update(x=>({...x,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);acceptedQuote.set(null);message='Điều kiện lắp đặt đã thay đổi. Hãy xác nhận lại phí và lịch lắp đặt.';if(step!==1)go(1);return;}acceptedQuote.set(q);if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){message=errText(e)}finally{busy=false;}
   }
   async function review(){if(!ensureResolvedAdds())return;if(api&&(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now())){acceptedQuote.set(null);await quoteFor(2);return;}go(3);}
-  async function buyerSubmit(e:SubmitEvent){e.preventDefault();if(!validBuyer){message='Vui lòng kiểm tra thông tin bắt buộc.';return;}await quoteFor(2);}
+  async function buyerSubmit(e:SubmitEvent){e.preventDefault();if(!isOrderEmailValid($draft.email)){message='Email người mua không hợp lệ.';return;}if(!validBuyer){message='Vui lòng kiểm tra thông tin bắt buộc.';return;}await quoteFor(2);}
   async function submit(){
     if(busy||!ensureResolvedAdds())return;
     if(!validBuyer||!$draft.accepted){message='Vui lòng kiểm tra đầy đủ thông tin và xác nhận trước khi đặt.';return;}
@@ -162,7 +162,7 @@
         }
         if(!ensureResolvedAdds())return;
         if(get(acceptedQuote)?.id!==reviewed.id||!handoffReviewCanPlace(reviewed,get(handoffAcknowledgedQuote)))throw Error('Báo giá hoặc xác nhận đã thay đổi. Vui lòng kiểm tra lại.');
-        order=await api.place(submitted,{customer_name:$draft.customer_name,phone:$draft.phone,delivery_address:isPickup?'':$draft.delivery_address,note:[!isPickup&&$draft.recipient.trim()?'Người nhận: '+$draft.recipient.trim():'',$draft.note].filter(Boolean).join('; ')},reviewed.id,$tender,$tenderAttempt?.id,handoffRevalidationAccepted(reviewed,get(handoffAcknowledgedQuote)));consumeCart(submitted);}
+        order=await api.place(submitted,{customer_name:$draft.customer_name,phone:$draft.phone,customer_email:$draft.email,delivery_address:isPickup?'':$draft.delivery_address,note:[!isPickup&&$draft.recipient.trim()?'Người nhận: '+$draft.recipient.trim():'',$draft.note].filter(Boolean).join('; ')},reviewed.id,$tender,$tenderAttempt?.id,handoffRevalidationAccepted(reviewed,get(handoffAcknowledgedQuote)));consumeCart(submitted);}
       else {const p=demoPricing(get(cartSubtotal),get(couponCode));if(p.coupon_error)throw new Error(couponErrors[p.coupon_error]);order=toView(placeMockOrder('standard',0,p.coupon_discount_vnd,get(couponCode)));}
       lastReceipt.set(order);draft.set(startDraft());clearCheckout();navigate('/checkout/success/'+encodeURIComponent(order.id));
     }catch(e){if(e instanceof ServiceError&&e.status===409){acceptedQuote.set(null);message=errText(e)+' Vui lòng kiểm tra lại báo giá hiện tại.';}else message=errText(e)}finally{busy=false;}

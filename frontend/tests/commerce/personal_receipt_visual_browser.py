@@ -76,7 +76,8 @@ with sync_playwright() as pw:
  with p.expect_response(lambda x:x.url.endswith("/api/v1/orders") and x.request.method=="POST") as placed:
   button(p,"Đặt hàng").click()
  assert placed.value.ok and placed.value.request.post_data_json["payment_method"]=="cod"
- order=placed.value.json();actual=order["checkout_snapshot"];save=actual["commercial"]
+ assert placed.value.request.post_data_json["customer_email"]=="qa-personal@example.invalid"
+ order=placed.value.json();assert order["customer_email"]=="qa-personal@example.invalid";actual=order["checkout_snapshot"];save=actual["commercial"]
  assert order["total_vnd"]==7822500 and save["coupon"]["code"]=="GRIP10" and save["coupon_discount_vnd"]==407500 and save["shipping_discount_vnd"]==0
  assert actual.get("business") is None and actual.get("handoff") is None
  assert len(list_orders(p))==before+1 and len(orders_post)==1
@@ -103,7 +104,7 @@ with sync_playwright() as pw:
  with p.expect_response(lambda x:x.url.endswith("/api/v1/orders/"+order["id"]) and x.request.method=="GET") as loaded:p.reload()
  assert loaded.value.ok
  persisted=loaded.value.json()
- assert persisted["code"]==order["code"] and persisted["total_vnd"]==7822500 and persisted["checkout_snapshot"]["commercial"]==save
+ assert persisted["code"]==order["code"] and persisted["total_vnd"]==7822500 and persisted["checkout_snapshot"]["commercial"]==save and persisted["customer_email"]==order["customer_email"]
  receipt(390,620)
  assert len(list_orders(p))==before+1 and len(orders_post)==1
  p.get_by_role("link",name="Xem chi tiết đơn hàng",exact=True).click()

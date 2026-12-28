@@ -2,11 +2,11 @@ import type { CartLine,PackDetails } from './domain';
 import {currentAssemblyConsent} from './assembly-consent.ts';
 import type {Accepted,DeliveryOption,FulfillmentInput,BusinessSource,Pricing,QuoteSnapshot} from './checkout-state';
 
-export interface CheckoutFields {customer_name:string;phone:string;delivery_address:string;note:string}
+export interface CheckoutFields {customer_name:string;phone:string;customer_email?:string;delivery_address:string;note:string}
 export interface ApiLine {line_id?:string; variant_id?:string;sku?:string;variant_label?:string;finish?:string;size?:string;pack?:string;pack_details?:PackDetails|null;product_id:string;name:string;quantity:number;unit_price_vnd:number}
 export interface ApiOrder {
   id:string;code:string;status:string;total_vnd:number;created_at:string;items:ApiLine[];
-  checkout_snapshot?:QuoteSnapshot;can_cancel?:boolean;can_return?:boolean; customer_name?:string;phone?:string;delivery_address?:string;payment_method?:string;note?:string
+  checkout_snapshot?:QuoteSnapshot;can_cancel?:boolean;can_return?:boolean; customer_name?:string;phone?:string;customer_email?:string|null;delivery_address?:string;payment_method?:string;note?:string
 }
 export interface ApiReturn {id:string;order_id:string;line_id?:string;product_id?:string;quantity?:number;reason:string;status:string;created_at:string}
 export type LookupOrder=Pick<ApiOrder,'code'|'status'|'created_at'|'total_vnd'> & {items:Pick<ApiLine,'name'|'quantity'|'variant_label'>[];fulfillment_groups?:Pick<FulfillmentGroup,'label'|'method'|'slot'|'status'>[]};
@@ -30,6 +30,19 @@ export interface OrderService {
   cancel(id:string):Promise<ApiOrder>; returns():Promise<ApiReturn[]>; requestReturn(orderId:string, reason:string,lineId?:string,quantity?:number):Promise<ApiReturn>;
 }
 export class ServiceError extends Error {status:number;constructor(status:number,text:string){super(text);this.status=status;}}
+/** Optional captured order contact; never substitute the signed-in profile email. */
+export function normalizeOrderEmail(value?:string):string|undefined {
+  const address=(value??'').trim();
+  if(!address)return undefined;
+  const [local,domain,...extra]=address.split('@');
+  const invalid=()=>new ServiceError(422,'Email người mua không hợp lệ.');
+  if(extra.length||!domain||address.length>254||local.length>64||!local||local.startsWith('.')||local.endsWith('.')||local.includes('..')
+    ||!/^[A-Za-z0-9.!#$%&'*+\-/=?^_`{|}~]+$/.test(local)
+    ||!domain.includes('.')||domain.split('.').some(label=>!label||label.length>63||label.startsWith('-')||label.endsWith('-')||!/^[A-Za-z0-9-]+$/.test(label)))throw invalid();
+  return local+'@'+domain.toLowerCase();
+}
+export const isOrderEmailValid=(value?:string):boolean=>{try{normalizeOrderEmail(value);return true;}catch{return false;}};
+
 export function makeOrderApi(baseUrl:string,fetcher:typeof fetch=fetch):OrderService {
   const base=baseUrl.replace(/\/+$/,'');
   let lastIntent:{payload:string,key:string}|null=null;
@@ -65,8 +78,9 @@ export function makeOrderApi(baseUrl:string,fetcher:typeof fetch=fetch):OrderSer
     place:async(lines,fields,quoteId,method='cod',attemptId,handoffRevalidationAccepted=false)=>{
       // API establishes inventory/prices itself; it never accepts a client-supplied total.
       if(!quoteId)throw new ServiceError(422,'Cần kiểm tra lại báo giá trước khi đặt.');
+      const customer_email=normalizeOrderEmail(fields.customer_email);
       const body={items:items(lines),quote_id:quoteId,
-        customer_name:fields.customer_name.trim(),phone:fields.phone.trim(),delivery_address:fields.delivery_address.trim(),
+        customer_name:fields.customer_name.trim(),phone:fields.phone.trim(),...(customer_email?{customer_email}:{}),delivery_address:fields.delivery_address.trim(),
         payment_method:method,...(handoffRevalidationAccepted?{handoff_revalidation_accepted:true}:{}),...(method==='sandbox'&&attemptId?{payment_attempt_id:attemptId}:{}),note:fields.note.trim()};
       const signature=JSON.stringify(body);
       if(!lastIntent||lastIntent.payload!==signature) lastIntent={payload:signature,key:crypto.randomUUID()};
