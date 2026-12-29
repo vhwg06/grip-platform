@@ -1,0 +1,53 @@
+{
+  "source_commit": "3dced1bfc7fa3dbd99e01985a6f1a4cc9b6d1d71",
+  "source_manifest": {
+    "path": "figma/meta/manifest.json",
+    "blob": "9cd33725746ed638946a9a88c7867080123be597"
+  },
+  "base": {
+    "commit": "005cbe1f2434cce670ee911797b8b938bea68f84",
+    "blob": "518a7e1b797c140aa19b72d68b4b5f6ee2e69089"
+  },
+  "previous_delta": {
+    "commit": "7ddba100b23cad89923bfc1ce7f5729715d4d9da",
+    "blob": "8e70ba2b80712cc31af0134b8b9d2967cf9c1823"
+  },
+  "qa_reports": {
+    "tracking": {
+      "candidate": "b05a659c5d6179e6210f996da248e26ef02deb3b",
+      "qa_commit": "efda04f92999796ab322b4ca86998b30603d0545",
+      "report_path": "qa-evidence/release30/tracking-safety/FINAL.md",
+      "report_blob": "afcb46c8a6a606be37c91574d05e42e6685f8ab7"
+    },
+    "saved": {
+      "candidate": "b05a659c5d6179e6210f996da248e26ef02deb3b",
+      "qa_commit": "1c284bb583d6b50926474487eceb160eba0c963e",
+      "report_path": "qa-evidence/release30/saved-settings/FINAL.md",
+      "report_blob": "9cd7c4d7c6c997385505833f6d866446ac91c840"
+    },
+    "account": {
+      "candidate": "b05a659c5d6179e6210f996da248e26ef02deb3b",
+      "qa_commit": "4b9a318efa2fd47df92034eb2b92bbc8330c03fb",
+      "report_path": "qa-evidence/release30/account/REPORT.md",
+      "report_blob": "060c8f700940a1957c086bceddb81227ae481d8f"
+    },
+    "staff": {
+      "candidate": "b5e8a012f880bf8f340f4a1f1ee02d06ebb57a03",
+      "qa_commit": "e306f080372eb0cd0b4fa5cf7ff31546a85bbd5a",
+      "report_path": "qa-evidence/release34/account/REPORT.md",
+      "report_blob": "0303aead3ff3379449743ec46ea216246f7ed5a2"
+    },
+    "access": {
+      "candidate": "b5e8a012f880bf8f340f4a1f1ee02d06ebb57a03",
+      "qa_commit": "1aa97a350cb1ce72b5c83fe06396d4e3ae18fd37",
+      "report_path": "qa-evidence/release34/access/FINAL.md",
+      "report_blob": "5ee00f567363acfe594a25c12209f250680417f8"
+    },
+    "signin": {
+      "candidate": "b5e8a012f880bf8f340f4a1f1ee02d06ebb57a03",
+      "qa_commit": "95c158a2a63a9836e3e9a4f7ac7d66830f4fb40f",
+      "report_path": "qa-evidence/release34/signin-default/REPORT.md",
+      "report_blob": "d6813c99bc246285e92366ceb394e8c9f50a2390"
+    }
+  }
+}
