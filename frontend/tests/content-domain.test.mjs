@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, scheduleFieldErrors, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -145,4 +145,23 @@ test('related readiness preserves published IDs and slugs, identifies stale/self
   draft.blocks[3].value='other-live';
   draft.blocks[4].value='other';
   assert.deepEqual(relatedReferenceIssues(draft,items,'self'),[]);
+});
+
+test('schedule field preflight distinguishes invalid, nonfuture, reversed and ineligible times while preserving valid actions',()=>{
+ const instant=Date.parse(now),past='2026-01-31T23:59:59Z';
+ const clear={publish:'',unpublish:''};
+ assert.deepEqual(scheduleFieldErrors('','', 'draft',instant),clear);
+ assert.deepEqual(scheduleFieldErrors(later,'','draft',instant),clear);
+ assert.deepEqual(scheduleFieldErrors(later,after,'draft',instant),clear);
+ assert.deepEqual(scheduleFieldErrors('',later,'published',instant),clear);
+ assert.deepEqual(scheduleFieldErrors('bad','invalid','draft',instant),{
+  publish:'Chọn thời điểm xuất bản hợp lệ.',unpublish:'Chọn thời điểm gỡ hợp lệ.'
+ });
+ assert.deepEqual(scheduleFieldErrors(now,past,'published',instant),{
+  publish:'Thời điểm xuất bản phải nằm trong tương lai.',unpublish:'Thời điểm gỡ phải nằm trong tương lai.'
+ });
+ assert.deepEqual(scheduleFieldErrors(after,later,'draft',instant),{publish:'',unpublish:'Thời điểm gỡ phải sau thời điểm xuất bản.'});
+ assert.deepEqual(scheduleFieldErrors(later,later,'published',instant),{publish:'',unpublish:'Thời điểm gỡ phải sau thời điểm xuất bản.'});
+ assert.deepEqual(scheduleFieldErrors('',later,'draft',instant),{publish:'',unpublish:'Nội dung chưa xuất bản. Chọn thời điểm xuất bản hoặc bỏ giờ gỡ.'});
+ assert.deepEqual(scheduleFieldErrors('',later,'unpublished',instant),{publish:'',unpublish:'Nội dung chưa xuất bản. Chọn thời điểm xuất bản hoặc bỏ giờ gỡ.'});
 });

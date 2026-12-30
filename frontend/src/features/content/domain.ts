@@ -14,6 +14,19 @@ export function matchesScheduleFilter(row:Pick<RecordItem,'publish_at'|'unpublis
   if(filter==='none')return !pending&&!failed;
   return true;
 }
+export type ScheduleFieldErrors={publish:string;unpublish:string};
+/** Local editor preflight for the same temporal/state conditions the backend
+ * validates. The backend still rechecks its authoritative clock and state. */
+export function scheduleFieldErrors(publishAt:string,unpublishAt:string,status:Status,now:number):ScheduleFieldErrors{
+ const p=publishAt?Date.parse(publishAt):null,u=unpublishAt?Date.parse(unpublishAt):null;
+ const publish=p===null?'':!Number.isFinite(p)?'Chọn thời điểm xuất bản hợp lệ.':p<=now?'Thời điểm xuất bản phải nằm trong tương lai.':'';
+ let unpublish=u===null?'':!Number.isFinite(u)?'Chọn thời điểm gỡ hợp lệ.':u<=now?'Thời điểm gỡ phải nằm trong tương lai.':'';
+ if(!unpublish&&u!==null){
+  if(p!==null&&!publish&&u<=p)unpublish='Thời điểm gỡ phải sau thời điểm xuất bản.';
+  else if(p===null&&status!=='published')unpublish='Nội dung chưa xuất bản. Chọn thời điểm xuất bản hoặc bỏ giờ gỡ.';
+ }
+ return {publish,unpublish};
+}
 export type CategoryOption={key:string;label:string};
 export const resolveCategory=(value:string,options:readonly CategoryOption[])=>options.find(c=>c.key===value)??options.find(c=>c.label===value);
 /** Filter canonical picker labels without dropping an already selected value.
