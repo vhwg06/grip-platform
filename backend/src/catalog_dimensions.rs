@@ -193,13 +193,22 @@ fn technical_definition_assignment_allowed(active:Option<bool>,retained:bool)->b
  match active{Some(true)=>true,Some(false)=>retained,None=>false}
 }
 async fn set_technical_defs(State(a):State<App>,Path(pid):Path<String>,Json(v):Json<TechDefs>)->Result<Json<Value>>{
- let mut tx=a.db.begin().await?;let st=guard(&mut tx,&pid,v.revision).await?;if v.revision==0||v.definition_ids.len()>64||v.definition_ids.iter().collect::<BTreeSet<_>>().len()!=v.definition_ids.len(){return Err(bad("INVALID_VARIANT_TECHNICAL_VALUE"))}
+ let mut tx=a.db.begin().await?;let st=guard(&mut tx,&pid,v.revision).await?;if v.revision==0||v.definition_ids.len()>64{return Err(bad("INVALID_VARIANT_TECHNICAL_VALUE"))}
+ let requested=v.definition_ids.iter().collect::<BTreeSet<_>>();if requested.len()!=v.definition_ids.len(){return Err(bad("INVALID_VARIANT_TECHNICAL_VALUE"))}
  let ids=sqlx::query_scalar::<_,Uuid>("SELECT definition_id FROM catalog_technical_definitions WHERE product_id=$1").bind(&pid).fetch_all(&mut *tx).await?;
  for id in &ids{if !v.definition_ids.contains(id){if st!="draft"{return Err(conflict("VARIANT_DIMENSION_LOCKED"))}
    let used:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_technical_values WHERE product_id=$1 AND definition_id=$2)").bind(&pid).bind(id).fetch_one(&mut *tx).await?;if used{return Err(conflict("ATTRIBUTE_OPTION_IN_USE"))}
    sqlx::query("DELETE FROM catalog_technical_definitions WHERE product_id=$1 AND definition_id=$2").bind(&pid).bind(id).execute(&mut *tx).await?;}}
+ // These rows will later receive non-key ever_used updates. Acquire the
+ // matching non-key write locks once, in stable ID order across model requests,
+ // rather than upgrading shared locks or locking in user display order.
+ let mut activation=BTreeMap::new();
+ for id in requested{
+  let active=sqlx::query_scalar::<_,bool>("SELECT active FROM catalog_refs WHERE id=$1 AND kind='definition' FOR NO KEY UPDATE").bind(id).fetch_optional(&mut *tx).await?;
+  activation.insert(*id,active);
+ }
  for (p,id) in v.definition_ids.iter().enumerate(){
-  let active=sqlx::query_scalar::<_,bool>("SELECT active FROM catalog_refs WHERE id=$1 AND kind='definition' FOR SHARE").bind(id).fetch_optional(&mut *tx).await?;
+  let active=activation.get(id).copied().flatten();
   if !technical_definition_assignment_allowed(active,ids.contains(id)){return Err(bad("ATTRIBUTE_DEFINITION_INACTIVE"))}
   let in_use:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_fixed_values WHERE product_id=$1 AND definition_id=$2 UNION ALL SELECT 1 FROM catalog_model_dimensions WHERE product_id=$1 AND definition_id=$2)").bind(&pid).bind(id).fetch_one(&mut *tx).await?;
   if in_use{return Err(bad("ATTRIBUTE_SCOPE_CONFLICT"))}
