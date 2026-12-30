@@ -1,0 +1,12 @@
+# R27 integrated developer verification
+
+Base R26 `0094d3e3f7802212b13d80f5745fd0e64cc49ba1`, tree `23a7f5ce589c42cf5e39e54dd1ca55f198c43355`. Exact owner heads Catalog `5d6b4e9c4293855996b556ab99f98b5ba6834334` (R25 ancestor, verified disjoint R26 Saved), B2B `87983b07e8ee3591da572b89560eca98cc8e483c`, Content `ec78de899882b00570d114014701cd50e075e12a`, PDP `1e047cc1b969b52cceaf05ab9a6ea0c4c3f7aec8`. Tested incremental checkpoints `d66d8ec12313026cea5675b3e7df8d3e8909910a`, `eb7961c134763d28d884971d7d7c252e7cbf0670`. 14 disjoint owner paths plus three integration notes, no removal. 490 local tracked files Git blob/mode checked, 57 unchanged backend build inputs and binary identity.
+
+Actual final integrated developer browser:
+- Catalog private synthetic draft 390/1440: actual persisted scope counts incl inactive SKU, fixed/dimension/gallery/technical/default, current Pack mutation refresh, keyboard disclosure on mobile and desktop open, no overflow, private guest-hidden. No publication.
+- B2B intake four source-native order assistance/planning states 390/1440 plus 320 wrap; exact contextual subtitle, all six fields/required guard and form y236, no request submission.
+- Content 320/390/720/1440 read-only empty filtered/unfiltered & missing route navigation, admin inventory/chooser header and keyboard three editor entries; zero saves/publication.
+- PDP 390/1440 actual read-only default→dark→default, exact selection/quantity reset, relative native/corroborated geometry, keyboard, gallery/review/related existing data and unchanged empty cart. Idle visual palette revised per source; pending/success/retry/disabled logic unchanged. Older optional pre-R27 palette/cart-mutating test assertions remain qualified/outdated and not rerun under read-only scope.
+- Full FE68/68, Svelte0/0, production LIVE build. Prior backend R24 Rust29/29 on identical code/binaries; no extra backend rebuild or mutating HTTP suites. Canonical spec manifests verified. No order/review/outbound/publication or source transfer. Derived/source-relative geometry does not imply full pixel parity. Standard runtime only.
+
+Final artifact SHA256 API `40fa01d8e8920da8477f057f5d15cc97790ddd06cf8f977fc0ad0a98e702d28f`, provision `886a34909d8949eaf34ed35bf7073343d39a50161312b0debc798e2cac1a3024`, web sorted manifest `d3327e3f4a0cbb4fa91d951b0c05478e581fbeaf77c5bb5962e26b47c5c636b5`. Main /figma separate user design pin retained. No CI edits or reruns. Developer evidence not independent QA acceptance.

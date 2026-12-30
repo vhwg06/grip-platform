@@ -1,0 +1,126 @@
+[
+  {
+    "width": 1440,
+    "surface": "pdp",
+    "route": "/products/moc",
+    "auth": {
+      "x": 880,
+      "y": 582,
+      "width": 320,
+      "height": 230
+    },
+    "returned": {
+      "x": 880,
+      "y": 582,
+      "width": 320,
+      "height": 230
+    },
+    "failure": {
+      "x": 880,
+      "y": 582,
+      "width": 320,
+      "height": 230
+    },
+    "exact_auth_puts": [
+      "/engagement/lists/default/items/moc?variant_id=natural"
+    ],
+    "auth_and_retry_puts": [
+      "/engagement/lists/default/items/moc?variant_id=natural",
+      "/engagement/lists/default/items/moc?variant_id=natural"
+    ],
+    "asserted": "auth → return to actual route → exactly one save → list manager; offline Save leaves unsaved state unchanged, explicit retry saves exactly once"
+  },
+  {
+    "width": 1440,
+    "surface": "listing",
+    "route": "/search?q=Noma",
+    "auth": {
+      "x": 312,
+      "y": 469.140625,
+      "width": 320,
+      "height": 220
+    },
+    "returned": {
+      "x": 312,
+      "y": 636.140625,
+      "width": 320,
+      "height": 220
+    },
+    "failure": {
+      "x": 312,
+      "y": 469.140625,
+      "width": 320,
+      "height": 220
+    },
+    "exact_auth_puts": [
+      "/engagement/lists/default/items/noma?variant_id=natural"
+    ],
+    "auth_and_retry_puts": [
+      "/engagement/lists/default/items/noma?variant_id=natural",
+      "/engagement/lists/default/items/noma?variant_id=natural"
+    ],
+    "asserted": "auth → return to actual route → exactly one save → list manager; offline Save leaves unsaved state unchanged, explicit retry saves exactly once"
+  },
+  {
+    "width": 390,
+    "surface": "pdp",
+    "route": "/products/moc",
+    "auth": {
+      "x": 24,
+      "y": 480,
+      "width": 350,
+      "height": 144
+    },
+    "returned": {
+      "x": 24,
+      "y": 704,
+      "width": 350,
+      "height": 144
+    },
+    "failure": {
+      "x": 24,
+      "y": 480,
+      "width": 350,
+      "height": 180
+    },
+    "exact_auth_puts": [
+      "/engagement/lists/default/items/moc?variant_id=natural"
+    ],
+    "auth_and_retry_puts": [
+      "/engagement/lists/default/items/moc?variant_id=natural",
+      "/engagement/lists/default/items/moc?variant_id=natural"
+    ],
+    "asserted": "auth → return to actual route → exactly one save → list manager; offline Save leaves unsaved state unchanged, explicit retry saves exactly once"
+  },
+  {
+    "width": 390,
+    "surface": "listing",
+    "route": "/search?q=Noma",
+    "auth": {
+      "x": 40,
+      "y": 738,
+      "width": 342,
+      "height": 144
+    },
+    "returned": {
+      "x": 40,
+      "y": 738,
+      "width": 342,
+      "height": 144
+    },
+    "failure": {
+      "x": 40,
+      "y": 506,
+      "width": 342,
+      "height": 180
+    },
+    "exact_auth_puts": [
+      "/engagement/lists/default/items/noma?variant_id=natural"
+    ],
+    "auth_and_retry_puts": [
+      "/engagement/lists/default/items/noma?variant_id=natural",
+      "/engagement/lists/default/items/noma?variant_id=natural"
+    ],
+    "asserted": "auth → return to actual route → exactly one save → list manager; offline Save leaves unsaved state unchanged, explicit retry saves exactly once"
+  }
+]

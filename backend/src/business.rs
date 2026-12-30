@@ -45,12 +45,20 @@ async fn consult(State(a):State<App>,Extension(st):Extension<Staff>,Path(id):Pat
  sqlx::query("INSERT INTO consultations(id,request_id,channel,notes,outcome,scheduled_at,operator_ref) VALUES($1,$2,$3,$4,$5,$6,$7)").bind(Uuid::new_v4()).bind(id).bind(d.channel).bind(d.notes).bind(d.outcome).bind(d.scheduled_at).bind(st.actor_id).execute(&mut *tx).await?;
  change(&mut tx,id,"consulting").await?;let r=detail(&mut tx,id,true).await?;tx.commit().await?;Ok(Json(r))
 }
+/// Read current pack and composition through the one authoritative projection.
+/// Product and SKU ownership stay separate; historical snapshots are never queried from this view.
+pub async fn current_pack(tx:&mut Tx<'_>,pid:&str,vid:&str)->Result<(String,Option<Value>,String)>{
+ let id:Option<Uuid>=sqlx::query_scalar("SELECT pack_reference_id FROM catalog_current_variants WHERE product_id=$1 AND variant_id=$2").bind(pid).bind(vid).fetch_one(&mut **tx).await?;
+ if let Some(id)=id{sqlx::query("SELECT id FROM catalog_refs WHERE id=$1 FOR SHARE").bind(id).execute(&mut **tx).await?;}
+ Ok(sqlx::query_as("SELECT pack,pack_details,label FROM catalog_current_variants WHERE product_id=$1 AND variant_id=$2").bind(pid).bind(vid).fetch_one(&mut **tx).await?)
+}
 async fn price_lines(tx:&mut Tx<'_>,items:&[Item])->Result<(Vec<Value>,i64)>{
  if items.is_empty()||items.len()>75{return Err(bad("Đề xuất cần từ 1 đến 75 dòng."))}let mut seen=std::collections::HashSet::new();let mut out=vec![];let mut total=0i64;
  for l in items{if !valid_id(&l.product_id)||!valid_id(&l.variant_id)||!seen.insert((&l.product_id,&l.variant_id))||!(1..=99).contains(&l.quantity){return Err(bad("Cấu hình/số lượng đề xuất không hợp lệ."))}
- let (name,sku,label,price)=sqlx::query_as::<_,(String,String,String,i64)>("SELECT p.name,v.sku,v.label,v.price_vnd FROM products p JOIN catalog_public_ready_variants v ON v.product_id=p.id WHERE p.id=$1 AND v.variant_id=$2 AND v.active AND p.status='published' FOR SHARE OF p")
+ let (name,sku,price)=sqlx::query_as::<_,(String,String,i64)>("SELECT p.name,v.sku,v.price_vnd FROM products p JOIN catalog_public_ready_variants v ON v.product_id=p.id WHERE p.id=$1 AND v.variant_id=$2 AND v.active AND p.status='published' FOR SHARE OF p")
  .bind(&l.product_id).bind(&l.variant_id).fetch_optional(&mut **tx).await?.ok_or_else(||conflict("Sản phẩm không còn được bán."))?;total=total.checked_add(price*l.quantity as i64).ok_or_else(||bad("Tổng tiền ngoài giới hạn."))?;
- out.push(json!({"product_id":l.product_id,"variant_id":l.variant_id,"name":name,"sku":sku,"label":label,"quantity":l.quantity,"quoted_unit_price_vnd":price}));}Ok((out,total))
+ let (pack,details,label)=current_pack(tx,&l.product_id,&l.variant_id).await?;
+ out.push(json!({"pack":pack,"pack_details":details,"product_id":l.product_id,"variant_id":l.variant_id,"name":name,"sku":sku,"label":label,"quantity":l.quantity,"quoted_unit_price_vnd":price}));}Ok((out,total))
 }
 async fn share_in(tx:&mut Tx<'_>,request:Uuid,draft:Uuid)->Result<()> {
  let (status,_)=locked(tx,request).await?;
@@ -114,8 +122,34 @@ async fn decline(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Pa
 pub async fn checkout_handoff(tx:&mut Tx<'_>,actor:Uuid,biz:Uuid,handoff:Uuid)->Result<Value>{membership::checkout_context(tx,actor,biz).await?;
  let v:Value=sqlx::query_scalar("SELECT jsonb_build_object('handoff_id',h.id,'quotation_ref',q.id,'proposal_ref',h.proposal_id,'business_ref',h.business_id,'lines',q.lines,'quoted_total_vnd',q.total_vnd) FROM purchase_handoffs h JOIN quotations q ON q.id=h.quotation_id WHERE h.id=$1 AND h.business_id=$2 AND h.order_id IS NULL AND q.status='accepted' AND (q.valid_until IS NULL OR q.valid_until>now()) FOR SHARE OF h,q")
  .bind(handoff).bind(biz).fetch_optional(&mut **tx).await?.ok_or_else(||conflict("Báo giá đã hết hạn, đã mua hoặc không khả dụng."))?;Ok(v)}
+/// Read-only revalidation for an accepted, still-purchasable business handoff.
+/// The returned lines are current catalog facts, never a rewrite of the quotation.
+async fn handoff_current(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>)->Result<(StatusCode,Json<Value>)>{
+ let actor=require_member(&s)?;let mut tx=a.db.begin().await?;let biz=context(&mut tx,actor,id).await?;
+ let h:Uuid=sqlx::query_scalar("SELECT id FROM purchase_handoffs WHERE request_id=$1 AND business_id=$2").bind(id).bind(biz).fetch_optional(&mut *tx).await?.ok_or_else(||conflict("Chưa có báo giá được chấp nhận."))?;
+ let historic=checkout_handoff(&mut tx,actor,biz,h).await?;
+ let items:Vec<Item>=serde_json::from_value(historic["lines"].clone()).map_err(|_|conflict("Báo giá không hợp lệ."))?;
+ let (mut lines,total)=price_lines(&mut tx,&items).await?;
+ // Only report shortages for exact accepted selections of an authorized active
+ // business. Count selling units, not the base pieces inside a Pack. Current
+ // stock is a readback, not a reservation or promise of successful checkout.
+ let mut shortages=Vec::new();
+ for (l,line) in items.iter().zip(lines.iter()){
+  let qty:Option<i32>=sqlx::query_scalar("SELECT qty FROM inventory WHERE product_id=$1 AND variant_id=$2 FOR SHARE").bind(&l.product_id).bind(&l.variant_id).fetch_optional(&mut *tx).await?;
+  let available=qty.unwrap_or(0).max(0);
+  if available<l.quantity{
+   shortages.push(json!({"product_id":l.product_id,"variant_id":l.variant_id,"name":line["name"],"sku":line["sku"],"label":line["label"],"pack":line["pack"],"pack_details":line["pack_details"],"required_quantity":l.quantity,"available_quantity":available}));
+  }
+ }
+ if !shortages.is_empty(){
+  tx.commit().await?;
+  return Ok((StatusCode::CONFLICT,Json(json!({"error":"Cấu hình không còn đủ số lượng để mua.","code":"HANDOFF_INSUFFICIENT_STOCK","shortages":shortages}))))
+ }
+ for line in &mut lines{let price=line.as_object_mut().and_then(|l|l.remove("quoted_unit_price_vnd")).ok_or_else(||conflict("Giá hiện tại không hợp lệ."))?;line["current_unit_price_vnd"]=price;}
+ tx.commit().await?;Ok((StatusCode::OK,Json(json!({"lines":lines,"quoted_total_vnd":historic["quoted_total_vnd"],"current_merchandise_vnd":total}))))
+}
 pub async fn mark_placed(tx:&mut Tx<'_>,handoff:Uuid,order:Uuid)->Result<()>{let req:Uuid=sqlx::query_scalar("UPDATE purchase_handoffs SET order_id=$2 WHERE id=$1 AND order_id IS NULL RETURNING request_id").bind(handoff).bind(order).fetch_optional(&mut **tx).await?.ok_or_else(||conflict("Báo giá đã được đặt."))?;change(tx,req,"purchased").await}
 pub fn customer()->Router<App>{Router::new().route("/business/requests",get(list).post(start)).route("/business/requests/{id}",get(show))
- .route("/business/requests/{id}/revisions",post(revision)).route("/business/requests/{id}/accept",post(accept)).route("/business/requests/{id}/decline",post(decline))}
+ .route("/business/requests/{id}/handoff/current",get(handoff_current)).route("/business/requests/{id}/revisions",post(revision)).route("/business/requests/{id}/accept",post(accept)).route("/business/requests/{id}/decline",post(decline))}
 pub fn staff()->Router<App>{Router::new().route("/admin/business/requests",get(all)).route("/admin/business/requests/{id}",get(staff_detail))
  .route("/admin/business/requests/{id}/consultation",post(consult)).route("/admin/business/requests/{id}/proposal",post(propose)).route("/admin/business/requests/{id}/proposal/{pid}/share",post(share)).route("/admin/business/requests/{id}/quotation",post(issue)).route("/admin/business/requests/{id}/quotation/{qid}/issue",post(issue_draft))}

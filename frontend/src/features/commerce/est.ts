@@ -1,6 +1,6 @@
 import type {Pricing} from './checkout-state';
 export const couponErrors:Record<string,string>={
- INVALID_CODE:'Mã không hợp lệ.',NOT_STARTED:'Mã chưa bắt đầu.',EXPIRED:'Mã đã hết hạn.',MINIMUM_NOT_MET:'Giỏ hàng chưa đạt giá trị tối thiểu.',
+ INVALID_CODE:'Mã không hợp lệ. Kiểm tra lại mã rồi thử lại.',NOT_STARTED:'Mã chưa bắt đầu.',EXPIRED:'Mã đã hết hạn.',MINIMUM_NOT_MET:'Giỏ hàng chưa đạt giá trị tối thiểu.',
  NOT_APPLICABLE:'Mã không áp dụng cho các sản phẩm này.',USAGE_LIMIT_REACHED:'Mã đã hết lượt sử dụng.'
 };
 /** Used only when mock mode is visibly identified. Never intermix demo and live prices. */

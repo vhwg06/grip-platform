@@ -1,0 +1,63 @@
+module,scenario_id,original_scenario_name,spec_file,source_line
+master-data,SC-GREEN-MASTER-001,Duy trì phân cấp và thứ tự hiển thị của Category,test/modules/catalog/master-data/behavior.feature,11
+master-data,SC-GREEN-MASTER-002,Vô hiệu hóa Category mà không ẩn ProductModel Active hiện có,test/modules/catalog/master-data/behavior.feature,18
+master-data,SC-GREEN-MASTER-003,Category không thể bị hard-delete,test/modules/catalog/master-data/behavior.feature,27
+master-data,SC-GREEN-MASTER-004,Tạo đủ các loại Attribute Definition được hỗ trợ,test/modules/catalog/master-data/behavior.feature,37
+master-data,SC-GREEN-MASTER-007,Definition đã dùng tuân theo quy tắc semantic và historical reference,test/modules/catalog/master-data/behavior.feature,47
+master-data,SC-GREEN-MASTER-005,Thay đổi metadata của Enum Option mà không đổi identity,test/modules/catalog/master-data/behavior.feature,59
+master-data,SC-GREEN-MASTER-006,Vô hiệu hóa Enum Option đã dùng mà không viết lại lịch sử,test/modules/catalog/master-data/behavior.feature,68
+master-data,SC-GREEN-MASTER-008,"Bảo toàn reference typed cho Material, Finish và Pack",test/modules/catalog/master-data/behavior.feature,80
+product-model,SC-GREEN-MODEL-001,Tạo ProductModel mới ở trạng thái Draft,test/modules/catalog/product-model/behavior.feature,11
+product-model,SC-GREEN-MODEL-002,Slug Draft ổn định sau khi được chỉnh sửa tường minh,test/modules/catalog/product-model/behavior.feature,18
+product-model,SC-GREEN-MODEL-003,Từ chối gán một Definition vào hai scope,test/modules/catalog/product-model/behavior.feature,29
+product-model,SC-GREEN-MODEL-004,Lưu content typed của ProductModel mà không tạo external state,test/modules/catalog/product-model/behavior.feature,39
+product-model,SC-GREEN-MODEL-005,Duy trì ordering gallery và primary image của ProductModel,test/modules/catalog/product-model/behavior.feature,48
+product-model,SC-GREEN-MODEL-006,Từ chối publish khi chưa có Default Variant tường minh,test/modules/catalog/product-model/behavior.feature,59
+product-model,SC-GREEN-MODEL-016,Từ chối publish với Default Variant chưa sale-ready,test/modules/catalog/product-model/behavior.feature,66
+product-model,SC-GREEN-MODEL-007,Expose publish blocker có cấu trúc mà không persist percentage,test/modules/catalog/product-model/behavior.feature,76
+product-model,SC-GREEN-MODEL-008,Publish Draft ProductModel hoàn chỉnh thành Active,test/modules/catalog/product-model/behavior.feature,85
+product-model,SC-GREEN-MODEL-009,Discontinue ProductModel Active thành trạng thái terminal,test/modules/catalog/product-model/behavior.feature,95
+product-model,SC-GREEN-MODEL-013,Từ chối xóa ProductModel ở mọi lifecycle state,test/modules/catalog/product-model/behavior.feature,103
+product-model,SC-GREEN-MODEL-014,Giữ nguyên slug của ProductModel đã publish,test/modules/catalog/product-model/behavior.feature,111
+product-model,SC-GREEN-MODEL-015,Từ chối discontinue ProductModel Draft,test/modules/catalog/product-model/behavior.feature,118
+product-model,SC-GREEN-MODEL-010,Từ chối loại Variant sale-ready cuối cùng khỏi ProductModel Active,test/modules/catalog/product-model/behavior.feature,128
+product-model,SC-GREEN-MODEL-011,Từ chối Active edit làm mất primary image cuối cùng,test/modules/catalog/product-model/behavior.feature,135
+product-model,SC-GREEN-MODEL-012,Từ chối publish bằng ProductModel version cũ,test/modules/catalog/product-model/behavior.feature,145
+variant,SC-GREEN-VARIANT-001,Cấu hình Variant Dimension và allowed value có thứ tự,test/modules/catalog/variant/behavior.feature,11
+variant,SC-GREEN-VARIANT-002,Từ chối Variant có Dimension thiếu hoặc ngoài schema,test/modules/catalog/variant/behavior.feature,19
+variant,SC-GREEN-VARIANT-003,Từ chối Variant value ngoài allowed value Active,test/modules/catalog/variant/behavior.feature,26
+variant,SC-GREEN-VARIANT-004,Khóa Dimension structure của ProductModel Active nhưng vẫn thêm value hợp lệ,test/modules/catalog/variant/behavior.feature,33
+variant,SC-GREEN-VARIANT-005,Từ chối text selection tương đương là duplicate combination,test/modules/catalog/variant/behavior.feature,45
+variant,SC-GREEN-VARIANT-006,Từ chối numeric selection tương đương là duplicate combination,test/modules/catalog/variant/behavior.feature,52
+variant,SC-GREEN-VARIANT-007,Giữ technical value bên ngoài Variant identity,test/modules/catalog/variant/behavior.feature,61
+variant,SC-GREEN-VARIANT-008,Normalize và reserve SKU trên toàn Catalog,test/modules/catalog/variant/behavior.feature,70
+variant,SC-GREEN-VARIANT-009,Variant Active chỉ sale-ready khi commercial data hợp lệ,test/modules/catalog/variant/behavior.feature,80
+variant,SC-GREEN-VARIANT-010,Bảo vệ Default Variant khi đổi status,test/modules/catalog/variant/behavior.feature,87
+variant,SC-GREEN-VARIANT-013,Bảo toàn commercial history của Variant Inactive,test/modules/catalog/variant/behavior.feature,94
+variant,SC-GREEN-VARIANT-011,Dùng Pack làm fixed reference hoặc Dimension reference,test/modules/catalog/variant/behavior.feature,105
+variant,SC-GREEN-VARIANT-012,Gán ProductImage cho Variant cùng ProductModel,test/modules/catalog/variant/behavior.feature,116
+public-query,SC-GREEN-PUBLIC-001,List ProductModel Active có Variant sale-ready,test/modules/catalog/public-query/behavior.feature,11
+public-query,SC-GREEN-PUBLIC-008,Phân trang và lọc public ProductModel theo Category,test/modules/catalog/public-query/behavior.feature,18
+public-query,SC-GREEN-PUBLIC-002,Đọc detail ProductModel Active bằng slug ổn định,test/modules/catalog/public-query/behavior.feature,28
+public-query,SC-GREEN-PUBLIC-003,Dùng Default Variant tường minh cho public state ban đầu,test/modules/catalog/public-query/behavior.feature,37
+public-query,SC-GREEN-PUBLIC-007,Resolve Variant media với fallback về ProductModel media,test/modules/catalog/public-query/behavior.feature,44
+public-query,SC-GREEN-PUBLIC-004,Resolve exact public Variant combination,test/modules/catalog/public-query/behavior.feature,54
+public-query,SC-GREEN-PUBLIC-005,Resolve numeric representation tương đương theo canonical identity,test/modules/catalog/public-query/behavior.feature,61
+public-query,SC-GREEN-PUBLIC-006,Tính available option từ Variant public tương thích,test/modules/catalog/public-query/behavior.feature,67
+variant-generation,SC-GREEN-GENERATION-001,Preview Cartesian combination mà không persist Variant,test/modules/catalog/variant-generation/behavior.feature,11
+variant-generation,SC-GREEN-GENERATION-002,Preview combination đã tồn tại là existing,test/modules/catalog/variant-generation/behavior.feature,19
+variant-generation,SC-GREEN-GENERATION-003,Preview combination vượt warning threshold,test/modules/catalog/variant-generation/behavior.feature,26
+variant-generation,SC-GREEN-GENERATION-004,Từ chối preview vượt Cartesian hard limit,test/modules/catalog/variant-generation/behavior.feature,33
+variant-generation,SC-GREEN-GENERATION-005,Generate chỉ subset combination đã chọn,test/modules/catalog/variant-generation/behavior.feature,43
+variant-generation,SC-GREEN-GENERATION-006,Retry generate combination đã tồn tại theo cách idempotent,test/modules/catalog/variant-generation/behavior.feature,50
+variant-generation,SC-GREEN-GENERATION-007,Trả về kết quả độc lập cho generation batch hỗn hợp,test/modules/catalog/variant-generation/behavior.feature,57
+variant-generation,SC-GREEN-GENERATION-008,Từ chối generate vượt persisted Variant limit,test/modules/catalog/variant-generation/behavior.feature,65
+bulk-variant,SC-GREEN-BULK-001,Bulk set một current selling price hợp lệ,test/modules/catalog/bulk-variant/behavior.feature,11
+bulk-variant,SC-GREEN-BULK-002,Giữ update hợp lệ trong price batch hỗn hợp,test/modules/catalog/bulk-variant/behavior.feature,18
+bulk-variant,SC-GREEN-BULK-003,Trả về status result độc lập khi một Variant bị guard chặn,test/modules/catalog/bulk-variant/behavior.feature,29
+bulk-variant,SC-GREEN-BULK-004,Chỉ gán Pack Active cho Variant nhận được Pack,test/modules/catalog/bulk-variant/behavior.feature,40
+bulk-variant,SC-GREEN-BULK-005,Giữ media assignment hợp lệ trong batch hỗn hợp,test/modules/catalog/bulk-variant/behavior.feature,50
+product-preview,SC-GREEN-PREVIEW-001,Preview Draft mà không làm ProductModel public,test/modules/catalog/product-preview/behavior.feature,11
+product-preview,SC-GREEN-PREVIEW-002,Preview content và selection data theo thứ tự,test/modules/catalog/product-preview/behavior.feature,18
+product-preview,SC-GREEN-PREVIEW-003,Preview projection của Default Variant tường minh,test/modules/catalog/product-preview/behavior.feature,28
+product-preview,SC-GREEN-PREVIEW-004,Preview technical value bên ngoài canonical identity,test/modules/catalog/product-preview/behavior.feature,38

@@ -1,0 +1,3 @@
+# R27 B2B and Content integration checkpoint
+
+Catalog checkpoint `d66d8ec12313026cea5675b3e7df8d3e8909910a`; exact B2B `87983b07e8ee3591da572b89560eca98cc8e483c` and Content `ec78de899882b00570d114014701cd50e075e12a`, 6 disjoint paths. Actual staged browser 390/1440 B2B order-assistance context subtitle and planning original, six fields/required guard and same y236 form, 320 wrap, no request submission; actual Content 320/390/720/1440 no writes, empty/chooser header and editor navigation. FE68/68, Svelte0/0, LIVE build. Pending final PDP integration and shared header regression; no order/review/publication/outbound.

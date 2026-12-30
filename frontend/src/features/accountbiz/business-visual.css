@@ -1,0 +1,181 @@
+/* Source-driven public Business Solutions, 1105:423/431/475/510/542/577/609/625 and
+   1100:6/7, 1167:1021/1075/1128/1185. State comes from real API, not reference fixtures. */
+#grip-main:has(.public-business){background:var(--surface);min-height:calc(100dvh - 72px)}
+.ab.public-business{padding:24px clamp(24px,4.45vw,64px) 80px}
+.public-business .business-shell{gap:28px;min-width:0}
+.public-business .business-back{font:var(--label);text-decoration:none;width:fit-content}
+.public-business .business-heading h1{font-size:32px;line-height:38px}
+.public-business .business-heading{gap:8px;margin:0 0 12px}
+.public-business .business-heading .muted{font-size:16px}
+.public-business .panel{border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.public-business .business-context{border:0;background:#f0ebe2;padding:24px}
+.public-business .business-context h3{font-size:16px}
+.public-business .business-info{background:#f4f0ea;padding:22px;min-height:300px;align-content:start}
+.public-business .business-info h2,.public-business .business-form h2{font-size:18px;line-height:24px}
+.public-business .business-info small{color:var(--accent);margin-top:32px}
+.public-business .business-intake,.public-business .business-detail{grid-template-columns:minmax(0,832fr) minmax(0,448fr);gap:32px;align-items:start}
+.public-business .business-intake>.stack{gap:32px}
+.public-business .business-options{gap:32px}
+.public-business .business-options .panel{min-height:184px;padding:23px}
+.public-business .business-options .cta{margin-top:12px;justify-content:flex-start;min-width:160px}
+.public-business .business-form{background:#f4f0ea;padding:24px;min-height:700px;gap:16px}
+.public-business .business-form .two{gap:12px 16px}
+.public-business .business-form .intake-submit{margin-top:54px;min-width:196px;width:fit-content;justify-content:flex-start}
+.public-business .business-sent{background:#f4f0ea;max-width:650px;width:100%;margin:48px auto 40px;padding:40px;min-height:480px;gap:24px}
+.public-business .business-sent small{color:var(--accent)}
+.public-business .business-sent .cta{margin-top:28px;min-width:200px;justify-content:flex-start}
+.public-business .business-detail-content{min-height:190px}
+.public-business .business-quote,.public-business .business-progress{background:#f0ebe2;border:0;align-content:start}
+.public-business .business-quote button{width:100%}
+.public-business .business-progress{grid-column:1;min-height:190px}
+.public-business .business-progress ol{padding:0;display:flex;flex-wrap:wrap;gap:18px 32px;list-style:none;margin:0;font-size:13px;color:var(--muted)}
+.public-business .business-progress li{display:grid;gap:4px}
+.public-business .business-progress li:before{content:'';width:12px;height:12px;border-radius:50%;background:var(--muted)}
+.public-business .business-progress .progress-current{color:var(--accent);font-weight:600}
+.public-business .business-progress .progress-current:before{background:var(--accent)}
+.public-business .business-revision{max-width:832px;background:#f4f0ea}
+@media(max-width:800px){
+ .ab.public-business{padding:24px 24px 64px}
+ .public-business .business-heading h1{font-size:28px;line-height:34px}
+ .public-business .business-shell{gap:24px}
+ .public-business .business-intake,.public-business .business-detail{grid-template-columns:minmax(0,1fr);gap:24px}
+ .public-business .business-options{gap:24px}
+ .public-business .business-options .panel{min-height:150px;padding:16px}
+ .public-business .business-form,.public-business .business-info,.public-business .business-context{padding:20px}
+ .public-business .business-form{min-height:700px;gap:14px}
+ .public-business .business-form .intake-submit{width:100%;margin-top:8px}
+ .public-business .business-info{min-height:200px}
+ .public-business .business-info small{margin-top:12px}
+ .public-business .business-sent{padding:24px;min-height:480px;margin:36px auto 0}
+ .public-business .business-sent .cta{width:100%}
+ .public-business .business-progress ol{display:grid;gap:12px}
+ .public-business .business-progress li{display:block}
+ .public-business .business-progress li:before{display:none}
+}
+/* R18: source-only entry before purpose selection; compact field cards and request detail. */
+.public-business .business-entry{grid-template-columns:minmax(0,832fr) minmax(0,448fr);gap:32px;align-items:start}
+.public-business .business-entry .panel{min-height:220px;gap:16px;padding:24px}
+.public-business .business-entry h2{font-size:20px;line-height:26px}
+.public-business .business-entry small:first-child,.public-business .business-entry aside small{color:var(--accent)}
+.public-business .business-entry .cta{width:100%;justify-content:flex-start;margin-top:0}
+.public-business .business-form{gap:12px}
+.public-business .business-form .field,.public-business .intake-textarea{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 15px;gap:4px}
+.public-business .business-form .field label,.public-business .intake-textarea{color:var(--muted);font-size:12px}
+.public-business .business-form .field input{border:0;min-height:28px;height:28px;padding:0;border-radius:4px;background:transparent;font-size:14px}
+.public-business .intake-textarea textarea{border:0;min-height:65px;padding:0;border-radius:4px;background:transparent;font-size:14px}
+.public-business .business-form .field:focus-within,.public-business .intake-textarea:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.public-business .business-form .field input:focus-visible,.public-business .intake-textarea textarea:focus-visible{outline:none}
+.public-business .business-detail-content{gap:22px}
+.public-business .business-detail-content h2,.public-business .business-quote h2,.public-business .business-progress h2{font-size:20px;line-height:26px}
+.public-business .history-block{border-top:1px solid var(--line);padding:16px 0 0}
+.public-business .history-block h2{font-size:17px;line-height:22px}
+.public-business .history-block .line-item:last-of-type{border-bottom:0;padding-bottom:0}
+.public-business .quote-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.public-business .quote-actions button:first-child{grid-column:1/-1}
+.public-business .quote-actions button:not(:first-child){padding:0 12px}
+.public-business .business-quote .business-revision{background:transparent;border-top:1px solid var(--line);padding-top:16px;gap:12px}
+.public-business .business-revision .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.public-business .request-reference{color:var(--muted);overflow-wrap:anywhere}
+.public-business .request-reference code{font:inherit}
+@media(max-width:800px){
+ .public-business .business-entry{grid-template-columns:minmax(0,1fr);gap:24px}
+ .public-business .business-entry .panel{padding:20px;min-height:210px}
+ .public-business .business-entry .business-context{min-height:260px}
+ .public-business .business-form{min-height:0;padding:20px;gap:12px}
+ .public-business .business-form .intake-submit{margin-top:8px}
+ .public-business .business-info{min-height:0;gap:12px}
+ .public-business .business-info small{margin-top:8px}
+ .public-business .business-detail-content,.public-business .business-quote,.public-business .business-progress{padding:16px;gap:12px;min-height:0}
+ .public-business .history-block{padding-top:12px}
+ .public-business .history-block .line-item{padding:8px 0}
+ .public-business .business-detail-content p,.public-business .business-quote p,.public-business .business-progress p{font-size:14px;line-height:20px}
+ .public-business .business-detail-content .notice{padding:10px 12px}
+ .public-business .business-quote .between{gap:8px}
+ .public-business .business-progress ol{gap:8px}
+ .public-business .business-progress li{line-height:20px}
+ .public-business .business-sent h1{font-size:25px;line-height:32px}
+ .public-business .business-sent{gap:16px;min-height:420px}
+ .public-business .business-sent .cta{margin-top:18px}
+ .public-business .business-revision .row button:first-child{padding-inline:12px}
+}
+@media(max-width:800px){
+ .ab.public-business .business-form{gap:10px;padding:18px;min-height:0}
+ .ab.public-business .business-form .field{padding:8px 14px}
+ .ab.public-business .business-form .two{gap:10px}
+ .ab.public-business .business-form .intake-textarea{padding:8px 14px}
+ .ab.public-business .business-form .intake-textarea textarea{min-height:58px}
+ .ab.public-business .business-form .intake-submit{margin-top:4px}
+ .ab.public-business .business-form header{gap:6px}
+ .ab.public-business .business-form header p{font-size:14px;line-height:20px}
+}
+.public-business .quote-reference{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.public-business .quote-reference summary{cursor:pointer;padding:12px;color:var(--accent);font:var(--label)}
+.public-business .quote-reference>div{padding:0 12px 12px}
+.public-business .quote-reference summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* Accepted quote remains immutable: availability warning uses the supplied
+   1087 revalidation amber palette, not a simulated cart or automatic qty edit. */
+.public-business .handoff-availability{border:1px solid #c58b3a;border-radius:8px;background:#f9f0df;padding:16px;gap:10px;overflow-wrap:anywhere;color:var(--ink)}
+.public-business .handoff-availability:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.public-business .handoff-availability h3{font-size:17px;line-height:23px}
+.public-business .handoff-availability p{font-size:14px;line-height:20px;color:var(--ink)}
+.public-business .handoff-shortages{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.public-business .handoff-shortages li{display:grid;gap:5px;border-top:1px solid #c58b3a;padding-top:12px}
+.public-business .handoff-shortages strong{font-size:14px}
+.public-business .handoff-shortages p strong{color:var(--accent)}
+/* Native intake references 1105:423/431, 475/510, 542/577 and submitted
+   609/625: compact purpose cards, integrated fields and centered confirmation.
+   Actual business selection/contact/required detail remain visible. */
+.public-business .business-purpose .choice-short,.public-business .business-purpose .purpose-info-short{display:none}
+.public-business .business-purpose .business-context{border:1px solid var(--line);border-radius:12px;min-height:104px;padding:20px;gap:8px}
+.public-business .business-purpose .business-context p,.public-business .business-purpose .business-options p,.public-business .business-purpose .business-info p{font-size:14px;line-height:20px}
+.public-business .business-purpose>.stack{gap:40px}
+.public-business .business-purpose .business-options .panel{min-height:184px;gap:16px;padding:23px;align-content:start}
+.public-business .business-purpose .business-options h2{font-size:20px;line-height:26px}
+.public-business .business-purpose .business-options .cta{margin-top:16px}
+.public-business .business-purpose .business-info{min-height:328px;padding:23px;gap:16px}
+.public-business .business-purpose .business-info h2{font-size:20px;line-height:26px}
+.public-business .business-purpose .business-info small{margin-top:48px}
+.ab.public-business .business-form{gap:12px;align-content:start}
+.public-business .business-form header{gap:6px;margin-bottom:8px}
+.public-business .business-form header p,.public-business .business-form-grid .business-info p{font-size:14px;line-height:20px}
+.public-business .business-field-grid{gap:12px 16px;align-items:start}
+.public-business .business-field-grid .intake-contact{grid-column:1/-1}
+.public-business .business-form-grid .business-info{background:#f0ebe2}
+.public-business .business-form-grid .business-info small{margin-top:20px}
+.public-business .business-sent{max-width:800px;min-height:380px;padding:23px;gap:16px;margin-bottom:0}
+.public-business .business-sent .cta{min-width:220px;margin-top:28px}
+@media(min-width:801px){
+ .ab.business-intake-page .business-shell,.ab.business-sent-page .business-shell{gap:19px}
+ .public-business .business-form{min-height:700px}
+ .ab.public-business .business-form .intake-submit{margin-top:30px;min-height:44px}
+ .public-business.business-sent-page{padding-bottom:56px}
+}
+@media(max-width:800px){
+ .public-business .business-purpose{gap:42px}
+ .public-business .business-purpose>.stack{gap:32px}
+ .public-business .business-purpose .business-context p,.public-business .business-purpose .business-options p,.public-business .business-purpose .business-info p{font-size:13px;line-height:18px}
+ .public-business .business-purpose .business-options{gap:26px}
+ .public-business .business-purpose .business-options .panel{min-height:150px;gap:10px;padding:15px}
+ .public-business .business-purpose .business-options h2{font-size:18px;line-height:24px}
+ .public-business .business-purpose .choice-full,.public-business .business-purpose .purpose-info-full{display:none}
+ .public-business .business-purpose .choice-short,.public-business .business-purpose .purpose-info-short{display:inline}
+ .public-business .business-purpose .business-options .cta{margin-top:8px;min-width:100px;min-height:40px;padding:0 16px}
+ .public-business .business-purpose .business-info{min-height:140px;gap:10px;padding:16px}
+ .public-business .business-purpose .business-info h2{font-size:16px;line-height:22px}
+ .public-business .business-purpose .business-info small{margin-top:0}
+ .ab.public-business .business-form{padding:19px;gap:10px}
+ .public-business .business-form header{margin-bottom:14px}
+ .ab.public-business .business-form .field{padding:10px 14px}
+ .public-business .business-field-grid .intake-contact{grid-column:1/-1}
+ .ab.public-business .business-form .intake-submit{min-height:44px}
+ .public-business .business-sent{min-height:480px;margin-top:40px;padding:23px}
+ .public-business .business-sent .cta{min-width:0;width:100%;margin-top:24px}
+}
+/* Native mobile intake references 1105:510/577: the one-line planning
+   and two-line order subtitles share the same form start. Reserve only
+   two lines of heading capacity; longer text remains free to grow. */
+@media(max-width:800px){
+ .public-business:has(.business-form-grid) .business-heading{min-block-size:82px;gap:6px;margin-bottom:0;align-content:start}
+ .public-business:has(.business-form-grid) .business-heading h1{font-size:30px;line-height:36px}
+ .public-business:has(.business-form-grid) .business-heading .muted{font-size:15px;line-height:20px}
+}

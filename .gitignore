@@ -10,3 +10,8 @@ target/
 .DS_Store
 playwright-report/
 test-results/
+
+# Generated Python and isolated local QA outputs
+__pycache__/
+*.pyc
+qa-output/

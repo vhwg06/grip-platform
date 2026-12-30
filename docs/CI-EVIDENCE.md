@@ -1,0 +1,7 @@
+# Scoped developer CI and immutable full-gate reuse
+
+QA evidence (`qa/**`) and one-shot validation (`validation/**`) pushes do not run product CI. Product repair pushes run frontend checks/build and one Rust unit job, avoiding the previous per-push 14-job matrix. A frozen integration branch (`repair/*-integration`), main push, or pull request runs the full product developer gate: frontend and one Rust build plus PostgreSQL/Redis HTTP suites, each on a fresh isolated fixture. The reset script refuses to operate outside the exact GitHub Actions disposable service URLs. The full gate does not replace independent black-box QA.
+
+When an already-successful exact integration SHA is subsequently pushed to main, reuse is permitted only if read-only GitHub run/job metadata shows both named full API and frontend jobs completed successfully for the exact SHA. Failure or unavailable metadata defaults to full verification. A different commit, PR, interrupted/failed run, or quick-only repair cannot be reused. No scheduler bypass, job cancellation, secrets, or external QA service.
+
+The hosted black-box verification workflow is separately named and one-shot in its validation branch, where it builds an immutable candidate and executes pinned independent QA scripts against a synthetic disposable runtime. Product CI cannot be presented as independent QA, and neither certifies full Figma or SRS parity.

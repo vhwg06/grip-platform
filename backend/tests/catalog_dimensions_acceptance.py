@@ -21,7 +21,8 @@ pack=add_ref(kind='definition',code='packs',name='Quy cách',value_kind='master_
 four=add_ref(kind='pack',code='set4',name='Bộ 4 chiếc',quantity=4,selling_unit='bộ',base_unit='chiếc')
 pid='typed-table';root='/admin/products/'+pid
 # Product creation applies category authority in normal API; staff-only fixture values.
-req('/admin/products','POST',{'id':pid,'name':'Bàn kích thước','category':'Ghế băng','description':'Mẫu thử','price_vnd':0,'stock':0,'status':'draft','image':'/assets/storefront/21a9cbcb40e42432.webp','variants':[]},(200,201))
+created_model=req('/admin/products','POST',{'id':pid,'name':'Bàn kích thước','category':'Ghế băng','description':'Mẫu thử','price_vnd':0,'stock':0,'status':'draft','image':'/assets/storefront/21a9cbcb40e42432.webp','variants':[]},(200,201))
+slug=created_model['slug'];assert slug=='ban-kich-thuoc' and slug!=pid
 req(root+'/dimensions',guest=True,code=(401,403));assert req(root+'/dimensions')['revision']==0
 fid,sid,pak=finish['id'],size['id'],pack['id']
 dimension=lambda d,r,vals:{'definition_id':d,'role':r,'values':vals}
@@ -46,7 +47,7 @@ other={fid:sage['id'],sid:width(120,'cm'),pak:four['id']}
 assert req(root+'/variants/create','POST',{'revision':r,'selection':other,'sku':' TYPED-2 '},409)['error']=='SKU_ALREADY_EXISTS'
 assert req(root+'/variants/create','POST',{'revision':r,'selection':{**two,'abcdef':'unexpected'},'sku':'test-extra'},422)['error']=='UNEXPECTED_DIMENSION_VALUE'
 row=req(root+'/typed-variants')['variants'];assert len(row)==2 and all(not x['active'] and x['price_vnd']==0 for x in row)
-req('/catalog/products/'+pid,guest=True,code=404)
+req('/catalog/products/'+slug,guest=True,code=404)
 assert req(root+'/dimensions','PUT',{'revision':0,'dimensions':ds},409)['error']=='STALE_PRODUCT_MODEL'
 assert req(root+'/dimensions','PUT',{'revision':r,'dimensions':ds[1:]},409)['error']=='VARIANT_DIMENSION_LOCKED'
 assert req(root+'/dimensions','PUT',{'revision':r,'dimensions':[ds[0],dimension(sid,'size',[width(100,'cm')]),ds[2]]},409)['error']=='VARIANT_DIMENSION_LOCKED'
@@ -66,20 +67,20 @@ r=req(root+'/dimensions')['revision']
 preview=req(root+'/storefront-preview');assert preview['model']['status']=='draft' and preview['default_variant']['id']==v
 assert preview['typed_dimensions'][1]['definition_id']==sid and preview['gallery'][0]['id']=='main'
 assert next(x for x in preview['variants'] if x['id']==v2)['technical'][0]['definition_id']==tech
-req(root+'/storefront-preview',guest=True,code=(401,403));req('/catalog/products/'+pid,guest=True,code=404)
+req(root+'/storefront-preview',guest=True,code=(401,403));req('/catalog/products/'+slug,guest=True,code=404)
 assert 'stock' not in str(list(preview['model'])) and all('stock' not in x for x in preview['variants'])
 # Core publication endpoint is the authoritative lifecycle path with revision and readiness.
 model=next(x for x in req('/admin/products') if x['id']==pid)
 req(root,'PUT',{**{k:model[k] for k in ('id','name','slug','category','description','price_vnd','stock','image','revision','default_variant_id')},'preserve_variants':True,'status':'published','variants':[]})
-r=req(root+'/dimensions')['revision'];d=req('/catalog/products/'+pid,guest=True)
+r=req(root+'/dimensions')['revision'];d=req('/catalog/products/'+slug,guest=True)
 merch=req(root+'/merchandising');assert merch['status'] is None
 merch=req(root+'/merchandising','PUT',{'revision':merch['revision'],'status':'bestseller'})
 assert req(root+'/merchandising','PUT',{'revision':merch['revision']-1,'status':None},409)['error']=='STALE_PRODUCT_MODEL'
 assert req(root+'/merchandising','PUT',{'revision':merch['revision'],'status':'flash-sale'},422)['error']=='INVALID_MERCHANDISING_STATUS'
-assert req('/catalog/products/'+pid,guest=True)['model']['merchandising']=='bestseller'
+assert req('/catalog/products/'+slug,guest=True)['model']['merchandising']=='bestseller'
 r=req(root+'/dimensions')['revision']
 assert [g['role'] for g in d['typed_dimensions']]==['finish','size','pack'] and d['dimensions']==[] and len(d['variants'])==2
-reso=lambda s:req('/catalog/products/'+pid+'/resolve','POST',{'dimensions':s},guest=True)
+reso=lambda s:req('/catalog/products/'+slug+'/resolve','POST',{'dimensions':s},guest=True)
 assert reso(two)['variant']['technical'][0]['value']=={'millimetres_scaled':200000000,'scale':1000000}
 assert reso(two)['variant']['image']==photo[1]['path'];assert reso(one)['variant']['id']==v;assert reso({**one,sid:width(100,'cm')})['variant']['id']==v
 assert reso({**one,sid:width(120,'cm')})['variant'] is None
@@ -87,7 +88,7 @@ selection=reso({fid:coal['id']});assert selection['variant'] is None
 w=next(g for g in selection['typed_compatible'] if g['definition_id']==sid);assert len(w['values'])==1 and w['values'][0]['value']==width(1200,'mm')
 assert req(root+'/typed-variants/'+v,'PUT',{'revision':r,'price_vnd':0,'stock':7,'active':False},409)['error']=='DEFAULT_VARIANT_NOT_SALE_READY'
 r=req(root+'/typed-variants/'+v,'PUT',{'revision':r,'price_vnd':0,'stock':7,'active':False,'default_variant_id':v2})['revision']
-assert reso(one)['variant'] is None and req('/catalog/products/'+pid,guest=True)['model']['default_variant_id']==v2
+assert reso(one)['variant'] is None and req('/catalog/products/'+slug,guest=True)['model']['default_variant_id']==v2
 # Real limits use independent Cartesian and persisted counts; the first rejected batch writes nothing.
 limit_id='typed-limits';rr='/admin/products/'+limit_id
 req('/admin/products','POST',{'id':limit_id,'name':'Thử giới hạn','category':'Ghế băng','price_vnd':0,'stock':0,'status':'draft','variants':[]},(200,201))

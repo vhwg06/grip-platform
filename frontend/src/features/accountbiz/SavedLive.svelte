@@ -1,46 +1,128 @@
 <script lang="ts">
- import {onMount} from 'svelte'; import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
- import {addSavedToCart} from './saved-cart';import {api,messageOf} from './api';import {viewer} from './session';import {refreshSaved} from './saved';
+ import './saved-hub.css';
+ import {onMount,tick} from 'svelte'; import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
+ import {addSavedToCart} from './saved-cart';import {copyShareLink} from './share-clipboard';import {api,ApiError,messageOf} from './api';import {viewer} from './session';import {refreshSaved} from './saved';import {refreshSavedSelections} from './selection-saved';import {sharedRecipientSavePath} from './shared-recipient-save';
  import {savedProjection,type SavedProduct} from './product-projection';import {formatPrice} from '../storefront/catalog';
+ import {configurationWithoutPack,packName,packCompositionLabel} from '../commerce/purchase-labels';
  type Selection={product_id:string;variant_id:string};type List={id:string;name:string;is_default:boolean;share_ref:string|null;items:string[];selections:Selection[]};
  let {url}:{url:URL}=$props();let selectedId=$derived(url.searchParams.get('list')??'default'),share=$derived(url.searchParams.get('share'));
  let lists=$state<List[]>([]),remote=$state<{name:string;selections:Selection[]}|null>(null),linked=$derived(lists.find(l=>l.id===selectedId));
- let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(selections.map(i=>({...i,p:inventory.find(p=>p.id===i.product_id)})));
- let inventory=$state<SavedProduct[]>([]),started=$state(false),busy=$state(false),loading=$state(true),error=$state(''),mode=$state(''),title=$state(''),note=$state(''),seq=0;
+ let manage=$state(false),expanded=$state(false);
+ let createTrigger=$state<HTMLButtonElement>(),createPanel=$state<HTMLDivElement>();
+ async function openCreate(){if(busy||loading||share)return;mode='create';title='';await tick();createPanel?.querySelector('input')?.focus();}
+ async function closeCreate(){if(busy)return;mode='';title='';await tick();createTrigger?.focus();}
+ let shareTrigger=$state<HTMLButtonElement>(),copyNotice=$state(''),copyBusy=$state(false);
+ function openShare(){if(busy||loading||!linked||share)return;copyNotice='';mode='share';}
+ async function closeShare(){if(busy)return;mode='';copyNotice='';await tick();shareTrigger?.focus();}
+ async function copyCurrentShare(){
+  const target=linked;if(!target?.share_ref||share||busy||copyBusy)return;
+  copyBusy=true;copyNotice='';
+  try{const clipboard=typeof navigator!=='undefined'?navigator.clipboard:undefined;
+   const ok=await copyShareLink(location.href,target.share_ref,clipboard?.writeText?text=>clipboard.writeText(text):undefined);
+   if(mode==='share'&&linked?.id===target.id&&linked.share_ref===target.share_ref)copyNotice=ok?'Đã sao chép liên kết.':'Không thể sao chép liên kết trong trình duyệt này. Bạn vẫn có thể mở liên kết chỉ đọc.';
+  }finally{copyBusy=false;}
+ }
+ let deleteTrigger=$state<HTMLButtonElement>(),deleteCancel=$state<HTMLButtonElement>();
+ async function openDelete(){if(busy||loading||!linked||linked.is_default)return;mode='delete';await tick();deleteCancel?.focus();}
+ async function closeDelete(){if(busy)return;mode='';await tick();deleteTrigger?.focus();}
+ async function confirmDelete(){const target=linked;if(!target||target.is_default||mode!=='delete'||busy)return;
+  await mutate(async()=>{await api(base+'/'+encodeURIComponent(target.id),'DELETE');location.hash='/saved'},'Đã xóa danh sách.');
+ }
+ $effect(()=>{void selectedId;manage=url.searchParams.get('manage')==='1';expanded=false;mode=''});
+ let inventory=$state<SavedProduct[]>([]),projectionReady=$state(false),loadRetry=$state(false),started=$state(false),busy=$state(false),loading=$state(true),error=$state(''),mode=$state(''),title=$state(''),note=$state(''),seq=0;
+ let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(projectionReady?selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id);return {...i,p,selected,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}):[]);
+ // Owner's saved selection references are already authorized by the private list.
+ // When Catalog no longer projects the product, never infer a title, SKU or image.
+ const savedReference=(p:string,v:string)=>'Sản phẩm '+p+(v?' · Biến thể '+v:'');
  const base='/engagement/lists', itemPath=(l:string,p:string,v:string)=>base+'/'+encodeURIComponent(l)+'/items/'+encodeURIComponent(p)+(v?'?variant_id='+encodeURIComponent(v):'');
- async function load(token:string|null){const v=++seq;loading=true;error='';remote=null;try{
+ async function load(token:string|null){const v=++seq;loading=true;error='';remote=null;projectionReady=false;loadRetry=false;inventory=[];let listLoaded=false,projectionStarted=false;try{
   const result=token?await api<{name:string;selections:Selection[]}>('/engagement/shared/'+encodeURIComponent(token)):await api<List[]>(base);
-  if(v!==seq)return;if(Array.isArray(result)){lists=result;await refreshSaved()}else remote=result;
-  const items=Array.isArray(result)?result.flatMap(l=>l.items):result.selections.map(i=>i.product_id);const found=await savedProjection(items);if(v===seq)inventory=found;
- }catch(e){if(v===seq)error=token?'Không tìm thấy danh sách được chia sẻ. Liên kết có thể đã thu hồi.':messageOf(e)}finally{if(v===seq)loading=false}}
+  if(v!==seq)return;listLoaded=true;if(Array.isArray(result)){lists=result;await refreshSaved()}else remote=result;
+  if(v!==seq)return;projectionStarted=true;
+  const items=Array.isArray(result)?result.flatMap(l=>l.items):result.selections.map(i=>i.product_id);const found=await savedProjection(items,true);
+  if(v===seq){inventory=found;projectionReady=true}
+ }catch(e){if(v===seq){
+  const shareMissing=!!token&&!listLoaded&&e instanceof ApiError&&e.status===404;
+  loadRetry=!shareMissing;
+  error=shareMissing?'Không tìm thấy danh sách được chia sẻ. Liên kết có thể đã thu hồi.':projectionStarted?'Chưa thể tải thông tin sản phẩm. Vui lòng thử lại.':messageOf(e)
+ }}finally{if(v===seq)loading=false}}
  onMount(()=>{started=true});
  $effect(()=>{if(started)void load(share)});
  async function mutate(fn:()=>Promise<unknown>,msg='Đã lưu thay đổi.'){if(busy)return;busy=true;error='';try{await fn();await load(share);mode='';note=msg}catch(e){error=messageOf(e)}finally{busy=false}}
  async function add(p:SavedProduct,v:string){if(busy)return;busy=true;error='';note='';try{await addSavedToCart(p.slug,p.id,v);note='Đã thêm lựa chọn vào giỏ hàng.'}catch(e){error=e instanceof Error?e.message:messageOf(e)}finally{busy=false}}
+ async function saveSharedItem(productId:string,variantId:string){
+  if(!share||!$viewer||busy||loading||!projectionReady)return;
+  const selection=remote?.selections.find(s=>s.product_id===productId&&s.variant_id===variantId),p=inventory.find(row=>row.id===productId);
+  const path=selection&&sharedRecipientSavePath(selection,p);if(!path)return;
+  busy=true;error='';note='';try{await api(path,'PUT');note='Đã lưu sản phẩm vào danh sách của bạn.';await Promise.allSettled([refreshSaved(),refreshSavedSelections()]);}catch(e){error=messageOf(e)}finally{busy=false}
+ }
  async function submitName(e:SubmitEvent){e.preventDefault();if(!title.trim())return;const name=title.trim();await mutate(async()=>{
   if(mode==='create'){const created=await api<{id:string}>(base,'POST',{name});location.hash='/saved?list='+created.id}
   else if(mode==='copy'&&share){const created=await api<{id:string}>('/engagement/shared/'+encodeURIComponent(share)+'/copy','POST',{name});location.hash='/saved?list='+created.id}
   else if(linked){await api(base+'/'+encodeURIComponent(linked.id),'PATCH',{name})}})}
 </script>
-<section class="ab"><div class="stack">
- <div class="between"><div class="stack sm"><h1>{share?'Danh sách được chia sẻ':'Đã lưu'}</h1><p class="muted">{share?'Người nhận chỉ xem được các sản phẩm trong danh sách.':'Giá và tình trạng sản phẩm được cập nhật theo danh mục hiện tại.'}</p></div>
- {#if !share}<Button disabled={busy||loading} onclick={()=>{mode='create';title=''}}>Tạo danh sách</Button>{/if}</div>
- {#if loading}<p aria-busy="true">Đang tải danh sách…</p>{/if}{#if error}<p class="warning" role="alert">{error}</p>{/if}
- <div class="account-grid">{#if !share}<nav class="nav" aria-label="Danh sách"><strong style="padding:8px 24px">Danh sách của tôi</strong>{#each lists as l}<a href={'#/saved?list='+l.id} class={{active:l.id===selectedId}}>{l.name} · {l.selections.length}</a>{/each}</nav>{/if}
- <div class="panel stack">
- {#if linked||remote}<div class="between"><div><h2>{share?remote?.name:linked?.name}</h2><small>{selections.length} lựa chọn</small></div>
- {#if linked&&!share}<div class="row"><button class="link" disabled={busy||loading} onclick={()=>mode='share'}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button class="link" disabled={busy||loading} onclick={()=>mode='delete'}>Xóa danh sách</button>{/if}</div>
- {:else if remote&&$viewer}<Button variant="secondary" onclick={()=>{mode='copy';title=(remote?.name??'Danh sách')+' (bản sao)'}}>Sao chép danh sách</Button>{:else if remote}<a href={'#/account/sign-in?returnTo='+encodeURIComponent('/saved?share='+share)} class="cta secondary">Đăng nhập để sao chép danh sách</a>{/if}</div><hr/>{/if}
- {#if ['copy','create','rename'].includes(mode)}<form class="panel subtle stack" onsubmit={submitName}><Input label="Tên danh sách" required maxlength={80} bind:value={title}/><div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>mode=''}>Hủy</Button></div></form>
- {:else if mode==='delete'&&linked&&!linked.is_default}<section class="panel subtle stack"><h3>Xóa danh sách “{linked.name}”?</h3><div class="row"><Button disabled={busy} onclick={()=>mutate(async()=>{await api(base+'/'+linked!.id,'DELETE');location.hash='/saved'},'Đã xóa danh sách.')}>Xóa danh sách</Button><Button variant="secondary" onclick={()=>mode=''}>Hủy</Button></div></section>
- {:else if mode==='share'&&linked}<div class="panel subtle stack"><h3>Cài đặt chia sẻ</h3><p>{linked.share_ref?'Đang cho phép xem bằng liên kết.':'Danh sách riêng tư. Chưa ai xem được bằng liên kết.'}</p>
- {#if linked.share_ref}<a class="link" href={'#/saved?share='+linked.share_ref}>Mở liên kết chỉ đọc</a><Button variant="secondary" disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:false}),'Đã thu hồi liên kết.')}>Thu hồi liên kết</Button>
- {:else}<Button disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:true}),'Đã bật chia sẻ. Mở cài đặt chia sẻ để lấy liên kết.')}>Bật chia sẻ chỉ đọc</Button>{/if}<Button variant="ghost" onclick={()=>mode=''}>Đóng</Button></div>{/if}
- {#if !selections.length&&!loading&&!error}<p>Danh sách trống. <a class="link" href="#/catalog">Khám phá danh mục</a></p>{/if}
- <div class="cards">{#each visible as {product_id,variant_id,p} (product_id+'|'+variant_id)}<article class="stack sm">
- {#if p}{#if p.image}<img class="item-picture" src={p.image} alt={p.name}/>{/if}<h3>{p.name}</h3><p>{p.description}</p><strong>{formatPrice(p.variants.find(v=>v.id===variant_id)?.price_vnd??p.price)}</strong>{#if variant_id}<small>Biến thể: {p.variants?.find(v=>v.id===variant_id)?.label??'Không còn khả dụng'}</small>{/if}<a class="link" href={'#/products/'+encodeURIComponent(p.slug)}>Xem chi tiết và lựa chọn</a>{#if (variant_id||p.variants.length===1)&&p.variants.some(v=>v.id===(variant_id||p.defaultVariantId)&&v.available!==false)}<Button disabled={busy} onclick={()=>add(p,variant_id)}>Thêm vào giỏ hàng</Button>{/if}
- {:else}<h3>Sản phẩm không còn khả dụng</h3><small>Không thể mua sản phẩm này từ danh mục hiện tại.</small>{/if}
- {#if !share&&linked}<button class="link" disabled={busy} onclick={()=>mutate(()=>api(itemPath(linked!.id,product_id,variant_id),'DELETE'),'Đã xóa lựa chọn khỏi danh sách.')}>Xóa khỏi danh sách</button>
+<section class="ab saved-hub">
+ <header class="hub-head"><h1>{share?'Danh sách được chia sẻ':'Đã lưu'}</h1>
+ {#if !share}<button bind:this={createTrigger} class="create" aria-expanded={mode==='create'} disabled={busy||loading} onclick={openCreate}>+ Tạo danh sách</button>{/if}
+ <p>{#if share}Người nhận chỉ xem được các sản phẩm trong danh sách.{:else}<span class="desktop-copy">Lưu sản phẩm để quay lại khi bạn sẵn sàng mua.</span><span class="mobile-copy">Lưu sản phẩm để xem lại sau.</span>{/if}</p></header>
+ {#if loading}<p aria-busy="true">Đang tải danh sách…</p>{/if}{#if error}<p class="warning" role="alert">{error}</p>{#if loadRetry}<button class="link" disabled={loading||busy} onclick={()=>void load(share)}>Thử lại</button>{/if}{/if}
+ <div class={['hub-layout',{shared:!!share}]}>{#if !share}<nav class="hub-rail" aria-label="Danh sách"><h3>Danh sách của bạn</h3>
+ {#each lists as l}<a href={'#/saved?list='+encodeURIComponent(l.id)} aria-current={l.id===selectedId?'page':undefined}><span>{l.is_default?'Đã lưu':l.name}</span><small>{l.selections.length} sản phẩm</small></a>{/each}
+ <p>Danh sách mới là riêng tư cho đến khi bạn bật chia sẻ.</p></nav>{/if}
+ <div class="hub-body">
+ {#if (share?remote:linked)}<header class="list-head"><div><h2><span class="mobile-copy">Sản phẩm trong&nbsp;</span>{share?remote?.name:linked?.is_default?'Đã lưu':linked?.name}</h2><small>{selections.length} sản phẩm</small></div>
+ {#if linked&&!share}<button class="action" aria-expanded={manage} onclick={()=>manage=!manage}>{manage?'Đóng quản lý':'Xem danh sách'}</button>
+ {:else if remote&&$viewer}<Button variant="secondary" onclick={()=>{mode='copy';title=(remote?.name??'Danh sách')+' (bản sao)'}}>Sao chép danh sách</Button>{:else if remote}<a href={'#/account/sign-in?returnTo='+encodeURIComponent('/saved?share='+share)} class="cta secondary">Đăng nhập để sao chép danh sách</a>{/if}</header>{/if}
+ {#if manage&&linked&&!share}<div class="row list-management"><button bind:this={shareTrigger} class="link" aria-expanded={mode==='share'} disabled={busy||loading} onclick={openShare}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button bind:this={deleteTrigger} class="link" aria-expanded={mode==='delete'} disabled={busy||loading} onclick={openDelete}>Xóa danh sách</button>{/if}</div>{/if}
+ {#if mode==='create'&&!share}<div bind:this={createPanel} role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="create-list-heading" aria-describedby="create-list-privacy" class="saved-create-panel saved-state-panel" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeCreate();}}}>
+ <small class="state-eyebrow">TẠO DANH SÁCH</small><h2 id="create-list-heading">Tạo danh sách mới</h2>
+ <p class="state-helper">Tên danh sách giúp bạn gom sản phẩm theo ý định.</p>
+ <form class="create-list-form" onsubmit={submitName}>
+  <div class="create-name-field"><Input label="Tên danh sách" required maxlength={80} bind:value={title} disabled={busy}/></div>
+  <small id="create-list-privacy" class="state-privacy">Riêng tư theo mặc định</small>
+  <div class="create-list-actions"><button type="button" disabled={busy} onclick={closeCreate}>Hủy</button><button type="submit" disabled={busy||!title.trim()}>Tạo danh sách</button></div>
+ </form></div>
+ {:else if ['copy','rename'].includes(mode)}<form class="panel subtle stack" onsubmit={submitName}><Input label="Tên danh sách" required maxlength={80} bind:value={title}/><div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>mode=''}>Hủy</Button></div></form>
+ {:else if mode==='delete'&&linked&&!linked.is_default}<div role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="delete-list-heading" aria-describedby="delete-list-description" class="saved-delete-dialog" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeDelete();}}}>
+ <small class="delete-eyebrow">XÓA DANH SÁCH</small><h3 id="delete-list-heading">Xóa danh sách “{linked.name}”?</h3>
+ <p id="delete-list-description">Sản phẩm không bị xóa khỏi Catalog.</p>
+ <div class="delete-actions"><button bind:this={deleteCancel} disabled={busy} onclick={closeDelete}>Hủy</button><button disabled={busy} onclick={confirmDelete}>Xóa danh sách</button></div>
+ </div>
+ {:else if mode==='share'&&linked}<section aria-labelledby="share-panel-heading" class={['saved-share-panel',{'share-enabled':!!linked.share_ref}]}>
+ <h3 id="share-panel-heading">{linked.share_ref?'Đã bật chia sẻ':'Chia sẻ danh sách'}</h3>
+ <p class="share-intro">{linked.share_ref?'Người có liên kết có thể xem danh sách.':'Danh sách riêng tư. Hiện chỉ mình bạn xem được.'}</p>
+ {#if linked.share_ref}<div class="share-explanation"><p>Họ không thể đổi tên, thêm hoặc xóa sản phẩm.</p><small>Nguồn chia sẻ không chuyển quyền sở hữu.</small></div>
+ <div class="share-primary-actions"><button class="copy-share" disabled={busy||copyBusy} onclick={copyCurrentShare}>Sao chép liên kết</button><button class="revoke-share" disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:false}),'Đã thu hồi liên kết.')}>Thu hồi liên kết</button></div>
+ <p class="copy-feedback" role="status">{copyNotice}</p>
+ <div class="share-secondary-actions"><a class="link" href={'#/saved?share='+linked.share_ref}>Mở liên kết chỉ đọc</a><button class="link" disabled={busy} onclick={closeShare}>Đóng</button></div>
+ {:else}<div class="share-explanation"><p>Chia sẻ chỉ mở quyền xem danh sách.</p><small>Bạn có thể tắt liên kết bất kỳ lúc nào.</small></div>
+ <div class="share-primary-actions"><button class="enable-share" disabled={busy} onclick={()=>mutate(()=>api(base+'/'+linked!.id+'/share','PUT',{enabled:true}),'Đã bật chia sẻ. Mở cài đặt chia sẻ để lấy liên kết.')}>Bật chia sẻ chỉ đọc</button></div>
+ <div class="share-secondary-actions"><button class="link" disabled={busy} onclick={closeShare}>Đóng</button></div>{/if}
+ </section>{/if}
+ 
+ {#if !selections.length&&!loading&&!error&&mode!=='create'}
+ {#if linked&&!share}<section aria-labelledby="empty-list-heading" class="saved-empty-panel saved-state-panel">
+  <h2 id="empty-list-heading">{linked.is_default?'Danh sách đã lưu':linked.name}</h2>
+  <small class="state-eyebrow">{linked.is_default?'DANH SÁCH MẶC ĐỊNH':'DANH SÁCH CÓ TÊN'}</small>
+  <p class="empty-state-title">{linked.is_default?'Chưa có sản phẩm đã lưu':'Chưa có sản phẩm trong danh sách này'}</p>
+  <p class="state-helper">{linked.is_default?'Lưu sản phẩm từ Catalog để giữ lại ý định mua.':'Thêm sản phẩm từ cửa hàng vào danh sách “'+linked.name+'”.'}</p>
+  <small class="state-privacy">{linked.share_ref?'Danh sách đang cho phép xem bằng liên kết.':linked.is_default?'Danh sách riêng tư theo mặc định.':'Danh sách có tên này riêng tư cho đến khi bạn bật chia sẻ.'}</small>
+  <a class="empty-list-cta" href="#/catalog">Khám phá sản phẩm</a>
+ </section>{:else}<p>Danh sách trống. <a class="link" href="#/catalog">Khám phá danh mục</a></p>{/if}
+ {/if}
+ <div class={['hub-cards',{expanded:expanded||manage||!!share}]}>{#each visible as {product_id,variant_id,p,selected,image,choice,pack,composition} (product_id+'|'+variant_id)}<article>
+ {#if p}
+ <a class="photo" href={'#/products/'+encodeURIComponent(p.slug)} aria-label={'Xem '+p.name}>{#if image}<img src={image} alt={p.name}/>{:else}<span>Chưa có ảnh</span>{/if}</a>
+ <div class="card-copy"><h3>{p.name}</h3><p>{p.description}</p>{#if !variant_id||selected}<strong>{formatPrice(selected?.price_vnd??p.price)}</strong>{/if}<div class="card-bottom"><small>{p.variants.length} lựa chọn</small><a href={'#/products/'+encodeURIComponent(p.slug)}>Xem chi tiết</a></div>
+ {#if variant_id}{#if selected}{#if choice}<small>Biến thể: {choice}</small>{/if}{#if pack}<small>Quy cách: {pack+(composition?' · '+composition:'')}</small>{/if}{#if selected.available===false}<small>Biến thể: Hiện chưa thể mua</small>{/if}{:else}<small>Biến thể: Không còn khả dụng</small>{/if}{/if}</div>
+ {:else}<h3>Sản phẩm không còn khả dụng</h3><small>Không thể mua sản phẩm này từ danh mục hiện tại.</small>
+ {#if !share&&linked}<small class="saved-reference">Tham chiếu đã lưu: {savedReference(product_id,variant_id)}</small>{/if}{/if}
+ {#if manage||share}<div class="stack sm">{#if p}{#if (variant_id||p.variants.length===1)&&p.variants.some(v=>v.id===(variant_id||p.defaultVariantId)&&v.available!==false)}<Button disabled={busy} onclick={()=>add(p,variant_id)}>Thêm vào giỏ hàng</Button>{/if}
+ {/if}
+ {#if share&&$viewer&&sharedRecipientSavePath({product_id,variant_id},p)}<Button variant="secondary" disabled={busy||loading} onclick={()=>saveSharedItem(product_id,variant_id)}>Lưu vào danh sách của tôi</Button>{/if}
+ {#if !share&&linked}<button class="link" aria-label={!p?'Xóa khỏi danh sách: '+savedReference(product_id,variant_id):undefined} disabled={busy} onclick={()=>mutate(()=>api(itemPath(linked!.id,product_id,variant_id),'DELETE'),'Đã xóa lựa chọn khỏi danh sách.')}>Xóa khỏi danh sách</button>
  {#if lists.length>1}<label>Thêm vào danh sách khác<select disabled={busy} onchange={e=>{const dest=e.currentTarget.value;e.currentTarget.value='';if(dest)void mutate(()=>api(itemPath(dest,product_id,variant_id),'PUT'),'Đã thêm vào danh sách.')}}><option value="">Chọn danh sách</option>{#each lists.filter(l=>l.id!==linked?.id) as l}<option value={l.id}>{l.name}</option>{/each}</select></label>{/if}{/if}
+ </div>{/if}
  </article>{/each}</div>
- </div></div><small aria-live="polite">{note}</small></div></section>
+ {#if !share&&!manage}<button class="action more desktop-copy" hidden={visible.length<=2} aria-expanded={expanded} onclick={()=>expanded=!expanded}>{expanded?'Thu gọn':'+ '+(visible.length-2)+' sản phẩm khác'}</button><button class="action more mobile-copy" hidden={visible.length<=1} aria-expanded={expanded} onclick={()=>expanded=!expanded}>{expanded?'Thu gọn':'+ '+(visible.length-1)+' sản phẩm khác'}</button>{/if}
+ </div></div><small aria-live="polite">{note}</small></section>

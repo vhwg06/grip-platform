@@ -1,0 +1,70 @@
+import type {Block,Kind} from './domain';
+import {editorialImage} from './public-presentation';
+export type Step = {heading:Block;body:Block[];number:string;title:string};
+export type ReadingGroup =
+ | {kind:'prose';blocks:Block[]}
+ | {kind:'paired';blocks:Block[];mediaFirst:boolean}
+ | {kind:'steps';steps:Step[]}
+ | {kind:'commerce';blocks:Block[];actions:Block[]}
+ | {kind:'actions';blocks:Block[]}
+ | {kind:'related';blocks:Block[]}
+ | {kind:'media';block:Block};
+const text=(b:Block|undefined):boolean=>!!b&&['heading','paragraph','callout'].includes(b.kind);
+const body=(b:Block|undefined):boolean=>!!b&&['paragraph','callout'].includes(b.kind);
+const product=(b:Block|undefined):boolean=>!!b&&(b.kind==='product'||b.kind==='products');
+const action=(b:Block|undefined):boolean=>!!b&&(b.kind==='category'||b.kind==='business');
+const related=(b:Block|undefined):boolean=>!!b&&b.kind==='related';
+/** Use only a leading authored image as the reading hero; adjacent leading
+ * paragraphs remain in their original editorial order before that image. */
+export function readingHero(blocks:Block[],preview=false){
+ let i=0;
+ while(blocks[i]?.kind==='paragraph')i++;
+ const image=blocks[i]&&editorialImage(blocks[i],preview);
+ return image?{image,paragraphs:blocks.slice(0,i),rest:blocks.slice(i+1)}:{image:undefined,paragraphs:[],rest:blocks};
+}
+/** Group contiguous blocks without sorting or inventing their content.
+ * Presentation can place adjacent text/media side by side, while preserving
+ * underlying reading order and all semantic destinations. */
+export function readingGroups(blocks:Block[],kind:Kind,preview=false):ReadingGroup[]{
+ const out:ReadingGroup[]=[];let i=0,stepCount=0;
+ while(i<blocks.length){
+  const current=blocks[i];
+  if(kind==='guide'&&current.kind==='heading'){
+   let j=i;const steps:Step[]=[];
+   while(blocks[j]?.kind==='heading'){
+    const heading=blocks[j++],content:Block[]=[];
+    while(body(blocks[j]))content.push(blocks[j++]);
+    const prefix=heading.value.match(/^\s*(\d+)[.)]\s+(.+)$/s);
+    steps.push({heading,body:content,number:prefix?.[1]??String(stepCount+steps.length+1),title:prefix?.[2]??heading.value});
+   }
+   // Only an actual sequence of authored headings becomes a step grid.
+   if(steps.length>1){out.push({kind:'steps',steps});stepCount+=steps.length;i=j;continue;}
+  }
+  if(product(current)){
+   const refs:Block[]=[],actions:Block[]=[];
+   while(product(blocks[i]))refs.push(blocks[i++]);
+   while(action(blocks[i]))actions.push(blocks[i++]);
+   out.push({kind:'commerce',blocks:refs,actions});continue;
+  }
+  if(action(current)){const group:Block[]=[];while(action(blocks[i]))group.push(blocks[i++]);out.push({kind:'actions',blocks:group});continue;}
+  if(related(current)){const group:Block[]=[];while(related(blocks[i]))group.push(blocks[i++]);out.push({kind:'related',blocks:group});continue;}
+  if(current.kind==='media'){
+   if(editorialImage(current,preview)&&text(blocks[i+1])){
+    const group=[blocks[i++]];if(blocks[i]?.kind==='heading')group.push(blocks[i++]);
+    while(body(blocks[i]))group.push(blocks[i++]);
+    out.push({kind:'paired',blocks:group,mediaFirst:true});continue;
+   }
+   out.push({kind:'media',block:current});i++;continue;
+  }
+  if(text(current)){
+   const group:Block[]=[];if(current.kind==='heading')group.push(blocks[i++]);
+   while(body(blocks[i]))group.push(blocks[i++]);
+   if(blocks[i]&&editorialImage(blocks[i],preview)){
+    group.push(blocks[i++]);out.push({kind:'paired',blocks:group,mediaFirst:false});
+   }else out.push({kind:'prose',blocks:group});
+   continue;
+  }
+  i++;
+ }
+ return out;
+}

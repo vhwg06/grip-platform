@@ -22,6 +22,34 @@ pub fn unauth()->Error{Error(StatusCode::UNAUTHORIZED,"Vui lòng đăng nhập."
 pub fn notfound()->Error{Error(StatusCode::NOT_FOUND,"Không tìm thấy.")}
 pub fn conflict(msg:&'static str)->Error{Error(StatusCode::CONFLICT,msg)}
 pub fn text_in(s:&str,min:usize,max:usize)->bool{let n=s.trim().chars().count(); n>=min && n<=max && !s.contains('\0')}
+/// Existing lookup normalization: preserve all legacy formatting tolerance,
+/// but enforce the same usable ASCII digit count for new buyer contact.
+pub fn lookup_phone_digits(raw:&str)->Option<String>{
+ let digits:String=raw.chars().filter(char::is_ascii_digit).collect();
+ (7..=18).contains(&digits.len()).then_some(digits)
+}
+/// Preserve the shopper's existing accepted format (digits, space and plus),
+/// validate the trimmed display value without rewriting it or inferring geography.
+pub fn buyer_phone_valid(raw:&str)->bool{
+ let phone=raw.trim();
+ (7..=24).contains(&phone.len())&&phone.bytes().all(|b|b.is_ascii_digit()||b==b' '||b==b'+')&&lookup_phone_digits(phone).is_some()
+}
+#[cfg(test)]
+mod phone_contact_tests{
+ use super::*;
+ #[test]fn buyer_bounds_and_existing_format(){
+  for v in ["1234567","123456789012345678","  +84 901 234 567  ","+123456789012345678     "] {assert!(buyer_phone_valid(v),"{v}")}
+  for v in ["","090123","       ","+++++++","1234567890123456789","1234567abc","090-123-4567","１２３４５６７","1234567\t9","1234567\0"]{assert!(!buyer_phone_valid(v),"{v}")}
+  assert!(!buyer_phone_valid("1 2 3 4 5 6 7 8 9 0 1 2 3"));
+ }
+ #[test]fn lookup_preserves_legacy_normalization(){
+  assert_eq!(lookup_phone_digits("+84 (90)-123.4567").as_deref(),Some("84901234567"));
+  assert_eq!(lookup_phone_digits("a1234567b").as_deref(),Some("1234567"));
+  assert!(lookup_phone_digits("１２３４５６７").is_none());
+  assert!(lookup_phone_digits("123456").is_none());
+  assert!(lookup_phone_digits("1234567890123456789").is_none());
+ }
+}
 pub fn valid_id(s:&str)->bool{(1..=90).contains(&s.len()) && s.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'-'||b==b'_')}
 pub fn email_ok(s:&str)->bool{s.len()<=254 && s.split_once('@').is_some_and(|(a,b)|!a.is_empty()&&b.contains('.')&&!b.contains('@'))&&!s.chars().any(char::is_whitespace)}
 pub fn cookie_id(headers:&HeaderMap,name:&str)->Option<Uuid>{

@@ -20,8 +20,14 @@ fn validate(v:&Input)->Result<()>{
  if v.swatch.as_ref().is_some_and(|s|!matches!(v.kind.as_str(),"finish"|"option")||!s.starts_with('/')||s.starts_with("//")||s.contains('\\')||s.len()>512){return Err(bad("INVALID_SWATCH"))}Ok(())
 }
 async fn save(a:App,id:Option<Uuid>,v:Input)->Result<Json<Ref>>{validate(&v)?;let mut tx=a.db.begin().await?;
- // Serialize hierarchy changes, including simultaneous opposite reparent commands.
- sqlx::query("LOCK TABLE catalog_refs IN SHARE ROW EXCLUSIVE MODE").execute(&mut *tx).await?;
+ // Pack changes have no hierarchy. Lock affected product rows first (same order as
+ // SKU/fixed-reference commands and purchase validation). Do not rewrite variant text.
+ let affected:Vec<String>=if v.kind=="pack" {if let Some(id)=id{
+  sqlx::query_scalar("SELECT p.id FROM products p WHERE EXISTS(SELECT 1 FROM catalog_current_variants cv WHERE cv.product_id=p.id AND cv.pack_reference_id=$1) ORDER BY p.id FOR UPDATE OF p").bind(id).fetch_all(&mut *tx).await?
+ }else{vec![]}}else{
+  // Serialize hierarchy changes, including simultaneous opposite reparent commands.
+  sqlx::query("LOCK TABLE catalog_refs IN SHARE ROW EXCLUSIVE MODE").execute(&mut *tx).await?;vec![]
+ };
  let old=if let Some(id)=id{Some(sqlx::query_as::<_,Ref>("SELECT * FROM catalog_refs WHERE id=$1").bind(id).fetch_one(&mut *tx).await?)}else{None};
  if let Some(o)=&old{
  if Some(o.revision)!=v.revision{return Err(conflict("STALE_REFERENCE"))}
@@ -37,7 +43,10 @@ async fn save(a:App,id:Option<Uuid>,v:Input)->Result<Json<Ref>>{validate(&v)?;le
  }
  let r=sqlx::query_as::<_,Ref>("INSERT INTO catalog_refs(id,kind,code,name,description,position,active,parent_id,value_kind,unit,target_kind,swatch,selling_unit,quantity,base_unit) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) ON CONFLICT(id) DO UPDATE SET code=excluded.code,name=excluded.name,description=excluded.description,position=excluded.position,active=excluded.active,parent_id=excluded.parent_id,value_kind=excluded.value_kind,unit=excluded.unit,target_kind=excluded.target_kind,swatch=excluded.swatch,selling_unit=excluded.selling_unit,quantity=excluded.quantity,base_unit=excluded.base_unit,revision=catalog_refs.revision+1 RETURNING *")
  .bind(key).bind(&v.kind).bind(v.code).bind(v.name.trim()).bind(v.description.trim()).bind(v.position).bind(v.active.unwrap_or(true)).bind(v.parent_id).bind(v.value_kind).bind(v.unit).bind(v.target_kind).bind(v.swatch).bind(v.selling_unit).bind(v.quantity).bind(v.base_unit).fetch_one(&mut *tx).await?;
- if r.kind=="pack"&&old.as_ref().is_some_and(|o|o.name!=r.name){sqlx::query("UPDATE sellable_variants v SET pack=$2 FROM catalog_variant_pack_refs a WHERE (v.product_id,v.variant_id)=(a.product_id,a.variant_id) AND a.pack_id=$1").bind(key).bind(&r.name).execute(&mut *tx).await?;}
+ if r.kind=="pack"&&!affected.is_empty(){
+  sqlx::query("UPDATE products SET revision=revision+1 WHERE id=ANY($1)").bind(&affected).execute(&mut *tx).await?;
+  sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=ANY($1)").bind(&affected).execute(&mut *tx).await?;
+ }
  if r.kind=="category"&&old.as_ref().is_some_and(|o|o.name!=r.name){sqlx::query("UPDATE products p SET category=$2 FROM catalog_ref_categories c WHERE p.id=c.product_id AND c.category_id=$1").bind(key).bind(&r.name).execute(&mut *tx).await?;}
  tx.commit().await?;if r.kind=="category"||r.kind=="pack"{use redis::AsyncCommands;let mut c=a.cache.clone();let _:redis::RedisResult<u64>=c.incr("grip:catalog:generation",1).await;}Ok(Json(r))
 }
@@ -75,7 +84,7 @@ async fn fixed_set(State(a):State<App>,Path((pid,did)):Path<(String,Uuid)>,Json(
  sqlx::query("UPDATE catalog_refs SET ever_used=true WHERE id=$1 OR id=$2").bind(did).bind(target).execute(&mut *tx).await?;
  sqlx::query("INSERT INTO catalog_fixed_values(product_id,definition_id,value,reference_id) VALUES($1,$2,$3,$4) ON CONFLICT(product_id,definition_id) DO UPDATE SET value=excluded.value,reference_id=excluded.reference_id").bind(&pid).bind(did).bind(&normalized).bind(target).execute(&mut *tx).await?;
  let rev:i64=sqlx::query_scalar("UPDATE products SET revision=revision+1 WHERE id=$1 RETURNING revision").bind(&pid).fetch_one(&mut *tx).await?;sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=$1").bind(&pid).execute(&mut *tx).await?;
- tx.commit().await?;Ok(Json(json!({"definition_id":did,"value":normalized,"reference_id":target,"revision":rev})))
+ tx.commit().await?;crate::common::increment_catalog(&a).await;Ok(Json(json!({"definition_id":did,"value":normalized,"reference_id":target,"revision":rev})))
 }
 #[derive(Deserialize)]struct PackInput{revision:i64,pack_id:Uuid}
 async fn pack_set(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json(v):Json<PackInput>)->Result<Json<Value>>{
@@ -98,4 +107,55 @@ async fn pack_set(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json
  tx.commit().await?;crate::common::increment_catalog(&a).await;Ok(Json(json!({"revision":revision,"variant_id":vid,"pack_id":r.id,"pack":r.name})))
 }
 async fn refuse_delete(State(a):State<App>,Path(id):Path<Uuid>)->Result<Json<Value>>{let r=sqlx::query_as::<_,Ref>("SELECT * FROM catalog_refs WHERE id=$1").bind(id).fetch_optional(&a.db).await?.ok_or_else(notfound)?;Err(conflict(if r.kind=="option"&&r.ever_used{"ATTRIBUTE_OPTION_IN_USE"}else{"REFERENCE_DELETE_NOT_SUPPORTED"}))}
-pub fn staff()->Router<App>{Router::new().route("/admin/references",get(list).post(create)).route("/admin/references/{id}",axum::routing::put(edit).delete(refuse_delete)).route("/admin/products/{pid}/fixed-values",get(fixed_list)).route("/admin/products/{pid}/fixed-values/{did}",axum::routing::put(fixed_set)).route("/admin/products/{pid}/typed-variants/{vid}/pack",axum::routing::put(pack_set))}
+pub fn staff()->Router<App>{Router::new().route("/admin/references",get(list).post(create)).route("/admin/references/{id}",axum::routing::put(edit).delete(refuse_delete)).route("/admin/products/{pid}/fixed-values",get(fixed_list)).route("/admin/products/{pid}/fixed-values/{did}",axum::routing::put(fixed_set)).route("/admin/products/{pid}/typed-variants/{vid}/pack",axum::routing::put(pack_set)).route("/admin/products/{id}/readiness",get(readiness_one)).route("/admin/readiness/products",get(readiness_list))}
+
+#[derive(Clone,Debug,Serialize)]
+pub struct ReadinessIssue{pub code:&'static str,pub scope:&'static str,pub target_id:String,pub section:&'static str,pub field:&'static str,pub message:&'static str}
+#[derive(Clone,Debug,Serialize)]
+pub struct Readiness{pub ready:bool,pub passed_count:usize,pub total_count:usize,pub blockers:Vec<ReadinessIssue>,pub warnings:Vec<ReadinessIssue>}
+#[derive(FromRow)]
+struct ReadinessFacts{id:String,name_ok:bool,category_ok:bool,primary_ok:bool,default_id:Option<String>,default_ready:bool,sale_ready:bool,dimensions_ok:bool,scope_ok:bool,fixed_ok:bool,option_counts:Vec<i64>}
+const READINESS_SQL:&str=r#"SELECT p.id,length(trim(p.name))>0 AS name_ok,
+ EXISTS(SELECT 1 FROM catalog_ref_categories pc JOIN catalog_refs c ON c.id=pc.category_id WHERE pc.product_id=p.id AND c.active AND c.kind='category') AS category_ok,
+ length(trim(coalesce(p.image,'')))>0 AS primary_ok,p.default_variant_id AS default_id,
+ EXISTS(SELECT 1 FROM catalog_public_ready_variants r WHERE r.product_id=p.id AND r.variant_id=p.default_variant_id) AS default_ready,
+ EXISTS(SELECT 1 FROM sellable_variants v WHERE v.product_id=p.id AND v.active AND v.price_vnd>0 AND (NOT EXISTS(SELECT 1 FROM catalog_model_schema s WHERE s.product_id=p.id) OR EXISTS(SELECT 1 FROM catalog_typed_ready t WHERE t.product_id=v.product_id AND t.variant_id=v.variant_id))) AS sale_ready,
+ NOT EXISTS(SELECT 1 FROM catalog_model_dimensions d WHERE d.product_id=p.id AND NOT EXISTS(SELECT 1 FROM catalog_dimension_options o WHERE o.product_id=d.product_id AND o.definition_id=d.definition_id)) AS dimensions_ok,
+ NOT EXISTS(SELECT 1 FROM catalog_fixed_values f WHERE f.product_id=p.id AND (EXISTS(SELECT 1 FROM catalog_model_dimensions d WHERE d.product_id=f.product_id AND d.definition_id=f.definition_id) OR EXISTS(SELECT 1 FROM catalog_technical_definitions t WHERE t.product_id=f.product_id AND t.definition_id=f.definition_id))) AS scope_ok,
+ NOT EXISTS(SELECT 1 FROM catalog_fixed_values f JOIN catalog_refs d ON d.id=f.definition_id LEFT JOIN catalog_refs r ON r.id=f.reference_id WHERE f.product_id=p.id AND (d.kind<>'definition' OR (d.value_kind='enum' AND (r.id IS NULL OR r.kind<>'option' OR r.parent_id IS DISTINCT FROM d.id)) OR (d.value_kind='master_reference' AND (r.id IS NULL OR r.kind IS DISTINCT FROM d.target_kind)))) AS fixed_ok,
+ ARRAY(SELECT count(o.option_key)::bigint FROM catalog_model_dimensions d LEFT JOIN catalog_dimension_options o ON (o.product_id,o.definition_id)=(d.product_id,d.definition_id) WHERE d.product_id=p.id GROUP BY d.definition_id,d.position ORDER BY d.position) AS option_counts FROM products p"#;
+fn from_facts(f:ReadinessFacts)->Readiness{
+ let issue=|code,scope,target_id,section,field,message|ReadinessIssue{code,scope,target_id,section,field,message};
+ let p=||f.id.clone();let mut blockers=Vec::new();let total_count=8;
+ let checks=[
+ (f.name_ok,"MISSING_NAME","overview","name","Nhập tên sản phẩm."),
+ (f.category_ok,"INVALID_CATEGORY","overview","category","Chọn danh mục đang hoạt động."),
+ (f.fixed_ok,"INVALID_FIXED_ATTRIBUTE","fixed-values","fixed_values","Kiểm tra giá trị thuộc tính cố định."),
+ (f.scope_ok,"ATTRIBUTE_SCOPE_CONFLICT","fixed-values","definition","Mỗi thuộc tính chỉ được sử dụng trong một vai trò."),
+ (f.dimensions_ok,"INVALID_VARIANT_DIMENSION","variants","dimensions","Kiểm tra nhóm tùy chọn và các giá trị hợp lệ."),
+ (f.primary_ok,"MISSING_PRIMARY_MEDIA","media","primary_image","Thêm ảnh chính của sản phẩm."),
+ (f.sale_ready,"NO_SALE_READY_VARIANT","variants","variants","Thiết lập ít nhất một phiên bản hoạt động với giá bán hợp lệ.")];
+ for (passed,code,section,field,message) in checks{if !passed{blockers.push(issue(code,"product_model",p(),section,field,message))}}
+ if f.default_id.is_none(){blockers.push(issue("DEFAULT_VARIANT_REQUIRED","product_model",p(),"default-variant","default_variant_id","Chọn phiên bản mặc định đang sẵn sàng bán."));}
+ else if !f.default_ready{blockers.push(issue("DEFAULT_VARIANT_NOT_SALE_READY","variant",f.default_id.clone().unwrap_or_default(),"default-variant","default_variant_id","Phiên bản mặc định chưa đủ điều kiện bán."));}
+ let mut warnings=vec![];
+ if f.option_counts.iter().fold(1i64,|acc,n|acc.saturating_mul(*n))>100{warnings.push(issue("VARIANT_COMBINATION_WARNING","product_model",p(),"variants","dimensions","Có hơn 100 tổ hợp. Kiểm tra các phiên bản cần tạo."))}
+ Readiness{ready:blockers.is_empty(),passed_count:total_count-blockers.len(),total_count,blockers,warnings}
+}
+pub async fn readiness_in(tx:&mut Tx<'_>,pid:&str)->Result<Readiness>{
+ let f=sqlx::query_as::<_,ReadinessFacts>(&format!("{READINESS_SQL} WHERE p.id=$1")).bind(pid).fetch_one(&mut **tx).await?;
+ Ok(from_facts(f))
+}
+async fn readiness_one(State(a):State<App>,Path(id):Path<String>)->Result<Json<Readiness>>{let mut tx=a.db.begin().await?;let result=readiness_in(&mut tx,&id).await?;tx.commit().await?;Ok(Json(result))}
+async fn readiness_list(State(a):State<App>)->Result<Json<std::collections::BTreeMap<String,Readiness>>>{let facts=sqlx::query_as::<_,ReadinessFacts>(&format!("{READINESS_SQL} WHERE p.status='draft'")).fetch_all(&a.db).await?;Ok(Json(facts.into_iter().map(|f|(f.id.clone(),from_facts(f))).collect()))}
+
+#[cfg(test)]
+mod defensive_readiness_tests {
+ use super::*;
+ #[test]
+ fn existing_invalid_default_is_a_structured_publication_blocker() {
+  let r=from_facts(ReadinessFacts{id:"draft-existing".into(),name_ok:true,category_ok:true,primary_ok:true,default_id:Some("zero-price".into()),default_ready:false,sale_ready:true,dimensions_ok:true,scope_ok:true,fixed_ok:true,option_counts:vec![]});
+  assert!(!r.ready); assert_eq!(r.blockers.len(),1); let issue=&r.blockers[0];
+  assert_eq!(issue.code,"DEFAULT_VARIANT_NOT_SALE_READY"); assert_eq!(issue.scope,"variant"); assert_eq!(issue.target_id,"zero-price"); assert_eq!(issue.field,"default_variant_id");
+ }
+}

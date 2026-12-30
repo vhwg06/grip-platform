@@ -1,8 +1,9 @@
 import {apiBase,isLive} from '../../lib/api-config';
 import {applySchedules,assertUniqueSlug,documentOf,mutate,projectDoc,publicItems,saveDraft,schedule,validDocument,
- taxonomy,type Doc,type RecordItem,type PublicItem,type Mutation} from './domain';
+ taxonomy,type Doc,type RecordItem,type PublicItem,type Mutation,type CategoryOption} from './domain';
 import {seeds} from './seeds';
 import {products} from '../storefront/catalog';
+import {categoryLabel} from '../storefront/repository';
 export type StaffItem=Omit<RecordItem,'live'|'queued'>;
 const key='grip.content.v1';const taxKey='grip.content.taxonomy.v1';
 let localTags:string[]=[...taxonomy];
@@ -32,6 +33,7 @@ export const contentApi={
   if(!res.ok){let reason='Không thể tải ảnh.';try{reason=(await res.json()).error??reason;}catch{}throw new ContentError(res.status,reason);}
   return (await res.json()).value;
  },
+ categories:async(signal?:AbortSignal):Promise<CategoryOption[]>=>isLive?fetchJson('/content-categories','GET',undefined,signal):[...new Set(products.map(p=>p.category))].map(key=>({key,label:categoryLabel(key)})),
  taxonomy:async(signal?:AbortSignal):Promise<string[]>=>isLive?fetchJson('/content-taxonomy','GET',undefined,signal):tags(),
  addTag:async(label:string):Promise<string[]>=>isLive?fetchJson('/admin/content/taxonomy','POST',{label}):addTag(label),
  public:async(signal?:AbortSignal):Promise<PublicItem[]> => isLive?fetchJson('/content','GET',undefined,signal):publicItems(local.read()),

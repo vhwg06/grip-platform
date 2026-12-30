@@ -3,10 +3,15 @@ import os,socket,subprocess,time,uuid,urllib.parse,urllib.request,struct,zlib
 from playwright.sync_api import sync_playwright,expect
 api=os.environ['GRIP_TEST_API']; u=urllib.parse.urlparse(api)
 assert u.hostname in ('127.0.0.1','localhost'); slug='live-cms-'+uuid.uuid4().hex[:9]
-with socket.socket() as s:s.bind(('127.0.0.1',0)); port=s.getsockname()[1]
-base='http://127.0.0.1:'+str(port)
-env={**os.environ,'VITE_API_MODE':'live','VITE_API_BASE_URL':'/api/v1','GRIP_API_PROXY_TARGET':u.scheme+'://'+u.netloc}
-server=subprocess.Popen(['node','node_modules/vite/bin/vite.js','--host','127.0.0.1','--port',str(port),'--strictPort'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT)
+server=None
+base=os.environ.get('GRIP_TEST_WEB','').rstrip('/')
+if base:
+ assert urllib.parse.urlparse(base).hostname in ('127.0.0.1','localhost')
+else:
+ with socket.socket() as s:s.bind(('127.0.0.1',0)); port=s.getsockname()[1]
+ base='http://127.0.0.1:'+str(port)
+ env={**os.environ,'VITE_API_MODE':'live','VITE_API_BASE_URL':'/api/v1','GRIP_API_PROXY_TARGET':u.scheme+'://'+u.netloc}
+ server=subprocess.Popen(['node','node_modules/vite/bin/vite.js','--host','127.0.0.1','--port',str(port),'--strictPort'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT)
 try:
  for _ in range(80):
   try:
@@ -26,6 +31,7 @@ try:
   page.get_by_role('button',name='Thêm phân loại').click()
   expect(page.get_by_role('status').filter(has_text='Đã tạo phân loại')).to_be_visible()
   page.get_by_role('link',name='Tạo nội dung').click()
+  page.get_by_role('link',name='Chọn Bài viết ý tưởng',exact=True).click()
   page.get_by_role('checkbox',name=newtag,exact=True).check()
   page.get_by_label('Tiêu đề',exact=True).fill('Bài viết thử thực tế');page.get_by_label('Slug (đường dẫn công khai)').fill(slug)
   page.get_by_label('Giới thiệu',exact=True).fill('Mẫu kiểm thử tích hợp cục bộ.');page.locator('.block textarea').fill('Bản ghi kiểm thử tổng hợp.')
@@ -45,7 +51,7 @@ try:
   page.get_by_role('button',name='Xuất bản ngay').click();page.get_by_role('button',name='Xác nhận',exact=True).click()
   expect(page.get_by_role('status').filter(has_text='Đã cập nhật trạng thái')).to_be_visible()
   other.reload();expect(other.get_by_role('heading',name='Bài viết thử thực tế',exact=True)).to_be_visible()
-  expect(other.get_by_role('link',name=newtag,exact=True)).to_be_visible()
+  expect(other.locator('.content-reading .tags').get_by_role('link',name=newtag,exact=True)).to_be_visible()
   image=other.get_by_role('img',name='Hình tổng hợp kiểm thử')
   expect(image).to_be_visible()
   other.wait_for_function("Array.from(document.images).some(i=>i.alt==='Hình tổng hợp kiểm thử'&&i.complete&&i.naturalWidth===1)")
@@ -55,7 +61,7 @@ try:
   page.get_by_role('link',name='Nội dung nổi bật',exact=True).click()
   expect(page.get_by_role('heading',name='Nội dung nổi bật',exact=True)).to_be_visible()
   page.get_by_label('Vị trí',exact=True).select_option('available')
-  rank=page.get_by_label('Thứ tự Bài viết thử thực tế',exact=True);rank.fill('1')
+  rank=page.locator('.desktop-table').get_by_role('spinbutton',name='Thứ tự Bài viết thử thực tế',exact=True);rank.fill('1')
   page.get_by_role('button',name='Lưu vị trí',exact=True).click()
   expect(page.get_by_role('status').filter(has_text='Đã cập nhật vị trí nổi bật.')).to_be_visible()
   page.get_by_label('Vị trí',exact=True).select_option('featured')
@@ -71,4 +77,4 @@ try:
   assert not errors,errors;b.close()
  print('PASS: live Svelte + Rust + PG + Redis; guest denied staff, private draft and uploaded media, publish and archive from browser, separate anonymous mobile visitor sees only live content')
 finally:
- server.terminate();server.wait(timeout=12)
+ if server:server.terminate();server.wait(timeout=12)

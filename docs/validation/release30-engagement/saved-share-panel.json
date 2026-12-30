@@ -1,0 +1,266 @@
+{
+  "base": "1aea8bc05ff45f1b5a7a93edc4ec811a2ddf23ec",
+  "source_tier": "Existing corroborated native-size composite crops 1001:9466/9467 desktop720x520 and 9468/9469 mobile390x620; not direct originals or full-page pixel proof. No source retrieval, transfer or source bytes.",
+  "before_actual": [
+    {
+      "state": "private",
+      "width": 1440,
+      "panel": {
+        "x": 448,
+        "y": 408,
+        "width": 912,
+        "height": 252
+      },
+      "enable": {
+        "x": 472,
+        "y": 520,
+        "width": 864,
+        "height": 48
+      },
+      "close": {
+        "x": 472,
+        "y": 588,
+        "width": 864,
+        "height": 48
+      }
+    },
+    {
+      "state": "private",
+      "width": 390,
+      "panel": {
+        "x": 24,
+        "y": 512,
+        "width": 342,
+        "height": 256
+      },
+      "enable": {
+        "x": 44,
+        "y": 636,
+        "width": 302,
+        "height": 48
+      },
+      "close": {
+        "x": 44,
+        "y": 700,
+        "width": 302,
+        "height": 48
+      }
+    },
+    {
+      "state": "enabled",
+      "width": 1440,
+      "panel": {
+        "x": 448,
+        "y": 408,
+        "width": 912,
+        "height": 296
+      },
+      "access": {
+        "x": 472,
+        "y": 520,
+        "width": 864,
+        "height": 24
+      },
+      "revoke": {
+        "x": 472,
+        "y": 564,
+        "width": 864,
+        "height": 48
+      },
+      "close": {
+        "x": 472,
+        "y": 632,
+        "width": 864,
+        "height": 48
+      }
+    },
+    {
+      "state": "enabled",
+      "width": 390,
+      "panel": {
+        "x": 24,
+        "y": 512,
+        "width": 342,
+        "height": 272
+      },
+      "access": {
+        "x": 44,
+        "y": 612,
+        "width": 302,
+        "height": 24
+      },
+      "revoke": {
+        "x": 44,
+        "y": 652,
+        "width": 302,
+        "height": 48
+      },
+      "close": {
+        "x": 44,
+        "y": 716,
+        "width": 302,
+        "height": 48
+      }
+    }
+  ],
+  "after_actual": [
+    {
+      "width": 1440,
+      "state": "private",
+      "reference": "1001:9466",
+      "panel": {
+        "x": 448,
+        "y": 408,
+        "width": 720,
+        "height": 520
+      },
+      "heading": {
+        "x": 24,
+        "y": 23,
+        "width": 672,
+        "height": 28
+      },
+      "explanation": {
+        "x": 24,
+        "y": 111,
+        "width": 672,
+        "height": 92
+      },
+      "enable": {
+        "x": 24,
+        "y": 235,
+        "width": 224,
+        "height": 44
+      },
+      "copy_present": false,
+      "access_present": false
+    },
+    {
+      "width": 1440,
+      "state": "enabled",
+      "reference": "1001:9467",
+      "panel": {
+        "x": 448,
+        "y": 408,
+        "width": 720,
+        "height": 520
+      },
+      "heading": {
+        "x": 24,
+        "y": 23,
+        "width": 672,
+        "height": 28
+      },
+      "explanation": {
+        "x": 24,
+        "y": 111,
+        "width": 672,
+        "height": 92
+      },
+      "copy_control": {
+        "x": 24,
+        "y": 235,
+        "width": 184,
+        "height": 44
+      },
+      "revoke": {
+        "x": 224,
+        "y": 235,
+        "width": 134,
+        "height": 44
+      },
+      "read_only_control_present": true,
+      "copy_control_focused_only": true,
+      "link_or_clipboard_read": false,
+      "enable_put_count": 1
+    },
+    {
+      "width": 1440,
+      "state": "revoked",
+      "revoke_put_count": 1,
+      "private_controls_restored": true,
+      "focus_return": true,
+      "no_access_or_copy_action": true
+    },
+    {
+      "width": 390,
+      "state": "private",
+      "reference": "1001:9468",
+      "panel": {
+        "x": 0,
+        "y": 512,
+        "width": 390,
+        "height": 620
+      },
+      "heading": {
+        "x": 24,
+        "y": 23,
+        "width": 342,
+        "height": 28
+      },
+      "explanation": {
+        "x": 24,
+        "y": 129,
+        "width": 342,
+        "height": 20
+      },
+      "enable": {
+        "x": 24,
+        "y": 163,
+        "width": 224,
+        "height": 44
+      },
+      "copy_present": false,
+      "access_present": false
+    },
+    {
+      "width": 390,
+      "state": "enabled",
+      "reference": "1001:9469",
+      "panel": {
+        "x": 0,
+        "y": 512,
+        "width": 390,
+        "height": 620
+      },
+      "heading": {
+        "x": 24,
+        "y": 23,
+        "width": 342,
+        "height": 28
+      },
+      "explanation": {
+        "x": 24,
+        "y": 107,
+        "width": 342,
+        "height": 20
+      },
+      "copy_control": {
+        "x": 24,
+        "y": 141,
+        "width": 184,
+        "height": 44
+      },
+      "revoke": {
+        "x": 24,
+        "y": 201,
+        "width": 134,
+        "height": 44
+      },
+      "read_only_control_present": true,
+      "copy_control_focused_only": true,
+      "link_or_clipboard_read": false,
+      "enable_put_count": 1
+    },
+    {
+      "width": 390,
+      "state": "revoked",
+      "revoke_put_count": 1,
+      "private_controls_restored": true,
+      "focus_return": true,
+      "no_access_or_copy_action": true
+    }
+  ],
+  "clipboard_contract": "Explicit owner click only writes to local browser clipboard using previously authorized opaque ref and app mount path. Pure unit tests use dummy reference/writer only. Actual browser verified visible enabled control and keyboard focus but did not invoke clipboard copy, access link, read href/token/clipboard, navigate recipient or transmit. Failure/unsupported helper returns false and UI displays a truthful local message. Actual clipboard invocation remains independently unverified.",
+  "limitations": "Existing read-only access and close controls intentionally retained (source crop has copy and revoke only). Mobile private explanatory sentence wraps causing CTA relative y163 vs source y144; source structure addressed, no exact parity claim. No order/review or outbound actions. Combined create/empty/delete E2E rerun passed."
+}

@@ -1,0 +1,3 @@
+# R30 Order Tracking integrated checkpoint (not final)
+
+Exact R29 base `33023d0025bb335431420fb5a5b6c2f1b1d0c417`; exact owner `a090408d157ebb122fb87cbb5b85d42f71871bcd`, 4 disjoint paths. Actual local production-static one obvious synthetic nonexistent reference only, real 404 and same failed state resize720/390/1440; inputs retained, generic safe notice and focus/retry, zero unexpected writes. FE68/68, Svelte0/0, LIVE build. Optional bounded own-history regression hit timeout awaiting initial GET /orders/page?limit=10 after Account recent history link (no lookup). Pending owner diagnosis, not claimed pass or frozen acceptance. Remaining lanes pending; no orders/reviews, enumeration, or outbound.

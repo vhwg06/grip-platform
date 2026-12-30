@@ -2,10 +2,10 @@ import { isLive, apiBase } from '../../lib/api-config';
 export const LIVE = isLive;
 
 export class ApiError extends Error {
-  constructor(public status: number, message: string) { super(message); }
+  constructor(public status: number, message: string, public body?:unknown) { super(message); }
 }
 
-export async function api<T>(path: string, method = 'GET', payload?: unknown): Promise<T> {
+export async function api<T>(path: string, method = 'GET', payload?: unknown, captureConflict=false): Promise<T> {
   const response = await fetch(apiBase + path, {
     method, credentials: 'include',
     headers: payload === undefined ? { Accept: 'application/json' } : { Accept: 'application/json', 'Content-Type': 'application/json' },
@@ -17,7 +17,8 @@ export async function api<T>(path: string, method = 'GET', payload?: unknown): P
       : response.status === 409 ? 'Dữ liệu đã thay đổi hoặc email đã được sử dụng.'
       : response.status === 400 || response.status === 422 ? 'Vui lòng kiểm tra các trường vừa nhập.'
       : 'Chưa thể hoàn tất thao tác. Vui lòng thử lại.';
-    throw new ApiError(response.status, msg);
+    const body=captureConflict&&response.status===409?await response.json().catch(()=>undefined):undefined;
+    throw new ApiError(response.status, msg,body);
   }
   if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;

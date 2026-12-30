@@ -1,3 +1,4 @@
+import type {PackDetails} from '../commerce/domain';
 /** Catalog fixtures from the GRIP browse sample (Figma 864:4562).
  * Prices are integer VND, never cents. Keep unreleased inventory out of this list. */
 export const ASSETS = {
@@ -13,14 +14,14 @@ export type Category = string;
 export type Sort = 'relevant' | 'price-asc' | 'price-desc' | 'name';
 export type SourceValue=string|boolean|{amount:number;unit:string};
 export type TypedDim={definition_id:string;code:string;label:string;role:string;values:{value:SourceValue;key:string;label:string;active:boolean}[]};
-export type CatalogVariant = {typed_selection?:Record<string,SourceValue>|null;technical?:{definition_id:string;label:string;value:unknown;reference_name?:string|null}[];id:string;sku:string;label:string;price_vnd:number; finish:string;size:string;pack:string;image?:string|null; available?:boolean};
+export type CatalogVariant = {typed_selection?:Record<string,SourceValue>|null;technical?:{definition_id:string;label:string;value:unknown;reference_name?:string|null}[];id:string;sku:string;label:string;price_vnd:number; finish:string;size:string;pack:string;pack_details?:PackDetails|null;image?:string|null; available?:boolean};
 export type Offer = {base:number;effective:number;name:string;validUntil?:string|null};
 export type GalleryImage = {id:string;path:string;alt:string;primary_image:boolean};
 export type Info = {key:string;title:string;summary:string;body:string};
 export interface CatalogProduct {
   id: string; name: string; price: number; description: string; image: string;
-  category: string; fixedValues?:{definition_id:string;label:string;value:unknown;reference_name?:string|null}[];typedDimensions?:TypedDim[];merchandising?:'new'|'hot'|'bestseller'|null;categoryLabel?:string;reason?:string;variantCount?:number; options: string; materials: string[]; finishes: string[]; slug?:string;defaultVariantId?:string;variants?:CatalogVariant[];offer?:Offer;
-  gallery?:GalleryImage[];information?:Info[];related?:{slug:string;name:string;reason:string}[];
+  category: string; fixedValues?:{definition_id:string;label:string;value:unknown;reference_name?:string|null}[];typedDimensions?:TypedDim[];merchandising?:'new'|'hot'|'bestseller'|null;categoryLabel?:string;reason?:string;variantCount?:number;startingPrice?:number; options: string; materials: string[]; finishes: string[]; slug?:string;defaultVariantId?:string;variants?:CatalogVariant[];offer?:Offer;
+  gallery?:GalleryImage[];information?:Info[];warrantySummary?:string|null;related?:{slug:string;name:string;reason:string}[];
 }
 export const products: CatalogProduct[] = [
   {id:'moc', name:'Ghế băng Mộc', price:3190000, description:'Sage · chân gỗ', image:ASSETS.bench, category:'bench', options:'3 màu · 2 kích thước',materials:['Gỗ','Vải dệt'], finishes:['Sage','Than','Đất nung']},

@@ -1,10 +1,12 @@
 <script lang="ts">
+ import './account-visual.css';import AccountConfirm from './AccountConfirm.svelte';
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
  import {savedSelections,refreshSavedSelections} from './selection-saved';import {myBusinesses,type Business} from './membership';import { onMount } from 'svelte'; import * as data from './account-data'; import {viewer} from './session';
- import {api,LIVE, messageOf } from './api'; import { signOut, type Person } from './session'; import { savedIds,refreshSaved } from './saved';import {orders as demoOrders} from '../commerce/cart';import {formatPrice} from '../storefront/catalog';
+ import {api,LIVE, messageOf } from './api'; import { signOut, type Person } from './session'; import { savedIds,refreshSaved } from './saved';import {orders as demoOrders} from '../commerce/cart';import {statusLabel} from '../commerce/order-view';import {orderPagePath,mergeOrderPage,RECENT_ORDER_SIZE,type OrderPage} from '../commerce/order-pagination';import {formatPrice} from '../storefront/catalog';
  import { loadValue, saveValue, isRecord } from './storage';
  import Membership from './Membership.svelte';
  let {url,person}:{url:URL;person:Person}=$props();
+ let navOpen=$state(false);
  let section=$derived(url.pathname.split('/')[2]||'overview');
  const sections = [['overview','Tổng quan'],['orders','Đơn hàng'],['delivery','Thông tin giao hàng'],['saved','Đã lưu'],['personal','Thông tin cá nhân'],['security','Đăng nhập & bảo mật'],['membership','Doanh nghiệp']];
  const hrefFor=(slug:string)=>slug==='overview'?'#/account':slug==='orders'?'#/orders':'#/account/'+slug;
@@ -12,20 +14,36 @@
  const seed:Address[]=[{id:'home',label:'Nhà',contact:'Minh Anh · 0900 000 001',address:'Địa chỉ mẫu tại Thành phố Hồ Chí Minh',primary:true},{id:'office',label:'Văn phòng',contact:'Minh Anh · 0900 000 001',address:'Địa chỉ văn phòng mẫu tại Hà Nội',primary:false}];
  const valid=(x:unknown):x is Address[]=>Array.isArray(x)&&x.length<=100&&x.every(v=>isRecord(v)&&['id','label','contact','address'].every(k=>typeof v[k]==='string')&&typeof v.primary==='boolean');
  let addresses=$state<Address[]>(LIVE?[]:loadValue('grip:v1:demo-delivery',seed,valid));
- let liveOrders=$state<{id:string;code:string;status:string;total_vnd:number;created_at:string}[]>([]),orderErr=$state(''),orderPending=$state(LIVE);
+ let addressesLoading=$state(LIVE),addressesError=$state('');
+ async function loadAddresses(){addressesLoading=true;addressesError='';try{addresses=await data.getAddresses()}catch(e){addressesError=messageOf(e)}finally{addressesLoading=false}}
+
+ type RecentOrder={id:string;code:string;status:string;total_vnd:number;created_at:string};
+ let liveOrders=$state<RecentOrder[]>([]),orderErr=$state(''),orderPending=$state(LIVE),orderNonce=$state(0);
+ $effect(()=>{
+   const route=section,account=person.id;void orderNonce;
+   liveOrders=[];orderErr='';
+   if(!LIVE||route!=='overview'){orderPending=false;return}
+   let current=true;orderPending=true;
+   void api<OrderPage<RecentOrder>>(orderPagePath(RECENT_ORDER_SIZE)).then(page=>{
+     if(current&&person.id===account)liveOrders=mergeOrderPage([],page,null,RECENT_ORDER_SIZE).orders;
+   }).catch(e=>{if(current)orderErr=messageOf(e)}).finally(()=>{if(current)orderPending=false});
+   return ()=>{current=false};
+ });
  let previewOrders=$derived(LIVE?liveOrders.slice(0,2):$demoOrders.slice(0,2).map(o=>({id:o.id,code:o.id,status:o.status,total_vnd:o.total,created_at:o.createdAt})));
  let oldPassword=$state(''),newPassword=$state(''),editCredential=$state(false),securityNote=$state('');
  async function changePassword(e:SubmitEvent){e.preventDefault();if(!LIVE||busy)return;busy=true;actionError='';try{await api('/me/password','POST',{current_password:oldPassword,new_password:newPassword});editCredential=false;securityNote='Đã đổi mật khẩu và cập nhật phiên đăng nhập.'}catch(e){actionError=messageOf(e)}finally{busy=false;oldPassword='';newPassword=''}}
  let businesses=$state<Business[]>([]),activeBusinesses=$derived(businesses.filter(b=>b.status==='active'));
  let currentAddress=$derived(addresses.find(x=>x.primary));
- let nickname=$state(''),phone=$state(''),personEdit=$state(false),profileMsg=$state(''),actionError=$state('');
+ let nickname=$state(''),phone=$state(''),personEdit=$state(false),profileMsg=$state(''),profileActionError=$state(''),actionError=$state('');
  let demoProfile=$state(loadValue('grip:v1:demo-personal',{name:'Minh Anh',phone:''},(x:unknown):x is {name:string;phone:string}=>isRecord(x)&&typeof x.name==='string'&&typeof x.phone==='string'));
  let liveProfile=$state<data.ProfileDto|null>(null),busy=$state(false);
+ let profileLoading=$state(LIVE),profileError=$state('');
+ async function loadProfile(){profileLoading=true;profileError='';try{liveProfile=await data.getProfile()}catch(e){profileError=messageOf(e)}finally{profileLoading=false}}
+
  let display=$derived(LIVE?liveProfile?.display_name??person.display_name:demoProfile.name);
  onMount(()=>{void refreshSaved().catch(e=>actionError=messageOf(e));void refreshSavedSelections().catch(e=>actionError=messageOf(e));if(LIVE){
    void myBusinesses().then(bs=>businesses=bs).catch(e=>actionError=messageOf(e));
-   void api<typeof liveOrders>('/orders').then(rows=>liveOrders=rows).catch(e=>orderErr=messageOf(e)).finally(()=>orderPending=false);
-   void Promise.all([data.getProfile(),data.getAddresses()]).then(([p,ads])=>{liveProfile=p;addresses=ads}).catch(e=>actionError=messageOf(e))}});
+   void loadProfile();void loadAddresses()}});
  let addressEditor=$state<'add'|'edit'|'delete'|''>(''),addressId=$state(''),label=$state(''),contact=$state(''),address=$state(''),primary=$state(false);
  const resetAddress=()=>{addressEditor='';addressId='';actionError='';};
  function openAddress(action:'add'|'edit'|'delete',a?:Address){addressEditor=action;addressId=a?.id??'';label=a?.label??'';contact=a?.contact??'';address=a?.address??'';primary=a?.primary??!addresses.length;actionError='';}
@@ -34,42 +52,62 @@
   const entry={id:addressId||crypto.randomUUID(),label:label.trim(),contact:contact.trim(),address:address.trim(),primary};
   if(LIVE){busy=true;try{const fields={label:entry.label,contact:entry.contact,address:entry.address,primary};if(addressId)await data.editAddress(addressId,fields);else await data.createAddress(fields);addresses=await data.getAddresses();resetAddress()}catch(e){actionError=messageOf(e)}finally{busy=false}return}
   const other=addresses.filter(a=>a.id!==entry.id).map(a=>primary?{...a,primary:false}:a);saveAddresses([...other,entry]);resetAddress();}
- async function removeCurrent(){if(busy)return;busy=true;try{if(LIVE){await data.deleteAddress(addressId);addresses=await data.getAddresses()}else saveAddresses(addresses.filter(a=>a.id!==addressId));resetAddress()}catch(e){actionError=messageOf(e)}finally{busy=false}}
+ async function removeCurrent(){if(busy||addressEditor!=='delete'||!addressId)return;busy=true;try{if(LIVE){await data.deleteAddress(addressId);addresses=await data.getAddresses()}else saveAddresses(addresses.filter(a=>a.id!==addressId));resetAddress()}catch(e){actionError=messageOf(e)}finally{busy=false}}
  async function makePrimary(a:Address){if(busy)return;busy=true;try{if(LIVE){await data.editAddress(a.id,{label:a.label,contact:a.contact,address:a.address,primary:true});addresses=await data.getAddresses()}else saveAddresses(addresses.map(x=>({...x,primary:x.id===a.id})))}catch(e){actionError=messageOf(e)}finally{busy=false}}
- async function saveProfile(e:SubmitEvent){e.preventDefault();if(busy||!nickname.trim())return;busy=true;try{if(LIVE){liveProfile=await data.setProfile(nickname.trim(),phone.trim());viewer.set(liveProfile)}else{demoProfile={name:nickname.trim(),phone:phone.trim()};saveValue('grip:v1:demo-personal',$state.snapshot(demoProfile))}personEdit=false;profileMsg='Đã lưu thay đổi.'}catch(e){actionError=messageOf(e)}finally{busy=false}}
+ function editProfile(){nickname=display;phone=LIVE?liveProfile?.phone??'':demoProfile.phone;profileMsg='';profileActionError='';personEdit=true;}
+ function cancelProfileEdit(){if(busy)return;profileActionError='';personEdit=false;}
+ async function saveProfile(e:SubmitEvent){e.preventDefault();if(busy)return;profileMsg='';profileActionError='';if(!nickname.trim()){profileActionError='Vui lòng nhập họ tên.';return;}busy=true;try{if(LIVE){liveProfile=await data.setProfile(nickname.trim(),phone.trim());viewer.set(liveProfile)}else{demoProfile={name:nickname.trim(),phone:phone.trim()};saveValue('grip:v1:demo-personal',$state.snapshot(demoProfile))}personEdit=false;profileMsg='Đã lưu thay đổi.'}catch(e){profileActionError=messageOf(e)}finally{busy=false}}
  async function logout(){try{await signOut();savedIds.set([]);savedSelections.set([]);location.replace('#/account/sign-in');}catch(e){actionError=messageOf(e)}}
 </script>
 <section class={['ab account-page',{overview:section==='overview'}]}>
  <div class="account-grid">
- <nav class="nav" aria-label="Tài khoản"><strong style="padding:8px 24px">Tài khoản của tôi</strong>
- {#each sections as s}<a href={hrefFor(s[0])} class={{active:section===s[0]}} aria-current={section===s[0]?'page':undefined}>{s[1]}</a>{/each}
+ <div class="account-mobile-nav"><a href="#/account">← Tài khoản</a><button type="button" aria-expanded={navOpen} aria-controls="account-navigation" onclick={()=>navOpen=!navOpen}>Các mục tài khoản {navOpen?'−':'+'}</button></div>
+ <nav class={['nav',{expanded:navOpen}]} id="account-navigation" aria-label="Tài khoản"><strong style="padding:8px 24px">Tài khoản của tôi</strong>
+ {#each sections as s}<a href={hrefFor(s[0])} class={{active:section===s[0]}} aria-current={section===s[0]?'page':undefined} onclick={()=>navOpen=false}>{s[1]}</a>{/each}
  <button onclick={logout}>Đăng xuất</button></nav>
  <article class="stack">
  {#if section==='overview'}
   <header class="stack sm"><h1>Tài khoản của tôi</h1><p class="muted">Thông tin và hoạt động của bạn tại GRIP.</p></header>
-  <div class="wide overview-grid"><div class="stack overview-left"><h2 class="greeting">Xin chào, {display}</h2><div class="panel stack recent-orders"><h3>Đơn hàng gần đây</h3>{#if orderPending}<small>Đang tải đơn hàng…</small>{:else if orderErr}<p role="alert">{orderErr}</p>{:else}{#each previewOrders as o}<div class="line-item stack sm"><strong>{o.code}</strong><small>{new Date(o.created_at).toLocaleDateString('vi-VN')} · {formatPrice(o.total_vnd)} · {o.status}</small><a href={'#/orders/'+o.id} class="link">Xem chi tiết</a></div>{:else}<p class="muted">Bạn chưa có đơn hàng.</p>{/each}{/if}<a class="link" href="#/orders">Xem đơn hàng của tôi</a></div>
+  <div class="wide overview-grid"><div class="stack overview-left"><h2 class="greeting">Xin chào, {display}</h2><div class="panel stack recent-orders"><h3>Đơn hàng gần đây</h3>{#if orderPending}<small>Đang tải đơn hàng…</small>{:else if orderErr}<p role="alert">{orderErr}</p><Button compact variant="secondary" onclick={()=>orderNonce++}>Thử lại đơn hàng</Button>{:else}{#each previewOrders as o}<div class="line-item stack sm"><strong>{o.code}</strong><small>{new Date(o.created_at).toLocaleDateString('vi-VN')} · {formatPrice(o.total_vnd)} · {Object.hasOwn(statusLabel,o.status)?statusLabel[o.status]:'Trạng thái chưa xác định'}</small><a href={'#/orders/'+o.id} class="link">Xem chi tiết</a></div>{:else}<p class="muted">Bạn chưa có đơn hàng.</p>{/each}{/if}<a class="link" href="#/orders">Xem đơn hàng của tôi</a></div>
   <div class="panel between saved-shortcut"><div><h3>Đã lưu</h3><small>{$savedIds.length+$savedSelections.length} lựa chọn trong danh sách</small></div><a class="link" href="#/account/saved">Mở danh sách</a></div></div>
   <aside class="stack overview-aside"><div class="panel stack sm delivery-summary"><h3>Thông tin giao hàng</h3>{#if currentAddress}<strong>{currentAddress.label}</strong><small>{currentAddress.contact}</small><p>{currentAddress.address}</p>{:else}<p class="muted">Chưa có địa chỉ hiển thị.</p>{/if}<a class="link" href="#/account/delivery">Quản lý địa chỉ</a></div>
    <div class="panel stack sm personal-summary"><h3>Thông tin cá nhân</h3><p>{display}</p><small>{person.email}</small><a class="link" href="#/account/personal">Quản lý</a></div>
    <div class="panel stack sm business-summary"><h3>Doanh nghiệp</h3>{#if !LIVE}<strong>GRIP Studio</strong><small>Chủ sở hữu · Dữ liệu mẫu</small>{:else if activeBusinesses.length===1}<strong>{activeBusinesses[0].name}</strong><small>{activeBusinesses[0].role==='owner'?'Chủ sở hữu':activeBusinesses[0].role==='admin'?'Quản trị viên':'Thành viên'}</small>{:else if activeBusinesses.length>1}<p>{activeBusinesses.length} doanh nghiệp hoạt động</p>{:else}<small>Chưa có doanh nghiệp đang hoạt động.</small>{/if}<a class="link" href="#/account/membership">Quản lý doanh nghiệp</a><a class="link" href="#/business">Yêu cầu tư vấn và báo giá</a></div></aside></div>
  {:else if section==='delivery'}
-  <h1>Thông tin giao hàng</h1>
-  {#if addressEditor==='delete'}<div class="panel stack"><h2>Xóa địa chỉ “{label}”?</h2><p>Bạn sẽ không còn chọn được địa chỉ này trong sổ địa chỉ.</p><div class="row"><Button variant="secondary" onclick={resetAddress}>Giữ lại</Button><Button onclick={removeCurrent} disabled={busy}>Xóa địa chỉ</Button></div></div>
-  {:else if addressEditor}
+  <h1 class="account-detail-heading" tabindex="-1" data-account-confirm-focus>Thông tin giao hàng</h1>
+  {#if addressEditor==='delete'}<AccountConfirm kind="address" tone="danger" title="Xóa thông tin giao hàng?" description={'Thông tin '+label+' sẽ bị xóa khỏi các lần mua sau.'} compactDescription={label+' sẽ không còn dùng cho lần mua sau.'} confirmLabel="Xóa thông tin" {busy} error={actionError} onCancel={resetAddress} onConfirm={removeCurrent} consequence="Đơn hàng đã tạo sẽ không thay đổi."/>{/if}
+  {#if addressEditor&&addressEditor!=='delete'}
   <form class="panel stack" onsubmit={saveAddress}><h2>{addressEditor==='add'?'Thêm địa chỉ':'Chỉnh sửa địa chỉ'}</h2><Input label="Tên địa chỉ" bind:value={label} required maxlength={60}/><Input label="Người nhận và liên hệ" bind:value={contact} required maxlength={120}/><label>Địa chỉ<textarea bind:value={address} required maxlength={300}></textarea></label>
    <label style="display:flex;align-items:center"><input type="checkbox" bind:checked={primary}/> Đặt làm mặc định</label><div class="row"><Button type="submit" disabled={busy}>Lưu địa chỉ</Button><Button variant="secondary" onclick={resetAddress}>Hủy</Button></div></form>
+  {#if addressEditor==='add'}<p class="muted account-future-note delivery-add-future-note">Thông tin này có thể dùng cho các lần mua sau.</p>{/if}
+  {:else if addressesLoading}<p aria-busy="true" role="status">Đang tải thông tin giao hàng…</p>
+  {:else if addressesError}<div class="panel stack"><p role="alert">{addressesError}</p><Button variant="secondary" onclick={loadAddresses}>Thử lại thông tin giao hàng</Button></div>
+  {:else if !addresses.length}
+   <div class="delivery-empty stack">
+    <div class="delivery-empty-group">
+     <div class="delivery-empty-copy stack"><h2>Bạn chưa lưu thông tin giao hàng.</h2><p class="muted">Thêm thông tin để lần sau không phải nhập lại.</p></div>
+     <Button class="delivery-empty-add" onclick={()=>openAddress('add')}>Thêm địa chỉ</Button>
+    </div>
+    <p class="muted account-future-note">Thông tin này có thể dùng cho các lần mua sau.</p>
+   </div>
   {:else}<p class="muted">Quản lý địa chỉ nhận hàng. {LIVE?'':'Chỉ dùng thông tin mẫu trong bản demo.'}</p>
-   {#each addresses as a (a.id)}<div class="panel between"><div class="stack sm"><h3>{a.label}</h3>{#if a.primary}<span class="pill">Mặc định</span>{/if}<small>{a.contact}</small><p>{a.address}</p></div><div class="stack sm">{#if !a.primary}<button type="button" class="link" onclick={()=>makePrimary(a)} disabled={busy}>Đặt mặc định</button>{/if}<button type="button" class="link" onclick={()=>openAddress('edit',a)}>Chỉnh sửa</button><button type="button" class="link" onclick={()=>openAddress('delete',a)}>Xóa</button></div></div>{:else}<p class="panel">Bạn chưa lưu địa chỉ nào.</p>{/each}
+   {#each addresses as a (a.id)}<div class="panel between"><div class="stack sm"><h3>{a.label}</h3>{#if a.primary}<span class="pill">Mặc định</span>{/if}<small>{a.contact}</small><p>{a.address}</p></div><div class="stack sm">{#if !a.primary}<button type="button" class="link" onclick={()=>makePrimary(a)} disabled={busy}>Đặt mặc định</button>{/if}<button type="button" class="link" onclick={()=>openAddress('edit',a)}>Chỉnh sửa</button><button type="button" class="link" onclick={()=>openAddress('delete',a)}>Xóa</button></div></div>{/each}
    <Button onclick={()=>openAddress('add')}>Thêm địa chỉ</Button>{/if}
  {:else if section==='personal'}
-  <h1>Thông tin cá nhân</h1>
-  {#if personEdit}<form class="panel stack" onsubmit={saveProfile}><Input label="Họ tên" bind:value={nickname} required maxlength={120}/><Input label="Số điện thoại" type="tel" bind:value={phone} maxlength={24}/><div class="row"><Button type="submit" disabled={busy}>Lưu thay đổi</Button><Button variant="secondary" onclick={()=>personEdit=false}>Hủy</Button></div></form>
-  {:else}<dl class="panel stack"><div><dt>Họ tên</dt><dd>{display}</dd></div><div><dt>Email</dt><dd>{person.email}</dd></div><div><dt>Số điện thoại</dt><dd>{(LIVE?liveProfile?.phone:demoProfile.phone)||'Chưa có'}</dd></div></dl><Button onclick={()=>{nickname=display;phone=LIVE?liveProfile?.phone??'':demoProfile.phone;personEdit=true}}>Chỉnh sửa thông tin</Button>{/if}
+  <header class="stack sm account-detail-heading"><h1>Thông tin cá nhân</h1><p class="muted">Xem và chỉnh sửa thông tin của tài khoản.</p></header>
+  {#if profileLoading}<p aria-busy="true" role="status">Đang tải thông tin cá nhân…</p>
+  {:else if profileError}<div class="panel stack"><p role="alert">{profileError}</p><Button variant="secondary" onclick={loadProfile}>Thử lại thông tin cá nhân</Button></div>
+  {:else if personEdit}<form class="panel stack" onsubmit={saveProfile}><Input label="Họ tên" bind:value={nickname} required maxlength={120}/><Input label="Số điện thoại" type="tel" bind:value={phone} maxlength={24}/><div class="row"><Button type="submit" disabled={busy}>Lưu thay đổi</Button><Button variant="secondary" disabled={busy} onclick={cancelProfileEdit}>Hủy</Button></div>{#if profileActionError}<p class="warning" role="alert">{profileActionError}</p>{/if}</form>
+  {:else}<div class="personal-read-first stack">
+   <dl class="personal-rows"><div class="personal-row"><dt>Họ tên</dt><dd>{display}</dd></div><div class="personal-row"><dt>Email</dt><dd>{person.email}</dd></div><div class="personal-row"><dt>Số điện thoại</dt><dd>{(LIVE?liveProfile?.phone:demoProfile.phone)||'Chưa có'}</dd></div></dl>
+   <Button class="personal-edit" variant="secondary" onclick={editProfile}>Chỉnh sửa thông tin</Button>
+   <p class="muted account-future-note">Các thay đổi chỉ áp dụng cho những lần mua sau. Đơn hàng đã tạo không thay đổi.</p>
+  </div>{/if}
   <small aria-live="polite">{profileMsg}</small>
  {:else if section==='security'}<h1>Đăng nhập &amp; bảo mật</h1><div class="panel stack sm"><h3>Mật khẩu</h3><p>••••••••</p>{#if LIVE}<button class="link" onclick={()=>editCredential=!editCredential}>Đổi mật khẩu</button>{/if}</div>
   {#if editCredential&&LIVE}<form class="panel stack" onsubmit={changePassword}><Input label="Mật khẩu hiện tại" type="password" bind:value={oldPassword} required autocomplete="current-password" maxlength={128}/><Input label="Mật khẩu mới (12–128 byte)" type="password" bind:value={newPassword} required minlength={12} maxlength={128} autocomplete="new-password"/><Button type="submit" disabled={busy}>Lưu mật khẩu mới</Button></form>{/if}<p aria-live="polite">{securityNote}</p><div class="panel between"><div><h3>Đăng xuất</h3><p class="muted">Kết thúc phiên trên thiết bị này.</p></div><Button variant="secondary" onclick={logout}>Đăng xuất</Button></div>
  {:else if section==='membership'}<Membership/>
  {:else}<h1>Không tìm thấy mục tài khoản</h1><a href="#/account">Quay lại tổng quan</a>{/if}
- {#if actionError}<p class="warning" role="alert">{actionError}</p>{/if}
+ {#if actionError&&addressEditor!=='delete'}<p class="warning" role="alert">{actionError}</p>{/if}
  </article></div>
 </section>

@@ -1,0 +1,92 @@
+[
+  {
+    "width": 390,
+    "entry": "/",
+    "after_auth": "/catalog",
+    "exact_put": "/engagement/lists/default/items/qa18-root-14?variant_id=natural",
+    "exact_membership": 1,
+    "return_panel": true,
+    "context": "price-asc page2; maximum price filter"
+  },
+  {
+    "width": 390,
+    "entry": "/#/",
+    "after_auth": "/catalog",
+    "exact_put": "/engagement/lists/default/items/qa18-root-14?variant_id=natural",
+    "exact_membership": 1,
+    "return_panel": true,
+    "context": "price-asc page2; maximum price filter"
+  },
+  {
+    "width": 390,
+    "entry": "/#/catalog",
+    "after_auth": "/catalog",
+    "exact_put": "/engagement/lists/default/items/qa18-root-14?variant_id=natural",
+    "exact_membership": 1,
+    "return_panel": true,
+    "context": "price-asc page2; maximum price filter"
+  },
+  {
+    "width": 390,
+    "entry": "/#/search?q=QA18%20Root",
+    "after_auth": "/search?q=QA18%20Root",
+    "exact_put": "/engagement/lists/default/items/qa18-root-14?variant_id=natural",
+    "exact_membership": 1,
+    "return_panel": true,
+    "context": "price-asc page2; query"
+  },
+  {
+    "width": 390,
+    "entry": "/#/products/moc",
+    "after_auth": "/products/moc",
+    "exact_put": "/engagement/lists/default/items/moc?variant_id=dark",
+    "exact_membership": 1,
+    "return_panel": true,
+    "context": "dark qty2"
+  },
+  {
+    "width": 1440,
+    "entry": "/",
+    "after_auth": "/catalog",
+    "exact_put": "/engagement/lists/default/items/qa18-root-13?variant_id=natural",
+    "exact_membership": 1,
+    "return_panel": true,
+    "context": "price-asc page2; maximum price filter"
+  },
+  {
+    "width": 1440,
+    "entry": "/#/",
+    "after_auth": "/catalog",
+    "exact_put": "/engagement/lists/default/items/qa18-root-13?variant_id=natural",
+    "exact_membership": 1,
+    "return_panel": true,
+    "context": "price-asc page2; maximum price filter"
+  },
+  {
+    "width": 1440,
+    "entry": "/#/catalog",
+    "after_auth": "/catalog",
+    "exact_put": "/engagement/lists/default/items/qa18-root-13?variant_id=natural",
+    "exact_membership": 1,
+    "return_panel": true,
+    "context": "price-asc page2; maximum price filter"
+  },
+  {
+    "width": 1440,
+    "entry": "/#/search?q=QA18%20Root",
+    "after_auth": "/search?q=QA18%20Root",
+    "exact_put": "/engagement/lists/default/items/qa18-root-13?variant_id=natural",
+    "exact_membership": 1,
+    "return_panel": true,
+    "context": "price-asc page2; query"
+  },
+  {
+    "width": 1440,
+    "entry": "/#/products/moc",
+    "after_auth": "/products/moc",
+    "exact_put": "/engagement/lists/default/items/moc?variant_id=dark",
+    "exact_membership": 1,
+    "return_panel": true,
+    "context": "dark qty2"
+  }
+]

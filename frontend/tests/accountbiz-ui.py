@@ -74,7 +74,7 @@ with sync_playwright() as pw:
             goto('/cart');p.get_by_role('button',name='Xóa Ghế băng Mộc',exact=True).click()
             stamp('U6 default address prefill, explicit copied alternate, draft isolation')
 
-        goto('/saved');btn('Tạo danh sách').click();p.get_by_label('Tên danh sách').fill('Studio picks '+str(width));btn('Lưu').click()
+        goto('/saved');p.get_by_role('button',name='Tạo danh sách',exact=False).click();p.get_by_label('Tên danh sách').fill('Studio picks '+str(width));(p.get_by_role('dialog',name='Tạo danh sách mới').get_by_role('button',name='Tạo danh sách',exact=True) if live else btn('Lưu')).click()
         expect(heading('Studio picks '+str(width))).to_be_visible();btn('Chia sẻ').click()
         if live:
             btn('Bật chia sẻ chỉ đọc').click();expect(text('Đã bật chia sẻ. Mở cài đặt chia sẻ để lấy liên kết.')).to_be_visible();btn('Chia sẻ').click()

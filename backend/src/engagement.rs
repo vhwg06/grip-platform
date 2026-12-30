@@ -100,15 +100,21 @@ async fn submit(State(a):State<App>,Extension(s):Extension<Session>,Path(p):Path
 async fn published(State(a):State<App>,Path(p):Path<String>,Query(page):Query<ReviewPage>)->Result<Json<Value>>{
  let offset=page.offset.unwrap_or(0);let limit=page.limit.unwrap_or(20);
  if !(0..=1_000_000).contains(&offset)||!(1..=100).contains(&limit){return Err(bad("Trang đánh giá không hợp lệ."))}
- let rows:Vec<Review>=sqlx::query_as("SELECT id,product_id,rating,title,body,state,submitted_at,published_at FROM product_reviews WHERE product_id=$1 AND state='published' ORDER BY published_at DESC,id LIMIT $2 OFFSET $3").bind(&p).bind(limit).bind(offset).fetch_all(&a.db).await?;
- let (count,average):(i64,Option<f64>)=sqlx::query_as("SELECT count(*),avg(rating)::float8 FROM product_reviews WHERE product_id=$1 AND state='published'").bind(p).fetch_one(&a.db).await?;
+ // Page rows and rating totals must observe the same published set, even if moderation
+ // commits between these reads. Preserve the bounded page and existing JSON projection.
+ let mut tx=a.db.begin().await?;
+ sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY").execute(&mut *tx).await?;
+ let rows:Vec<Review>=sqlx::query_as("SELECT id,product_id,rating,title,body,state,submitted_at,published_at FROM product_reviews WHERE product_id=$1 AND state='published' ORDER BY published_at DESC,id LIMIT $2 OFFSET $3").bind(&p).bind(limit).bind(offset).fetch_all(&mut *tx).await?;
+ // Public-only, constant-memory set change detector; not an authorization token.
+ let (count,average,revision):(i64,Option<f64>,String)=sqlx::query_as("SELECT count(*),avg(rating)::float8,to_hex(coalesce(bit_xor(hashtextextended(id::text || ':' || coalesce(extract(epoch from published_at)::text,'null'),0)),0)) || ':' || to_hex(coalesce(bit_xor(hashtextextended(id::text || ':' || coalesce(extract(epoch from published_at)::text,'null'),1)),0)) FROM product_reviews WHERE product_id=$1 AND state='published'").bind(p).fetch_one(&mut *tx).await?;
+ tx.commit().await?;
  let public_rows:Vec<Value>=rows.into_iter().map(|r|json!({"id":r.id,"product_id":r.product_id,"rating":r.rating,"title":r.title,"body":r.body,"published_at":r.published_at,"author_display":"Khách hàng GRIP","verified_purchase":true})).collect();
- Ok(Json(json!({"count":count,"average":average,"reviews":public_rows,"next_offset":(offset+limit<count).then_some(offset+limit)})))}
+ Ok(Json(json!({"count":count,"average":average,"revision":revision,"reviews":public_rows,"next_offset":(offset+limit<count).then_some(offset+limit)})))}
 async fn queue(State(a):State<App>,Query(q):Query<Queue>)->Result<Json<Vec<Value>>>{
  let s=q.state.as_deref().unwrap_or("pending");let limit=q.limit.unwrap_or(100);let offset=q.offset.unwrap_or(0);
  if !matches!(s,"pending"|"published"|"hidden"|"rejected")||q.rating.is_some_and(|r|!(1..=5).contains(&r))||q.product_id.as_deref().is_some_and(|p|!valid_id(p))||q.q.as_ref().is_some_and(|x|x.chars().count()>200)||!(1..=500).contains(&limit)||!(0..=1_000_000).contains(&offset)||q.submitted_after.zip(q.submitted_before).is_some_and(|(a,b)|a>=b){return Err(bad("Bộ lọc chưa hợp lệ."))}
  // Staff-only trusted moderation projection. No password, phone, email or order contents.
- let rows=sqlx::query_scalar("SELECT jsonb_build_object('id',id,'product_id',product_id,'rating',rating,'title',title,'body',body,'state',state,'submitted_at',submitted_at,'published_at',published_at,'verified_purchase',true,'owner_id',owner_id,'order_id',order_id) FROM product_reviews WHERE state=$1 AND ($2::int IS NULL OR rating=$2) AND ($3::text IS NULL OR product_id=$3) AND ($4::text IS NULL OR position(lower($4) in lower(concat_ws(' ',title,body,product_id)))>0) AND ($5::timestamptz IS NULL OR submitted_at >=$5) AND ($6::timestamptz IS NULL OR submitted_at <$6) ORDER BY submitted_at,id LIMIT $7 OFFSET $8")
+ let rows=sqlx::query_scalar("SELECT jsonb_build_object('id',r.id,'product_id',r.product_id,'product_name',c.name,'rating',r.rating,'title',r.title,'body',r.body,'state',r.state,'submitted_at',r.submitted_at,'published_at',r.published_at,'verified_purchase',true,'owner_id',r.owner_id,'order_id',r.order_id) FROM product_reviews r LEFT JOIN catalog_projection c ON c.id=r.product_id WHERE r.state=$1 AND ($2::int IS NULL OR r.rating=$2) AND ($3::text IS NULL OR r.product_id=$3) AND ($4::text IS NULL OR position(lower($4) in lower(concat_ws(' ',r.title,r.body,r.product_id,c.name)))>0) AND ($5::timestamptz IS NULL OR r.submitted_at >=$5) AND ($6::timestamptz IS NULL OR r.submitted_at <$6) ORDER BY r.submitted_at,r.id LIMIT $7 OFFSET $8")
  .bind(s).bind(q.rating).bind(q.product_id).bind(q.q).bind(q.submitted_after).bind(q.submitted_before).bind(limit).bind(offset).fetch_all(&a.db).await?;
  Ok(Json(rows))}
 

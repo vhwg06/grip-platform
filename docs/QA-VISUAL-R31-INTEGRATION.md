@@ -1,0 +1,7 @@
+# R31 integrated developer verification
+
+Exact R30 parent `b05a659c5d6179e6210f996da248e26ef02deb3b`, tree `e552162c585df17e1829b893974b17df38a94839`. Admin owner `2689ad7cd5e175d34b905f6468f110942501b887` from exact R29 ancestor. Verified R30 has no conflicting paths, all three owner deltas preserved plus this integration note. 502 local tracked files checked Git SHA/mode; 57 unchanged backend build inputs, both binaries byte-identical.
+
+Actual combined local staff Order screen 390/720/1440 using ordinary existing empty synthetic fixture: GET /admin/orders=[] before/after, truthful distinction real empty vs human search no-match vs active-only filter no-match, All and queue-first reset, keyboard Enter, zero writes/no overflow/no errors. Only zero-record scope exercised; populated and failed-load cases not newly verified. FE70/70, Svelte0/0, production LIVE build; prior backend evidence refers to identical binaries, no mutating broad suites. No orders/reviews created, hidden probes, outbound or production. Canonical spec-only manifests verified. No main/design/CI edits; developer evidence not independent QA or 100% visual.
+
+Artifact SHA256 API `40fa01d8e8920da8477f057f5d15cc97790ddd06cf8f977fc0ad0a98e702d28f`, provision `886a34909d8949eaf34ed35bf7073343d39a50161312b0debc798e2cac1a3024`, sorted static manifest `534c940d9a25eeae103557e918a0591e705a522fe9eefb9741aa87460334b539`. Standard opaque runtime only; R30 preserved.

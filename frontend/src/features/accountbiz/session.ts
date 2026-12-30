@@ -36,7 +36,4 @@ export async function signOut() {
   else { try { sessionStorage.removeItem('grip:v1:demo-session'); } catch { /* ephemeral session */ } }
   viewer.set(null);
 }
-export function localReturnPath(raw: string | null): string {
-  return raw && /^\/(?:account|business|saved|catalog|products?|orders|checkout|cart|engagement)(?:[/?#]|$)/.test(raw) && !/[\\\u0000-\u001f]/.test(raw)
-    ? raw.split('#')[0] : '/account';
-}
+export {localReturnPath} from './return-path';

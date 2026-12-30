@@ -6,26 +6,125 @@ export type Doc = {slug:string; title:string; summary:string; kind:Kind; tags:st
 export type Status = 'draft'|'published'|'unpublished'|'archived';
 export type PublicItem = Doc & {id:string; featured_rank:number|null};
 export type RecordItem = PublicItem & {status:Status; revision:number; has_draft_changes:boolean; updated_at:string; publish_at:string|null; unpublish_at:string|null; schedule_error:string|null; live:Doc|null; queued:Doc|null};
+export type ScheduleFilter = ''|'pending'|'failed'|'none';
+export function matchesScheduleFilter(row:Pick<RecordItem,'publish_at'|'unpublish_at'|'schedule_error'>,filter:ScheduleFilter):boolean{
+  const pending=!!(row.publish_at||row.unpublish_at),failed=!!row.schedule_error;
+  if(filter==='pending')return pending;
+  if(filter==='failed')return failed;
+  if(filter==='none')return !pending&&!failed;
+  return true;
+}
+export type ScheduleFieldErrors={publish:string;unpublish:string};
+/** Local editor preflight for the same temporal/state conditions the backend
+ * validates. The backend still rechecks its authoritative clock and state. */
+export function scheduleFieldErrors(publishAt:string,unpublishAt:string,status:Status,now:number):ScheduleFieldErrors{
+ const p=publishAt?Date.parse(publishAt):null,u=unpublishAt?Date.parse(unpublishAt):null;
+ const publish=p===null?'':!Number.isFinite(p)?'Chọn thời điểm xuất bản hợp lệ.':p<=now?'Thời điểm xuất bản phải nằm trong tương lai.':'';
+ let unpublish=u===null?'':!Number.isFinite(u)?'Chọn thời điểm gỡ hợp lệ.':u<=now?'Thời điểm gỡ phải nằm trong tương lai.':'';
+ if(!unpublish&&u!==null){
+  if(p!==null&&!publish&&u<=p)unpublish='Thời điểm gỡ phải sau thời điểm xuất bản.';
+  else if(p===null&&status!=='published')unpublish='Nội dung chưa xuất bản. Chọn thời điểm xuất bản hoặc bỏ giờ gỡ.';
+ }
+ return {publish,unpublish};
+}
+export type CategoryOption={key:string;label:string};
+export const resolveCategory=(value:string,options:readonly CategoryOption[])=>options.find(c=>c.key===value)??options.find(c=>c.label===value);
+/** Filter canonical picker labels without dropping an already selected value.
+ * Stored category labels and related slugs remain supported alongside canonical keys/IDs. */
+export function referenceMatches(query:string,label:string,secondary=''){
+ return normalize(label+' '+secondary).includes(normalize(query));
+}
+export function categoryPickerOptions(options:readonly CategoryOption[],query:string,selected:string){
+ return options.filter(c=>c.key===selected||c.label===selected||referenceMatches(query,c.label,c.key));
+}
+export function relatedPickerOptions(items:readonly PublicItem[],query:string,selected:string,currentId:string){
+ return items.filter(r=>r.id!==currentId&&(r.id===selected||r.slug===selected||referenceMatches(query,r.title,r.slug)));
+}
+/** Check related blocks against the same published options used by the editor.
+ * Preserve old slug references as well as canonical IDs. Missing projection is
+ * not evidence that a particular reference was withdrawn. */
+export function relatedReferenceIssues(doc:Doc,items:readonly PublicItem[],currentId:string,projectionKnown=true):string[]{
+ return doc.blocks.flatMap((b,index)=>{
+  if(b.kind!=='related'||!b.value.trim())return [];
+  const field='Khối '+(index+1)+' (Nội dung liên quan): ';
+  if(!projectionKnown)return [field+'chưa xác nhận được nội dung công khai. Đọc lại trạng thái công khai.'];
+  const matches=(r:PublicItem)=>r.id===b.value||r.slug===b.value;
+  if(items.some(r=>r.id!==currentId&&matches(r)))return [];
+  if((currentId&&b.value===currentId)||items.some(r=>r.id===currentId&&matches(r)))
+    return [field+'không thể trỏ về chính nội dung đang biên tập. Chọn nội dung khác hoặc bỏ khối.'];
+  return [field+'nội dung tham chiếu không còn được xuất bản. Chọn nội dung khác hoặc bỏ khối.'];
+ });
+}
 export type Mutation = 'publish'|'unpublish'|'archive';
+export type PublicationIntent={id:string;revision:number;op:Mutation};
+export type PublicationContext={id:string;revision:number;status:Status|undefined;locked:boolean;readinessIssues:number};
+/** A confirmation belongs to one saved revision, and must still satisfy the
+ * same lifecycle/readiness guards when acted on. The server rechecks state. */
+export function canConfirmPublicationAction(intent:PublicationIntent,current:PublicationContext):boolean{
+ if(!intent.id||intent.id!==current.id||intent.revision!==current.revision||current.locked||!current.status||current.status==='archived')return false;
+ if(intent.op==='publish')return current.readinessIssues===0;
+ if(intent.op==='unpublish')return current.status==='published';
+ return intent.op==='archive';
+}
 export const taxonomy = ['Phòng khách','Phòng ngủ','Phòng bếp','Góc làm việc','Không gian nhỏ','Sắp xếp & lưu trữ','Làm việc tại nhà'] as const;
 export const kinds:Record<Kind,string>={article:'Bài viết',guide:'Cẩm nang',landing:'Bộ chủ đề'};
 export const statuses:Record<Status,string>={draft:'Bản nháp',published:'Đã xuất bản',unpublished:'Đã ngừng xuất bản',archived:'Đã lưu trữ'};
 export const blockTypes:Record<BlockType,string>={heading:'Tiêu đề mục',paragraph:'Đoạn văn',callout:'Ghi chú',product:'Sản phẩm',products:'Nhóm sản phẩm',media:'Hình ảnh',category:'Danh mục',related:'Nội dung liên quan',business:'Giải pháp doanh nghiệp'};
 export function documentOf(i:Doc):Doc {return structuredClone({slug:i.slug,title:i.title,summary:i.summary,kind:i.kind,tags:[...i.tags],blocks:i.blocks.map(b=>({...b})),seo_title:i.seo_title??'',seo_description:i.seo_description??''});}
+export type DraftSaveIntent={path:string;id:string;revision:number;creating:boolean;document:Doc};
+type DraftReadbackRow=Doc&{id:string;revision:number};
+/** Reconcile against the exact submitted identity/document, never a later
+ * edited slug or draft. An unchanged revision is not proof of a committed save. */
+export function classifyDraftSaveReadback<T extends DraftReadbackRow>(intent:DraftSaveIntent,rows:readonly T[]):{kind:'matched'|'unchanged'|'conflict';row:T}|{kind:'missing'}{
+ const row=intent.creating?rows.find(r=>r.slug===intent.document.slug):rows.find(r=>r.id===intent.id);
+ if(!row)return {kind:'missing'};
+ if(!intent.creating&&row.revision===intent.revision)return {kind:'unchanged',row};
+ if((intent.creating||row.revision>intent.revision)&&JSON.stringify(documentOf(row))===JSON.stringify(documentOf(intent.document)))return {kind:'matched',row};
+ return {kind:'conflict',row};
+}
+export function canSaveDraft(working:boolean,uncertain:boolean,conflict:boolean,archived:boolean,pending:boolean):boolean{
+ return !working&&!uncertain&&!conflict&&!archived&&!pending;
+}
 export const blank=():Doc=>({slug:'',title:'',summary:'',kind:'article',tags:[],blocks:[{kind:'paragraph',value:''}],seo_title:'',seo_description:''});
 export const uploadedMedia=(v:string)=>/^media:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v);
+/** A draft image may be reviewed before its author supplies a meaningful alternative.
+ * Preview labels the missing description explicitly; public projection stays strict. */
+export function editorialMediaProjection(block:Block,preview=false):{value:string;alt:string}|undefined{
+  if(block.kind!=='media'||!preview&&!block.alt?.trim())return;
+  if(!uploadedMedia(block.value)&&!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(block.value))return;
+  return {value:block.value,alt:block.alt?.trim()?block.alt:'Ảnh bản nháp chưa có mô tả thay thế'};
+}
+/** Match backend Rust chars().count(), not UTF-16 code units. Optional SEO fields
+ * may be empty; only out-of-range metadata is invalid. */
+export function seoFieldErrors(d:Pick<Doc,'seo_title'|'seo_description'>){
+  return {
+    title:Array.from(d.seo_title??'').length>180?'Tiêu đề SEO tối đa 180 ký tự. Rút ngắn tiêu đề.':'',
+    description:Array.from(d.seo_description??'').length>500?'Mô tả SEO tối đa 500 ký tự. Rút ngắn mô tả.':''
+  };
+}
 export function validDocument(d:Doc, complete:boolean, productIds?:readonly string[],allowedTags:readonly string[]=taxonomy):string[]{
   const errors:string[]=[];
   if(!d.title.trim() || d.title.length>180)errors.push('Tiêu đề phải có từ 1 đến 180 ký tự.');
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug)||d.slug.length>90)errors.push('Slug chỉ dùng chữ thường không dấu, số và dấu gạch ngang.');
   if(!Object.hasOwn(kinds,d.kind))errors.push('Chọn loại nội dung hợp lệ.');
   if(d.summary.length>500 || (complete&&!d.summary.trim()))errors.push('Nhập phần giới thiệu, tối đa 500 ký tự.');
+  const seo=seoFieldErrors(d);if(seo.title)errors.push(seo.title);if(seo.description)errors.push(seo.description);
   if(d.tags.length>10 || d.tags.some(t=>!allowedTags.includes(t))||new Set(d.tags).size!==d.tags.length)errors.push('Chủ đề không hợp lệ.');
   if(d.blocks.length>60||complete&&!d.blocks.length)errors.push('Nội dung cần từ 1 đến 60 khối.');
   for(const [index,b] of d.blocks.entries()){
     if(!Object.hasOwn(blockTypes,b.kind)||b.value.length>5000||complete&&!b.value.trim())errors.push('Khối '+(index+1)+': kiểm tra nội dung.');
-    if(b.kind==='media'&&b.value&&(!uploadedMedia(b.value)&&!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(b.value)||complete&&!b.alt?.trim()))errors.push('Hình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.');
-    if(complete&&(b.kind==='product'||b.kind==='products')&&productIds&&b.value.split(',').some(id=>!productIds.includes(id.trim())))errors.push('Khối sản phẩm tham chiếu mục không còn khả dụng.');
+    if(b.kind==='media'){
+      const field='Khối '+(index+1)+' (Hình ảnh): ';
+      if((b.value || complete) && !uploadedMedia(b.value) && !/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(b.value))
+        errors.push(field+'chọn ảnh đã tải lên hoặc nhập đường dẫn tài nguyên ảnh hợp lệ.');
+      if(complete && !b.alt?.trim())
+        errors.push(field+'nhập mô tả thay thế cho ảnh.');
+    }
+    if(complete&&(b.kind==='product'||b.kind==='products')&&productIds&&b.value.split(',').some(id=>!productIds.includes(id.trim()))){
+      const field='Khối '+(index+1)+' ('+blockTypes[b.kind]+'): ';
+      const repair=b.kind==='product'?'chọn sản phẩm còn khả dụng hoặc bỏ khối này.':'thay thế hoặc bỏ sản phẩm không còn khả dụng.';
+      errors.push(field+'sản phẩm tham chiếu không còn khả dụng; '+repair);
+    }
     if(complete&&b.kind==='category'&&(!b.value.trim()||b.value.length>100))errors.push('Danh mục không hợp lệ.');
   }
   return [...new Set(errors)];

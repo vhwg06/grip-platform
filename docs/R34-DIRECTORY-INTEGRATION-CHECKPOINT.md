@@ -1,0 +1,3 @@
+# R34 Account directory integration checkpoint
+
+Exact R33 base `c92b00ed38fce00a33f18613f05e64d621698e65`; Account interim `985d8c2980f93bf998b00555c714e1d215ee28d2` exact 2 paths. Integrated actual staff customer directory on normal synthetic fixture: no-match guidance, keyboard reset, actual canonical customer profile and unsubmitted edit consequences/cancel, read-only scoped native/responsive widths including 320/1440; no saved changes. FE71/71 Svelte0/0 LIVE build. No additional principal/role creation, no orders/reviews/outbound. Account sign-in and Admin Access final heads pending; not full freeze.

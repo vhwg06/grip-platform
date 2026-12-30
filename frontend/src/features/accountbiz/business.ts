@@ -36,11 +36,7 @@ export function demoDecision(id:string, status:'accepted'|'declined') {
   if (LIVE) throw Error('Đây không phải thao tác được hỗ trợ trên API.');
   requests.update(xs=>xs.map(x=>x.id!==id?x:{...x,status}));
 }
-export const statusName = (status:string) => ({
-  submitted:'Đã gửi', contacted:'Đang tư vấn', active:'Đang xử lý', quotation_issued:'Đã có báo giá',
-  revision_requested:'Đã yêu cầu điều chỉnh', revision_submitted:'Đã gửi bản sửa', accepted:'Đã chấp nhận',
-  declined:'Đã từ chối', completed:'Hoàn tất', closed:'Đã đóng',
-}[status] ?? status);
+export {displayStatus as statusName} from './business-labels';
 
 export function issueDemoQuote(id:string,items:QuoteItem[],delivery_vnd=0) {
  if (LIVE || !items.length || items.some(i=>!i.name.trim()||!Number.isSafeInteger(i.quantity)||i.quantity<1||!Number.isSafeInteger(i.unit_price_vnd)||i.unit_price_vnd<0)||!Number.isSafeInteger(delivery_vnd)||delivery_vnd<0) return;
