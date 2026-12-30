@@ -1,6 +1,6 @@
 <script lang="ts">
   import {purchaseQuantityValidity} from './purchase-quantity';
-  import {onDestroy,onMount} from 'svelte';import {MediaQuery} from 'svelte/reactivity';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';
+  import {onDestroy,onMount} from 'svelte';import {MediaQuery} from 'svelte/reactivity';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';import {galleryMediaState,galleryThumbnailLabel} from './gallery-media';
   import {formatPrice, type CatalogProduct,type CatalogVariant,type Offer} from './catalog';
   import {getCatalogDetail,curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding,detachAddOwner,dismissAdd,localCartPreview,closeCartPreview} from './pending-add';
   import {refreshSavedSelections,consumeRestoredSelection} from '../accountbiz/selection-saved';import ContextualSave from '../accountbiz/ContextualSave.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
@@ -31,7 +31,7 @@
   $effect(()=>{if(addPhase==='success'&&!$localCartPreview)addPhase='idle'});
   function clearAddFeedback(){if(sel)dismissAdd(JSON.stringify([product.id,sel.id]));addPhase='idle';status='';error=false;if($localCartPreview?.productId===product.id)closeCartPreview();}
   function retryAvailability(){clearAddFeedback();advisoryRetry++}
-  function defaults(){restoredVariantId=undefined;clearAddFeedback();detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=def?.id;chosen=Object.fromEntries(used.map(d=>[d.key,def?chosenKey(def,d):'']));qty=1;error=false;status=''}
+  function defaults(){restoredVariantId=undefined;clearAddFeedback();detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=def?.id;chosen=Object.fromEntries(used.map(d=>[d.key,def?chosenKey(def,d):'']));qty=1;error=false;status='';photo=''}
   // Storefront keys Detail by loaded ProductModel id. The authenticated Save return
   // context is consumed once after that exact product and its current variants load.
   // Never replay the Save request or silently select a different/default SKU.
@@ -95,13 +95,13 @@
   $effect(()=>{const id=product.id,slug=product.slug??id;if(!live){alternatives=items.filter(p=>p.id!==id&&p.category===product.category).slice(0,3).map(p=>({...p,reason:'Cùng danh mục với '+product.name+'.'}));return}
    alternatives=[];const ctl=new AbortController();curatedSuggestions(slug,ctl.signal).then(r=>{if(!ctl.signal.aborted)alternatives=r}).catch(()=>{});return()=>ctl.abort()});
   $effect(()=>{const v=sel,n=total+qty;void advisoryRetry;if(advisoryVariant!==v?.id){advisory=undefined;advisoryVariant=v?.id}checkError=false;checking=false;if(!live||!v||!Number.isInteger(n)||n<1)return;const ctl=new AbortController();checking=true;cartEligibility(product.id,v.id,n,ctl.signal).then(r=>{if(!ctl.signal.aborted)advisory=r}).catch(()=>{if(!ctl.signal.aborted)checkError=true}).finally(()=>{if(!ctl.signal.aborted)checking=false});return()=>ctl.abort()});
-  let activeImage=$derived(photo||sel?.image||product.image);
+  let activeMedia=$derived(galleryMediaState(product.name,product.gallery??[],photo,sel?.image||product.image));
 </script>
 <div class="product-detail"><nav aria-label="Đường dẫn"><a href="#/catalog">Khám phá</a> / <a href={'#/catalog?category='+encodeURIComponent(product.category)}>{product.categoryLabel??(product.category==='sofa'?'Ghế sofa':'Ghế băng')}</a> / {product.name}</nav>
 <div class="detail-grid">
   <div class="intro"><h1>{product.name}</h1><p>{product.description}</p></div>
-  <div class="gallery"><div class="hero-photo">{#if activeImage}<img src={activeImage} alt={product.name}/>{:else}<span>Chưa có ảnh</span>{/if}</div>
-   {#if product.gallery?.length}<div class="thumbs" aria-label="Thư viện ảnh">{#each product.gallery as g (g.id)}<button aria-label={'Xem ảnh: '+g.alt} aria-pressed={g.path===activeImage} onclick={()=>photo=g.path}><img src={g.path} alt={g.alt}/></button>{/each}</div>{/if}
+  <div class="gallery"><div class="hero-photo">{#if activeMedia.path}<img src={activeMedia.path} alt={activeMedia.alt}/>{:else}<span>Chưa có ảnh</span>{/if}</div>
+   {#if product.gallery?.length}<div class="thumbs" aria-label="Thư viện ảnh">{#each product.gallery as g,i (g.id)}<button aria-label={galleryThumbnailLabel(product.name,g,i)} aria-pressed={g.id===activeMedia.activeId} onclick={()=>photo=g.id}><img src={g.path} alt=""/></button>{/each}</div>{/if}
   </div>
   <div class="data"><div class="price-proof"><strong class="price">{formatPrice(priceOffer?.effective??price)}</strong>{#if review?.count && review.average!==null}<a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}><Icon name="star" size={16}/> {review.average.toFixed(1)} · {review.count} đánh giá</a>{/if}</div>
     {#if priceOffer}<div class="promoprice"><s>{formatPrice(priceOffer.base)}</s> · {priceOffer.name} · Tiết kiệm {formatPrice(priceOffer.base-priceOffer.effective)}</div>{/if}
