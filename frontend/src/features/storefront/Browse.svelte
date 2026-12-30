@@ -6,7 +6,8 @@
   import {categoryRailAvailability} from './rail-navigation';
   import {listingRequestState} from './listing-request-state';
   import { isLive } from '../../lib/api-config';
-  import { curatedSuggestions,listCatalogPage,categoryOptions,categoryLabel } from './repository';
+  import { curatedSuggestions,listCatalogPage,categoryOptions,categoryLabel,type CatalogPage } from './repository';
+  import {appendCatalogPage,collectCatalogWindow} from './catalog-page-continuation';
   import {storeListingReturn,takeListingReturn} from './listing-return';import ProductCard from './ProductCard.svelte'; import Recommendations from './Recommendations.svelte'; import Filters from './Filters.svelte';
   let { all, page='catalog', initialQuery='',initialCategory='' }: {all:CatalogProduct[];page?:'catalog'|'search'|'collections';initialQuery?:string;initialCategory?:string}=$props();
   let defaultCategory=$derived(initialCategory||(page==='search'?'all':'bench'));
@@ -14,19 +15,30 @@
   let category=$state<Category|'all'>(start.filters.category as Category|'all'), material=$state(start.filters.material), maxPrice=$state<number|null>(start.filters.maxPrice), sort=$state<Sort>(start.filters.sort as Sort), query=$state(start.filters.q), limit=$state(start.limit);
   let restorePages=start.pages;
   let filterDialog:HTMLDialogElement, resultsEl:HTMLElement;
-  let remote=$state<CatalogProduct[]>([]), total=$state(0),more=$state(false),remotePage=$state(0),busy=$state(false),fault=$state(''),revision=$state(0);
+  let remote=$state<CatalogProduct[]>([]), total=$state(0),more=$state(false),remotePage=$state(0),remoteRevision=$state<string|undefined>(),busy=$state(false),fault=$state(''),revision=$state(0),pageNotice=$state('');
   let controller:AbortController|undefined;
   let loadedKey=$state(''),failedKey=$state('');
   let filters=$derived({category,material,maxPrice,q:query,sort}), key=$derived(JSON.stringify(filters));
-  $effect(()=>{void revision;const requestedKey=key,f=JSON.parse(requestedKey);if(!isLive)return;controller?.abort();const ctl=new AbortController();controller=ctl;busy=true;fault='';more=false;loadedKey='';failedKey='';remote=[];total=0;remotePage=0;
+  function clearListing(){more=false;loadedKey='';failedKey='';remote=[];total=0;remotePage=0;remoteRevision=undefined}
+  function applyListing(r:CatalogPage,requestedKey:string){remote=r.items;total=r.total;more=r.hasMore;remotePage=r.page;remoteRevision=r.revision;loadedKey=requestedKey}
+  const refreshedListingNotice='Đã tải lại danh mục từ đầu để giữ kết quả hiện tại.';
+  $effect(()=>{void revision;const requestedKey=key,f=JSON.parse(requestedKey);if(!isLive)return;controller?.abort();const ctl=new AbortController();controller=ctl;busy=true;fault='';pageNotice='';clearListing();
+    const active=()=>!ctl.signal.aborted&&controller===ctl&&key===requestedKey;
     const pages=restorePages;restorePages=1;
-    (async()=>{let r=await listCatalogPage(f,1,ctl.signal),items=r.items;for(let n=2;n<=pages&&r.hasMore&&!ctl.signal.aborted;n++){r=await listCatalogPage(f,n,ctl.signal);const ids=new Set(items.map(p=>p.id));items=[...items,...r.items.filter(p=>!ids.has(p.id))];}
-      if(!ctl.signal.aborted){remote=items;total=r.total;more=r.hasMore;remotePage=r.page;loadedKey=requestedKey}})()
-    .catch(e=>{if(!ctl.signal.aborted){remote=[];total=0;failedKey=requestedKey;fault=e instanceof Error?e.message:'Không tải được sản phẩm.'}})
-    .finally(()=>{if(!ctl.signal.aborted)busy=false});return()=>ctl.abort();});
+    (async()=>{const read=(n:number)=>listCatalogPage(f,n,ctl.signal);let r=await collectCatalogWindow(read,pages);let reset=false;
+      if(!r&&active()){reset=true;r=await collectCatalogWindow(read,1)}
+      if(active()){if(!r)throw Error('Chưa thể xác nhận trang đầu danh mục. Vui lòng thử lại.');applyListing(r,requestedKey);if(reset)pageNotice=refreshedListingNotice}})()
+    .catch(e=>{if(active()){failedKey=requestedKey;fault=e instanceof Error?e.message:'Không tải được sản phẩm.'}})
+    .finally(()=>{if(active())busy=false});return()=>ctl.abort();});
   onDestroy(()=>controller?.abort());
   async function loadMore(){if(!isLive){limit+=6;return}if(busy||!more||loadedKey!==key)return;const ctl=controller;if(!ctl||ctl.signal.aborted)return;
-   busy=true;fault='';try{const r=await listCatalogPage(filters,remotePage+1,ctl.signal);if(!ctl.signal.aborted){const ids=new Set(remote.map(p=>p.id));remote=[...remote,...r.items.filter(p=>!ids.has(p.id))];total=r.total;more=r.hasMore;remotePage=r.page}}catch(e){if(!ctl.signal.aborted)fault=e instanceof Error?e.message:'Không tải thêm được sản phẩm.'}finally{if(!ctl.signal.aborted)busy=false}}
+   const requestedKey=key,f={...filters},active=()=>!ctl.signal.aborted&&controller===ctl&&key===requestedKey;
+   const current:CatalogPage={items:remote,total,page:remotePage,hasMore:more,revision:remoteRevision};let reset=false;
+   busy=true;fault='';pageNotice='';try{const next=await listCatalogPage(f,current.page+1,ctl.signal);if(!active())return;
+    const combined=appendCatalogPage(current,next);if(combined){applyListing(combined,requestedKey);return}
+    reset=true;clearListing();const first=await collectCatalogWindow(n=>listCatalogPage(f,n,ctl.signal),1);
+    if(active()){if(!first)throw Error('Chưa thể xác nhận trang đầu danh mục. Vui lòng thử lại.');applyListing(first,requestedKey);pageNotice=refreshedListingNotice}
+   }catch(e){if(active()){if(reset)failedKey=requestedKey;fault=e instanceof Error?e.message:'Không tải thêm được sản phẩm.'}}finally{if(active())busy=false}}
   let listingState=$derived(isLive?listingRequestState(key,loadedKey,failedKey):'ready');
   let result=$derived(isLive?(listingState==='ready'?remote:[]):selectProducts(all,filters));let visible=$derived(isLive?result:result.slice(0,limit));let count=$derived(isLive?(listingState==='ready'?total:0):result.length);
   let listingPending=$derived(listingState==='pending'),countUnknown=$derived(listingState!=='ready');
@@ -70,6 +82,7 @@
     {#if fault}<p role="alert">{fault}</p>{/if}
     {:else}<div class="empty"><h2>Chưa có sản phẩm phù hợp</h2><p>Thử chọn danh mục khác hoặc xóa bộ lọc để tiếp tục.</p><button onclick={reset}>Xóa bộ lọc</button></div>{/if}</div>
   </div>
+  {#if pageNotice}<p role="status">{pageNotice}</p>{/if}
   {#if page==='search'&&(editorial.length||editorialError)}<section class="editorial"><h2>Ý tưởng và cẩm nang</h2>{#if editorialError}<p>Chưa tải được nội dung.</p>{:else}{#each editorial as doc (doc.id)}<a href={'#/content/'+encodeURIComponent(doc.slug)}><strong>{doc.title}</strong><span>{doc.summary}</span></a>{/each}{/if}</section>{/if}
   {#if !countUnknown && !query && !material && !maxPrice && category==='bench'}<Recommendations items={recommendations}/>{/if}
 </div>
