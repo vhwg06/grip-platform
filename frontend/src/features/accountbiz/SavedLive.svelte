@@ -1,7 +1,7 @@
 <script lang="ts">
  import './saved-hub.css';
  import {onMount,tick} from 'svelte'; import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
- import {addSavedToCart} from './saved-cart';import {copyShareLink} from './share-clipboard';import {api,ApiError,messageOf} from './api';import {viewer} from './session';import {refreshSaved} from './saved';
+ import {addSavedToCart} from './saved-cart';import {copyShareLink} from './share-clipboard';import {api,ApiError,messageOf} from './api';import {viewer} from './session';import {refreshSaved} from './saved';import {refreshSavedSelections} from './selection-saved';import {sharedRecipientSavePath} from './shared-recipient-save';
  import {savedProjection,type SavedProduct} from './product-projection';import {formatPrice} from '../storefront/catalog';
  import {configurationWithoutPack,packName,packCompositionLabel} from '../commerce/purchase-labels';
  type Selection={product_id:string;variant_id:string};type List={id:string;name:string;is_default:boolean;share_ref:string|null;items:string[];selections:Selection[]};
@@ -50,6 +50,12 @@
  $effect(()=>{if(started)void load(share)});
  async function mutate(fn:()=>Promise<unknown>,msg='Đã lưu thay đổi.'){if(busy)return;busy=true;error='';try{await fn();await load(share);mode='';note=msg}catch(e){error=messageOf(e)}finally{busy=false}}
  async function add(p:SavedProduct,v:string){if(busy)return;busy=true;error='';note='';try{await addSavedToCart(p.slug,p.id,v);note='Đã thêm lựa chọn vào giỏ hàng.'}catch(e){error=e instanceof Error?e.message:messageOf(e)}finally{busy=false}}
+ async function saveSharedItem(productId:string,variantId:string){
+  if(!share||!$viewer||busy||loading||!projectionReady)return;
+  const selection=remote?.selections.find(s=>s.product_id===productId&&s.variant_id===variantId),p=inventory.find(row=>row.id===productId);
+  const path=selection&&sharedRecipientSavePath(selection,p);if(!path)return;
+  busy=true;error='';note='';try{await api(path,'PUT');note='Đã lưu sản phẩm vào danh sách của bạn.';await Promise.allSettled([refreshSaved(),refreshSavedSelections()]);}catch(e){error=messageOf(e)}finally{busy=false}
+ }
  async function submitName(e:SubmitEvent){e.preventDefault();if(!title.trim())return;const name=title.trim();await mutate(async()=>{
   if(mode==='create'){const created=await api<{id:string}>(base,'POST',{name});location.hash='/saved?list='+created.id}
   else if(mode==='copy'&&share){const created=await api<{id:string}>('/engagement/shared/'+encodeURIComponent(share)+'/copy','POST',{name});location.hash='/saved?list='+created.id}
@@ -113,6 +119,7 @@
  {#if !share&&linked}<small class="saved-reference">Tham chiếu đã lưu: {savedReference(product_id,variant_id)}</small>{/if}{/if}
  {#if manage||share}<div class="stack sm">{#if p}{#if (variant_id||p.variants.length===1)&&p.variants.some(v=>v.id===(variant_id||p.defaultVariantId)&&v.available!==false)}<Button disabled={busy} onclick={()=>add(p,variant_id)}>Thêm vào giỏ hàng</Button>{/if}
  {/if}
+ {#if share&&$viewer&&sharedRecipientSavePath({product_id,variant_id},p)}<Button variant="secondary" disabled={busy||loading} onclick={()=>saveSharedItem(product_id,variant_id)}>Lưu vào danh sách của tôi</Button>{/if}
  {#if !share&&linked}<button class="link" aria-label={!p?'Xóa khỏi danh sách: '+savedReference(product_id,variant_id):undefined} disabled={busy} onclick={()=>mutate(()=>api(itemPath(linked!.id,product_id,variant_id),'DELETE'),'Đã xóa lựa chọn khỏi danh sách.')}>Xóa khỏi danh sách</button>
  {#if lists.length>1}<label>Thêm vào danh sách khác<select disabled={busy} onchange={e=>{const dest=e.currentTarget.value;e.currentTarget.value='';if(dest)void mutate(()=>api(itemPath(dest,product_id,variant_id),'PUT'),'Đã thêm vào danh sách.')}}><option value="">Chọn danh sách</option>{#each lists.filter(l=>l.id!==linked?.id) as l}<option value={l.id}>{l.name}</option>{/each}</select></label>{/if}{/if}
  </div>{/if}
