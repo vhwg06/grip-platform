@@ -63,8 +63,9 @@ async fn share(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path
  Ok(Json(json!({"share_ref":t})))}
 async fn add_item(State(a):State<App>,Extension(s):Extension<Session>,Path((id,p)):Path<(String,String)>,Query(q):Query<Selection>)->Result<StatusCode>{
  let u=require_member(&s)?;let l=get_list(&a,u,&id).await?;let v=q.variant_id.unwrap_or_default();if !valid_id(&p)||(!v.is_empty()&&!valid_id(&v)){return Err(bad("Lựa chọn không hợp lệ."))}
- // Read Catalog's published commerce projection, not client price or stock.
- let ok:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_projection WHERE id=$1 AND status='published' AND ($2='' OR EXISTS(SELECT 1 FROM jsonb_array_elements(variants) v WHERE v->>'id'=$2)))")
+ // Validate the current public-ready configuration, not merely an active legacy variant,
+ // a client price or inventory. An empty variant retains model-only intent via its ready default.
+ let ok:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM products p JOIN catalog_public_ready_variants v ON v.product_id=p.id AND v.variant_id=coalesce(nullif($2,''),p.default_variant_id) WHERE p.id=$1 AND p.status='published')")
  .bind(&p).bind(&v).fetch_one(&a.db).await?;if !ok{return Err(notfound())}
  if l.is_default&&v.is_empty(){
  sqlx::query("INSERT INTO saved_products(owner_id,product_id) VALUES($1,$2) ON CONFLICT DO NOTHING").bind(u).bind(p).execute(&a.db).await?;}else{
