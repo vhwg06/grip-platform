@@ -62,6 +62,13 @@ pub async fn assign_category(tx:&mut Tx<'_>,product:&str,name:&str,check_active:
  sqlx::query("UPDATE catalog_refs SET ever_used=true WHERE id=$1 AND NOT ever_used").bind(id).execute(&mut **tx).await?;
  sqlx::query("INSERT INTO catalog_ref_categories(product_id,category_id) VALUES($1,$2) ON CONFLICT(product_id) DO UPDATE SET category_id=excluded.category_id").bind(product).bind(id).execute(&mut **tx).await?;Ok(())
 }
+// Fixed Number values use the same length registry as dimensions, technical
+// values and measurements. Keep the existing shopper/staff {mm:number} projection.
+fn fixed_length_value(input:&Value)->Result<Value>{
+ if !matches!(input.get("unit").and_then(Value::as_str),Some("mm"|"cm")){return Err(bad("INVALID_LENGTH_UNIT"))}
+ let (scaled,_)=crate::catalog_dimensions::length(input).ok_or_else(||bad("INVALID_LENGTH_VALUE"))?;
+ Ok(json!({"mm":canonical_mm_number(scaled)}))
+}
 #[derive(Deserialize)]struct FixedInput{value:Value,revision:Option<i64>}
 async fn fixed_list(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Vec<Value>>>{let found:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM products WHERE id=$1)").bind(&pid).fetch_one(&a.db).await?;if !found{return Err(notfound())}Ok(Json(sqlx::query_scalar("SELECT jsonb_build_object('definition_id',f.definition_id,'label',d.name,'value',f.value,'reference_id',f.reference_id,'reference_name',r.name,'active',d.active) FROM catalog_fixed_values f JOIN catalog_refs d ON d.id=f.definition_id LEFT JOIN catalog_refs r ON r.id=f.reference_id WHERE f.product_id=$1 ORDER BY d.position,d.id").bind(pid).fetch_all(&a.db).await?))}
 async fn fixed_set(State(a):State<App>,Path((pid,did)):Path<(String,Uuid)>,Json(v):Json<FixedInput>)->Result<Json<Value>>{
@@ -73,7 +80,7 @@ async fn fixed_set(State(a):State<App>,Path((pid,did)):Path<(String,Uuid)>,Json(
  let normalized=match d.value_kind.as_deref(){
  Some("text")=>{let s=v.value.as_str().filter(|v|text_in(v,1,500)).ok_or_else(||bad("INVALID_TEXT_VALUE"))?;json!(s.split_whitespace().collect::<Vec<_>>().join(" "))},
  Some("boolean")=>json!(v.value.as_bool().ok_or_else(||bad("INVALID_BOOLEAN_VALUE"))?),
- Some("number")=>{let amount=v.value.get("amount").and_then(Value::as_i64).ok_or_else(||bad("INVALID_LENGTH_VALUE"))?;let mul=match v.value.get("unit").and_then(Value::as_str){Some("cm")=>10,Some("mm")=>1,_=>return Err(bad("INVALID_LENGTH_UNIT"))};json!({"mm":amount.checked_mul(mul).ok_or_else(||bad("INVALID_LENGTH_VALUE"))?})},
+ Some("number")=>fixed_length_value(&v.value)?,
  Some(kind @ ("enum"|"master_reference"))=>{let id=v.value.as_str().and_then(|s|Uuid::parse_str(s).ok()).ok_or_else(||bad("INVALID_REFERENCE_ID"))?;let r=sqlx::query_as::<_,Ref>("SELECT * FROM catalog_refs WHERE id=$1 FOR UPDATE").bind(id).fetch_optional(&mut *tx).await?.ok_or_else(||bad(if kind=="enum"{"ATTRIBUTE_OPTION_NOT_FOUND"}else{"MASTER_NOT_FOUND"}))?;
  if kind=="enum"&&(r.kind!="option"||r.parent_id!=Some(did)){return Err(bad("ATTRIBUTE_OPTION_NOT_FOUND"))}
  if kind=="master_reference"&&Some(&r.kind)!=d.target_kind.as_ref(){return Err(bad("MASTER_KIND_MISMATCH"))}
@@ -105,14 +112,16 @@ fn normalize_overall_length(input:&LengthInput)->Result<i64>{
  if !matches!(input.unit.as_str(),"mm"|"cm"){return Err(bad("INVALID_LENGTH_UNIT"))}
  crate::catalog_dimensions::length(&json!({"amount":input.value,"unit":input.unit})).map(|(n,_)|n).ok_or_else(||bad("INVALID_LENGTH_VALUE"))
 }
+fn canonical_mm_number(n:i64)->serde_json::Number{
+ let whole=n/1_000_000;let fraction=n%1_000_000;
+ if fraction==0{serde_json::Number::from(whole)}else{
+  let text=format!("{whole}.{fraction:06}");
+  text.trim_end_matches('0').parse::<serde_json::Number>().expect("nonnegative canonical length is a JSON number")
+ }
+}
 fn canonical_measurements(scaled:Option<i64>)->ProductMeasurements{
  ProductMeasurements{overall_length:scaled.map(|n|{
-  let whole=n/1_000_000;let fraction=n%1_000_000;
-  let value=if fraction==0{serde_json::Number::from(whole)}else{
-   let text=format!("{whole}.{fraction:06}");
-   text.trim_end_matches('0').parse::<serde_json::Number>().expect("nonnegative canonical length is a JSON number")
-  };
-  MeasurementValue{value,unit:"mm"}
+  MeasurementValue{value:canonical_mm_number(n),unit:"mm"}
  })}
 }
 pub async fn product_measurements(db:&mut PgConnection,pid:&str)->Result<ProductMeasurements>{
@@ -142,6 +151,16 @@ async fn measurements_put(State(a):State<App>,Path(pid):Path<String>,Json(input)
 #[cfg(test)]
 mod measurement_tests{
  use super::*;
+ #[test]fn fixed_length_uses_canonical_mm_and_rejects_invalid_inputs(){
+  assert_eq!(fixed_length_value(&json!({"amount":1.25,"unit":"cm"})).ok().unwrap(),json!({"mm":12.5}));
+  assert_eq!(fixed_length_value(&json!({"amount":12.5,"unit":"mm"})).ok().unwrap(),json!({"mm":12.5}));
+  assert_eq!(fixed_length_value(&json!({"amount":20,"unit":"cm"})).ok().unwrap(),json!({"mm":200}));
+  assert_eq!(fixed_length_value(&json!({"amount":0,"unit":"mm"})).ok().unwrap(),json!({"mm":0}));
+  for invalid in [json!({"amount":-1,"unit":"mm"}),json!({"amount":0.1234567,"unit":"mm"}),json!({"amount":"12.5","unit":"mm"}),json!({"amount":i64::MAX,"unit":"cm"})]{
+   assert!(matches!(fixed_length_value(&invalid),Err(e) if e.1=="INVALID_LENGTH_VALUE"));
+  }
+  assert!(matches!(fixed_length_value(&json!({"amount":20,"unit":"kg"})),Err(e) if e.1=="INVALID_LENGTH_UNIT"));
+ }
  #[test]fn overall_length_is_exact_and_canonical(){
   let mm:LengthInput=serde_json::from_value(json!({"value":12.5,"unit":"mm"})).unwrap();
   let cm:LengthInput=serde_json::from_value(json!({"value":1.25,"unit":"cm"})).unwrap();
