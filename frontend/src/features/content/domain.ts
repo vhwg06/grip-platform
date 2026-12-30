@@ -15,6 +15,11 @@ export function matchesScheduleFilter(row:Pick<RecordItem,'publish_at'|'unpublis
   return true;
 }
 export type ScheduleFieldErrors={publish:string;unpublish:string};
+/** A scheduled publication consumes a saved working revision just like
+ * Publish now; a scheduled unpublish only affects the current live item. */
+export function schedulePublicationBlockers(publishAt:string|null,readinessIssues:readonly string[]):readonly string[]{
+ return publishAt?readinessIssues:[];
+}
 /** Local editor preflight for the same temporal/state conditions the backend
  * validates. The backend still rechecks its authoritative clock and state. */
 export function scheduleFieldErrors(publishAt:string,unpublishAt:string,status:Status,now:number):ScheduleFieldErrors{
