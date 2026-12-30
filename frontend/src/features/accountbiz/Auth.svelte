@@ -1,18 +1,23 @@
 <script lang="ts">
  import {onDestroy} from 'svelte';import {resolveRoute} from '../../lib/router.js';
- import {runAuthContinuations} from './auth-continuation';import {authContinuationNotice} from './auth-continuation-notice';
+ import {runAuthContinuations,createContinuationGuard} from './auth-continuation';import {authContinuationNotice} from './auth-continuation-notice';
  import './account-visual.css';
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
  import {resumeSave} from './saved';import {resumeCartSave} from './cart-save';import {resumeSavedSelection} from './selection-saved'; import { LIVE, ApiError, messageOf } from './api'; import { localReturnPath, signIn, startDemo, viewer } from './session';
  let { returnTo=null }: {returnTo?:string|null}=$props();
- let email=$state(''),password=$state(''),reveal=$state(false),busy=$state(false),error=$state('');let active=true;
- onDestroy(()=>{active=false});
+ let email=$state(''),password=$state(''),reveal=$state(false),busy=$state(false),error=$state('');let active=true,cleanupContinuation=()=>{};
+ onDestroy(()=>{active=false;cleanupContinuation()});
  async function continueAfterSignIn(back:string,ownerId:string,origin:string){
-  const stillCurrent=()=>active&&$viewer?.id===ownerId&&resolveRoute(location.hash).path===origin;
-  const failed=await runAuthContinuations(back,[{kind:'saved-list',run:resumeSave},{kind:'cart-save',run:resumeCartSave},{kind:'product-save',run:resumeSavedSelection}],stillCurrent);
-  if(!stillCurrent())return;
-  authContinuationNotice.set(failed.length?{path:resolveRoute(back).path,ownerId,failed}:null);
-  location.hash=back;
+  const guard=createContinuationGuard(()=>active&&$viewer?.id===ownerId&&resolveRoute(location.hash).path===origin);
+  const unsubscribe=viewer.subscribe(person=>{if(person?.id!==ownerId)guard.invalidate()});
+  const routeChanged=(event:HashChangeEvent)=>{try{if(resolveRoute(new URL(event.newURL).hash).path!==origin)guard.invalidate()}catch{guard.invalidate()}};
+  window.addEventListener('hashchange',routeChanged);
+  const cleanup=()=>{unsubscribe();window.removeEventListener('hashchange',routeChanged)};cleanupContinuation=cleanup;
+  try{const failed=await runAuthContinuations(back,[{kind:'saved-list',run:resumeSave},{kind:'cart-save',run:resumeCartSave},{kind:'product-save',run:resumeSavedSelection}],guard.check);
+   if(!guard.check())return;
+   authContinuationNotice.set(failed.length?{path:resolveRoute(back).path,ownerId,failed}:null);
+   location.hash=back;
+  }finally{cleanup();cleanupContinuation=()=>{}}
  }
  async function submit(e:SubmitEvent){e.preventDefault(); if(busy)return;error='';busy=true;const back=localReturnPath(returnTo),origin=resolveRoute(location.hash).path;
   try{let owner:string;try{owner=(await signIn(email,password)).id}catch(e){error=e instanceof ApiError&&e.status===401?'Email hoặc mật khẩu chưa đúng.':messageOf(e);return}
