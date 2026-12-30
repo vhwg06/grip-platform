@@ -5,10 +5,10 @@
  type Review={id:string;rating:number;title:string;body:string;published_at:string;verified_purchase:boolean;author_display:string};
  type Summary={count:number;average:number|null;reviews:Review[];next_offset?:number|null};
  let summary=$state<Summary>({count:0,average:null,reviews:[]}),rating=$state(0),title=$state(''),body=$state(''),err=$state(''),busy=$state(false),composing=$state(false),starting=$state(true);
- let eligibility=$state<ReviewEligibility>('unknown'),eligibilityOwner=$state<string>(),eligibilityError=$state('');let eligibilityRequest=0;
+ let eligibility=$state<ReviewEligibility>('unknown'),eligibilityOwner=$state<string>(),eligibilityError=$state(''),submitError=$state('');let eligibilityRequest=0;
  let currentEligibility=$derived(reviewEligibilityForViewer(eligibility,eligibilityOwner,$viewer?.id));
  let lastViewerId=untrack(()=>$viewer?.id);
- $effect(()=>{const viewerId=$viewer?.id;if(viewerId!==lastViewerId){lastViewerId=viewerId;eligibilityRequest++;eligibilityOwner=undefined;eligibility='unknown';eligibilityError='';composing=false;rating=0;title='';body='';}});
+ $effect(()=>{const viewerId=$viewer?.id;if(viewerId!==lastViewerId){lastViewerId=viewerId;eligibilityRequest++;eligibilityOwner=undefined;eligibility='unknown';eligibilityError='';submitError='';composing=false;rating=0;title='';body='';}});
  async function checkEligibility(){const person=$viewer;if(!person||!product||currentEligibility==='checking')return;
   const request=++eligibilityRequest;eligibilityOwner=person.id;eligibility='checking';eligibilityError='';
   try{let result:{eligible:boolean;already_submitted:boolean};
@@ -18,15 +18,15 @@
   }catch(e){if(request===eligibilityRequest&&$viewer?.id===person.id){eligibility='unavailable';eligibilityError=messageOf(e)}}
  }
  async function hydrate(){starting=true;err='';try{if(LIVE){const [reviews,found]=await Promise.all([api<Summary>('/engagement/products/'+encodeURIComponent(id)+'/reviews'),savedProjection([id])]);summary=reviews;currentProduct=found[0];if(!currentProduct){err='Sản phẩm không còn khả dụng.';return}}
-  if($viewer)await checkEligibility();
+  if($viewer)void checkEligibility();
  }catch(e){err=messageOf(e)}finally{starting=false}}
  onMount(()=>{void hydrate()});
  async function more(){const offset=summary.next_offset;if(offset==null||busy)return;busy=true;err='';try{const res=await api<Summary>('/engagement/products/'+encodeURIComponent(id)+'/reviews?offset='+offset);summary={...res,reviews:[...summary.reviews,...res.reviews.filter(r=>!summary.reviews.some(x=>x.id===r.id))]};}catch(e){err=messageOf(e)}finally{busy=false}}
- async function submit(e:SubmitEvent){e.preventDefault();if(busy||!$viewer||currentEligibility!=='eligible')return;const owner=$viewer.id,request=eligibilityRequest;err='';if(rating<1||rating>5||!body.trim()){err='Chọn từ 1 đến 5 sao và nhập nhận xét.';return}busy=true;try{
+ async function submit(e:SubmitEvent){e.preventDefault();if(busy||!$viewer||currentEligibility!=='eligible')return;const owner=$viewer.id,request=eligibilityRequest;submitError='';if(rating<1||rating>5||!body.trim()){submitError='Chọn từ 1 đến 5 sao và nhập nhận xét.';return}busy=true;try{
   if(LIVE)await api('/engagement/products/'+encodeURIComponent(id)+'/reviews','POST',{rating,title:title.trim(),body:body.trim()});
   else{const current=loadValue<string[]>('grip:v1:demo-reviewed',[],(x):x is string[]=>Array.isArray(x));saveValue('grip:v1:demo-reviewed',[...new Set([...current,id])]);}
   if(request===eligibilityRequest&&$viewer?.id===owner){eligibility='submitted';composing=false;}
- }catch(e){err=messageOf(e)}finally{busy=false}}
+ }catch(e){if(request===eligibilityRequest&&$viewer?.id===owner)submitError=messageOf(e)}finally{busy=false}}
 </script>
 <section class="ab"><div class="stack narrow"><a href={'#/products/'+encodeURIComponent(product?.slug??id)} class="link">← Sản phẩm</a><h1>Đánh giá sản phẩm</h1>
  {#if product}<div class="row panel">{#if product.image}<img src={product.image} alt={product.name} width="72" height="72" style="object-fit:cover"/>{/if}<div><h3>{product.name}</h3><small>{product.description}</small></div></div>{/if}
@@ -40,10 +40,10 @@
  {:else if currentEligibility==='unavailable'}<p class="warning" role="alert">Chưa kiểm tra được quyền đánh giá. {eligibilityError}</p><Button variant="secondary" disabled={busy} onclick={checkEligibility}>Thử lại</Button>
  {:else if currentEligibility==='submitted'}<p class="notice" role="status">Bạn đã gửi đánh giá. Chỉ nhận xét được duyệt mới hiển thị công khai.</p>
  {:else if currentEligibility==='ineligible'}<p class="muted">Chỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.</p>
- {:else if !composing}<Button onclick={()=>composing=true}>Viết đánh giá</Button>
+ {:else if !composing}<Button onclick={()=>{submitError='';composing=true}}>Viết đánh giá</Button>
  {:else}<form class="panel stack" onsubmit={submit}><h2>Viết đánh giá</h2><fieldset><legend>Trải nghiệm của bạn</legend><div class="row">{#each [1,2,3,4,5] as n}<label><input type="radio" name="rating" value={n} bind:group={rating}/> {n} sao</label>{/each}</div></fieldset>
  <Input label="Tiêu đề (không bắt buộc)" bind:value={title} maxlength={140}/><label>Nội dung đánh giá<textarea required maxlength={4000} bind:value={body}></textarea></label><small>Hãy tập trung vào trải nghiệm sử dụng sản phẩm, không đăng thông tin liên hệ cá nhân.</small>
- <div class="row"><Button type="submit" disabled={busy}>{busy?'Đang gửi…':'Gửi đánh giá'}</Button><Button variant="ghost" onclick={()=>composing=false}>Hủy</Button></div></form>{/if}{/if}
+ <div class="row"><Button type="submit" disabled={busy}>{busy?'Đang gửi…':'Gửi đánh giá'}</Button><Button variant="ghost" onclick={()=>{submitError='';composing=false}}>Hủy</Button></div>{#if submitError}<p role="alert" class="warning">{submitError}</p>{/if}</form>{/if}{/if}
  {#if err}<p role="alert" class="warning">{err}</p>{/if}</div></section>
 
 <style>
