@@ -2,6 +2,7 @@
   import {bindCatalogOffer,currentCatalogOffer,watchCatalogOfferExpiry,type CatalogOffer} from './catalog-offer';
   import {purchaseQuantityValidity} from './purchase-quantity';
   import {overallLengthText} from '../../lib/catalogMeasurements';
+  import {chooseSelectionPrefix,projectedSelectionChoices} from '../../lib/catalogSelection';
   import {onDestroy,onMount} from 'svelte';import {MediaQuery} from 'svelte/reactivity';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';import {catalogGalleryProjection,galleryMediaState,galleryThumbnailLabel} from './gallery-media';
   import {formatPrice, type CatalogProduct,type CatalogVariant} from './catalog';
   import {getCatalogDetail,curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding,detachAddOwner,dismissAdd,localCartPreview,closeCartPreview} from './pending-add';
@@ -52,14 +53,10 @@
   });
   function choose(k:string,value:string){
    restoredVariantId=undefined;clearAddFeedback();detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=undefined;
-   const next={...chosen,[k]:value};let prefix:Record<string,string>={};
-   for(const d of used){const dk=d.key;if(!next[dk])continue;
-    if(vs.some(v=>Object.entries(prefix).every(([a,b])=>{const grp=used.find(d=>d.key===a);return grp&&chosenKey(v,grp)===b})&&chosenKey(v,d)===next[dk]))prefix[dk]=next[dk];else next[dk]='';
-   }chosen=next;qty=1;status='';error=false;photo='';
+   chosen=chooseSelectionPrefix(used,vs,chosen,k,value,chosenKey);qty=1;status='';error=false;photo='';
   }
-  function options(k:string){const group=used.find(d=>d.key===k);if(!group)return [];const before=used.slice(0,used.findIndex(d=>d.key===k));
-   return group.options.map(o=>({...o,compatible:vs.some(v=>chosenKey(v,group)===o.key&&before.every(d=>!chosen[d.key]||chosenKey(v,d)===chosen[d.key]))}));
-  }
+  function options(k:string){const group=used.find(d=>d.key===k);return group?projectedSelectionChoices(used,vs,chosen,group,group.options,chosenKey):[];}
+
   $effect(()=>{const id=product.id,v=sel;loadedPriceOffer=undefined;if(!live||!v)return;const variantId=v.id,base=v.price_vnd,ctl=new AbortController();
     fetchOffers([{product_id:id,variant_id:variantId}],ctl.signal).then(m=>{if(!ctl.signal.aborted)loadedPriceOffer=currentCatalogOffer(bindCatalogOffer(m.get(id+'|'+variantId),id,variantId),id,variantId,base)}).catch(()=>{});return()=>ctl.abort();});
   $effect(()=>watchCatalogOfferExpiry(loadedPriceOffer,()=>{offerClock=Date.now()}));
