@@ -12,6 +12,7 @@
   import Delivery from './Delivery.svelte';
   import {validBuyerPhone,type BuyerFieldErrors} from './buyer-validation';
   import {SAVED_ADDRESS_DECISION_REQUIRED} from './saved-address-choice';
+  import {buyerContinuationFingerprint,createQuoteContinuationScope,matchesBuyerContinuation} from './quote-continuation';
   import {currentAssemblyConsent,assemblyQuoteMatches} from './assembly-consent';
   import {packName,packQuantityLabel,configurationWithoutPack,quotePurchaseLine,purchasePacksMatchQuote,cartUnitsLabel,describePack,packCompositionLabel,refreshPackSelections} from './purchase-labels';
   import {handoffRevalidationAccepted,handoffReviewCanPlace,handoffReturnPath} from './handoff-review';
@@ -25,6 +26,7 @@
   let packRecovery=$state<{quote:Accepted;key:string}|null>(null);
   const packChanges=$derived($cartLines.map(line=>({line,current:quotePurchaseLine(line,packRecovery?.quote.snapshot.lines??[])})));
   let busy=$state(false),message=$state(''),couponOpen=$state(false),coupon=$state(''),couponMessage=$state('');
+  const quoteContinuationScope=createQuoteContinuationScope();
   let cartIssues=$state<Record<string,string>>({}),eligibilityBusy=$state(false),checkingLine=$state('');
   const eligibilityMessage:Record<string,string>={unavailable:'Sản phẩm hiện không còn khả dụng.',out_of_stock:'Sản phẩm đang hết hàng.',insufficient_quantity:'Số lượng vượt khả năng cung ứng.',quantity_limit:'Số lượng vượt giới hạn mua.'};
   const unresolvedAdds=$derived($pendingAdds.length>0);
@@ -57,7 +59,7 @@
     receiptBusy=true;receipt=null;api.detail(id).then(r=>{if(active)receipt=r}).catch(e=>{if(active)receiptError=errText(e)}).finally(()=>{if(active)receiptBusy=false});
     return ()=>{active=false};
   });
-  $effect(()=>{void path;message='';packRecovery=null;});
+  $effect(()=>{void path;message='';packRecovery=null;return()=>quoteContinuationScope.invalidate();});
   const go=(n:number)=>navigate(hrefs[n]);
   const isPickup=$derived($fulfillment.method==='pickup');
   const validBuyer=$derived(checkoutComplete($draft,!isPickup)&&isOrderEmailValid($draft.email));
@@ -154,6 +156,8 @@
     if(step!==1)go(1);
   }
   const quoteKey=()=>JSON.stringify([get(cartLines),get(fulfillment),get(couponCode),get(purchaseContext),get(draft).delivery_address]);
+  const buyerContinuationKey=()=>buyerContinuationFingerprint(get(draft),addressChoicePending);
+  const buyerChangedMessage='Thông tin người mua hoặc lựa chọn của đơn đã thay đổi. Vui lòng kiểm tra lại trước khi tiếp tục.';
   async function quoteFor(next:number,force=false){
     if(busy||!ensureResolvedAdds())return;message='';packRecovery=null;if(!api){go(next);return;}
     if(!$fulfillment.option_id||!$fulfillment.slot){message='Vui lòng chọn dịch vụ và lịch nhận hàng.';return;}
@@ -162,8 +166,10 @@
     if(!force&&existing&&Date.parse(existing.expires_at)>Date.now()&&purchasePacksMatchQuote(lines,existing.snapshot.lines,requireCurrentPackDetails)&&assemblyQuoteMatches(f,lines,existing.snapshot)){
       if(next===2)draft.update(d=>({...d,accepted:false}));go(next);return;
     }
-    busy=true;const key=quoteKey();
-    try{const q=await api.quote(lines,f,get(couponCode),get(purchaseContext));if(key!==quoteKey()||get(pendingAdds).length)throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');if(!purchasePacksMatchQuote(lines,q.snapshot.lines,requireCurrentPackDetails)){acceptedQuote.set(null);if(!requireCurrentPackDetails&&refreshPackSelections(lines,q.snapshot.lines))packRecovery={quote:q,key};message=packRecoveryMessage();return;}if(!assemblyQuoteMatches(f,lines,q.snapshot)){fulfillment.update(x=>({...x,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);acceptedQuote.set(null);message='Điều kiện lắp đặt đã thay đổi. Hãy xác nhận lại phí và lịch lắp đặt.';if(step!==1)go(1);return;}acceptedQuote.set(q);if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){message=errText(e)}finally{busy=false;}
+    busy=true;const key=quoteKey(),attempt=quoteContinuationScope.start(path,buyerContinuationKey());
+    const currentVisit=()=>quoteContinuationScope.current(attempt,path);
+    const currentBuyer=()=>matchesBuyerContinuation(attempt,buyerContinuationKey());
+    try{const q=await api.quote(lines,f,get(couponCode),get(purchaseContext));if(!currentVisit())return;if(key!==quoteKey()||get(pendingAdds).length)throw Error('Giỏ hàng hoặc dịch vụ đã thay đổi. Vui lòng kiểm tra lại.');if(!currentBuyer())throw Error(buyerChangedMessage);if(!purchasePacksMatchQuote(lines,q.snapshot.lines,requireCurrentPackDetails)){acceptedQuote.set(null);if(!requireCurrentPackDetails&&refreshPackSelections(lines,q.snapshot.lines))packRecovery={quote:q,key};message=packRecoveryMessage();return;}if(!assemblyQuoteMatches(f,lines,q.snapshot)){fulfillment.update(x=>({...x,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);acceptedQuote.set(null);message='Điều kiện lắp đặt đã thay đổi. Hãy xác nhận lại phí và lịch lắp đặt.';if(step!==1)go(1);return;}acceptedQuote.set(q);if(next===2)draft.update(d=>({...d,accepted:false}));go(next);}catch(e){if(currentVisit())message=currentBuyer()?errText(e):buyerChangedMessage;}finally{busy=false;}
   }
   async function review(){if(!ensureResolvedAdds())return;if(api&&(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now())){acceptedQuote.set(null);await quoteFor(2);return;}go(3);}
   async function buyerSubmit(e:SubmitEvent){
