@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
  import {contentApi,ContentError,type StaffItem} from './repository';
- import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,schedulePublicationBlockers,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
+ import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,schedulePublicationBlockers,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,mediaUploadTargetMatches,type MediaUploadTarget,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
@@ -189,7 +189,17 @@
  }
  async function askRemove(n:number){removing=n;await tick();blockElement(n)?.querySelector<HTMLElement>('.keep-block')?.focus();}
  
- async function uploadImage(index:number,e:Event){const input=e.currentTarget as HTMLInputElement;const file=input.files?.[0];if(!file||working)return;begin('upload');try{draft.blocks[index].value=await contentApi.upload(file);message='Đã tải ảnh. Lưu bản nháp để giữ vị trí ảnh.';}catch(err){failed(err,'upload');}finally{input.value='';end();}}
+ async function uploadImage(index:number,e:Event){
+  const input=e.currentTarget as HTMLInputElement,file=input.files?.[0],block=draft.blocks[index];
+  if(!file||locked||!block||block.kind!=='media')return;
+  const target:MediaUploadTarget={path,documentId:currentId,epoch,index,block};
+  const current=()=>mediaUploadTargetMatches(target,path,currentId,epoch,draft.blocks);
+  begin('upload');
+  try{
+   const value=await contentApi.upload(file);
+   if(current()){block.value=value;message='Đã tải ảnh. Lưu bản nháp để giữ vị trí ảnh.';}
+  }catch(err){if(current())failed(err,'upload');}finally{input.value='';end();}
+ }
  function addBlock(){draft.blocks=[...draft.blocks,{kind:newBlock,value:newBlock==='category'?'all':newBlock==='business'?'Xem giải pháp doanh nghiệp':''}];void openBlock(draft.blocks.length-1);}
  function toggleProduct(n:number,key:string){const ids=draft.blocks[n].value.split(',').filter(Boolean);draft.blocks[n].value=(ids.includes(key)?ids.filter(i=>i!==key):[...ids,key]).join(',');}
 

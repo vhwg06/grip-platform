@@ -11,6 +11,7 @@
  import {cartReplacementSnapshot,handoffCartGate,createHandoffAttemptGuard} from './handoff-cart-guard';
  import {pendingAdds} from '../storefront/pending-add';
  import {captureRequestDecision,matchesDecisionContext,matchesDecisionResponse} from './request-decision';
+ import {intakeScopeKey,initialIntakeDraft,intakeDraftFingerprint,buildIntakePayload,matchesCreatedIntake,type IntakeDraft} from './business-intake-scope';
  let {url}:{url:URL}=$props();let parts=$derived(url.pathname.split('/').filter(Boolean)),page=$derived(parts[1]??'list'),id=$derived(parts[2]??'');
  let type=$derived(url.searchParams.get('type')),source=$derived(url.searchParams.get('source')??'');
  let contextProduct=$state<CatalogProduct|undefined>(undefined),contextGuide=$state<PublicItem|undefined>(undefined),productLoading=$state(false),guideLoading=$state(false);
@@ -35,7 +36,17 @@
  let requestRows=$derived(rows.map(r=>({...r,recency:requestRecency(r)})));
  $effect(()=>{const src=source,slug=guideSlug;contextGuide=undefined;guideLoading=false;if(src!=='guide'||!slug)return;guideLoading=true;const ctl=new AbortController();void contentApi.public(ctl.signal).then(items=>{if(!ctl.signal.aborted)contextGuide=items.find(item=>item.slug===slug&&item.kind==='guide')}).catch(()=>{}).finally(()=>{if(!ctl.signal.aborted)guideLoading=false});return()=>ctl.abort()});
  let title=$state(''),requirements=$state(''),budget=$state(''),contact=$state(''),revision=$state(''),usage=$state(''),qty=$state('');
- $effect(()=>{const src=source,product=url.searchParams.get('product'),variant=url.searchParams.get('variant'),count=url.searchParams.get('qty');if(src==='product'){usage=[product,variant].filter(Boolean).join(' · ').slice(0,200);qty=(count??'').slice(0,120)}});
+ let intakeOrigin=$derived({source,product:url.searchParams.get('product'),variant:url.searchParams.get('variant'),qty:url.searchParams.get('qty'),slug:url.searchParams.get('slug')});
+ let intakeScope=$derived(page==='new'&&active&&$viewer?intakeScopeKey($viewer.id,active.id,intakeOrigin):null);
+ let lastIntakeScope:string|null=null;
+ function currentIntakeDraft():IntakeDraft{return {title,requirements,budget,contact,usage,qty};}
+ function setIntakeDraft(next:IntakeDraft){title=next.title;requirements=next.requirements;budget=next.budget;contact=next.contact;usage=next.usage;qty=next.qty;}
+ $effect(()=>{
+  const scope=intakeScope;
+  if(scope===null){lastIntakeScope=null;return;}
+  if(scope!==lastIntakeScope){lastIntakeScope=scope;setIntakeDraft(initialIntakeDraft(intakeOrigin,$viewer?.email??''));}
+ });
+ $effect(()=>{void url.pathname;void url.search;void $viewer?.id;void active?.id;return()=>intakeAttempt.invalidate();});
  let quotation=$derived(detail?.quotations?.at(-1));let timeline=$derived(detail?requestTimeline(detail):[]);
  let quotationSource=$derived(quotation&&detail?quotationIdentity(quotation,detail.proposals):null);
  let consultationRows=$derived(detail?.consultations.map(c=>({...c,planned:consultationSchedule(c.scheduled_at)}))??[]);
@@ -51,7 +62,7 @@
   else{businesses=state.data;active=$viewer&&mem.readContext($viewer.id,state.data);mounted=true;contact=$viewer?.email??'';}
  },messageOf);
  function loadMembership(){void membershipLoader.load(()=>mem.myBusinesses());}
- function load(p:string,rid:string,business:string){err='';cancelHandoffConfirmation();decisionAttempt.invalidate();handoffProblem=null;
+ function load(p:string,rid:string,business:string){err='';cancelHandoffConfirmation();decisionAttempt.invalidate();intakeAttempt.invalidate();handoffProblem=null;
   return requestLoader.load(async()=>{
    let list:svc.RequestDto[]=[],d:svc.Detail|null=null;
    if(p==='request'||p==='sent'){if(!rid)throw Error('Thiếu mã yêu cầu.');d=await svc.readRequest(rid);}
@@ -59,11 +70,26 @@
    return {rows:list,detail:d};
   });
  }
- onMount(()=>{loadMembership();return()=>{membershipLoader.cancel();requestLoader.cancel();handoffAttempt.invalidate();decisionAttempt.invalidate();};});
+ onMount(()=>{loadMembership();return()=>{membershipLoader.cancel();requestLoader.cancel();handoffAttempt.invalidate();decisionAttempt.invalidate();intakeAttempt.invalidate();};});
  $effect(()=>{if(mounted){void load(page,id,active?.id??'');return()=>requestLoader.cancel();}});
- function choose(v:string){active=businesses.find(b=>b.id===v)??null;if($viewer&&active)mem.chooseContext($viewer.id,active.id)}
- async function submit(e:SubmitEvent){e.preventDefault();if(!active||busy)return;busy=true;err='';
-  try {const result=await svc.createRequest({business_id:active.id,request_type:type==='order'?'order_assistance':'planning_help',summary:title.trim(),requirements:[requirements.trim(),usage&&'Không gian / sản phẩm: '+usage,qty&&'Quy mô: '+qty,source&&'Ngữ cảnh: '+source,contextGuide&&'Hướng dẫn: '+contextGuide.slug].filter(Boolean).join('\n'),budget_note:budget.trim(),preferred_contact:contact.trim()});location.hash='/business/sent/'+result.id;}catch(e){err=messageOf(e)}finally{busy=false}}
+ function choose(v:string){if(busy)return;active=businesses.find(b=>b.id===v)??null;if($viewer&&active)mem.chooseContext($viewer.id,active.id)}
+ async function submit(e:SubmitEvent){
+  e.preventDefault();
+  const actor=$viewer,requestType=type,scope=intakeScope;
+  if(!active||!actor||!scope||busy||!isIntake||(requestType!=='planning'&&requestType!=='order'))return;
+  const submitted=currentIntakeDraft(),fingerprint=intakeDraftFingerprint(submitted),route=url.pathname+url.search;
+  const payload=buildIntakePayload(active.id,requestType,submitted,source,contextGuide?.slug),token=intakeAttempt.start();
+  const current=()=>intakeAttempt.current(token)&&page==='new'&&url.pathname+url.search===route&&intakeScope===scope&&
+   $viewer?.id===actor.id&&active?.id===payload.business_id&&intakeDraftFingerprint(currentIntakeDraft())===fingerprint;
+  busy=true;err='';
+  try{
+   const result=await svc.createRequest(payload);
+   if(!current())return;
+   if(!matchesCreatedIntake(actor.id,payload,result)){err='Chưa xác minh được yêu cầu đã gửi. Vui lòng xem lại danh sách yêu cầu trước khi gửi lại.';return;}
+   setIntakeDraft({title:'',requirements:'',budget:'',contact:$viewer?.email??actor.email,usage:'',qty:''});
+   location.hash='/business/sent/'+encodeURIComponent(result.id);
+  }catch(e){if(current())err=messageOf(e)}finally{busy=false}
+ }
  async function openRevision(){if(busy)return;action='revision';await tick();document.querySelector<HTMLTextAreaElement>('.business-revision textarea')?.focus()}
  async function confirm(){
   if(!detail||busy)return;
@@ -83,6 +109,7 @@
  let replacementSnapshot=$state<string|null>(null);
  const handoffAttempt=createHandoffAttemptGuard();
  const decisionAttempt=createHandoffAttemptGuard();
+ const intakeAttempt=createHandoffAttemptGuard();
  function cancelHandoffConfirmation(){handoffAttempt.invalidate();action='';replacementSnapshot=null;}
  function checkHandoffCart(confirmation:string|null){
   const lines=get(cartLines);
@@ -132,14 +159,14 @@
  {:else if membershipError}<div class="panel stack"><h1>Chưa tải được doanh nghiệp</h1><p class="warning" role="alert">{membershipError}</p><Button variant="secondary" onclick={loadMembership}>Thử lại</Button></div>
  {:else if page==='list'||page==='new'}
   <header class="stack sm business-heading"><h1>{heading}</h1><p class="muted">{page==='list'?'Theo dõi yêu cầu, phương án và báo giá của doanh nghiệp.':purpose||productStarted?(isIntake?intakeSubtitle:'Chọn cách GRIP hỗ trợ bạn.'):source==='product'?'Kiểm tra ngữ cảnh trước khi gửi yêu cầu.':source==='guide'?'Bắt đầu từ hướng dẫn bạn vừa xem.':isIntake?intakeSubtitle:'Chọn cách GRIP hỗ trợ bạn.'}</p></header>
-  {#if businesses.filter(b=>b.status==='active').length>1}<label>Doanh nghiệp đang hoạt động<select value={active?.id??''} onchange={e=>choose(e.currentTarget.value)}><option value="">Chọn doanh nghiệp</option>{#each businesses.filter(b=>b.status==='active') as b}<option value={b.id}>{b.name}</option>{/each}</select></label>
+  {#if businesses.filter(b=>b.status==='active').length>1}<label>Doanh nghiệp đang hoạt động<select value={active?.id??''} disabled={busy} onchange={e=>choose(e.currentTarget.value)}><option value="">Chọn doanh nghiệp</option>{#each businesses.filter(b=>b.status==='active') as b}<option value={b.id}>{b.name}</option>{/each}</select></label>
   {:else if active&&page==='list'}<div class="panel business-context"><small>Doanh nghiệp đang hoạt động</small><h3>{active.name}</h3></div>{/if}
   {#if !active}<div class="panel stack"><p>Chọn doanh nghiệp đang hoạt động để gửi hoặc theo dõi yêu cầu.</p><a href="#/account/membership" class="link">Quản lý doanh nghiệp</a></div>
   {:else if page==='list'}<div class="between"><h2>Yêu cầu của doanh nghiệp</h2><a class="cta" href="#/business/new">Tạo yêu cầu</a></div>{#if readError}{@render requestReadFailure()}{:else}{#each requestRows as r}<article class="panel between"><div class="stack sm"><h3>{r.summary}</h3><span class="pill">{svc.displayStatus(r.status)}</span>{#if r.recency}<small><time datetime={r.recency.dateTime}>{r.recency.label}</time></small>{/if}</div><a class="cta secondary" href={'#/business/request/'+r.id}>Mở yêu cầu</a></article>{:else}<p class="panel">Chưa có yêu cầu tư vấn.</p>{/each}{/if}
   {:else if sourcePending}<p aria-busy="true">Đang xác nhận ngữ cảnh…</p>
  {:else if prestart}<div class="wide business-entry"><article class="panel business-context stack"><small>{contextProduct?'NGUỒN: TRANG SẢN PHẨM':'NGUỒN: HƯỚNG DẪN MUA SẮM'}</small><h2>{contextProduct?'Sản phẩm đang xem':'Nguồn hỗ trợ'}</h2><strong>{contextProduct?.name??contextGuide?.title}</strong><p class="muted">{contextProduct?.description??contextGuide?.summary}</p>{#if contextProduct&&productVariant}<small>{productVariant.label} · {productVariant.sku}</small>{#if verifiedSelection}<p>{businessLineLabel({name:'',label:productVariant.label,quantity:sourceQuantity,pack:productVariant.pack,pack_details:productVariant.pack_details})}</p>{/if}{:else if contextGuide}<small>Chưa chọn một sản phẩm cụ thể.</small>{/if}<p>Ngữ cảnh được giữ khi bắt đầu yêu cầu.</p></article><aside class="panel stack"><h2>Chưa tạo yêu cầu</h2><p class="muted">Không hiển thị yêu cầu hoặc báo giá đã có.</p><a class="cta" href={startLink()}>Bắt đầu yêu cầu</a><small>Trạng thái thuộc về Business Solutions.</small></aside></div>
  {:else if type!=='planning'&&type!=='order'}<div class="wide business-intake business-purpose"><div class="stack"><div class="panel business-context stack sm"><h3>{contextProduct||contextGuide?'Ngữ cảnh được giữ từ nơi bạn bắt đầu.':'Bắt đầu với nhu cầu của bạn'}</h3><p class="muted">Bạn vẫn có thể bổ sung nhu cầu cụ thể ở bước tiếp theo.</p>{#if source==='product'&&contextProduct}<strong>{contextProduct.name}</strong><p>{contextProduct.description}</p>{:else if source==='guide'&&contextGuide}<strong>{contextGuide.title}</strong><p>{contextGuide.summary}</p>{/if}</div><div class="two business-options">{#each [['planning','Lên phương án','Tư vấn sản phẩm và không gian phù hợp.'],['order','Hỗ trợ đặt hàng','Bạn đã biết tương đối mình cần mua gì.']] as opt}<div class="panel stack"><h2>{opt[1]}</h2><p class="muted">{opt[2]}</p><a class="cta" href={intakeLink(opt[0])} aria-label={'Chọn '+opt[1]}><span class="choice-full">Chọn cách này</span><span class="choice-short">Chọn</span></a></div>{/each}</div></div><aside class="panel business-info stack"><h2>Một quy trình chung</h2><p class="muted purpose-info-full">Hai nhu cầu cùng đi vào Business Solutions, nơi GRIP giữ yêu cầu, phương án và báo giá.</p><p class="muted purpose-info-short">Mô tả nhu cầu để GRIP chuẩn bị phương án phù hợp.</p><small>Yêu cầu tư vấn không phải đơn đặt hàng.</small></aside></div>
-  {:else}<div class="wide business-intake business-form-grid"><form class="panel stack business-form" onsubmit={submit}><header class="stack sm"><h2>Thông tin ban đầu</h2><p class="muted">Chỉ cần những thông tin đủ để GRIP bắt đầu.</p></header><Input label="Nhu cầu chính" required minlength={2} maxlength={200} bind:value={title}/><div class="two business-field-grid"><Input label={type==='planning'?'Không gian / mục đích sử dụng':'Sản phẩm quan tâm'} maxlength={200} bind:value={usage}/><Input label="Số lượng / quy mô" maxlength={120} bind:value={qty}/><Input label="Ngân sách dự kiến" maxlength={300} bind:value={budget}/><label class="intake-textarea">Yêu cầu chi tiết<textarea required minlength={2} maxlength={4000} bind:value={requirements}></textarea></label><div class="intake-contact"><Input label="Liên hệ ưu tiên" maxlength={200} bind:value={contact}/></div></div><Button class="intake-submit" type="submit" disabled={busy}>Gửi yêu cầu</Button></form><aside class="stack"><div class="panel business-info stack"><h2>Ngữ cảnh &amp; quyền sở hữu</h2><p class="muted">Business Solutions sẽ giữ yêu cầu và liên kết phương án/báo giá. Catalog vẫn giữ sản phẩm và khả năng bán.</p><strong>{active.name}</strong><small>Loại yêu cầu: {formType}</small></div>{#if source==='product'}<div class="panel business-context stack sm"><small>NGUỒN: TRANG SẢN PHẨM</small><h2>Sản phẩm đang xem</h2>{#if contextProduct}<strong>{contextProduct.name}</strong><p class="muted">{contextProduct.description}</p>{#if productVariant}<small>{productVariant.label} · {productVariant.sku}</small>{/if}{:else}<p>Thông tin sản phẩm từ yêu cầu chưa được xác minh.</p>{/if}{#if qty}<p>Số lượng: {qty}</p>{/if}</div>{:else if source==='guide'}<div class="panel business-context stack sm"><small>NGUỒN: HƯỚNG DẪN MUA SẮM</small><h2>Nguồn hỗ trợ</h2>{#if contextGuide}<strong>{contextGuide.title}</strong><p class="muted">{contextGuide.summary}</p>{/if}<p>Chưa chọn một sản phẩm cụ thể.</p></div>{/if}</aside></div>{/if}
+  {:else}<div class="wide business-intake business-form-grid"><form class="panel stack business-form" onsubmit={submit}><header class="stack sm"><h2>Thông tin ban đầu</h2><p class="muted">Chỉ cần những thông tin đủ để GRIP bắt đầu.</p></header><Input label="Nhu cầu chính" required minlength={2} maxlength={200} disabled={busy} bind:value={title}/><div class="two business-field-grid"><Input label={type==='planning'?'Không gian / mục đích sử dụng':'Sản phẩm quan tâm'} maxlength={200} disabled={busy} bind:value={usage}/><Input label="Số lượng / quy mô" maxlength={120} disabled={busy} bind:value={qty}/><Input label="Ngân sách dự kiến" maxlength={300} disabled={busy} bind:value={budget}/><label class="intake-textarea">Yêu cầu chi tiết<textarea required minlength={2} maxlength={4000} disabled={busy} bind:value={requirements}></textarea></label><div class="intake-contact"><Input label="Liên hệ ưu tiên" maxlength={200} disabled={busy} bind:value={contact}/></div></div><Button class="intake-submit" type="submit" disabled={busy}>Gửi yêu cầu</Button></form><aside class="stack"><div class="panel business-info stack"><h2>Ngữ cảnh &amp; quyền sở hữu</h2><p class="muted">Business Solutions sẽ giữ yêu cầu và liên kết phương án/báo giá. Catalog vẫn giữ sản phẩm và khả năng bán.</p><strong>{active.name}</strong><small>Loại yêu cầu: {formType}</small></div>{#if source==='product'}<div class="panel business-context stack sm"><small>NGUỒN: TRANG SẢN PHẨM</small><h2>Sản phẩm đang xem</h2>{#if contextProduct}<strong>{contextProduct.name}</strong><p class="muted">{contextProduct.description}</p>{#if productVariant}<small>{productVariant.label} · {productVariant.sku}</small>{/if}{:else}<p>Thông tin sản phẩm từ yêu cầu chưa được xác minh.</p>{/if}{#if qty}<p>Số lượng: {qty}</p>{/if}</div>{:else if source==='guide'}<div class="panel business-context stack sm"><small>NGUỒN: HƯỚNG DẪN MUA SẮM</small><h2>Nguồn hỗ trợ</h2>{#if contextGuide}<strong>{contextGuide.title}</strong><p class="muted">{contextGuide.summary}</p>{/if}<p>Chưa chọn một sản phẩm cụ thể.</p></div>{/if}</aside></div>{/if}
  {:else if readError}{@render requestReadFailure()}
  {:else if page==='sent'&&detail}<div class="panel stack business-sent"><small>BUSINESS SOLUTIONS</small><h1>Đã tiếp nhận yêu cầu</h1><p>{businessName} · {detail.request.summary}</p><small class="request-reference">Mã yêu cầu: <code>{detail.request.id}</code></small><p class="muted">Business Solutions sẽ cập nhật phương án trong yêu cầu này.</p><a class="cta" href={'#/business/request/'+detail.request.id}>Xem chi tiết</a></div>
  {:else if detail}<header class="stack sm business-heading"><h1>{action==='revision'?(quotation?'Yêu cầu điều chỉnh báo giá':'Yêu cầu điều chỉnh phương án'):detail.request.status==='declined'?'Báo giá đã từ chối':detail.request.status==='revision_requested'?'Yêu cầu điều chỉnh đã gửi':detail.request.summary}</h1><p class="muted">{svc.displayStatus(detail.request.status)} · {businessName}</p></header><div class="panel between business-context"><div><small>NGỮ CẢNH MUA HÀNG</small><h3>Mua cho: {businessName}</h3></div><small>{detail.request.request_type==='planning_help'?'Tư vấn không gian':'Hỗ trợ đơn hàng'}</small></div><div class="wide business-detail"><div class="panel stack business-detail-content"><div class="stack sm"><h2>Nội dung yêu cầu</h2>{#if detail.request.status==='declined'}<p class="notice">Báo giá đã từ chối. Bạn có thể xem lại yêu cầu và phương án tham khảo.</p>{:else if detail.request.status==='revision_requested'}<p class="notice">Yêu cầu điều chỉnh đã gửi. GRIP sẽ xem xét thay đổi và chuẩn bị phiên bản mới.</p>{/if}<p style="white-space:pre-line">{detail.request.requirements}</p><small>{detail.request.budget_note}</small><small>{detail.request.preferred_contact}</small></div>
