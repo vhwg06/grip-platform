@@ -4,6 +4,7 @@
   import {viewer} from '../accountbiz/session';
   import {createOrderActionScope} from './order-action-scope';
   import {captureAftersalesSubmission,matchesAftersalesDraft,matchesAftersalesResponse} from './aftersales-submission';
+  import {aftersalesEligibility,aftersalesQuantityLimit,aftersalesReasonMinimum,aftersalesReasonValid} from './aftersales-eligibility';
   import type {ApiOrder, ApiReturn, ApiCase, FulfillmentView, OrderService} from './api';
   import {orders,afterSaleRequests,submitMockAfterSale} from './cart';
   import {statusLabel,toView,toRequest,navigate,dateText,errText} from './order-view';
@@ -27,9 +28,20 @@
   const copy:Record<string,[string,string,string]>={return:['Trả hàng','Chọn sản phẩm, số lượng và lý do cần trả.','Sản phẩm muốn trả'],damaged:['Sản phẩm bị hư hỏng','Xác nhận sản phẩm và mô tả điều đã xảy ra.','Sản phẩm bị hư hỏng'],missing:['Thiếu sản phẩm','Kiểm tra các đợt giao trước khi yêu cầu hỗ trợ.','Sản phẩm chưa thấy trong đơn'],part:['Thiếu bộ phận','Cho biết bộ phận còn thiếu.','Sản phẩm đã nhận'],quality:['Vấn đề chất lượng','Nói cho chúng tôi biết điều đã xảy ra.','Sản phẩm đã mua'],warranty:['Hỗ trợ bảo hành','Xem thông tin đã mua và mô tả vấn đề cần hỗ trợ.','Sản phẩm đã mua']};
   const groupLabels:Record<string,string>={preparing:'Đang chuẩn bị',in_transit:'Đang vận chuyển',ready:'Sẵn sàng nhận',completed:'Hoàn thành',cancelled:'Đã hủy'};
   const intent=$derived(intents.some(i=>i[0]===bits[3])?bits[3]:'');
-  const permitted=$derived(!!order&&!!item&&(intent==='return'?!!order.can_return&&remaining>0:intent==='missing'?!activeGroups.length:order.status==='delivered'));
-  const limit=$derived(intent==='return'?remaining:item?.quantity||0);
-  const canSend=$derived(permitted&&!busy&&!refreshRequired&&!unconfirmed&&Number.isSafeInteger(quantity)&&quantity>0&&quantity<=limit&&reason.trim().length>=(intent==='return'?1:2));
+  const eligibility=$derived(aftersalesEligibility({live:!!api,intent,orderStatus:order?.status,canReturn:order?.can_return,
+    item,remaining,fulfillmentKnown:!!fulfill,hasActiveFulfillment:activeGroups.length>0}));
+  const permitted=$derived(eligibility.allowed);
+  const limit=$derived(aftersalesQuantityLimit(intent,remaining,item?.quantity||0,!!api));
+  const minimumReasonLength=$derived(aftersalesReasonMinimum(intent,!!api));
+  const canSend=$derived(permitted&&!busy&&!refreshRequired&&!unconfirmed&&Number.isSafeInteger(quantity)&&quantity>0&&quantity<=limit&&aftersalesReasonValid(reason,intent,!!api));
+  const trackingBlocked=$derived(eligibility.reason==='active-fulfillment');
+  const blockedHeading=$derived(eligibility.reason==='cancelled'?'Đơn hàng đã hủy':eligibility.reason==='missing-line'?'Chưa xác định được sản phẩm':
+    eligibility.reason==='fulfillment-unknown'?'Chưa tải được thông tin giao nhận':intent==='return'?'Chưa đủ điều kiện trả hàng':trackingBlocked?'Theo dõi giao hàng':'Chưa thể gửi yêu cầu này');
+  const blockedText=$derived(eligibility.reason==='cancelled'?'Đơn hàng đã hủy nên không thể gửi yêu cầu sau mua này.':
+    eligibility.reason==='missing-line'?'Đơn hàng thiếu định danh dòng sản phẩm. Vui lòng kiểm tra lại thông tin đơn hàng.':
+    eligibility.reason==='fulfillment-unknown'?'Cần kiểm tra lại thông tin giao nhận trước khi báo thiếu.':
+    intent==='return'?(order?.status==='delivered'?'Không còn số lượng đủ điều kiện trả cho sản phẩm này.':'Theo trạng thái hiện tại, đơn này chưa hỗ trợ trả hàng.'):
+    trackingBlocked?'Kiểm tra các nhóm đang hoạt động trước khi báo thiếu.':'Loại hỗ trợ này khả dụng sau khi giao nhận hoàn tất.');
   $effect(()=>{void path;void actorId;selected=0;quantity=1;reason='';failure='';stale=false;unconfirmed=false;return()=>submissionScope.invalidate();});
   $effect(()=>{
     const id=orderId,actor=actorId;void nonce;error='';refreshRequired=false;
@@ -111,15 +123,16 @@
            {#if activeGroups.length}<p>Sản phẩm này vẫn thuộc nhóm đang giao nhận.</p>{/if}
           </section>{/if}
           {#if !permitted}
-           <section class="next-panel"><h2>{intent==='return'?'Chưa đủ điều kiện trả hàng':intent==='missing'?'Theo dõi giao hàng':'Chưa thể gửi yêu cầu này'}</h2>
-           <p>{intent==='return'?(order.status==='delivered'?'Không còn số lượng đủ điều kiện trả cho sản phẩm này.':'Theo trạng thái hiện tại, đơn này chưa hỗ trợ trả hàng.'):intent==='missing'?'Kiểm tra các nhóm đang hoạt động trước khi báo thiếu.':'Loại hỗ trợ này khả dụng sau khi giao nhận hoàn tất.'}</p>
-           <a class="action-link" href={'#/orders/'+encodeURIComponent(order.id)}>{intent==='missing'?'Theo dõi giao hàng':'Về đơn hàng'}</a></section>
+           <section class="next-panel"><h2>{blockedHeading}</h2>
+           <p>{blockedText}</p>
+           {#if eligibility.reason==='fulfillment-unknown'}<Button variant="secondary" disabled={busy} onclick={()=>nonce++}>Tải lại thông tin</Button>{/if}
+           <a class="action-link" href={'#/orders/'+encodeURIComponent(order.id)}>{trackingBlocked?'Theo dõi giao hàng':'Về đơn hàng'}</a></section>
           {:else}
            {#if intent==='part'}<section class="next-panel"><h2>Đường hỗ trợ hiện tại</h2><p>Gửi mô tả bộ phận còn thiếu. Chưa có đường dẫn tự phục vụ.</p></section>
            {:else if intent==='warranty'}<section class="next-panel"><h2>Phạm vi bảo hành</h2><p>Chưa có quyết định bảo hành. Ngày mua không tự động phê duyệt.</p></section>{/if}
            <section class="reason-panel"><label class="field"><strong>{intent==='return'?'Lý do trả hàng':'Mô tả vấn đề'}</strong>
-            <span>{intent==='return'?'Nhập lý do trước khi gửi.':intent==='part'?'Bộ phận nào còn thiếu?':'Cho biết điều đã xảy ra với sản phẩm.'}</span>
-            <textarea required minlength={intent==='return'?1:2} maxlength="500" disabled={busy||unconfirmed} bind:value={reason} rows="2" placeholder={intent==='return'?'Nhập lý do':'Nhập mô tả'}></textarea></label></section>
+            <span>{intent==='return'?(minimumReasonLength===2?'Nhập lý do ít nhất 2 ký tự trước khi gửi.':'Nhập lý do trước khi gửi.'):intent==='part'?'Bộ phận nào còn thiếu?':'Cho biết điều đã xảy ra với sản phẩm.'}</span>
+            <textarea required minlength={minimumReasonLength} maxlength="500" disabled={busy||unconfirmed} bind:value={reason} rows="2" placeholder={intent==='return'?'Nhập lý do':'Nhập mô tả'}></textarea></label></section>
            {#if intent==='damaged'||intent==='warranty'}<section class="next-panel"><h2>{intent==='damaged'?'Kênh hỗ trợ khả dụng':'Tiếp theo'}</h2><p>Theo dõi bước tiếp theo trong hồ sơ sau mua sau khi gửi mô tả.</p></section>{/if}
            <div class="intake-actions"><Button type="submit" disabled={!canSend}>{busy?'Đang gửi…':intent==='return'?'Gửi yêu cầu trả hàng':'Gửi yêu cầu hỗ trợ'}</Button>
            <small>{intent==='return'?'Gửi yêu cầu không đồng nghĩa với việc hoàn tiền.':'Thông tin sản phẩm lấy từ lịch sử đơn hàng.'}</small></div>
