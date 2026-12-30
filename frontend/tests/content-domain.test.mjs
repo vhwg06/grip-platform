@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, canConfirmPublicationAction, canSaveDraft, categoryPickerOptions, classifyDraftSaveReadback, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, scheduleFieldErrors, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, canConfirmPublicationAction, canSaveDraft, categoryPickerOptions, classifyDraftSaveReadback, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, scheduleFieldErrors, schedulePublicationBlockers, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -204,4 +204,17 @@ test('draft save recovery checks submitted identity and document, not a later ed
  assert.equal(canSaveDraft(true,false,false,false,false),false);
  assert.equal(canSaveDraft(false,false,true,false,false),false);
  assert.equal(canSaveDraft(false,false,false,true,false),false);
+});
+
+test('schedule publish consumes the same current saved readiness while unpublish-only remains independent',()=>{
+ const incomplete={...d,blocks:[{kind:'media',value:'/assets/chair.png',alt:''},{kind:'related',value:'withdrawn'}]};
+ const issues=[...validDocument(incomplete,true),...relatedReferenceIssues(incomplete,[],'one')];
+ assert.equal(issues.length,2);
+ assert.deepEqual(schedulePublicationBlockers(later,issues),issues);
+ assert.deepEqual(schedulePublicationBlockers('',issues),[]);
+ assert.deepEqual(schedulePublicationBlockers(null,issues),[]);
+ const ready={...incomplete,blocks:[{kind:'media',value:'/assets/chair.png',alt:'Ghế gỗ'}]};
+ const readyIssues=[...validDocument(ready,true),...relatedReferenceIssues(ready,[],'one')];
+ assert.deepEqual(readyIssues,[]);
+ assert.deepEqual(schedulePublicationBlockers(later,readyIssues),[]);
 });

@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
  import {contentApi,ContentError,type StaffItem} from './repository';
- import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
+ import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,schedulePublicationBlockers,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
@@ -45,6 +45,7 @@
  let productIds=$derived(catalog.map(p=>p.id)),issues=$derived([...validDocument(draft,true,productIds,tags),...relatedReferenceIssues(draft,published,creating?'':id,!projectionStale),...draft.blocks.flatMap((b,i)=>b.kind==='category'&&b.value!=='all'&&!resolveCategory(b.value,categories)?['Khối '+(i+1)+': Danh mục tham chiếu không còn khả dụng. Chọn danh mục khác.']:[])]),pickerProducts=$derived(catalog.filter(p=>p.name.toLocaleLowerCase('vi').includes(pickerQuery.toLocaleLowerCase('vi'))));
  const publicationContext=$derived({id,revision,status:source?.status,locked:lifecycleLocked||source?.id!==id||source?.revision!==revision,readinessIssues:issues.length});
  const canConfirmAction=$derived(action?canConfirmPublicationAction(action,publicationContext):false);
+ const scheduleContentBlockers=$derived(schedulePublicationBlockers(pubTime,issues));
  // Browser Fetch deliberately does not distinguish a request that never reached
  // the server from a response that was lost. Keep the recovery state separate
  // from the display copy; never interpret these failures as a rejected write.
@@ -143,10 +144,13 @@
  }
  function checkSchedule(publishAt=pubTime,unpublishAt=offTime){scheduleIssues=scheduleFieldErrors(publishAt,unpublishAt,source?.status??'draft',Date.now());}
  function schedule(){
-  if(lifecycleLocked)return;
+  if(publicationContext.locked)return;
   checkSchedule();
   if(scheduleIssues.publish||scheduleIssues.unpublish){
    message='';error='Kiểm tra thời điểm xuất bản và gỡ. Hệ thống chưa lưu lịch này.';failedOperation='schedule';return;
+  }
+  if(schedulePublicationBlockers(pubTime,issues).length){
+   message='';error='Bản đã lưu chưa đủ điều kiện lên lịch xuất bản. Kiểm tra các mục cần xử lý. Hệ thống chưa lưu lịch này.';failedOperation='schedule';return;
   }
   const p=pubTime?new Date(pubTime):null,o=offTime?new Date(offTime):null;
   return command(()=>contentApi.schedule(id,revision,p?.toISOString()??null,o?.toISOString()??null),'Đã cập nhật lịch.','schedule');
@@ -320,7 +324,8 @@
          <label>Giờ xuất bản<input id="schedule-publish-time" type="datetime-local" bind:value={pubTime} oninput={e=>checkSchedule(e.currentTarget.value,offTime)} aria-invalid={scheduleIssues.publish?'true':undefined} aria-describedby={scheduleIssues.publish?'schedule-publish-error':undefined}/>{#if scheduleIssues.publish}<small id="schedule-publish-error" class="alert">{scheduleIssues.publish}</small>{/if}</label>
          <label>Giờ gỡ<input id="schedule-unpublish-time" type="datetime-local" bind:value={offTime} oninput={e=>checkSchedule(pubTime,e.currentTarget.value)} aria-invalid={scheduleIssues.unpublish?'true':undefined} aria-describedby={scheduleIssues.unpublish?'schedule-unpublish-error':undefined}/>{#if scheduleIssues.unpublish}<small id="schedule-unpublish-error" class="alert">{scheduleIssues.unpublish}</small>{/if}</label>
          
-         <Button compact variant="secondary" disabled={!pubTime&&!offTime} onclick={schedule}>Lưu lịch</Button>
+         {#if scheduleContentBlockers.length}<p role="status" class="alert">Chưa đủ điều kiện lên lịch xuất bản. Sửa các mục trong phần điều kiện xuất bản, lưu bản nháp rồi thử lại.</p>{/if}
+         <Button compact variant="secondary" disabled={publicationContext.locked||(!pubTime&&!offTime)||!!scheduleContentBlockers.length} onclick={schedule}>Lưu lịch</Button>
          
         </details>
         {#if source.status==='published'}<details><summary>Vị trí nổi bật</summary><label>Thứ tự (0–10000)<input type="number" min="0" max="10000" step="1" bind:value={rank}/></label><Button compact variant="secondary" onclick={()=>command(()=>contentApi.feature(id,revision,rank??null),'Đã cập nhật thứ tự nổi bật.','feature')}>Lưu vị trí</Button></details>{/if}
