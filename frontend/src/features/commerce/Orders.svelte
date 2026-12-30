@@ -19,7 +19,10 @@
   const historyPager=createOrderHistoryPager<ApiOrder>(state=>history=state);
   let live=$state<ApiOrder[]>([]),pending=$state(false),loadError=$state(''),actionError=$state(''),nonce=$state(0),busy=$state(false);
   let cancelledRef=$state(''),refreshRequired=$state(false);
-  let lookup=$state(''),lookupPhone=$state(''),lookupFailed=$state(false),found=$state<LookupOrder|null>(null);
+  let lookup=$state(''),lookupPhone=$state(''),lookupFailed=$state(false),found=$state<LookupOrder|null>(null),lookupBusy=$state(false);
+  let lookupGeneration=0;
+  // A result belongs only to the verification inputs and tracking visit that requested it.
+  $effect(()=>{void tracking;void lookup;void lookupPhone;lookupGeneration++;found=null;lookupBusy=false;});
   const rows=$derived(api?(id?live:history.orders):$orders.map(toView)); const paged=$derived(api?rows:rows.slice(0,visibleCount));const selected=$derived(rows.find(o=>o.id===id)); const snap=$derived(selected?.checkout_snapshot);
   const listScope=$derived(!!api&&!id&&!tracking);
   const loading=$derived(listScope?history.initialPending:pending);
@@ -32,8 +35,16 @@
     return ()=>{current=false};
   });
   async function track(e:SubmitEvent){
-    e.preventDefault();if(busy)return;found=null;
-    if(api){busy=true;try{found=await api.lookup(lookup.trim(),lookupPhone.trim());lookupFailed=false;}catch{lookupFailed=true;}finally{busy=false}return;}
+    e.preventDefault();if(lookupBusy)return;found=null;
+    if(api){
+      const generation=++lookupGeneration,code=lookup.trim(),phone=lookupPhone.trim();
+      const current=()=>generation===lookupGeneration&&tracking&&lookup.trim()===code&&lookupPhone.trim()===phone;
+      lookupBusy=true;lookupFailed=false;
+      try{const result=await api.lookup(code,phone);if(current())found=result;}
+      catch{if(current())lookupFailed=true;}
+      finally{if(current())lookupBusy=false;}
+      return;
+    }
     const needle=lookup.trim().toLowerCase();const hit=rows.find(o=>(o.code||o.id).toLowerCase()===needle||o.id.toLowerCase()===needle);
     if(hit){lookupFailed=false;navigate('/orders/'+encodeURIComponent(hit.id));}else lookupFailed=true;
   }
@@ -66,7 +77,7 @@
           <p>{api?'Kiểm tra lại mã đơn và số điện thoại rồi thử lại.':'Kiểm tra lại mã đơn rồi thử lại.'}</p>
         </div>
       {/if}
-      <Button class="tracking-action" type="submit" aria-disabled={busy} aria-busy={busy}>{busy?'Đang tra…':lookupFailed?'Thử lại':'Tra cứu đơn hàng'}</Button>
+      <Button class="tracking-action" type="submit" aria-disabled={lookupBusy} aria-busy={lookupBusy}>{lookupBusy?'Đang tra…':lookupFailed?'Thử lại':'Tra cứu đơn hàng'}</Button>
     </form>
     <a class="tracking-history" href="#/orders">← Đơn hàng của tôi</a>
     {#if api&&!lookupFailed}<p class="tracking-privacy muted">Thông tin này chỉ dùng để xác minh quyền xem đơn.</p>{/if}
