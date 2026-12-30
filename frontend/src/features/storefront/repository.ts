@@ -1,9 +1,10 @@
 import { products, type CatalogProduct, type CatalogVariant, type Filters, type Offer,type TypedDim, type Info, type GalleryImage } from './catalog';
 import {validatedStartingPrice} from './similar-price';
 import { isLive, apiBase } from '../../lib/api-config';
+import {collectCatalogWindow} from './catalog-page-continuation';
 interface Model {id:string;slug:string;default_variant_id:string;name:string;category:string;description:string;warranty_summary?:string|null;price_vnd:number;image?:string|null;variant_count:number;merchandising?:CatalogProduct["merchandising"]}
-type DetailDto={fixed_values?:CatalogProduct["fixedValues"];typed_dimensions?:TypedDim[]|null;model:Model;variants:CatalogVariant[];gallery:GalleryImage[];information:Info[];related:{slug:string;name:string;reason:string}[]};
-export interface CatalogPage {items:CatalogProduct[];total:number;page:number;hasMore:boolean}
+type DetailDto={measurements?:CatalogProduct["measurements"];fixed_values?:CatalogProduct["fixedValues"];typed_dimensions?:TypedDim[]|null;model:Model;variants:CatalogVariant[];gallery:GalleryImage[];information:Info[];related:{slug:string;name:string;reason:string}[]};
+export interface CatalogPage {items:CatalogProduct[];total:number;page:number;hasMore:boolean;revision?:string}
 export const categoryCode = (c:string) => c==='Ghế băng'?'bench':c==='Ghế sofa'?'sofa':c;
 export const categoryLabel=(c:string)=>c==='bench'?'Ghế băng':c==='sofa'?'Ghế sofa':c;
 export const categoryOptions=async(signal:AbortSignal)=>isLive?(await request<string[]>('/catalog/categories',signal)).map(c=>({key:categoryCode(c),label:c})):[];
@@ -33,17 +34,17 @@ export async function listCatalogPage(f:Filters,page:number,signal:AbortSignal):
  if(f.q.trim())params.set('q',f.q.trim());
  if(f.category!=='all') params.set('category',categoryLabel(f.category));
  if(f.material)params.set('material',f.material);if(f.maxPrice!=null)params.set('max_price',String(f.maxPrice));
- const result=await request<{items:Model[];total:number;page:number;has_more:boolean}>('/catalog/products?'+params,signal);
+ const result=await request<{items:Model[];total:number;page:number;has_more:boolean;revision?:unknown}>('/catalog/products?'+params,signal);
  const rows=result.items.map(fromModel);
  // Promotion service is independent. Its failure can never fabricate a sale or hide the base catalog.
  try{const mapped=await fetchOffers(rows.map(p=>({product_id:p.id,variant_id:p.defaultVariantId!})),signal);for(const p of rows)p.offer=mapped.get(p.id+'|'+p.defaultVariantId);}catch(e){if(signal.aborted)throw e}
- return {items:rows,total:result.total,page:result.page,hasMore:result.has_more};
+ return {items:rows,total:result.total,page:result.page,hasMore:result.has_more,revision:typeof result.revision==='string'&&result.revision?result.revision:undefined};
 }
 export async function getCatalogDetail(slug:string,signal:AbortSignal):Promise<CatalogProduct|undefined>{
  if(!isLive)return products.find(p=>p.slug===slug);
  const d=await request<DetailDto>('/catalog/products/'+encodeURIComponent(slug),signal);const p=fromModel(d.model);
  if(!d.variants.some(v=>v.id===p.defaultVariantId))throw Error('Sản phẩm chưa có lựa chọn mặc định hợp lệ.');
- p.fixedValues=d.fixed_values;p.typedDimensions=d.typed_dimensions??undefined;p.variants=d.variants.map(v=>({...v,image:relativeAsset(v.image)}));p.finishes=[...new Set(p.variants.map(v=>v.finish).filter(Boolean))];
+ p.measurements=d.measurements;p.fixedValues=d.fixed_values;p.typedDimensions=d.typed_dimensions??undefined;p.variants=d.variants.map(v=>({...v,image:relativeAsset(v.image)}));p.finishes=[...new Set(p.variants.map(v=>v.finish).filter(Boolean))];
  p.gallery=d.gallery.map(g=>({...g,path:relativeAsset(g.path)})).filter(g=>g.path);p.information=d.information;p.related=d.related;return p;
 }
 export async function checkConfiguration(slug:string,dimensions:Record<string,unknown>,signal:AbortSignal):Promise<CatalogVariant|null>{
@@ -56,10 +57,11 @@ export async function reviews(id:string,signal:AbortSignal):Promise<{count:numbe
 /** Full catalog snapshot for saved/content pickers. Browse itself paginates on demand. */
 export async function listCatalog(signal:AbortSignal):Promise<CatalogProduct[]> {
  if(!isLive)return products;
- const f:Filters={category:'all',material:'',maxPrice:null,q:'',sort:'relevant'};const byId=new Map<string,CatalogProduct>();
- for(let page=1;;page++){const r=await listCatalogPage(f,page,signal);for(const p of r.items)byId.set(p.id,p);
-  if(!r.hasMore||!r.items.length)break;}
- return [...byId.values()];
+ const f:Filters={category:'all',material:'',maxPrice:null,q:'',sort:'relevant'};
+ // Pickers need a coherent full result, not partial items from different public sets.
+ for(let attempt=0;attempt<2;attempt++){const result=await collectCatalogWindow(page=>listCatalogPage(f,page,signal),100_000);
+  if(result){if(result.hasMore)throw Error('Danh mục chưa tải đủ. Vui lòng thử lại.');return result.items}}
+ throw Error('Danh mục đã thay đổi hoặc chưa tải đủ. Vui lòng thử lại.');
 }
 
 export type Advisory={eligible:boolean;reason:null|'unavailable'|'out_of_stock'|'quantity_limit'|'insufficient_quantity'};

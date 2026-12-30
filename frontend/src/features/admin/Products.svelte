@@ -6,7 +6,7 @@
   import CatalogReadiness from './CatalogReadiness.svelte';import CatalogLifecycle from './CatalogLifecycle.svelte';
   import MediaEditor from './MediaEditor.svelte';
   import TypedVariants from './TypedVariants.svelte';
-  import FixedValues from './FixedValues.svelte';import {refs,type Ref} from './refs';
+  import FixedValues from './FixedValues.svelte';import MeasurementsEditor from './MeasurementsEditor.svelte';import {refs,type Ref} from './refs';
   import VariantBuilder from './VariantBuilder.svelte';
   import {Button,Input,StatusBadge} from '../../lib/foundation';
   import {blankDraft,filterProducts,makeCatalogRepository,missingForPublish,money,newVariant,slugify,statusLabel} from './catalog';
@@ -134,7 +134,7 @@
         </section>
         {/if}
 
-        {#if live}<section class="editor-section product-information"><h2>Thông tin sản phẩm</h2>{#if !creating}<div id="product-fixed-values" tabindex="-1"><FixedValues id={editId} readOnly={draft.status==='archived'} revision={rev} onChange={refreshTyped}/></div>{/if}<label>Tóm tắt bảo hành<textarea rows="2" maxlength="2000" bind:value={draft.warranty} disabled={draft.status==='archived'}></textarea><small>Nội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.</small></label></section>{/if}
+        {#if live}<section class="editor-section product-information"><h2>Thông tin sản phẩm</h2>{#if !creating}<div id="product-fixed-values" tabindex="-1"><FixedValues id={editId} readOnly={draft.status==='archived'} revision={rev} onChange={refreshTyped}/></div><MeasurementsEditor id={editId} readOnly={draft.status==='archived'} onChange={refreshTyped}/>{/if}<label>Tóm tắt bảo hành<textarea rows="2" maxlength="2000" bind:value={draft.warranty} disabled={draft.status==='archived'}></textarea><small>Nội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.</small></label></section>{/if}
         {#if !creating && !live}<section class="panel"><h2>Ảnh & thông tin sản phẩm</h2><label>Ảnh chính<input type="file" accept="image/png,image/jpeg,image/webp" onchange={readImage}/></label>{#if draft.primaryImage}<img class="media-thumb" src={draft.primaryImage} alt={'Ảnh chính '+draft.name}/>{/if}<div class="form-grid"><Input label="Kích thước" bind:value={draft.measurements}/><Input label="Tóm tắt bảo hành" bind:value={draft.warranty}/></div></section>{/if}
         {#if live&&!creating}<details class="advanced-section"><summary>Nhãn trưng bày</summary><Merchandising id={editId} disabled={draft.status==='archived'} onChange={refreshTyped}/></details>{/if}
         {#if live&&typedRevision===0}<details class="advanced-section"><summary>Thông tin từ dịch vụ thương mại</summary><section class="panel"><h2>Thông tin từ dịch vụ thương mại</h2><p class="muted">Giá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.</p><div class="form-grid"><label>Giá cơ sở (₫)<input type="number" min="0" step="1" bind:value={basePrice}/></label><label>Tồn kho tổng<input type="number" min="0" step="1" bind:value={baseStock}/></label></div></section></details>{/if}

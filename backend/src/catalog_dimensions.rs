@@ -29,7 +29,7 @@ pub async fn schema(db:&mut PgConnection,pid:&str)->Result<Vec<Dim>>{
 }
 async fn get_schema(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;let _=model_lock(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;let d=schema(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"dimensions":d})))}
 fn spaced(s:&str)->String{s.split_whitespace().collect::<Vec<_>>().join(" ")}
-fn length(v:&Value)->Option<(i64,String)>{
+pub(crate) fn length(v:&Value)->Option<(i64,String)>{
  let amount=v.get("amount")?;let s=amount.as_number()?.to_string();let unit=v.get("unit")?.as_str()?;let scale=match unit{"mm"=>1i64,"cm"=>10,_=>return None};let (a,b)=s.split_once('.').unwrap_or((&s,""));
  if a.is_empty()||a.starts_with('-')||!a.bytes().all(|b|b.is_ascii_digit())||b.len()>6||!b.bytes().all(|b|b.is_ascii_digit()){return None}
  let n=format!("{a}{b:0<6}").parse::<i64>().ok()?.checked_mul(scale)?;Some((n,format!("{s} {unit}")))

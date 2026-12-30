@@ -1,10 +1,12 @@
 <script lang="ts">
   import {purchaseQuantityValidity} from './purchase-quantity';
+  import {overallLengthText} from '../../lib/catalogMeasurements';
   import {onDestroy,onMount} from 'svelte';import {MediaQuery} from 'svelte/reactivity';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';import {galleryMediaState,galleryThumbnailLabel} from './gallery-media';
   import {formatPrice, type CatalogProduct,type CatalogVariant,type Offer} from './catalog';
   import {getCatalogDetail,curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding,detachAddOwner,dismissAdd,localCartPreview,closeCartPreview} from './pending-add';
   import {refreshSavedSelections,consumeRestoredSelection} from '../accountbiz/selection-saved';import ContextualSave from '../accountbiz/ContextualSave.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
   let {product,items,live}:{product:CatalogProduct;items:CatalogProduct[];live:boolean}=$props();
+  let overallLength=$derived(overallLengthText(product.measurements));
   const desktop=new MediaQuery('min-width: 760px');
   let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),attempting=$state(false);
   let priceOffer=$state<Offer|undefined>(),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
@@ -122,6 +124,7 @@
 </div>
 <section class="spec"><h2>Thông tin sản phẩm</h2><div class="spec-grid">{#if product.description}<details open><summary>Chi tiết sản phẩm</summary><p>{product.description}</p></details>{/if}
 {#if product.fixedValues?.length}<details><summary>Đặc điểm sản phẩm</summary>{#each product.fixedValues as row}<p>{row.label}: {row.reference_name??technicalValue(row.value)}</p>{/each}</details>{/if}
+{#if overallLength}<details><summary>Kích thước sản phẩm</summary><p>Chiều dài tổng thể: {overallLength}</p></details>{/if}
 {#if product.warrantySummary}<details><summary>Tóm tắt bảo hành</summary><p class="warranty-summary">{product.warrantySummary}</p></details>{/if}
 {#each product.information??[] as row (row.key)}<details><summary>{row.title} <small>{row.summary}</small></summary><p>{row.body||row.summary}</p></details>{/each}
 {#if sel?.technical?.length}<details class="technical"><summary>Thông số kỹ thuật</summary>{#each sel.technical as row}<p>{row.label}: {row.reference_name??technicalValue(row.value)}</p>{/each}</details>{/if}</div>
