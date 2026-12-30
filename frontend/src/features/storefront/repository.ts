@@ -41,15 +41,16 @@ export async function listCatalogPage(f:Filters,page:number,signal:AbortSignal):
  try{const mapped=await fetchOffers(rows.map(p=>({product_id:p.id,variant_id:p.defaultVariantId!})),signal);for(const p of rows)p.offer=currentCatalogOffer(bindCatalogOffer(mapped.get(p.id+'|'+p.defaultVariantId),p.id,p.defaultVariantId),p.id,p.defaultVariantId,p.price);}catch(e){if(signal.aborted)throw e}
  return {items:rows,total:result.total,page:result.page,hasMore:result.has_more,revision:typeof result.revision==='string'&&result.revision?result.revision:undefined};
 }
+function mapVariant(v:CatalogVariant):CatalogVariant{return {...v,image:relativeAsset(v.image),gallery:v.gallery===null?null:v.gallery?.map(g=>({...g,path:relativeAsset(g.path)})).filter(g=>g.path)};}
 export async function getCatalogDetail(slug:string,signal:AbortSignal):Promise<CatalogProduct|undefined>{
  if(!isLive)return products.find(p=>p.slug===slug);
  const d=await request<DetailDto>('/catalog/products/'+encodeURIComponent(slug),signal);const p=fromModel(d.model);
  if(!d.variants.some(v=>v.id===p.defaultVariantId))throw Error('Sản phẩm chưa có lựa chọn mặc định hợp lệ.');
- p.measurements=d.measurements;p.fixedValues=d.fixed_values;p.typedDimensions=d.typed_dimensions??undefined;p.variants=d.variants.map(v=>({...v,image:relativeAsset(v.image)}));p.finishes=[...new Set(p.variants.map(v=>v.finish).filter(Boolean))];
+ p.measurements=d.measurements;p.fixedValues=d.fixed_values;p.typedDimensions=d.typed_dimensions??undefined;p.variants=d.variants.map(mapVariant);p.finishes=[...new Set(p.variants.map(v=>v.finish).filter(Boolean))];
  p.gallery=d.gallery.map(g=>({...g,path:relativeAsset(g.path)})).filter(g=>g.path);p.information=d.information;p.related=d.related;return p;
 }
 export async function checkConfiguration(slug:string,dimensions:Record<string,unknown>,signal:AbortSignal):Promise<CatalogVariant|null>{
- const d=await request<{variant:CatalogVariant|null}>('/catalog/products/'+encodeURIComponent(slug)+'/resolve',signal,{dimensions});return d.variant;
+ const d=await request<{variant:CatalogVariant|null}>('/catalog/products/'+encodeURIComponent(slug)+'/resolve',signal,{dimensions});return d.variant?mapVariant(d.variant):null;
 }
 export async function reviews(id:string,signal:AbortSignal):Promise<{count:number;average:number|null}> {
  const d=await request<{count:number;average:number|null}>('/engagement/products/'+encodeURIComponent(id)+'/reviews',signal);

@@ -1,13 +1,13 @@
 <script lang="ts">
- import {onMount} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {money,statusLabel} from './catalog';import type {Readiness} from './adminApi';import {overallLengthText,type ProductMeasurements} from '../../lib/catalogMeasurements';
+ import {onMount} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {money,statusLabel} from './catalog';import type {Readiness} from './adminApi';import {overallLengthText,type ProductMeasurements} from '../../lib/catalogMeasurements';import {catalogGalleryProjection,galleryMediaState,galleryThumbnailLabel} from '../storefront/gallery-media';
  type Value=unknown;type Attr={label:string;value:Value;reference_name?:string|null};
  type PackDetails={name:string;selling_unit:string;base_unit:string;quantity:number};
- type V={id:string;sku:string;label:string;price_vnd:number;finish:string;size:string;pack:string;pack_details?:PackDetails|null;image:string|null;typed_selection?:Record<string,Value>;technical?:Attr[]};
+ type V={id:string;sku:string;label:string;price_vnd:number;finish:string;size:string;pack:string;pack_details?:PackDetails|null;image:string|null;gallery?:{id:string;path:string;alt:string;primary_image:boolean}[]|null;typed_selection?:Record<string,Value>;technical?:Attr[]};
  type D={definition_id:string;label:string;values:{label:string;value:Value;key:string;active:boolean}[]};
  type Data={model:{name:string;description:string;image:string|null;status:'draft'|'published'|'archived';category:string;warranty_summary?:string|null},default_variant:V|null,variants:V[],typed_dimensions:D[],dimensions:{key:string;label?:string;options:string[]}[],gallery:{id:string;path:string;alt:string;primary_image?:boolean}[],fixed_values:Attr[],measurements?:ProductMeasurements,information?:{key:string;title:string;summary:string;body:string}[]};
  type Choice={key:string;label:string;active:boolean;value:Value};type Group={key:string;label:string;choices:Choice[];legacy?:'finish'|'size'|'pack'};
  let {id,close,readiness=null}:{id:string;close:()=>void;readiness?:Readiness|null}=$props();
- let data=$state<Data|null>(null),picked=$state<Record<string,string>>({}),error=$state(''),loading=$state(true),viewImage=$state('');let seq=0;
+ let data=$state<Data|null>(null),picked=$state<Record<string,string>>({}),error=$state(''),loading=$state(true),viewImageId=$state('');let seq=0;
  let overallLength=$derived(overallLengthText(data?.measurements));
  function same(a:Value,b:Value){if(a&&b&&typeof a==='object'&&typeof b==='object'&&'amount' in a&&'amount' in b&&'unit' in a&&'unit' in b){return Number(a.amount)*(a.unit==='cm'?10:1)===Number(b.amount)*(b.unit==='cm'?10:1);}return a===b;}
  const groupsFor=(d:Data):Group[]=>d.typed_dimensions.length?d.typed_dimensions.map(x=>({key:x.definition_id,label:x.label,choices:x.values})):d.dimensions.filter(x=>['finish','size','pack'].includes(x.key)).map(x=>({key:x.key,label:x.label||(x.key==='finish'?'Hoàn thiện':x.key==='size'?'Kích thước':'Quy cách'),legacy:x.key as Group['legacy'],choices:x.options.map(v=>({key:v,label:v,value:v,active:true}))}));
@@ -17,14 +17,16 @@
  let label=$derived(groups.map(g=>g.choices.find(c=>c.key===picked[g.key])?.label??'').filter(Boolean).join(' / ')||exact?.label||'Chưa chọn cấu hình');
  let isDefault=$derived(!!exact&&exact.id===data?.default_variant?.id);
  let selectionMessage=$derived(exact?(isDefault?'Đang xem phiên bản hiển thị đầu tiên':'Đang xem phiên bản đã chọn'):groups.some(g=>!picked[g.key])?'Chọn đầy đủ các tùy chọn để xem phiên bản.':'Chưa có phiên bản đang bán cho lựa chọn này.');
- let currentImage=$derived(image(viewImage)||image(exact?.image)||image(data?.model.image));
- let currentAlt=$derived(data?.gallery.find(m=>m.path===currentImage)?.alt||data?.model.name||'Ảnh sản phẩm');
+ let activeGallery=$derived(catalogGalleryProjection(data?.gallery??[],data?.model.image,exact));
+ let activeMedia=$derived(galleryMediaState(data?.model.name||'Ảnh sản phẩm',activeGallery.items,viewImageId,activeGallery.fallbackPath,activeGallery.primaryId));
+ let currentImage=$derived(activeMedia.path);
+ let currentAlt=$derived(activeMedia.alt);
+ let mediaSource=$derived(activeGallery.source==='variant'||(activeGallery.source==='legacy-variant'&&currentImage===activeGallery.fallbackPath)?'Ảnh phiên bản':'Ảnh sản phẩm dùng chung');
  const defaultLabel=$derived(data?.default_variant?.label||'Chưa có phiên bản mặc định sẵn sàng');
- function image(p?:string|null){return p?.startsWith('/')&&!p.startsWith('//')&&!p.includes('\\')&&!p.split('/').includes('..')?p:null;}
  function display(v:Value){if(v&&typeof v==='object'&&'mm' in v)return String(v.mm)+' mm';if(v&&typeof v==='object'&&'millimetres_scaled' in v&&'scale' in v)return String(Number(v.millimetres_scaled)/Number(v.scale))+' mm';if(v&&typeof v==='object'&&'amount' in v&&'unit' in v)return String(v.amount)+' '+String(v.unit);return typeof v==='boolean'?(v?'Có':'Không'):v!=null?String(v):'—';}
  function currentData(){const target=document.getElementById('preview-current-data');target?.scrollIntoView({block:'start',behavior:'instant'});target?.focus({preventScroll:true});}
- function choose(key:string,value:string){picked={...picked,[key]:value};viewImage='';}
- async function load(){const n=++seq;loading=true;error='';data=null;try{const d=await staff<Data>('products/'+encodeURIComponent(id)+'/storefront-preview');if(n!==seq)return;data=d;picked=d.default_variant?Object.fromEntries(groupsFor(d).map(g=>[g.key,variantChoice(d.default_variant!,g)])):{};viewImage='';}catch(e){if(n===seq)error=(e as Error).message;}finally{if(n===seq)loading=false;}}
+ function choose(key:string,value:string){picked={...picked,[key]:value};viewImageId='';}
+ async function load(){const n=++seq;loading=true;error='';data=null;try{const d=await staff<Data>('products/'+encodeURIComponent(id)+'/storefront-preview');if(n!==seq)return;data=d;picked=d.default_variant?Object.fromEntries(groupsFor(d).map(g=>[g.key,variantChoice(d.default_variant!,g)])):{};viewImageId='';}catch(e){if(n===seq)error=(e as Error).message;}finally{if(n===seq)loading=false;}}
  onMount(()=>{void load();return()=>{seq++;};});
 </script>
 <section class="focused-preview" data-design-reference="744:1545 790:94 790:39 792:349 815:953 815:1000" aria-label="Xem trước sản phẩm">
@@ -34,8 +36,8 @@
  <div class="preview-layout">
   <div class="preview shopper-preview"><div class="shop-breadcrumb"><b>GRIP</b><span>{data.model.category} / {data.model.name||'Sản phẩm chưa có tên'}</span></div>
    <div class="shop-grid"><div class="shop-picture">{#if currentImage}<img class="hero" src={currentImage} alt={currentAlt}/>{:else}<div class="empty-image">Chưa có ảnh sản phẩm.</div>{/if}
-   <p class="caption">{data.model.name||'Sản phẩm chưa có tên'}</p><small>{viewImage?'Ảnh trong thư viện':exact?.image&&exact.image!==data.model.image?'Ảnh phiên bản':'Ảnh sản phẩm dùng chung'}</small>
-   {#if data.gallery.length>1}<div class="gallery-thumbs" aria-label="Thư viện ảnh xem trước">{#each data.gallery.filter(m=>image(m.path)) as m (m.id)}<button type="button" aria-label={'Xem ảnh '+(m.alt||m.id)} aria-pressed={currentImage===m.path} onclick={()=>viewImage=m.path}><img src={m.path} alt={m.alt}/></button>{/each}</div>{/if}
+   <p class="caption">{data.model.name||'Sản phẩm chưa có tên'}</p><small>{viewImageId?'Ảnh trong thư viện':mediaSource}</small>
+   {#if activeGallery.items.length>1}<div class="gallery-thumbs" aria-label="Thư viện ảnh xem trước">{#each activeGallery.items as m,i (m.id)}<button type="button" aria-label={galleryThumbnailLabel(data.model.name,m,i)} aria-pressed={activeMedia.activeId===m.id} onclick={()=>viewImageId=m.id}><img src={m.path} alt=""/></button>{/each}</div>{/if}
    </div>
    <div class="shop-info"><div class="shop-heading"><h2>Khách sẽ thấy</h2><h3>{data.model.name||'Sản phẩm chưa có tên'}</h3>{#if data.model.description}<p>{data.model.description}</p>{/if}</div>
    {#if data.fixed_values.length||overallLength}<section class="spec-summary"><h4>Thông tin sản phẩm</h4>{#each data.fixed_values as a}<p>{a.label}: {a.reference_name||display(a.value)}</p>{/each}{#if overallLength}<p>Chiều dài tổng thể: {overallLength}</p>{/if}</section>{/if}
@@ -49,7 +51,7 @@
   </div>
   <aside class="current-data"><h2 id="preview-current-data" tabindex="-1">Dữ liệu đang xem</h2><p class="selected-label">{label}</p><p class="muted">Mặc định: {defaultLabel}</p>
    <dl><dt>Giá bán</dt><dd>{exact?money(exact.price_vnd):'Chưa có giá'}</dd><dt>SKU</dt><dd>{exact?.sku||'Chưa có SKU'}</dd>{#if exact?.pack}<dt>Quy cách bán</dt><dd>{exact.pack}</dd>{/if}
-   {#each data.fixed_values as a}<dt>{a.label}</dt><dd>{a.reference_name||display(a.value)}</dd>{/each}{#if overallLength}<dt>Chiều dài tổng thể</dt><dd>{overallLength}</dd>{/if}{#each exact?.technical??[] as a}<dt>{a.label}</dt><dd>{a.reference_name||display(a.value)}</dd>{/each}<dt>Ảnh</dt><dd>{currentImage?(exact?.image&&exact.image!==data.model.image?'Ảnh phiên bản':'Ảnh sản phẩm dùng chung'):'Chưa có ảnh'}</dd></dl>
+   {#each data.fixed_values as a}<dt>{a.label}</dt><dd>{a.reference_name||display(a.value)}</dd>{/each}{#if overallLength}<dt>Chiều dài tổng thể</dt><dd>{overallLength}</dd>{/if}{#each exact?.technical??[] as a}<dt>{a.label}</dt><dd>{a.reference_name||display(a.value)}</dd>{/each}<dt>Ảnh</dt><dd>{currentImage?mediaSource:'Chưa có ảnh'}</dd></dl>
    {#if readiness&&data.model.status==='draft'}<div class="ready-summary"><strong>{readiness.ready?'Sẵn sàng đăng bán':'Chưa sẵn sàng đăng bán'}</strong><p>{readiness.passed_count}/{readiness.total_count} điều kiện đạt{readiness.blockers.length?' · '+readiness.blockers.length+' mục cần xử lý':''}</p></div>{/if}
    <p class="muted">Giá, SKU và thông số theo đúng phiên bản đã chọn; không thay đổi dữ liệu.</p><Button compact variant="secondary" onclick={close}>Quay lại chỉnh sửa</Button>
   </aside>

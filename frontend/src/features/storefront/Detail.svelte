@@ -2,7 +2,7 @@
   import {bindCatalogOffer,currentCatalogOffer,watchCatalogOfferExpiry,type CatalogOffer} from './catalog-offer';
   import {purchaseQuantityValidity} from './purchase-quantity';
   import {overallLengthText} from '../../lib/catalogMeasurements';
-  import {onDestroy,onMount} from 'svelte';import {MediaQuery} from 'svelte/reactivity';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';import {galleryMediaState,galleryThumbnailLabel} from './gallery-media';
+  import {onDestroy,onMount} from 'svelte';import {MediaQuery} from 'svelte/reactivity';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';import {catalogGalleryProjection,galleryMediaState,galleryThumbnailLabel} from './gallery-media';
   import {formatPrice, type CatalogProduct,type CatalogVariant} from './catalog';
   import {getCatalogDetail,curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding,detachAddOwner,dismissAdd,localCartPreview,closeCartPreview} from './pending-add';
   import {refreshSavedSelections,consumeRestoredSelection} from '../accountbiz/selection-saved';import ContextualSave from '../accountbiz/ContextualSave.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
@@ -100,13 +100,14 @@
   $effect(()=>{const id=product.id,slug=product.slug??id;if(!live){alternatives=items.filter(p=>p.id!==id&&p.category===product.category).slice(0,3).map(p=>({...p,reason:'Cùng danh mục với '+product.name+'.'}));return}
    alternatives=[];const ctl=new AbortController();curatedSuggestions(slug,ctl.signal).then(r=>{if(!ctl.signal.aborted)alternatives=r}).catch(()=>{});return()=>ctl.abort()});
   $effect(()=>{const v=sel,n=total+qty;void advisoryRetry;if(advisoryVariant!==v?.id){advisory=undefined;advisoryVariant=v?.id}checkError=false;checking=false;if(!live||!v||!Number.isInteger(n)||n<1)return;const ctl=new AbortController();checking=true;cartEligibility(product.id,v.id,n,ctl.signal).then(r=>{if(!ctl.signal.aborted)advisory=r}).catch(()=>{if(!ctl.signal.aborted)checkError=true}).finally(()=>{if(!ctl.signal.aborted)checking=false});return()=>ctl.abort()});
-  let activeMedia=$derived(galleryMediaState(product.name,product.gallery??[],photo,sel?.image||product.image));
+  let activeGallery=$derived(catalogGalleryProjection(product.gallery??[],product.image,sel));
+  let activeMedia=$derived(galleryMediaState(product.name,activeGallery.items,photo,activeGallery.fallbackPath,activeGallery.primaryId));
 </script>
 <div class="product-detail"><nav aria-label="Đường dẫn"><a href="#/catalog">Khám phá</a> / <a href={'#/catalog?category='+encodeURIComponent(product.category)}>{product.categoryLabel??(product.category==='sofa'?'Ghế sofa':'Ghế băng')}</a> / {product.name}</nav>
 <div class="detail-grid">
   <div class="intro"><h1>{product.name}</h1><p>{product.description}</p></div>
   <div class="gallery"><div class="hero-photo">{#if activeMedia.path}<img src={activeMedia.path} alt={activeMedia.alt}/>{:else}<span>Chưa có ảnh</span>{/if}</div>
-   {#if product.gallery?.length}<div class="thumbs" aria-label="Thư viện ảnh">{#each product.gallery as g,i (g.id)}<button aria-label={galleryThumbnailLabel(product.name,g,i)} aria-pressed={g.id===activeMedia.activeId} onclick={()=>photo=g.id}><img src={g.path} alt=""/></button>{/each}</div>{/if}
+   {#if activeGallery.items.length}<div class="thumbs" aria-label="Thư viện ảnh">{#each activeGallery.items as g,i (g.id)}<button aria-label={galleryThumbnailLabel(product.name,g,i)} aria-pressed={g.id===activeMedia.activeId} onclick={()=>photo=g.id}><img src={g.path} alt=""/></button>{/each}</div>{/if}
   </div>
   <div class="data"><div class="price-proof"><strong class="price">{formatPrice(priceOffer?.effective??price)}</strong>{#if review?.count && review.average!==null}<a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}><Icon name="star" size={16}/> {review.average.toFixed(1)} · {review.count} đánh giá</a>{/if}</div>
     {#if priceOffer}<div class="promoprice"><s>{formatPrice(priceOffer.base)}</s> · {priceOffer.name} · Tiết kiệm {formatPrice(priceOffer.base-priceOffer.effective)}</div>{/if}
