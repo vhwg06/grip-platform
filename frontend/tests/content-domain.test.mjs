@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, referenceMatches, relatedPickerOptions, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -8,7 +8,7 @@ test('private draft, preview and published revisions are isolated',()=>{let r=ro
 test('reject unready content, invalid alt, invalid references, uncontrolled taxonomy',()=>{assert.ok(validDocument({...d,blocks:[]},true).length);assert.ok(validDocument({...d,blocks:[{kind:'media',value:'/assets/a.png'}]},true).length);assert.ok(validDocument({...d,blocks:[{kind:'product',value:'unavailable'}]},true,[]).length);assert.ok(validDocument({...d,tags:['any']},true).length);});
 test('slug uniqueness spans draft and public versions',()=>{let r=mutate(row(),'publish',now,[]);r=saveDraft(r,{...d,slug:'new-slug'},later);assert.throws(()=>assertUniqueSlug([r],d));assert.throws(()=>assertUniqueSlug([r],{...d,slug:'new-slug'}));});
 test('future publication captures revision and date order, cancellation stays nonpublic',()=>{let r=schedule(row(),later,after,now,[]);assert.throws(()=>schedule(r,after,later,now,[]));assert.equal(publicItems([r]).length,0);const off=schedule(r,null,null,now,[]);assert.equal(off.status,'draft');r=saveDraft(r,{...d,title:'Sau khi lên lịch'},now);const [due]=applySchedules([r],later,[]);assert.equal(due.live.title,'Bài viết');assert.equal(due.has_draft_changes,true);assert.equal(publicItems(applySchedules([due],after,[])).length,0);});
-test('invalidated scheduled references retain old live version and observable failure',()=>{const old=mutate(row(),'publish',now,[]);const next=saveDraft(old,{...d,blocks:[{kind:'product',value:'moc'}]},now);const queued=schedule(next,later,null,now,['moc']);const [due]=applySchedules([queued],later,[]);assert.ok(due.schedule_error);assert.equal(due.live.blocks[0].kind,'paragraph');});
+test('invalidated scheduled references retain old live version and observable failure',()=>{const old=mutate(row(),'publish',now,[]);const next=saveDraft(old,{...d,blocks:[{kind:'product',value:'moc'}]},now);const queued=schedule(next,later,null,now,['moc']);assert.equal(matchesScheduleFilter(queued,'pending'),true);assert.equal(matchesScheduleFilter(queued,'failed'),false);const [due]=applySchedules([queued],later,[]);assert.ok(due.schedule_error);assert.equal(matchesScheduleFilter(due,'failed'),true);assert.equal(matchesScheduleFilter(due,'pending'),false);assert.equal(matchesScheduleFilter(due,'none'),false);assert.equal(due.status,'published');assert.equal(due.live.blocks[0].kind,'paragraph');});
 test('published eligibility excludes archived even if previously featured; returns stable sorted search',()=>{const r={...mutate(row(),'publish',now,[]),featured_rank:1};assert.equal(findPublic(publicItems([r]),'bai','Phòng khách','article').length,1);const archive=mutate(r,'archive',later,[]);assert.equal(archive.featured_rank,null);assert.equal(publicItems([archive]).length,0);assert.throws(()=>saveDraft(archive,d,after));});
 
 test('media readiness points to each affected block and reports source and alternative separately', () => {
@@ -66,4 +66,19 @@ test('canonical content reference pickers search Vietnamese labels and preserve 
   assert.deepEqual(relatedPickerOptions(items,'no match','self','self'),[]);
   assert.deepEqual(relatedPickerOptions(items,'no match','missing','self'),[]);
   assert.deepEqual(relatedPickerOptions([items[0]],'','self','self'),[]);
+});
+
+test('inventory schedule filter distinguishes pending actions, failures and no schedule',()=>{
+  const noSchedule=row();
+  const publish=schedule(row(),later,null,now,[]);
+  const unpublish=schedule(mutate(row(),'publish',now,[]),null,later,now,[]);
+  const both=schedule(row(),later,after,now,[]);
+  const failed={...row(),schedule_error:'Không thể xuất bản theo lịch'};
+  const rows=[noSchedule,publish,unpublish,both,failed];
+  assert.deepEqual(rows.filter(x=>matchesScheduleFilter(x,'')),rows);
+  assert.deepEqual(rows.filter(x=>matchesScheduleFilter(x,'pending')),[publish,unpublish,both]);
+  assert.deepEqual(rows.filter(x=>matchesScheduleFilter(x,'failed')),[failed]);
+  assert.deepEqual(rows.filter(x=>matchesScheduleFilter(x,'none')),[noSchedule]);
+  assert.equal(failed.status,'draft');
+  assert.equal(unpublish.status,'published');
 });

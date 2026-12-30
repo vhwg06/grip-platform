@@ -31,7 +31,11 @@
  onDestroy(()=>{seq++;});
  $effect(()=>{const k=id;untrack(()=>{options=null;results=[];resultKind="generation";editor=false;editId='';technicalOpen=false;void reload(k);});});
  let seenMedia:MediaMutation|null=null;
- $effect(()=>{const m=mediaMutation;if(!m||m===seenMedia)return;seenMedia=m;untrack(()=>{if(m.media)gallery={revision:m.revision,media:m.media};if(typeof m.previous_schema_revision==='number'&&typeof m.schema_revision==='number'){if(schema.revision===m.previous_schema_revision){schema={...schema,revision:m.schema_revision};onSchema(m.schema_revision);options=null;}else if(schema.revision!==m.schema_revision){err='Dữ liệu có thay đổi đồng thời. Tải lại trước khi lưu phiên bản.';}}});});
+ $effect(()=>{const m=mediaMutation;if(!m||m===seenMedia)return;seenMedia=m;untrack(()=>{
+  // The acknowledged gallery mutation is newer than any still-pending snapshot.
+  // Supersede that read rather than letting its old schema/gallery overwrite this event.
+  if(loading){options=null;void reload(id);return;}
+  if(m.media)gallery={revision:m.revision,media:m.media};if(typeof m.previous_schema_revision==='number'&&typeof m.schema_revision==='number'){if(schema.revision===m.previous_schema_revision){schema={...schema,revision:m.schema_revision};onSchema(m.schema_revision);options=null;}else if(schema.revision!==m.schema_revision){err='Dữ liệu có thay đổi đồng thời. Tải lại trước khi lưu phiên bản.';}}});});
  const values=(ds:Dim[])=>ds.map(d=>({definition_id:d.definition_id,role:d.role,values:d.values.map(v=>v.value)}));
  async function setSchema(ds:{definition_id:string;role:string;values:Value[]}[]){if(busy)return;busy=true;err='';try{schema=await staff<Schema>(root(id)+'dimensions','PUT',{revision:schema.revision,dimensions:ds});onSchema(schema.revision);options=null;msg='Đã lưu nhóm phiên bản.';definition='';raw='';refsSelected=[];editor=false;await reload(id);}catch(e){err=(e as Error).message;}finally{busy=false;}}
  function addDimension(){try{if(!definitionRef)throw Error('Chọn định nghĩa.');const kind=definitionRef.value_kind;let vs:Value[]=kind==='enum'||kind==='master_reference'?refsSelected:kind==='boolean'?[true,false]:kind==='number'?raw.split(',').map(v=>{if(!v.trim()||!Number.isFinite(Number(v))||Number(v)<0)throw Error('Kiểm tra độ dài.');return{amount:Number(v),unit};}):raw.split(',').map(v=>v.trim()).filter(Boolean);

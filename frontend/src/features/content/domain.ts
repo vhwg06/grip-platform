@@ -6,6 +6,14 @@ export type Doc = {slug:string; title:string; summary:string; kind:Kind; tags:st
 export type Status = 'draft'|'published'|'unpublished'|'archived';
 export type PublicItem = Doc & {id:string; featured_rank:number|null};
 export type RecordItem = PublicItem & {status:Status; revision:number; has_draft_changes:boolean; updated_at:string; publish_at:string|null; unpublish_at:string|null; schedule_error:string|null; live:Doc|null; queued:Doc|null};
+export type ScheduleFilter = ''|'pending'|'failed'|'none';
+export function matchesScheduleFilter(row:Pick<RecordItem,'publish_at'|'unpublish_at'|'schedule_error'>,filter:ScheduleFilter):boolean{
+  const pending=!!(row.publish_at||row.unpublish_at),failed=!!row.schedule_error;
+  if(filter==='pending')return pending;
+  if(filter==='failed')return failed;
+  if(filter==='none')return !pending&&!failed;
+  return true;
+}
 export type CategoryOption={key:string;label:string};
 export const resolveCategory=(value:string,options:readonly CategoryOption[])=>options.find(c=>c.key===value)??options.find(c=>c.label===value);
 /** Filter canonical picker labels without dropping an already selected value.
