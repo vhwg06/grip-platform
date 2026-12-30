@@ -24,6 +24,8 @@ For staff, select admin sign-in, choose bootstrap token, and use the local ADMIN
 
 ## Verify
 
+For exact candidate checkout, pinned developer tool versions, and reproducible compile/unit checks, see [developer workflow](docs/DEVELOPER-WORKFLOW.md).
+
 - `cd frontend && npm ci && npm run check && npm test && VITE_API_MODE=live VITE_API_BASE_URL=/api/v1 npm run build`
 - `cd backend && cargo test --locked --all-targets && cargo build --locked --bins`
 - CI runs independent isolated PostgreSQL + Redis HTTP acceptance suites. See [backend instructions](backend/README.md). Never run fixture mutation suites against production.

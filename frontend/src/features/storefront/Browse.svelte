@@ -4,6 +4,7 @@
   import {ASSETS, selectProducts, type CatalogProduct, type Category, type Sort} from './catalog';
   import Icon from '../../lib/foundation/Icon.svelte';
   import {categoryRailAvailability} from './rail-navigation';
+  import {listingRequestState} from './listing-request-state';
   import { isLive } from '../../lib/api-config';
   import { curatedSuggestions,listCatalogPage,categoryOptions,categoryLabel } from './repository';
   import {storeListingReturn,takeListingReturn} from './listing-return';import ProductCard from './ProductCard.svelte'; import Recommendations from './Recommendations.svelte'; import Filters from './Filters.svelte';
@@ -15,17 +16,20 @@
   let filterDialog:HTMLDialogElement, resultsEl:HTMLElement;
   let remote=$state<CatalogProduct[]>([]), total=$state(0),more=$state(false),remotePage=$state(0),busy=$state(false),fault=$state(''),revision=$state(0);
   let controller:AbortController|undefined;
+  let loadedKey=$state(''),failedKey=$state('');
   let filters=$derived({category,material,maxPrice,q:query,sort}), key=$derived(JSON.stringify(filters));
-  $effect(()=>{void revision;const f=JSON.parse(key);if(!isLive)return;controller?.abort();const ctl=new AbortController();controller=ctl;busy=true;fault='';more=false;
+  $effect(()=>{void revision;const requestedKey=key,f=JSON.parse(requestedKey);if(!isLive)return;controller?.abort();const ctl=new AbortController();controller=ctl;busy=true;fault='';more=false;loadedKey='';failedKey='';remote=[];total=0;remotePage=0;
     const pages=restorePages;restorePages=1;
     (async()=>{let r=await listCatalogPage(f,1,ctl.signal),items=r.items;for(let n=2;n<=pages&&r.hasMore&&!ctl.signal.aborted;n++){r=await listCatalogPage(f,n,ctl.signal);const ids=new Set(items.map(p=>p.id));items=[...items,...r.items.filter(p=>!ids.has(p.id))];}
-      if(!ctl.signal.aborted){remote=items;total=r.total;more=r.hasMore;remotePage=r.page}})()
-    .catch(e=>{if(!ctl.signal.aborted){remote=[];total=0;fault=e instanceof Error?e.message:'Không tải được sản phẩm.'}})
+      if(!ctl.signal.aborted){remote=items;total=r.total;more=r.hasMore;remotePage=r.page;loadedKey=requestedKey}})()
+    .catch(e=>{if(!ctl.signal.aborted){remote=[];total=0;failedKey=requestedKey;fault=e instanceof Error?e.message:'Không tải được sản phẩm.'}})
     .finally(()=>{if(!ctl.signal.aborted)busy=false});return()=>ctl.abort();});
   onDestroy(()=>controller?.abort());
-  async function loadMore(){if(!isLive){limit+=6;return}if(busy||!more)return;const ctl=controller;if(!ctl||ctl.signal.aborted)return;
+  async function loadMore(){if(!isLive){limit+=6;return}if(busy||!more||loadedKey!==key)return;const ctl=controller;if(!ctl||ctl.signal.aborted)return;
    busy=true;fault='';try{const r=await listCatalogPage(filters,remotePage+1,ctl.signal);if(!ctl.signal.aborted){const ids=new Set(remote.map(p=>p.id));remote=[...remote,...r.items.filter(p=>!ids.has(p.id))];total=r.total;more=r.hasMore;remotePage=r.page}}catch(e){if(!ctl.signal.aborted)fault=e instanceof Error?e.message:'Không tải thêm được sản phẩm.'}finally{if(!ctl.signal.aborted)busy=false}}
-  let result=$derived(isLive?remote:selectProducts(all,filters));let visible=$derived(isLive?result:result.slice(0,limit));let count=$derived(isLive?total:result.length);
+  let listingState=$derived(isLive?listingRequestState(key,loadedKey,failedKey):'ready');
+  let result=$derived(isLive?(listingState==='ready'?remote:[]):selectProducts(all,filters));let visible=$derived(isLive?result:result.slice(0,limit));let count=$derived(isLive?(listingState==='ready'?total:0):result.length);
+  let listingPending=$derived(listingState==='pending'),countUnknown=$derived(listingState!=='ready');
   let editorial=$state<PublicItem[]>([]);let editorialError=$state(false);$effect(()=>{const q=query;editorial=[];editorialError=false;if(page!=='search'||!q.trim())return;const ctl=new AbortController();contentApi.public(ctl.signal).then(items=>{if(!ctl.signal.aborted)editorial=findPublic(items,q,'','')}).catch(()=>{if(!ctl.signal.aborted)editorialError=true});return()=>ctl.abort()});
   let title=$derived(page==='search'?'Tìm kiếm':page==='collections'?'Bộ sưu tập':category==='all'?'Tất cả sản phẩm':categoryLabel(category));
   let categoryHelper=$derived(category==='bench'?'Ghế băng có thể chọn theo hoàn thiện, kích thước và quy cách.':category==='sofa'?'Chọn ghế sofa phù hợp không gian sống và nhu cầu thư giãn.':category==='all'?'Sản phẩm có thể chọn theo hoàn thiện, kích thước và quy cách.':'Khám phá '+categoryLabel(category)+' theo hoàn thiện, kích thước và quy cách.');
@@ -39,7 +43,7 @@
   async function showResults(){await tick();resultsEl?.scrollIntoView({behavior:'smooth',block:'start'});}
   function applyReading(){category='bench';material='Vải dệt';showResults()}
   let liveSuggestions=$state<CatalogProduct[]>([]);
-  $effect(()=>{const first=remote[0]?.slug;liveSuggestions=[];if(!isLive||!first||category!=='bench'||material||query||maxPrice)return;const ctl=new AbortController();curatedSuggestions(first,ctl.signal).then(s=>{if(!ctl.signal.aborted)liveSuggestions=s}).catch(()=>{});return()=>ctl.abort()});
+  $effect(()=>{const first=result[0]?.slug;liveSuggestions=[];if(!isLive||!first||category!=='bench'||material||query||maxPrice)return;const ctl=new AbortController();curatedSuggestions(first,ctl.signal).then(s=>{if(!ctl.signal.aborted)liveSuggestions=s}).catch(()=>{});return()=>ctl.abort()});
   let recommendations=$derived(isLive?liveSuggestions:all.filter(p=>p.id==='noma'||p.id==='cella'));
 </script>
 <div class="browse">
@@ -58,18 +62,18 @@
   {/if}
   <div class="toolbar" bind:this={resultsEl}><button class="filter-btn" onclick={()=>filterDialog.showModal()}>Lọc sản phẩm <img src={ASSETS.filter} alt=""/></button>
     <label class="sort"><span class="sr">Sắp xếp</span><select bind:value={sort}><option value="relevant">Sắp xếp</option><option value="price-asc">Giá: thấp đến cao</option><option value="price-desc">Giá: cao đến thấp</option><option value="name">Tên: A đến Z</option></select></label>
-    <p aria-live="polite">{count} sản phẩm</p>
+    <p aria-live="polite">{listingPending?'Đang tải sản phẩm…':countUnknown?'Chưa tải được số lượng sản phẩm':count+' sản phẩm'}</p>
   </div>
   <div class="catalog-results"><aside aria-label="Bộ lọc máy tính"><Filters bind:category bind:material bind:maxPrice categories={actualCategories} {defaultCategory} {reset}/></aside>
-    <div>{#if busy && !result.length}<p class="loading" role="status">Đang tải sản phẩm…</p>{:else if fault && !result.length}<div class="empty"><p role="alert">{fault}</p><button onclick={()=>revision++}>Thử lại</button></div>{:else if result.length}<div class="grid">{#each visible as p (p.id)}<ProductCard product={p} beforeAuthenticate={preserveListing}/>{/each}</div>
+    <div>{#if listingPending}<p class="loading" role="status">Đang tải sản phẩm…</p>{:else if fault && !result.length}<div class="empty"><p role="alert">{fault}</p><button onclick={()=>revision++}>Thử lại</button></div>{:else if result.length}<div class="grid">{#each visible as p (p.id)}<ProductCard product={p} beforeAuthenticate={preserveListing}/>{/each}</div>
     <div class="continuation"><span>Hiển thị {visible.length} / {count}</span>{#if isLive?more:result.length>limit}<button disabled={busy} onclick={loadMore}>{busy?'Đang tải…':'Xem thêm'}</button>{/if}</div>
     {#if fault}<p role="alert">{fault}</p>{/if}
     {:else}<div class="empty"><h2>Chưa có sản phẩm phù hợp</h2><p>Thử chọn danh mục khác hoặc xóa bộ lọc để tiếp tục.</p><button onclick={reset}>Xóa bộ lọc</button></div>{/if}</div>
   </div>
   {#if page==='search'&&(editorial.length||editorialError)}<section class="editorial"><h2>Ý tưởng và cẩm nang</h2>{#if editorialError}<p>Chưa tải được nội dung.</p>{:else}{#each editorial as doc (doc.id)}<a href={'#/content/'+encodeURIComponent(doc.slug)}><strong>{doc.title}</strong><span>{doc.summary}</span></a>{/each}{/if}</section>{/if}
-  {#if !query && !material && !maxPrice && category==='bench'}<Recommendations items={recommendations}/>{/if}
+  {#if !countUnknown && !query && !material && !maxPrice && category==='bench'}<Recommendations items={recommendations}/>{/if}
 </div>
-<dialog class="filter-modal" bind:this={filterDialog} aria-label="Lọc sản phẩm"><button class="close" onclick={()=>filterDialog.close()} aria-label="Đóng bộ lọc">Đóng</button><Filters heading="Lọc sản phẩm" bind:category bind:material bind:maxPrice categories={actualCategories} {defaultCategory} {reset}/><button class="apply" onclick={()=>{filterDialog.close();showResults()}}>Xem {count} sản phẩm</button></dialog>
+<dialog class="filter-modal" bind:this={filterDialog} aria-label="Lọc sản phẩm"><button class="close" onclick={()=>filterDialog.close()} aria-label="Đóng bộ lọc">Đóng</button><Filters heading="Lọc sản phẩm" bind:category bind:material bind:maxPrice categories={actualCategories} {defaultCategory} {reset}/><button class="apply" onclick={()=>{filterDialog.close();showResults()}}>{listingPending?'Đang tải sản phẩm…':countUnknown?'Xem kết quả':'Xem '+count+' sản phẩm'}</button></dialog>
 <style>
 .editorial{padding:24px 0;border-top:1px solid var(--line);margin-top:32px}.editorial h2{font-size:20px;margin-bottom:20px}.editorial a{display:block;margin:16px 0;color:var(--ink);text-decoration:none}.editorial span{display:block;color:var(--muted);font-size:13px;margin-top:4px}.browse{color:var(--ink,#24211d);background:var(--surface,#fffdf9);padding:32px 24px 56px;max-width:1440px;margin:auto;min-height:70vh;box-sizing:border-box}
 .crumb{color:var(--muted,#6f675e);font-size:12px;font-weight:500;line-height:16px;display:block}.crumb a{color:inherit;text-decoration:none}.crumb a:hover{text-decoration:underline}
