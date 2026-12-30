@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
  import {contentApi,ContentError,type StaffItem} from './repository';
- import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,seoFieldErrors,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
+ import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,seoFieldErrors,canConfirmPublicationAction,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
@@ -15,7 +15,7 @@
  const operationNames:Record<Operation,string>={save:'lưu bản nháp',publish:'xuất bản',unpublish:'ngừng xuất bản',archive:'lưu trữ nội dung',schedule:'lưu lịch',cancelSchedule:'hủy lịch',feature:'cập nhật vị trí nổi bật',refresh:'đọc lại trạng thái',upload:'tải ảnh',taxonomy:'lưu phân loại'};
  let tagName=$state(''),tags=$state<string[]>([...taxonomy]),pickerQuery=$state(''),query=$state(''),typeFilter=$state(''),statusFilter=$state('active'),scheduleFilter=$state<ScheduleFilter>(''),tagFilter=$state(''),draft=$state<Doc>(blank()),currentId=$state(''),revision=$state(0);
  let activeBlock=$state<number|null>(null),scheduleOpen=$state(false);
- let pubTime=$state(''),offTime=$state(''),scheduleIssues=$state<ScheduleFieldErrors>({publish:'',unpublish:''}),rank=$state<number|undefined>(undefined),action=$state<Mutation|null>(null),newBlock=$state<BlockType>('paragraph'),removing=$state<number|null>(null),cancelSchedule=$state(false);
+ let pubTime=$state(''),offTime=$state(''),scheduleIssues=$state<ScheduleFieldErrors>({publish:'',unpublish:''}),rank=$state<number|undefined>(undefined),action=$state<PublicationIntent|null>(null),newBlock=$state<BlockType>('paragraph'),removing=$state<number|null>(null),cancelSchedule=$state(false);
  const segments=$derived(path.split('?')[0].split('/').filter(Boolean)),id=$derived(segments[2]||''),preview=$derived(segments[3]==='preview'),source=$derived(data.find(x=>x.id===id));
  const creating=$derived(id==='new'),curation=$derived(id==='featured');
  const requestedKind=$derived(new URLSearchParams(path.split('?')[1]??'').get('kind'));
@@ -42,6 +42,8 @@
  const curated=$derived(data.filter(r=>r.status==='published'&&(placementFilter==='all'||(placementFilter==='featured'?(r.featured_rank!==null):(r.featured_rank===null)))).sort((a,b)=>(a.featured_rank??Infinity)-(b.featured_rank??Infinity)||Date.parse(b.updated_at)-Date.parse(a.updated_at)||a.id.localeCompare(b.id)));
  let seoIssues=$derived(seoFieldErrors(draft));
  let productIds=$derived(catalog.map(p=>p.id)),issues=$derived([...validDocument(draft,true,productIds,tags),...relatedReferenceIssues(draft,published,creating?'':id,!projectionStale),...draft.blocks.flatMap((b,i)=>b.kind==='category'&&b.value!=='all'&&!resolveCategory(b.value,categories)?['Khối '+(i+1)+': Danh mục tham chiếu không còn khả dụng. Chọn danh mục khác.']:[])]),pickerProducts=$derived(catalog.filter(p=>p.name.toLocaleLowerCase('vi').includes(pickerQuery.toLocaleLowerCase('vi'))));
+ const publicationContext=$derived({id,revision,status:source?.status,locked:lifecycleLocked||source?.id!==id||source?.revision!==revision,readinessIssues:issues.length});
+ const canConfirmAction=$derived(action?canConfirmPublicationAction(action,publicationContext):false);
  // Browser Fetch deliberately does not distinguish a request that never reached
  // the server from a response that was lost. Keep the recovery state separate
  // from the display copy; never interpret these failures as a rejected write.
@@ -152,7 +154,16 @@
  const compactText=(value:string)=>value.length>200?value.slice(0,200)+'…':value;
  async function goSchedule(){scheduleOpen=true;await tick();document.getElementById('publication-schedule')?.scrollIntoView({block:'nearest'});document.getElementById('schedule-publish-time')?.focus();}
  async function focusSettings(){document.getElementById('content-taxonomy')?.scrollIntoView({block:'nearest'});document.querySelector<HTMLElement>('#content-taxonomy input')?.focus();}
- async function requestAction(op:Mutation){action=op;await tick();const el=document.getElementById('publication-confirm');el?.scrollIntoView({block:'nearest'});el?.querySelector<HTMLElement>('.cancel-action')?.focus();}
+ async function requestAction(op:Mutation){
+  const pending={id,revision,op};
+  if(!canConfirmPublicationAction(pending,publicationContext))return;
+  action=pending;await tick();const el=document.getElementById('publication-confirm');el?.scrollIntoView({block:'nearest'});el?.querySelector<HTMLElement>('.cancel-action')?.focus();
+ }
+ function confirmPublication(){
+  const pending=action;
+  if(!pending||!canConfirmPublicationAction(pending,publicationContext))return;
+  void command(()=>contentApi.action(pending.id,pending.revision,pending.op),'Đã cập nhật trạng thái xuất bản.',pending.op);
+ }
  async function askRemove(n:number){removing=n;await tick();blockElement(n)?.querySelector<HTMLElement>('.keep-block')?.focus();}
  
  async function uploadImage(index:number,e:Event){const input=e.currentTarget as HTMLInputElement;const file=input.files?.[0];if(!file||working)return;begin('upload');try{draft.blocks[index].value=await contentApi.upload(file);message='Đã tải ảnh. Lưu bản nháp để giữ vị trí ảnh.';}catch(err){failed(err,'upload');}finally{input.value='';end();}}
@@ -222,7 +233,7 @@
      <Button compact variant="secondary" onclick={save} disabled={locked||conflict}>{operation==='save'?'Đang lưu…':'Lưu bản nháp'}</Button>
      {#if source&&source.status!=='archived'}
       <Button compact variant="secondary" disabled={lifecycleLocked} onclick={goSchedule}>Lên lịch</Button>
-      <Button compact disabled={lifecycleLocked||!!issues.length} onclick={()=>requestAction('publish')}>Xuất bản ngay</Button>
+      <Button compact disabled={publicationContext.locked||!!issues.length} onclick={()=>requestAction('publish')}>Xuất bản ngay</Button>
      {/if}
     </div>
    </div>
@@ -283,7 +294,7 @@
        {#if source.schedule_error}<p class="alert" role="alert">{source.schedule_error}</p>{/if}
        {#if source.status!=='archived'}<fieldset disabled={lifecycleLocked}>
         {#if issues.length}<div class="validation-panel"><b>Chưa sẵn sàng xuất bản</b><ul class="validation">{#each issues as v}<li>{v}</li>{/each}</ul></div>{:else}<p class="readiness">Đủ điều kiện xuất bản bản đã lưu.</p>{/if}
-        {#if source.status==='published'}<Button variant="secondary" onclick={()=>requestAction('unpublish')}>Ngừng xuất bản</Button>{/if}
+        {#if source.status==='published'}<Button variant="secondary" disabled={publicationContext.locked} onclick={()=>requestAction('unpublish')}>Ngừng xuất bản</Button>{/if}
         {#if source.publish_at||source.unpublish_at}<div class="schedule-state"><b>Đã lên lịch</b><p class="has-schedule">{scheduleText(source)}</p><small>Bản hiện tại giữ nguyên cho đến thời điểm thực thi.</small><Button compact variant="ghost" onclick={()=>cancelSchedule=true}>Hủy lịch</Button>{#if cancelSchedule}<div class="confirm"><p>Hủy lịch xuất bản và gỡ đang chờ?</p><Button compact onclick={()=>{cancelSchedule=false;void command(()=>contentApi.schedule(id,revision,null,null),'Đã hủy lịch.','cancelSchedule');}}>Xác nhận hủy lịch</Button><Button compact variant="ghost" onclick={()=>cancelSchedule=false}>Giữ lịch</Button></div>{/if}</div>{/if}
         <details id="publication-schedule" bind:open={scheduleOpen}><summary>Lên lịch</summary><p class="muted">Múi giờ: {zone}</p>
          <label>Giờ xuất bản<input id="schedule-publish-time" type="datetime-local" bind:value={pubTime} oninput={e=>checkSchedule(e.currentTarget.value,offTime)} aria-invalid={scheduleIssues.publish?'true':undefined} aria-describedby={scheduleIssues.publish?'schedule-publish-error':undefined}/>{#if scheduleIssues.publish}<small id="schedule-publish-error" class="alert">{scheduleIssues.publish}</small>{/if}</label>
@@ -293,10 +304,10 @@
          
         </details>
         {#if source.status==='published'}<details><summary>Vị trí nổi bật</summary><label>Thứ tự (0–10000)<input type="number" min="0" max="10000" step="1" bind:value={rank}/></label><Button compact variant="secondary" onclick={()=>command(()=>contentApi.feature(id,revision,rank??null),'Đã cập nhật thứ tự nổi bật.','feature')}>Lưu vị trí</Button></details>{/if}
-        <Button variant="ghost" onclick={()=>requestAction('archive')}>Lưu trữ nội dung</Button>
+        <Button variant="ghost" disabled={publicationContext.locked} onclick={()=>requestAction('archive')}>Lưu trữ nội dung</Button>
        </fieldset>{/if}
-       {#if action}<section id="publication-confirm" class="confirm" aria-label="Xác nhận thao tác"><p>{action==='publish'?'Xuất bản bản đã lưu để khách hàng có thể xem?':action==='unpublish'?'Ngừng hiển thị nội dung này trên website?':'Lưu trữ nội dung? Bản ghi được giữ lại và không còn hiển thị công khai.'}</p>
-        <Button compact onclick={()=>{if(action){const op=action;void command(()=>contentApi.action(id,revision,op),'Đã cập nhật trạng thái xuất bản.',op);}}}>Xác nhận</Button><Button compact class="cancel-action" variant="ghost" onclick={()=>action=null}>Hủy</Button></section>{/if}
+       {#if action}<section id="publication-confirm" class="confirm" aria-label="Xác nhận thao tác"><p>{action.op==='publish'?'Xuất bản bản đã lưu để khách hàng có thể xem?':action.op==='unpublish'?'Ngừng hiển thị nội dung này trên website?':'Lưu trữ nội dung? Bản ghi được giữ lại và không còn hiển thị công khai.'}</p>
+        {#if !canConfirmAction}<p role="status">Chưa thể xác nhận thao tác trên bản đã lưu này. Hủy xác nhận và kiểm tra thay đổi, trạng thái hoặc điều kiện xuất bản.</p>{/if}<Button compact disabled={!canConfirmAction} onclick={confirmPublication}>Xác nhận</Button><Button compact class="cancel-action" variant="ghost" onclick={()=>action=null}>Hủy</Button></section>{/if}
       {/if}
      </section>
     </aside>
