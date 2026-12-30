@@ -138,8 +138,11 @@ pub fn compatible_option(dim:&Dim,a:&Value,b:&Value)->bool{find_opt(dim,a).zip(f
 
 async fn tuple_list(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;let _=model_lock(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;let tuples=public_tuples(&mut tx,&pid).await?;
- let variants=sqlx::query_as::<_,(String,String,String,i64,bool,i32,String,String,Option<Value>)>("SELECT sv.variant_id,sv.sku,sv.label,sv.price_vnd,sv.active,coalesce(i.qty,0),t.canonical,sv.pack,sv.pack_details FROM catalog_variant_tuples t JOIN catalog_current_variants sv USING(product_id,variant_id) LEFT JOIN inventory i USING(product_id,variant_id) WHERE t.product_id=$1 ORDER BY t.canonical").bind(&pid).fetch_all(&mut *tx).await?;
- let rows=variants.into_iter().map(|(id,sku,label,price,active,qty,k,pack,pack_details)|json!({"pack_details":pack_details,"variant_id":id,"sku":sku,"label":label,"price_vnd":price,"active":active,"stock":qty,"canonical":k,"pack":pack,"selection":tuples.get(&id)})).collect::<Vec<_>>();tx.commit().await?;Ok(Json(json!({"revision":r,"variants":rows})))
+ // Per-Variant readiness matches the typed branch of ProductReadiness.
+ // Do not use catalog_public_ready_variants here: it additionally requires a
+ // sale-ready selected default. Model publication and Inventory are separate.
+ let variants=sqlx::query_as::<_,(String,String,String,i64,bool,i32,String,String,Option<Value>,bool)>("SELECT sv.variant_id,sv.sku,sv.label,sv.price_vnd,sv.active,coalesce(i.qty,0),t.canonical,sv.pack,sv.pack_details,(sv.active AND sv.price_vnd>0 AND EXISTS(SELECT 1 FROM catalog_typed_ready r WHERE (r.product_id,r.variant_id)=(sv.product_id,sv.variant_id))) AS sale_ready FROM catalog_variant_tuples t JOIN catalog_current_variants sv USING(product_id,variant_id) LEFT JOIN inventory i USING(product_id,variant_id) WHERE t.product_id=$1 ORDER BY t.canonical").bind(&pid).fetch_all(&mut *tx).await?;
+ let rows=variants.into_iter().map(|(id,sku,label,price,active,qty,k,pack,pack_details,sale_ready)|json!({"pack_details":pack_details,"variant_id":id,"sku":sku,"label":label,"price_vnd":price,"active":active,"sale_ready":sale_ready,"stock":qty,"canonical":k,"pack":pack,"selection":tuples.get(&id)})).collect::<Vec<_>>();tx.commit().await?;Ok(Json(json!({"revision":r,"variants":rows})))
 }
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Selling{revision:i64,price_vnd:i64,active:bool,stock:i32,default_variant_id:Option<String>}
 async fn update_sellable(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json(req):Json<Selling>)->Result<Json<Value>>{
