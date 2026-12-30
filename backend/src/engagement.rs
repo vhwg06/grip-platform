@@ -106,7 +106,7 @@ async fn published(State(a):State<App>,Path(p):Path<String>,Query(page):Query<Re
  sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY").execute(&mut *tx).await?;
  let rows:Vec<Review>=sqlx::query_as("SELECT id,product_id,rating,title,body,state,submitted_at,published_at FROM product_reviews WHERE product_id=$1 AND state='published' ORDER BY published_at DESC,id LIMIT $2 OFFSET $3").bind(&p).bind(limit).bind(offset).fetch_all(&mut *tx).await?;
  // Public-only, constant-memory set change detector; not an authorization token.
- let (count,average,revision):(i64,Option<f64>,String)=sqlx::query_as("SELECT count(*),avg(rating)::float8,to_hex(coalesce(bit_xor(hashtextextended(id::text,0)),0)) || ':' || to_hex(coalesce(bit_xor(hashtextextended(id::text,1)),0)) FROM product_reviews WHERE product_id=$1 AND state='published'").bind(p).fetch_one(&mut *tx).await?;
+ let (count,average,revision):(i64,Option<f64>,String)=sqlx::query_as("SELECT count(*),avg(rating)::float8,to_hex(coalesce(bit_xor(hashtextextended(id::text || ':' || coalesce(extract(epoch from published_at)::text,'null'),0)),0)) || ':' || to_hex(coalesce(bit_xor(hashtextextended(id::text || ':' || coalesce(extract(epoch from published_at)::text,'null'),1)),0)) FROM product_reviews WHERE product_id=$1 AND state='published'").bind(p).fetch_one(&mut *tx).await?;
  tx.commit().await?;
  let public_rows:Vec<Value>=rows.into_iter().map(|r|json!({"id":r.id,"product_id":r.product_id,"rating":r.rating,"title":r.title,"body":r.body,"published_at":r.published_at,"author_display":"Khách hàng GRIP","verified_purchase":true})).collect();
  Ok(Json(json!({"count":count,"average":average,"revision":revision,"reviews":public_rows,"next_offset":(offset+limit<count).then_some(offset+limit)})))}
