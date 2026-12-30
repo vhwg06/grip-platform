@@ -10,6 +10,7 @@
  import {createBusinessRequestLoader} from './business-request-loader';
  import {cartReplacementSnapshot,handoffCartGate,createHandoffAttemptGuard} from './handoff-cart-guard';
  import {pendingAdds} from '../storefront/pending-add';
+ import {captureRequestDecision,matchesDecisionContext,matchesDecisionResponse} from './request-decision';
  let {url}:{url:URL}=$props();let parts=$derived(url.pathname.split('/').filter(Boolean)),page=$derived(parts[1]??'list'),id=$derived(parts[2]??'');
  let type=$derived(url.searchParams.get('type')),source=$derived(url.searchParams.get('source')??'');
  let contextProduct=$state<CatalogProduct|undefined>(undefined),contextGuide=$state<PublicItem|undefined>(undefined),productLoading=$state(false),guideLoading=$state(false);
@@ -50,7 +51,7 @@
   else{businesses=state.data;active=$viewer&&mem.readContext($viewer.id,state.data);mounted=true;contact=$viewer?.email??'';}
  },messageOf);
  function loadMembership(){void membershipLoader.load(()=>mem.myBusinesses());}
- function load(p:string,rid:string,business:string){err='';cancelHandoffConfirmation();handoffProblem=null;
+ function load(p:string,rid:string,business:string){err='';cancelHandoffConfirmation();decisionAttempt.invalidate();handoffProblem=null;
   return requestLoader.load(async()=>{
    let list:svc.RequestDto[]=[],d:svc.Detail|null=null;
    if(p==='request'||p==='sent'){if(!rid)throw Error('Thiếu mã yêu cầu.');d=await svc.readRequest(rid);}
@@ -58,15 +59,30 @@
    return {rows:list,detail:d};
   });
  }
- onMount(()=>{loadMembership();return()=>{membershipLoader.cancel();requestLoader.cancel();handoffAttempt.invalidate();};});
+ onMount(()=>{loadMembership();return()=>{membershipLoader.cancel();requestLoader.cancel();handoffAttempt.invalidate();decisionAttempt.invalidate();};});
  $effect(()=>{if(mounted){void load(page,id,active?.id??'');return()=>requestLoader.cancel();}});
  function choose(v:string){active=businesses.find(b=>b.id===v)??null;if($viewer&&active)mem.chooseContext($viewer.id,active.id)}
  async function submit(e:SubmitEvent){e.preventDefault();if(!active||busy)return;busy=true;err='';
   try {const result=await svc.createRequest({business_id:active.id,request_type:type==='order'?'order_assistance':'planning_help',summary:title.trim(),requirements:[requirements.trim(),usage&&'Không gian / sản phẩm: '+usage,qty&&'Quy mô: '+qty,source&&'Ngữ cảnh: '+source,contextGuide&&'Hướng dẫn: '+contextGuide.slug].filter(Boolean).join('\n'),budget_note:budget.trim(),preferred_contact:contact.trim()});location.hash='/business/sent/'+result.id;}catch(e){err=messageOf(e)}finally{busy=false}}
- async function openRevision(){action='revision';await tick();document.querySelector<HTMLTextAreaElement>('.business-revision textarea')?.focus()}
- async function confirm(){if(!detail||busy)return;busy=true;err='';try{if(action==='revision')detail=await svc.reviseRequest(detail.request.id,revision.trim());else if(quotation)detail=await svc.decide(detail.request.id,quotation.id,action==='accept');revision='';action='';}catch(e){err=messageOf(e)}finally{busy=false}}
+ async function openRevision(){if(busy)return;action='revision';await tick();document.querySelector<HTMLTextAreaElement>('.business-revision textarea')?.focus()}
+ async function confirm(){
+  if(!detail||busy)return;
+  const intent=captureRequestDecision(action,detail.request.id,quotation?.id,revision);
+  if(!intent){err=action==='revision'?'Vui lòng nhập nội dung điều chỉnh hợp lệ.':'Không thể xác nhận thao tác này. Vui lòng kiểm tra lại yêu cầu.';return;}
+  const token=decisionAttempt.start(),origin=id;
+  const current=()=>decisionAttempt.current(token)&&id===origin&&action===intent.kind&&matchesDecisionContext(intent,detail?.request.id,quotation?.id);
+  busy=true;err='';
+  try{
+   const result=intent.kind==='revision'?await svc.reviseRequest(intent.requestId,intent.note):
+    await svc.decide(intent.requestId,intent.quotationId,intent.kind==='accept');
+   if(!current())return;
+   if(!matchesDecisionResponse(intent,result?.request?.id)){err='Chưa xác nhận được kết quả cho yêu cầu hiện tại. Vui lòng tải lại yêu cầu.';return;}
+   detail=result;revision='';action='';
+  }catch(e){if(current())err=messageOf(e)}finally{busy=false}
+ }
  let replacementSnapshot=$state<string|null>(null);
  const handoffAttempt=createHandoffAttemptGuard();
+ const decisionAttempt=createHandoffAttemptGuard();
  function cancelHandoffConfirmation(){handoffAttempt.invalidate();action='';replacementSnapshot=null;}
  function checkHandoffCart(confirmation:string|null){
   const lines=get(cartLines);
@@ -128,17 +144,17 @@
  {:else if page==='sent'&&detail}<div class="panel stack business-sent"><small>BUSINESS SOLUTIONS</small><h1>Đã tiếp nhận yêu cầu</h1><p>{businessName} · {detail.request.summary}</p><small class="request-reference">Mã yêu cầu: <code>{detail.request.id}</code></small><p class="muted">Business Solutions sẽ cập nhật phương án trong yêu cầu này.</p><a class="cta" href={'#/business/request/'+detail.request.id}>Xem chi tiết</a></div>
  {:else if detail}<header class="stack sm business-heading"><h1>{action==='revision'?(quotation?'Yêu cầu điều chỉnh báo giá':'Yêu cầu điều chỉnh phương án'):detail.request.status==='declined'?'Báo giá đã từ chối':detail.request.status==='revision_requested'?'Yêu cầu điều chỉnh đã gửi':detail.request.summary}</h1><p class="muted">{svc.displayStatus(detail.request.status)} · {businessName}</p></header><div class="panel between business-context"><div><small>NGỮ CẢNH MUA HÀNG</small><h3>Mua cho: {businessName}</h3></div><small>{detail.request.request_type==='planning_help'?'Tư vấn không gian':'Hỗ trợ đơn hàng'}</small></div><div class="wide business-detail"><div class="panel stack business-detail-content"><div class="stack sm"><h2>Nội dung yêu cầu</h2>{#if detail.request.status==='declined'}<p class="notice">Báo giá đã từ chối. Bạn có thể xem lại yêu cầu và phương án tham khảo.</p>{:else if detail.request.status==='revision_requested'}<p class="notice">Yêu cầu điều chỉnh đã gửi. GRIP sẽ xem xét thay đổi và chuẩn bị phiên bản mới.</p>{/if}<p style="white-space:pre-line">{detail.request.requirements}</p><small>{detail.request.budget_note}</small><small>{detail.request.preferred_contact}</small></div>
  {#if consultationRows.length}<section class="stack sm history-block"><h2>Trao đổi tư vấn</h2>{#each consultationRows as c}<div>{#if c.planned}<p><strong>Lịch tư vấn:</strong> <time datetime={c.planned.dateTime}>{c.planned.label}</time></p>{/if}<p>{c.outcome}</p><small>{svc.displayChannel(c.channel)} · Ghi nhận {new Date(c.created_at).toLocaleDateString('vi-VN')}</small></div>{/each}</section>{/if}
- {#if detail.proposals.length}<section class="stack sm history-block"><h2>Phương án đã chia sẻ</h2>{#each [...detail.proposals].reverse() as prop}<article class="line-item stack sm"><div class="between"><h3>Phiên bản {prop.version}</h3><span class="pill">{svc.displayStatus(prop.status)}</span></div><p>{prop.summary}</p>{#each prop.lines as l}<small>{businessLineLabel(l)}</small>{/each}{#if prop.shared_at}<small>{new Date(prop.shared_at).toLocaleDateString('vi-VN')}</small>{/if}</article>{/each}{#if detail.request.status==='proposal_shared'}<Button variant="secondary" onclick={openRevision}>Yêu cầu điều chỉnh phương án</Button>{/if}</section>{/if}
+ {#if detail.proposals.length}<section class="stack sm history-block"><h2>Phương án đã chia sẻ</h2>{#each [...detail.proposals].reverse() as prop}<article class="line-item stack sm"><div class="between"><h3>Phiên bản {prop.version}</h3><span class="pill">{svc.displayStatus(prop.status)}</span></div><p>{prop.summary}</p>{#each prop.lines as l}<small>{businessLineLabel(l)}</small>{/each}{#if prop.shared_at}<small>{new Date(prop.shared_at).toLocaleDateString('vi-VN')}</small>{/if}</article>{/each}{#if detail.request.status==='proposal_shared'}<Button variant="secondary" disabled={busy} onclick={openRevision}>Yêu cầu điều chỉnh phương án</Button>{/if}</section>{/if}
  {#if detail.revisions.length}<section class="stack sm history-block"><h3>Lịch sử điều chỉnh</h3>{#each detail.revisions as r}<p>{r.note}</p>{/each}</section>{/if}
  </div><aside class="panel stack business-quote"><h2>{action==='revision'?(quotation?'Phản hồi về báo giá':'Phản hồi về phương án'):'Báo giá'}</h2>{#if quotation}<span class="pill">{svc.displayStatus(quotation.status)}</span>{#if quotationSource}<small class="request-reference">Mã báo giá: <code>{quotationSource.reference}</code></small>{#if quotationSource.proposalVersion!==null}<small>Phương án phiên bản {quotationSource.proposalVersion}</small>{/if}{/if}{#if action==='revision'||detail.request.status==='revision_requested'}<details class="quote-reference"><summary>{detail.request.status==='revision_requested'?'Xem báo giá trước đó':'Chi tiết báo giá hiện tại'}</summary><div class="stack sm">{@render quoteFacts(quotation)}</div></details>{:else}{@render quoteFacts(quotation)}{/if}
- {#if quotation.status==='issued'&&action!=='revision'}<div class="quote-actions"><Button onclick={()=>action='accept'}>Chấp nhận báo giá</Button><Button variant="secondary" onclick={()=>action='decline'}>Từ chối báo giá</Button><Button variant="secondary" onclick={openRevision}>Yêu cầu điều chỉnh</Button></div>
+ {#if quotation.status==='issued'&&action!=='revision'}<div class="quote-actions"><Button disabled={busy} onclick={()=>action='accept'}>Chấp nhận báo giá</Button><Button variant="secondary" disabled={busy} onclick={()=>action='decline'}>Từ chối báo giá</Button><Button variant="secondary" disabled={busy} onclick={openRevision}>Yêu cầu điều chỉnh</Button></div>
  {:else if detail.handoff&&!detail.handoff.order_id&&(!quotation.valid_until||Date.parse(quotation.valid_until)>Date.now())}{#if quotation.lines.some(l=>typeof l.pack!=='string')}<p class="muted">Báo giá cũ chưa ghi nhận quy cách bán. Giỏ hàng sẽ hiển thị quy cách hiện tại của đúng mã sản phẩm để bạn kiểm tra trước khi đặt.</p>{/if}{#if handoffProblem}<section class="handoff-availability stack sm" bind:this={handoffAlert} tabindex="-1" role="alert" aria-labelledby="handoff-availability-title"><h3 id="handoff-availability-title">{handoffProblem.title}</h3><p>{handoffProblem.message}</p>{#if handoffProblem.shortages.length}<ul class="handoff-shortages">{#each handoffProblem.shortages as shortage (shortage.product_id+'|'+shortage.variant_id)}<li><strong>{businessSelectionLabel(shortage.name,shortage.label,shortage.pack)}</strong><small>Mã sản phẩm: {shortage.sku}</small>{#if shortage.pack_details}<small>Mỗi {shortage.pack_details.selling_unit} gồm {shortage.pack_details.quantity} {shortage.pack_details.base_unit} (quy cách hiện tại).</small>{/if}<p>Cần <strong>{shortage.required_quantity} {shortageUnit(shortage)}</strong> · Hiện có <strong>{shortage.available_quantity} {shortageUnit(shortage)}</strong></p></li>{/each}</ul>{/if}<small>Báo giá đã chấp nhận và giỏ hàng chưa thay đổi. Không tự giảm số lượng.</small></section>
  <Button disabled={busy} onclick={()=>checkout(false)}>{busy?'Đang kiểm tra…':'Kiểm tra lại và tiếp tục mua'}</Button><a class="link" href="#/business/new?type=order">Tạo yêu cầu mới nếu cần đổi số lượng</a>
  {:else}<Button disabled={busy} onclick={()=>checkout(false)}>{busy?'Đang kiểm tra…':'Tiếp tục mua từ báo giá'}</Button>{/if}
  {:else if detail.handoff?.order_id}<a href={'#/orders/'+detail.handoff.order_id} class="link">Xem đơn hàng</a>{/if}
- {:else}<p class="muted">Chưa có báo giá được phát hành.</p>{/if} {#if action==='revision'}<form class="stack sm business-revision" onsubmit={e=>{e.preventDefault();void confirm()}}><h2>Yêu cầu điều chỉnh</h2><p class="muted">Mô tả nội dung cần thay đổi để GRIP chuẩn bị phiên bản mới.</p><label>Nội dung cần điều chỉnh<textarea required minlength={2} maxlength={2000} bind:value={revision}></textarea></label><div class="row"><Button disabled={busy} type="submit">Gửi yêu cầu điều chỉnh</Button><Button variant="secondary" onclick={()=>action=''}>Hủy</Button></div></form>{/if}</aside>
+ {:else}<p class="muted">Chưa có báo giá được phát hành.</p>{/if} {#if action==='revision'}<form class="stack sm business-revision" onsubmit={e=>{e.preventDefault();void confirm()}}><h2>Yêu cầu điều chỉnh</h2><p class="muted">Mô tả nội dung cần thay đổi để GRIP chuẩn bị phiên bản mới.</p><label>Nội dung cần điều chỉnh<textarea required minlength={2} maxlength={2000} disabled={busy} bind:value={revision}></textarea></label><div class="row"><Button disabled={busy} type="submit">Gửi yêu cầu điều chỉnh</Button><Button variant="secondary" disabled={busy} onclick={()=>action=''}>Hủy</Button></div></form>{/if}</aside>
  <section class="panel stack business-progress"><h2>Tiến trình yêu cầu</h2><ol>{#each timeline as stage (stage.key)}<li class={{"progress-current":stage.current}} aria-current={stage.current?"step":undefined}>{stage.label}{#if stage.at}<small>{new Date(stage.at).toLocaleDateString('vi-VN')}</small>{/if}</li>{/each}</ol><p class="muted">Xem tiến độ và tiếp tục khi bạn sẵn sàng.</p></section></div><a class="link" href="#/business">Xem tất cả yêu cầu</a>
 
- {#if action&&action!=='revision'}<div class="panel stack"><h3>{action==='replace'?'Thay giỏ hàng hiện tại bằng sản phẩm trong báo giá?':action==='accept'?'Chấp nhận báo giá?':'Từ chối báo giá?'}</h3><p>Thao tác này không tự động tạo hoặc thanh toán đơn hàng.</p><div class="row"><Button disabled={busy} onclick={()=>action==='replace'?checkout(true):confirm()}>Xác nhận</Button><Button variant="secondary" onclick={cancelHandoffConfirmation}>Hủy</Button></div></div>{/if}
+ {#if action&&action!=='revision'}<div class="panel stack"><h3>{action==='replace'?'Thay giỏ hàng hiện tại bằng sản phẩm trong báo giá?':action==='accept'?'Chấp nhận báo giá?':'Từ chối báo giá?'}</h3><p>Thao tác này không tự động tạo hoặc thanh toán đơn hàng.</p><div class="row"><Button disabled={busy} onclick={()=>action==='replace'?checkout(true):confirm()}>Xác nhận</Button><Button variant="secondary" disabled={busy&&action!=='replace'} onclick={cancelHandoffConfirmation}>Hủy</Button></div></div>{/if}
  {:else}<p>Không tìm thấy yêu cầu.</p>{/if}
 </div></section>
