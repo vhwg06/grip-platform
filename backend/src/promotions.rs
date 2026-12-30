@@ -164,7 +164,8 @@ async fn catalog_prices(State(a):State<App>,Json(payload):Json<CatalogPriceReque
  let promos:Vec<Promotion>=sqlx::query_as(&format!("SELECT {COLUMNS} FROM promotions WHERE active AND kind='automatic' ORDER BY id")).fetch_all(&mut *tx).await?;
  let mut lines=vec![];let now=Utc::now();
  for i in payload.items{
-  let rate:Option<(String,i64)>=sqlx::query_as("SELECT p.category,sv.price_vnd FROM products p JOIN sellable_variants sv ON sv.product_id=p.id WHERE p.status='published' AND sv.active AND p.id=$1 AND sv.variant_id=$2").bind(&i.product_id).bind(&i.variant_id).fetch_optional(&mut *tx).await?;
+  // A public offer may extend only the same sale-ready selection exposed by Catalog.
+  let rate:Option<(String,i64)>=sqlx::query_as("SELECT p.category,v.price_vnd FROM products p JOIN catalog_public_ready_variants v ON v.product_id=p.id WHERE p.status='published' AND p.id=$1 AND v.variant_id=$2").bind(&i.product_id).bind(&i.variant_id).fetch_optional(&mut *tx).await?;
   if let Some((category,unit_price_vnd))=rate{let line=PricedLine{product_id:i.product_id,variant_id:Some(i.variant_id),category,unit_price_vnd,quantity:1};let quote=calculate(&[line],0,None,&promos,now)?;lines.extend(quote.lines);}
  }
  tx.commit().await?;Ok(Json(serde_json::json!({"lines":lines})))
