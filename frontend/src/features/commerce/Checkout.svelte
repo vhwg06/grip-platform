@@ -11,6 +11,7 @@
   import {ServiceError,isOrderEmailValid,type OrderService,type ApiOrder,type TenderMethod} from './api';
   import Delivery from './Delivery.svelte';
   import {validBuyerPhone,type BuyerFieldErrors} from './buyer-validation';
+  import {SAVED_ADDRESS_DECISION_REQUIRED} from './saved-address-choice';
   import {currentAssemblyConsent,assemblyQuoteMatches} from './assembly-consent';
   import {packName,packQuantityLabel,configurationWithoutPack,quotePurchaseLine,purchasePacksMatchQuote,cartUnitsLabel,describePack,packCompositionLabel,refreshPackSelections} from './purchase-labels';
   import {handoffRevalidationAccepted,handoffReviewCanPlace,handoffReturnPath} from './handoff-review';
@@ -60,7 +61,8 @@
   const go=(n:number)=>navigate(hrefs[n]);
   const isPickup=$derived($fulfillment.method==='pickup');
   const validBuyer=$derived(checkoutComplete($draft,!isPickup)&&isOrderEmailValid($draft.email));
-  let buyerAttempted=$state(false);
+  let buyerAttempted=$state(false),addressChoicePending=$state(false);
+  $effect(()=>{if(!addressChoicePending&&message===SAVED_ADDRESS_DECISION_REQUIRED)message='';});
   $effect(()=>{if(step!==1)buyerAttempted=false;});
   const buyerErrors:BuyerFieldErrors=$derived({
     name:!$draft.customer_name.trim()?'Vui lòng nhập họ tên.':'',
@@ -167,6 +169,10 @@
   async function buyerSubmit(e:SubmitEvent){
     e.preventDefault();if(busy)return;
     const form=e.currentTarget as HTMLFormElement;
+    if(addressChoicePending){
+      message=SAVED_ADDRESS_DECISION_REQUIRED;await tick();
+      form.querySelector<HTMLElement>('[data-saved-address-confirmation] button')?.focus();return;
+    }
     buyerAttempted=true;message='';
     const nativeInvalid=form.querySelector<HTMLElement>(':invalid:not(form):not(fieldset)');
     if(Object.values(buyerErrors).some(Boolean)||nativeInvalid){
@@ -351,7 +357,7 @@
         </section><section class="buyer-group stack"><h2>{isPickup?'Nhận ở đâu?':'Giao đến đâu?'}</h2>
         {#snippet addressFields()}{#if !isPickup}<Input label="Người nhận (nếu khác người mua)" bind:value={$draft.recipient} maxlength={100}/>
         <Input id="buyer-address" error={buyerAttempted?buyerErrors.address:''} label="Địa chỉ giao hàng" bind:value={$draft.delivery_address} autocomplete="street-address" required maxlength={300}/>{/if}{/snippet}
-        {#if api}<Delivery {api} children={addressFields} errors={buyerAttempted?buyerErrors:undefined}/>{:else}{@render addressFields()}{/if}
+        {#if api}<Delivery {api} children={addressFields} errors={buyerAttempted?buyerErrors:undefined} bind:addressChoicePending/>{:else}{@render addressFields()}{/if}
         <label class="field">Ghi chú (không bắt buộc)<textarea bind:value={$draft.note} maxlength="300" rows="3"></textarea></label>
         </section><Button class="checkout-cta" type="submit" disabled={busy}>{busy?'Đang xác nhận tổng tiền…':correctingBuyer?'Cập nhật thông tin':'Tiếp tục thanh toán'}</Button>
       </form>

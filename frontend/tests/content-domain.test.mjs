@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, scheduleFieldErrors, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, canConfirmPublicationAction, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, scheduleFieldErrors, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -164,4 +164,21 @@ test('schedule field preflight distinguishes invalid, nonfuture, reversed and in
  assert.deepEqual(scheduleFieldErrors(later,later,'published',instant),{publish:'',unpublish:'Thời điểm gỡ phải sau thời điểm xuất bản.'});
  assert.deepEqual(scheduleFieldErrors('',later,'draft',instant),{publish:'',unpublish:'Nội dung chưa xuất bản. Chọn thời điểm xuất bản hoặc bỏ giờ gỡ.'});
  assert.deepEqual(scheduleFieldErrors('',later,'unpublished',instant),{publish:'',unpublish:'Nội dung chưa xuất bản. Chọn thời điểm xuất bản hoặc bỏ giờ gỡ.'});
+});
+
+test('publication confirmation is pinned to the saved record revision and rechecks action-specific guards',()=>{
+ const current={id:'one',revision:2,status:'draft',locked:false,readinessIssues:0};
+ const intent={id:'one',revision:2,op:'publish'};
+ assert.equal(canConfirmPublicationAction(intent,current),true);
+ assert.equal(canConfirmPublicationAction(intent,{...current,id:'other'}),false);
+ assert.equal(canConfirmPublicationAction(intent,{...current,revision:3}),false);
+ assert.equal(canConfirmPublicationAction(intent,{...current,locked:true}),false);
+ assert.equal(canConfirmPublicationAction(intent,{...current,readinessIssues:1}),false);
+ assert.equal(canConfirmPublicationAction(intent,{...current,status:'archived'}),false);
+ assert.equal(canConfirmPublicationAction(intent,{...current,status:undefined}),false);
+ assert.equal(canConfirmPublicationAction(intent,{...current,status:'published'}),true);
+ assert.equal(canConfirmPublicationAction({...intent,op:'unpublish'},current),false);
+ assert.equal(canConfirmPublicationAction({...intent,op:'unpublish'},{...current,status:'published',readinessIssues:1}),true);
+ assert.equal(canConfirmPublicationAction({...intent,op:'archive'},{...current,status:'unpublished',readinessIssues:1}),true);
+ assert.equal(canConfirmPublicationAction({...intent,op:'archive'},{...current,status:'archived'}),false);
 });

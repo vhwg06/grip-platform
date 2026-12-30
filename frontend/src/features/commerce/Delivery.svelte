@@ -10,9 +10,10 @@
   import {get} from 'svelte/store';
   import {reconcileDeliverySelection} from './delivery-selection';
   import {readCheckoutAccountResource} from './checkout-account-read';
+  import {savedAddressNeedsConfirmation,savedAddressChoicePending} from './saved-address-choice';
   import {viewer,refreshViewer} from '../accountbiz/session';
   import type {BuyerFieldErrors} from './buyer-validation';
-  let {api,children,errors}:{api:OrderService;children?:Snippet;errors?:BuyerFieldErrors}=$props();
+  let {api,children,errors,addressChoicePending=$bindable(false)}:{api:OrderService;children?:Snippet;errors?:BuyerFieldErrors;addressChoicePending?:boolean}=$props();
   let options=$state<DeliveryOption[]>([]),error=$state(''),pending=$state(false),retry=$state(0),selectionNotice=$state('');
   let business=$state<{id:string;name:string;status:string}[]>([]),addresses=$state<{id:string;label:string;contact:string;address:string;primary:boolean}[]>([]);
   let chosenAddress=$state(''),offeredAddress=$state(''),addressNotice=$state(''),addressLoading=$state(true),businessLoaded=$state(false);
@@ -21,6 +22,7 @@
   const contextUnavailable=$derived(businessLoaded&&!!$purchaseContext&&!business.some(b=>b.id===$purchaseContext?.businessId));
   $effect(()=>{deliveryPreview.set(!pending&&!error&&option?.slots.length?option:null);});
   const selectedZone=$derived($fulfillment.zone);
+  $effect(()=>{addressChoicePending=savedAddressChoicePending(offeredAddress,$fulfillment.method);});
   
   let alive=false;
   async function checkViewer(){
@@ -28,7 +30,7 @@
     try{const person=await refreshViewer();if(alive){viewerVerified=true;if(!person)addressLoading=false;}}
     catch{if(alive){viewerFailed=true;addressLoading=false;}}
   }
-  onMount(()=>{alive=true;void checkViewer();return()=>{alive=false;deliveryPreview.set(null)};});
+  onMount(()=>{alive=true;void checkViewer();return()=>{alive=false;addressChoicePending=false;deliveryPreview.set(null)};});
   $effect(()=>{
     const id=$viewer?.id;void businessRetry;
     business=[];businessLoaded=false;businessFailed=false;
@@ -84,7 +86,7 @@
   const consentCurrent=$derived(currentAssemblyConsent($fulfillment,$cartLines));
   function acknowledge(checked:boolean){fulfillment.update(f=>({...f,assembly_consent_key:checked?assemblyConsentKey(f,$cartLines):null}));}
   function applyAddress(value:string){const a=addresses.find(x=>x.id===value);if(a){draft.update(d=>({...d,delivery_address:a.address,recipient:a.contact}));chosenAddress=a.id;offeredAddress='';addressNotice='Đã sao chép thông tin. Sửa đơn này không thay đổi sổ địa chỉ.'}}
-  function saved(value:string){if(!value){chosenAddress='';offeredAddress='';return}const a=addresses.find(x=>x.id===value);if(a&&(($draft.delivery_address.trim()&&$draft.delivery_address!==a.address)||($draft.recipient.trim()&&$draft.recipient!==a.contact)))offeredAddress=value;else applyAddress(value);}
+  function saved(value:string){if(!value){chosenAddress='';offeredAddress='';return}const a=addresses.find(x=>x.id===value);if(a&&savedAddressNeedsConfirmation($draft,a))offeredAddress=value;else applyAddress(value);}
   function cancelAddress(){offeredAddress='';}
   function buyer(value:string){const b=business.find(b=>b.id===value);purchaseContext.set(b?{businessId:b.id,businessName:b.name}:null);}
 </script>
@@ -95,7 +97,7 @@
 {#if !$viewer&&!addressLoading}<p><a class="link" href="#/account/sign-in?returnTo=%2Fcheckout">Đăng nhập để dùng thông tin giao hàng đã lưu</a></p>{/if}
 {#if addressFailed&&$fulfillment.method!=='pickup'}<p class="error" role="alert">Không tải được sổ địa chỉ. Bạn vẫn có thể nhập thông tin nhận hàng. <button type="button" class="link" onclick={()=>addressRetry++}>Thử lại</button></p>{/if}
 {#if addresses.length&&$fulfillment.method!=='pickup'}<label class="field">Chọn địa chỉ đã lưu<select value={offeredAddress||chosenAddress} onchange={e=>saved(e.currentTarget.value)}><option value="">Nhập mới</option>{#each addresses as a}<option value={a.id}>{a.label}{a.primary?' (Mặc định)':''} · {a.address}</option>{/each}</select></label>{/if}
-{#if offeredAddress&&$fulfillment.method!=='pickup'}<div class="panel"><p>Thay địa chỉ và người nhận trong đơn này bằng thông tin đã lưu?</p><button type="button" class="link" onclick={()=>applyAddress(offeredAddress)}>Dùng địa chỉ này</button> · <button type="button" class="link" onclick={cancelAddress}>Giữ thông tin hiện tại</button></div>{/if}
+{#if offeredAddress&&$fulfillment.method!=='pickup'}<div class="panel" data-saved-address-confirmation><p>Thay địa chỉ và người nhận trong đơn này bằng thông tin đã lưu?</p><button type="button" class="link" onclick={()=>applyAddress(offeredAddress)}>Dùng địa chỉ này</button> · <button type="button" class="link" onclick={cancelAddress}>Giữ thông tin hiện tại</button></div>{/if}
 {#if addressNotice&&$fulfillment.method!=='pickup'}<small role="status">{addressNotice}</small>{/if}
 {@render children?.()}
 <div class="field"><label for="buyer-zone">Khu vực nhận hàng</label><select id="buyer-zone" aria-invalid={errors?.zone?true:undefined} aria-describedby={errors?.zone?'buyer-zone-error':undefined} required value={$fulfillment.zone} onchange={e=>area(e.currentTarget.value)}><option value="">Chọn khu vực</option><option value="HCM">TP. Hồ Chí Minh</option><option value="HN">Hà Nội</option><option value="VN">Tỉnh thành khác</option></select>{#if errors?.zone}<small id="buyer-zone-error" class="field-error">{errors.zone}</small>{/if}</div>

@@ -4,6 +4,7 @@
   import { resolveRoute, routeTitle } from './lib/router.js';
   import { cartCount } from './features/commerce/cart';
   import PendingAddNotice from './features/storefront/PendingAddNotice.svelte';
+  import {viewer} from './features/accountbiz/session';import {authContinuationNotice} from './features/accountbiz/auth-continuation-notice';import {continuationNoticeMatches,continuationIssueText} from './features/accountbiz/auth-continuation';
 
   // Only load the active feature; one route renderer handles its own nested states.
   const files = import.meta.glob<{default: Component<{path: string}>}>([
@@ -38,6 +39,7 @@
     const before = resolveRoute(hash).path;
     const after = resolveRoute(window.location.hash).path;
     hash = window.location.hash;
+    if ($authContinuationNotice && after!==$authContinuationNotice.path)authContinuationNotice.set(null);
     if (before === after) return;
     document.title = routeTitle(after) + ' · GRIP';
     const pathChanged = before.split('?')[0] !== after.split('?')[0];
@@ -53,6 +55,7 @@
 {#if route.admin}<AdminHeader active={route.path} />{:else}<Header active={route.path} cartCount={$cartCount} />{/if}
 <main id="grip-main" tabindex="-1" bind:this={main}>
   {#if !route.admin && !/^\/(?:cart|checkout)(?:[/?]|$)/.test(route.path)}<PendingAddNotice/>{/if}
+  {#if $authContinuationNotice&&continuationNoticeMatches($authContinuationNotice,route.path,$viewer?.id)}<section class="status" role="alert"><p>Đăng nhập thành công. Một số thao tác hoặc dữ liệu chưa được xác nhận:</p><ul>{#each $authContinuationNotice.failed as kind}<li>{continuationIssueText[kind]}</li>{/each}</ul><p>Kiểm tra trạng thái trên trang này trước khi thử lại.</p><button type="button" onclick={()=>authContinuationNotice.set(null)}>Đóng</button></section>{/if}
   {#if view}
     {#await view}
       <p class="status" role="status">Đang tải…</p>

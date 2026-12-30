@@ -21,3 +21,10 @@ export function takeRestoredIntent(raw:string|null,productId:string,back:string,
  if(!item||item.p!==productId)return;
  return {variantId:item.v,...(item.quantity===undefined?{}:{quantity:item.quantity})};
 }
+
+/** A restored Save acknowledgement belongs only to the authenticated account that completed it. */
+export function takeOwnedRestoredIntent(raw:string|null,productId:string,back:string,ownerId:string|undefined,now=Date.now()):(SaveContext&{variantId:string})|undefined{
+ if(!raw||!ownerId)return;
+ try{const item=JSON.parse(raw) as {ownerId?:unknown}|null;if(!item||item.ownerId!==ownerId)return;}catch{return;}
+ return takeRestoredIntent(raw,productId,back,now);
+}

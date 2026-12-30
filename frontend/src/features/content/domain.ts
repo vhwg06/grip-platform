@@ -56,6 +56,16 @@ export function relatedReferenceIssues(doc:Doc,items:readonly PublicItem[],curre
  });
 }
 export type Mutation = 'publish'|'unpublish'|'archive';
+export type PublicationIntent={id:string;revision:number;op:Mutation};
+export type PublicationContext={id:string;revision:number;status:Status|undefined;locked:boolean;readinessIssues:number};
+/** A confirmation belongs to one saved revision, and must still satisfy the
+ * same lifecycle/readiness guards when acted on. The server rechecks state. */
+export function canConfirmPublicationAction(intent:PublicationIntent,current:PublicationContext):boolean{
+ if(!intent.id||intent.id!==current.id||intent.revision!==current.revision||current.locked||!current.status||current.status==='archived')return false;
+ if(intent.op==='publish')return current.readinessIssues===0;
+ if(intent.op==='unpublish')return current.status==='published';
+ return intent.op==='archive';
+}
 export const taxonomy = ['Phòng khách','Phòng ngủ','Phòng bếp','Góc làm việc','Không gian nhỏ','Sắp xếp & lưu trữ','Làm việc tại nhà'] as const;
 export const kinds:Record<Kind,string>={article:'Bài viết',guide:'Cẩm nang',landing:'Bộ chủ đề'};
 export const statuses:Record<Status,string>={draft:'Bản nháp',published:'Đã xuất bản',unpublished:'Đã ngừng xuất bản',archived:'Đã lưu trữ'};
