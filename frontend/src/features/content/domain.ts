@@ -59,7 +59,11 @@ export function validDocument(d:Doc, complete:boolean, productIds?:readonly stri
       if(complete && !b.alt?.trim())
         errors.push(field+'nhập mô tả thay thế cho ảnh.');
     }
-    if(complete&&(b.kind==='product'||b.kind==='products')&&productIds&&b.value.split(',').some(id=>!productIds.includes(id.trim())))errors.push('Khối sản phẩm tham chiếu mục không còn khả dụng.');
+    if(complete&&(b.kind==='product'||b.kind==='products')&&productIds&&b.value.split(',').some(id=>!productIds.includes(id.trim()))){
+      const field='Khối '+(index+1)+' ('+blockTypes[b.kind]+'): ';
+      const repair=b.kind==='product'?'chọn sản phẩm còn khả dụng hoặc bỏ khối này.':'thay thế hoặc bỏ sản phẩm không còn khả dụng.';
+      errors.push(field+'sản phẩm tham chiếu không còn khả dụng; '+repair);
+    }
     if(complete&&b.kind==='category'&&(!b.value.trim()||b.value.length>100))errors.push('Danh mục không hợp lệ.');
   }
   return [...new Set(errors)];

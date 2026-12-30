@@ -82,3 +82,24 @@ test('inventory schedule filter distinguishes pending actions, failures and no s
   assert.equal(failed.status,'draft');
   assert.equal(unpublish.status,'published');
 });
+
+test('product reference readiness identifies each unavailable product or group block and preserves incomplete drafts',()=>{
+  const docs={...d,blocks:[
+    {kind:'paragraph',value:'Mở đầu'},
+    {kind:'product',value:'unavailable-a'},
+    {kind:'products',value:'available,unavailable-b'},
+    {kind:'product',value:'unavailable-c'}
+  ]};
+  const products=['available','other'];
+  const single2='Khối 2 (Sản phẩm): sản phẩm tham chiếu không còn khả dụng; chọn sản phẩm còn khả dụng hoặc bỏ khối này.';
+  const group3='Khối 3 (Nhóm sản phẩm): sản phẩm tham chiếu không còn khả dụng; thay thế hoặc bỏ sản phẩm không còn khả dụng.';
+  const single4='Khối 4 (Sản phẩm): sản phẩm tham chiếu không còn khả dụng; chọn sản phẩm còn khả dụng hoặc bỏ khối này.';
+  assert.deepEqual(validDocument(docs,false,products),[]);
+  assert.deepEqual(validDocument(docs,true,products),[single2,group3,single4]);
+  docs.blocks[1].value='available';
+  assert.deepEqual(validDocument(docs,true,products),[group3,single4]);
+  docs.blocks[2].value='available,other';
+  assert.deepEqual(validDocument(docs,true,products),[single4]);
+  docs.blocks[3].value='other';
+  assert.deepEqual(validDocument(docs,true,products),[]);
+});
