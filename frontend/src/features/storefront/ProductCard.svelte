@@ -1,7 +1,11 @@
 <script lang="ts">
+  import {currentCatalogOffer,watchCatalogOfferExpiry} from './catalog-offer';
   import { onDestroy } from 'svelte';import {cartLines} from '../commerce/cart';import {cartEligibility,advisoryMessage,type Advisory} from './repository';import {beginAdd,pendingAdds,isAdding,detachAddOwner} from './pending-add';import {isLive} from '../../lib/api-config';
   import { formatPrice, type CatalogProduct } from './catalog';import ContextualSave from '../accountbiz/ContextualSave.svelte';
   let { product,beforeAuthenticate }: { product: CatalogProduct;beforeAuthenticate?:()=>void } = $props();
+  let offerClock=$state(0);
+  let offer=$derived.by(()=>{void offerClock;return currentCatalogOffer(product.offer,product.id,product.defaultVariantId,product.price)});
+  $effect(()=>watchCatalogOfferExpiry(product.offer,()=>{offerClock=Date.now()}));
   const addLabel='Thêm vào giỏ', pendingLabel='Đang thêm…';
   let direct=$derived((product.variantCount??product.variants?.length)===1),attempting=$state(false),notice=$state(''),ok=$state(false),advice=$state<Advisory|undefined>();let mounted=true;const addOwner=Symbol('Catalog card add');
   let pending=$derived(attempting||isAdding($pendingAdds,product.id,product.defaultVariantId));
@@ -18,8 +22,8 @@
 <article class="catalog-card">
   <a class="photo" href={'#/products/'+encodeURIComponent(product.slug??product.id)} aria-label={'Xem '+product.name}>{#if product.image}<img src={product.image} alt={product.name} loading="lazy" />{:else}<span class="no-photo">Chưa có ảnh</span>{/if}</a>
   <div class="copy">{#if product.merchandising}<span class="merch">{product.merchandising==='new'?'Mới':product.merchandising==='hot'?'Nổi bật':'Bán chạy'}</span>{/if}<h3><a href={'#/products/'+encodeURIComponent(product.slug??product.id)}>{product.name}</a></h3>
-    <p>{product.description}</p><strong>{formatPrice(product.offer?.effective??product.price)}</strong>
-    {#if product.offer}<div class="offer"><s>{formatPrice(product.offer.base)}</s> · Tiết kiệm {formatPrice(product.offer.base-product.offer.effective)}</div>{/if}
+    <p>{product.description}</p><strong>{formatPrice(offer?.effective??product.price)}</strong>
+    {#if offer}<div class="offer"><s>{formatPrice(offer.base)}</s> · Tiết kiệm {formatPrice(offer.base-offer.effective)}</div>{/if}
     <div class="bottom"><small>{product.options}</small>{#if direct}<button class="direct" data-idle-label={addLabel} data-pending-label={pendingLabel} aria-busy={pending} disabled={pending||advice?.eligible===false} onclick={add}><span>{pending?pendingLabel:advice?.eligible===false?advisoryMessage(advice.reason):addLabel}</span></button>{:else}<a class="detail" data-idle-label={addLabel} data-pending-label={pendingLabel} href={'#/products/'+encodeURIComponent(product.slug??product.id)}><span>Xem chi tiết</span></a>{/if}</div><ContextualSave productId={product.id} variantId={product.defaultVariantId} surface="listing" {beforeAuthenticate}/>{#if notice}<div class="tile-notice" role="status">{notice} {#if ok}<a href="#/cart">Xem giỏ hàng</a>{/if}</div>{/if}
   </div>
 </article>
