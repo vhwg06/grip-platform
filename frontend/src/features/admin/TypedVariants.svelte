@@ -5,7 +5,7 @@
  type Dim={definition_id:string;code:string;label:string;role:string;values:Choice[];kind:string;active:boolean};
  type Schema={revision:number;dimensions:Dim[]};
  type Row={variant_id:string;sku:string;label:string;price_vnd:number;active:boolean;sale_ready?:boolean;stock:number;canonical:string;pack?:string;selection:Record<string,Value>};
- type Preview={revision:number;total:number;warning:string|null;rows:{selection:Record<string,Value>;canonical:string;status:string}[]};
+ type Preview={revision:number;total:number;warning:string|null;rows:{selection:Record<string,Value>;canonical:string;status:string;excluded_reason?:string|null}[]};
  type Media={id:string;path:string;alt:string;primary_image:boolean};type Gallery={revision:number;media:Media[]};
  type MediaMutation={revision:number;media?:Media[];previous_schema_revision?:number;schema_revision?:number};
  type Result=VariantResult;
@@ -78,7 +78,7 @@
  {:else if definitionRef?.value_kind==='number'}<label>Giá trị độ dài (phân cách dấu phẩy)<input bind:value={raw}/></label><label>Đơn vị<select bind:value={unit}><option>mm</option><option>cm</option></select></label>
  {:else if definitionRef?.value_kind==='boolean'}<p>Có / Không</p>{:else if definitionRef}<label>Giá trị phân cách dấu phẩy<input bind:value={raw}/></label>{/if}{#if !packRoleAllowed}<p role="status" class="error-msg">Nhóm quy cách bán cần định nghĩa tham chiếu đến Pack. Chọn định nghĩa hoặc vai trò khác.</p>{/if}<Button compact disabled={!definition||busy||!packRoleAllowed} onclick={addDimension}>Lưu nhóm</Button></div>{/if}
  {#if options}<div class="inset panel"><h3>{options.total} tổ hợp</h3>{#if options.warning}<p role="status">Hơn 100 tổ hợp. Chỉ chọn các phiên bản cần tạo.</p>{/if}
- <div class="combo-list">{#each options.rows as r}<label class="check"><input type="checkbox" bind:group={selection} value={r.canonical} disabled={r.status!=='new'}/>{labelFor(r.selection)} · {r.status==='existing'?'Đã có':r.status==='excluded'?'Không còn hợp lệ':'Mới'}</label>{/each}</div><Button compact disabled={!selection.length||busy} onclick={()=>generate()}>Tạo {selection.length} phiên bản đã chọn</Button>
+ <div class="combo-list">{#each options.rows as r}<label class="check"><input type="checkbox" bind:group={selection} value={r.canonical} disabled={r.status!=='new'}/>{labelFor(r.selection)} · {r.status==='existing'?'Đã có':r.status==='excluded'?(r.excluded_reason==='MASTER_INACTIVE'?'Không còn hợp lệ · Pack cố định đã ngừng dùng':'Không còn hợp lệ'):'Mới'}</label>{/each}</div><Button compact disabled={!selection.length||busy} onclick={()=>generate()}>Tạo {selection.length} phiên bản đã chọn</Button>
  <h3>Tạo thủ công</h3><label>Tổ hợp mới<select bind:value={manual}><option value="__none">Chọn tổ hợp</option>{#each options.rows.filter(x=>x.status==='new') as r}<option value={r.canonical}>{labelFor(r.selection)}</option>{/each}</select></label><label>SKU<input bind:value={sku}/></label><label>Tên phiên bản (tùy chọn)<input bind:value={label}/></label><Button compact variant="secondary" disabled={busy||!sku.trim()||!options.rows.some(r=>r.status==='new'&&r.canonical===manual)} onclick={()=>generate(true)}>Tạo một phiên bản</Button></div>{/if}
  {/if}
  {#if results.length}<details open><summary>Kết quả từng phiên bản ({results.length})</summary>{#if resultKind==='bulk'}

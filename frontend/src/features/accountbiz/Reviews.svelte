@@ -1,21 +1,21 @@
 <script lang="ts">
  import {onMount,untrack} from 'svelte';import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
- import {LIVE,api,messageOf} from './api';import {canContinueReviewPage} from './review-page-continuation';import {resolvedReviewEligibility,reviewEligibilityForViewer,type ReviewEligibility} from './review-eligibility';import {viewer} from './session';import {products} from '../storefront/catalog';import {savedProjection,type SavedProduct} from './product-projection';import {orders as demoOrders} from '../commerce/cart';import {loadValue,saveValue} from './storage';
+ import {LIVE,api,messageOf} from './api';import {canContinueReviewPage} from './review-page-continuation';import {resolvedReviewEligibility,reviewEligibilityForViewer,type ReviewEligibility} from './review-eligibility';import {recoveryAfterEligibility,canSubmitReview,type ReviewSubmissionRecovery} from './review-submit-recovery';import {viewer} from './session';import {products} from '../storefront/catalog';import {savedProjection,type SavedProduct} from './product-projection';import {orders as demoOrders} from '../commerce/cart';import {loadValue,saveValue} from './storage';
  let {url}:{url:URL}=$props();let id=$derived(url.searchParams.get('product')??'moc');let currentProduct=$state<SavedProduct|undefined>();let product=$derived(LIVE?currentProduct:products.find(p=>p.id===id));
  type Review={id:string;rating:number;title:string;body:string;published_at:string;verified_purchase:boolean;author_display:string};
  type Summary={count:number;average:number|null;reviews:Review[];next_offset?:number|null;revision?:string};
  let summary=$state<Summary>({count:0,average:null,reviews:[]}),rating=$state(0),title=$state(''),body=$state(''),err=$state(''),busy=$state(false),composing=$state(false),starting=$state(true);
  let reviewReloading=$state(false),reviewReloadNeeded=$state(false),reviewNotice=$state('');
- let eligibility=$state<ReviewEligibility>('unknown'),eligibilityOwner=$state<string>(),eligibilityError=$state(''),submitError=$state('');let eligibilityRequest=0;
+ let eligibility=$state<ReviewEligibility>('unknown'),eligibilityOwner=$state<string>(),eligibilityError=$state(''),submitError=$state(''),submissionRecovery=$state<ReviewSubmissionRecovery>('idle');let eligibilityRequest=0;
  let currentEligibility=$derived(reviewEligibilityForViewer(eligibility,eligibilityOwner,$viewer?.id));
  let lastViewerId=untrack(()=>$viewer?.id);
- $effect(()=>{const viewerId=$viewer?.id;if(viewerId!==lastViewerId){lastViewerId=viewerId;eligibilityRequest++;eligibilityOwner=undefined;eligibility='unknown';eligibilityError='';submitError='';composing=false;rating=0;title='';body='';}});
+ $effect(()=>{const viewerId=$viewer?.id;if(viewerId!==lastViewerId){lastViewerId=viewerId;eligibilityRequest++;eligibilityOwner=undefined;eligibility='unknown';eligibilityError='';submitError='';submissionRecovery='idle';composing=false;rating=0;title='';body='';}});
  async function checkEligibility(){const person=$viewer;if(!person||!product||currentEligibility==='checking')return;
   const request=++eligibilityRequest;eligibilityOwner=person.id;eligibility='checking';eligibilityError='';
   try{let result:{eligible:boolean;already_submitted:boolean};
    if(LIVE)result=await api('/engagement/products/'+encodeURIComponent(id)+'/eligibility');
    else{const submitted=loadValue<string[]>('grip:v1:demo-reviewed',[],(x):x is string[]=>Array.isArray(x)&&x.every(i=>typeof i==='string')).includes(id);result={already_submitted:submitted,eligible:$demoOrders.some(o=>o.status==='delivered'&&o.lines.some(l=>l.id===id))&&!submitted}}
-   if(request===eligibilityRequest&&$viewer?.id===person.id)eligibility=resolvedReviewEligibility(result);
+   if(request===eligibilityRequest&&$viewer?.id===person.id){eligibility=resolvedReviewEligibility(result);submissionRecovery=recoveryAfterEligibility(submissionRecovery,eligibility);if(submissionRecovery==='recorded'){composing=false;submitError=''}}
   }catch(e){if(request===eligibilityRequest&&$viewer?.id===person.id){eligibility='unavailable';eligibilityError=messageOf(e)}}
  }
  async function hydrate(){starting=true;err='';reviewReloadNeeded=false;reviewNotice='';try{if(LIVE){const [reviews,found]=await Promise.all([api<Summary>('/engagement/products/'+encodeURIComponent(id)+'/reviews'),savedProjection([id])]);summary=reviews;currentProduct=found[0];if(!currentProduct){err='Sản phẩm không còn khả dụng.';return}}
@@ -28,11 +28,11 @@
  async function more(){const offset=summary.next_offset;if(offset==null||busy||reviewReloading)return;busy=true;err='';reviewNotice='';try{const res=await api<Summary>('/engagement/products/'+encodeURIComponent(id)+'/reviews?offset='+offset);
   if(!canContinueReviewPage(summary,res)){await reloadPublishedReviews();return}
   summary={...res,reviews:[...summary.reviews,...res.reviews.filter(r=>!summary.reviews.some(x=>x.id===r.id))]};}catch(e){err=messageOf(e)}finally{busy=false}}
- async function submit(e:SubmitEvent){e.preventDefault();if(busy||!$viewer||currentEligibility!=='eligible')return;const owner=$viewer.id,request=eligibilityRequest;submitError='';if(rating<1||rating>5||!body.trim()){submitError='Chọn từ 1 đến 5 sao và nhập nhận xét.';return}busy=true;try{
+ async function submit(e:SubmitEvent){e.preventDefault();if(busy||!$viewer||!canSubmitReview(currentEligibility,submissionRecovery))return;const owner=$viewer.id,request=eligibilityRequest;submitError='';if(rating<1||rating>5||!body.trim()){submitError='Chọn từ 1 đến 5 sao và nhập nhận xét.';return}submissionRecovery='idle';busy=true;try{
   if(LIVE)await api('/engagement/products/'+encodeURIComponent(id)+'/reviews','POST',{rating,title:title.trim(),body:body.trim()});
   else{const current=loadValue<string[]>('grip:v1:demo-reviewed',[],(x):x is string[]=>Array.isArray(x));saveValue('grip:v1:demo-reviewed',[...new Set([...current,id])]);}
   if(request===eligibilityRequest&&$viewer?.id===owner){eligibility='submitted';composing=false;}
- }catch(e){if(request===eligibilityRequest&&$viewer?.id===owner)submitError=messageOf(e)}finally{busy=false}}
+ }catch(e){if(request===eligibilityRequest&&$viewer?.id===owner){submitError=messageOf(e);submissionRecovery='checking';void checkEligibility()}}finally{busy=false}}
 </script>
 <section class="ab"><div class="stack narrow"><a href={'#/products/'+encodeURIComponent(product?.slug??id)} class="link">← Sản phẩm</a><h1>Đánh giá sản phẩm</h1>
  {#if product}<div class="row panel">{#if product.image}<img src={product.image} alt={product.name} width="72" height="72" style="object-fit:cover"/>{/if}<div><h3>{product.name}</h3><small>{product.description}</small></div></div>{/if}
@@ -45,14 +45,16 @@
  {#if reviewNotice}<p role="status">{reviewNotice}</p>{/if}
  {#if !$viewer}<a class="cta secondary" href={'#/account/sign-in?returnTo='+encodeURIComponent('/engagement/reviews?product='+encodeURIComponent(id))}>Đăng nhập để kiểm tra quyền đánh giá</a>
  {:else if currentEligibility==='unknown'}<p class="muted">Chưa xác nhận được quyền đánh giá.</p><Button variant="secondary" disabled={starting||busy} onclick={product?checkEligibility:hydrate}>Thử lại</Button>
- {:else if currentEligibility==='checking'}<p role="status">Đang kiểm tra quyền đánh giá…</p>
- {:else if currentEligibility==='unavailable'}<p class="warning" role="alert">Chưa kiểm tra được quyền đánh giá. {eligibilityError}</p><Button variant="secondary" disabled={busy} onclick={checkEligibility}>Thử lại</Button>
+ {:else if currentEligibility==='checking'}<p role="status">{submissionRecovery==='checking'?'Đang xác nhận kết quả gửi đánh giá…':'Đang kiểm tra quyền đánh giá…'}</p>
+ {:else if currentEligibility==='unavailable'}<p class="warning" role="alert">{submissionRecovery==='checking'?'Chưa xác nhận được kết quả gửi đánh giá. Bản nháp vẫn được giữ.':'Chưa kiểm tra được quyền đánh giá.'} {eligibilityError}</p><Button variant="secondary" disabled={busy} onclick={checkEligibility}>{submissionRecovery==='checking'?'Kiểm tra lại kết quả':'Thử lại'}</Button>
  {:else if currentEligibility==='submitted'}<p class="notice" role="status">Bạn đã gửi đánh giá. Chỉ nhận xét được duyệt mới hiển thị công khai.</p>
  {:else if currentEligibility==='ineligible'}<p class="muted">Chỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.</p>
+ {:else if submissionRecovery==='checking'}<p class="warning" role="alert">Chưa xác nhận được kết quả gửi đánh giá. Bản nháp vẫn được giữ.</p><Button variant="secondary" disabled={busy||!product} onclick={checkEligibility}>Kiểm tra lại kết quả</Button>
  {:else if !composing}<Button onclick={()=>{submitError='';composing=true}}>Viết đánh giá</Button>
  {:else}<form class="panel stack" onsubmit={submit}><h2>Viết đánh giá</h2><fieldset><legend>Trải nghiệm của bạn</legend><div class="row">{#each [1,2,3,4,5] as n}<label><input type="radio" name="rating" value={n} bind:group={rating}/> {n} sao</label>{/each}</div></fieldset>
  <Input label="Tiêu đề (không bắt buộc)" bind:value={title} maxlength={140}/><label>Nội dung đánh giá<textarea required maxlength={4000} bind:value={body}></textarea></label><small>Hãy tập trung vào trải nghiệm sử dụng sản phẩm, không đăng thông tin liên hệ cá nhân.</small>
- <div class="row"><Button type="submit" disabled={busy}>{busy?'Đang gửi…':'Gửi đánh giá'}</Button><Button variant="ghost" onclick={()=>{submitError='';composing=false}}>Hủy</Button></div>{#if submitError}<p role="alert" class="warning">{submitError}</p>{/if}</form>{/if}{/if}
+ {#if submissionRecovery==='retry-ready'}<p role="status">Lần kiểm tra vừa rồi chưa ghi nhận đánh giá. Bản nháp vẫn ở đây; bạn có thể xem lại và gửi nếu muốn.</p>{/if}
+ <div class="row"><Button type="submit" disabled={busy||!canSubmitReview(currentEligibility,submissionRecovery)}>{busy?'Đang gửi…':'Gửi đánh giá'}</Button><Button variant="ghost" onclick={()=>{submitError='';composing=false}}>Hủy</Button></div>{#if submitError}<p role="alert" class="warning">{submitError}</p>{/if}</form>{/if}{/if}
  {#if err}<p role="alert" class="warning">{err}</p>{/if}</div></section>
 
 <style>

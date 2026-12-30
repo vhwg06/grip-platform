@@ -4,9 +4,11 @@
   import { MediaQuery } from 'svelte/reactivity';
   import {pendingAdds,hasPendingAdds,retryAdd,dismissAdd} from '../storefront/pending-add';
   import {saveCartLineForLater,cartSaveNotice} from '../accountbiz/cart-save';
+  import {viewer} from '../accountbiz/session';
+  import {createPlacementReceiptHandoff} from './placement-receipt-handoff';
   import type {CartLine} from './domain';
   import { cartLines,cartSubtotal,updateQuantity,removeLine,placeMockOrder,consumeCart,orders,replaceCart } from './cart';
-  import { draft,startDraft,lastReceipt,navigate,toView,checkoutComplete,errText } from './order-view';
+  import { draft,startDraft,navigate,toView,checkoutComplete,errText } from './order-view';
   import { money } from './domain';
   import {ServiceError,isOrderEmailValid,type OrderService,type ApiOrder,type TenderMethod} from './api';
   import Delivery from './Delivery.svelte';
@@ -36,6 +38,7 @@
   $effect(()=>{if(step!==2||!api)return;let live=true;methodBusy=true;methodError='';api.paymentMethods().then(v=>{if(live){paymentMethods=v.methods;if(!v.methods.some(m=>m.id===$tender))tender.set('cod');}}).catch(e=>{if(live){methodError=errText(e);paymentMethods=[{id:'cod',label:'Thanh toán khi nhận hàng'}];tender.set('cod')}}).finally(()=>{if(live)methodBusy=false});return()=>{live=false}});
   let promoBusy=$state(false),promoRevision=$state(0);
   let receipt=$state<ApiOrder|null>(null), receiptBusy=$state(false),receiptError=$state('');
+  const placementReceiptHandoff=createPlacementReceiptHandoff<ApiOrder>();
   // A completed purchase owns this history. Do not infer receipt business or
   // quotation from current membership, cart state, or a newly fetched quote.
   const receiptBusiness=$derived(receipt?.checkout_snapshot?.business?.business_name?.trim()||'');
@@ -49,14 +52,21 @@
   const hrefs=['/cart','/checkout','/checkout/payment','/checkout/review'];
   const titles=['Kiểm tra đơn hàng','Thông tin người mua và giao hàng','Thanh toán','Kiểm tra và đặt hàng'];
   const subtitles=['Xác nhận sản phẩm, số lượng và giá trước khi tiếp tục.','Nhập dữ liệu cần để liên hệ và giao đúng đơn này.','Chọn cách thanh toán cho đơn này.','Xem lại thông tin và tổng tiền trước khi tạo đơn.'];
-  $effect(()=>{let id=path.split('/')[3];if(step!==4)return;let active=true;receiptError='';
-    // A previous detail request may have been abandoned during navigation.
-    // Only this route can own its loading indicator, including cache/missing-ID paths.
-    receiptBusy=false;
-    const recent=get(lastReceipt);if(!id){receipt=null;return;}
-    if(recent?.id===id){receipt=recent;return;}
+  $effect(()=>{
+    const id=path.split('/')[3],actorId=$viewer?.id??null;
+    if(step!==4){placementReceiptHandoff.clear();receipt=null;receiptBusy=false;receiptError='';return;}
+    let active=true;receiptError='';receiptBusy=false;receipt=null;
+    if(!id){placementReceiptHandoff.clear();return;}
+    // Only the immediate placement response may bridge to this success view.
+    // A later visit or changed actor resolves the canonical authorized order.
+    const immediate=placementReceiptHandoff.take(id,actorId);
+    if(immediate){receipt=immediate;return;}
     if(!api){const found=get(orders).find(o=>o.id===id);receipt=found?toView(found):null;return;}
-    receiptBusy=true;receipt=null;api.detail(id).then(r=>{if(active)receipt=r}).catch(e=>{if(active)receiptError=errText(e)}).finally(()=>{if(active)receiptBusy=false});
+    receiptBusy=true;
+    const current=()=>active&&(get(viewer)?.id??null)===actorId;
+    api.detail(id).then(r=>{
+      if(current()){if(r.id===id)receipt=r;else receiptError='Không tìm thấy xác nhận cho đơn hàng này.';}
+    }).catch(e=>{if(current())receiptError=errText(e)}).finally(()=>{if(current())receiptBusy=false});
     return ()=>{active=false};
   });
   $effect(()=>{void path;message='';packRecovery=null;return()=>quoteContinuationScope.invalidate();});
@@ -192,7 +202,7 @@
   async function submit(){
     if(busy||!ensureResolvedAdds())return;
     if(!validBuyer||!$draft.accepted){message='Vui lòng kiểm tra đầy đủ thông tin và xác nhận trước khi đặt.';return;}
-    busy=true;message='';const submitted=get(cartLines).map(l=>({...l}));
+    busy=true;message='';const submitted=get(cartLines).map(l=>({...l})),receiptActor=get(viewer)?.id??null;
     try {
       let order:ApiOrder;
       if(api){if(!$acceptedQuote||Date.parse($acceptedQuote.expires_at)<=Date.now()){acceptedQuote.set(null);throw new Error('Báo giá đã hết hạn. Hãy kiểm tra lại.')}if(!purchasePacksMatchQuote(submitted,$acceptedQuote.snapshot.lines,requireCurrentPackDetails)){acceptedQuote.set(null);throw Error(packRecoveryMessage())}if(!assemblyQuoteMatches(get(fulfillment),submitted,$acceptedQuote.snapshot)){acceptedQuote.set(null);fulfillment.update(f=>({...f,assembly_consent_key:null}));deliveryOptionsRevision.update(n=>n+1);go(1);throw Error('Cần xác nhận lại điều kiện lắp đặt.')}const reviewed=$acceptedQuote;if(!handoffReviewCanPlace(reviewed,get(handoffAcknowledgedQuote)))throw new Error('Hãy xác nhận các điều kiện hiện tại so với báo giá gốc.');if($tender==='sandbox'){
@@ -209,7 +219,7 @@
         if(get(acceptedQuote)?.id!==reviewed.id||!handoffReviewCanPlace(reviewed,get(handoffAcknowledgedQuote)))throw Error('Báo giá hoặc xác nhận đã thay đổi. Vui lòng kiểm tra lại.');
         order=await api.place(submitted,{customer_name:$draft.customer_name,phone:$draft.phone,customer_email:$draft.email,delivery_address:isPickup?'':$draft.delivery_address,note:[!isPickup&&$draft.recipient.trim()?'Người nhận: '+$draft.recipient.trim():'',$draft.note].filter(Boolean).join('; ')},reviewed.id,$tender,$tenderAttempt?.id,handoffRevalidationAccepted(reviewed,get(handoffAcknowledgedQuote)));consumeCart(submitted);}
       else {const p=demoPricing(get(cartSubtotal),get(couponCode));if(p.coupon_error)throw new Error(couponErrors[p.coupon_error]);order=toView(placeMockOrder('standard',0,p.coupon_discount_vnd,get(couponCode)));}
-      lastReceipt.set(order);draft.set(startDraft());clearCheckout();navigate('/checkout/success/'+encodeURIComponent(order.id));
+      placementReceiptHandoff.remember(order,receiptActor);draft.set(startDraft());clearCheckout();navigate('/checkout/success/'+encodeURIComponent(order.id));
     }catch(e){if(e instanceof ServiceError&&e.status===409){acceptedQuote.set(null);message=errText(e)+' Vui lòng kiểm tra lại báo giá hiện tại.';}else message=errText(e)}finally{busy=false;}
   }
 </script>
