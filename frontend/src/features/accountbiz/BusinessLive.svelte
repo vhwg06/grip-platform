@@ -8,7 +8,7 @@
  import {requestRecency} from './request-recency';
  import {quotationIdentity} from './quotation-identity';
  import {createBusinessRequestLoader} from './business-request-loader';
- import {cartReplacementSnapshot,handoffCartGate} from './handoff-cart-guard';
+ import {cartReplacementSnapshot,handoffCartGate,createHandoffAttemptGuard} from './handoff-cart-guard';
  import {pendingAdds} from '../storefront/pending-add';
  let {url}:{url:URL}=$props();let parts=$derived(url.pathname.split('/').filter(Boolean)),page=$derived(parts[1]??'list'),id=$derived(parts[2]??'');
  let type=$derived(url.searchParams.get('type')),source=$derived(url.searchParams.get('source')??'');
@@ -58,7 +58,7 @@
    return {rows:list,detail:d};
   });
  }
- onMount(()=>{loadMembership();return()=>{membershipLoader.cancel();requestLoader.cancel();};});
+ onMount(()=>{loadMembership();return()=>{membershipLoader.cancel();requestLoader.cancel();handoffAttempt.invalidate();};});
  $effect(()=>{if(mounted){void load(page,id,active?.id??'');return()=>requestLoader.cancel();}});
  function choose(v:string){active=businesses.find(b=>b.id===v)??null;if($viewer&&active)mem.chooseContext($viewer.id,active.id)}
  async function submit(e:SubmitEvent){e.preventDefault();if(!active||busy)return;busy=true;err='';
@@ -66,7 +66,8 @@
  async function openRevision(){action='revision';await tick();document.querySelector<HTMLTextAreaElement>('.business-revision textarea')?.focus()}
  async function confirm(){if(!detail||busy)return;busy=true;err='';try{if(action==='revision')detail=await svc.reviseRequest(detail.request.id,revision.trim());else if(quotation)detail=await svc.decide(detail.request.id,quotation.id,action==='accept');revision='';action='';}catch(e){err=messageOf(e)}finally{busy=false}}
  let replacementSnapshot=$state<string|null>(null);
- function cancelHandoffConfirmation(){action='';replacementSnapshot=null;}
+ const handoffAttempt=createHandoffAttemptGuard();
+ function cancelHandoffConfirmation(){handoffAttempt.invalidate();action='';replacementSnapshot=null;}
  function checkHandoffCart(confirmation:string|null){
   const lines=get(cartLines);
   const decision=handoffCartGate(lines,get(pendingAdds).length,confirmation);
@@ -86,10 +87,10 @@
   const confirmation=confirmed?replacementSnapshot:null;
   err='';handoffProblem=null;
   if(!checkHandoffCart(confirmation))return;
-  busy=true;const origin=id,requestId=detail.request.id;
+  busy=true;const origin=id,requestId=detail.request.id,attempt=handoffAttempt.start();
   const currentIntent=()=>{
    const d=detail;
-   return id===origin&&!!d&&d.request.id===requestId&&d.handoff?.id===h.id&&d.handoff.quotation_id===quote.id&&!d.handoff.order_id&&
+   return handoffAttempt.current(attempt)&&id===origin&&!!d&&d.request.id===requestId&&d.handoff?.id===h.id&&d.handoff.quotation_id===quote.id&&!d.handoff.order_id&&
     d.quotations.some(q=>q.id===quote.id&&q.status==='accepted')&&
     (!confirmed||(action==='replace'&&replacementSnapshot===confirmation));
   };
