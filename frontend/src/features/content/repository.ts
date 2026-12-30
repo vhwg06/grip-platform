@@ -1,5 +1,5 @@
 import {apiBase,isLive} from '../../lib/api-config';
-import {applySchedules,assertUniqueSlug,documentOf,mutate,projectDoc,publicItems,saveDraft,schedule,validDocument,
+import {applySchedules,assertUniqueSlug,documentOf,mutate,projectDoc,publicItems,restorePublicOrder,saveDraft,schedule,setFeaturedRank,validDocument,
  taxonomy,type Doc,type RecordItem,type PublicItem,type Mutation,type CategoryOption} from './domain';
 import {seeds} from './seeds';
 import {products} from '../storefront/catalog';
@@ -15,7 +15,7 @@ const now=()=>new Date().toISOString();
 class LocalContent {
  private memory:RecordItem[]|null=null;
  read(){let a:RecordItem[]|null=null;try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed)&&parsed.every(i=>i&&typeof i.id==='string'&&Array.isArray(i.blocks)&&Array.isArray(i.tags)&&!validDocument(i,false,undefined,tags()).length))a=parsed;}}catch{/* unsupported/corrupted browser storage */}
-  const orig=a??this.memory??seeds();const checked=applySchedules(orig,now(),productIds(),tags());if(checked.some((r,i)=>r!==orig[i]))this.write(checked);return checked;}
+  const orig=a??this.memory??seeds();const checked=applySchedules(orig.map(restorePublicOrder),now(),productIds(),tags());if(checked.some((r,i)=>r!==orig[i]))this.write(checked);return checked;}
  write(rs:RecordItem[]){this.memory=rs;try{localStorage.setItem(key,JSON.stringify(rs));}catch{/* memory-only when quota or private browsing disallows storage */}}
  edit(id:string,revision:number,operation:(row:RecordItem,all:RecordItem[])=>RecordItem){const rs=this.read(),i=rs.findIndex(r=>r.id===id);if(i<0)throw Error('Không tìm thấy nội dung.');if(rs[i].revision!==revision)throw Error('Nội dung đã thay đổi. Tải lại trước khi lưu.');rs[i]=operation(rs[i],rs);this.write(rs);return rs[i];}
 }
@@ -48,5 +48,5 @@ export const contentApi={
  async schedule(id:string,revision:number,publish_at:string|null,unpublish_at:string|null):Promise<StaffItem>{if(isLive)return fetchJson('/admin/content/'+encodeURIComponent(id)+'/schedule','PUT',{revision,publish_at,unpublish_at});
    return local.edit(id,revision,r=>schedule(r,publish_at,unpublish_at,now(),productIds(),tags()));},
  async feature(id:string,revision:number,featured_rank:number|null):Promise<StaffItem>{if(isLive)return fetchJson('/admin/content/'+encodeURIComponent(id)+'/feature','PUT',{revision,featured_rank});
-   return local.edit(id,revision,r=>{if(featured_rank!==null&&(r.status!=='published'||!Number.isInteger(featured_rank)||featured_rank<0||featured_rank>10000))throw Error('Chỉ xếp thứ tự nội dung đã xuất bản.');return {...r,revision:revision+1,featured_rank,updated_at:now()};});}
+   return local.edit(id,revision,r=>setFeaturedRank(r,featured_rank,now()));}
 };

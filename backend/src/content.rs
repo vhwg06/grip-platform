@@ -21,16 +21,16 @@ pub struct Doc {
 struct Row {
  id:Uuid,draft:DbJson<Doc>,live:Option<DbJson<Doc>>,queued:Option<DbJson<Doc>>,status:String,revision:i64,
  featured_rank:Option<i32>,publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>,
- schedule_error:Option<String>,updated_at:DateTime<Utc>
+ schedule_error:Option<String>,updated_at:DateTime<Utc>,live_order_at:Option<DateTime<Utc>>
 }
 #[derive(Serialize)]
 struct Staff {
  id:Uuid,#[serde(flatten)] draft:Doc,status:String,revision:i64,has_draft_changes:bool,featured_rank:Option<i32>,
- publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>,schedule_error:Option<String>,updated_at:DateTime<Utc>
+ publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>,schedule_error:Option<String>,updated_at:DateTime<Utc>,live_order_at:Option<DateTime<Utc>>
 }
 impl From<Row> for Staff {fn from(r:Row)->Self {
  let dirty=r.live.as_ref().map(|l|&l.0)!=Some(&r.draft.0);
- Self{id:r.id,draft:r.draft.0,status:r.status,revision:r.revision,has_draft_changes:dirty,featured_rank:r.featured_rank,publish_at:r.publish_at,unpublish_at:r.unpublish_at,schedule_error:r.schedule_error,updated_at:r.updated_at}
+ Self{id:r.id,draft:r.draft.0,status:r.status,revision:r.revision,has_draft_changes:dirty,featured_rank:r.featured_rank,publish_at:r.publish_at,unpublish_at:r.unpublish_at,schedule_error:r.schedule_error,updated_at:r.updated_at,live_order_at:r.live_order_at}
 }}
 #[derive(Serialize)]
 struct Public {id:Uuid,#[serde(flatten)] doc:Doc, featured_rank:Option<i32>}
@@ -107,10 +107,10 @@ pub async fn apply_due(db:&PgPool)->Result<()>{
   for r in rows {
    let expired:bool=sqlx::query_scalar("SELECT COALESCE($1::timestamptz<=now(),false)").bind(r.unpublish_at).fetch_one(&mut *tx).await?;
    if expired{
-    sqlx::query("UPDATE editorial_content SET live=NULL,status='unpublished',publish_at=NULL,unpublish_at=NULL,queued=NULL,featured_rank=NULL,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).execute(&mut *tx).await?;
+    sqlx::query("UPDATE editorial_content SET live=NULL,live_order_at=NULL,status='unpublished',publish_at=NULL,unpublish_at=NULL,queued=NULL,featured_rank=NULL,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).execute(&mut *tx).await?;
    }else if let Some(snapshot)=r.queued{
     match check_refs(&mut tx,&snapshot.0).await {
-      Ok(())=>{sqlx::query("UPDATE editorial_content SET live=queued,status='published',publish_at=NULL,queued=NULL,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).execute(&mut *tx).await?;},
+      Ok(())=>{sqlx::query("UPDATE editorial_content SET live=queued,live_order_at=now(),status='published',publish_at=NULL,queued=NULL,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).execute(&mut *tx).await?;},
       Err(error) if error.0==axum::http::StatusCode::UNPROCESSABLE_ENTITY => {sqlx::query("UPDATE editorial_content SET queued=NULL,publish_at=NULL,unpublish_at=NULL,schedule_error=$2,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).bind(error.1).execute(&mut *tx).await?;},
       Err(error)=>return Err(error)
     }
@@ -168,7 +168,7 @@ async fn taxonomy_create(State(a):State<App>,Json(t):Json<NewTag>)->Result<Json<
 }
 async fn public_list(State(a):State<App>)->Result<Json<Vec<Public>>>{
  apply_due(&a.db).await?;
- let rs:Vec<(Uuid,DbJson<Doc>,Option<i32>)>=sqlx::query_as("SELECT id,live,featured_rank FROM editorial_content WHERE status='published' AND (unpublish_at IS NULL OR unpublish_at>now()) ORDER BY featured_rank NULLS LAST,updated_at DESC,id").fetch_all(&a.db).await?;
+ let rs:Vec<(Uuid,DbJson<Doc>,Option<i32>)>=sqlx::query_as("SELECT id,live,featured_rank FROM editorial_content WHERE status='published' AND (unpublish_at IS NULL OR unpublish_at>now()) ORDER BY featured_rank NULLS LAST,live_order_at DESC NULLS LAST,id").fetch_all(&a.db).await?;
  Ok(Json(rs.into_iter().map(|(id,d,featured_rank)|Public{id,doc:d.0,featured_rank}).collect()))
 }
 async fn public_one(State(a):State<App>,Path(slug):Path<String>)->Result<Json<Public>>{
@@ -190,7 +190,7 @@ async fn save(State(a):State<App>,Path(id):Path<Uuid>,Json(e):Json<Edit>)->Resul
 async fn action(State(a):State<App>,Path((id,op)):Path<(Uuid,String)>,Json(rev):Json<Revision>)->Result<Json<Staff>>{
  apply_due(&a.db).await?;let mut tx=a.db.begin().await?;let prev=lock(&mut tx,id,rev.revision).await?;if prev.status=="archived"{return Err(conflict("Nội dung đã lưu trữ."));}
  let state=match op.as_str(){"publish"=>{check_doc(&prev.draft.0,true)?;check_refs(&mut tx,&prev.draft.0).await?;"published"},"unpublish" if prev.status=="published"=>"unpublished","unpublish"=>return Err(conflict("Nội dung chưa xuất bản.")),"archive"=>"archived",_=>return Err(notfound())};
- let r:Row=sqlx::query_as("UPDATE editorial_content SET live=CASE WHEN $2='published' THEN draft ELSE NULL END,status=$2,publish_at=NULL,unpublish_at=NULL,queued=NULL,featured_rank=CASE WHEN $2='published' THEN featured_rank ELSE NULL END,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(state).fetch_one(&mut *tx).await?;
+ let r:Row=sqlx::query_as("UPDATE editorial_content SET live=CASE WHEN $2='published' THEN draft ELSE NULL END,live_order_at=CASE WHEN $2='published' THEN now() ELSE NULL END,status=$2,publish_at=NULL,unpublish_at=NULL,queued=NULL,featured_rank=CASE WHEN $2='published' THEN featured_rank ELSE NULL END,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(state).fetch_one(&mut *tx).await?;
  tx.commit().await?;Ok(Json(r.into()))
 }
 #[derive(Deserialize)]struct Schedule{revision:i64,publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>}
@@ -206,7 +206,7 @@ async fn schedule(State(a):State<App>,Path(id):Path<Uuid>,Json(s):Json<Schedule>
 async fn feature(State(a):State<App>,Path(id):Path<Uuid>,Json(p):Json<Placement>)->Result<Json<Staff>>{
  apply_due(&a.db).await?;let mut tx=a.db.begin().await?;let r=lock(&mut tx,id,p.revision).await?;
  if p.featured_rank.is_some_and(|n|!(0..=10000).contains(&n))||p.featured_rank.is_some()&&r.status!="published"{return Err(bad("Chỉ xếp thứ tự nội dung đang xuất bản."));}
- let row:Row=sqlx::query_as("UPDATE editorial_content SET featured_rank=$2,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(p.featured_rank).fetch_one(&mut *tx).await?;tx.commit().await?;Ok(Json(row.into()))
+ let row:Row=sqlx::query_as("UPDATE editorial_content SET featured_rank=$2,live_order_at=CASE WHEN status='published' THEN now() ELSE NULL END,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(p.featured_rank).fetch_one(&mut *tx).await?;tx.commit().await?;Ok(Json(row.into()))
 }
 #[cfg(test)]
 mod tests {use super::*;

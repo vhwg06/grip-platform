@@ -11,7 +11,7 @@ export function mediaUploadTargetMatches(target:MediaUploadTarget,path:string,do
 export type Doc = {slug:string; title:string; summary:string; kind:Kind; tags:string[]; blocks:Block[]; seo_title?:string; seo_description?:string};
 export type Status = 'draft'|'published'|'unpublished'|'archived';
 export type PublicItem = Doc & {id:string; featured_rank:number|null};
-export type RecordItem = PublicItem & {status:Status; revision:number; has_draft_changes:boolean; updated_at:string; publish_at:string|null; unpublish_at:string|null; schedule_error:string|null; live:Doc|null; queued:Doc|null};
+export type RecordItem = PublicItem & {status:Status; revision:number; has_draft_changes:boolean; updated_at:string; live_order_at:string|null; publish_at:string|null; unpublish_at:string|null; schedule_error:string|null; live:Doc|null; queued:Doc|null};
 export type ScheduleFilter = ''|'pending'|'failed'|'none';
 export function matchesScheduleFilter(row:Pick<RecordItem,'publish_at'|'unpublish_at'|'schedule_error'>,filter:ScheduleFilter):boolean{
   const pending=!!(row.publish_at||row.unpublish_at),failed=!!row.schedule_error;
@@ -140,10 +140,30 @@ export function validDocument(d:Doc, complete:boolean, productIds?:readonly stri
   }
   return [...new Set(errors)];
 }
-export function publicItems(rs:RecordItem[]):PublicItem[]{
-  return rs.filter(r=>r.status==='published'&&r.live).map(r=>({...documentOf(r.live!),id:r.id,featured_rank:r.featured_rank}));
+// Mirrors the public query: explicit rank, most recent public change, stable ID.
+type PublicOrderItem=Pick<RecordItem,'id'|'featured_rank'|'live_order_at'>;
+export function comparePublicOrder(a:PublicOrderItem,b:PublicOrderItem):number{
+ const rank=(a.featured_rank??Infinity)-(b.featured_rank??Infinity);
+ if(rank)return rank;
+ if(a.live_order_at!==b.live_order_at){
+  if(!a.live_order_at)return 1;if(!b.live_order_at)return -1;
+  const time=Date.parse(b.live_order_at)-Date.parse(a.live_order_at);
+  if(time)return time;
+  // PostgreSQL timestamps can have fractions finer than JS Date milliseconds.
+  const fraction=(v:string)=>Number((v.match(/\.(\d+)(?:Z|[+-]\d\d:\d\d)$/)?.[1]??'').padEnd(9,'0').slice(0,9));
+  const sub=fraction(b.live_order_at)-fraction(a.live_order_at);if(sub)return sub;
+ }
+ return a.id<b.id?-1:a.id>b.id?1:0;
 }
-export function projectDoc(d:Doc,id:string,now:string):RecordItem{return {...documentOf(d),id,status:'draft',revision:1,updated_at:now,has_draft_changes:true,featured_rank:null,live:null,queued:null,publish_at:null,unpublish_at:null,schedule_error:null};}
+export function restorePublicOrder(r:RecordItem):RecordItem{
+ // Old localStorage rows predate this field. Capture the old timestamp once,
+ // before any subsequent draft/schedule write can change updated_at.
+ return r.live_order_at===undefined?{...r,live_order_at:r.status==='published'&&r.live?r.updated_at:null}:r;
+}
+export function publicItems(rs:RecordItem[]):PublicItem[]{
+  return rs.map(restorePublicOrder).filter(r=>r.status==='published'&&r.live).sort(comparePublicOrder).map(r=>({...documentOf(r.live!),id:r.id,featured_rank:r.featured_rank}));
+}
+export function projectDoc(d:Doc,id:string,now:string):RecordItem{return {...documentOf(d),id,status:'draft',revision:1,updated_at:now,live_order_at:null,has_draft_changes:true,featured_rank:null,live:null,queued:null,publish_at:null,unpublish_at:null,schedule_error:null};}
 export function assertUniqueSlug(rs:RecordItem[],d:Doc,exclude?:string){if(rs.some(r=>r.id!==exclude && (r.slug===d.slug||r.live?.slug===d.slug||r.queued?.slug===d.slug)))throw Error('Slug đã thuộc về nội dung khác.');}
 export function saveDraft(current:RecordItem,d:Doc,now:string,allowedTags:readonly string[]=taxonomy):RecordItem{
   if(current.status==='archived')throw Error('Nội dung đã lưu trữ, không thể chỉnh sửa.');
@@ -156,8 +176,12 @@ export function mutate(r:RecordItem, action:Mutation,now:string,productIds:strin
   if(action==='publish'){const errors=validDocument(source,true,productIds,allowedTags);if(errors.length)throw Error(errors.join(' '));}
   const live=action==='publish'?documentOf(source):null;
   return {...r,live,status:action==='publish'?'published':action==='unpublish'?'unpublished':'archived',
-    revision:r.revision+1,updated_at:now,has_draft_changes:!live||JSON.stringify(documentOf(r))!==JSON.stringify(live),featured_rank:live?r.featured_rank:null,
+    revision:r.revision+1,updated_at:now,live_order_at:live?now:null,has_draft_changes:!live||JSON.stringify(documentOf(r))!==JSON.stringify(live),featured_rank:live?r.featured_rank:null,
     publish_at:null,unpublish_at:null,queued:null,schedule_error:null};
+}
+export function setFeaturedRank(r:RecordItem,featured_rank:number|null,now:string):RecordItem{
+ if(featured_rank!==null&&(r.status!=='published'||!Number.isInteger(featured_rank)||featured_rank<0||featured_rank>10000))throw Error('Chỉ xếp thứ tự nội dung đã xuất bản.');
+ return {...r,revision:r.revision+1,featured_rank,updated_at:now,live_order_at:r.status==='published'?now:null};
 }
 export function schedule(r:RecordItem,publish_at:string|null,unpublish_at:string|null,now:string,productIds:string[],allowedTags:readonly string[]=taxonomy):RecordItem{
   if(r.status==='archived')throw Error('Nội dung đã lưu trữ.');
