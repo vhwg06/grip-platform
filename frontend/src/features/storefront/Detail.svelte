@@ -1,15 +1,16 @@
 <script lang="ts">
+  import {bindCatalogOffer,currentCatalogOffer,watchCatalogOfferExpiry,type CatalogOffer} from './catalog-offer';
   import {purchaseQuantityValidity} from './purchase-quantity';
   import {overallLengthText} from '../../lib/catalogMeasurements';
   import {onDestroy,onMount} from 'svelte';import {MediaQuery} from 'svelte/reactivity';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';import {galleryMediaState,galleryThumbnailLabel} from './gallery-media';
-  import {formatPrice, type CatalogProduct,type CatalogVariant,type Offer} from './catalog';
+  import {formatPrice, type CatalogProduct,type CatalogVariant} from './catalog';
   import {getCatalogDetail,curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding,detachAddOwner,dismissAdd,localCartPreview,closeCartPreview} from './pending-add';
   import {refreshSavedSelections,consumeRestoredSelection} from '../accountbiz/selection-saved';import ContextualSave from '../accountbiz/ContextualSave.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
   let {product,items,live}:{product:CatalogProduct;items:CatalogProduct[];live:boolean}=$props();
   let overallLength=$derived(overallLengthText(product.measurements));
   const desktop=new MediaQuery('min-width: 760px');
   let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),attempting=$state(false);
-  let priceOffer=$state<Offer|undefined>(),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
+  let loadedPriceOffer=$state<CatalogOffer|undefined>(),offerClock=$state(0),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
   let reviewEmpty=$derived(!reviewError&&(!live||review?.count===0));
   let restoredVariantId=$state<string|undefined>();
   let addPhase=$state<'idle'|'error'|'success'>('idle'),addedQuantity=$state(0),addedUnit=$state('sản phẩm');
@@ -21,6 +22,7 @@
   const matchesSelected=(v:CatalogVariant)=>used.every(d=>chosen[d.key]&&chosen[d.key]===chosenKey(v,d));
   let sel=$derived(unavailableRestored?undefined:(vs.find(v=>v.id===preferredVariantId&&matchesSelected(v))??vs.find(matchesSelected))),
     selection=$derived(used.map(d=>chosenLabel(d,chosen[d.key])).filter(Boolean).join(' · ')), price=$derived(sel?.price_vnd??product.price);
+  let priceOffer=$derived.by(()=>{void offerClock;return currentCatalogOffer(loadedPriceOffer,product.id,sel?.id,price)});
   let adding=$derived(attempting||isAdding($pendingAdds,product.id,sel?.id));
   let total=$derived($cartLines.filter(l=>l.id===product.id && l.variantId===sel?.id).reduce((sum,l)=>sum+l.quantity,0));
   let limit=$derived(Math.max(0,99-total)), missingGroups=$derived(used.filter(d=>!chosen[d.key]).map(d=>dimensionLabel(d)));
@@ -58,8 +60,9 @@
   function options(k:string){const group=used.find(d=>d.key===k);if(!group)return [];const before=used.slice(0,used.findIndex(d=>d.key===k));
    return group.options.map(o=>({...o,compatible:vs.some(v=>chosenKey(v,group)===o.key&&before.every(d=>!chosen[d.key]||chosenKey(v,d)===chosen[d.key]))}));
   }
-  $effect(()=>{const v=sel;priceOffer=undefined;if(!live||!v)return;const ctl=new AbortController();
-    fetchOffers([{product_id:product.id,variant_id:v.id}],ctl.signal).then(m=>{if(!ctl.signal.aborted)priceOffer=m.get(product.id+'|'+v.id)}).catch(()=>{});return()=>ctl.abort();});
+  $effect(()=>{const id=product.id,v=sel;loadedPriceOffer=undefined;if(!live||!v)return;const variantId=v.id,base=v.price_vnd,ctl=new AbortController();
+    fetchOffers([{product_id:id,variant_id:variantId}],ctl.signal).then(m=>{if(!ctl.signal.aborted)loadedPriceOffer=currentCatalogOffer(bindCatalogOffer(m.get(id+'|'+variantId),id,variantId),id,variantId,base)}).catch(()=>{});return()=>ctl.abort();});
+  $effect(()=>watchCatalogOfferExpiry(loadedPriceOffer,()=>{offerClock=Date.now()}));
   $effect(()=>{const id=product.id;review=undefined;reviewError=false;if(!live)return;const ctl=new AbortController();reviews(id,ctl.signal).then(r=>{if(!ctl.signal.aborted)review=r}).catch(()=>{if(!ctl.signal.aborted)reviewError=true});return()=>ctl.abort();});
   onDestroy(()=>{mounted=false;detachAddOwner(addOwner)});$effect(()=>{if(live)void refreshSavedSelections().catch(()=>{})});
   async function add(){

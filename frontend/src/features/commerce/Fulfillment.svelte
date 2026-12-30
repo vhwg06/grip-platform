@@ -5,12 +5,15 @@
   import type {OrderService,ApiOrder,FulfillmentView,FulfillmentGroup} from './api';
   import {dateText,errText,statusLabel} from './order-view';
   import {refreshOrderDetail} from './order-refresh';
+  import {rescheduleResultNotice,type RescheduleWitness} from './reschedule-result';
   import {historicalAllocationLabel} from './purchase-labels';
   import {groupReference} from "./fulfillment-context";
   import OrderSchedule from "./OrderSchedule.svelte";
   import Button from '../../lib/foundation/Button.svelte';
   let {api,order,orderId,onRefreshStart,onRefreshComplete}:{api:OrderService;order:ApiOrder;orderId:string;onRefreshStart:(id:string)=>void;onRefreshComplete:(order:ApiOrder)=>void}=$props();
-  let view=$state<FulfillmentView|null>(null),error=$state(''),notice=$state(''),busy=$state(false),refreshRequired=$state(true),loading=$state(false),groupId=$state(''),slot=$state('');
+  let view=$state<FulfillmentView|null>(null),error=$state(''),busy=$state(false),refreshRequired=$state(true),loading=$state(false),groupId=$state(''),slot=$state('');
+  let acknowledgedSchedule=$state<RescheduleWitness|null>(null);
+  const notice=$derived(rescheduleResultNotice(acknowledgedSchedule,view,refreshRequired));
   let staleAction=$state<{groupId:string;ordinal:string;oldDate:string;message:string}|null>(null);
   const staleCurrent=$derived(!refreshRequired&&staleAction?view?.groups.find(g=>g.id===staleAction?.groupId):undefined);
   const group=$derived(view?.groups.find(g=>g.id===groupId));
@@ -33,15 +36,17 @@
   // than observing the refreshed order prop, which could recursively reload.
   onMount(()=>{void refreshCombined(orderId);return()=>{epoch++;};});
   async function reschedule(g:FulfillmentGroup){
-    if(!slot||busy||loading||refreshRequired)return;
-    const id=orderId,newSlot=slot,generation=epoch;busy=true;error='';notice='';
+    if(!slot||!g.reschedule_slots.includes(slot)||busy||loading||refreshRequired)return;
+    const id=orderId,newSlot=slot,generation=epoch;
+    const witness:RescheduleWitness={groupId:g.id,requestedSlot:newSlot,previousVersion:g.version};
+    busy=true;error='';acknowledgedSchedule=null;
     refreshRequired=true;onRefreshStart(id);
     try{
       const next=await api.reschedule(id,g.id,newSlot,g.version);
       if(orderId!==id||generation!==epoch)return;
-      // The mutation response is known successful, not optimistic. Keep its
-      // canonical slot as evidence if the follow-up refresh is unavailable.
-      view=next;notice='Lịch giao nhận đã được cập nhật.';
+      // The response acknowledges the write, but the current projection may
+      // have changed already. Feedback follows this and every later refresh.
+      view=next;acknowledgedSchedule=witness;
       await refreshCombined(id,true);
     }catch(e){
       if(orderId!==id||generation!==epoch)return;
@@ -68,7 +73,7 @@
     <details><summary>Lịch sử nhóm</summary><ol>{#each g.events as ev}<li>{dateText(ev.created_at)} · {names[ev.event]||ev.event}{ev.slot?' · '+ev.slot:''}</li>{/each}</ol></details>
     {#if g.reschedule_blocked_reason==='ASSEMBLY_REPLAN_REQUIRED'}<p class="muted">Nhóm có lịch lắp đặt đã xác nhận. Liên hệ hỗ trợ để lập lại cả hai lịch.</p>{/if}
     {#if g.reschedule_slots.length&&!refreshRequired}
-      <Button variant="secondary" disabled={busy||loading} onclick={()=>{groupId=g.id;slot='';notice=''}}>Đổi lịch giao nhận</Button>
+      <Button variant="secondary" disabled={busy||loading} onclick={()=>{groupId=g.id;slot='';acknowledgedSchedule=null}}>Đổi lịch giao nhận</Button>
     {/if}
    </article>
   {/each}

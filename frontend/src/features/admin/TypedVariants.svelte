@@ -1,6 +1,6 @@
 <script lang="ts">
  import TechnicalEditor from './TechnicalEditor.svelte';import MediaEditor from './MediaEditor.svelte';
- import {onDestroy,untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {money} from './catalog';import {labelGenerationResults,type VariantResult} from './variantGenerationResults';import {variantSaleReadinessLabel} from './variantReadinessPresentation';import {canUsePackDimensionRole} from './packDimensionRole';
+ import {onDestroy,untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {money} from './catalog';import {labelGenerationResults,type VariantResult} from './variantGenerationResults';import {variantSaleReadinessLabel} from './variantReadinessPresentation';import {canUsePackDimensionRole} from './packDimensionRole';import {beginDimensionOrder,moveOrderedDimension,moveOrderedValue,removeOrderedValue,canSaveDimensionOrder,dimensionOrderPayload,type DimensionOrderDraft} from './dimensionOrder';
  type Value=unknown;type Choice={key:string;label:string;active:boolean;value:Value};
  type Dim={definition_id:string;code:string;label:string;role:string;values:Choice[];kind:string;active:boolean};
  type Schema={revision:number;dimensions:Dim[]};
@@ -13,9 +13,12 @@
  let resultKind=$state<"generation"|"bulk">("generation");
  let {id,defaultId='',disabled=false,legacyCount=0,onChange,onSchema,mediaMutation=null}:{id:string;defaultId?:string;disabled?:boolean;legacyCount?:number;mediaMutation?:MediaMutation|null;onChange:()=>void;onSchema:(r:number)=>void}=$props();
  let gallery=$state<Gallery>({revision:0,media:[]}),bulkMedia=$state<string[]>([]),bulkPrimary=$state(''),mediaOverrides=$state<Record<string,{ids:string[];primary:string}>>({}),bulkPack=$state('');let variantDetails=$state(''),technicalOpen=$state(false);let schema=$state<Schema>({revision:0,dimensions:[]}),rows=$state<Row[]>([]),all=$state<Ref[]>([]),options=$state<Preview|null>(null),selection=$state<string[]>([]),results=$state<Result[]>([]),err=$state(''),msg=$state(''),busy=$state(false),loading=$state(true),readFresh=$state(false),editor=$state(false),definition=$state(''),role=$state('other'),raw=$state(''),unit=$state('mm'),refsSelected=$state<string[]>([]),manual=$state('__none'),sku=$state(''),label=$state(''),editId=$state(''),price=$state(0),stock=$state(0),active=$state(false),makeDefault=$state(false),bulkPrice=$state(0),bulkType=$state('price'),checked=$state<string[]>([]);
+ let orderDraft=$state<DimensionOrderDraft|null>(null);
+ let orderCurrent=$derived(!!orderDraft&&orderDraft.productId===id&&orderDraft.revision===schema.revision&&readFresh&&!loading&&!disabled);
+ let orderCanSave=$derived(!!orderDraft&&orderCurrent&&canSaveDimensionOrder(orderDraft,id,schema.revision,schema.dimensions));
  let groupedResults=$derived(batchGroups.map(group=>({...group,items:results.filter(r=>r.status===group.status)})));
  let definitionRef=$derived(all.find(x=>x.id===definition)),packRoleAllowed=$derived(canUsePackDimensionRole(role,definitionRef)),refChoices=$derived(all.filter(x=>x.active&&(definitionRef?.value_kind==='enum'?x.kind==='option'&&x.parent_id===definition:definitionRef?.target_kind===x.kind)));
- let seq=0;const root=(k:string)=>'products/'+encodeURIComponent(k)+'/';
+ let seq=0,alive=true;const root=(k:string)=>'products/'+encodeURIComponent(k)+'/';
  // Do not expose a schema with stale/unknown variant rows or call onSchema from a superseded read.
  async function reload(key:string){
   const n=++seq;loading=true;readFresh=false;err='';
@@ -28,8 +31,8 @@
    schema=s;all=r;gallery=g;rows=v?.variants??[];readFresh=true;onSchema(s.revision);
   }catch(e){if(n===seq)err=(e as Error).message;}finally{if(n===seq)loading=false;}
  }
- onDestroy(()=>{seq++;});
- $effect(()=>{const k=id;untrack(()=>{options=null;results=[];resultKind="generation";editor=false;editId='';technicalOpen=false;void reload(k);});});
+ onDestroy(()=>{alive=false;seq++;});
+ $effect(()=>{const k=id;untrack(()=>{options=null;results=[];resultKind="generation";editor=false;orderDraft=null;editId='';technicalOpen=false;void reload(k);});});
  let seenMedia:MediaMutation|null=null;
  $effect(()=>{const m=mediaMutation;if(!m||m===seenMedia)return;seenMedia=m;untrack(()=>{
   // The acknowledged gallery mutation is newer than any still-pending snapshot.
@@ -37,7 +40,23 @@
   if(loading){options=null;void reload(id);return;}
   if(m.media)gallery={revision:m.revision,media:m.media};if(typeof m.previous_schema_revision==='number'&&typeof m.schema_revision==='number'){if(schema.revision===m.previous_schema_revision){schema={...schema,revision:m.schema_revision};onSchema(m.schema_revision);options=null;}else if(schema.revision!==m.schema_revision){err='Dữ liệu có thay đổi đồng thời. Tải lại trước khi lưu phiên bản.';}}});});
  const values=(ds:Dim[])=>ds.map(d=>({definition_id:d.definition_id,role:d.role,values:d.values.map(v=>v.value)}));
- async function setSchema(ds:{definition_id:string;role:string;values:Value[]}[]){if(busy)return;busy=true;err='';try{schema=await staff<Schema>(root(id)+'dimensions','PUT',{revision:schema.revision,dimensions:ds});onSchema(schema.revision);options=null;msg='Đã lưu nhóm phiên bản.';definition='';raw='';refsSelected=[];editor=false;await reload(id);}catch(e){err=(e as Error).message;}finally{busy=false;}}
+ async function setSchema(ds:{definition_id:string;role:string;values:Value[]}[]){
+  if(busy||loading||!readFresh||disabled)return;const key=id,revision=schema.revision,n=seq;busy=true;err='';msg='';
+  try{
+   const next=await staff<Schema>(root(key)+'dimensions','PUT',{revision,dimensions:ds});
+   if(!alive||key!==id)return;
+   // A newer read may already be in progress; read the acknowledged revision
+   // again rather than installing an older response over a newer context.
+   if(n!==seq){options=null;orderDraft=null;await reload(key);return;}
+   schema=next;onSchema(next.revision);options=null;msg='Đã lưu nhóm phiên bản.';definition='';raw='';refsSelected=[];editor=false;orderDraft=null;await reload(key);
+  }catch(e){if(alive&&key===id&&n===seq)err=(e as Error).message;}finally{if(alive)busy=false;}
+ }
+ function beginOrder(){if(busy||loading||!readFresh||disabled||editor||!schema.dimensions.length)return;orderDraft=beginDimensionOrder(id,schema.revision,schema.dimensions);}
+ function shiftGroup(key:string,direction:-1|1){if(orderDraft&&orderCurrent&&!busy)orderDraft=moveOrderedDimension(orderDraft,key,direction);}
+ function shiftValue(key:string,option:string,direction:-1|1){if(orderDraft&&orderCurrent&&!busy)orderDraft=moveOrderedValue(orderDraft,key,option,direction);}
+ function omitValue(key:string,option:string){if(orderDraft&&orderCurrent&&!busy)orderDraft=removeOrderedValue(orderDraft,key,option);}
+ function saveOrder(){const draft=orderDraft;if(!draft||!orderCurrent||busy||!canSaveDimensionOrder(draft,id,schema.revision,schema.dimensions))return;void setSchema(dimensionOrderPayload(draft));}
+
  function addDimension(){try{if(!definitionRef)throw Error('Chọn định nghĩa.');if(!canUsePackDimensionRole(role,definitionRef))throw Error('Nhóm quy cách bán cần định nghĩa tham chiếu đến Pack.');const kind=definitionRef.value_kind;let vs:Value[]=kind==='enum'||kind==='master_reference'?refsSelected:kind==='boolean'?[true,false]:kind==='number'?raw.split(',').map(v=>{if(!v.trim()||!Number.isFinite(Number(v))||Number(v)<0)throw Error('Kiểm tra độ dài.');return{amount:Number(v),unit};}):raw.split(',').map(v=>v.trim()).filter(Boolean);
  if(!vs.length)throw Error('Chọn ít nhất một giá trị.');const existing=values(schema.dimensions),i=existing.findIndex(d=>d.definition_id===definition);if(i>=0)existing[i]={definition_id:definition,role,values:[...existing[i].values,...vs.filter(v=>!existing[i].values.some(x=>JSON.stringify(x)===JSON.stringify(v)))]};else existing.push({definition_id:definition,role,values:vs});void setSchema(existing);}catch(e){err=(e as Error).message;}}
  async function preview(){if(busy)return;busy=true;err='';try{options=await staff<Preview>(root(id)+'combinations/preview','POST',{});selection=[];manual='__none';}catch(e){err=(e as Error).message;}finally{busy=false;}}
@@ -70,9 +89,29 @@
 {#if loading}<p role="status">Đang tải cấu hình…</p>{:else if !readFresh}<p role="status" class="muted">Chưa đọc được cấu hình và danh sách phiên bản. Tải lại trước khi tiếp tục.</p>{:else if !schema.revision}
  <p class="muted">Mô hình chưa cấu hình tổ hợp có kiểu dữ liệu.</p>{#if !disabled && !legacyCount}<Button compact variant="secondary" disabled={busy} onclick={()=>setSchema([])}>Bắt đầu cấu hình phiên bản</Button>{:else if legacyCount}<p>Phiên bản có sẵn giữ nguyên SKU. Tạo bản nháp mới để cấu hình nhóm có kiểu dữ liệu.</p>{/if}
 {:else}
- {#each schema.dimensions as d}<div class="dimension-row"><div><b>{d.label}</b><small class="dimension-options">{#each d.values as v,i (v.key)}{#if i>0}<span class="option-separator"> · </span>{/if}<span class="dimension-chip">{v.label}{v.active?'':' (ngừng dùng)'}</span>{/each}</small></div>{#if !disabled}<Button compact variant="secondary" onclick={()=>{definition=d.definition_id;role=d.role;editor=true;raw='';refsSelected=[];}}>Thêm giá trị</Button><Button compact variant="ghost" disabled={rows.length>0||busy} onclick={()=>setSchema(values(schema.dimensions.filter(x=>x.definition_id!==d.definition_id)))}>Bỏ nhóm</Button>{/if}</div>{:else}<p>Sản phẩm có thể dùng một phiên bản tiêu chuẩn.</p>{/each}
+ {#each schema.dimensions as d}<div class="dimension-row"><div><b>{d.label}</b><small class="dimension-options">{#each d.values as v,i (v.key)}{#if i>0}<span class="option-separator"> · </span>{/if}<span class="dimension-chip">{v.label}{v.active?'':' (ngừng dùng)'}</span>{/each}</small></div>{#if !disabled}<Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={()=>{definition=d.definition_id;role=d.role;editor=true;raw='';refsSelected=[];}}>Thêm giá trị</Button><Button compact variant="ghost" disabled={rows.length>0||busy||!!orderDraft} onclick={()=>setSchema(values(schema.dimensions.filter(x=>x.definition_id!==d.definition_id)))}>Bỏ nhóm</Button>{/if}</div>{:else}<p>Sản phẩm có thể dùng một phiên bản tiêu chuẩn.</p>{/each}
  {#if !disabled}
- <div class="actions"><Button compact variant="secondary" onclick={()=>{editor=!editor;definition='';raw='';refsSelected=[];}}>Thêm nhóm</Button><Button compact variant="secondary" disabled={busy} onclick={preview}>Xem trước tổ hợp</Button></div>
+ <div class="actions"><Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={()=>{editor=!editor;definition='';raw='';refsSelected=[];}}>Thêm nhóm</Button><Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={preview}>Xem trước tổ hợp</Button>{#if schema.dimensions.length&&!orderDraft}<Button compact variant="ghost" disabled={busy||editor} onclick={beginOrder}>Sắp xếp nhóm và giá trị</Button>{/if}</div>
+ {#if orderDraft}
+  <section class="inset panel order-editor" aria-label="Sắp xếp nhóm và giá trị">
+   <h3>Sắp xếp nhóm và giá trị</h3><p class="muted">Thứ tự chỉ thay đổi cách hiển thị. Chỉ bỏ giá trị chưa được phiên bản sử dụng; hệ thống kiểm tra khi lưu.</p>
+   {#if !orderCurrent}<p class="error-msg" role="alert">Cấu hình đã thay đổi. Hủy rồi mở lại để sắp xếp theo dữ liệu mới nhất.</p>{/if}
+   <ol class="order-groups">{#each orderDraft.dimensions as d,i (d.definition_id)}
+    <li><div class="order-line"><strong>{d.label}</strong><div class="order-buttons">
+     <Button compact variant="ghost" aria-label={'Đưa nhóm '+d.label+' lên'} disabled={!orderCurrent||busy||i===0} onclick={()=>shiftGroup(d.definition_id,-1)}>Lên</Button>
+     <Button compact variant="ghost" aria-label={'Đưa nhóm '+d.label+' xuống'} disabled={!orderCurrent||busy||i===(orderDraft?.dimensions.length??0)-1} onclick={()=>shiftGroup(d.definition_id,1)}>Xuống</Button>
+    </div></div>
+    <ol class="order-values">{#each d.values as v,j (v.key)}
+     <li><div class="order-line"><span>{v.label}{v.active?'':' (ngừng dùng)'}</span><div class="order-buttons">
+      <Button compact variant="ghost" aria-label={'Đưa '+v.label+' trong '+d.label+' lên'} disabled={!orderCurrent||busy||j===0} onclick={()=>shiftValue(d.definition_id,v.key,-1)}>Lên</Button>
+      <Button compact variant="ghost" aria-label={'Đưa '+v.label+' trong '+d.label+' xuống'} disabled={!orderCurrent||busy||j===d.values.length-1} onclick={()=>shiftValue(d.definition_id,v.key,1)}>Xuống</Button>
+      <Button compact variant="ghost" aria-label={'Bỏ '+v.label+' khỏi '+d.label} disabled={!orderCurrent||busy||d.values.length<=1} onclick={()=>omitValue(d.definition_id,v.key)}>Bỏ</Button>
+     </div></div></li>
+    {/each}</ol></li>
+   {/each}</ol>
+   <div class="actions"><Button compact disabled={busy||!orderCanSave} onclick={saveOrder}>Lưu sắp xếp và giá trị</Button><Button compact variant="ghost" disabled={busy} onclick={()=>orderDraft=null}>Hủy</Button></div>
+  </section>
+ {/if}
  {#if editor}<div class="inset panel"><label>Định nghĩa nhóm<select bind:value={definition} onchange={()=>{raw='';refsSelected=[];}}><option value="">Chọn thuộc tính</option>{#each all.filter(x=>x.active&&x.kind==='definition') as d}<option value={d.id}>{d.name}</option>{/each}</select></label><label>Vai trò<select bind:value={role}><option value="other">Khác</option><option value="finish">Hoàn thiện</option><option value="size">Kích thước</option><option value="pack">Quy cách bán</option></select></label>
  {#if definitionRef?.value_kind==='enum'||definitionRef?.value_kind==='master_reference'}{#each refChoices as c}<label class="check"><input type="checkbox" bind:group={refsSelected} value={c.id}/>{c.name}</label>{/each}
  {:else if definitionRef?.value_kind==='number'}<label>Giá trị độ dài (phân cách dấu phẩy)<input bind:value={raw}/></label><label>Đơn vị<select bind:value={unit}><option>mm</option><option>cm</option></select></label>
@@ -101,6 +140,7 @@
 
  .variant-workspace{border:0!important;border-radius:0!important;padding:20px 0!important;min-width:0}
  .dimension-row{border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px}.dimension-options{display:flex!important;align-items:center;flex-wrap:wrap;gap:4px;margin-top:6px!important}.dimension-chip{display:inline-block;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:5px 8px;color:var(--ink)}.option-separator{color:var(--muted)}
+ .order-editor{min-width:0;margin-top:12px}.order-groups,.order-values{padding-inline-start:20px}.order-groups>li{border-bottom:1px solid var(--line);padding:8px 0}.order-values>li{padding:3px 0}.order-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}.order-line>span,.order-line>strong{min-width:0}.order-buttons{display:flex;gap:4px;flex-wrap:wrap}.order-buttons :global(button){padding:4px 8px;height:auto;min-height:32px}
  .technical-scope{margin:16px 0 24px;background:var(--canvas);padding:12px 16px;border:1px solid var(--line);border-radius:8px}.technical-scope summary{cursor:pointer;color:var(--accent);font:var(--label)}
  .variants-heading{display:flex;justify-content:space-between;gap:16px;align-items:start;margin:28px 0 14px}.variants-heading h2{margin-bottom:6px!important}.default-summary{font:var(--label);color:var(--accent);text-align:right}.default-summary small{color:var(--muted)}
  .variant-columns,.variant-record{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(100px,.8fr) minmax(92px,.65fr) minmax(96px,.8fr);gap:14px;align-items:center}.variant-columns{font:var(--label);color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line)}

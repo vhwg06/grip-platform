@@ -1,3 +1,4 @@
+import {bindCatalogOffer,currentCatalogOffer} from './catalog-offer';
 import { products, type CatalogProduct, type CatalogVariant, type Filters, type Offer,type TypedDim, type Info, type GalleryImage } from './catalog';
 import {validatedStartingPrice} from './similar-price';
 import { isLive, apiBase } from '../../lib/api-config';
@@ -37,7 +38,7 @@ export async function listCatalogPage(f:Filters,page:number,signal:AbortSignal):
  const result=await request<{items:Model[];total:number;page:number;has_more:boolean;revision?:unknown}>('/catalog/products?'+params,signal);
  const rows=result.items.map(fromModel);
  // Promotion service is independent. Its failure can never fabricate a sale or hide the base catalog.
- try{const mapped=await fetchOffers(rows.map(p=>({product_id:p.id,variant_id:p.defaultVariantId!})),signal);for(const p of rows)p.offer=mapped.get(p.id+'|'+p.defaultVariantId);}catch(e){if(signal.aborted)throw e}
+ try{const mapped=await fetchOffers(rows.map(p=>({product_id:p.id,variant_id:p.defaultVariantId!})),signal);for(const p of rows)p.offer=currentCatalogOffer(bindCatalogOffer(mapped.get(p.id+'|'+p.defaultVariantId),p.id,p.defaultVariantId),p.id,p.defaultVariantId,p.price);}catch(e){if(signal.aborted)throw e}
  return {items:rows,total:result.total,page:result.page,hasMore:result.has_more,revision:typeof result.revision==='string'&&result.revision?result.revision:undefined};
 }
 export async function getCatalogDetail(slug:string,signal:AbortSignal):Promise<CatalogProduct|undefined>{

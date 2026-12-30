@@ -1,3 +1,4 @@
+import type {CatalogOffer} from './catalog-offer';
 import type {PackDetails} from '../commerce/domain';
 import type {ProductMeasurements} from '../../lib/catalogMeasurements';
 /** Catalog fixtures from the GRIP browse sample (Figma 864:4562).
@@ -21,7 +22,7 @@ export type GalleryImage = {id:string;path:string;alt:string;primary_image:boole
 export type Info = {key:string;title:string;summary:string;body:string};
 export interface CatalogProduct {
   id: string; name: string; price: number; description: string; image: string;
-  category: string; fixedValues?:{definition_id:string;label:string;value:unknown;reference_name?:string|null}[];typedDimensions?:TypedDim[];merchandising?:'new'|'hot'|'bestseller'|null;categoryLabel?:string;reason?:string;variantCount?:number;startingPrice?:number; options: string; materials: string[]; finishes: string[]; slug?:string;defaultVariantId?:string;variants?:CatalogVariant[];offer?:Offer;
+  category: string; fixedValues?:{definition_id:string;label:string;value:unknown;reference_name?:string|null}[];typedDimensions?:TypedDim[];merchandising?:'new'|'hot'|'bestseller'|null;categoryLabel?:string;reason?:string;variantCount?:number;startingPrice?:number; options: string; materials: string[]; finishes: string[]; slug?:string;defaultVariantId?:string;variants?:CatalogVariant[];offer?:CatalogOffer;
   gallery?:GalleryImage[];information?:Info[];measurements?:ProductMeasurements;warrantySummary?:string|null;related?:{slug:string;name:string;reason:string}[];
 }
 export const products: CatalogProduct[] = [
