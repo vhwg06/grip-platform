@@ -1,6 +1,6 @@
 <script lang="ts">
  import TechnicalEditor from './TechnicalEditor.svelte';import MediaEditor from './MediaEditor.svelte';
- import {onDestroy,untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {money} from './catalog';
+ import {onDestroy,untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {money} from './catalog';import {labelGenerationResults,type VariantResult} from './variantGenerationResults';
  type Value=unknown;type Choice={key:string;label:string;active:boolean;value:Value};
  type Dim={definition_id:string;code:string;label:string;role:string;values:Choice[];kind:string;active:boolean};
  type Schema={revision:number;dimensions:Dim[]};
@@ -8,7 +8,7 @@
  type Preview={revision:number;total:number;warning:string|null;rows:{selection:Record<string,Value>;canonical:string;status:string}[]};
  type Media={id:string;path:string;alt:string;primary_image:boolean};type Gallery={revision:number;media:Media[]};
  type MediaMutation={revision:number;media?:Media[];previous_schema_revision?:number;schema_revision?:number};
- type Result={index:number;status:string;variant_id?:string;error?:string};
+ type Result=VariantResult;
  const batchGroups=[{status:"updated",label:"Đã cập nhật"},{status:"skipped",label:"Bỏ qua"},{status:"failed",label:"Thất bại"}] as const;
  let resultKind=$state<"generation"|"bulk">("generation");
  let {id,defaultId='',disabled=false,legacyCount=0,onChange,onSchema,mediaMutation=null}:{id:string;defaultId?:string;disabled?:boolean;legacyCount?:number;mediaMutation?:MediaMutation|null;onChange:()=>void;onSchema:(r:number)=>void}=$props();
@@ -43,7 +43,23 @@
  async function preview(){if(busy)return;busy=true;err='';try{options=await staff<Preview>(root(id)+'combinations/preview','POST',{});selection=[];manual='__none';}catch(e){err=(e as Error).message;}finally{busy=false;}}
  function choice(canonical:string){return options?.rows.find(x=>x.canonical===canonical);}
  function labelFor(s:Record<string,Value>){return schema.dimensions.map(d=>d.values.find(v=>JSON.stringify(v.value)===JSON.stringify(s[d.definition_id]))?.label||'—').join(' · ')||'Tiêu chuẩn';}
- async function generate(manually=false){if(busy||!options)return;const selected=manually?[manual]:selection;if(!selected.length)return;busy=true;err='';try{if(manually){const row=choice(manual);if(!row||!sku.trim())throw Error('Chọn tổ hợp và nhập SKU.');await staff(root(id)+'variants/create','POST',{revision:options.revision,selection:row.selection,sku:sku.trim(),label:label.trim()||null});results=[{index:0,status:'created'}];}else{const result=await staff<{revision:number;results:Result[]}>(root(id)+'combinations/generate','POST',{revision:options.revision,selected:selected.map(x=>choice(x)!.selection)});results=result.results;}resultKind='generation';msg='Đã tạo các phiên bản; xem kết quả bên dưới.';options=null;selection=[];await reload(id);onChange();}catch(e){err=(e as Error).message;}finally{busy=false;}}
+ async function generate(manually=false){
+  if(busy||!options)return;const selected=manually?[manual]:selection;if(!selected.length)return;busy=true;err='';
+  try{
+   if(manually){
+    const row=choice(manual);if(!row||!sku.trim())throw Error('Chọn tổ hợp và nhập SKU.');
+    const combination=labelFor(row.selection);
+    const reply=await staff<{revision:number;variant_id:string;status:string}>(root(id)+'variants/create','POST',{revision:options.revision,selection:row.selection,sku:sku.trim(),label:label.trim()||null});
+    results=labelGenerationResults([{index:0,status:reply.status,variant_id:reply.variant_id}],[combination]);
+   }else{
+    const requested=selected.map(x=>choice(x)!);
+    const labels=requested.map(row=>labelFor(row.selection));
+    const result=await staff<{revision:number;results:Result[]}>(root(id)+'combinations/generate','POST',{revision:options.revision,selected:requested.map(row=>row.selection)});
+    results=labelGenerationResults(result.results,labels);
+   }
+   resultKind='generation';msg='Đã nhận kết quả tạo phiên bản; xem từng kết quả bên dưới.';options=null;selection=[];await reload(id);onChange();
+  }catch(e){err=(e as Error).message;}finally{busy=false;}
+ }
  function edit(r:Row){editId=r.variant_id;price=r.price_vnd;stock=r.stock;active=r.active;makeDefault=defaultId===r.variant_id;}
  async function update(){if(busy||!editId)return;busy=true;err='';try{await staff(root(id)+'typed-variants/'+editId,'PUT',{revision:schema.revision,price_vnd:price,stock,active,...(makeDefault?{default_variant_id:editId}:{})});msg='Đã cập nhật phiên bản.';editId='';await reload(id);onChange();}catch(e){err=(e as Error).message;}finally{busy=false;}}
  function overrideMedia(vid:string,enabled:boolean){if(enabled)mediaOverrides[vid]={ids:[...bulkMedia],primary:bulkPrimary};else delete mediaOverrides[vid];}
@@ -68,7 +84,7 @@
  {#if results.length}<details open><summary>Kết quả từng phiên bản ({results.length})</summary>{#if resultKind==='bulk'}
  {#each groupedResults as group (group.status)}
  <section class="bulk-result-group" aria-label={group.label}><h3>{group.label} ({group.items.length})</h3>{#each group.items as r}<p>{r.index+1}. {group.label} {r.variant_id?rows.find(x=>x.variant_id===r.variant_id)?.sku||r.variant_id:''} {r.error||''}</p>{:else}<p class="muted">Không có mục.</p>{/each}</section>{/each}
- {:else}{#each results as r}<p class="generation-result">{r.index+1}. {r.status==='created'?'Đã tạo':r.status==='existing'?'Đã tồn tại':r.status==='updated'?'Đã cập nhật':'Thất bại'} {r.variant_id?rows.find(x=>x.variant_id===r.variant_id)?.sku||r.variant_id:''} {r.error||''}</p>{/each}{/if}</details>{/if}
+ {:else}{#each results as r}<p class="generation-result">{r.index+1}. {#if r.combinationLabel}<strong>{r.combinationLabel}</strong> · {/if}{r.status==='created'?'Đã tạo':r.status==='existing'?'Đã tồn tại':r.status==='updated'?'Đã cập nhật':'Thất bại'} {r.variant_id?rows.find(x=>x.variant_id===r.variant_id)?.sku||r.variant_id:''} {r.error||''}</p>{/each}{/if}</details>{/if}
  <details class="technical-scope" bind:open={technicalOpen}><summary>Định nghĩa kỹ thuật</summary>{#if technicalOpen}<TechnicalEditor {id} {disabled} onChange={()=>{void reload(id);onChange();}}/>{/if}</details>
  <div class="variants-heading"><div><h2>Các phiên bản</h2><p class="muted">{rows.length} phiên bản đã lưu</p></div><div class="default-summary"><small>Phiên bản hiển thị đầu tiên</small><strong>{defaultId?(rows.find(r=>r.variant_id===defaultId)?.label||'Chưa đọc được phiên bản mặc định đã chọn'):'Chưa chọn phiên bản mặc định'}</strong></div></div>
  <div class="variant-columns" aria-hidden="true"><span>Phiên bản · SKU</span><span>Giá bán / quy cách</span><span>Trạng thái</span><span>Thao tác</span></div>
