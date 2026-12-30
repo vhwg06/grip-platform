@@ -55,6 +55,11 @@ async fn build_choice(db:&mut PgConnection,did:Uuid,kind:&str,target:Option<&str
  if !active&&!old.iter().any(|d|d.definition_id==did&&d.values.iter().any(|o|o.key==key)){return Err(bad("INVALID_DIMENSION_VALUE"))}
  Ok(Choice{value:v.clone(),label,key,active,reference_id:refid})
 }
+// Pack dimensions determine the selling unit, so a display label or a
+// reference to another master kind cannot stand in for a Pack identity.
+fn pack_dimension_role_allowed(role:&str,kind:&str,target:Option<&str>)->bool{
+ role!="pack"||(kind=="master_reference"&&target==Some("pack"))
+}
 async fn set_schema(State(a):State<App>,Path(pid):Path<String>,Json(req):Json<SchemaIn>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;let status=guard(&mut tx,&pid,req.revision).await?;let old=schema(&mut tx,&pid).await?;
  if req.dimensions.len()>12{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}
@@ -66,6 +71,7 @@ async fn set_schema(State(a):State<App>,Path(pid):Path<String>,Json(req):Json<Sc
  let (code,label,active,kind,target):(String,String,bool,String,Option<String>)=sqlx::query_as("SELECT code,name,active,value_kind,target_kind FROM catalog_refs WHERE id=$1 AND kind='definition' FOR SHARE").bind(i.definition_id).fetch_optional(&mut *tx).await?.ok_or_else(||bad("ATTRIBUTE_DEFINITION_NOT_FOUND"))?;
  if !active&&!old.iter().any(|x|x.definition_id==i.definition_id){return Err(bad("ATTRIBUTE_DEFINITION_INACTIVE"))}
  let fixed:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_fixed_values WHERE product_id=$1 AND definition_id=$2 UNION ALL SELECT 1 FROM catalog_technical_definitions WHERE product_id=$1 AND definition_id=$2)").bind(&pid).bind(i.definition_id).fetch_one(&mut *tx).await?;if fixed{return Err(bad("ATTRIBUTE_SCOPE_CONFLICT"))}
+ if !pack_dimension_role_allowed(&i.role,&kind,target.as_deref()){return Err(bad("MASTER_KIND_MISMATCH"))}
  let mut values=vec![];let mut keys=BTreeSet::new();for value in &i.values{let o=build_choice(&mut tx,i.definition_id,&kind,target.as_deref(),value,&old).await?;if !keys.insert(o.key.clone()){return Err(bad("INVALID_DIMENSION_VALUE"))}values.push(o)}
  built.push(Dim{definition_id:i.definition_id,code,label,role:i.role.clone(),active,kind,values});
  }
@@ -167,6 +173,16 @@ mod tests{
  use super::*;
  fn d(code:&str,n:i32)->Dim{Dim{definition_id:Uuid::new_v4(),code:code.into(),label:code.into(),role:"other".into(),kind:"text".into(),active:true,
  values:(0..n).map(|i|Choice{value:json!(format!("Choice {i}")),label:i.to_string(),key:format!("t:choice {i}"),active:true,reference_id:None}).collect()}}
+ #[test]fn pack_dimension_role_requires_pack_master_reference(){
+  assert!(pack_dimension_role_allowed("pack","master_reference",Some("pack")));
+  assert!(!pack_dimension_role_allowed("pack","master_reference",Some("material")));
+  assert!(!pack_dimension_role_allowed("pack","master_reference",Some("finish")));
+  assert!(!pack_dimension_role_allowed("pack","master_reference",None));
+  assert!(!pack_dimension_role_allowed("pack","enum",None));
+  assert!(!pack_dimension_role_allowed("pack","number",None));
+  assert!(pack_dimension_role_allowed("other","master_reference",Some("material")));
+  assert!(pack_dimension_role_allowed("finish","enum",None));
+ }
  #[test]fn typed_lengths_are_exact_and_bounded(){assert_eq!(length(&json!({"amount":1.25,"unit":"cm"})).unwrap().0,length(&json!({"amount":12.5,"unit":"mm"})).unwrap().0);assert!(length(&json!({"amount":1,"unit":"kg"})).is_none());}
  #[test]fn typed_canonical_is_order_independent_and_escaped(){let a=d("Z",1);let b=d("A",1);let mut sel=Selection::new();sel.insert(a.definition_id.to_string(),json!("choice 0"));sel.insert(b.definition_id.to_string(),json!(" CHOICE   0 "));
  let one=exact(&[a.clone(),b.clone()],&sel,false).map(|(k,_)|k).ok().unwrap();let two=exact(&[b,a],&sel,false).map(|(k,_)|k).ok().unwrap();assert_eq!(one,two);assert!(one.starts_with("A="));assert_ne!(esc("a|b"),esc("a%7Cb"));}
