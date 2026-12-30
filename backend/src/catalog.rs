@@ -5,18 +5,32 @@ use serde::Deserialize;
 use std::collections::HashSet;
 use unicode_normalization::UnicodeNormalization;
 #[derive(Deserialize,Default)] pub struct Filter{q:Option<String>,category:Option<String>}
+// Legacy public compatibility responses must use the same sale-ready identities as /catalog/products.
+// Internal 0/1 stock placeholders preserve the existing shopper_projection boolean availability shape;
+// no raw quantity is needed in the public compatibility query or its cache.
+const PUBLIC_COMPAT:&str="SELECT p.id,p.slug,p.name,p.category,p.description,dv.price_vnd,p.status,p.image,
+ CASE WHEN bool_or(coalesce(i.qty,0)>0) THEN 1 ELSE 0 END AS stock,
+ jsonb_agg(jsonb_build_object('id',v.variant_id,'label',v.label,'price_vnd',v.price_vnd,
+ 'stock',CASE WHEN coalesce(i.qty,0)>0 THEN 1 ELSE 0 END,'sku',v.sku,
+ 'finish',v.finish,'size',v.size_label,'pack',v.pack,'pack_details',v.pack_details) ORDER BY v.variant_id) AS variants,
+ p.default_variant_id,p.revision,p.warranty_summary
+ FROM products p JOIN catalog_public_ready_variants dv ON (dv.product_id,dv.variant_id)=(p.id,p.default_variant_id)
+ JOIN catalog_public_ready_variants v ON v.product_id=p.id
+ LEFT JOIN inventory i ON (i.product_id,i.variant_id)=(v.product_id,v.variant_id)
+ WHERE p.status='published'";
+const PUBLIC_COMPAT_GROUP:&str=" GROUP BY p.id,dv.price_vnd ";
 pub async fn products(State(a):State<App>,Query(f):Query<Filter>)->Result<Json<Vec<serde_json::Value>>>{
- let mut r=a.cache.clone();let n:Option<u64>=r.get("grip:catalog:generation").await.unwrap_or(None);let key=format!("grip:catalog:all:pack-v2:{}",n.unwrap_or(0));
+ let mut r=a.cache.clone();let n:Option<u64>=r.get("grip:catalog:generation").await.unwrap_or(None);let key=format!("grip:catalog:all:public-ready-v3:{}",n.unwrap_or(0));
  let cached:Option<String>=r.get(&key).await.unwrap_or(None);
  let mut items=if let Some(v)=cached.and_then(|s|serde_json::from_str::<Vec<Product>>(&s).ok()){v}else{
- let v=sqlx::query_as::<_,Product>("SELECT * FROM catalog_projection WHERE status='published' ORDER BY CASE id WHEN 'moc' THEN 0 WHEN 'noma' THEN 1 WHEN 'cella' THEN 2 ELSE 3 END, id").fetch_all(&a.db).await?;
+ let v=sqlx::query_as::<_,Product>(&format!("{PUBLIC_COMPAT}{PUBLIC_COMPAT_GROUP} ORDER BY CASE p.id WHEN 'moc' THEN 0 WHEN 'noma' THEN 1 WHEN 'cella' THEN 2 ELSE 3 END, p.id")).fetch_all(&a.db).await?;
  if let Ok(s)=serde_json::to_string(&v){let _:redis::RedisResult<()>=r.set_ex(key,s,30).await;}v};
  if let Some(q)=f.q{let q=q.to_lowercase();items.retain(|p|p.name.to_lowercase().contains(&q)||p.description.to_lowercase().contains(&q));}if let Some(c)=f.category{items.retain(|p|p.category==c);}Ok(Json(items.into_iter().map(shopper_projection).collect()))
 }
 fn shopper_projection(p:Product)->serde_json::Value{
  let available=p.stock>0;let mut out=serde_json::to_value(p).unwrap();let obj=out.as_object_mut().unwrap();obj.remove("stock");obj.remove("revision");obj.insert("available".into(),available.into());if let Some(v)=obj.get_mut("variants").and_then(|v|v.as_array_mut()){
  for item in v{if let Some(o)=item.as_object_mut(){let qty=o.remove("stock").and_then(|n|n.as_i64()).unwrap_or(0);o.insert("available".into(),(qty>0).into());}}}out}
-pub async fn product(State(a):State<App>,Path(id):Path<String>)->Result<Json<serde_json::Value>>{Ok(Json(shopper_projection(sqlx::query_as("SELECT * FROM catalog_projection WHERE (id=$1 OR slug=$1) AND status='published' ORDER BY (id=$1) DESC LIMIT 1").bind(id).fetch_one(&a.db).await?)))}
+pub async fn product(State(a):State<App>,Path(id):Path<String>)->Result<Json<serde_json::Value>>{Ok(Json(shopper_projection(sqlx::query_as(&format!("{PUBLIC_COMPAT} AND (p.id=$1 OR p.slug=$1){PUBLIC_COMPAT_GROUP} ORDER BY (p.id=$1) DESC LIMIT 1")).bind(id).fetch_one(&a.db).await?)))}
 pub async fn staff_products(State(a):State<App>)->Result<Json<Vec<Product>>>{Ok(Json(sqlx::query_as("SELECT * FROM catalog_projection ORDER BY name,id").fetch_all(&a.db).await?))}
 fn validate(p:&ProductInput)->Result<()>{
  if !valid_id(&p.id)||!p.slug.as_ref().is_none_or(|s|valid_id(s))||!text_in(&p.name,0,160)||!text_in(&p.category,1,120)||!text_in(&p.description,0,5000)||!(0..=1_000_000_000_000).contains(&p.price_vnd)||!(0..=1000000).contains(&p.stock)||!matches!(p.status.as_str(),"draft"|"published"|"archived")||p.variants.len()>64{return Err(bad("Dữ liệu sản phẩm không hợp lệ."))}
