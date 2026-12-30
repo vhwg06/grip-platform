@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, mutate, projectDoc, publicItems, saveDraft, schedule, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -120,4 +120,29 @@ test('optional SEO metadata validates field-specific Unicode code point limits m
   assert.deepEqual(validDocument(invalid,false),[description]);
   invalid.seo_description='';
   assert.deepEqual(validDocument(invalid,true),[]);
+});
+
+test('related readiness preserves published IDs and slugs, identifies stale/self references and distinguishes unavailable projection',()=>{
+  const self={...d,id:'self',slug:'self-live',featured_rank:null};
+  const published={...d,id:'other',slug:'other-live',featured_rank:null};
+  const draft={...d,slug:'self-draft',blocks:[
+    {kind:'related',value:'other'},
+    {kind:'related',value:'other-live'},
+    {kind:'related',value:'withdrawn'},
+    {kind:'related',value:'self'},
+    {kind:'related',value:'self-live'},
+    {kind:'related',value:''}
+  ]};
+  const items=[self,published];
+  assert.deepEqual(relatedReferenceIssues(draft,items,'self'),[
+    'Khối 3 (Nội dung liên quan): nội dung tham chiếu không còn được xuất bản. Chọn nội dung khác hoặc bỏ khối.',
+    'Khối 4 (Nội dung liên quan): không thể trỏ về chính nội dung đang biên tập. Chọn nội dung khác hoặc bỏ khối.',
+    'Khối 5 (Nội dung liên quan): không thể trỏ về chính nội dung đang biên tập. Chọn nội dung khác hoặc bỏ khối.'
+  ]);
+  assert.deepEqual(validDocument(draft,false),[]);
+  assert.deepEqual(relatedReferenceIssues(draft,[],'self',false),[1,2,3,4,5].map(i=>'Khối '+i+' (Nội dung liên quan): chưa xác nhận được nội dung công khai. Đọc lại trạng thái công khai.'));
+  draft.blocks[2].value='other';
+  draft.blocks[3].value='other-live';
+  draft.blocks[4].value='other';
+  assert.deepEqual(relatedReferenceIssues(draft,items,'self'),[]);
 });
