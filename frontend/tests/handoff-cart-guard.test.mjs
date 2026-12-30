@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {cartReplacementSnapshot,handoffCartGate} from '../src/features/accountbiz/handoff-cart-guard.ts';
+import {cartReplacementSnapshot,handoffCartGate,createHandoffAttemptGuard} from '../src/features/accountbiz/handoff-cart-guard.ts';
 
 const cart=Object.freeze([
  Object.freeze({key:'fixture-variant-a',quantity:2,price:1000}),
@@ -42,4 +42,24 @@ test('cleared confirmation is not reusable if a later cart is nonempty',()=>{
  assert.equal(handoffCartGate(cart,0,original),'ready');
  assert.equal(handoffCartGate(cart,0,null),'confirm');
  assert.equal(handoffCartGate([],0,original),'ready');
+});
+
+test('canceled attempt cannot become current when the same request is revisited',()=>{
+ const guard=createHandoffAttemptGuard();
+ const original=guard.start();
+ assert.equal(guard.current(original),true);
+ guard.invalidate();
+ assert.equal(guard.current(original),false);
+ const revisited=guard.start();
+ assert.equal(guard.current(original),false);
+ assert.equal(guard.current(revisited),true);
+});
+
+test('superseding attempt invalidates previous token without relying on cart confirmation',()=>{
+ const guard=createHandoffAttemptGuard();
+ const first=guard.start(),second=guard.start();
+ assert.equal(guard.current(first),false);
+ assert.equal(guard.current(second),true);
+ guard.invalidate();
+ assert.equal(guard.current(second),false);
 });
