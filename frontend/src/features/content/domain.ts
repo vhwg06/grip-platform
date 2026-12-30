@@ -2,6 +2,12 @@
 export type Kind = 'article'|'guide'|'landing';
 export type BlockType = 'heading'|'paragraph'|'callout'|'product'|'products'|'media'|'category'|'related'|'business';
 export type Block = {kind:BlockType; value:string; alt?:string};
+export type MediaUploadTarget={path:string;documentId:string;epoch:number;index:number;block:Block};
+/** Uploaded media belongs to the exact editor/block that requested it, not
+ * whatever block happens to occupy that index after an async response. */
+export function mediaUploadTargetMatches(target:MediaUploadTarget,path:string,documentId:string,epoch:number,blocks:readonly Block[]):boolean{
+ return target.path===path&&target.documentId===documentId&&target.epoch===epoch&&blocks[target.index]===target.block&&target.block.kind==='media';
+}
 export type Doc = {slug:string; title:string; summary:string; kind:Kind; tags:string[]; blocks:Block[]; seo_title?:string; seo_description?:string};
 export type Status = 'draft'|'published'|'unpublished'|'archived';
 export type PublicItem = Doc & {id:string; featured_rank:number|null};

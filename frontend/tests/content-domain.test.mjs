@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, canConfirmPublicationAction, canSaveDraft, categoryPickerOptions, classifyDraftSaveReadback, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, scheduleFieldErrors, schedulePublicationBlockers, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, canConfirmPublicationAction, canSaveDraft, categoryPickerOptions, classifyDraftSaveReadback, editorialMediaProjection, findPublic, matchesScheduleFilter, mediaUploadTargetMatches, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, scheduleFieldErrors, schedulePublicationBlockers, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -217,4 +217,20 @@ test('schedule publish consumes the same current saved readiness while unpublish
  const readyIssues=[...validDocument(ready,true),...relatedReferenceIssues(ready,[],'one')];
  assert.deepEqual(readyIssues,[]);
  assert.deepEqual(schedulePublicationBlockers(later,readyIssues),[]);
+});
+
+test('media upload acknowledgement belongs to exact editor generation and original media block',()=>{
+ const block={kind:'media',value:'/assets/a.png',alt:'Ảnh A'};
+ const paragraph={kind:'paragraph',value:'Mở đầu'};
+ const blocks=[paragraph,block];
+ const target={path:'/admin/content/one',documentId:'one',epoch:3,index:1,block};
+ assert.equal(mediaUploadTargetMatches(target,target.path,'one',3,blocks),true);
+ assert.equal(mediaUploadTargetMatches(target,'/admin/content/two','one',3,blocks),false);
+ assert.equal(mediaUploadTargetMatches(target,target.path,'two',3,blocks),false);
+ assert.equal(mediaUploadTargetMatches(target,target.path,'one',4,blocks),false);
+ assert.equal(mediaUploadTargetMatches(target,target.path,'one',3,[paragraph,{...block}]),false);
+ assert.equal(mediaUploadTargetMatches(target,target.path,'one',3,[paragraph]),false);
+ assert.equal(mediaUploadTargetMatches(target,target.path,'one',3,[block,paragraph]),false);
+ block.kind='paragraph';
+ assert.equal(mediaUploadTargetMatches(target,target.path,'one',3,blocks),false);
 });
