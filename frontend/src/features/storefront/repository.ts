@@ -1,4 +1,5 @@
 import { products, type CatalogProduct, type CatalogVariant, type Filters, type Offer,type TypedDim, type Info, type GalleryImage } from './catalog';
+import {validatedStartingPrice} from './similar-price';
 import { isLive, apiBase } from '../../lib/api-config';
 interface Model {id:string;slug:string;default_variant_id:string;name:string;category:string;description:string;warranty_summary?:string|null;price_vnd:number;image?:string|null;variant_count:number;merchandising?:CatalogProduct["merchandising"]}
 type DetailDto={fixed_values?:CatalogProduct["fixedValues"];typed_dimensions?:TypedDim[]|null;model:Model;variants:CatalogVariant[];gallery:GalleryImage[];information:Info[];related:{slug:string;name:string;reason:string}[]};
@@ -72,6 +73,6 @@ export function fulfillmentOptions(zone:string,signal:AbortSignal):Promise<{opti
 }
 
 export async function curatedSuggestions(slug:string,signal:AbortSignal):Promise<CatalogProduct[]>{
- const rows=await request<{model:Model;reason:string}[]>('/catalog/products/'+encodeURIComponent(slug)+'/recommendations',signal);
- return rows.map(({model,reason})=>({...fromModel(model),reason}));
+ const rows=await request<{model:Model;reason:string;starting_price_vnd?:unknown}[]>('/catalog/products/'+encodeURIComponent(slug)+'/recommendations',signal);
+ return rows.map(({model,reason,starting_price_vnd})=>{const p=fromModel(model);return {...p,reason,startingPrice:validatedStartingPrice(starting_price_vnd,p.price,p.variantCount)}});
 }
