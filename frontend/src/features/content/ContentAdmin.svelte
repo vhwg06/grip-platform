@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
  import {contentApi,ContentError,type StaffItem} from './repository';
- import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,seoFieldErrors,canConfirmPublicationAction,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
+ import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
@@ -14,7 +14,7 @@
  let operation=$state<Operation|null>(null),failedOperation=$state<Operation|null>(null),loadFailed=$state(false),uncertain=$state(false),projectionStale=$state(false),projectionWarning=$state(''),reloadConfirm=$state(false),conflict=$state(false);
  const operationNames:Record<Operation,string>={save:'lưu bản nháp',publish:'xuất bản',unpublish:'ngừng xuất bản',archive:'lưu trữ nội dung',schedule:'lưu lịch',cancelSchedule:'hủy lịch',feature:'cập nhật vị trí nổi bật',refresh:'đọc lại trạng thái',upload:'tải ảnh',taxonomy:'lưu phân loại'};
  let tagName=$state(''),tags=$state<string[]>([...taxonomy]),pickerQuery=$state(''),query=$state(''),typeFilter=$state(''),statusFilter=$state('active'),scheduleFilter=$state<ScheduleFilter>(''),tagFilter=$state(''),draft=$state<Doc>(blank()),currentId=$state(''),revision=$state(0);
- let activeBlock=$state<number|null>(null),scheduleOpen=$state(false);
+ let activeBlock=$state<number|null>(null),scheduleOpen=$state(false),pendingSave=$state<DraftSaveIntent|null>(null);
  let pubTime=$state(''),offTime=$state(''),scheduleIssues=$state<ScheduleFieldErrors>({publish:'',unpublish:''}),rank=$state<number|undefined>(undefined),action=$state<PublicationIntent|null>(null),newBlock=$state<BlockType>('paragraph'),removing=$state<number|null>(null),cancelSchedule=$state(false);
  const segments=$derived(path.split('?')[0].split('/').filter(Boolean)),id=$derived(segments[2]||''),preview=$derived(segments[3]==='preview'),source=$derived(data.find(x=>x.id===id));
  const creating=$derived(id==='new'),curation=$derived(id==='featured');
@@ -25,9 +25,10 @@
  const structureTitle=$derived(draft.kind==='guide'?'Các bước hướng dẫn':draft.kind==='landing'?'Cấu trúc trang biên tập':'Cấu trúc nội dung');
  const editorTitle=$derived(draft.kind==='guide'?'Biên tập hướng dẫn':draft.kind==='landing'?'Biên tập trang biên tập':'Biên tập bài viết ý tưởng');
  const liveSource=$derived(source?.status==='published'&&!projectionStale?published.find(x=>x.id===source?.id):undefined);
- const locked=$derived(source?.status==='archived'||working);
+ const locked=$derived(source?.status==='archived'||working||!!pendingSave);
+ const saveAllowed=$derived(canSaveDraft(working,uncertain,conflict,source?.status==='archived',!!pendingSave));
  const unsaved=$derived(!creating&&!!source&&JSON.stringify(documentOf(draft))!==JSON.stringify(documentOf(source)));
- const lifecycleLocked=$derived(working||unsaved||uncertain||conflict);
+ const lifecycleLocked=$derived(working||unsaved||uncertain||conflict||!!pendingSave);
  const typeChoices:{kind:Kind;label:string;description:string}[]=[
   {kind:'article',label:'Bài viết ý tưởng',description:'Câu chuyện, ngữ cảnh và sản phẩm liên quan.'},
   {kind:'guide',label:'Hướng dẫn',description:'Giúp người đọc đưa ra một quyết định cụ thể.'},
@@ -68,7 +69,7 @@
  function url(id:string,suffix=''){return '#/admin/content/'+encodeURIComponent(id)+suffix;}
  let epoch=0;
  async function load(){const ticket=++epoch;waiting=true;error='';unauthorized=false;loadFailed=false;
-  try{const [a,b,c,t,opts]=await Promise.all([contentApi.inventory(),contentApi.public(),listCatalog(new AbortController().signal),contentApi.taxonomy(),contentApi.categories()]);if(ticket!==epoch)return false;data=a;published=b;if(!editing){uncertain=false;conflict=false;failedOperation=null;}projectionStale=false;projectionWarning='';catalog=c;tags=t;categories=opts;return true;}
+  try{const [a,b,c,t,opts]=await Promise.all([contentApi.inventory(),contentApi.public(),listCatalog(new AbortController().signal),contentApi.taxonomy(),contentApi.categories()]);if(ticket!==epoch)return false;data=a;published=b;if(!editing&&!pendingSave){uncertain=false;conflict=false;failedOperation=null;}projectionStale=false;projectionWarning='';catalog=c;tags=t;categories=opts;return true;}
   catch(e){if(ticket===epoch){setError(e);loadFailed=true;}return false;}finally{if(ticket===epoch)waiting=false;}}
  onMount(()=>{const mq=window.matchMedia('(max-width:760px)');const update=()=>filtersOpen=!mq.matches;update();mq.addEventListener('change',update);void load();return()=>{mq.removeEventListener('change',update);epoch++;};});
  $effect(()=>{if(waiting)return;const key=id;if(creating){
@@ -79,8 +80,8 @@
   try{published=await contentApi.public();projectionStale=false;projectionWarning='';}
   catch{published=[];projectionStale=true;projectionWarning=acknowledged?'Thao tác đã được ghi nhận, nhưng chưa đọc lại được trạng thái công khai. Không cần gửi lại thao tác.':'Chưa đọc lại được trạng thái công khai. Kiểm tra lại trước khi dựa vào bản công khai.';}
  }
- async function command(fn:()=>Promise<StaffItem>,success:string,op:Operation){
-  if(working||((uncertain||conflict)&&op!=='save'))return;
+ async function command(fn:()=>Promise<StaffItem>,success:string,op:Operation,saveIntent?:DraftSaveIntent){
+  if(working||uncertain||pendingSave||(conflict&&op!=='save'))return;
   if(conflict&&op==='save'){error='Bản đã lưu đã thay đổi. Đọc lại bản đã lưu trước khi ghi đè.';return;}
   const fromPath=path,wasCreating=creating;begin(op);action=null;
   try{
@@ -89,13 +90,30 @@
    uncertain=false;conflict=false;error='';failedOperation=null;
    if(path===fromPath){reset(r);message=success;if(wasCreating)location.hash=url(r.id).slice(1);}
    operation='refresh';await refreshProjection(true);
-  }catch(e){failed(e,op);}finally{end();}
+  }catch(e){failed(e,op);if(op==='save'&&uncertain&&saveIntent)pendingSave=saveIntent;}finally{end();}
  }
  async function restoreProjection(){if(working)return;begin('refresh');try{await refreshProjection();if(!projectionStale)message='Đã đọc lại trạng thái công khai.';}finally{end();}}
  /** Read back the authoritative row after an uncertain response; never repeat
   * the mutation automatically or overwrite unsaved local work. */
+ async function readPendingSave(){
+  if(working||!pendingSave)return;
+  const intent=pendingSave,fromPath=path,local=documentOf(draft);
+  begin('refresh');
+  try{
+   const rows=await contentApi.inventory();data=rows;await refreshProjection();
+   const result=classifyDraftSaveReadback(intent,rows),sameEditor=path===fromPath&&path===intent.path&&editing;
+   pendingSave=null;uncertain=false;conflict=false;
+   if(result.kind==='matched'){
+    if(sameEditor){const changed=JSON.stringify(local)!==JSON.stringify(intent.document);reset(result.row);if(changed)draft=local;if(intent.creating)location.hash=url(result.row.id).slice(1);message=changed?'Bản đã lưu khớp nội dung đã gửi. Thay đổi đang nhập vẫn chưa được lưu.':'Đã đọc lại bản đã lưu khớp nội dung đã gửi.';}
+    else message='Đã đọc lại bản đã lưu trước khớp nội dung đã gửi. Không thay đổi bản đang nhập.';
+   }else if(result.kind==='unchanged')message='Đã đọc lại bản đã lưu; chưa thấy revision mới. Yêu cầu chưa được gửi lại.';
+   else if(result.kind==='missing'&&intent.creating)message='Không tìm thấy bản nháp theo đường dẫn đã gửi. Chưa gửi lại yêu cầu; có thể thử lưu lại sau khi kiểm tra.';
+   else{if(sameEditor){conflict=true;error=result.kind==='missing'?'Không tìm thấy bản ghi đã gửi. Giữ thay đổi đang nhập và trở lại kho nội dung.':'Bản ghi tìm được không khớp nội dung đã gửi. Giữ thay đổi đang nhập và kiểm tra bản đã lưu.';}else message='Bản lưu trước cần kiểm tra ở kho nội dung. Yêu cầu chưa được gửi lại.';}
+  }catch(e){setError(e);uncertain=true;}finally{end();}
+ }
  async function readCurrent(){
   if(working)return;
+  if(pendingSave)return readPendingSave();
   const fromPath=path,wasCreating=creating,local=documentOf(draft),hadUnsaved=unsaved,priorRevision=revision,priorId=id;
   begin('refresh');
   try{
@@ -119,8 +137,9 @@
  }
  function askReload(){if(unsaved||(creating&&!!draft.title.trim()))reloadConfirm=true;else void reloadSaved();}
  function save(){
+  if(!saveAllowed)return;
   const errs=validDocument(draft,false,undefined,tags);if(errs.length){message='';error=errs.join(' ');failedOperation='save';return;}
-  const d=documentOf(draft);return command(()=>creating?contentApi.create(d):contentApi.save(id,revision,d),'Đã lưu bản nháp.','save');
+  const d=documentOf(draft),intent:DraftSaveIntent={path,id,revision,creating,document:d};return command(()=>intent.creating?contentApi.create(d):contentApi.save(intent.id,intent.revision,d),'Đã lưu bản nháp.','save',intent);
  }
  function checkSchedule(publishAt=pubTime,unpublishAt=offTime){scheduleIssues=scheduleFieldErrors(publishAt,unpublishAt,source?.status??'draft',Date.now());}
  function schedule(){
@@ -178,7 +197,8 @@
  {:else}
  {#if !isLive}<p class="demo">Chế độ mẫu · Thay đổi chỉ lưu trên trình duyệt này.</p>{/if}
  {#if operation}<div class="operation-progress" role="status" aria-live="polite"><span aria-hidden="true" class="progress-dot"></span>Đang {operationNames[operation]}…</div>{/if}
- {#if error}<div class="operation-error" role="alert"><h2>{failedOperation?'Không thể '+operationNames[failedOperation]:'Cần kiểm tra lại'}</h2><p>{error}</p>{#if failedOperation==='save'}<p>Thay đổi chưa lưu vẫn còn trên màn hình.</p>{/if}{#if uncertain}<p>Chưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi lại thao tác.</p>{/if}<div class="recovery-actions">{#if uncertain}<Button compact variant="secondary" onclick={editing?readCurrent:load}>Đọc lại trạng thái</Button>{/if}{#if failedOperation==='save'&&!conflict}<Button compact variant="secondary" onclick={save}>Thử lưu lại</Button>{/if}{#if conflict||(!failedOperation&&editing)}<Button compact variant="secondary" onclick={askReload}>Tải lại bản đã lưu</Button>{/if}{#if !editing&&!uncertain}<Button compact variant="secondary" onclick={load}>Tải lại</Button>{/if}</div>{#if reloadConfirm}<div class="confirm"><p>Thay đổi chưa lưu sẽ không được giữ lại khi tải bản đã lưu. Bạn muốn tiếp tục?</p><Button compact onclick={reloadSaved}>Xác nhận tải lại</Button><Button compact variant="ghost" onclick={()=>reloadConfirm=false}>Giữ thay đổi</Button></div>{/if}</div>{/if}
+ {#if pendingSave}<div class="operation-error" role="status"><p>Chưa xác nhận kết quả lưu bản nháp theo đường dẫn {pendingSave.document.slug}. Bản đang nhập được giữ nguyên; đọc lại kết quả trước khi gửi yêu cầu mới.</p><Button compact variant="secondary" disabled={working} onclick={readPendingSave}>Đọc lại kết quả lưu</Button></div>{/if}
+ {#if error}<div class="operation-error" role="alert"><h2>{failedOperation?'Không thể '+operationNames[failedOperation]:'Cần kiểm tra lại'}</h2><p>{error}</p>{#if failedOperation==='save'}<p>{uncertain?'Bản đang nhập vẫn được giữ trong lúc xác nhận kết quả.':'Thay đổi chưa lưu vẫn còn trên màn hình.'}</p>{/if}{#if uncertain}<p>Chưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi lại thao tác.</p>{/if}<div class="recovery-actions">{#if uncertain&&!pendingSave}<Button compact variant="secondary" onclick={editing?readCurrent:load}>Đọc lại trạng thái</Button>{/if}{#if failedOperation==='save'&&!uncertain&&!conflict&&!pendingSave}<Button compact variant="secondary" onclick={save}>Thử lưu lại</Button>{/if}{#if conflict||(!failedOperation&&editing)}<Button compact variant="secondary" onclick={askReload}>Tải lại bản đã lưu</Button>{/if}{#if !editing&&!uncertain}<Button compact variant="secondary" onclick={load}>Tải lại</Button>{/if}</div>{#if reloadConfirm}<div class="confirm"><p>Thay đổi chưa lưu sẽ không được giữ lại khi tải bản đã lưu. Bạn muốn tiếp tục?</p><Button compact onclick={reloadSaved}>Xác nhận tải lại</Button><Button compact variant="ghost" onclick={()=>reloadConfirm=false}>Giữ thay đổi</Button></div>{/if}</div>{/if}
  {#if message}<p class="ok" role="status">{message}</p>{/if}
  {#if projectionWarning}<div class="projection-warning" role="status"><p>{projectionWarning}</p><Button compact variant="secondary" disabled={working} onclick={restoreProjection}>Đọc lại trạng thái công khai</Button></div>{/if}
  {#if curation}
@@ -224,13 +244,13 @@
   <div class="type-cards">{#each typeChoices as t}<a class="type-card" href={url('new')+'?kind='+t.kind} aria-label={'Chọn '+t.label}><div><h2>{t.label}</h2><p>{t.description}</p></div><span>Chọn</span></a>{/each}</div><p class="inventory-note">Nổi bật là curation riêng, không phải loại nội dung.</p></section></div>
  {:else if preview&&source}
   <a class="back" href={url(id)}>← Quay lại bản nháp</a><Reading doc={source} items={published} products={catalog} {categories} preview />
- {:else if editing&&(creating||source)}
+ {:else if editing&&(creating||source||(conflict&&currentId===id))}
   <div class="editor-workspace">
    <div class="editor-toolbar"><nav class="editor-crumb" aria-label="Đường dẫn nội dung"><a href="#/admin/content" class="back">← Kho nội dung</a><span> / {formType}</span></nav>
     <div class="editor-actions">
-     <StatusBadge tone={source?.status==='published'?'success':'neutral'}>{source?statuses[source.status]:'Bản nháp'}</StatusBadge>
+     <StatusBadge tone={source?.status==='published'?'success':'neutral'}>{source?statuses[source.status]:creating?'Bản nháp':'Chưa xác nhận'}</StatusBadge>
      {#if source}<a class="toolbar-link" href={url(id,'/preview')}>Xem trước bản đã lưu →</a>{/if}
-     <Button compact variant="secondary" onclick={save} disabled={locked||conflict}>{operation==='save'?'Đang lưu…':'Lưu bản nháp'}</Button>
+     <Button compact variant="secondary" onclick={save} disabled={!saveAllowed}>{operation==='save'?'Đang lưu…':'Lưu bản nháp'}</Button>
      {#if source&&source.status!=='archived'}
       <Button compact variant="secondary" disabled={lifecycleLocked} onclick={goSchedule}>Lên lịch</Button>
       <Button compact disabled={publicationContext.locked||!!issues.length} onclick={()=>requestAction('publish')}>Xuất bản ngay</Button>
@@ -286,7 +306,7 @@
      <section class="setting-card"><h3>SEO</h3><fieldset disabled={locked}><Input label="Tiêu đề SEO" value={draft.seo_title??''} error={seoIssues.title} oninput={e=>draft.seo_title=e.currentTarget.value}/><Input label="Mô tả SEO" value={draft.seo_description??''} error={seoIssues.description} oninput={e=>draft.seo_description=e.currentTarget.value}/></fieldset></section>
      {#if draft.kind==='guide'||draft.kind==='landing'}<section class="setting-card"><h3>{draft.kind==='guide'?'Định hướng quyết định':'Điều kiện hiển thị'}</h3><p class="muted">{draft.kind==='guide'?'Dùng tiêu đề, giới thiệu và các khối theo thứ tự để hướng dẫn một quyết định cụ thể.':'Liên kết nội dung và sản phẩm hiện còn công khai; nổi bật không thay thế xuất bản.'}</p></section>{/if}
      <section class="setting-card publication-card"><h3>Xuất bản</h3>
-      {#if !source}<p>Lưu bản nháp để xem trước và xuất bản.</p>
+      {#if !source}<p>{creating?'Lưu bản nháp để xem trước và xuất bản.':'Chưa đọc được bản ghi. Giữ nội dung đang nhập và kiểm tra kho nội dung.'}</p>
       {:else}<StatusBadge tone={source.status==='published'?'success':'neutral'}>{statuses[source.status]}</StatusBadge>
        <p class="muted">{source.status==='published'?'Bản công khai chỉ thay đổi khi xuất bản.':'Bản nháp chưa hiển thị công khai.'}</p>
        {#if source.has_draft_changes&&source.status==='published'}<p>Bản đã lưu có thay đổi chưa xuất bản.</p>{/if}
