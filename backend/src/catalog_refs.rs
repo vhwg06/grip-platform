@@ -3,7 +3,7 @@ use crate::common::{App,Result,bad,conflict,notfound,text_in,valid_id};
 use axum::{Json,Router,extract::{Path,State},routing::get};
 use serde::{Deserialize,Serialize};
 use serde_json::{Value,json};
-use sqlx::{FromRow,Postgres,Transaction};
+use sqlx::{FromRow,PgConnection,Postgres,Transaction};
 use uuid::Uuid;
 type Tx<'a>=Transaction<'a,Postgres>;
 #[derive(FromRow,Serialize)]
@@ -86,6 +86,80 @@ async fn fixed_set(State(a):State<App>,Path((pid,did)):Path<(String,Uuid)>,Json(
  let rev:i64=sqlx::query_scalar("UPDATE products SET revision=revision+1 WHERE id=$1 RETURNING revision").bind(&pid).fetch_one(&mut *tx).await?;sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=$1").bind(&pid).execute(&mut *tx).await?;
  tx.commit().await?;crate::common::increment_catalog(&a).await;Ok(Json(json!({"definition_id":did,"value":normalized,"reference_id":target,"revision":rev})))
 }
+// ProductModel measurements are distinct from fixed attributes and SKU dimensions.
+// V1 supports the pinned SRS overallLength only, using the same exact length scale.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LengthInput{value:serde_json::Number,unit:String}
+fn explicit_length<'de,D:serde::Deserializer<'de>>(d:D)->std::result::Result<Option<LengthInput>,D::Error>{Option::<LengthInput>::deserialize(d)}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct MeasurementsInput{revision:i64,#[serde(rename="overallLength",deserialize_with="explicit_length")]overall_length:Option<LengthInput>}
+#[derive(Serialize)]
+pub struct MeasurementValue{pub value:serde_json::Number,pub unit:&'static str}
+#[derive(Serialize)]
+pub struct ProductMeasurements{#[serde(rename="overallLength")]pub overall_length:Option<MeasurementValue>}
+#[derive(Serialize)]
+struct StaffMeasurements{revision:i64,measurements:ProductMeasurements}
+fn normalize_overall_length(input:&LengthInput)->Result<i64>{
+ if !matches!(input.unit.as_str(),"mm"|"cm"){return Err(bad("INVALID_LENGTH_UNIT"))}
+ crate::catalog_dimensions::length(&json!({"amount":input.value,"unit":input.unit})).map(|(n,_)|n).ok_or_else(||bad("INVALID_LENGTH_VALUE"))
+}
+fn canonical_measurements(scaled:Option<i64>)->ProductMeasurements{
+ ProductMeasurements{overall_length:scaled.map(|n|{
+  let whole=n/1_000_000;let fraction=n%1_000_000;
+  let value=if fraction==0{serde_json::Number::from(whole)}else{
+   let text=format!("{whole}.{fraction:06}");
+   text.trim_end_matches('0').parse::<serde_json::Number>().expect("nonnegative canonical length is a JSON number")
+  };
+  MeasurementValue{value,unit:"mm"}
+ })}
+}
+pub async fn product_measurements(db:&mut PgConnection,pid:&str)->Result<ProductMeasurements>{
+ let scaled=sqlx::query_scalar::<_,i64>("SELECT overall_length_scaled FROM catalog_product_measurements WHERE product_id=$1").bind(pid).fetch_optional(db).await?;
+ Ok(canonical_measurements(scaled))
+}
+async fn measurements_get(State(a):State<App>,Path(pid):Path<String>)->Result<Json<StaffMeasurements>>{
+ let mut tx=a.db.begin().await?;
+ let revision=sqlx::query_scalar::<_,i64>("SELECT revision FROM products WHERE id=$1 FOR SHARE").bind(&pid).fetch_optional(&mut *tx).await?.ok_or_else(notfound)?;
+ let measurements=product_measurements(&mut tx,&pid).await?;tx.commit().await?;
+ Ok(Json(StaffMeasurements{revision,measurements}))
+}
+async fn measurements_put(State(a):State<App>,Path(pid):Path<String>,Json(input):Json<MeasurementsInput>)->Result<Json<StaffMeasurements>>{
+ let scaled=input.overall_length.as_ref().map(normalize_overall_length).transpose()?;
+ let mut tx=a.db.begin().await?;
+ let (status,current):(String,i64)=sqlx::query_as("SELECT status,revision FROM products WHERE id=$1 FOR UPDATE").bind(&pid).fetch_optional(&mut *tx).await?.ok_or_else(notfound)?;
+ if status=="archived"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE"))}
+ if current!=input.revision{return Err(conflict("STALE_PRODUCT_MODEL"))}
+ if let Some(n)=scaled{
+  sqlx::query("INSERT INTO catalog_product_measurements(product_id,overall_length_scaled) VALUES($1,$2) ON CONFLICT(product_id) DO UPDATE SET overall_length_scaled=excluded.overall_length_scaled").bind(&pid).bind(n).execute(&mut *tx).await?;
+ }else{sqlx::query("DELETE FROM catalog_product_measurements WHERE product_id=$1").bind(&pid).execute(&mut *tx).await?;}
+ let revision:i64=sqlx::query_scalar("UPDATE products SET revision=revision+1 WHERE id=$1 RETURNING revision").bind(&pid).fetch_one(&mut *tx).await?;
+ sqlx::query("UPDATE catalog_model_schema SET revision=revision+1 WHERE product_id=$1").bind(&pid).execute(&mut *tx).await?;
+ tx.commit().await?;crate::common::increment_catalog(&a).await;
+ Ok(Json(StaffMeasurements{revision,measurements:canonical_measurements(scaled)}))
+}
+#[cfg(test)]
+mod measurement_tests{
+ use super::*;
+ #[test]fn overall_length_is_exact_and_canonical(){
+  let mm:LengthInput=serde_json::from_value(json!({"value":12.5,"unit":"mm"})).unwrap();
+  let cm:LengthInput=serde_json::from_value(json!({"value":1.25,"unit":"cm"})).unwrap();
+  let n=normalize_overall_length(&mm).ok().unwrap();
+  assert_eq!(normalize_overall_length(&cm).ok(),Some(n));
+  assert_eq!(n,12500000);
+  assert_eq!(serde_json::to_value(canonical_measurements(Some(n))).unwrap(),json!({"overallLength":{"value":12.5,"unit":"mm"}}));
+  assert_eq!(serde_json::to_value(canonical_measurements(Some(200000000))).unwrap(),json!({"overallLength":{"value":200,"unit":"mm"}}));
+  assert_eq!(serde_json::to_value(canonical_measurements(None)).unwrap(),json!({"overallLength":null}));
+ }
+ #[test]fn measurement_rejects_incompatible_negative_and_implicit_clear(){
+  let read=|v|serde_json::from_value::<LengthInput>(v).unwrap();
+  assert!(matches!(normalize_overall_length(&read(json!({"value":20,"unit":"kg"}))),Err(e) if e.1=="INVALID_LENGTH_UNIT"));
+  assert!(matches!(normalize_overall_length(&read(json!({"value":-1,"unit":"mm"}))),Err(e) if e.1=="INVALID_LENGTH_VALUE"));
+  assert!(serde_json::from_value::<MeasurementsInput>(json!({"revision":2})).is_err());
+  assert!(serde_json::from_value::<MeasurementsInput>(json!({"revision":2,"overallLength":null})).unwrap().overall_length.is_none());
+ }
+}
 #[derive(Deserialize)]struct PackInput{revision:i64,pack_id:Uuid}
 async fn pack_set(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json(v):Json<PackInput>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;
@@ -107,7 +181,7 @@ async fn pack_set(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json
  tx.commit().await?;crate::common::increment_catalog(&a).await;Ok(Json(json!({"revision":revision,"variant_id":vid,"pack_id":r.id,"pack":r.name})))
 }
 async fn refuse_delete(State(a):State<App>,Path(id):Path<Uuid>)->Result<Json<Value>>{let r=sqlx::query_as::<_,Ref>("SELECT * FROM catalog_refs WHERE id=$1").bind(id).fetch_optional(&a.db).await?.ok_or_else(notfound)?;Err(conflict(if r.kind=="option"&&r.ever_used{"ATTRIBUTE_OPTION_IN_USE"}else{"REFERENCE_DELETE_NOT_SUPPORTED"}))}
-pub fn staff()->Router<App>{Router::new().route("/admin/references",get(list).post(create)).route("/admin/references/{id}",axum::routing::put(edit).delete(refuse_delete)).route("/admin/products/{pid}/fixed-values",get(fixed_list)).route("/admin/products/{pid}/fixed-values/{did}",axum::routing::put(fixed_set)).route("/admin/products/{pid}/typed-variants/{vid}/pack",axum::routing::put(pack_set)).route("/admin/products/{id}/readiness",get(readiness_one)).route("/admin/readiness/products",get(readiness_list))}
+pub fn staff()->Router<App>{Router::new().route("/admin/references",get(list).post(create)).route("/admin/references/{id}",axum::routing::put(edit).delete(refuse_delete)).route("/admin/products/{pid}/fixed-values",get(fixed_list)).route("/admin/products/{pid}/fixed-values/{did}",axum::routing::put(fixed_set)).route("/admin/products/{pid}/measurements",get(measurements_get).put(measurements_put)).route("/admin/products/{pid}/typed-variants/{vid}/pack",axum::routing::put(pack_set)).route("/admin/products/{id}/readiness",get(readiness_one)).route("/admin/readiness/products",get(readiness_list))}
 
 #[derive(Clone,Debug,Serialize)]
 pub struct ReadinessIssue{pub code:&'static str,pub scope:&'static str,pub target_id:String,pub section:&'static str,pub field:&'static str,pub message:&'static str}
