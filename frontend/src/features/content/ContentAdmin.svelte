@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
  import {contentApi,ContentError,type StaffItem} from './repository';
- import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
+ import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
@@ -130,7 +130,7 @@
  async function place(r:StaffItem,rank:number|null){if(working||uncertain||conflict)return;begin('feature');try{const updated=await contentApi.feature(r.id,r.revision,rank);data=data.map(x=>x.id===updated.id?updated:x);delete placementRanks[r.id];message='Đã cập nhật vị trí nổi bật.';operation='refresh';await refreshProjection(true);}catch(e){failed(e,'feature');}finally{end();}}
  function toggleTag(t:string){draft.tags=draft.tags.includes(t)?draft.tags.filter(x=>x!==t):[...draft.tags,t];}
  function blockElement(n:number){return document.getElementById('content-block-'+n);}
- async function openBlock(n:number){activeBlock=n;removing=null;await tick();const el=blockElement(n);el?.scrollIntoView({block:'nearest'});el?.querySelector<HTMLElement>('textarea,input:not([type="hidden"]),select')?.focus();}
+ async function openBlock(n:number){activeBlock=n;removing=null;pickerQuery='';await tick();const el=blockElement(n);el?.scrollIntoView({block:'nearest'});el?.querySelector<HTMLElement>('textarea,input:not([type="hidden"]),select')?.focus();}
  async function closeBlock(n:number){activeBlock=null;await tick();blockElement(n)?.querySelector<HTMLElement>('.edit-block')?.focus();}
  async function moveBlock(n:number,by:number){const other=n+by;if(other<0||other>=draft.blocks.length)return;
   [draft.blocks[n],draft.blocks[other]]=[draft.blocks[other],draft.blocks[n]];
@@ -245,8 +245,14 @@
         {#if b.kind==='product'||b.kind==='products'}<Input label="Lọc sản phẩm theo tên" type="search" bind:value={pickerQuery}/>{/if}
         {#if b.kind==='product'}<label>Sản phẩm<select aria-label="Sản phẩm" bind:value={b.value}><option value="">Chọn sản phẩm</option>{#if b.value&&!catalog.some(p=>p.id===b.value)}<option value={b.value} disabled>Sản phẩm không khả dụng</option>{/if}{#each catalog.filter(p=>p.id===b.value||pickerProducts.some(x=>x.id===p.id)) as p}<option value={p.id}>{p.name}</option>{/each}</select></label>
         {:else if b.kind==='products'}<div class="tags">{#each catalog.filter(p=>b.value.split(',').includes(p.id)||pickerProducts.some(x=>x.id===p.id)) as p}<label><input type="checkbox" checked={b.value.split(',').includes(p.id)} onchange={()=>toggleProduct(i,p.id)}/>{p.name}</label>{/each}</div>{#each b.value.split(',').filter(key=>key&&!catalog.some(p=>p.id===key)) as key}<div class="missing-ref"><span>Sản phẩm tham chiếu không khả dụng</span><button type="button" onclick={()=>toggleProduct(i,key)}>Bỏ tham chiếu</button></div>{/each}
-        {:else if b.kind==='related'}<label>Nội dung liên quan<select aria-label="Nội dung liên quan" bind:value={b.value}><option value="">Chọn nội dung</option>{#if b.value&&!published.some(r=>r.id===b.value||r.slug===b.value)}<option value={b.value} disabled>Nội dung không khả dụng</option>{/if}{#each published.filter(r=>r.id!==id) as other}<option value={b.value===other.slug?other.slug:other.id}>{other.title}</option>{/each}</select></label>
-        {:else if b.kind==='category'}<label>Danh mục<select aria-label="Danh mục" bind:value={b.value}><option value="all">Tất cả sản phẩm</option>{#if b.value!=='all'&&!resolveCategory(b.value,categories)}<option value={b.value} disabled>Danh mục không khả dụng ({b.value})</option>{/if}{#each categories as c (c.key)}<option value={b.value===c.label?c.label:c.key}>{c.label}</option>{/each}</select></label>
+        {:else if b.kind==='related'}<Input label="Lọc nội dung theo tiêu đề hoặc đường dẫn" type="search" bind:value={pickerQuery}/>
+         {#if !published.some(r=>r.id!==id)}<p role="status" class="muted">Chưa có nội dung đã xuất bản khác để chọn.</p>
+         {:else if pickerQuery.trim()&&!published.some(r=>r.id!==id&&referenceMatches(pickerQuery,r.title,r.slug))}<p role="status" class="muted">Không tìm thấy nội dung phù hợp. Thử từ khóa khác.</p>{/if}
+         <label>Nội dung liên quan<select aria-label="Nội dung liên quan" bind:value={b.value}><option value="">Chọn nội dung</option>{#if b.value&&!published.some(r=>r.id!==id&&(r.id===b.value||r.slug===b.value))}<option value={b.value} disabled>Nội dung không khả dụng</option>{/if}{#each relatedPickerOptions(published,pickerQuery,b.value,id) as other}<option value={b.value===other.slug?other.slug:other.id}>{other.title}</option>{/each}</select></label>
+        {:else if b.kind==='category'}<Input label="Lọc danh mục theo tên" type="search" bind:value={pickerQuery}/>
+         {#if !categories.length}<p role="status" class="muted">Chưa có danh mục riêng để chọn. Vẫn có thể chọn Tất cả sản phẩm.</p>
+         {:else if pickerQuery.trim()&&!categories.some(c=>referenceMatches(pickerQuery,c.label,c.key))}<p role="status" class="muted">Không tìm thấy danh mục phù hợp. Thử từ khóa khác.</p>{/if}
+         <label>Danh mục<select aria-label="Danh mục" bind:value={b.value}><option value="all">Tất cả sản phẩm</option>{#if b.value!=='all'&&!resolveCategory(b.value,categories)}<option value={b.value} disabled>Danh mục không khả dụng ({b.value})</option>{/if}{#each categoryPickerOptions(categories,pickerQuery,b.value) as c (c.key)}<option value={b.value===c.label?c.label:c.key}>{c.label}</option>{/each}</select></label>
         {:else if b.kind==='media'}{#if isLive}<label>Ảnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)<input type="file" accept="image/png,image/jpeg,image/webp" onchange={e=>uploadImage(i,e)} disabled={working}/></label>{/if}<Input label="Tài nguyên ảnh" bind:value={b.value}/><Input label="Mô tả thay thế" value={b.alt??''} oninput={e=>b.alt=e.currentTarget.value}/>
 
         {:else}<label>Nội dung<textarea bind:value={b.value} maxlength={5000} rows={b.kind==='paragraph'?4:2}></textarea></label>{/if}

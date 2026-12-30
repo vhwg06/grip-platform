@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, editorialMediaProjection, findPublic, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, referenceMatches, relatedPickerOptions, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -45,4 +45,25 @@ test('private draft preview retains valid incomplete media without relaxing publ
   }
   assert.equal(editorialMediaProjection({kind:'media',value:'bad-path'},true),undefined);
   assert.equal(editorialMediaProjection({kind:'paragraph',value:'/assets/chair.webp'},true),undefined);
+});
+
+test('canonical content reference pickers search Vietnamese labels and preserve selected legacy or canonical references',()=>{
+  const categories=[{key:'bench',label:'Ghế băng'},{key:'sofa',label:'Ghế sofa'},{key:'storage',label:'Tủ lưu trữ'}];
+  assert.ok(referenceMatches('  ghe bang ',categories[0].label));
+  assert.deepEqual(categoryPickerOptions(categories,'ghe bang',''),[categories[0]]);
+  assert.deepEqual(categoryPickerOptions(categories,'ghe bang','sofa'),[categories[0],categories[1]]);
+  assert.deepEqual(categoryPickerOptions(categories,'no match','Tủ lưu trữ'),[categories[2]]);
+  assert.deepEqual(categoryPickerOptions(categories,'no match','missing'),[]);
+  assert.deepEqual(categoryPickerOptions([],'','all'),[]);
+  const items=[
+    {...d,id:'self',slug:'bai-dang-sua',title:'Ghế băng hiện tại'},
+    {...d,id:'other',slug:'chon-ghe-bang',title:'Chọn ghế băng'},
+    {...d,id:'other2',slug:'luu-tru',title:'Sắp xếp & lưu trữ'}
+  ];
+  assert.deepEqual(relatedPickerOptions(items,'ghe bang','', 'self'),[items[1]]);
+  assert.deepEqual(relatedPickerOptions(items,'ghe bang','luu-tru','self'),[items[1],items[2]]);
+  assert.deepEqual(relatedPickerOptions(items,'no match','other2','self'),[items[2]]);
+  assert.deepEqual(relatedPickerOptions(items,'no match','self','self'),[]);
+  assert.deepEqual(relatedPickerOptions(items,'no match','missing','self'),[]);
+  assert.deepEqual(relatedPickerOptions([items[0]],'','self','self'),[]);
 });
