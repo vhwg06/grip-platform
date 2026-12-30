@@ -7,7 +7,6 @@
  type Selection={product_id:string;variant_id:string};type List={id:string;name:string;is_default:boolean;share_ref:string|null;items:string[];selections:Selection[]};
  let {url}:{url:URL}=$props();let selectedId=$derived(url.searchParams.get('list')??'default'),share=$derived(url.searchParams.get('share'));
  let lists=$state<List[]>([]),remote=$state<{name:string;selections:Selection[]}|null>(null),linked=$derived(lists.find(l=>l.id===selectedId));
- let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(projectionReady?selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id);return {...i,p,selected,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}):[]);
  let manage=$state(false),expanded=$state(false);
  let createTrigger=$state<HTMLButtonElement>(),createPanel=$state<HTMLDivElement>();
  async function openCreate(){if(busy||loading||share)return;mode='create';title='';await tick();createPanel?.querySelector('input')?.focus();}
@@ -31,6 +30,7 @@
  }
  $effect(()=>{void selectedId;manage=url.searchParams.get('manage')==='1';expanded=false;mode=''});
  let inventory=$state<SavedProduct[]>([]),projectionReady=$state(false),loadRetry=$state(false),started=$state(false),busy=$state(false),loading=$state(true),error=$state(''),mode=$state(''),title=$state(''),note=$state(''),seq=0;
+ let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(projectionReady?selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id);return {...i,p,selected,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}):[]);
  // Owner's saved selection references are already authorized by the private list.
  // When Catalog no longer projects the product, never infer a title, SKU or image.
  const savedReference=(p:string,v:string)=>'Sản phẩm '+p+(v?' · Biến thể '+v:'');
