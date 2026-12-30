@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {runAuthContinuations,continuationNoticeMatches} from '../src/features/accountbiz/auth-continuation.ts';
+import {runAuthContinuations,continuationNoticeMatches,createContinuationGuard} from '../src/features/accountbiz/auth-continuation.ts';
 
 test('failed post-auth continuations are reported independently without replay or skipping later actions',async()=>{
  const calls=[];const back='/catalog?category=bench';
@@ -26,4 +26,14 @@ test('post-auth notice matches only the intended route and authenticated account
  assert.equal(continuationNoticeMatches(notice,'/catalog','a'),false);
  assert.equal(continuationNoticeMatches(notice,'/products/model','b'),false);
  assert.equal(continuationNoticeMatches(notice,'/products/model',undefined),false);
+});
+
+test('the same latched guard reaches callback boundaries and invalidation cannot be undone',async()=>{
+ let current=true;const guard=createContinuationGuard(()=>current),calls=[];
+ const failed=await runAuthContinuations('/cart',[
+  {kind:'saved-list',run:async(_back,check)=>{calls.push(['start',check()]);await Promise.resolve();guard.invalidate();current=true;if(check())calls.push('write')}},
+  {kind:'product-save',run:async()=>{calls.push('next')}}
+ ],guard.check);
+ assert.deepEqual(calls,[['start',true]]);assert.deepEqual(failed,[]);assert.equal(guard.check(),false);
+ const other=createContinuationGuard(()=>current);assert.equal(other.check(),true);current=false;assert.equal(other.check(),false);current=true;assert.equal(other.check(),false);
 });
