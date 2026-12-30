@@ -1,6 +1,9 @@
 <script lang="ts">
   import {groupReference,fulfillmentDate} from './fulfillment-context';
   import {ServiceError} from './api';
+  import {viewer} from '../accountbiz/session';
+  import {createOrderActionScope} from './order-action-scope';
+  import {captureAftersalesSubmission,matchesAftersalesDraft,matchesAftersalesResponse} from './aftersales-submission';
   import type {ApiOrder, ApiReturn, ApiCase, FulfillmentView, OrderService} from './api';
   import {orders,afterSaleRequests,submitMockAfterSale} from './cart';
   import {statusLabel,toView,toRequest,navigate,dateText,errText} from './order-view';
@@ -11,7 +14,8 @@
   const bits=$derived(path.split('/').filter(Boolean));const creating=$derived(bits[1]==='new');const orderId=$derived(creating?bits[2]||'':'');const caseId=$derived(!creating?bits[1]||'':'');
   let liveOrders=$state<ApiOrder[]>([]),liveCases=$state<ApiReturn[]>([]),pending=$state(false),busy=$state(false),error=$state(''),failure=$state(''),nonce=$state(0);
   let supportCases=$state<ApiCase[]>([]),fulfill=$state<FulfillmentView|null>(null);
-  let refreshRequired=$state(false),stale=$state(false);
+  let refreshRequired=$state(false),stale=$state(false),unconfirmed=$state(false);
+  const actorId=$derived($viewer?.id??null),submissionScope=createOrderActionScope();
   let selected=$state(0),quantity=$state(1),reason=$state('');
   const availableOrders=$derived(api?liveOrders:$orders.map(toView));const returns=$derived(api?liveCases:$afterSaleRequests.map(toRequest));
   const cases=$derived([...returns.map(r=>({...r,intent:'return',next_step:''})),...supportCases.map(r=>({...r,reason:r.description}))].sort((a,b)=>b.created_at.localeCompare(a.created_at)));
@@ -25,20 +29,53 @@
   const intent=$derived(intents.some(i=>i[0]===bits[3])?bits[3]:'');
   const permitted=$derived(!!order&&!!item&&(intent==='return'?!!order.can_return&&remaining>0:intent==='missing'?!activeGroups.length:order.status==='delivered'));
   const limit=$derived(intent==='return'?remaining:item?.quantity||0);
-  const canSend=$derived(permitted&&!busy&&!refreshRequired&&Number.isSafeInteger(quantity)&&quantity>0&&quantity<=limit&&reason.trim().length>=(intent==='return'?1:2));
-  $effect(()=>{void path;selected=0;quantity=1;reason='';failure='';stale=false;});
-  $effect(()=>{const id=orderId;void nonce;error='';refreshRequired=false;if(!api)return;let active=true;pending=true;
-    Promise.all([id?api.detail(id).then(o=>[o]):api.list(),api.returns(),api.cases(),id?api.fulfillment(id):Promise.resolve(null)]).then(([o,c,k,f])=>{if(active){liveOrders=o;liveCases=c;supportCases=k;fulfill=f}}).catch(e=>{if(active)error=errText(e)}).finally(()=>{if(active)pending=false});return ()=>{active=false};
+  const canSend=$derived(permitted&&!busy&&!refreshRequired&&!unconfirmed&&Number.isSafeInteger(quantity)&&quantity>0&&quantity<=limit&&reason.trim().length>=(intent==='return'?1:2));
+  $effect(()=>{void path;void actorId;selected=0;quantity=1;reason='';failure='';stale=false;unconfirmed=false;return()=>submissionScope.invalidate();});
+  $effect(()=>{
+    const id=orderId,actor=actorId;void nonce;error='';refreshRequired=false;
+    if(!api)return;
+    let active=true;pending=true;liveOrders=[];liveCases=[];supportCases=[];fulfill=null;
+    const current=()=>active&&actorId===actor;
+    Promise.all([id?api.detail(id).then(o=>[o]):api.list(),api.returns(),api.cases(),id?api.fulfillment(id):Promise.resolve(null)]).then(([o,c,k,f])=>{
+      if(current()){
+        if(id&&o[0]?.id!==id){error='Không xác nhận được đơn hàng hiện tại.';return;}
+        liveOrders=o;liveCases=c;supportCases=k;fulfill=f;
+      }
+    }).catch(e=>{if(current())error=errText(e)}).finally(()=>{if(current())pending=false});
+    return()=>{active=false};
   });
+  const currentDraft=()=>captureAftersalesSubmission(actorId,order?.id,item?.line_id,intent,quantity,reason);
   async function send(e:SubmitEvent){
-    e.preventDefault();if(!order||!item||!canSend||(!api&&intent!=='return'))return;const scope=path;busy=true;failure='';stale=false;
+    e.preventDefault();if(!order||!item||!canSend||(!api&&intent!=='return'))return;
+    const submitted=currentDraft();if(!submitted){failure='Đơn hàng thiếu định danh dòng sản phẩm, chưa thể gửi.';return;}
+    const attempt=submissionScope.start(submitted.orderId,path),service=api;
+    const current=()=>submissionScope.current(attempt,path,order?.id)&&api===service&&matchesAftersalesDraft(submitted,currentDraft());
+    busy=true;failure='';stale=false;unconfirmed=false;
     try{
-      let ref='';
-      if(api){if(!item.line_id)throw new Error('Đơn hàng thiếu định danh dòng sản phẩm, chưa thể gửi.');const r=intent==='return'?await api.requestReturn(order.id,reason,item.line_id,quantity):await api.support(order.id,item.line_id,quantity,intent,reason);ref=r.id;nonce++;}
-      else {const local=$orders.find(o=>o.id===order.id);if(!local)throw new Error('Không tìm thấy đơn hàng.');
-        ref=submitMockAfterSale(local.id,local.lines[selected].key,'return',reason,quantity).id;}
-      if(path===scope)navigate('/aftersales/'+encodeURIComponent(ref));
-     }catch(e){if(path!==scope)return;failure=errText(e);stale=e instanceof ServiceError&&e.status===409;if(api){try{const [o,r,c,f]=await Promise.all([api.detail(order.id),api.returns(),api.cases(),api.fulfillment(order.id)]);if(path===scope){liveOrders=[o];liveCases=r;supportCases=c;fulfill=f}}catch{if(path===scope)refreshRequired=true;}}}finally{busy=false;}
+      let result:ApiReturn|ApiCase;
+      if(service){
+        result=submitted.intent==='return'?await service.requestReturn(submitted.orderId,submitted.reason,submitted.lineId,submitted.quantity):
+          await service.support(submitted.orderId,submitted.lineId,submitted.quantity,submitted.intent,submitted.reason);
+      }else{
+        const local=$orders.find(o=>o.id===submitted.orderId),line=local?.lines.find(l=>l.key===submitted.lineId);
+        if(!local||!line)throw Error('Không tìm thấy sản phẩm đã mua.');
+        result=toRequest(submitMockAfterSale(local.id,line.key,'return',submitted.reason,submitted.quantity));
+      }
+      if(!current())return;
+      if(!matchesAftersalesResponse(submitted,result)){unconfirmed=true;throw Error('Chưa xác minh được mã yêu cầu cho sản phẩm đã chọn.');}
+      nonce++;navigate('/aftersales/'+encodeURIComponent(result.id));
+    }catch(e){
+      if(!current())return;
+      failure=errText(e);stale=e instanceof ServiceError&&e.status===409;
+      if(service){
+        unconfirmed=unconfirmed||!(e instanceof ServiceError)||e.status===0||e.status>=500;
+        refreshRequired=true;
+        try{
+          const [o,r,c,f]=await Promise.all([service.detail(submitted.orderId),service.returns(),service.cases(),service.fulfillment(submitted.orderId)]);
+          if(current()&&o.id===submitted.orderId){liveOrders=[o];liveCases=r;supportCases=c;fulfill=f;refreshRequired=false;}
+        }catch{/* Keep submission blocked until canonical eligibility can be refreshed. */}
+      }
+    }finally{busy=false;}
   }
 </script>
 <div class={["gr-commerce",{narrow:!creating||!!intent,"aftersales-focused":!!intent||!!caseId}]}>
@@ -56,11 +93,11 @@
        <form class="intake-grid" onsubmit={send}>
         {#if item}
         <section class="item-card"><h2>{copy[intent][2]}</h2>
-          {#if order.items.length>1}<label class="field">Sản phẩm<select bind:value={selected} onchange={()=>{quantity=1;failure='';reason=''}}>{#each order.items as l,i}<option value={i}>{l.name}{l.variant_label?' · '+l.variant_label:''}</option>{/each}</select></label>
+          {#if order.items.length>1}<label class="field">Sản phẩm<select bind:value={selected} disabled={busy||unconfirmed} onchange={()=>{quantity=1;failure='';reason=''}}>{#each order.items as l,i}<option value={i}>{l.name}{l.variant_label?' · '+l.variant_label:''}</option>{/each}</select></label>
           {:else}<strong>{item.name}</strong>{#if item.variant_label}<p>{item.variant_label}</p>{/if}{/if}
           <p class="order-meta">Đơn hàng {order.code||order.id} · {dateText(order.created_at)}</p>
           <dl><div><dt>Số lượng đã mua</dt><dd>{item.quantity}</dd></div>{#if intent==='return'}<div><dt>Có thể trả</dt><dd>{order.can_return?remaining:0}</dd></div>{/if}</dl>
-          {#if permitted&&(api||intent==='return')}<div class="qty-field"><label for="aftersales-quantity">{intent==='return'?'Số lượng trả':'Số lượng bị ảnh hưởng'}</label><div class="stepper"><button type="button" aria-label="Giảm số lượng" disabled={busy||quantity<=1} onclick={()=>quantity=Math.max(1,(quantity||1)-1)}>−</button><input id="aftersales-quantity" type="number" min="1" max={limit} bind:value={quantity} step="1" required/><button type="button" aria-label="Tăng số lượng" disabled={busy||quantity>=limit} onclick={()=>quantity=Math.min(limit,(quantity||0)+1)}>+</button></div></div>{/if}
+          {#if permitted&&(api||intent==='return')}<div class="qty-field"><label for="aftersales-quantity">{intent==='return'?'Số lượng trả':'Số lượng bị ảnh hưởng'}</label><div class="stepper"><button type="button" aria-label="Giảm số lượng" disabled={busy||unconfirmed||quantity<=1} onclick={()=>quantity=Math.max(1,(quantity||1)-1)}>−</button><input id="aftersales-quantity" type="number" min="1" max={limit} bind:value={quantity} step="1" required disabled={busy||unconfirmed}/><button type="button" aria-label="Tăng số lượng" disabled={busy||unconfirmed||quantity>=limit} onclick={()=>quantity=Math.min(limit,(quantity||0)+1)}>+</button></div></div>{/if}
         </section>
         {/if}
         <div class="next-stack">
@@ -82,13 +119,13 @@
            {:else if intent==='warranty'}<section class="next-panel"><h2>Phạm vi bảo hành</h2><p>Chưa có quyết định bảo hành. Ngày mua không tự động phê duyệt.</p></section>{/if}
            <section class="reason-panel"><label class="field"><strong>{intent==='return'?'Lý do trả hàng':'Mô tả vấn đề'}</strong>
             <span>{intent==='return'?'Nhập lý do trước khi gửi.':intent==='part'?'Bộ phận nào còn thiếu?':'Cho biết điều đã xảy ra với sản phẩm.'}</span>
-            <textarea required minlength={intent==='return'?1:2} maxlength="500" bind:value={reason} rows="2" placeholder={intent==='return'?'Nhập lý do':'Nhập mô tả'}></textarea></label></section>
+            <textarea required minlength={intent==='return'?1:2} maxlength="500" disabled={busy||unconfirmed} bind:value={reason} rows="2" placeholder={intent==='return'?'Nhập lý do':'Nhập mô tả'}></textarea></label></section>
            {#if intent==='damaged'||intent==='warranty'}<section class="next-panel"><h2>{intent==='damaged'?'Kênh hỗ trợ khả dụng':'Tiếp theo'}</h2><p>Theo dõi bước tiếp theo trong hồ sơ sau mua sau khi gửi mô tả.</p></section>{/if}
            <div class="intake-actions"><Button type="submit" disabled={!canSend}>{busy?'Đang gửi…':intent==='return'?'Gửi yêu cầu trả hàng':'Gửi yêu cầu hỗ trợ'}</Button>
            <small>{intent==='return'?'Gửi yêu cầu không đồng nghĩa với việc hoàn tiền.':'Thông tin sản phẩm lấy từ lịch sử đơn hàng.'}</small></div>
           {/if}
          {/if}
-         {#if failure}<section class="failure-panel"><h2>{stale?'Kiểm tra lại yêu cầu':'Chưa gửi được yêu cầu'}</h2>{#if stale}<p>Trạng thái đã thay đổi. Kiểm tra lại điều kiện trước khi gửi.</p>{/if}<p class="error" role="alert">{failure}</p>{#if refreshRequired}<p>Chưa tải được điều kiện mới nhất. Nội dung đã nhập được giữ lại.</p><Button variant="secondary" onclick={()=>nonce++}>Tải lại điều kiện</Button>{/if}</section>{/if}
+         {#if failure}<section class="failure-panel"><h2>{unconfirmed?'Chưa xác nhận được yêu cầu':stale?'Kiểm tra lại yêu cầu':'Chưa gửi được yêu cầu'}</h2>{#if stale}<p>Trạng thái đã thay đổi. Kiểm tra lại điều kiện trước khi gửi.</p>{/if}<p class="error" role="alert">{failure}</p>{#if unconfirmed}<p>Kiểm tra danh sách yêu cầu trước khi gửi lại để tránh tạo thêm hồ sơ.</p><a href="#/aftersales">Xem yêu cầu đã gửi</a>{/if}{#if refreshRequired}<p>Chưa tải được điều kiện mới nhất. Nội dung đã nhập được giữ lại.</p><Button variant="secondary" disabled={busy} onclick={()=>nonce++}>Tải lại điều kiện</Button>{/if}</section>{/if}
         </div>
        </form>
       </div>
