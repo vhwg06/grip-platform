@@ -31,7 +31,8 @@ export function watchCatalogOfferExpiry(offer:Offer|undefined,onExpiry:()=>void)
   const remaining=catalogOfferExpiryDelay(offer,Date.now());
   if(remaining===undefined)onExpiry();else schedule(remaining);
  },delay)};
- const delay=catalogOfferExpiryDelay(offer,Date.now());
+ const now=Date.now(),delay=catalogOfferExpiryDelay(offer,now);
  if(delay!==undefined)schedule(delay);
+ else if(offer?.validUntil!=null&&Date.parse(offer.validUntil)<=now)onExpiry();
  return ()=>{if(timer!==undefined)clearTimeout(timer)};
 }
