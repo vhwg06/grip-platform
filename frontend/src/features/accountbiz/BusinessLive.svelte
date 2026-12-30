@@ -10,7 +10,7 @@
  import {createBusinessRequestLoader} from './business-request-loader';
  import {cartReplacementSnapshot,handoffCartGate,createHandoffAttemptGuard} from './handoff-cart-guard';
  import {pendingAdds} from '../storefront/pending-add';
- import {captureRequestDecision,matchesDecisionContext,matchesDecisionResponse} from './request-decision';
+ import {captureRequestDecision,matchesDecisionContext,matchesDecisionResponse,handleDecisionFailure} from './request-decision';
  import {intakeScopeKey,initialIntakeDraft,intakeDraftFingerprint,buildIntakePayload,matchesCreatedIntake,type IntakeDraft} from './business-intake-scope';
  let {url}:{url:URL}=$props();let parts=$derived(url.pathname.split('/').filter(Boolean)),page=$derived(parts[1]??'list'),id=$derived(parts[2]??'');
  let type=$derived(url.searchParams.get('type')),source=$derived(url.searchParams.get('source')??'');
@@ -62,10 +62,10 @@
   else{businesses=state.data;active=$viewer&&mem.readContext($viewer.id,state.data);mounted=true;contact=$viewer?.email??'';}
  },messageOf);
  function loadMembership(){void membershipLoader.load(()=>mem.myBusinesses());}
- function load(p:string,rid:string,business:string){err='';cancelHandoffConfirmation();decisionAttempt.invalidate();intakeAttempt.invalidate();handoffProblem=null;
+ function load(p:string,rid:string,business:string,priorError='',recoveryActor?:string){err=priorError;cancelHandoffConfirmation();decisionAttempt.invalidate();intakeAttempt.invalidate();handoffProblem=null;
   return requestLoader.load(async()=>{
    let list:svc.RequestDto[]=[],d:svc.Detail|null=null;
-   if(p==='request'||p==='sent'){if(!rid)throw Error('Thiếu mã yêu cầu.');d=await svc.readRequest(rid);}
+   if(p==='request'||p==='sent'){if(!rid)throw Error('Thiếu mã yêu cầu.');d=await svc.readRequest(rid);if(d?.request?.id!==rid||(recoveryActor!==undefined&&$viewer?.id!==recoveryActor))throw Error('Chưa xác minh được yêu cầu hiện tại.');}
    else if(business&&p==='list')list=await svc.listRequests(business);
    return {rows:list,detail:d};
   });
@@ -92,11 +92,12 @@
  }
  async function openRevision(){if(busy)return;action='revision';await tick();document.querySelector<HTMLTextAreaElement>('.business-revision textarea')?.focus()}
  async function confirm(){
-  if(!detail||busy)return;
+  if(!detail||busy||!$viewer)return;
+  const actorId=$viewer.id,businessId=active?.id??'',decisionPage=page,route=url.pathname+url.search;
   const intent=captureRequestDecision(action,detail.request.id,quotation?.id,revision);
   if(!intent){err=action==='revision'?'Vui lòng nhập nội dung điều chỉnh hợp lệ.':'Không thể xác nhận thao tác này. Vui lòng kiểm tra lại yêu cầu.';return;}
   const token=decisionAttempt.start(),origin=id;
-  const current=()=>decisionAttempt.current(token)&&id===origin&&action===intent.kind&&matchesDecisionContext(intent,detail?.request.id,quotation?.id);
+  const current=()=>decisionAttempt.current(token)&&id===origin&&page===decisionPage&&url.pathname+url.search===route&&$viewer?.id===actorId&&(active?.id??'')===businessId&&action===intent.kind&&matchesDecisionContext(intent,detail?.request.id,quotation?.id);
   busy=true;err='';
   try{
    const result=intent.kind==='revision'?await svc.reviseRequest(intent.requestId,intent.note):
@@ -104,7 +105,12 @@
    if(!current())return;
    if(!matchesDecisionResponse(intent,result?.request?.id)){err='Chưa xác nhận được kết quả cho yêu cầu hiện tại. Vui lòng tải lại yêu cầu.';return;}
    detail=result;revision='';action='';
-  }catch(e){if(current())err=messageOf(e)}finally{busy=false}
+  }catch(e){await handleDecisionFailure(e instanceof ApiError?e.status:undefined,current,()=>{err=messageOf(e)},()=>{
+   // Close the stale confirmation and use the existing canonical read loader.
+   // It removes the old projection while loading and offers only read retry on failure.
+   revision='';
+   return load(decisionPage,origin,businessId,'Yêu cầu hoặc báo giá đã thay đổi. Vui lòng kiểm tra trạng thái mới nhất trước khi xác nhận lại.',actorId);
+  })}finally{busy=false}
  }
  let replacementSnapshot=$state<string|null>(null);
  const handoffAttempt=createHandoffAttemptGuard();
