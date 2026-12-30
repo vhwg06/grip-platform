@@ -4,7 +4,8 @@ import {draft} from './order-view';
 import {clearStaleAssemblyConsent} from './assembly-consent.ts';
 import type {TenderMethod,TenderAttempt} from './api';
 import type {ProductSelection,PackDetails} from './domain';
-export type BusinessSource={businessId:string;businessName?:string;handoffId?:string;quotationRef?:string;returnTo?:string};
+import {purchaseContext,type BusinessSource} from './purchase-context';
+export {purchaseContext,type BusinessSource} from './purchase-context';
 export interface AssemblySelection {product_id:string;variant_id:string;quantity:number}
 export interface AssemblySnapshot extends AssemblySelection {sku:string;name:string;variant_label:string;unit_fee_vnd:number;total_vnd:number}
 export interface FulfillmentInput {zone:string;option_id:string;method:''|'delivery'|'pickup';slot:string;assembly_lines:AssemblySelection[];assembly_unit_fee_vnd:number|null;assembly_consent_key:string|null;alternate_collector:string}
@@ -19,7 +20,6 @@ export const fulfillment=writable(emptySelection());
 export const deliveryOptionsRevision=writable(0);
 /** Server-advertised selected option only, never an accepted checkout quote. */
 export const deliveryPreview=writable<DeliveryOption|null>(null);
-export const purchaseContext=writable<BusinessSource|null>(null);
 export const couponCode=writable('');
 export const acceptedQuote=writable<Accepted|null>(null);
 export const handoffAcknowledgedQuote=writable<string|null>(null);
