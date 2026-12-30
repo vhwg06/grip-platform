@@ -27,6 +27,21 @@ export function categoryPickerOptions(options:readonly CategoryOption[],query:st
 export function relatedPickerOptions(items:readonly PublicItem[],query:string,selected:string,currentId:string){
  return items.filter(r=>r.id!==currentId&&(r.id===selected||r.slug===selected||referenceMatches(query,r.title,r.slug)));
 }
+/** Check related blocks against the same published options used by the editor.
+ * Preserve old slug references as well as canonical IDs. Missing projection is
+ * not evidence that a particular reference was withdrawn. */
+export function relatedReferenceIssues(doc:Doc,items:readonly PublicItem[],currentId:string,projectionKnown=true):string[]{
+ return doc.blocks.flatMap((b,index)=>{
+  if(b.kind!=='related'||!b.value.trim())return [];
+  const field='Khối '+(index+1)+' (Nội dung liên quan): ';
+  if(!projectionKnown)return [field+'chưa xác nhận được nội dung công khai. Đọc lại trạng thái công khai.'];
+  const matches=(r:PublicItem)=>r.id===b.value||r.slug===b.value;
+  if(items.some(r=>r.id!==currentId&&matches(r)))return [];
+  if((currentId&&b.value===currentId)||items.some(r=>r.id===currentId&&matches(r)))
+    return [field+'không thể trỏ về chính nội dung đang biên tập. Chọn nội dung khác hoặc bỏ khối.'];
+  return [field+'nội dung tham chiếu không còn được xuất bản. Chọn nội dung khác hoặc bỏ khối.'];
+ });
+}
 export type Mutation = 'publish'|'unpublish'|'archive';
 export const taxonomy = ['Phòng khách','Phòng ngủ','Phòng bếp','Góc làm việc','Không gian nhỏ','Sắp xếp & lưu trữ','Làm việc tại nhà'] as const;
 export const kinds:Record<Kind,string>={article:'Bài viết',guide:'Cẩm nang',landing:'Bộ chủ đề'};

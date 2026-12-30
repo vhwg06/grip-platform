@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
  import {contentApi,ContentError,type StaffItem} from './repository';
- import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,matchesScheduleFilter,seoFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
+ import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,seoFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
@@ -41,7 +41,7 @@
  let visible=$derived(data.filter(r=>(statusFilter==='active'?r.status!=='archived':!statusFilter||r.status===statusFilter)&&(!typeFilter||r.kind===typeFilter)&&(!tagFilter||r.tags.includes(tagFilter))&&matchesScheduleFilter(r,scheduleFilter)&&(r.title+' '+r.slug).toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi'))));
  const curated=$derived(data.filter(r=>r.status==='published'&&(placementFilter==='all'||(placementFilter==='featured'?(r.featured_rank!==null):(r.featured_rank===null)))).sort((a,b)=>(a.featured_rank??Infinity)-(b.featured_rank??Infinity)||Date.parse(b.updated_at)-Date.parse(a.updated_at)||a.id.localeCompare(b.id)));
  let seoIssues=$derived(seoFieldErrors(draft));
- let productIds=$derived(catalog.map(p=>p.id)),issues=$derived([...validDocument(draft,true,productIds,tags),...draft.blocks.flatMap((b,i)=>b.kind==='category'&&b.value!=='all'&&!resolveCategory(b.value,categories)?['Khối '+(i+1)+': Danh mục tham chiếu không còn khả dụng. Chọn danh mục khác.']:[])]),pickerProducts=$derived(catalog.filter(p=>p.name.toLocaleLowerCase('vi').includes(pickerQuery.toLocaleLowerCase('vi'))));
+ let productIds=$derived(catalog.map(p=>p.id)),issues=$derived([...validDocument(draft,true,productIds,tags),...relatedReferenceIssues(draft,published,creating?'':id,!projectionStale),...draft.blocks.flatMap((b,i)=>b.kind==='category'&&b.value!=='all'&&!resolveCategory(b.value,categories)?['Khối '+(i+1)+': Danh mục tham chiếu không còn khả dụng. Chọn danh mục khác.']:[])]),pickerProducts=$derived(catalog.filter(p=>p.name.toLocaleLowerCase('vi').includes(pickerQuery.toLocaleLowerCase('vi'))));
  // Browser Fetch deliberately does not distinguish a request that never reached
  // the server from a response that was lost. Keep the recovery state separate
  // from the display copy; never interpret these failures as a rejected write.
@@ -142,7 +142,7 @@
  async function deleteBlock(n:number){draft.blocks=draft.blocks.filter((_,i)=>i!==n);if(activeBlock===n)activeBlock=null;else if(activeBlock!==null&&activeBlock>n)activeBlock--;removing=null;await tick();(blockElement(Math.min(n,draft.blocks.length-1))?.querySelector<HTMLElement>('.edit-block')??document.getElementById('content-add-block'))?.focus();}
  function blockLabel(b:Block){
   if(b.kind==='product'||b.kind==='products'){const ids=b.value.split(',').filter(Boolean);return ids.length?ids.map(id=>catalog.find(p=>p.id===id)?.name??'Sản phẩm không khả dụng').join(' · '):'Chưa chọn sản phẩm';}
-  if(b.kind==='related'){return published.find(i=>i.id===b.value||i.slug===b.value)?.title??(b.value?'Nội dung không khả dụng':'Chưa chọn nội dung');}
+  if(b.kind==='related'){return published.find(i=>i.id!==id&&(i.id===b.value||i.slug===b.value))?.title??(b.value?(projectionStale?'Chưa xác nhận nội dung công khai':'Nội dung không khả dụng'):'Chưa chọn nội dung');}
   if(b.kind==='category')return b.value==='all'?'Tất cả sản phẩm':resolveCategory(b.value,categories)?.label??'Danh mục không khả dụng';
   if(b.kind==='media')return b.alt?.trim()|| (b.value?'Thiếu mô tả thay thế':'Chưa chọn hình ảnh');
   return b.value.trim()||'Chưa nhập nội dung';
