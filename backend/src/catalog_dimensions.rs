@@ -90,8 +90,23 @@ async fn set_schema(State(a):State<App>,Path(pid):Path<String>,Json(req):Json<Sc
 fn combos(d:&[Dim])->Result<(usize,Vec<Selection>)>{let mut total=1usize;for dim in d{total=total.checked_mul(dim.values.len()).filter(|n|*n<=1000).ok_or_else(||bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))?}
  let mut rows=vec![BTreeMap::new()];for dim in d{let mut next=Vec::new();for row in rows{for o in &dim.values{let mut x=row.clone();x.insert(dim.definition_id.to_string(),o.value.clone());next.push(x)}}rows=next}Ok((total,rows))}
 async fn known(db:&mut PgConnection,pid:&str)->Result<BTreeMap<String,String>>{Ok(sqlx::query_as::<_,(String,String)>("SELECT canonical,variant_id FROM catalog_variant_tuples WHERE product_id=$1").bind(pid).fetch_all(&mut *db).await?.into_iter().collect())}
+// Resolve the same current fixed Pack identity as catalog_current_variants.
+// A Pack dimension owns selling-unit identity instead of fixed inheritance.
+// The reference lock prevents retirement racing either current read or insert.
+async fn read_inherited_fixed_pack(tx:&mut Tx<'_>,pid:&str,has_pack_dimension:bool)->Result<Option<(String,bool)>>{
+ if has_pack_dimension{return Ok(None)}
+ Ok(sqlx::query_as::<_,(String,bool)>("SELECT r.name,r.active FROM catalog_fixed_values f JOIN catalog_refs d ON d.id=f.definition_id JOIN catalog_refs r ON r.id=f.reference_id WHERE f.product_id=$1 AND d.value_kind='master_reference' AND d.target_kind='pack' AND r.kind='pack' ORDER BY d.position,d.id LIMIT 1 FOR SHARE OF r").bind(pid).fetch_optional(&mut **tx).await?)
+}
+fn combination_preview_status(existing:bool,tuple_active:bool,fixed_pack_retired:bool)->(&'static str,Option<&'static str>){
+ if existing{("existing",None)}
+ else if fixed_pack_retired{("excluded",Some("MASTER_INACTIVE"))}
+ else if !tuple_active{("excluded",None)}
+ else{("new",None)}
+}
 async fn preview(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;let _=model_lock(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;if r==0{return Err(bad("VARIANT_DIMENSION_LOCKED"))}let d=schema(&mut tx,&pid).await?;let stored=known(&mut tx,&pid).await?;let(total,ss)=combos(&d)?;let mut rows=vec![];
- for s in ss{let (k,opts)=exact(&d,&s,true)?;let status=if stored.contains_key(&k){"existing"}else if opts.iter().any(|(d,o)|!d.active||!o.active){"excluded"}else{"new"};rows.push(json!({"selection":s,"canonical":k,"status":status,"variant_id":stored.get(&k)}));}
+ let fixed_pack=read_inherited_fixed_pack(&mut tx,&pid,d.iter().any(|dim|dim.role=="pack")).await?;
+ let fixed_pack_retired=fixed_pack.as_ref().is_some_and(|(_,active)|!*active);
+ for s in ss{let (k,opts)=exact(&d,&s,true)?;let(status,excluded_reason)=combination_preview_status(stored.contains_key(&k),opts.iter().all(|(d,o)|d.active&&o.active),fixed_pack_retired);rows.push(json!({"selection":s,"canonical":k,"status":status,"excluded_reason":excluded_reason,"variant_id":stored.get(&k)}));}
  tx.commit().await?;Ok(Json(json!({"revision":r,"total":total,"warning":if total>100{Some("VARIANT_COMBINATION_WARNING")}else{None},"rows":rows})))}
 // A Pack dimension was validated by exact(..., false). Otherwise the new
 // variant inherits the model's current fixed Pack, which must still be active.
@@ -105,12 +120,9 @@ async fn insert_variant(tx:&mut Tx<'_>,pid:&str,sku:Option<&str>,name:Option<&st
  let label=name.map(str::to_owned).unwrap_or_else(||if opts.is_empty(){"Mặc định".into()}else {opts.iter().map(|(_,o)|o.label.as_str()).collect::<Vec<_>>().join(" · ").chars().take(120).collect()});
  if !text_in(&label,1,120){return Err(bad("INVALID_DIMENSION_VALUE"))}
  let role=|k:&str|opts.iter().find(|(d,_)|d.role==k).map(|(_,o)|o.label.as_str()).unwrap_or("");
- // Resolve the same fixed Pack identity as catalog_current_variants. Keep
- // inactive existing references readable, but do not silently inherit a
- // retired reference on newly created data. Hold the chosen reference read
- // lock until commit so retirement cannot race a successful assignment.
+ // Recheck the current Pack even after a preview: it may have retired.
  let dimension_pack=opts.iter().find(|(d,_)|d.role=="pack").map(|(_,o)|o.label.as_str());
- let fixed_pack:Option<(String,bool)>=if dimension_pack.is_none(){sqlx::query_as("SELECT r.name,r.active FROM catalog_fixed_values f JOIN catalog_refs d ON d.id=f.definition_id JOIN catalog_refs r ON r.id=f.reference_id WHERE f.product_id=$1 AND d.value_kind='master_reference' AND d.target_kind='pack' AND r.kind='pack' ORDER BY d.position,d.id LIMIT 1 FOR SHARE OF r").bind(pid).fetch_optional(&mut **tx).await?}else{None};
+ let fixed_pack=read_inherited_fixed_pack(tx,pid,dimension_pack.is_some()).await?;
  let pack=new_variant_pack_label(dimension_pack,fixed_pack.as_ref().map(|(name,active)|(name.as_str(),*active)))?;
  let exists:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sellable_variants WHERE lower(trim(sku))=$1)").bind(&sku).fetch_one(&mut **tx).await?;
  if exists{return Err(conflict("SKU_ALREADY_EXISTS"))}
@@ -183,6 +195,14 @@ mod tests{
  use super::*;
  fn d(code:&str,n:i32)->Dim{Dim{definition_id:Uuid::new_v4(),code:code.into(),label:code.into(),role:"other".into(),kind:"text".into(),active:true,
  values:(0..n).map(|i|Choice{value:json!(format!("Choice {i}")),label:i.to_string(),key:format!("t:choice {i}"),active:true,reference_id:None}).collect()}}
+ #[test]fn preview_keeps_existing_identity_and_excludes_new_retired_fixed_pack(){
+  assert_eq!(combination_preview_status(true,false,true),("existing",None));
+  assert_eq!(combination_preview_status(true,true,true),("existing",None));
+  assert_eq!(combination_preview_status(false,true,true),("excluded",Some("MASTER_INACTIVE")));
+  assert_eq!(combination_preview_status(false,false,true),("excluded",Some("MASTER_INACTIVE")));
+  assert_eq!(combination_preview_status(false,false,false),("excluded",None));
+  assert_eq!(combination_preview_status(false,true,false),("new",None));
+ }
  #[test]fn new_variant_inheritance_requires_active_fixed_pack(){
   assert_eq!(new_variant_pack_label(None,None).ok(),Some(""));
   assert_eq!(new_variant_pack_label(None,Some(("Hộp 6",true))).ok(),Some("Hộp 6"));
