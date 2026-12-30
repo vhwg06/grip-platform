@@ -1,25 +1,29 @@
 <script lang="ts">
+ import {bindCartPreviewPricing,cartPreviewPricingKey,type CartPreviewPricing} from './cart-preview-pricing';
  import { onMount,tick } from 'svelte';import {get} from 'svelte/store';
  import {cartLines,cartCount,cartSubtotal,updateQuantity,removeLine} from '../commerce/cart';
  import {type CartLine,MAX_QUANTITY,money} from '../commerce/domain';
  import {configurationWithoutPack,packName,packCompositionLabel,packUnit} from '../commerce/purchase-labels';
- import {couponCode,purchaseContext,type Pricing} from '../commerce/checkout-state';import {makeOrderApi} from '../commerce/api';import {apiBase} from '../../lib/api-config';
+ import {couponCode,purchaseContext} from '../commerce/checkout-state';import {makeOrderApi} from '../commerce/api';import {apiBase} from '../../lib/api-config';
  import {cartEligibility,advisoryMessage} from './repository';import type {LocalCartPreview} from './pending-add';
  let {live,preview,onClose}:{live:boolean;preview:LocalCartPreview;onClose:()=>void}=$props();
  let closeButton:HTMLButtonElement,previewRoot:HTMLDivElement,viewLink:HTMLAnchorElement,returnFocus:HTMLElement|null=null,active=true;
- let working=$state(''),message=$state(''),pricing=$state<Pricing|null>(null),priceBusy=$state(false),priceError=$state(false);
+ let working=$state(''),message=$state(''),pricingSnapshot=$state<CartPreviewPricing|null>(null),priceBusy=$state(false),priceError=$state(false);
  let handoff=$derived(!!$purchaseContext?.handoffId),rows=$derived([...$cartLines].sort((a,b)=>Number(b.key===preview.key)-Number(a.key===preview.key)));
+ let currentRequestKey=$derived(cartPreviewPricingKey($cartLines,$couponCode));
+ let currentPricing=$derived(live&&pricingSnapshot?.requestKey===currentRequestKey?pricingSnapshot:undefined);
+ let pricing=$derived(currentPricing?.pricing);
  const api=makeOrderApi(apiBase);
  const qtyFor=(l:CartLine)=>get(cartLines).filter(x=>x.id===l.id&&x.variantId===l.variantId).reduce((n,x)=>n+x.quantity,0);
  const unit=(l:CartLine)=>packName(l.pack)?packUnit(l.pack,l.packDetails):'sản phẩm';
- const priced=(l:CartLine)=>pricing?.lines?.find(x=>x.product_id===l.id&&x.variant_id===l.variantId&&x.quantity===l.quantity);
- const amount=(l:CartLine)=>priced(l)?priced(l)!.effective_unit_vnd*l.quantity-(priced(l)!.coupon_vnd||0):l.price*l.quantity;
+ const priced=(l:CartLine)=>currentPricing?.byKey.get(l.key);
+ const amount=(l:CartLine)=>{const quoted=priced(l);return quoted?quoted.effective_unit_vnd*l.quantity-(quoted.coupon_vnd??0):l.price*l.quantity};
  const subtotal=$derived(pricing?pricing.regular_merchandise_vnd-pricing.automatic_discount_vnd-pricing.coupon_discount_vnd:$cartSubtotal);
  onMount(()=>{returnFocus=document.activeElement instanceof HTMLElement&&document.activeElement!==document.body?document.activeElement:document.querySelector('.purchase-cta');void tick().then(()=>closeButton?.focus({preventScroll:true}));return()=>{active=false};});
  function close(){onClose();void tick().then(()=>{if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});});}
  function escape(e:KeyboardEvent){if(e.key==='Escape'){e.preventDefault();close();}}
- $effect(()=>{const lines=$cartLines,code=$couponCode;pricing=null;priceError=false;priceBusy=false;if(!live||!lines.length)return;
-  let current=true;priceBusy=true;api.price(lines,code).then(result=>{if(current)pricing=result}).catch(()=>{if(current)priceError=true}).finally(()=>{if(current)priceBusy=false});return()=>{current=false};});
+ $effect(()=>{const lines=$cartLines.map(l=>({...l})),code=$couponCode;pricingSnapshot=null;priceError=false;priceBusy=false;if(!live||!lines.length)return;
+  let current=true;priceBusy=true;api.price(lines,code).then(result=>{if(current){const bound=bindCartPreviewPricing(lines,code,result);pricingSnapshot=bound??null;priceError=!bound}}).catch(()=>{if(current)priceError=true}).finally(()=>{if(current)priceBusy=false});return()=>{current=false};});
  async function change(l:CartLine,delta:number){
   if(handoff||working)return;const next=l.quantity+delta;if(next<1||next>MAX_QUANTITY)return;
   message='';if(next<l.quantity||!live){updateQuantity(l.key,next);return;}

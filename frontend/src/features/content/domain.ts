@@ -1,4 +1,5 @@
 /** Content owns editorial composition only. Prices, sellability and product state come from Catalog. */
+import {validScheduleTimezone} from './schedule-time.ts';
 export type Kind = 'article'|'guide'|'landing';
 export type BlockType = 'heading'|'paragraph'|'callout'|'product'|'products'|'media'|'category'|'related'|'business';
 export type Block = {kind:BlockType; value:string; alt?:string};
@@ -11,7 +12,7 @@ export function mediaUploadTargetMatches(target:MediaUploadTarget,path:string,do
 export type Doc = {slug:string; title:string; summary:string; kind:Kind; tags:string[]; blocks:Block[]; seo_title?:string; seo_description?:string};
 export type Status = 'draft'|'published'|'unpublished'|'archived';
 export type PublicItem = Doc & {id:string; featured_rank:number|null};
-export type RecordItem = PublicItem & {status:Status; revision:number; has_draft_changes:boolean; updated_at:string; live_order_at:string|null; publish_at:string|null; unpublish_at:string|null; schedule_error:string|null; live:Doc|null; queued:Doc|null};
+export type RecordItem = PublicItem & {status:Status; revision:number; has_draft_changes:boolean; updated_at:string; live_order_at:string|null; publish_at:string|null; unpublish_at:string|null; schedule_timezone?:string|null; schedule_error:string|null; live:Doc|null; queued:Doc|null};
 export type ScheduleFilter = ''|'pending'|'failed'|'none';
 export function matchesScheduleFilter(row:Pick<RecordItem,'publish_at'|'unpublish_at'|'schedule_error'>,filter:ScheduleFilter):boolean{
   const pending=!!(row.publish_at||row.unpublish_at),failed=!!row.schedule_error;
@@ -163,7 +164,7 @@ export function restorePublicOrder(r:RecordItem):RecordItem{
 export function publicItems(rs:RecordItem[]):PublicItem[]{
   return rs.map(restorePublicOrder).filter(r=>r.status==='published'&&r.live).sort(comparePublicOrder).map(r=>({...documentOf(r.live!),id:r.id,featured_rank:r.featured_rank}));
 }
-export function projectDoc(d:Doc,id:string,now:string):RecordItem{return {...documentOf(d),id,status:'draft',revision:1,updated_at:now,live_order_at:null,has_draft_changes:true,featured_rank:null,live:null,queued:null,publish_at:null,unpublish_at:null,schedule_error:null};}
+export function projectDoc(d:Doc,id:string,now:string):RecordItem{return {...documentOf(d),id,status:'draft',revision:1,updated_at:now,live_order_at:null,has_draft_changes:true,featured_rank:null,live:null,queued:null,publish_at:null,unpublish_at:null,schedule_timezone:null,schedule_error:null};}
 export function assertUniqueSlug(rs:RecordItem[],d:Doc,exclude?:string){if(rs.some(r=>r.id!==exclude && (r.slug===d.slug||r.live?.slug===d.slug||r.queued?.slug===d.slug)))throw Error('Slug đã thuộc về nội dung khác.');}
 export function saveDraft(current:RecordItem,d:Doc,now:string,allowedTags:readonly string[]=taxonomy):RecordItem{
   if(current.status==='archived')throw Error('Nội dung đã lưu trữ, không thể chỉnh sửa.');
@@ -177,24 +178,26 @@ export function mutate(r:RecordItem, action:Mutation,now:string,productIds:strin
   const live=action==='publish'?documentOf(source):null;
   return {...r,live,status:action==='publish'?'published':action==='unpublish'?'unpublished':'archived',
     revision:r.revision+1,updated_at:now,live_order_at:live?now:null,has_draft_changes:!live||JSON.stringify(documentOf(r))!==JSON.stringify(live),featured_rank:live?r.featured_rank:null,
-    publish_at:null,unpublish_at:null,queued:null,schedule_error:null};
+    publish_at:null,unpublish_at:null,schedule_timezone:null,queued:null,schedule_error:null};
 }
 export function setFeaturedRank(r:RecordItem,featured_rank:number|null,now:string):RecordItem{
  if(featured_rank!==null&&(r.status!=='published'||!Number.isInteger(featured_rank)||featured_rank<0||featured_rank>10000))throw Error('Chỉ xếp thứ tự nội dung đã xuất bản.');
  return {...r,revision:r.revision+1,featured_rank,updated_at:now,live_order_at:r.status==='published'?now:null};
 }
-export function schedule(r:RecordItem,publish_at:string|null,unpublish_at:string|null,now:string,productIds:string[],allowedTags:readonly string[]=taxonomy):RecordItem{
+export function schedule(r:RecordItem,publish_at:string|null,unpublish_at:string|null,now:string,productIds:string[],allowedTags:readonly string[]=taxonomy,schedule_timezone:string|null=null):RecordItem{
   if(r.status==='archived')throw Error('Nội dung đã lưu trữ.');
   for(const t of [publish_at,unpublish_at])if(t&&(!Number.isFinite(Date.parse(t))||Date.parse(t)<=Date.parse(now)))throw Error('Lịch phải nằm trong tương lai.');
   if(publish_at&&unpublish_at&&Date.parse(publish_at)>=Date.parse(unpublish_at))throw Error('Thời điểm gỡ phải sau thời điểm xuất bản.');
   if(unpublish_at&&!publish_at&&r.status!=='published')throw Error('Nội dung chưa xuất bản và chưa có lịch xuất bản.');
   if(publish_at){const errors=validDocument(r,true,productIds,allowedTags);if(errors.length)throw Error(errors.join(' '));}
-  return {...r,publish_at,unpublish_at,queued:publish_at?documentOf(r):null,schedule_error:null,updated_at:now,revision:r.revision+1};
+  const zone=publish_at||unpublish_at?schedule_timezone:null;
+  if(zone!==null&&!validScheduleTimezone(zone))throw Error('Múi giờ lên lịch không hợp lệ.');
+  return {...r,publish_at,unpublish_at,schedule_timezone:zone,queued:publish_at?documentOf(r):null,schedule_error:null,updated_at:now,revision:r.revision+1};
 }
 export function applySchedules(rs:RecordItem[],now:string,productIds:string[],allowedTags:readonly string[]=taxonomy):RecordItem[]{
  return rs.map(original=>{let r=original;
-  if(r.publish_at&&Date.parse(r.publish_at)<=Date.parse(now)){const later=r.unpublish_at;try{r={...mutate(r,'publish',now,productIds,r.queued??r,allowedTags),unpublish_at:later};}
-   catch(e){r={...r,publish_at:null,queued:null,unpublish_at:null,schedule_error:e instanceof Error?e.message:'Không thể xuất bản theo lịch.',revision:r.revision+1};}}
+  if(r.publish_at&&Date.parse(r.publish_at)<=Date.parse(now)){const later=r.unpublish_at,zone=r.schedule_timezone??null;try{r={...mutate(r,'publish',now,productIds,r.queued??r,allowedTags),unpublish_at:later,schedule_timezone:later?zone:null};}
+   catch(e){r={...r,publish_at:null,queued:null,unpublish_at:null,schedule_timezone:null,schedule_error:e instanceof Error?e.message:'Không thể xuất bản theo lịch.',revision:r.revision+1};}}
   if(r.unpublish_at&&Date.parse(r.unpublish_at)<=Date.parse(now)&&r.status==='published')r=mutate(r,'unpublish',now,productIds,r,allowedTags);
   return r;
  });

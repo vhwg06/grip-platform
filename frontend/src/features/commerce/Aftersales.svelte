@@ -5,6 +5,7 @@
   import {createOrderActionScope} from './order-action-scope';
   import {captureAftersalesSubmission,matchesAftersalesDraft,matchesAftersalesResponse} from './aftersales-submission';
   import {aftersalesEligibility,aftersalesQuantityLimit,aftersalesReasonMinimum,aftersalesReasonValid} from './aftersales-eligibility';
+  import {readAftersalesCaseIndex,readAftersalesCaseSource} from './aftersales-case-context';
   import type {ApiOrder, ApiReturn, ApiCase, FulfillmentView, OrderService} from './api';
   import {orders,afterSaleRequests,submitMockAfterSale} from './cart';
   import {statusLabel,toView,toRequest,navigate,dateText,errText} from './order-view';
@@ -15,6 +16,7 @@
   const bits=$derived(path.split('/').filter(Boolean));const creating=$derived(bits[1]==='new');const orderId=$derived(creating?bits[2]||'':'');const caseId=$derived(!creating?bits[1]||'':'');
   let liveOrders=$state<ApiOrder[]>([]),liveCases=$state<ApiReturn[]>([]),pending=$state(false),busy=$state(false),error=$state(''),failure=$state(''),nonce=$state(0);
   let supportCases=$state<ApiCase[]>([]),fulfill=$state<FulfillmentView|null>(null);
+  let caseSourceOrder=$state<ApiOrder|null>(null),caseSourcePending=$state(false),caseSourceError=$state(''),caseSourceNonce=$state(0);
   let refreshRequired=$state(false),stale=$state(false),unconfirmed=$state(false);
   const actorId=$derived($viewer?.id??null),submissionScope=createOrderActionScope();
   let selected=$state(0),quantity=$state(1),reason=$state('');
@@ -22,7 +24,8 @@
   const cases=$derived([...returns.map(r=>({...r,intent:'return',next_step:''})),...supportCases.map(r=>({...r,reason:r.description}))].sort((a,b)=>b.created_at.localeCompare(a.created_at)));
   const order=$derived(availableOrders.find(o=>o.id===orderId));const item=$derived(order?.items[selected]);
   const card=$derived(cases.find(r=>r.id===caseId));const remaining=$derived(item?Math.max(0,item.quantity-returns.filter(r=>r.order_id===orderId&&r.line_id===item.line_id&&r.status!=='rejected').reduce((n,r)=>n+(r.quantity||0),0)):0);
-  const cardOrder=$derived(availableOrders.find(o=>o.id===card?.order_id));const cardItem=$derived(cardOrder?.items.find(l=>l.line_id===card?.line_id));
+  const caseSourceId=$derived(!creating?card?.order_id??'':'');
+  const cardOrder=$derived(api?(caseSourceOrder?.id===caseSourceId?caseSourceOrder:null):availableOrders.find(o=>o.id===card?.order_id));const cardItem=$derived(cardOrder?.items.find(l=>l.line_id===card?.line_id));
   const activeGroups=$derived((fulfill?.groups||[]).filter(g=>g.allocations.some(a=>a.line_id===item?.line_id)&&!['completed','cancelled'].includes(g.status)));
   const intents=[['return','Trả sản phẩm'],['damaged','Sản phẩm hư hỏng'],['missing','Thiếu sản phẩm trong đơn'],['part','Thiếu bộ phận sản phẩm'],['quality','Vấn đề chất lượng'],['warranty','Trợ giúp bảo hành']];
   const copy:Record<string,[string,string,string]>={return:['Trả hàng','Chọn sản phẩm, số lượng và lý do cần trả.','Sản phẩm muốn trả'],damaged:['Sản phẩm bị hư hỏng','Xác nhận sản phẩm và mô tả điều đã xảy ra.','Sản phẩm bị hư hỏng'],missing:['Thiếu sản phẩm','Kiểm tra các đợt giao trước khi yêu cầu hỗ trợ.','Sản phẩm chưa thấy trong đơn'],part:['Thiếu bộ phận','Cho biết bộ phận còn thiếu.','Sản phẩm đã nhận'],quality:['Vấn đề chất lượng','Nói cho chúng tôi biết điều đã xảy ra.','Sản phẩm đã mua'],warranty:['Hỗ trợ bảo hành','Xem thông tin đã mua và mô tả vấn đề cần hỗ trợ.','Sản phẩm đã mua']};
@@ -48,12 +51,26 @@
     if(!api)return;
     let active=true;pending=true;liveOrders=[];liveCases=[];supportCases=[];fulfill=null;
     const current=()=>active&&actorId===actor;
-    Promise.all([id?api.detail(id).then(o=>[o]):api.list(),api.returns(),api.cases(),id?api.fulfillment(id):Promise.resolve(null)]).then(([o,c,k,f])=>{
+    // Only intake needs an exact order and fulfillment. The existing case index
+    // is independently available; its detail loads only that case's source.
+    Promise.all([id?api.detail(id).then(o=>[o]):Promise.resolve([]),readAftersalesCaseIndex(api),id?api.fulfillment(id):Promise.resolve(null)]).then(([o,index,f])=>{
       if(current()){
         if(id&&o[0]?.id!==id){error='Không xác nhận được đơn hàng hiện tại.';return;}
-        liveOrders=o;liveCases=c;supportCases=k;fulfill=f;
+        liveOrders=o;liveCases=index.returns;supportCases=index.support;fulfill=f;
       }
     }).catch(e=>{if(current())error=errText(e)}).finally(()=>{if(current())pending=false});
+    return()=>{active=false};
+  });
+  $effect(()=>{
+    const service=api,source=caseSourceId,ref=caseId,actor=actorId;void caseSourceNonce;
+    caseSourceOrder=null;caseSourceError='';caseSourcePending=false;
+    if(!service||!source||!ref)return;
+    let active=true;caseSourcePending=true;
+    const current=()=>active&&api===service&&caseId===ref&&caseSourceId===source&&actorId===actor;
+    void readAftersalesCaseSource(source,key=>service.detail(key))
+      .then(o=>{if(current())caseSourceOrder=o})
+      .catch(e=>{if(current())caseSourceError=errText(e)})
+      .finally(()=>{if(current())caseSourcePending=false});
     return()=>{active=false};
   });
   const currentDraft=()=>captureAftersalesSubmission(actorId,order?.id,item?.line_id,intent,quantity,reason);
@@ -146,7 +163,7 @@
   {:else if caseId}
     {#if card}<div class="case-detail"><header><h1>{card.intent==='return'?'Yêu cầu trả hàng':'Hồ sơ hỗ trợ sau mua'}</h1><p class="muted">Mã này liên kết với đơn hàng và sản phẩm.</p></header>
       <section class="next-panel case-status"><small>Mã yêu cầu</small><strong class="case-ref">{card.id}</strong><small>Trạng thái yêu cầu</small><StatusBadge>{card.status==='received'?'Đã nhận':statusLabel[card.status]||card.status}</StatusBadge><small>Ngày gửi: {dateText(card.created_at)}</small></section>
-      <section class="reason-panel"><h2>Sản phẩm liên quan</h2>{#if cardItem}<p>{cardItem.name} · {cardItem.variant_label||''}{card.quantity?' · Số lượng: '+card.quantity:''}</p>{:else}<p>Thông tin sản phẩm chưa khả dụng.</p>{/if}
+      <section class="reason-panel"><h2>Sản phẩm liên quan</h2>{#if caseSourcePending}<p role="status">Đang tải thông tin đơn hàng nguồn…</p>{:else if caseSourceError}<p class="error" role="alert">Chưa tải được thông tin đơn hàng nguồn. {caseSourceError}</p><Button variant="secondary" onclick={()=>caseSourceNonce++}>Tải lại thông tin đơn hàng</Button>{:else if cardItem}<p>{cardItem.name} · {cardItem.variant_label||''}{card.quantity?' · Số lượng: '+card.quantity:''}</p>{:else}<p>Thông tin sản phẩm chưa khả dụng.</p>{/if}
         {#if cardOrder}<p class="muted">Đơn hàng {cardOrder.code||cardOrder.id}</p>{/if}<dl><dt>Loại yêu cầu</dt><dd>{intents.find(i=>i[0]===card.intent)?.[1]||'Yêu cầu hỗ trợ'}</dd><dt>{card.intent==='return'?'Lý do trả hàng':'Mô tả vấn đề'}</dt><dd>{card.reason}</dd></dl>
       </section>{#if card.next_step}<section class="next-panel"><h2>Bước tiếp theo</h2><p>{card.next_step}</p></section>{/if}
       <a class="action-link" href={'#/orders/'+encodeURIComponent(card.order_id)}>Về đơn hàng</a></div>

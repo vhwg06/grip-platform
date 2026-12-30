@@ -1,5 +1,6 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
+ import {formatScheduledTime} from './schedule-time';
  import {contentApi,ContentError,type StaffItem} from './repository';
  import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,comparePublicOrder,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,schedulePublicationBlockers,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,mediaUploadTargetMatches,type MediaUploadTarget,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
@@ -35,10 +36,9 @@
   {kind:'landing',label:'Trang biên tập',description:'Tuyển chọn nội dung đã xuất bản và điểm đến phù hợp.'}
  ];
  let filtersOpen=$state(true),creationKey=$state<Kind|null>(null);
- const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
- function formatScheduled(value:string){return new Date(value).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+zone;}
+ const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||null;
  function formatUpdated(value:string){return new Date(value).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});}
- function scheduleText(row:StaffItem){return [row.publish_at?'Xuất bản '+formatScheduled(row.publish_at):'',row.unpublish_at?'Gỡ '+formatScheduled(row.unpublish_at):''].filter(Boolean).join(' · ')||'Không có';}
+ function scheduleText(row:StaffItem){return [row.publish_at?'Xuất bản '+formatScheduledTime(row.publish_at,row.schedule_timezone):'',row.unpublish_at?'Gỡ '+formatScheduledTime(row.unpublish_at,row.schedule_timezone):''].filter(Boolean).join(' · ')||'Không có';}
  let visible=$derived(data.filter(r=>(statusFilter==='active'?r.status!=='archived':!statusFilter||r.status===statusFilter)&&(!typeFilter||r.kind===typeFilter)&&(!tagFilter||r.tags.includes(tagFilter))&&matchesScheduleFilter(r,scheduleFilter)&&(r.title+' '+r.slug).toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi'))));
  const curated=$derived(data.filter(r=>r.status==='published'&&(placementFilter==='all'||(placementFilter==='featured'?(r.featured_rank!==null):(r.featured_rank===null)))).sort(comparePublicOrder));
  let seoIssues=$derived(seoFieldErrors(draft));
@@ -153,7 +153,7 @@
    message='';error='Bản đã lưu chưa đủ điều kiện lên lịch xuất bản. Kiểm tra các mục cần xử lý. Hệ thống chưa lưu lịch này.';failedOperation='schedule';return;
   }
   const p=pubTime?new Date(pubTime):null,o=offTime?new Date(offTime):null;
-  return command(()=>contentApi.schedule(id,revision,p?.toISOString()??null,o?.toISOString()??null),'Đã cập nhật lịch.','schedule');
+  return command(()=>contentApi.schedule(id,revision,p?.toISOString()??null,o?.toISOString()??null,zone),'Đã cập nhật lịch.','schedule');
  }
  async function createTag(){if(working||!tagName.trim())return;begin('taxonomy');try{tags=await contentApi.addTag(tagName);tagName='';message='Đã tạo phân loại.';}catch(e){failed(e,'taxonomy');}finally{end();}}
  async function place(r:StaffItem,rank:number|null){if(working||uncertain||conflict)return;begin('feature');try{const updated=await contentApi.feature(r.id,r.revision,rank);data=data.map(x=>x.id===updated.id?updated:x);delete placementRanks[r.id];message='Đã cập nhật vị trí nổi bật.';operation='refresh';await refreshProjection(true);}catch(e){failed(e,'feature');}finally{end();}}
@@ -330,7 +330,7 @@
         {#if issues.length}<div class="validation-panel"><b>Chưa sẵn sàng xuất bản</b><ul class="validation">{#each issues as v}<li>{v}</li>{/each}</ul></div>{:else}<p class="readiness">Đủ điều kiện xuất bản bản đã lưu.</p>{/if}
         {#if source.status==='published'}<Button variant="secondary" disabled={publicationContext.locked} onclick={()=>requestAction('unpublish')}>Ngừng xuất bản</Button>{/if}
         {#if source.publish_at||source.unpublish_at}<div class="schedule-state"><b>Đã lên lịch</b><p class="has-schedule">{scheduleText(source)}</p><small>Bản hiện tại giữ nguyên cho đến thời điểm thực thi.</small><Button compact variant="ghost" onclick={()=>cancelSchedule=true}>Hủy lịch</Button>{#if cancelSchedule}<div class="confirm"><p>Hủy lịch xuất bản và gỡ đang chờ?</p><Button compact onclick={()=>{cancelSchedule=false;void command(()=>contentApi.schedule(id,revision,null,null),'Đã hủy lịch.','cancelSchedule');}}>Xác nhận hủy lịch</Button><Button compact variant="ghost" onclick={()=>cancelSchedule=false}>Giữ lịch</Button></div>{/if}</div>{/if}
-        <details id="publication-schedule" bind:open={scheduleOpen}><summary>Lên lịch</summary><p class="muted">Múi giờ: {zone}</p>
+        <details id="publication-schedule" bind:open={scheduleOpen}><summary>Lên lịch</summary><p class="muted">Nhập giờ theo múi giờ trình duyệt: {zone??'Không xác định'}. Khi lưu, lịch ghi lại múi giờ này; lịch đang chờ ở trên hiển thị theo múi giờ đã lưu.</p>
          <label>Giờ xuất bản<input id="schedule-publish-time" type="datetime-local" bind:value={pubTime} oninput={e=>checkSchedule(e.currentTarget.value,offTime)} aria-invalid={scheduleIssues.publish?'true':undefined} aria-describedby={scheduleIssues.publish?'schedule-publish-error':undefined}/>{#if scheduleIssues.publish}<small id="schedule-publish-error" class="alert">{scheduleIssues.publish}</small>{/if}</label>
          <label>Giờ gỡ<input id="schedule-unpublish-time" type="datetime-local" bind:value={offTime} oninput={e=>checkSchedule(pubTime,e.currentTarget.value)} aria-invalid={scheduleIssues.unpublish?'true':undefined} aria-describedby={scheduleIssues.unpublish?'schedule-unpublish-error':undefined}/>{#if scheduleIssues.unpublish}<small id="schedule-unpublish-error" class="alert">{scheduleIssues.unpublish}</small>{/if}</label>
          

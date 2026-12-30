@@ -20,17 +20,17 @@ pub struct Doc {
 #[derive(sqlx::FromRow)]
 struct Row {
  id:Uuid,draft:DbJson<Doc>,live:Option<DbJson<Doc>>,queued:Option<DbJson<Doc>>,status:String,revision:i64,
- featured_rank:Option<i32>,publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>,
+ featured_rank:Option<i32>,publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>,schedule_timezone:Option<String>,
  schedule_error:Option<String>,updated_at:DateTime<Utc>,live_order_at:Option<DateTime<Utc>>
 }
 #[derive(Serialize)]
 struct Staff {
  id:Uuid,#[serde(flatten)] draft:Doc,status:String,revision:i64,has_draft_changes:bool,featured_rank:Option<i32>,
- publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>,schedule_error:Option<String>,updated_at:DateTime<Utc>,live_order_at:Option<DateTime<Utc>>
+ publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>,schedule_timezone:Option<String>,schedule_error:Option<String>,updated_at:DateTime<Utc>,live_order_at:Option<DateTime<Utc>>
 }
 impl From<Row> for Staff {fn from(r:Row)->Self {
  let dirty=r.live.as_ref().map(|l|&l.0)!=Some(&r.draft.0);
- Self{id:r.id,draft:r.draft.0,status:r.status,revision:r.revision,has_draft_changes:dirty,featured_rank:r.featured_rank,publish_at:r.publish_at,unpublish_at:r.unpublish_at,schedule_error:r.schedule_error,updated_at:r.updated_at,live_order_at:r.live_order_at}
+ Self{id:r.id,draft:r.draft.0,status:r.status,revision:r.revision,has_draft_changes:dirty,featured_rank:r.featured_rank,publish_at:r.publish_at,unpublish_at:r.unpublish_at,schedule_timezone:r.schedule_timezone,schedule_error:r.schedule_error,updated_at:r.updated_at,live_order_at:r.live_order_at}
 }}
 #[derive(Serialize)]
 struct Public {id:Uuid,#[serde(flatten)] doc:Doc, featured_rank:Option<i32>}
@@ -107,11 +107,11 @@ pub async fn apply_due(db:&PgPool)->Result<()>{
   for r in rows {
    let expired:bool=sqlx::query_scalar("SELECT COALESCE($1::timestamptz<=now(),false)").bind(r.unpublish_at).fetch_one(&mut *tx).await?;
    if expired{
-    sqlx::query("UPDATE editorial_content SET live=NULL,live_order_at=NULL,status='unpublished',publish_at=NULL,unpublish_at=NULL,queued=NULL,featured_rank=NULL,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).execute(&mut *tx).await?;
+    sqlx::query("UPDATE editorial_content SET live=NULL,live_order_at=NULL,status='unpublished',publish_at=NULL,unpublish_at=NULL,schedule_timezone=NULL,queued=NULL,featured_rank=NULL,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).execute(&mut *tx).await?;
    }else if let Some(snapshot)=r.queued{
     match check_refs(&mut tx,&snapshot.0).await {
-      Ok(())=>{sqlx::query("UPDATE editorial_content SET live=queued,live_order_at=now(),status='published',publish_at=NULL,queued=NULL,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).execute(&mut *tx).await?;},
-      Err(error) if error.0==axum::http::StatusCode::UNPROCESSABLE_ENTITY => {sqlx::query("UPDATE editorial_content SET queued=NULL,publish_at=NULL,unpublish_at=NULL,schedule_error=$2,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).bind(error.1).execute(&mut *tx).await?;},
+      Ok(())=>{sqlx::query("UPDATE editorial_content SET live=queued,live_order_at=now(),status='published',publish_at=NULL,schedule_timezone=CASE WHEN unpublish_at IS NOT NULL THEN schedule_timezone ELSE NULL END,queued=NULL,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).execute(&mut *tx).await?;},
+      Err(error) if error.0==axum::http::StatusCode::UNPROCESSABLE_ENTITY => {sqlx::query("UPDATE editorial_content SET queued=NULL,publish_at=NULL,unpublish_at=NULL,schedule_timezone=NULL,schedule_error=$2,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).bind(error.1).execute(&mut *tx).await?;},
       Err(error)=>return Err(error)
     }
    }
@@ -190,17 +190,26 @@ async fn save(State(a):State<App>,Path(id):Path<Uuid>,Json(e):Json<Edit>)->Resul
 async fn action(State(a):State<App>,Path((id,op)):Path<(Uuid,String)>,Json(rev):Json<Revision>)->Result<Json<Staff>>{
  apply_due(&a.db).await?;let mut tx=a.db.begin().await?;let prev=lock(&mut tx,id,rev.revision).await?;if prev.status=="archived"{return Err(conflict("Nội dung đã lưu trữ."));}
  let state=match op.as_str(){"publish"=>{check_doc(&prev.draft.0,true)?;check_refs(&mut tx,&prev.draft.0).await?;"published"},"unpublish" if prev.status=="published"=>"unpublished","unpublish"=>return Err(conflict("Nội dung chưa xuất bản.")),"archive"=>"archived",_=>return Err(notfound())};
- let r:Row=sqlx::query_as("UPDATE editorial_content SET live=CASE WHEN $2='published' THEN draft ELSE NULL END,live_order_at=CASE WHEN $2='published' THEN now() ELSE NULL END,status=$2,publish_at=NULL,unpublish_at=NULL,queued=NULL,featured_rank=CASE WHEN $2='published' THEN featured_rank ELSE NULL END,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(state).fetch_one(&mut *tx).await?;
+ let r:Row=sqlx::query_as("UPDATE editorial_content SET live=CASE WHEN $2='published' THEN draft ELSE NULL END,live_order_at=CASE WHEN $2='published' THEN now() ELSE NULL END,status=$2,publish_at=NULL,unpublish_at=NULL,schedule_timezone=NULL,queued=NULL,featured_rank=CASE WHEN $2='published' THEN featured_rank ELSE NULL END,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(state).fetch_one(&mut *tx).await?;
  tx.commit().await?;Ok(Json(r.into()))
 }
-#[derive(Deserialize)]struct Schedule{revision:i64,publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>}
+// The timezone is presentation metadata for the scheduled absolute instant.
+// Old clients without a zone remain valid; null is honestly unknown, not a guess.
+fn timezone_name_shape(v:&str)->bool{!v.is_empty()&&v.len()<=100&&v.bytes().all(|b|b.is_ascii_alphanumeric()||b"/_+-".contains(&b))}
+#[derive(Deserialize)]struct Schedule{revision:i64,publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>,schedule_timezone:Option<String>}
 async fn schedule(State(a):State<App>,Path(id):Path<Uuid>,Json(s):Json<Schedule>)->Result<Json<Staff>>{
  apply_due(&a.db).await?;let mut tx=a.db.begin().await?;let prev=lock(&mut tx,id,s.revision).await?;
  if prev.status=="archived"{return Err(conflict("Nội dung đã lưu trữ."));}
  let now=Utc::now();if [s.publish_at,s.unpublish_at].iter().flatten().any(|t|t<=&now)||matches!((s.publish_at,s.unpublish_at),(Some(p),Some(u)) if p>=u){return Err(bad("Thời điểm lên lịch không hợp lệ."));}
  if s.unpublish_at.is_some()&&s.publish_at.is_none()&&prev.status!="published"{return Err(conflict("Không thể gỡ nội dung chưa xuất bản."));}
  if s.publish_at.is_some(){check_doc(&prev.draft.0,true)?;check_refs(&mut tx,&prev.draft.0).await?;}
- let r:Row=sqlx::query_as("UPDATE editorial_content SET publish_at=$2,unpublish_at=$3,queued=CASE WHEN $2::timestamptz IS NOT NULL THEN draft ELSE NULL END,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(s.publish_at).bind(s.unpublish_at).fetch_one(&mut *tx).await?;tx.commit().await?;Ok(Json(r.into()))
+ let zone=if s.publish_at.is_some()||s.unpublish_at.is_some(){s.schedule_timezone.as_deref()}else{None};
+ if let Some(zone)=zone{
+  if !timezone_name_shape(zone){return Err(bad("Múi giờ lên lịch không hợp lệ."))}
+  let known:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM pg_timezone_names WHERE name=$1)").bind(zone).fetch_one(&mut *tx).await?;
+  if !known{return Err(bad("Múi giờ lên lịch không hợp lệ."))}
+ }
+ let r:Row=sqlx::query_as("UPDATE editorial_content SET publish_at=$2,unpublish_at=$3,schedule_timezone=$4,queued=CASE WHEN $2::timestamptz IS NOT NULL THEN draft ELSE NULL END,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(s.publish_at).bind(s.unpublish_at).bind(zone).fetch_one(&mut *tx).await?;tx.commit().await?;Ok(Json(r.into()))
 }
 #[derive(Deserialize)]struct Placement{revision:i64,featured_rank:Option<i32>}
 async fn feature(State(a):State<App>,Path(id):Path<Uuid>,Json(p):Json<Placement>)->Result<Json<Staff>>{
@@ -211,6 +220,14 @@ async fn feature(State(a):State<App>,Path(id):Path<Uuid>,Json(p):Json<Placement>
 #[cfg(test)]
 mod tests {use super::*;
  fn doc()->Doc{Doc{kind:"article".into(),title:"Nội dung".into(),slug:"noi-dung".into(),summary:"Tóm tắt".into(),tags:vec![TAGS[0].into()],blocks:vec![Block{kind:"paragraph".into(),value:"Nội dung mẫu".into(),alt:None}],seo_title:String::new(),seo_description:String::new()}}
+ #[test]fn schedule_timezone_is_additive_and_requires_a_valid_name_shape(){
+  for name in ["UTC","Asia/Ho_Chi_Minh","America/Los_Angeles","Etc/GMT+7"]{assert!(timezone_name_shape(name));}
+  for name in ["","Asia/Ho Chi Minh"," UTC","Asia/??","Asia/Ho_Chi_Minh\n"]{assert!(!timezone_name_shape(name));}
+  assert!(!timezone_name_shape(&"a".repeat(101)));
+  let old:Schedule=serde_json::from_value(serde_json::json!({"revision":1,"publish_at":"2026-02-01T00:00:00Z"})).unwrap();
+  let next:Schedule=serde_json::from_value(serde_json::json!({"revision":1,"publish_at":"2026-02-01T00:00:00Z","schedule_timezone":"Asia/Ho_Chi_Minh"})).unwrap();
+  assert!(old.schedule_timezone.is_none());assert_eq!(next.schedule_timezone.as_deref(),Some("Asia/Ho_Chi_Minh"));assert_eq!(old.publish_at,next.publish_at);
+ }
  #[test]fn complete_document(){assert!(check_doc(&doc(),true).is_ok());}
  #[test]fn incomplete_draft_is_not_publishable(){let mut d=doc();d.blocks.clear();assert!(check_doc(&d,false).is_ok());assert!(check_doc(&d,true).is_err());}
  #[test]fn controlled_taxonomy(){let mut d=doc();d.tags.push(" ".into());assert!(check_doc(&d,true).is_err());}

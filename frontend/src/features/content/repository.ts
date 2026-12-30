@@ -45,8 +45,8 @@ export const contentApi={
    return local.edit(id,rev,(r,rs)=>{assertUniqueSlug(rs,d,id);return saveDraft(r,d,now(),tags());});},
  async action(id:string,revision:number,action:Mutation):Promise<StaffItem>{if(isLive)return fetchJson('/admin/content/'+encodeURIComponent(id)+'/'+action,'POST',{revision});
    return local.edit(id,revision,r=>mutate(r,action,now(),productIds(),r,tags()));},
- async schedule(id:string,revision:number,publish_at:string|null,unpublish_at:string|null):Promise<StaffItem>{if(isLive)return fetchJson('/admin/content/'+encodeURIComponent(id)+'/schedule','PUT',{revision,publish_at,unpublish_at});
-   return local.edit(id,revision,r=>schedule(r,publish_at,unpublish_at,now(),productIds(),tags()));},
+ async schedule(id:string,revision:number,publish_at:string|null,unpublish_at:string|null,schedule_timezone:string|null=null):Promise<StaffItem>{if(isLive)return fetchJson('/admin/content/'+encodeURIComponent(id)+'/schedule','PUT',{revision,publish_at,unpublish_at,schedule_timezone});
+   return local.edit(id,revision,r=>schedule(r,publish_at,unpublish_at,now(),productIds(),tags(),schedule_timezone));},
  async feature(id:string,revision:number,featured_rank:number|null):Promise<StaffItem>{if(isLive)return fetchJson('/admin/content/'+encodeURIComponent(id)+'/feature','PUT',{revision,featured_rank});
    return local.edit(id,revision,r=>setFeaturedRank(r,featured_rank,now()));}
 };
