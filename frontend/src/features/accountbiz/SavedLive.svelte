@@ -107,8 +107,8 @@
  <div class={['hub-cards',{expanded:expanded||manage||!!share}]}>{#each visible as {product_id,variant_id,p,selected,image,choice,pack,composition} (product_id+'|'+variant_id)}<article>
  {#if p}
  <a class="photo" href={'#/products/'+encodeURIComponent(p.slug)} aria-label={'Xem '+p.name}>{#if image}<img src={image} alt={p.name}/>{:else}<span>Chưa có ảnh</span>{/if}</a>
- <div class="card-copy"><h3>{p.name}</h3><p>{p.description}</p><strong>{formatPrice(selected?.price_vnd??p.price)}</strong><div class="card-bottom"><small>{p.variants.length} lựa chọn</small><a href={'#/products/'+encodeURIComponent(p.slug)}>Xem chi tiết</a></div>
- {#if variant_id}{#if selected}{#if choice}<small>Biến thể: {choice}</small>{/if}{#if pack}<small>Quy cách: {pack+(composition?' · '+composition:'')}</small>{/if}{:else}<small>Biến thể: Không còn khả dụng</small>{/if}{/if}</div>
+ <div class="card-copy"><h3>{p.name}</h3><p>{p.description}</p>{#if !variant_id||selected}<strong>{formatPrice(selected?.price_vnd??p.price)}</strong>{/if}<div class="card-bottom"><small>{p.variants.length} lựa chọn</small><a href={'#/products/'+encodeURIComponent(p.slug)}>Xem chi tiết</a></div>
+ {#if variant_id}{#if selected}{#if choice}<small>Biến thể: {choice}</small>{/if}{#if pack}<small>Quy cách: {pack+(composition?' · '+composition:'')}</small>{/if}{#if selected.available===false}<small>Biến thể: Hiện chưa thể mua</small>{/if}{:else}<small>Biến thể: Không còn khả dụng</small>{/if}{/if}</div>
  {:else}<h3>Sản phẩm không còn khả dụng</h3><small>Không thể mua sản phẩm này từ danh mục hiện tại.</small>
  {#if !share&&linked}<small class="saved-reference">Tham chiếu đã lưu: {savedReference(product_id,variant_id)}</small>{/if}{/if}
  {#if manage||share}<div class="stack sm">{#if p}{#if (variant_id||p.variants.length===1)&&p.variants.some(v=>v.id===(variant_id||p.defaultVariantId)&&v.available!==false)}<Button disabled={busy} onclick={()=>add(p,variant_id)}>Thêm vào giỏ hàng</Button>{/if}
