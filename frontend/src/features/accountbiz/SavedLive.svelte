@@ -1,13 +1,13 @@
 <script lang="ts">
  import './saved-hub.css';
  import {onMount,tick} from 'svelte'; import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
- import {addSavedToCart} from './saved-cart';import {copyShareLink} from './share-clipboard';import {api,messageOf} from './api';import {viewer} from './session';import {refreshSaved} from './saved';
+ import {addSavedToCart} from './saved-cart';import {copyShareLink} from './share-clipboard';import {api,ApiError,messageOf} from './api';import {viewer} from './session';import {refreshSaved} from './saved';
  import {savedProjection,type SavedProduct} from './product-projection';import {formatPrice} from '../storefront/catalog';
  import {configurationWithoutPack,packName,packCompositionLabel} from '../commerce/purchase-labels';
  type Selection={product_id:string;variant_id:string};type List={id:string;name:string;is_default:boolean;share_ref:string|null;items:string[];selections:Selection[]};
  let {url}:{url:URL}=$props();let selectedId=$derived(url.searchParams.get('list')??'default'),share=$derived(url.searchParams.get('share'));
  let lists=$state<List[]>([]),remote=$state<{name:string;selections:Selection[]}|null>(null),linked=$derived(lists.find(l=>l.id===selectedId));
- let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id);return {...i,p,selected,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}));
+ let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(projectionReady?selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id);return {...i,p,selected,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}):[]);
  let manage=$state(false),expanded=$state(false);
  let createTrigger=$state<HTMLButtonElement>(),createPanel=$state<HTMLDivElement>();
  async function openCreate(){if(busy||loading||share)return;mode='create';title='';await tick();createPanel?.querySelector('input')?.focus();}
@@ -30,16 +30,22 @@
   await mutate(async()=>{await api(base+'/'+encodeURIComponent(target.id),'DELETE');location.hash='/saved'},'Đã xóa danh sách.');
  }
  $effect(()=>{void selectedId;manage=url.searchParams.get('manage')==='1';expanded=false;mode=''});
- let inventory=$state<SavedProduct[]>([]),started=$state(false),busy=$state(false),loading=$state(true),error=$state(''),mode=$state(''),title=$state(''),note=$state(''),seq=0;
+ let inventory=$state<SavedProduct[]>([]),projectionReady=$state(false),loadRetry=$state(false),started=$state(false),busy=$state(false),loading=$state(true),error=$state(''),mode=$state(''),title=$state(''),note=$state(''),seq=0;
  // Owner's saved selection references are already authorized by the private list.
  // When Catalog no longer projects the product, never infer a title, SKU or image.
  const savedReference=(p:string,v:string)=>'Sản phẩm '+p+(v?' · Biến thể '+v:'');
  const base='/engagement/lists', itemPath=(l:string,p:string,v:string)=>base+'/'+encodeURIComponent(l)+'/items/'+encodeURIComponent(p)+(v?'?variant_id='+encodeURIComponent(v):'');
- async function load(token:string|null){const v=++seq;loading=true;error='';remote=null;try{
+ async function load(token:string|null){const v=++seq;loading=true;error='';remote=null;projectionReady=false;loadRetry=false;inventory=[];let listLoaded=false,projectionStarted=false;try{
   const result=token?await api<{name:string;selections:Selection[]}>('/engagement/shared/'+encodeURIComponent(token)):await api<List[]>(base);
-  if(v!==seq)return;if(Array.isArray(result)){lists=result;await refreshSaved()}else remote=result;
-  const items=Array.isArray(result)?result.flatMap(l=>l.items):result.selections.map(i=>i.product_id);const found=await savedProjection(items,true);if(v===seq)inventory=found;
- }catch(e){if(v===seq)error=token?'Không tìm thấy danh sách được chia sẻ. Liên kết có thể đã thu hồi.':messageOf(e)}finally{if(v===seq)loading=false}}
+  if(v!==seq)return;listLoaded=true;if(Array.isArray(result)){lists=result;await refreshSaved()}else remote=result;
+  if(v!==seq)return;projectionStarted=true;
+  const items=Array.isArray(result)?result.flatMap(l=>l.items):result.selections.map(i=>i.product_id);const found=await savedProjection(items,true);
+  if(v===seq){inventory=found;projectionReady=true}
+ }catch(e){if(v===seq){
+  const shareMissing=!!token&&!listLoaded&&e instanceof ApiError&&e.status===404;
+  loadRetry=!shareMissing;
+  error=shareMissing?'Không tìm thấy danh sách được chia sẻ. Liên kết có thể đã thu hồi.':projectionStarted?'Chưa thể tải thông tin sản phẩm. Vui lòng thử lại.':messageOf(e)
+ }}finally{if(v===seq)loading=false}}
  onMount(()=>{started=true});
  $effect(()=>{if(started)void load(share)});
  async function mutate(fn:()=>Promise<unknown>,msg='Đã lưu thay đổi.'){if(busy)return;busy=true;error='';try{await fn();await load(share);mode='';note=msg}catch(e){error=messageOf(e)}finally{busy=false}}
@@ -53,12 +59,12 @@
  <header class="hub-head"><h1>{share?'Danh sách được chia sẻ':'Đã lưu'}</h1>
  {#if !share}<button bind:this={createTrigger} class="create" aria-expanded={mode==='create'} disabled={busy||loading} onclick={openCreate}>+ Tạo danh sách</button>{/if}
  <p>{#if share}Người nhận chỉ xem được các sản phẩm trong danh sách.{:else}<span class="desktop-copy">Lưu sản phẩm để quay lại khi bạn sẵn sàng mua.</span><span class="mobile-copy">Lưu sản phẩm để xem lại sau.</span>{/if}</p></header>
- {#if loading}<p aria-busy="true">Đang tải danh sách…</p>{/if}{#if error}<p class="warning" role="alert">{error}</p>{/if}
+ {#if loading}<p aria-busy="true">Đang tải danh sách…</p>{/if}{#if error}<p class="warning" role="alert">{error}</p>{#if loadRetry}<button class="link" disabled={loading||busy} onclick={()=>void load(share)}>Thử lại</button>{/if}{/if}
  <div class={['hub-layout',{shared:!!share}]}>{#if !share}<nav class="hub-rail" aria-label="Danh sách"><h3>Danh sách của bạn</h3>
  {#each lists as l}<a href={'#/saved?list='+encodeURIComponent(l.id)} aria-current={l.id===selectedId?'page':undefined}><span>{l.is_default?'Đã lưu':l.name}</span><small>{l.selections.length} sản phẩm</small></a>{/each}
  <p>Danh sách mới là riêng tư cho đến khi bạn bật chia sẻ.</p></nav>{/if}
  <div class="hub-body">
- {#if linked||remote}<header class="list-head"><div><h2><span class="mobile-copy">Sản phẩm trong&nbsp;</span>{share?remote?.name:linked?.is_default?'Đã lưu':linked?.name}</h2><small>{selections.length} sản phẩm</small></div>
+ {#if (share?remote:linked)}<header class="list-head"><div><h2><span class="mobile-copy">Sản phẩm trong&nbsp;</span>{share?remote?.name:linked?.is_default?'Đã lưu':linked?.name}</h2><small>{selections.length} sản phẩm</small></div>
  {#if linked&&!share}<button class="action" aria-expanded={manage} onclick={()=>manage=!manage}>{manage?'Đóng quản lý':'Xem danh sách'}</button>
  {:else if remote&&$viewer}<Button variant="secondary" onclick={()=>{mode='copy';title=(remote?.name??'Danh sách')+' (bản sao)'}}>Sao chép danh sách</Button>{:else if remote}<a href={'#/account/sign-in?returnTo='+encodeURIComponent('/saved?share='+share)} class="cta secondary">Đăng nhập để sao chép danh sách</a>{/if}</header>{/if}
  {#if manage&&linked&&!share}<div class="row list-management"><button bind:this={shareTrigger} class="link" aria-expanded={mode==='share'} disabled={busy||loading} onclick={openShare}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button bind:this={deleteTrigger} class="link" aria-expanded={mode==='delete'} disabled={busy||loading} onclick={openDelete}>Xóa danh sách</button>{/if}</div>{/if}
