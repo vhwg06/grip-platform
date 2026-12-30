@@ -170,6 +170,14 @@ mod tests{
  #[test]fn typed_lengths_are_exact_and_bounded(){assert_eq!(length(&json!({"amount":1.25,"unit":"cm"})).unwrap().0,length(&json!({"amount":12.5,"unit":"mm"})).unwrap().0);assert!(length(&json!({"amount":1,"unit":"kg"})).is_none());}
  #[test]fn typed_canonical_is_order_independent_and_escaped(){let a=d("Z",1);let b=d("A",1);let mut sel=Selection::new();sel.insert(a.definition_id.to_string(),json!("choice 0"));sel.insert(b.definition_id.to_string(),json!(" CHOICE   0 "));
  let one=exact(&[a.clone(),b.clone()],&sel,false).map(|(k,_)|k).ok().unwrap();let two=exact(&[b,a],&sel,false).map(|(k,_)|k).ok().unwrap();assert_eq!(one,two);assert!(one.starts_with("A="));assert_ne!(esc("a|b"),esc("a%7Cb"));}
+ #[test]fn technical_definition_assignment_preserves_only_retained_inactive_definitions(){
+  assert!(technical_definition_assignment_allowed(Some(true),false));
+  assert!(technical_definition_assignment_allowed(Some(true),true));
+  assert!(!technical_definition_assignment_allowed(Some(false),false));
+  assert!(technical_definition_assignment_allowed(Some(false),true));
+  assert!(!technical_definition_assignment_allowed(None,false));
+  assert!(!technical_definition_assignment_allowed(None,true));
+ }
  #[test]fn combinations_guard_cartesian_before_expansion(){for(n,m,expected)in[(10,10,100),(11,10,110),(40,25,1000)]{assert_eq!(combos(&[d("a",n),d("b",m)]).ok().unwrap().0,expected);}
  assert!(matches!(combos(&[d("a",40),d("b",26)]),Err(e) if e.1=="VARIANT_COMBINATION_LIMIT_EXCEEDED"));}
 }
@@ -179,15 +187,29 @@ async fn definitions(db:&mut PgConnection,pid:&str)->Result<Vec<Value>>{
  Ok(sqlx::query_scalar("SELECT jsonb_build_object('definition_id',d.id,'code',d.code,'label',d.name,'kind',d.value_kind,'unit',d.unit,'target_kind',d.target_kind,'active',d.active) FROM catalog_technical_definitions td JOIN catalog_refs d ON d.id=td.definition_id WHERE td.product_id=$1 ORDER BY td.position,d.code").bind(pid).fetch_all(db).await?)
 }
 async fn technical_defs(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;model_lock(&mut tx,&pid).await?;let d=definitions(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"definitions":d})))}
+// Definition deactivation blocks new assignment, not retention of a
+// definition already attached to this model. Missing/nondefinition IDs fail.
+fn technical_definition_assignment_allowed(active:Option<bool>,retained:bool)->bool{
+ match active{Some(true)=>true,Some(false)=>retained,None=>false}
+}
 async fn set_technical_defs(State(a):State<App>,Path(pid):Path<String>,Json(v):Json<TechDefs>)->Result<Json<Value>>{
- let mut tx=a.db.begin().await?;let st=guard(&mut tx,&pid,v.revision).await?;if v.revision==0||v.definition_ids.len()>64||v.definition_ids.iter().collect::<BTreeSet<_>>().len()!=v.definition_ids.len(){return Err(bad("INVALID_VARIANT_TECHNICAL_VALUE"))}
+ let mut tx=a.db.begin().await?;let st=guard(&mut tx,&pid,v.revision).await?;if v.revision==0||v.definition_ids.len()>64{return Err(bad("INVALID_VARIANT_TECHNICAL_VALUE"))}
+ let requested=v.definition_ids.iter().collect::<BTreeSet<_>>();if requested.len()!=v.definition_ids.len(){return Err(bad("INVALID_VARIANT_TECHNICAL_VALUE"))}
  let ids=sqlx::query_scalar::<_,Uuid>("SELECT definition_id FROM catalog_technical_definitions WHERE product_id=$1").bind(&pid).fetch_all(&mut *tx).await?;
- for id in ids{if !v.definition_ids.contains(&id){if st!="draft"{return Err(conflict("VARIANT_DIMENSION_LOCKED"))}
+ for id in &ids{if !v.definition_ids.contains(id){if st!="draft"{return Err(conflict("VARIANT_DIMENSION_LOCKED"))}
    let used:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_technical_values WHERE product_id=$1 AND definition_id=$2)").bind(&pid).bind(id).fetch_one(&mut *tx).await?;if used{return Err(conflict("ATTRIBUTE_OPTION_IN_USE"))}
    sqlx::query("DELETE FROM catalog_technical_definitions WHERE product_id=$1 AND definition_id=$2").bind(&pid).bind(id).execute(&mut *tx).await?;}}
+ // These rows will later receive non-key ever_used updates. Acquire the
+ // matching non-key write locks once, in stable ID order across model requests,
+ // rather than upgrading shared locks or locking in user display order.
+ let mut activation=BTreeMap::new();
+ for id in requested{
+  let active=sqlx::query_scalar::<_,bool>("SELECT active FROM catalog_refs WHERE id=$1 AND kind='definition' FOR NO KEY UPDATE").bind(id).fetch_optional(&mut *tx).await?;
+  activation.insert(*id,active);
+ }
  for (p,id) in v.definition_ids.iter().enumerate(){
-  let ok:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_refs WHERE id=$1 AND kind='definition' AND active)").bind(id).fetch_one(&mut *tx).await?;
-  if !ok{return Err(bad("ATTRIBUTE_DEFINITION_INACTIVE"))}
+  let active=activation.get(id).copied().flatten();
+  if !technical_definition_assignment_allowed(active,ids.contains(id)){return Err(bad("ATTRIBUTE_DEFINITION_INACTIVE"))}
   let in_use:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_fixed_values WHERE product_id=$1 AND definition_id=$2 UNION ALL SELECT 1 FROM catalog_model_dimensions WHERE product_id=$1 AND definition_id=$2)").bind(&pid).bind(id).fetch_one(&mut *tx).await?;
   if in_use{return Err(bad("ATTRIBUTE_SCOPE_CONFLICT"))}
   sqlx::query("INSERT INTO catalog_technical_definitions VALUES($1,$2,$3) ON CONFLICT(product_id,definition_id) DO UPDATE SET position=excluded.position").bind(&pid).bind(id).bind(p as i32).execute(&mut *tx).await?;
