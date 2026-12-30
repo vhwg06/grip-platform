@@ -8,6 +8,8 @@
  import {requestRecency} from './request-recency';
  import {quotationIdentity} from './quotation-identity';
  import {createBusinessRequestLoader} from './business-request-loader';
+ import {cartReplacementSnapshot,handoffCartGate} from './handoff-cart-guard';
+ import {pendingAdds} from '../storefront/pending-add';
  let {url}:{url:URL}=$props();let parts=$derived(url.pathname.split('/').filter(Boolean)),page=$derived(parts[1]??'list'),id=$derived(parts[2]??'');
  let type=$derived(url.searchParams.get('type')),source=$derived(url.searchParams.get('source')??'');
  let contextProduct=$state<CatalogProduct|undefined>(undefined),contextGuide=$state<PublicItem|undefined>(undefined),productLoading=$state(false),guideLoading=$state(false);
@@ -48,7 +50,7 @@
   else{businesses=state.data;active=$viewer&&mem.readContext($viewer.id,state.data);mounted=true;contact=$viewer?.email??'';}
  },messageOf);
  function loadMembership(){void membershipLoader.load(()=>mem.myBusinesses());}
- function load(p:string,rid:string,business:string){err='';action='';handoffProblem=null;
+ function load(p:string,rid:string,business:string){err='';cancelHandoffConfirmation();handoffProblem=null;
   return requestLoader.load(async()=>{
    let list:svc.RequestDto[]=[],d:svc.Detail|null=null;
    if(p==='request'||p==='sent'){if(!rid)throw Error('Thiếu mã yêu cầu.');d=await svc.readRequest(rid);}
@@ -63,16 +65,42 @@
   try {const result=await svc.createRequest({business_id:active.id,request_type:type==='order'?'order_assistance':'planning_help',summary:title.trim(),requirements:[requirements.trim(),usage&&'Không gian / sản phẩm: '+usage,qty&&'Quy mô: '+qty,source&&'Ngữ cảnh: '+source,contextGuide&&'Hướng dẫn: '+contextGuide.slug].filter(Boolean).join('\n'),budget_note:budget.trim(),preferred_contact:contact.trim()});location.hash='/business/sent/'+result.id;}catch(e){err=messageOf(e)}finally{busy=false}}
  async function openRevision(){action='revision';await tick();document.querySelector<HTMLTextAreaElement>('.business-revision textarea')?.focus()}
  async function confirm(){if(!detail||busy)return;busy=true;err='';try{if(action==='revision')detail=await svc.reviseRequest(detail.request.id,revision.trim());else if(quotation)detail=await svc.decide(detail.request.id,quotation.id,action==='accept');revision='';action='';}catch(e){err=messageOf(e)}finally{busy=false}}
+ let replacementSnapshot=$state<string|null>(null);
+ function cancelHandoffConfirmation(){action='';replacementSnapshot=null;}
+ function checkHandoffCart(confirmation:string|null){
+  const lines=get(cartLines);
+  const decision=handoffCartGate(lines,get(pendingAdds).length,confirmation);
+  if(decision==='pending'){
+   cancelHandoffConfirmation();handoffProblem=null;
+   err='Giỏ hàng còn yêu cầu thêm sản phẩm chưa xử lý. Vui lòng vào giỏ hàng để hoàn tất hoặc bỏ yêu cầu trước khi chuyển báo giá.';return false;
+  }
+  if(decision==='confirm'){
+   replacementSnapshot=cartReplacementSnapshot(lines);action='replace';handoffProblem=null;
+   if(confirmation!==null)err='Giỏ hàng đã thay đổi. Vui lòng xác nhận lại trước khi thay giỏ hàng.';return false;
+  }
+  return true;
+ }
  async function checkout(confirmed:boolean){if(busy||!detail?.handoff||!quotation||detail.handoff.order_id)return;
   const h=detail.handoff;const quote=detail.quotations.find(q=>q.id===h.quotation_id);if(!quote||quote.status!=='accepted')return;
-  if(get(cartLines).length&&!confirmed){action='replace';return}
-  busy=true;err='';handoffProblem=null;const origin=id,requestId=detail.request.id;
-  try{const current=await svc.currentHandoff(requestId);if(id!==origin||detail?.handoff?.id!==h.id)return;
-   // A personal cart might have changed while the availability check was running.
-   if(get(cartLines).length&&!confirmed){action='replace';return}
-   purchaseHandoff({businessId:h.business_id,businessName:businesses.find(b=>b.id===h.business_id)?.name,handoffId:h.id,quotationRef:quote.id,returnTo:'/business/request/'+encodeURIComponent(requestId)},handoffSelections(quote.lines,current.lines),confirmed);
-  }catch(e){if(id!==origin||detail?.handoff?.id!==h.id)return;
-   action='';const shortages=e instanceof ApiError&&e.status===409?parseHandoffShortages(e.body,quote.lines):null;
+  if(confirmed&&(action!=='replace'||replacementSnapshot===null))return;
+  const confirmation=confirmed?replacementSnapshot:null;
+  err='';handoffProblem=null;
+  if(!checkHandoffCart(confirmation))return;
+  busy=true;const origin=id,requestId=detail.request.id;
+  const currentIntent=()=>{
+   const d=detail;
+   return id===origin&&!!d&&d.request.id===requestId&&d.handoff?.id===h.id&&d.handoff.quotation_id===quote.id&&!d.handoff.order_id&&
+    d.quotations.some(q=>q.id===quote.id&&q.status==='accepted')&&
+    (!confirmed||(action==='replace'&&replacementSnapshot===confirmation));
+  };
+  try{const current=await svc.currentHandoff(requestId);if(!currentIntent())return;
+   // Replacement consent covers the exact observed cart, including changes
+   // while the current availability check ran, and never unresolved Add intents.
+   if(!checkHandoffCart(confirmation))return;
+   purchaseHandoff({businessId:h.business_id,businessName:businesses.find(b=>b.id===h.business_id)?.name,handoffId:h.id,quotationRef:quote.id,returnTo:'/business/request/'+encodeURIComponent(requestId)},handoffSelections(quote.lines,current.lines),confirmation!==null);
+   cancelHandoffConfirmation();
+  }catch(e){if(!currentIntent())return;
+   cancelHandoffConfirmation();const shortages=e instanceof ApiError&&e.status===409?parseHandoffShortages(e.body,quote.lines):null;
    handoffProblem=shortages?{title:'Số lượng hiện tại không đủ',message:'Chưa thể chuyển toàn bộ số lượng trong báo giá sang giỏ hàng.',shortages}:{
     title:'Chưa thể tiếp tục từ báo giá',message:e instanceof ApiError&&(e.status===401||e.status===403||e.status===404)?'Không thể xác nhận quyền truy cập yêu cầu trong ngữ cảnh hiện tại.':e instanceof ApiError&&e.status===409?'Điều kiện mua hiện tại không còn phù hợp hoặc chưa thể xác nhận.':'Chưa thể kiểm tra điều kiện mua hiện tại. Vui lòng thử lại.',shortages:[]};
    await tick();handoffAlert?.focus();
@@ -110,6 +138,6 @@
  {:else}<p class="muted">Chưa có báo giá được phát hành.</p>{/if} {#if action==='revision'}<form class="stack sm business-revision" onsubmit={e=>{e.preventDefault();void confirm()}}><h2>Yêu cầu điều chỉnh</h2><p class="muted">Mô tả nội dung cần thay đổi để GRIP chuẩn bị phiên bản mới.</p><label>Nội dung cần điều chỉnh<textarea required minlength={2} maxlength={2000} bind:value={revision}></textarea></label><div class="row"><Button disabled={busy} type="submit">Gửi yêu cầu điều chỉnh</Button><Button variant="secondary" onclick={()=>action=''}>Hủy</Button></div></form>{/if}</aside>
  <section class="panel stack business-progress"><h2>Tiến trình yêu cầu</h2><ol>{#each timeline as stage (stage.key)}<li class={{"progress-current":stage.current}} aria-current={stage.current?"step":undefined}>{stage.label}{#if stage.at}<small>{new Date(stage.at).toLocaleDateString('vi-VN')}</small>{/if}</li>{/each}</ol><p class="muted">Xem tiến độ và tiếp tục khi bạn sẵn sàng.</p></section></div><a class="link" href="#/business">Xem tất cả yêu cầu</a>
 
- {#if action&&action!=='revision'}<div class="panel stack"><h3>{action==='replace'?'Thay giỏ hàng hiện tại bằng sản phẩm trong báo giá?':action==='accept'?'Chấp nhận báo giá?':'Từ chối báo giá?'}</h3><p>Thao tác này không tự động tạo hoặc thanh toán đơn hàng.</p><div class="row"><Button disabled={busy} onclick={()=>action==='replace'?checkout(true):confirm()}>Xác nhận</Button><Button variant="secondary" onclick={()=>action=''}>Hủy</Button></div></div>{/if}
+ {#if action&&action!=='revision'}<div class="panel stack"><h3>{action==='replace'?'Thay giỏ hàng hiện tại bằng sản phẩm trong báo giá?':action==='accept'?'Chấp nhận báo giá?':'Từ chối báo giá?'}</h3><p>Thao tác này không tự động tạo hoặc thanh toán đơn hàng.</p><div class="row"><Button disabled={busy} onclick={()=>action==='replace'?checkout(true):confirm()}>Xác nhận</Button><Button variant="secondary" onclick={cancelHandoffConfirmation}>Hủy</Button></div></div>{/if}
  {:else}<p>Không tìm thấy yêu cầu.</p>{/if}
 </div></section>
