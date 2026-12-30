@@ -16,3 +16,14 @@ export function handoffCartGate(
  if(lines.length&&confirmedSnapshot!==cartReplacementSnapshot(lines))return 'confirm';
  return 'ready';
 }
+
+/** A read belongs to one handoff attempt, even if the route later returns
+ * to an identical request/quote identity. */
+export function createHandoffAttemptGuard(){
+ let currentToken=Symbol();
+ return {
+  start(){currentToken=Symbol();return currentToken;},
+  invalidate(){currentToken=Symbol();},
+  current(token:symbol){return token===currentToken;}
+ };
+}
