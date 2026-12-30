@@ -1,6 +1,7 @@
 import { derived, get, writable } from 'svelte/store';
 import { addLine, changeQuantity, sumLines, createOrder, canCancel, canRequestAfterSale } from './domain';
 import type { ProductSelection, CartLine, Order, AfterSale } from './domain';
+import {purchaseContext,guardOrdinaryCartEdit} from './purchase-context';
 
 type Data = {cart:CartLine[]; orders:Order[]; requests:AfterSale[]};
 const STORAGE='grip.commerce.v1';
@@ -34,9 +35,10 @@ export const cartCount=derived(cartLines,lines=>lines.reduce((n,l)=>n+l.quantity
 export const cartSubtotal=derived(cartLines,sumLines);
 export const orders=derived(state,s=>s.orders);
 export const afterSaleRequests=derived(state,s=>s.requests);
-export const addToCart=(p:ProductSelection)=>state.update(s=>({...s,cart:addLine(s.cart,p)}));
-export const updateQuantity=(key:string,qty:number)=>state.update(s=>({...s,cart:changeQuantity(s.cart,key,qty)}));
-export const removeLine=(key:string)=>state.update(s=>({...s,cart:s.cart.filter(l=>l.key!==key)}));
+const ordinaryEdit=(edit:()=>void)=>guardOrdinaryCartEdit(get(purchaseContext),edit);
+export const addToCart=(p:ProductSelection)=>ordinaryEdit(()=>state.update(s=>({...s,cart:addLine(s.cart,p)})));
+export const updateQuantity=(key:string,qty:number)=>ordinaryEdit(()=>state.update(s=>({...s,cart:changeQuantity(s.cart,key,qty)})));
+export const removeLine=(key:string)=>ordinaryEdit(()=>state.update(s=>({...s,cart:s.cart.filter(l=>l.key!==key)})));
 const ref=(prefix:string)=>prefix+'-'+crypto.randomUUID().slice(0,8).toUpperCase();
 /** Local mock adapter: all mutations are synchronous; no real order or payment is sent. */
 export function placeMockOrder(delivery:Order['delivery'],fee=0,discount=0,coupon=''):Order {
