@@ -93,15 +93,25 @@ async fn known(db:&mut PgConnection,pid:&str)->Result<BTreeMap<String,String>>{O
 async fn preview(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;let _=model_lock(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;if r==0{return Err(bad("VARIANT_DIMENSION_LOCKED"))}let d=schema(&mut tx,&pid).await?;let stored=known(&mut tx,&pid).await?;let(total,ss)=combos(&d)?;let mut rows=vec![];
  for s in ss{let (k,opts)=exact(&d,&s,true)?;let status=if stored.contains_key(&k){"existing"}else if opts.iter().any(|(d,o)|!d.active||!o.active){"excluded"}else{"new"};rows.push(json!({"selection":s,"canonical":k,"status":status,"variant_id":stored.get(&k)}));}
  tx.commit().await?;Ok(Json(json!({"revision":r,"total":total,"warning":if total>100{Some("VARIANT_COMBINATION_WARNING")}else{None},"rows":rows})))}
+// A Pack dimension was validated by exact(..., false). Otherwise the new
+// variant inherits the model's current fixed Pack, which must still be active.
+fn new_variant_pack_label<'a>(dimension_pack:Option<&'a str>,fixed_pack:Option<(&'a str,bool)>)->Result<&'a str>{
+ if let Some(label)=dimension_pack{return Ok(label)}
+ match fixed_pack{Some((name,true))=>Ok(name),Some((_,false))=>Err(bad("MASTER_INACTIVE")),None=>Ok("")}
+}
 async fn insert_variant(tx:&mut Tx<'_>,pid:&str,sku:Option<&str>,name:Option<&str>,key:&str,opts:&[(&Dim,&Choice)])->Result<String>{
  let id=Uuid::new_v4().simple().to_string();let generated=format!("gr-{}",id);let sku=sku.unwrap_or(&generated).trim().to_lowercase();
  if !text_in(&sku,1,120){return Err(bad("INVALID_SKU"))}
  let label=name.map(str::to_owned).unwrap_or_else(||if opts.is_empty(){"Mặc định".into()}else {opts.iter().map(|(_,o)|o.label.as_str()).collect::<Vec<_>>().join(" · ").chars().take(120).collect()});
  if !text_in(&label,1,120){return Err(bad("INVALID_DIMENSION_VALUE"))}
  let role=|k:&str|opts.iter().find(|(d,_)|d.role==k).map(|(_,o)|o.label.as_str()).unwrap_or("");
- // If Pack is fixed by typed reference rather than a configured group, the sale unit inherits it.
- let fixed_pack:Option<String>=if role("pack").is_empty(){sqlx::query_scalar("SELECT r.name FROM catalog_fixed_values f JOIN catalog_refs d ON d.id=f.definition_id JOIN catalog_refs r ON r.id=f.reference_id WHERE f.product_id=$1 AND d.value_kind='master_reference' AND d.target_kind='pack' AND r.kind='pack' AND r.active ORDER BY d.position,d.id LIMIT 1").bind(pid).fetch_optional(&mut **tx).await?}else{None};
- let pack=fixed_pack.as_deref().unwrap_or_else(||role("pack"));
+ // Resolve the same fixed Pack identity as catalog_current_variants. Keep
+ // inactive existing references readable, but do not silently inherit a
+ // retired reference on newly created data. Hold the chosen reference read
+ // lock until commit so retirement cannot race a successful assignment.
+ let dimension_pack=opts.iter().find(|(d,_)|d.role=="pack").map(|(_,o)|o.label.as_str());
+ let fixed_pack:Option<(String,bool)>=if dimension_pack.is_none(){sqlx::query_as("SELECT r.name,r.active FROM catalog_fixed_values f JOIN catalog_refs d ON d.id=f.definition_id JOIN catalog_refs r ON r.id=f.reference_id WHERE f.product_id=$1 AND d.value_kind='master_reference' AND d.target_kind='pack' AND r.kind='pack' ORDER BY d.position,d.id LIMIT 1 FOR SHARE OF r").bind(pid).fetch_optional(&mut **tx).await?}else{None};
+ let pack=new_variant_pack_label(dimension_pack,fixed_pack.as_ref().map(|(name,active)|(name.as_str(),*active)))?;
  let exists:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sellable_variants WHERE lower(trim(sku))=$1)").bind(&sku).fetch_one(&mut **tx).await?;
  if exists{return Err(conflict("SKU_ALREADY_EXISTS"))}
  let n=sqlx::query("INSERT INTO sellable_variants(product_id,variant_id,sku,label,price_vnd,finish,size_label,pack,active) VALUES($1,$2,$3,$4,0,$5,$6,$7,false) ON CONFLICT DO NOTHING")
@@ -123,7 +133,7 @@ async fn generate(State(a):State<App>,Path(pid):Path<String>,Json(g):Json<Genera
  for (idx,s) in g.selected.iter().enumerate(){match exact(&dims,s,true){Err(e)=>results.push(json!({"index":idx,"status":"failed","error":e.1})),Ok((key,opts))=>{
  if let Some(id)=existing.get(&key){results.push(json!({"index":idx,"status":"existing","variant_id":id}));continue}
  if let Err(e)=exact(&dims,s,false){results.push(json!({"index":idx,"status":"failed","error":e.1}));continue}
- let id=insert_variant(&mut tx,&pid,None,None,&key,&opts).await?;existing.insert(key,id.clone());changed=true;results.push(json!({"index":idx,"status":"created","variant_id":id}))}}}
+ let id=match insert_variant(&mut tx,&pid,None,None,&key,&opts).await{Ok(id)=>id,Err(e) if e.1=="MASTER_INACTIVE"=>{results.push(json!({"index":idx,"status":"failed","error":e.1}));continue},Err(e)=>return Err(e)};existing.insert(key,id.clone());changed=true;results.push(json!({"index":idx,"status":"created","variant_id":id}))}}}
  let r=if changed{bump(&mut tx,&pid).await?}else{current};tx.commit().await?;Ok(Json(json!({"revision":r,"results":results,"warning":if cartesian>100{Some("VARIANT_COMBINATION_WARNING")}else{None}})))
 }
 async fn create(State(a):State<App>,Path(pid):Path<String>,Json(c):Json<Create>)->Result<Json<Value>>{
@@ -173,6 +183,12 @@ mod tests{
  use super::*;
  fn d(code:&str,n:i32)->Dim{Dim{definition_id:Uuid::new_v4(),code:code.into(),label:code.into(),role:"other".into(),kind:"text".into(),active:true,
  values:(0..n).map(|i|Choice{value:json!(format!("Choice {i}")),label:i.to_string(),key:format!("t:choice {i}"),active:true,reference_id:None}).collect()}}
+ #[test]fn new_variant_inheritance_requires_active_fixed_pack(){
+  assert_eq!(new_variant_pack_label(None,None).ok(),Some(""));
+  assert_eq!(new_variant_pack_label(None,Some(("Hộp 6",true))).ok(),Some("Hộp 6"));
+  assert!(matches!(new_variant_pack_label(None,Some(("Hộp đã ngừng dùng",false))),Err(e) if e.1=="MASTER_INACTIVE"));
+  assert_eq!(new_variant_pack_label(Some("Gói 4"),Some(("Hộp đã ngừng dùng",false))).ok(),Some("Gói 4"));
+ }
  #[test]fn pack_dimension_role_requires_pack_master_reference(){
   assert!(pack_dimension_role_allowed("pack","master_reference",Some("pack")));
   assert!(!pack_dimension_role_allowed("pack","master_reference",Some("material")));
