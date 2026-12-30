@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, canConfirmPublicationAction, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, scheduleFieldErrors, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, canConfirmPublicationAction, canSaveDraft, categoryPickerOptions, classifyDraftSaveReadback, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, relatedReferenceIssues, mutate, projectDoc, publicItems, saveDraft, schedule, scheduleFieldErrors, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -181,4 +181,27 @@ test('publication confirmation is pinned to the saved record revision and rechec
  assert.equal(canConfirmPublicationAction({...intent,op:'unpublish'},{...current,status:'published',readinessIssues:1}),true);
  assert.equal(canConfirmPublicationAction({...intent,op:'archive'},{...current,status:'unpublished',readinessIssues:1}),true);
  assert.equal(canConfirmPublicationAction({...intent,op:'archive'},{...current,status:'archived'}),false);
+});
+
+test('draft save recovery checks submitted identity and document, not a later edited slug',()=>{
+ const submitted={...d,slug:'submitted-slug',title:'Nội dung đã gửi'};
+ const create={path:'/admin/content/new',id:'new',revision:0,creating:true,document:submitted};
+ const matching=projectDoc(submitted,'created',now);
+ const laterEdit=projectDoc({...submitted,slug:'other-slug'},'other',now);
+ assert.deepEqual(classifyDraftSaveReadback(create,[laterEdit]),{kind:'missing'});
+ assert.deepEqual(classifyDraftSaveReadback(create,[laterEdit,matching]),{kind:'matched',row:matching});
+ const conflict=projectDoc({...submitted,title:'Khác'},'conflict',now);
+ assert.deepEqual(classifyDraftSaveReadback(create,[conflict]),{kind:'conflict',row:conflict});
+ const edit={...create,creating:false,id:'created',revision:1};
+ const old=projectDoc({...submitted,title:'Bản cũ'},'created',now);
+ assert.deepEqual(classifyDraftSaveReadback(edit,[old]),{kind:'unchanged',row:old});
+ assert.deepEqual(classifyDraftSaveReadback(edit,[{...matching,revision:2}]),{kind:'matched',row:{...matching,revision:2}});
+ assert.deepEqual(classifyDraftSaveReadback(edit,[{...old,revision:2}]),{kind:'conflict',row:{...old,revision:2}});
+ assert.deepEqual(classifyDraftSaveReadback(edit,[]),{kind:'missing'});
+ assert.equal(canSaveDraft(false,false,false,false,false),true);
+ assert.equal(canSaveDraft(false,true,false,false,false),false);
+ assert.equal(canSaveDraft(false,false,false,false,true),false);
+ assert.equal(canSaveDraft(true,false,false,false,false),false);
+ assert.equal(canSaveDraft(false,false,true,false,false),false);
+ assert.equal(canSaveDraft(false,false,false,true,false),false);
 });

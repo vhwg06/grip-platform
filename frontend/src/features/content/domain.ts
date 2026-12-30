@@ -71,6 +71,20 @@ export const kinds:Record<Kind,string>={article:'Bài viết',guide:'Cẩm nang'
 export const statuses:Record<Status,string>={draft:'Bản nháp',published:'Đã xuất bản',unpublished:'Đã ngừng xuất bản',archived:'Đã lưu trữ'};
 export const blockTypes:Record<BlockType,string>={heading:'Tiêu đề mục',paragraph:'Đoạn văn',callout:'Ghi chú',product:'Sản phẩm',products:'Nhóm sản phẩm',media:'Hình ảnh',category:'Danh mục',related:'Nội dung liên quan',business:'Giải pháp doanh nghiệp'};
 export function documentOf(i:Doc):Doc {return structuredClone({slug:i.slug,title:i.title,summary:i.summary,kind:i.kind,tags:[...i.tags],blocks:i.blocks.map(b=>({...b})),seo_title:i.seo_title??'',seo_description:i.seo_description??''});}
+export type DraftSaveIntent={path:string;id:string;revision:number;creating:boolean;document:Doc};
+type DraftReadbackRow=Doc&{id:string;revision:number};
+/** Reconcile against the exact submitted identity/document, never a later
+ * edited slug or draft. An unchanged revision is not proof of a committed save. */
+export function classifyDraftSaveReadback<T extends DraftReadbackRow>(intent:DraftSaveIntent,rows:readonly T[]):{kind:'matched'|'unchanged'|'conflict';row:T}|{kind:'missing'}{
+ const row=intent.creating?rows.find(r=>r.slug===intent.document.slug):rows.find(r=>r.id===intent.id);
+ if(!row)return {kind:'missing'};
+ if(!intent.creating&&row.revision===intent.revision)return {kind:'unchanged',row};
+ if((intent.creating||row.revision>intent.revision)&&JSON.stringify(documentOf(row))===JSON.stringify(documentOf(intent.document)))return {kind:'matched',row};
+ return {kind:'conflict',row};
+}
+export function canSaveDraft(working:boolean,uncertain:boolean,conflict:boolean,archived:boolean,pending:boolean):boolean{
+ return !working&&!uncertain&&!conflict&&!archived&&!pending;
+}
 export const blank=():Doc=>({slug:'',title:'',summary:'',kind:'article',tags:[],blocks:[{kind:'paragraph',value:''}],seo_title:'',seo_description:''});
 export const uploadedMedia=(v:string)=>/^media:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v);
 /** A draft image may be reviewed before its author supplies a meaningful alternative.

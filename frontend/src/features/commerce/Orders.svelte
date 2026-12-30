@@ -5,6 +5,7 @@
   import {orders,cancelMockOrder,addDeliveredExample} from './cart';
   import {money} from './domain';
   import {historicalCommercialRows} from './historical-commercial';
+  import {createOrderActionScope,matchesCancellationResult,matchesOrderRefresh} from './order-action-scope';
   import {dateText,errText,navigate,statusLabel,toView} from './order-view';
   import Button from '../../lib/foundation/Button.svelte';
   import StatusBadge from '../../lib/foundation/StatusBadge.svelte';
@@ -18,6 +19,8 @@
   const id=$derived(tracking?'':bits[1]||'');const cancel=$derived(bits[2]==='cancel');
   let visibleCount=$state(10);let history=$state(emptyOrderHistory<ApiOrder>());
   const historyPager=createOrderHistoryPager<ApiOrder>(state=>history=state);
+  const cancellationScope=createOrderActionScope();
+  $effect(()=>{void path;return()=>cancellationScope.invalidate();});
   let live=$state<ApiOrder[]>([]),pending=$state(false),loadError=$state(''),actionError=$state(''),nonce=$state(0),busy=$state(false);
   let cancelledRef=$state(''),refreshRequired=$state(false);
   let lookup=$state(''),lookupPhone=$state(''),lookupFailed=$state(false),found=$state<LookupOrder|null>(null),lookupBusy=$state(false);
@@ -49,10 +52,31 @@
     const needle=lookup.trim().toLowerCase();const hit=rows.find(o=>(o.code||o.id).toLowerCase()===needle||o.id.toLowerCase()===needle);
     if(hit){lookupFailed=false;navigate('/orders/'+encodeURIComponent(hit.id));}else lookupFailed=true;
   }
-  async function confirmCancel(){if(!selected||busy||!canCancel(selected))return;busy=true;actionError='';try{
-    if(api)await api.cancel(selected.id);else cancelMockOrder(selected.id);cancelledRef=selected.id;
-    const key=selected.id;nonce++;navigate('/orders/'+encodeURIComponent(key));
-  }catch(e){actionError=errText(e);if(api){try{live=[await api.detail(selected.id)]}catch{refreshRequired=true;}}}finally{busy=false;}}
+  async function confirmCancel(){
+    if(!selected||busy||!canCancel(selected))return;
+    const attempt=cancellationScope.start(selected.id,path),key=attempt.orderId,service=api;
+    const current=()=>cancellationScope.current(attempt,path,selected?.id)&&api===service;
+    busy=true;actionError='';
+    try{
+      if(service){
+        const result=await service.cancel(key);
+        if(!current())return;
+        if(!matchesCancellationResult(attempt,result))throw Error('Chưa xác nhận được trạng thái hủy của đơn hàng hiện tại.');
+      }else cancelMockOrder(key);
+      if(!current())return;
+      cancelledRef=key;nonce++;navigate('/orders/'+encodeURIComponent(key));
+    }catch(e){
+      if(!current())return;
+      actionError=errText(e);
+      if(service){
+        refreshRequired=true;
+        try{
+          const fresh=await service.detail(key);
+          if(current()&&matchesOrderRefresh(attempt,fresh?.id)){live=[fresh];refreshRequired=false;}
+        }catch{/* Keep stale actions blocked until this order can be refreshed. */}
+      }
+    }finally{busy=false;}
+  }
   const canCancel=(o:ApiOrder)=>o.can_cancel===true&&!refreshRequired;
   function onRefreshStart(ref:string){if(id===ref)refreshRequired=true;}
   function onRefreshComplete(fresh:ApiOrder){if(id===fresh.id){live=[fresh];refreshRequired=false;}}
