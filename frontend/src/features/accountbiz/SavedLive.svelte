@@ -2,7 +2,7 @@
  import './saved-hub.css';
  import {onMount,tick} from 'svelte'; import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
  import {addSavedToCart} from './saved-cart';import {copyShareLink} from './share-clipboard';import {api,ApiError,messageOf} from './api';import {viewer} from './session';import {refreshSaved} from './saved';import {refreshSavedSelections} from './selection-saved';import {sharedRecipientSavePath} from './shared-recipient-save';
- import {savedProjection,type SavedProduct} from './product-projection';import {formatPrice} from '../storefront/catalog';
+ import {savedProjection,type SavedProduct} from './product-projection';import {formatPrice,type Offer} from '../storefront/catalog';import {fetchOffers} from '../storefront/repository';import {savedOfferTargets,savedOfferForSelection,fetchSavedOfferBatches,nextSavedOfferExpiry,unexpiredSavedOffers} from './saved-offers';
  import {configurationWithoutPack,packName,packCompositionLabel} from '../commerce/purchase-labels';
  type Selection={product_id:string;variant_id:string};type List={id:string;name:string;is_default:boolean;share_ref:string|null;items:string[];selections:Selection[]};
  let {url}:{url:URL}=$props();let selectedId=$derived(url.searchParams.get('list')??'default'),share=$derived(url.searchParams.get('share'));
@@ -30,7 +30,8 @@
  }
  $effect(()=>{void selectedId;manage=url.searchParams.get('manage')==='1';expanded=false;mode=''});
  let inventory=$state<SavedProduct[]>([]),projectionReady=$state(false),loadRetry=$state(false),started=$state(false),busy=$state(false),loading=$state(true),error=$state(''),mode=$state(''),title=$state(''),note=$state(''),seq=0;
- let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(projectionReady?selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id);return {...i,p,selected,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}):[]);
+ let currentOffers=$state(new Map<string,Offer>());
+ let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(projectionReady?selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id),offer=savedOfferForSelection(i,p,currentOffers);return {...i,p,selected,offer,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}):[]);
  // Owner's saved selection references are already authorized by the private list.
  // When Catalog no longer projects the product, never infer a title, SKU or image.
  const savedReference=(p:string,v:string)=>'Sản phẩm '+p+(v?' · Biến thể '+v:'');
@@ -48,6 +49,10 @@
  }}finally{if(v===seq)loading=false}}
  onMount(()=>{started=true});
  $effect(()=>{if(started)void load(share)});
+ // Offers are optional current commerce data for this displayed list only, not saved membership or a price promise.
+ $effect(()=>{currentOffers=new Map();if(!projectionReady)return;const targets=savedOfferTargets(selections,inventory);if(!targets.length)return;const ctl=new AbortController();
+  void fetchSavedOfferBatches(targets,fetchOffers,ctl.signal).then(result=>{if(!ctl.signal.aborted)currentOffers=result}).catch(()=>{});return()=>ctl.abort()});
+ $effect(()=>{const snapshot=currentOffers,now=Date.now(),expiry=nextSavedOfferExpiry(snapshot,now);if(expiry===undefined)return;const timer=setTimeout(()=>{if(currentOffers===snapshot)currentOffers=unexpiredSavedOffers(snapshot,Date.now())},Math.min(2_147_483_647,Math.max(1,expiry-now)));return()=>clearTimeout(timer)});
  async function mutate(fn:()=>Promise<unknown>,msg='Đã lưu thay đổi.'){if(busy)return;busy=true;error='';try{await fn();await load(share);mode='';note=msg}catch(e){error=messageOf(e)}finally{busy=false}}
  async function add(p:SavedProduct,v:string){if(busy)return;busy=true;error='';note='';try{await addSavedToCart(p.slug,p.id,v);note='Đã thêm lựa chọn vào giỏ hàng.'}catch(e){error=e instanceof Error?e.message:messageOf(e)}finally{busy=false}}
  async function saveSharedItem(productId:string,variantId:string){
@@ -110,10 +115,10 @@
   <a class="empty-list-cta" href="#/catalog">Khám phá sản phẩm</a>
  </section>{:else}<p>Danh sách trống. <a class="link" href="#/catalog">Khám phá danh mục</a></p>{/if}
  {/if}
- <div class={['hub-cards',{expanded:expanded||manage||!!share}]}>{#each visible as {product_id,variant_id,p,selected,image,choice,pack,composition} (product_id+'|'+variant_id)}<article>
+ <div class={['hub-cards',{expanded:expanded||manage||!!share}]}>{#each visible as {product_id,variant_id,p,selected,offer,image,choice,pack,composition} (product_id+'|'+variant_id)}<article>
  {#if p}
  <a class="photo" href={'#/products/'+encodeURIComponent(p.slug)} aria-label={'Xem '+p.name}>{#if image}<img src={image} alt={p.name}/>{:else}<span>Chưa có ảnh</span>{/if}</a>
- <div class="card-copy"><h3>{p.name}</h3><p>{p.description}</p>{#if !variant_id||selected}<strong>{formatPrice(selected?.price_vnd??p.price)}</strong>{/if}<div class="card-bottom"><small>{p.variants.length} lựa chọn</small><a href={'#/products/'+encodeURIComponent(p.slug)}>Xem chi tiết</a></div>
+ <div class="card-copy"><h3>{p.name}</h3><p>{p.description}</p>{#if !variant_id||selected}{#if offer}<strong>Giá ưu đãi: {formatPrice(offer.effective)}</strong><small>Giá thường: <s>{formatPrice(offer.base)}</s> · Tiết kiệm {formatPrice(offer.base-offer.effective)}</small>{:else}<strong>{!variant_id&&p.variants.length>1?'Giá mặc định: ':''}{formatPrice(selected?.price_vnd??p.price)}</strong>{/if}{/if}<div class="card-bottom"><small>{p.variants.length} lựa chọn</small><a href={'#/products/'+encodeURIComponent(p.slug)}>Xem chi tiết</a></div>
  {#if variant_id}{#if selected}{#if choice}<small>Biến thể: {choice}</small>{/if}{#if pack}<small>Quy cách: {pack+(composition?' · '+composition:'')}</small>{/if}{#if selected.available===false}<small>Biến thể: Hiện chưa thể mua</small>{/if}{:else}<small>Biến thể: Không còn khả dụng</small>{/if}{/if}</div>
  {:else}<h3>Sản phẩm không còn khả dụng</h3><small>Không thể mua sản phẩm này từ danh mục hiện tại.</small>
  {#if !share&&linked}<small class="saved-reference">Tham chiếu đã lưu: {savedReference(product_id,variant_id)}</small>{/if}{/if}
