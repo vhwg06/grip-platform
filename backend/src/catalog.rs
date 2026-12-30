@@ -107,7 +107,7 @@ pub async fn archive(State(a):State<App>,Path(id):Path<String>)->Result<StatusCo
 }
 pub async fn saved(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Vec<String>>>{Ok(Json(sqlx::query_scalar("SELECT product_id FROM saved_products WHERE owner_id=$1 ORDER BY product_id").bind(require_member(&s)?).fetch_all(&a.db).await?))}
 pub async fn save(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<String>)->Result<StatusCode>{
- let owner=require_member(&s)?;let _:String=sqlx::query_scalar("SELECT id FROM products WHERE id=$1 AND status='published'").bind(&id).fetch_one(&a.db).await?;
+ let owner=require_member(&s)?;let _:String=sqlx::query_scalar("SELECT p.id FROM products p JOIN catalog_public_ready_variants v ON (v.product_id,v.variant_id)=(p.id,p.default_variant_id) WHERE p.id=$1 AND p.status='published'").bind(&id).fetch_one(&a.db).await?;
  sqlx::query("INSERT INTO saved_products VALUES($1,$2) ON CONFLICT DO NOTHING").bind(owner).bind(id).execute(&a.db).await?;Ok(StatusCode::NO_CONTENT)
 }
 pub async fn unsave(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<String>)->Result<StatusCode>{sqlx::query("DELETE FROM saved_products WHERE owner_id=$1 AND product_id=$2").bind(require_member(&s)?).bind(id).execute(&a.db).await?;Ok(StatusCode::NO_CONTENT)}
