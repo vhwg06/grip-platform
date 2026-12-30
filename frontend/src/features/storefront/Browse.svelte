@@ -6,7 +6,8 @@
   import { curatedSuggestions,listCatalogPage,categoryOptions,categoryLabel } from './repository';
   import {storeListingReturn,takeListingReturn} from './listing-return';import ProductCard from './ProductCard.svelte'; import Recommendations from './Recommendations.svelte'; import Filters from './Filters.svelte';
   let { all, page='catalog', initialQuery='',initialCategory='' }: {all:CatalogProduct[];page?:'catalog'|'search'|'collections';initialQuery?:string;initialCategory?:string}=$props();
-  const start=untrack(()=>{const restored=typeof location==='undefined'?undefined:takeListingReturn(location.hash.slice(1));return {filters:restored?.filters??{category:initialCategory||(page==='search'?'all':'bench'),material:'',maxPrice:null,sort:'relevant',q:initialQuery},pages:restored?.pages??1,limit:restored?.limit??6}});
+  let defaultCategory=$derived(initialCategory||(page==='search'?'all':'bench'));
+  const start=untrack(()=>{const restored=typeof location==='undefined'?undefined:takeListingReturn(location.hash.slice(1));return {filters:restored?.filters??{category:defaultCategory,material:'',maxPrice:null,sort:'relevant',q:initialQuery},pages:restored?.pages??1,limit:restored?.limit??6}});
   let category=$state<Category|'all'>(start.filters.category as Category|'all'), material=$state(start.filters.material), maxPrice=$state<number|null>(start.filters.maxPrice), sort=$state<Sort>(start.filters.sort as Sort), query=$state(start.filters.q), limit=$state(start.limit);
   let restorePages=start.pages;
   let filterDialog:HTMLDialogElement, resultsEl:HTMLElement;
@@ -28,7 +29,7 @@
   let categoryHelper=$derived(category==='bench'?'Ghế băng có thể chọn theo hoàn thiện, kích thước và quy cách.':category==='sofa'?'Chọn ghế sofa phù hợp không gian sống và nhu cầu thư giãn.':category==='all'?'Sản phẩm có thể chọn theo hoàn thiện, kích thước và quy cách.':'Khám phá '+categoryLabel(category)+' theo hoàn thiện, kích thước và quy cách.');
   let actualCategories=$state<{key:string;label:string}[]>([]);$effect(()=>{if(!isLive)return;const ctl=new AbortController();categoryOptions(ctl.signal).then(r=>{if(!ctl.signal.aborted)actualCategories=r}).catch(()=>{});return()=>ctl.abort()});
   function preserveListing(){storeListingReturn(location.hash.slice(1),{...filters},Math.max(1,remotePage),limit)}
-  function reset(){category=initialCategory||(page==='search'?'all':'bench');material='';maxPrice=null;sort='relevant';query='';limit=6}
+  function reset(){category=defaultCategory;material='';maxPrice=null;sort='relevant';query='';limit=6}
   async function showResults(){await tick();resultsEl?.scrollIntoView({behavior:'smooth',block:'start'});}
   function applyReading(){category='bench';material='Vải dệt';showResults()}
   let liveSuggestions=$state<CatalogProduct[]>([]);
@@ -53,7 +54,7 @@
     <label class="sort"><span class="sr">Sắp xếp</span><select bind:value={sort}><option value="relevant">Sắp xếp</option><option value="price-asc">Giá: thấp đến cao</option><option value="price-desc">Giá: cao đến thấp</option><option value="name">Tên: A đến Z</option></select></label>
     <p aria-live="polite">{count} sản phẩm</p>
   </div>
-  <div class="catalog-results"><aside aria-label="Bộ lọc máy tính"><Filters bind:category bind:material bind:maxPrice categories={actualCategories} {reset}/></aside>
+  <div class="catalog-results"><aside aria-label="Bộ lọc máy tính"><Filters bind:category bind:material bind:maxPrice categories={actualCategories} {defaultCategory} {reset}/></aside>
     <div>{#if busy && !result.length}<p class="loading" role="status">Đang tải sản phẩm…</p>{:else if fault && !result.length}<div class="empty"><p role="alert">{fault}</p><button onclick={()=>revision++}>Thử lại</button></div>{:else if result.length}<div class="grid">{#each visible as p (p.id)}<ProductCard product={p} beforeAuthenticate={preserveListing}/>{/each}</div>
     <div class="continuation"><span>Hiển thị {visible.length} / {count}</span>{#if isLive?more:result.length>limit}<button disabled={busy} onclick={loadMore}>{busy?'Đang tải…':'Xem thêm'}</button>{/if}</div>
     {#if fault}<p role="alert">{fault}</p>{/if}
@@ -62,7 +63,7 @@
   {#if page==='search'&&(editorial.length||editorialError)}<section class="editorial"><h2>Ý tưởng và cẩm nang</h2>{#if editorialError}<p>Chưa tải được nội dung.</p>{:else}{#each editorial as doc (doc.id)}<a href={'#/content/'+encodeURIComponent(doc.slug)}><strong>{doc.title}</strong><span>{doc.summary}</span></a>{/each}{/if}</section>{/if}
   {#if !query && !material && !maxPrice && category==='bench'}<Recommendations items={recommendations}/>{/if}
 </div>
-<dialog class="filter-modal" bind:this={filterDialog} aria-label="Lọc sản phẩm"><button class="close" onclick={()=>filterDialog.close()} aria-label="Đóng bộ lọc">Đóng</button><Filters heading="Lọc sản phẩm" bind:category bind:material bind:maxPrice categories={actualCategories} {reset}/><button class="apply" onclick={()=>{filterDialog.close();showResults()}}>Xem {count} sản phẩm</button></dialog>
+<dialog class="filter-modal" bind:this={filterDialog} aria-label="Lọc sản phẩm"><button class="close" onclick={()=>filterDialog.close()} aria-label="Đóng bộ lọc">Đóng</button><Filters heading="Lọc sản phẩm" bind:category bind:material bind:maxPrice categories={actualCategories} {defaultCategory} {reset}/><button class="apply" onclick={()=>{filterDialog.close();showResults()}}>Xem {count} sản phẩm</button></dialog>
 <style>
 .editorial{padding:24px 0;border-top:1px solid var(--line);margin-top:32px}.editorial h2{font-size:20px;margin-bottom:20px}.editorial a{display:block;margin:16px 0;color:var(--ink);text-decoration:none}.editorial span{display:block;color:var(--muted);font-size:13px;margin-top:4px}.browse{color:var(--ink,#24211d);background:var(--surface,#fffdf9);padding:32px 24px 56px;max-width:1440px;margin:auto;min-height:70vh;box-sizing:border-box}
 .crumb{color:var(--muted,#6f675e);font-size:12px;font-weight:500;line-height:16px;display:block}.crumb a{color:inherit;text-decoration:none}.crumb a:hover{text-decoration:underline}
