@@ -1,34 +1,45 @@
 <script lang="ts">
- import {onMount} from 'svelte';import {staff} from './request';import {Input,Button,StatusBadge} from '../../lib/foundation';
+ import {onMount,onDestroy} from 'svelte';import {ApiError} from './adminApi';import {moderateReviewOnce} from './review-moderation-flow';import {staff} from './request';import {Input,Button,StatusBadge} from '../../lib/foundation';
  import {moderationActionLabel,moderationReasonLabel,moderationStateLabel,moderationActor,moderationTime,submittedDayBoundary,moderationReasons,moderationStates,type ModerationEvent} from './review-audit';
  type Review={id:string;product_id:string;product_name?:string|null;rating:number;title:string;body:string;state:string;submitted_at:string;owner_id?:string;order_id?:string;verified_purchase?:boolean};
- let rows=$state<Review[]>([]),selected=$state<Review|null>(null),events=$state<ModerationEvent[]>([]),historyBusy=$state(false),historyError=$state(''),status=$state('pending'),q=$state(''),rating=$state(''),after=$state(''),before=$state(''),offset=$state(0),action=$state(''),reason=$state(''),error=$state(''),busy=$state(false),queueFailed=$state(false);const names=moderationStates;
+ let rows=$state<Review[]>([]),selected=$state<Review|null>(null),events=$state<ModerationEvent[]>([]),historyBusy=$state(false),historyError=$state(''),status=$state('pending'),q=$state(''),rating=$state(''),after=$state(''),before=$state(''),offset=$state(0),action=$state(''),reason=$state(''),error=$state(''),busy=$state(false),queueFailed=$state(false),moderating=$state(false),notice=$state('');const names=moderationStates;
  let shown=$derived(rows.map(r=>({review:r,submitted:moderationTime(r.submitted_at)})));let selectedSubmitted=$derived(moderationTime(selected?.submitted_at));const pageSize=100;
  type Applied={state:string;q:string;rating:string;after:string;before:string;offset:number};
  let applied=$state<Applied>();
  let pendingEmpty=$derived(!!applied&&applied.state==='pending'&&applied.offset===0&&!applied.q&&!applied.rating&&!applied.after&&!applied.before);
  let filterContext=$derived(applied?[moderationStateLabel(applied.state),applied.q?'Có từ khóa tìm kiếm':'',applied.rating?applied.rating+' sao':'',applied.after?'Từ '+applied.after:'',applied.before?'Đến '+applied.before:''].filter(Boolean).join(' · '):'');
- let epoch=0,auditEpoch=0;function closeReview(){selected=null;++auditEpoch;events=[];historyBusy=false;historyError='';action='';reason=''}
+ let epoch=0,auditEpoch=0,active=true;onDestroy(()=>{active=false;++epoch;++auditEpoch});function closeReview(){selected=null;++auditEpoch;events=[];historyBusy=false;historyError='';action='';reason=''}
  async function load(){const e=++epoch,requested:Applied={state:status,q:q.trim(),rating,after,before,offset};busy=true;queueFailed=false;error='';closeReview();try{
  const params=new URLSearchParams({state:requested.state,limit:String(pageSize),offset:String(requested.offset)});if(requested.rating)params.set('rating',requested.rating);if(requested.q)params.set('q',requested.q);
  const from=submittedDayBoundary(requested.after),to=submittedDayBoundary(requested.before,true);if(from)params.set('submitted_after',from);if(to)params.set('submitted_before',to);
  const data=await staff<Review[]>('engagement/reviews?'+params);if(e===epoch){rows=data;applied=requested;}
  }catch(err){if(e===epoch){queueFailed=true;error=(err as Error).message;}}finally{if(e===epoch)busy=false;}}
  onMount(()=>{void load();});
- async function open(r:Review){const e=++auditEpoch;selected=r;action='';reason='';error='';events=[];historyError='';historyBusy=true;
+ async function open(r:Review){if(busy||moderating||!active)return;notice='';const e=++auditEpoch;selected=r;action='';reason='';error='';events=[];historyError='';historyBusy=true;
  try{const data=await staff<ModerationEvent[]>('engagement/reviews/'+r.id+'/history');if(e===auditEpoch&&selected?.id===r.id)events=data;}
  catch(err){if(e===auditEpoch)historyError=(err as Error).message;}
  finally{if(e===auditEpoch)historyBusy=false;}}
- async function apply(){if(!selected)return;busy=true;try{await staff('engagement/reviews/'+selected.id+'/moderate','POST',{action,reason:reason||null});await load();}catch(e){error=(e as Error).message;}finally{busy=false;}}
+ async function apply(){
+  if(!selected||busy||moderating||!active)return;
+  const intent={id:selected.id,state:selected.state,action,reason};moderating=true;error='';notice='';
+  try{
+   const result=await moderateReviewOnce(intent,({id,action,reason})=>staff('engagement/reviews/'+id+'/moderate','POST',{action,reason}),e=>e instanceof ApiError?e.status:undefined);
+   if(!active)return;
+   if(result.kind==='validation'){error=result.message;return}
+   // Never let an old detail or confirmation offer a blind repeat after a conflict or uncertain response.
+   notice=result.kind==='confirmed'?'Đã cập nhật trạng thái kiểm duyệt.':result.kind==='stale'?'Trạng thái đánh giá đã thay đổi. Kiểm tra lại trạng thái và lịch sử trước khi thực hiện thao tác khác.':'Chưa xác nhận được kết quả kiểm duyệt. Kiểm tra lại trạng thái và lịch sử trước khi thực hiện thao tác khác.';
+   await load();
+  }finally{if(active)moderating=false}
+ }
 </script>
-<div class="admin-page"><a href="#/admin/products" class="back">← Sản phẩm</a><h1>Kiểm duyệt đánh giá</h1>{#if error}<p class="error-msg" role="alert">{error}</p>{/if}
-{#if selected}<section class="panel"><button class="textlink" onclick={closeReview}>Về danh sách</button><h2>{selected.title||'Đánh giá sản phẩm'}</h2><p>{selected.product_name?.trim()||selected.product_id} · {selected.rating}/5 · {moderationStateLabel(selected.state)}</p><p class="submitted-time">Ngày gửi: {#if selectedSubmitted}<time datetime={selectedSubmitted.iso}>{selectedSubmitted.label}</time>{:else}Không ghi nhận{/if}</p><p>{selected.body}</p>{#if selected.verified_purchase}<p class="muted">Đã xác minh đơn mua hàng.</p>{/if}<div class="actions"><a href={'#/admin/products/'+encodeURIComponent(selected.product_id)} class="textlink">Mở sản phẩm</a>{#if selected.owner_id}<a href={'#/admin/customers/'+selected.owner_id} class="textlink">Mở hồ sơ khách hàng</a>{/if}{#if selected.order_id}<a href={'#/admin/orders/'+selected.order_id} class="textlink">Mở đơn hàng</a>{/if}</div>
-<div class="actions">{#if selected.state==='pending'}<Button compact onclick={()=>action='approve'}>Phê duyệt</Button><Button compact variant="secondary" onclick={()=>action='reject'}>Từ chối</Button>{:else if selected.state==='published'}<Button compact variant="secondary" onclick={()=>action='hide'}>Ẩn đánh giá</Button>{/if}</div>
-{#if action}<div class="confirmation"><p>Xác nhận thao tác kiểm duyệt này?</p>{#if action!=='approve'}<label>Lý do<select bind:value={reason}><option value="">Chọn lý do</option>{#each Object.entries(moderationReasons) as [code,label]}<option value={code}>{label}</option>{/each}</select></label>{/if}
-<div class="actions"><Button compact disabled={busy||action!=='approve'&&!reason} onclick={apply}>Xác nhận</Button><Button compact variant="ghost" onclick={()=>action=''}>Hủy</Button></div></div>{/if}
+<div class="admin-page"><a href="#/admin/products" class="back">← Sản phẩm</a><h1>Kiểm duyệt đánh giá</h1>{#if error}<p class="error-msg" role="alert">{error}</p>{/if}{#if notice}<p role="status">{notice}</p>{/if}
+{#if selected}<section class="panel"><button class="textlink" disabled={moderating} onclick={closeReview}>Về danh sách</button><h2>{selected.title||'Đánh giá sản phẩm'}</h2><p>{selected.product_name?.trim()||selected.product_id} · {selected.rating}/5 · {moderationStateLabel(selected.state)}</p><p class="submitted-time">Ngày gửi: {#if selectedSubmitted}<time datetime={selectedSubmitted.iso}>{selectedSubmitted.label}</time>{:else}Không ghi nhận{/if}</p><p>{selected.body}</p>{#if selected.verified_purchase}<p class="muted">Đã xác minh đơn mua hàng.</p>{/if}<div class="actions"><a href={'#/admin/products/'+encodeURIComponent(selected.product_id)} class="textlink">Mở sản phẩm</a>{#if selected.owner_id}<a href={'#/admin/customers/'+selected.owner_id} class="textlink">Mở hồ sơ khách hàng</a>{/if}{#if selected.order_id}<a href={'#/admin/orders/'+selected.order_id} class="textlink">Mở đơn hàng</a>{/if}</div>
+<div class="actions">{#if selected.state==='pending'}<Button compact disabled={moderating} onclick={()=>action='approve'}>Phê duyệt</Button><Button compact variant="secondary" disabled={moderating} onclick={()=>action='reject'}>Từ chối</Button>{:else if selected.state==='published'}<Button compact variant="secondary" disabled={moderating} onclick={()=>action='hide'}>Ẩn đánh giá</Button>{/if}</div>
+{#if action}<div class="confirmation"><p>Xác nhận thao tác kiểm duyệt này?</p>{#if action!=='approve'}<label>Lý do<select disabled={moderating} bind:value={reason}><option value="">Chọn lý do</option>{#each Object.entries(moderationReasons) as [code,label]}<option value={code}>{label}</option>{/each}</select></label>{/if}
+<div class="actions"><Button compact disabled={busy||moderating||action!=='approve'&&!reason} onclick={apply}>{moderating?'Đang cập nhật…':'Xác nhận'}</Button><Button compact variant="ghost" disabled={moderating} onclick={()=>action=''}>Hủy</Button></div></div>{/if}
 <h3>Lịch sử kiểm duyệt</h3>
 {#if historyBusy}<p role="status">Đang tải lịch sử kiểm duyệt…</p>
-{:else if historyError}<p role="alert" class="error-msg">{historyError}</p><Button compact variant="secondary" onclick={()=>selected&&open(selected)}>Thử tải lại lịch sử</Button>
+{:else if historyError}<p role="alert" class="error-msg">{historyError}</p><Button compact variant="secondary" disabled={moderating} onclick={()=>selected&&open(selected)}>Thử tải lại lịch sử</Button>
 {:else}{#each events as e}
 <div class="moderation-event">
  <p><strong>{moderationActionLabel(e.action)}</strong>{#if e.reason} · {moderationReasonLabel(e.reason)}{/if}</p>
