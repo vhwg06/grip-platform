@@ -11,8 +11,8 @@ use crate::common::{App, Result, bad, notfound, conflict, valid_id};
 struct Model { id:String, slug:String, name:String, description:String, category:String, default_variant_id:String,
   image:Option<String>, price_vnd:i64, variant_count:i64, merchandising:Option<String>, warranty_summary:Option<String> }
 #[derive(Clone,Serialize,FromRow)]
-struct Variant { id:String, sku:String, label:String, price_vnd:i64, finish:String,size:String,pack:String, #[sqlx(default)] pack_details:Option<Value>, image:Option<String>, #[sqlx(default)] typed_selection:Option<Value>, #[sqlx(default)] technical:Option<Value> }
-#[derive(Serialize,FromRow)]struct Media { id:String,path:String,alt:String,primary_image:bool }
+struct Variant { id:String, sku:String, label:String, price_vnd:i64, finish:String,size:String,pack:String, #[sqlx(default)] pack_details:Option<Value>, image:Option<String>, #[sqlx(default)] typed_selection:Option<Value>, #[sqlx(default)] technical:Option<Value>, #[sqlx(skip)] gallery:Option<Vec<Media>> }
+#[derive(Clone,Serialize,FromRow)]struct Media { id:String,path:String,alt:String,primary_image:bool }
 #[derive(Serialize,FromRow)]struct Info { key:String,title:String,summary:String,body:String }
 #[derive(Serialize,FromRow)]struct Related { slug:String,name:String,reason:String }
 #[derive(Serialize)]struct ProductSuggestion{model:Model,reason:String,starting_price_vnd:Option<i64>}
@@ -72,6 +72,25 @@ async fn model(db:&mut PgConnection,slug:&str)->Result<Model>{
  if !valid_id(slug){return Err(notfound())}
  Ok(sqlx::query_as::<_,Model>(&format!("SELECT {FIELDS} {FROM} AND p.slug=$1")).bind(slug).fetch_one(db).await?)
 }
+// Variant gallery is authoritative only when its own primary was assigned.
+// Its order is the Variant assignment order, never the ProductModel order.
+fn assigned_gallery(media:Vec<Media>)->Option<Vec<Media>>{
+ if media.iter().filter(|m|m.primary_image).count()==1{Some(media)}else{None}
+}
+async fn hydrate_variant_galleries(db:&mut PgConnection,product:&str,variants:&mut [Variant])->Result<()>{
+ if variants.is_empty(){return Ok(())}
+ let ids:Vec<String>=variants.iter().map(|v|v.id.clone()).collect();
+ let rows=sqlx::query_as::<_,(String,String,String,String,bool)>("SELECT vm.variant_id,im.media_id,im.path,im.alt,vm.primary_image
+ FROM catalog_variant_media vm JOIN catalog_product_media im USING(product_id,media_id)
+ WHERE vm.product_id=$1 AND vm.variant_id=ANY($2) ORDER BY vm.variant_id,vm.position,vm.media_id")
+ .bind(product).bind(&ids).fetch_all(db).await?;
+ let mut by_variant:BTreeMap<String,Vec<Media>>=BTreeMap::new();
+ for (variant_id,id,path,alt,primary_image) in rows{
+  by_variant.entry(variant_id).or_default().push(Media{id,path,alt,primary_image});
+ }
+ for variant in variants{variant.gallery=assigned_gallery(by_variant.remove(&variant.id).unwrap_or_default());}
+ Ok(())
+}
 async fn variants(db:&mut PgConnection,m:&Model)->Result<Vec<Variant>>{
  let mut rows=sqlx::query_as::<_,Variant>("SELECT v.variant_id AS id,v.sku,v.label,v.price_vnd,v.finish,v.size_label AS size,v.pack,v.pack_details,
   COALESCE((SELECT im.path FROM catalog_variant_media vm JOIN catalog_product_media im USING (product_id,media_id)
@@ -96,7 +115,8 @@ async fn recommendations(State(a):State<App>,Path(slug):Path<String>)->Result<Js
 }
 async fn detail(State(app):State<App>,Path(slug):Path<String>)->Result<Json<Detail>>{
  let mut tx=app.db.begin().await?;sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY").execute(&mut *tx).await?;
- let m=model(&mut tx,&slug).await?;let vs=variants(&mut tx,&m).await?;
+ let m=model(&mut tx,&slug).await?;let mut vs=variants(&mut tx,&m).await?;
+ hydrate_variant_galleries(&mut tx,&m.id,&mut vs).await?;
  let measurements=crate::catalog_refs::product_measurements(&mut tx,&m.id).await?;
  let gallery=sqlx::query_as::<_,Media>("SELECT media_id AS id,path,alt,primary_image FROM catalog_product_media WHERE product_id=$1 ORDER BY position,media_id")
  .bind(&m.id).fetch_all(&mut *tx).await?;
@@ -151,16 +171,27 @@ async fn resolve(State(app):State<App>,Path(slug):Path<String>,Json(selection):J
  let mut tx=app.db.begin().await?;sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY").execute(&mut *tx).await?;
  let m=model(&mut tx,&slug).await?;let vs=variants(&mut tx,&m).await?;
  if vs.iter().any(|v|v.typed_selection.is_some()){
- let ds=typed::schema(&mut tx,&m.id).await?;tx.commit().await?;let variant=vs.iter().find(|v|v.typed_selection.as_ref().and_then(|s|serde_json::from_value(s.clone()).ok()).is_some_and(|s|typed::matches_public(&ds,&selection.dimensions,&s))).cloned();
- let typed_compatible=Some(typed_compatible(ds,&vs,&selection.dimensions));return Ok(Json(Resolution{variant,compatible:vec![],typed_compatible}))}
- tx.commit().await?;let plain:Option<BTreeMap<_,_>>=selection.dimensions.into_iter().map(|(k,v)|v.as_str().map(|s|(k,s.to_string()))).collect();
- let (variant,options)=if let Some(s)=plain{(exact(&vs,&s)?,compatible(&vs,&s))}else{(None,vec![])};
- Ok(Json(Resolution{variant,compatible:options,typed_compatible:None}))
+ let ds=typed::schema(&mut tx,&m.id).await?;let mut variant=vs.iter().find(|v|v.typed_selection.as_ref().and_then(|s|serde_json::from_value(s.clone()).ok()).is_some_and(|s|typed::matches_public(&ds,&selection.dimensions,&s))).cloned();
+ if let Some(v)=variant.as_mut(){hydrate_variant_galleries(&mut tx,&m.id,std::slice::from_mut(v)).await?;}
+ let typed_compatible=Some(typed_compatible(ds,&vs,&selection.dimensions));tx.commit().await?;return Ok(Json(Resolution{variant,compatible:vec![],typed_compatible}))}
+ let plain:Option<BTreeMap<_,_>>=selection.dimensions.into_iter().map(|(k,v)|v.as_str().map(|s|(k,s.to_string()))).collect();
+ let (mut variant,options)=if let Some(s)=plain{(exact(&vs,&s)?,compatible(&vs,&s))}else{(None,vec![])};
+ if let Some(v)=variant.as_mut(){hydrate_variant_galleries(&mut tx,&m.id,std::slice::from_mut(v)).await?;}
+ tx.commit().await?;Ok(Json(Resolution{variant,compatible:options,typed_compatible:None}))
 }
 
 #[cfg(test)]mod tests{
  use super::*;
- fn v(id:&str,finish:&str,size:&str,pack:&str)->Variant{Variant{id:id.into(),sku:id.into(),label:id.into(),price_vnd:10,typed_selection:None,technical:None,finish:finish.into(),size:size.into(),pack:pack.into(),pack_details:None,image:None}}
+ #[test]fn assigned_gallery_preserves_variant_order_only_when_own_primary_exists(){
+  let media=|id:&str,primary_image:bool|Media{id:id.into(),path:format!("/assets/{id}.png"),alt:id.into(),primary_image};
+  assert!(assigned_gallery(vec![]).is_none());
+  assert!(assigned_gallery(vec![media("detail",false)]).is_none());
+  let own=assigned_gallery(vec![media("detail",false),media("primary",true),media("side",false)]).unwrap();
+  assert_eq!(own.iter().map(|m|m.id.as_str()).collect::<Vec<_>>(),vec!["detail","primary","side"]);
+  assert_eq!(own.iter().find(|m|m.primary_image).unwrap().id,"primary");
+  assert!(assigned_gallery(vec![media("a",true),media("b",true)]).is_none());
+ }
+ fn v(id:&str,finish:&str,size:&str,pack:&str)->Variant{Variant{id:id.into(),sku:id.into(),label:id.into(),price_vnd:10,typed_selection:None,technical:None,finish:finish.into(),size:size.into(),pack:pack.into(),pack_details:None,image:None,gallery:None}}
  fn s(a:&[(&str,&str)])->BTreeMap<String,String>{a.iter().map(|(k,v)|(k.to_string(),v.to_string())).collect()}
  #[test]fn exact_requires_all_dimensions_and_known_values(){let vs=[v("x","Sage","100 cm","4 chiếc")];
  assert!(matches!(exact(&vs,&s(&[("finish","sage")])),Ok(None)));
@@ -182,6 +213,7 @@ pub async fn preview(State(a):State<App>,Path(id):Path<String>)->Result<Json<Val
  FROM catalog_current_variants v WHERE v.product_id=$1 AND v.active AND v.price_vnd>0 AND (NOT EXISTS(SELECT 1 FROM catalog_model_schema s WHERE s.product_id=v.product_id) OR EXISTS(SELECT 1 FROM catalog_typed_ready r WHERE (r.product_id,r.variant_id)=(v.product_id,v.variant_id))) ORDER BY coalesce(v.variant_id=$2,false) DESC,v.variant_id")
  .bind(&id).bind(default).bind(image).fetch_all(&mut *tx).await?;
  let tuples=typed::public_tuples(&mut tx,&id).await?;for v in &mut vs{v.typed_selection=tuples.get(&v.id).map(|s|json!(s));v.technical=Some(json!(typed::technical_values(&mut tx,&id,&v.id).await?));}
+ hydrate_variant_galleries(&mut tx,&id,&mut vs).await?;
  let typed_dims=typed::schema(&mut tx,&id).await?;
  let legacy_dims=if typed_dims.is_empty(){compatible(&vs,&BTreeMap::new())}else{vec![]};
  let gallery=sqlx::query_as::<_,Media>("SELECT media_id AS id,path,alt,primary_image FROM catalog_product_media WHERE product_id=$1 ORDER BY position,media_id").bind(&id).fetch_all(&mut *tx).await?;
