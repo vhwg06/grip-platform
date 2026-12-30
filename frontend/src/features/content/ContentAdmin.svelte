@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
  import {contentApi,ContentError,type StaffItem} from './repository';
- import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,matchesScheduleFilter,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
+ import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,matchesScheduleFilter,seoFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
@@ -40,6 +40,7 @@
  function scheduleText(row:StaffItem){return [row.publish_at?'Xuất bản '+formatScheduled(row.publish_at):'',row.unpublish_at?'Gỡ '+formatScheduled(row.unpublish_at):''].filter(Boolean).join(' · ')||'Không có';}
  let visible=$derived(data.filter(r=>(statusFilter==='active'?r.status!=='archived':!statusFilter||r.status===statusFilter)&&(!typeFilter||r.kind===typeFilter)&&(!tagFilter||r.tags.includes(tagFilter))&&matchesScheduleFilter(r,scheduleFilter)&&(r.title+' '+r.slug).toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi'))));
  const curated=$derived(data.filter(r=>r.status==='published'&&(placementFilter==='all'||(placementFilter==='featured'?(r.featured_rank!==null):(r.featured_rank===null)))).sort((a,b)=>(a.featured_rank??Infinity)-(b.featured_rank??Infinity)||Date.parse(b.updated_at)-Date.parse(a.updated_at)||a.id.localeCompare(b.id)));
+ let seoIssues=$derived(seoFieldErrors(draft));
  let productIds=$derived(catalog.map(p=>p.id)),issues=$derived([...validDocument(draft,true,productIds,tags),...draft.blocks.flatMap((b,i)=>b.kind==='category'&&b.value!=='all'&&!resolveCategory(b.value,categories)?['Khối '+(i+1)+': Danh mục tham chiếu không còn khả dụng. Chọn danh mục khác.']:[])]),pickerProducts=$derived(catalog.filter(p=>p.name.toLocaleLowerCase('vi').includes(pickerQuery.toLocaleLowerCase('vi'))));
  // Browser Fetch deliberately does not distinguish a request that never reached
  // the server from a response that was lost. Keep the recovery state separate
@@ -269,7 +270,7 @@
     <aside class="panel rail editor-settings"><h2>{draft.kind==='guide'?'Thiết lập hướng dẫn':draft.kind==='landing'?'Thiết lập trang biên tập':'Thiết lập nội dung'}</h2>
      <section class="setting-card"><h3>Mục lục block</h3>{#if draft.blocks.length}<ol class="block-outline">{#each draft.blocks as b,i}<li><button type="button" disabled={locked} onclick={()=>openBlock(i)}><span>{String(i+1).padStart(2,'0')}</span>{blockTypes[b.kind]}</button></li>{/each}</ol>{:else}<p class="muted">Chưa có khối nội dung.</p>{/if}<small>Thứ tự đọc từ trên xuống.</small></section>
      <section class="setting-card" id="content-taxonomy"><h3>Phân loại</h3><fieldset disabled={locked}><div class="tags">{#each tags as t}<label><input type="checkbox" checked={draft.tags.includes(t)} onchange={()=>toggleTag(t)}/>{t}</label>{/each}</div></fieldset></section>
-     <section class="setting-card"><h3>SEO</h3><fieldset disabled={locked}><Input label="Tiêu đề SEO" value={draft.seo_title??''} oninput={e=>draft.seo_title=e.currentTarget.value}/><Input label="Mô tả SEO" value={draft.seo_description??''} oninput={e=>draft.seo_description=e.currentTarget.value}/></fieldset></section>
+     <section class="setting-card"><h3>SEO</h3><fieldset disabled={locked}><Input label="Tiêu đề SEO" value={draft.seo_title??''} error={seoIssues.title} oninput={e=>draft.seo_title=e.currentTarget.value}/><Input label="Mô tả SEO" value={draft.seo_description??''} error={seoIssues.description} oninput={e=>draft.seo_description=e.currentTarget.value}/></fieldset></section>
      {#if draft.kind==='guide'||draft.kind==='landing'}<section class="setting-card"><h3>{draft.kind==='guide'?'Định hướng quyết định':'Điều kiện hiển thị'}</h3><p class="muted">{draft.kind==='guide'?'Dùng tiêu đề, giới thiệu và các khối theo thứ tự để hướng dẫn một quyết định cụ thể.':'Liên kết nội dung và sản phẩm hiện còn công khai; nổi bật không thay thế xuất bản.'}</p></section>{/if}
      <section class="setting-card publication-card"><h3>Xuất bản</h3>
       {#if !source}<p>Lưu bản nháp để xem trước và xuất bản.</p>

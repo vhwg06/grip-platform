@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, mutate, projectDoc, publicItems, saveDraft, schedule, seoFieldErrors, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -102,4 +102,22 @@ test('product reference readiness identifies each unavailable product or group b
   assert.deepEqual(validDocument(docs,true,products),[single4]);
   docs.blocks[3].value='other';
   assert.deepEqual(validDocument(docs,true,products),[]);
+});
+
+test('optional SEO metadata validates field-specific Unicode code point limits matching backend',()=>{
+  const title='Tiêu đề SEO tối đa 180 ký tự. Rút ngắn tiêu đề.';
+  const description='Mô tả SEO tối đa 500 ký tự. Rút ngắn mô tả.';
+  assert.deepEqual(seoFieldErrors({}),{title:'',description:''});
+  const atLimit={...d,seo_title:'😀'.repeat(180),seo_description:'a'.repeat(500)};
+  assert.deepEqual(seoFieldErrors(atLimit),{title:'',description:''});
+  assert.deepEqual(validDocument(atLimit,false),[]);
+  assert.deepEqual(validDocument(atLimit,true),[]);
+  const invalid={...atLimit,seo_title:atLimit.seo_title+'b',seo_description:atLimit.seo_description+'😀'};
+  assert.deepEqual(seoFieldErrors(invalid),{title,description});
+  assert.deepEqual(validDocument(invalid,false),[title,description]);
+  assert.deepEqual(validDocument(invalid,true),[title,description]);
+  invalid.seo_title='';
+  assert.deepEqual(validDocument(invalid,false),[description]);
+  invalid.seo_description='';
+  assert.deepEqual(validDocument(invalid,true),[]);
 });

@@ -42,12 +42,21 @@ export function editorialMediaProjection(block:Block,preview=false):{value:strin
   if(!uploadedMedia(block.value)&&!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(block.value))return;
   return {value:block.value,alt:block.alt?.trim()?block.alt:'Ảnh bản nháp chưa có mô tả thay thế'};
 }
+/** Match backend Rust chars().count(), not UTF-16 code units. Optional SEO fields
+ * may be empty; only out-of-range metadata is invalid. */
+export function seoFieldErrors(d:Pick<Doc,'seo_title'|'seo_description'>){
+  return {
+    title:Array.from(d.seo_title??'').length>180?'Tiêu đề SEO tối đa 180 ký tự. Rút ngắn tiêu đề.':'',
+    description:Array.from(d.seo_description??'').length>500?'Mô tả SEO tối đa 500 ký tự. Rút ngắn mô tả.':''
+  };
+}
 export function validDocument(d:Doc, complete:boolean, productIds?:readonly string[],allowedTags:readonly string[]=taxonomy):string[]{
   const errors:string[]=[];
   if(!d.title.trim() || d.title.length>180)errors.push('Tiêu đề phải có từ 1 đến 180 ký tự.');
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug)||d.slug.length>90)errors.push('Slug chỉ dùng chữ thường không dấu, số và dấu gạch ngang.');
   if(!Object.hasOwn(kinds,d.kind))errors.push('Chọn loại nội dung hợp lệ.');
   if(d.summary.length>500 || (complete&&!d.summary.trim()))errors.push('Nhập phần giới thiệu, tối đa 500 ký tự.');
+  const seo=seoFieldErrors(d);if(seo.title)errors.push(seo.title);if(seo.description)errors.push(seo.description);
   if(d.tags.length>10 || d.tags.some(t=>!allowedTags.includes(t))||new Set(d.tags).size!==d.tags.length)errors.push('Chủ đề không hợp lệ.');
   if(d.blocks.length>60||complete&&!d.blocks.length)errors.push('Nội dung cần từ 1 đến 60 khối.');
   for(const [index,b] of d.blocks.entries()){
