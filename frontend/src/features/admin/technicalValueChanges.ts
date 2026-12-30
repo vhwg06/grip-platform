@@ -16,3 +16,10 @@ export function technicalValueChanges(defs:readonly TechnicalDefinition[],raw:Re
  }
  return changes;
 }
+
+/** Each read is coherent on the server under the product lock. A variant
+ * editor must also receive matching revisions across its two separate reads. */
+export function technicalSnapshotRevision(definitionsRevision:number,valuesRevision:number|null):number{
+ if(valuesRevision!==null&&valuesRevision!==definitionsRevision)throw Error('Định nghĩa hoặc giá trị kỹ thuật đã thay đổi trong khi tải. Tải lại để xem dữ liệu mới nhất.');
+ return definitionsRevision;
+}
