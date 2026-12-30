@@ -1,7 +1,7 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
  import {contentApi,ContentError,type StaffItem} from './repository';
- import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,schedulePublicationBlockers,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,mediaUploadTargetMatches,type MediaUploadTarget,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
+ import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,comparePublicOrder,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,schedulePublicationBlockers,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,mediaUploadTargetMatches,type MediaUploadTarget,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
@@ -40,7 +40,7 @@
  function formatUpdated(value:string){return new Date(value).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});}
  function scheduleText(row:StaffItem){return [row.publish_at?'Xuất bản '+formatScheduled(row.publish_at):'',row.unpublish_at?'Gỡ '+formatScheduled(row.unpublish_at):''].filter(Boolean).join(' · ')||'Không có';}
  let visible=$derived(data.filter(r=>(statusFilter==='active'?r.status!=='archived':!statusFilter||r.status===statusFilter)&&(!typeFilter||r.kind===typeFilter)&&(!tagFilter||r.tags.includes(tagFilter))&&matchesScheduleFilter(r,scheduleFilter)&&(r.title+' '+r.slug).toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi'))));
- const curated=$derived(data.filter(r=>r.status==='published'&&(placementFilter==='all'||(placementFilter==='featured'?(r.featured_rank!==null):(r.featured_rank===null)))).sort((a,b)=>(a.featured_rank??Infinity)-(b.featured_rank??Infinity)||Date.parse(b.updated_at)-Date.parse(a.updated_at)||a.id.localeCompare(b.id)));
+ const curated=$derived(data.filter(r=>r.status==='published'&&(placementFilter==='all'||(placementFilter==='featured'?(r.featured_rank!==null):(r.featured_rank===null)))).sort(comparePublicOrder));
  let seoIssues=$derived(seoFieldErrors(draft));
  let productIds=$derived(catalog.map(p=>p.id)),issues=$derived([...validDocument(draft,true,productIds,tags),...relatedReferenceIssues(draft,published,creating?'':id,!projectionStale),...draft.blocks.flatMap((b,i)=>b.kind==='category'&&b.value!=='all'&&!resolveCategory(b.value,categories)?['Khối '+(i+1)+': Danh mục tham chiếu không còn khả dụng. Chọn danh mục khác.']:[])]),pickerProducts=$derived(catalog.filter(p=>p.name.toLocaleLowerCase('vi').includes(pickerQuery.toLocaleLowerCase('vi'))));
  const publicationContext=$derived({id,revision,status:source?.status,locked:lifecycleLocked||source?.id!==id||source?.revision!==revision,readinessIssues:issues.length});

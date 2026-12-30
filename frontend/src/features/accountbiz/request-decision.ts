@@ -25,3 +25,13 @@ export function matchesDecisionContext(
 export function matchesDecisionResponse(intent:RequestDecisionIntent,responseRequestId:string|undefined):boolean{
  return responseRequestId===intent.requestId;
 }
+
+/** A conflict means the previously displayed actions are no longer reliable.
+ * Refresh the canonical request only; never repeat the submitted decision. */
+export async function handleDecisionFailure(
+ status:number|undefined,isCurrent:()=>boolean,showError:()=>void,refreshDetail:()=>Promise<void>
+):Promise<void>{
+ if(!isCurrent())return;
+ if(status===409)await refreshDetail();
+ else showError();
+}
