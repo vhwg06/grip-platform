@@ -47,6 +47,9 @@
   const titles=['Kiểm tra đơn hàng','Thông tin người mua và giao hàng','Thanh toán','Kiểm tra và đặt hàng'];
   const subtitles=['Xác nhận sản phẩm, số lượng và giá trước khi tiếp tục.','Nhập dữ liệu cần để liên hệ và giao đúng đơn này.','Chọn cách thanh toán cho đơn này.','Xem lại thông tin và tổng tiền trước khi tạo đơn.'];
   $effect(()=>{let id=path.split('/')[3];if(step!==4)return;let active=true;receiptError='';
+    // A previous detail request may have been abandoned during navigation.
+    // Only this route can own its loading indicator, including cache/missing-ID paths.
+    receiptBusy=false;
     const recent=get(lastReceipt);if(!id){receipt=null;return;}
     if(recent?.id===id){receipt=recent;return;}
     if(!api){const found=get(orders).find(o=>o.id===id);receipt=found?toView(found):null;return;}
