@@ -19,7 +19,7 @@ struct Variant { id:String, sku:String, label:String, price_vnd:i64, finish:Stri
 #[derive(Serialize)]struct Dimension { key:&'static str,label:&'static str,options:Vec<String> }
 #[derive(Serialize)]struct Detail { fixed_values:Vec<Value>,typed_dimensions:Option<Vec<typed::Dim>>, model:Model,variants:Vec<Variant>,dimensions:Vec<Dimension>,gallery:Vec<Media>,information:Vec<Info>,related:Vec<Related> }
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct ListQuery {q:Option<String>,category:Option<String>,material:Option<String>,max_price:Option<i64>,page:Option<i64>,limit:Option<i64>,sort:Option<String>}
-#[derive(Serialize)]struct Page { items:Vec<Model>,total:i64,page:i64,limit:i64,has_more:bool }
+#[derive(Serialize)]struct Page { items:Vec<Model>,total:i64,page:i64,limit:i64,has_more:bool,revision:String }
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Selection {dimensions:BTreeMap<String,Value>}
 #[derive(Serialize)]struct Resolution{variant:Option<Variant>,compatible:Vec<Dimension>,typed_compatible:Option<Vec<typed::Dim>>}
 const KEYS:[(&str,&str);3]=[("finish","Hoàn thiện"),("size","Kích thước"),("pack","Quy cách")];
@@ -61,10 +61,12 @@ async fn list(State(app):State<App>, Query(q):Query<ListQuery>)->Result<Json<Pag
    "relevant"=>"CASE p.id WHEN 'moc' THEN 0 WHEN 'noma' THEN 1 WHEN 'cella' THEN 2 ELSE 3 END,p.slug",_=>return Err(bad("Thứ tự không hợp lệ."))};
   let mut tx=app.db.begin().await?;
   sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY").execute(&mut *tx).await?;
-  let total=sqlx::query_scalar::<_,i64>(&format!("SELECT count(*) {FROM} {FILTER}")).bind(cat.trim()).bind(term.trim()).bind(material.trim()).bind(q.max_price).fetch_one(&mut *tx).await?;
+  // Detect changed public membership/order anchors across offset pages in the same filtered read model.
+  // Constant-memory aggregate over public fields only; not a full card snapshot or authorization token.
+  let (total,revision):(i64,String)=sqlx::query_as(&format!("SELECT count(*),to_hex(coalesce(bit_xor(hashtextextended(jsonb_build_array(p.id,p.slug,p.name,p.default_variant_id,dv.price_vnd)::text,0)),0)) || ':' || to_hex(coalesce(bit_xor(hashtextextended(jsonb_build_array(p.id,p.slug,p.name,p.default_variant_id,dv.price_vnd)::text,1)),0)) {FROM} {FILTER}")).bind(cat.trim()).bind(term.trim()).bind(material.trim()).bind(q.max_price).fetch_one(&mut *tx).await?;
   let items=sqlx::query_as::<_,Model>(&format!("SELECT {FIELDS} {FROM} {FILTER} ORDER BY {sort} LIMIT $5 OFFSET $6"))
     .bind(cat.trim()).bind(term.trim()).bind(material.trim()).bind(q.max_price).bind(n).bind((p-1)*n).fetch_all(&mut *tx).await?;tx.commit().await?;
-  Ok(Json(Page{items,total,page:p,limit:n,has_more:p*n<total}))
+  Ok(Json(Page{items,total,page:p,limit:n,has_more:p*n<total,revision}))
 }
 async fn model(db:&mut PgConnection,slug:&str)->Result<Model>{
  if !valid_id(slug){return Err(notfound())}
