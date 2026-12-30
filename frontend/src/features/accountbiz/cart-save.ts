@@ -1,6 +1,7 @@
 import {get,writable} from 'svelte/store';
 import {cartLines,removeLine} from '../commerce/cart';
 import type {CartLine} from '../commerce/domain';
+import {purchaseContext,ordinaryCartEditAllowed,assertOrdinaryCartEditable,HANDOFF_CART_LOCK_MESSAGE} from '../commerce/purchase-context';
 import {findProduct} from '../storefront/catalog';
 import {LIVE,api,ApiError} from './api';
 import {refreshViewer} from './session';
@@ -15,6 +16,7 @@ export const cartSaveNotice=writable('');
 export function removeDemoSelection(productId:string,variantId:string){if(LIVE)return;demoSelections.update(xs=>{const next=xs.filter(x=>x.productId!==productId||x.variantId!==variantId);saveValue(selectionKey,next);return next})}
 const busy=new Set<string>();
 async function saveExact(line:CartLine){
+ assertOrdinaryCartEditable(get(purchaseContext));
  let variant=line.variantId??'';
  if(!variant&&line.variant)throw Error('Mở lại sản phẩm để chọn đúng biến thể trước khi lưu. Giỏ hàng vẫn được giữ nguyên.');
  if(LIVE){await api('/engagement/lists/default/items/'+encodeURIComponent(line.id)+(variant?'?variant_id='+encodeURIComponent(variant):''),'PUT')}
@@ -25,6 +27,8 @@ async function saveExact(line:CartLine){
      const next=[...xs,{productId:line.id,variantId:variant}];if(next.length>1000)throw Error('Danh sách đã đầy. Giỏ hàng vẫn được giữ nguyên.');
      saveValue(selectionKey,next);return next});
  }
+ // A successful save remains successful even if a quotation handoff locked the cart during the write.
+ if(!ordinaryCartEditAllowed(get(purchaseContext))){cartSaveNotice.set('Đã lưu lựa chọn. Giỏ hàng báo giá vẫn được giữ nguyên.');return;}
  // Never remove a different selection or a line whose quantity changed while awaiting the response.
  const current=get(cartLines).find(l=>l.key===line.key);
  if(current&&current.quantity===line.quantity){removeLine(line.key);cartSaveNotice.set('Đã lưu lựa chọn để mua sau.')}
@@ -35,9 +39,9 @@ function redirect(line:CartLine){const back=location.hash.slice(1).startsWith('/
  try{sessionStorage.setItem(pendingKey,JSON.stringify(p))}catch{throw Error('Thiết bị không lưu được ngữ cảnh. Đăng nhập rồi thử lại; giỏ hàng vẫn được giữ.')}
  location.hash='/account/sign-in?returnTo='+encodeURIComponent(back);
 }
-export async function saveCartLineForLater(line:CartLine){if(busy.has(line.key))return;busy.add(line.key);cartSaveNotice.set('');
- try{if(!await refreshViewer()){redirect(line);return}await saveExact(line)}
- catch(e){if(e instanceof ApiError&&e.status===401){redirect(line);return}cartSaveNotice.set('Chưa lưu được lựa chọn. Giỏ hàng vẫn được giữ nguyên.');throw e}
+export async function saveCartLineForLater(line:CartLine){if(busy.has(line.key))return;if(!ordinaryCartEditAllowed(get(purchaseContext))){cartSaveNotice.set(HANDOFF_CART_LOCK_MESSAGE);return;}busy.add(line.key);cartSaveNotice.set('');
+ try{const person=await refreshViewer();assertOrdinaryCartEditable(get(purchaseContext));if(!person){redirect(line);return}await saveExact(line)}
+ catch(e){if(e instanceof ApiError&&e.status===401&&ordinaryCartEditAllowed(get(purchaseContext))){redirect(line);return}cartSaveNotice.set(e instanceof Error&&e.message===HANDOFF_CART_LOCK_MESSAGE?HANDOFF_CART_LOCK_MESSAGE:'Chưa lưu được lựa chọn. Giỏ hàng vẫn được giữ nguyên.');throw e}
  finally{busy.delete(line.key)}}
 export async function resumeCartSave(back:string){if(back!=='/cart'&&back!=='/checkout')return;let p:Partial<Pending>;
  try{const raw=sessionStorage.getItem(pendingKey);sessionStorage.removeItem(pendingKey);if(!raw)return;p=JSON.parse(raw)}catch{return}
