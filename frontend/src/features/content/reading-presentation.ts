@@ -16,16 +16,16 @@ const action=(b:Block|undefined):boolean=>!!b&&(b.kind==='category'||b.kind==='b
 const related=(b:Block|undefined):boolean=>!!b&&b.kind==='related';
 /** Use only a leading authored image as the reading hero; adjacent leading
  * paragraphs remain in their original editorial order before that image. */
-export function readingHero(blocks:Block[]){
+export function readingHero(blocks:Block[],preview=false){
  let i=0;
  while(blocks[i]?.kind==='paragraph')i++;
- const image=blocks[i]&&editorialImage(blocks[i]);
+ const image=blocks[i]&&editorialImage(blocks[i],preview);
  return image?{image,paragraphs:blocks.slice(0,i),rest:blocks.slice(i+1)}:{image:undefined,paragraphs:[],rest:blocks};
 }
 /** Group contiguous blocks without sorting or inventing their content.
  * Presentation can place adjacent text/media side by side, while preserving
  * underlying reading order and all semantic destinations. */
-export function readingGroups(blocks:Block[],kind:Kind):ReadingGroup[]{
+export function readingGroups(blocks:Block[],kind:Kind,preview=false):ReadingGroup[]{
  const out:ReadingGroup[]=[];let i=0,stepCount=0;
  while(i<blocks.length){
   const current=blocks[i];
@@ -49,7 +49,7 @@ export function readingGroups(blocks:Block[],kind:Kind):ReadingGroup[]{
   if(action(current)){const group:Block[]=[];while(action(blocks[i]))group.push(blocks[i++]);out.push({kind:'actions',blocks:group});continue;}
   if(related(current)){const group:Block[]=[];while(related(blocks[i]))group.push(blocks[i++]);out.push({kind:'related',blocks:group});continue;}
   if(current.kind==='media'){
-   if(editorialImage(current)&&text(blocks[i+1])){
+   if(editorialImage(current,preview)&&text(blocks[i+1])){
     const group=[blocks[i++]];if(blocks[i]?.kind==='heading')group.push(blocks[i++]);
     while(body(blocks[i]))group.push(blocks[i++]);
     out.push({kind:'paired',blocks:group,mediaFirst:true});continue;
@@ -59,7 +59,7 @@ export function readingGroups(blocks:Block[],kind:Kind):ReadingGroup[]{
   if(text(current)){
    const group:Block[]=[];if(current.kind==='heading')group.push(blocks[i++]);
    while(body(blocks[i]))group.push(blocks[i++]);
-   if(blocks[i]&&editorialImage(blocks[i])){
+   if(blocks[i]&&editorialImage(blocks[i],preview)){
     group.push(blocks[i++]);out.push({kind:'paired',blocks:group,mediaFirst:false});
    }else out.push({kind:'prose',blocks:group});
    continue;

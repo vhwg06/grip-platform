@@ -1,10 +1,8 @@
 import {apiBase} from '../../lib/api-config';
-import {uploadedMedia,type Block,type Doc,type PublicItem} from './domain';
+import {editorialMediaProjection,uploadedMedia,type Block,type Doc,type PublicItem} from './domain';
 export type EditorialImage = {value:string;alt:string};
-export function editorialImage(block:Block):EditorialImage|undefined {
- if(block.kind!=='media'||!block.alt?.trim())return;
- if(!uploadedMedia(block.value)&&!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(block.value))return;
- return {value:block.value,alt:block.alt};
+export function editorialImage(block:Block,preview=false):EditorialImage|undefined {
+ return editorialMediaProjection(block,preview);
 }
 export function firstEditorialImage(doc:Doc):EditorialImage|undefined {
  for(const block of doc.blocks){const image=editorialImage(block);if(image)return image;}

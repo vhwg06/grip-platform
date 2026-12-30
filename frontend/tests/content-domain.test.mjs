@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, findPublic, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, editorialMediaProjection, findPublic, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -30,4 +30,19 @@ test('media readiness points to each affected block and reports source and alter
   assert.deepEqual(validDocument(doc,true),[alt3]);
   doc.blocks[2].alt='Ghế nhìn từ bên hông';
   assert.deepEqual(validDocument(doc,true),[]);
+});
+
+test('private draft preview retains valid incomplete media without relaxing public eligibility', () => {
+  const asset={kind:'media',value:'/assets/chair.webp'};
+  const upload={kind:'media',value:'media:12ab34cd-1234-5678-9abc-123456789abc',alt:'  '};
+  for (const block of [asset,upload]) {
+    assert.equal(editorialMediaProjection(block),undefined);
+    assert.deepEqual(editorialMediaProjection(block,true),{value:block.value,alt:'Ảnh bản nháp chưa có mô tả thay thế'});
+    assert.ok(validDocument({...d,blocks:[block]},true).length);
+    assert.deepEqual(validDocument({...d,blocks:[block]},false),[]);
+    const complete={...block,alt:'Ghế gỗ cạnh cửa sổ'};
+    assert.deepEqual(editorialMediaProjection(complete,true),editorialMediaProjection(complete));
+  }
+  assert.equal(editorialMediaProjection({kind:'media',value:'bad-path'},true),undefined);
+  assert.equal(editorialMediaProjection({kind:'paragraph',value:'/assets/chair.webp'},true),undefined);
 });

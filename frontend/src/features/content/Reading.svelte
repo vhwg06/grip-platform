@@ -7,7 +7,7 @@
  import {editorialImage} from './public-presentation';
  import {readingGroups,readingHero} from './reading-presentation';
  let {doc,items,products,categories,preview=false}:{doc:Doc;items:PublicItem[];products:CatalogProduct[];categories:CategoryOption[];preview?:boolean}=$props();
- let hero=$derived(readingHero(doc.blocks)),groups=$derived(readingGroups(hero.rest,doc.kind));
+ let hero=$derived(readingHero(doc.blocks,preview)),groups=$derived(readingGroups(hero.rest,doc.kind,preview));
  let outline=$derived(groups.flatMap(g=>g.kind==='steps'?g.steps:[]));
  let isGuide=$derived(doc.kind==='guide'),isLanding=$derived(doc.kind==='landing');
  const unique=<T,>(xs:T[])=>[...new Set(xs)];
@@ -26,7 +26,7 @@
  {:else if b.kind==='callout'}<aside class="callout">{b.value}</aside>{/if}
 {/snippet}
 {#snippet mediaBlock(b:Block)}
- {const image=$derived(editorialImage(b))}
+ {const image=$derived(editorialImage(b,preview))}
  {#if image}<figure><EditorialMedia {image} {preview}/></figure>{/if}
 {/snippet}
 {#snippet actionLinks(blocks:Block[])}
@@ -42,7 +42,14 @@
  {/if}
 {/snippet}
 <article class="content-reading">
- {#if preview}<p class="mode">Bản xem trước riêng tư · Chưa thay đổi trang công khai</p>{/if}
+ {#if preview}
+  <p class="mode">Bản xem trước riêng tư · Chưa thay đổi trang công khai</p>
+  {#each doc.blocks as block,i}
+   {#if block.kind==='media'&&!block.alt?.trim()&&editorialImage(block,true)}
+    <p class="warning">Khối {i+1}: Hình ảnh chưa có mô tả thay thế. Thêm mô tả trong bản nháp trước khi xuất bản.</p>
+   {/if}
+  {/each}
+ {/if}
  <div class={['reading-hero',isLanding&&'landing',isGuide&&'guide',(hero.image||outline.length)&&'split']}>
   <div class="hero-copy">
    <nav class="crumb" aria-label="Đường dẫn"><a href={isGuide?'#/guides':'#/content'}>{isGuide?'Hướng dẫn':'Ý tưởng'}</a>{#each doc.tags.slice(0,2) as tag}<span aria-hidden="true"> / </span><a href={'#/content?tag='+encodeURIComponent(tag)}>{tag}</a>{/each}</nav>
