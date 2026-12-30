@@ -7,6 +7,8 @@
  import {consultationSchedule} from './consultation-schedule';
  import {requestRecency} from './request-recency';
  import {quotationIdentity} from './quotation-identity';
+ import {savedProjection} from './product-projection';
+ import {resolveProposalDestination} from './proposal-destination';
  import {createBusinessRequestLoader} from './business-request-loader';
  import {cartReplacementSnapshot,handoffCartGate,createHandoffAttemptGuard} from './handoff-cart-guard';
  import {pendingAdds} from '../storefront/pending-add';
@@ -62,7 +64,25 @@
   else{businesses=state.data;active=$viewer&&mem.readContext($viewer.id,state.data);mounted=true;contact=$viewer?.email??'';}
  },messageOf);
  function loadMembership(){void membershipLoader.load(()=>mem.myBusinesses());}
- function load(p:string,rid:string,business:string,priorError='',recoveryActor?:string){err=priorError;cancelHandoffConfirmation();decisionAttempt.invalidate();intakeAttempt.invalidate();handoffProblem=null;
+ let proposalNavigation=$state<{key:string;status:'loading'|'unavailable'|'error'}|null>(null);
+ const proposalNavigationAttempt=createHandoffAttemptGuard();
+ function resetProposalNavigation(){proposalNavigationAttempt.invalidate();proposalNavigation=null;}
+ async function openProposalProduct(proposalId:string,lineIndex:number,productId:string){
+  if(!detail||!$viewer||!productId||busy||proposalNavigation?.status==='loading')return;
+  const requestId=detail.request.id,route=url.pathname+url.search,actor=$viewer.id,business=active?.id??'',key=proposalId+':'+lineIndex;
+  const token=proposalNavigationAttempt.start();
+  const current=()=>proposalNavigationAttempt.current(token)&&url.pathname+url.search===route&&$viewer?.id===actor&&(active?.id??'')===business&&
+   !busy&&detail?.request.id===requestId&&detail.proposals.find(p=>p.id===proposalId)?.lines[lineIndex]?.product_id===productId;
+  proposalNavigation={key,status:'loading'};
+  try{
+   const result=await resolveProposalDestination(productId,savedProjection,current);
+   if(!current())return;
+   if(result.status==='available'){proposalNavigation=null;location.hash=result.href;}
+   else if(result.status==='unavailable')proposalNavigation={key,status:'unavailable'};
+  }catch{if(current())proposalNavigation={key,status:'error'};}
+  finally{if(proposalNavigationAttempt.current(token)&&proposalNavigation?.key===key&&proposalNavigation?.status==='loading')proposalNavigation=null;}
+ }
+ function load(p:string,rid:string,business:string,priorError='',recoveryActor?:string){err=priorError;cancelHandoffConfirmation();decisionAttempt.invalidate();intakeAttempt.invalidate();resetProposalNavigation();handoffProblem=null;
   return requestLoader.load(async()=>{
    let list:svc.RequestDto[]=[],d:svc.Detail|null=null;
    if(p==='request'||p==='sent'){if(!rid)throw Error('Thiếu mã yêu cầu.');d=await svc.readRequest(rid);if(d?.request?.id!==rid||(recoveryActor!==undefined&&$viewer?.id!==recoveryActor))throw Error('Chưa xác minh được yêu cầu hiện tại.');}
@@ -70,7 +90,7 @@
    return {rows:list,detail:d};
   });
  }
- onMount(()=>{loadMembership();return()=>{membershipLoader.cancel();requestLoader.cancel();handoffAttempt.invalidate();decisionAttempt.invalidate();intakeAttempt.invalidate();};});
+ onMount(()=>{loadMembership();return()=>{membershipLoader.cancel();requestLoader.cancel();handoffAttempt.invalidate();decisionAttempt.invalidate();intakeAttempt.invalidate();resetProposalNavigation();};});
  $effect(()=>{if(mounted){void load(page,id,active?.id??'');return()=>requestLoader.cancel();}});
  function choose(v:string){if(busy)return;active=businesses.find(b=>b.id===v)??null;if($viewer&&active)mem.chooseContext($viewer.id,active.id)}
  async function submit(e:SubmitEvent){
@@ -177,7 +197,7 @@
  {:else if page==='sent'&&detail}<div class="panel stack business-sent"><small>BUSINESS SOLUTIONS</small><h1>Đã tiếp nhận yêu cầu</h1><p>{businessName} · {detail.request.summary}</p><small class="request-reference">Mã yêu cầu: <code>{detail.request.id}</code></small><p class="muted">Business Solutions sẽ cập nhật phương án trong yêu cầu này.</p><a class="cta" href={'#/business/request/'+detail.request.id}>Xem chi tiết</a></div>
  {:else if detail}<header class="stack sm business-heading"><h1>{action==='revision'?(quotation?'Yêu cầu điều chỉnh báo giá':'Yêu cầu điều chỉnh phương án'):detail.request.status==='declined'?'Báo giá đã từ chối':detail.request.status==='revision_requested'?'Yêu cầu điều chỉnh đã gửi':detail.request.summary}</h1><p class="muted">{svc.displayStatus(detail.request.status)} · {businessName}</p></header><div class="panel between business-context"><div><small>NGỮ CẢNH MUA HÀNG</small><h3>Mua cho: {businessName}</h3></div><small>{detail.request.request_type==='planning_help'?'Tư vấn không gian':'Hỗ trợ đơn hàng'}</small></div><div class="wide business-detail"><div class="panel stack business-detail-content"><div class="stack sm"><h2>Nội dung yêu cầu</h2>{#if detail.request.status==='declined'}<p class="notice">Báo giá đã từ chối. Bạn có thể xem lại yêu cầu và phương án tham khảo.</p>{:else if detail.request.status==='revision_requested'}<p class="notice">Yêu cầu điều chỉnh đã gửi. GRIP sẽ xem xét thay đổi và chuẩn bị phiên bản mới.</p>{/if}<p style="white-space:pre-line">{detail.request.requirements}</p><small>{detail.request.budget_note}</small><small>{detail.request.preferred_contact}</small></div>
  {#if consultationRows.length}<section class="stack sm history-block"><h2>Trao đổi tư vấn</h2>{#each consultationRows as c}<div>{#if c.planned}<p><strong>Lịch tư vấn:</strong> <time datetime={c.planned.dateTime}>{c.planned.label}</time></p>{/if}<p>{c.outcome}</p><small>{svc.displayChannel(c.channel)} · Ghi nhận {new Date(c.created_at).toLocaleDateString('vi-VN')}</small></div>{/each}</section>{/if}
- {#if detail.proposals.length}<section class="stack sm history-block"><h2>Phương án đã chia sẻ</h2>{#each [...detail.proposals].reverse() as prop}<article class="line-item stack sm"><div class="between"><h3>Phiên bản {prop.version}</h3><span class="pill">{svc.displayStatus(prop.status)}</span></div><p>{prop.summary}</p>{#each prop.lines as l}<small>{businessLineLabel(l)}</small>{/each}{#if prop.shared_at}<small>{new Date(prop.shared_at).toLocaleDateString('vi-VN')}</small>{/if}</article>{/each}{#if detail.request.status==='proposal_shared'}<Button variant="secondary" disabled={busy} onclick={openRevision}>Yêu cầu điều chỉnh phương án</Button>{/if}</section>{/if}
+ {#if detail.proposals.length}<section class="stack sm history-block"><h2>Phương án đã chia sẻ</h2>{#each [...detail.proposals].reverse() as prop}<article class="line-item stack sm"><div class="between"><h3>Phiên bản {prop.version}</h3><span class="pill">{svc.displayStatus(prop.status)}</span></div><p>{prop.summary}</p>{#each prop.lines as l,lineIndex}<div class="proposal-product-row"><small>{businessLineLabel(l)}</small>{#if l.product_id}<button type="button" class="proposal-product-link" aria-label={'Xem sản phẩm hiện tại: '+l.name} aria-busy={proposalNavigation?.key===prop.id+':'+lineIndex&&proposalNavigation?.status==='loading'} disabled={busy||proposalNavigation?.status==='loading'} onclick={()=>openProposalProduct(prop.id,lineIndex,l.product_id)}>{proposalNavigation?.key===prop.id+':'+lineIndex&&proposalNavigation?.status==='loading'?'Đang kiểm tra…':'Xem sản phẩm hiện tại'}</button>{#if proposalNavigation?.key===prop.id+':'+lineIndex&&proposalNavigation?.status==='unavailable'}<small class="proposal-product-feedback" role="status">Sản phẩm hiện không có trang công khai. Phương án đã chia sẻ không thay đổi.</small>{:else if proposalNavigation?.key===prop.id+':'+lineIndex&&proposalNavigation?.status==='error'}<small class="proposal-product-feedback" role="alert">Chưa tải được sản phẩm. Vui lòng thử lại.</small>{/if}{/if}</div>{/each}{#if prop.shared_at}<small>{new Date(prop.shared_at).toLocaleDateString('vi-VN')}</small>{/if}</article>{/each}{#if detail.request.status==='proposal_shared'}<Button variant="secondary" disabled={busy} onclick={openRevision}>Yêu cầu điều chỉnh phương án</Button>{/if}</section>{/if}
  {#if detail.revisions.length}<section class="stack sm history-block"><h3>Lịch sử điều chỉnh</h3>{#each detail.revisions as r}<p>{r.note}</p>{/each}</section>{/if}
  </div><aside class="panel stack business-quote"><h2>{action==='revision'?(quotation?'Phản hồi về báo giá':'Phản hồi về phương án'):'Báo giá'}</h2>{#if quotation}<span class="pill">{svc.displayStatus(quotation.status)}</span>{#if quotationSource}<small class="request-reference">Mã báo giá: <code>{quotationSource.reference}</code></small>{#if quotationSource.proposalVersion!==null}<small>Phương án phiên bản {quotationSource.proposalVersion}</small>{/if}{/if}{#if action==='revision'||detail.request.status==='revision_requested'}<details class="quote-reference"><summary>{detail.request.status==='revision_requested'?'Xem báo giá trước đó':'Chi tiết báo giá hiện tại'}</summary><div class="stack sm">{@render quoteFacts(quotation)}</div></details>{:else}{@render quoteFacts(quotation)}{/if}
  {#if quotation.status==='issued'&&action!=='revision'}<div class="quote-actions"><Button disabled={busy} onclick={()=>action='accept'}>Chấp nhận báo giá</Button><Button variant="secondary" disabled={busy} onclick={()=>action='decline'}>Từ chối báo giá</Button><Button variant="secondary" disabled={busy} onclick={openRevision}>Yêu cầu điều chỉnh</Button></div>
@@ -191,3 +211,11 @@
  {#if action&&action!=='revision'}<div class="panel stack"><h3>{action==='replace'?'Thay giỏ hàng hiện tại bằng sản phẩm trong báo giá?':action==='accept'?'Chấp nhận báo giá?':'Từ chối báo giá?'}</h3><p>Thao tác này không tự động tạo hoặc thanh toán đơn hàng.</p><div class="row"><Button disabled={busy} onclick={()=>action==='replace'?checkout(true):confirm()}>Xác nhận</Button><Button variant="secondary" disabled={busy&&action!=='replace'} onclick={cancelHandoffConfirmation}>Hủy</Button></div></div>{/if}
  {:else}<p>Không tìm thấy yêu cầu.</p>{/if}
 </div></section>
+
+<style>
+.proposal-product-row{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;min-width:0;overflow-wrap:anywhere}
+.proposal-product-row>small:first-child{flex:1 1 16rem;min-width:0}
+.proposal-product-link{border:0;padding:0;color:var(--accent);background:transparent;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:44px;text-align:left}
+.proposal-product-link:disabled{opacity:.6;cursor:default}.proposal-product-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.proposal-product-feedback{flex-basis:100%}
+</style>
