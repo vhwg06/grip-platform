@@ -1,8 +1,9 @@
 <script lang="ts">
  import './account-visual.css';import AccountConfirm from './AccountConfirm.svelte';
  import {addressWriteThenRefresh} from './address-write-refresh';
+ import {credentialChangeErrors} from './credential-change-validation';
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
- import {savedSelections,refreshSavedSelections} from './selection-saved';import {myBusinesses,type Business} from './membership';import { onMount } from 'svelte'; import * as data from './account-data'; import {viewer} from './session';
+ import {savedSelections,refreshSavedSelections} from './selection-saved';import {myBusinesses,type Business} from './membership';import { onMount,tick } from 'svelte'; import * as data from './account-data'; import {viewer} from './session';
  import {api,LIVE, messageOf } from './api'; import { signOut, type Person } from './session'; import { savedIds,refreshSaved } from './saved';import {orders as demoOrders} from '../commerce/cart';import {statusLabel} from '../commerce/order-view';import {orderPagePath,mergeOrderPage,RECENT_ORDER_SIZE,type OrderPage} from '../commerce/order-pagination';import {formatPrice} from '../storefront/catalog';
  import { loadValue, saveValue, isRecord } from './storage';
  import Membership from './Membership.svelte';
@@ -31,8 +32,20 @@
    return ()=>{current=false};
  });
  let previewOrders=$derived(LIVE?liveOrders.slice(0,2):$demoOrders.slice(0,2).map(o=>({id:o.id,code:o.id,status:o.status,total_vnd:o.total,created_at:o.createdAt})));
- let oldPassword=$state(''),newPassword=$state(''),editCredential=$state(false),securityNote=$state('');
- async function changePassword(e:SubmitEvent){e.preventDefault();if(!LIVE||busy)return;busy=true;actionError='';try{await api('/me/password','POST',{current_password:oldPassword,new_password:newPassword});editCredential=false;securityNote='Đã đổi mật khẩu và cập nhật phiên đăng nhập.'}catch(e){actionError=messageOf(e)}finally{busy=false;oldPassword='';newPassword=''}}
+ let oldPassword=$state(''),newPassword=$state(''),editCredential=$state(false),securityNote=$state(''),credentialAttempted=$state(false),credentialActionError=$state('');
+ let credentialErrors=$derived(credentialChangeErrors(oldPassword,newPassword));
+ function clearCredentialDraft(){oldPassword='';newPassword='';credentialAttempted=false;}
+ function toggleCredentialEdit(){if(busy)return;clearCredentialDraft();credentialActionError='';securityNote='';editCredential=!editCredential;}
+ $effect(()=>{if(section!=='security'){editCredential=false;clearCredentialDraft();}});
+ async function changePassword(e:SubmitEvent){
+  e.preventDefault();if(!LIVE||busy)return;credentialAttempted=true;credentialActionError='';securityNote='';
+  if(credentialErrors.current||credentialErrors.next){
+   const form=e.currentTarget as HTMLFormElement;await tick();form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();return;
+  }
+  busy=true;
+  try{await api('/me/password','POST',{current_password:oldPassword,new_password:newPassword});editCredential=false;securityNote='Đã đổi mật khẩu và cập nhật phiên đăng nhập.'}
+  catch(e){credentialActionError=messageOf(e)}finally{busy=false;clearCredentialDraft();}
+ }
  let businesses=$state<Business[]>([]),activeBusinesses=$derived(businesses.filter(b=>b.status==='active'));
  let currentAddress=$derived(addresses.find(x=>x.primary));
  let nickname=$state(''),phone=$state(''),personEdit=$state(false),profileMsg=$state(''),profileActionError=$state(''),actionError=$state('');
@@ -127,8 +140,8 @@
    <p class="muted account-future-note">Các thay đổi chỉ áp dụng cho những lần mua sau. Đơn hàng đã tạo không thay đổi.</p>
   </div>{/if}
   <small aria-live="polite">{profileMsg}</small>
- {:else if section==='security'}<h1>Đăng nhập &amp; bảo mật</h1><div class="panel stack sm"><h3>Mật khẩu</h3><p>••••••••</p>{#if LIVE}<button class="link" onclick={()=>editCredential=!editCredential}>Đổi mật khẩu</button>{/if}</div>
-  {#if editCredential&&LIVE}<form class="panel stack" onsubmit={changePassword}><Input label="Mật khẩu hiện tại" type="password" bind:value={oldPassword} required autocomplete="current-password" maxlength={128}/><Input label="Mật khẩu mới (12–128 byte)" type="password" bind:value={newPassword} required minlength={12} maxlength={128} autocomplete="new-password"/><Button type="submit" disabled={busy}>Lưu mật khẩu mới</Button></form>{/if}<p aria-live="polite">{securityNote}</p><div class="panel between"><div><h3>Đăng xuất</h3><p class="muted">Kết thúc phiên trên thiết bị này.</p></div><Button variant="secondary" onclick={logout}>Đăng xuất</Button></div>
+ {:else if section==='security'}<h1>Đăng nhập &amp; bảo mật</h1><div class="panel stack sm"><h3>Mật khẩu</h3><p>••••••••</p>{#if LIVE}<button class="link" disabled={busy} aria-expanded={editCredential} onclick={toggleCredentialEdit}>Đổi mật khẩu</button>{/if}</div>
+  {#if editCredential&&LIVE}<form class="panel stack" onsubmit={changePassword} novalidate><Input label="Mật khẩu hiện tại" type="password" bind:value={oldPassword} required autocomplete="current-password" disabled={busy} error={credentialAttempted?credentialErrors.current:''}/><Input label="Mật khẩu mới (12–128 byte)" type="password" bind:value={newPassword} required autocomplete="new-password" disabled={busy} error={credentialAttempted?credentialErrors.next:''}/><Button type="submit" disabled={busy}>Lưu mật khẩu mới</Button></form>{/if}{#if credentialActionError}<p class="warning" role="alert">{credentialActionError}</p>{/if}<p aria-live="polite">{securityNote}</p><div class="panel between"><div><h3>Đăng xuất</h3><p class="muted">Kết thúc phiên trên thiết bị này.</p></div><Button variant="secondary" onclick={logout}>Đăng xuất</Button></div>
  {:else if section==='membership'}<Membership/>
  {:else}<h1>Không tìm thấy mục tài khoản</h1><a href="#/account">Quay lại tổng quan</a>{/if}
  {#if actionError&&addressEditor!=='delete'}<p class="warning" role="alert">{actionError}</p>{/if}
