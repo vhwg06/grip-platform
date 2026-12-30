@@ -1,13 +1,14 @@
 <script lang="ts">
- import {onMount} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {money,statusLabel} from './catalog';import type {Readiness} from './adminApi';
+ import {onMount} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {money,statusLabel} from './catalog';import type {Readiness} from './adminApi';import {overallLengthText,type ProductMeasurements} from '../../lib/catalogMeasurements';
  type Value=unknown;type Attr={label:string;value:Value;reference_name?:string|null};
  type PackDetails={name:string;selling_unit:string;base_unit:string;quantity:number};
  type V={id:string;sku:string;label:string;price_vnd:number;finish:string;size:string;pack:string;pack_details?:PackDetails|null;image:string|null;typed_selection?:Record<string,Value>;technical?:Attr[]};
  type D={definition_id:string;label:string;values:{label:string;value:Value;key:string;active:boolean}[]};
- type Data={model:{name:string;description:string;image:string|null;status:'draft'|'published'|'archived';category:string;warranty_summary?:string|null},default_variant:V|null,variants:V[],typed_dimensions:D[],dimensions:{key:string;label?:string;options:string[]}[],gallery:{id:string;path:string;alt:string;primary_image?:boolean}[],fixed_values:Attr[],information?:{key:string;title:string;summary:string;body:string}[]};
+ type Data={model:{name:string;description:string;image:string|null;status:'draft'|'published'|'archived';category:string;warranty_summary?:string|null},default_variant:V|null,variants:V[],typed_dimensions:D[],dimensions:{key:string;label?:string;options:string[]}[],gallery:{id:string;path:string;alt:string;primary_image?:boolean}[],fixed_values:Attr[],measurements?:ProductMeasurements,information?:{key:string;title:string;summary:string;body:string}[]};
  type Choice={key:string;label:string;active:boolean;value:Value};type Group={key:string;label:string;choices:Choice[];legacy?:'finish'|'size'|'pack'};
  let {id,close,readiness=null}:{id:string;close:()=>void;readiness?:Readiness|null}=$props();
  let data=$state<Data|null>(null),picked=$state<Record<string,string>>({}),error=$state(''),loading=$state(true),viewImage=$state('');let seq=0;
+ let overallLength=$derived(overallLengthText(data?.measurements));
  function same(a:Value,b:Value){if(a&&b&&typeof a==='object'&&typeof b==='object'&&'amount' in a&&'amount' in b&&'unit' in a&&'unit' in b){return Number(a.amount)*(a.unit==='cm'?10:1)===Number(b.amount)*(b.unit==='cm'?10:1);}return a===b;}
  const groupsFor=(d:Data):Group[]=>d.typed_dimensions.length?d.typed_dimensions.map(x=>({key:x.definition_id,label:x.label,choices:x.values})):d.dimensions.filter(x=>['finish','size','pack'].includes(x.key)).map(x=>({key:x.key,label:x.label||(x.key==='finish'?'Hoàn thiện':x.key==='size'?'Kích thước':'Quy cách'),legacy:x.key as Group['legacy'],choices:x.options.map(v=>({key:v,label:v,value:v,active:true}))}));
  function variantChoice(v:V,g:Group){return g.legacy?v[g.legacy]:g.choices.find(c=>same(c.value,v.typed_selection?.[g.key]))?.key??'';}
@@ -37,7 +38,7 @@
    {#if data.gallery.length>1}<div class="gallery-thumbs" aria-label="Thư viện ảnh xem trước">{#each data.gallery.filter(m=>image(m.path)) as m (m.id)}<button type="button" aria-label={'Xem ảnh '+(m.alt||m.id)} aria-pressed={currentImage===m.path} onclick={()=>viewImage=m.path}><img src={m.path} alt={m.alt}/></button>{/each}</div>{/if}
    </div>
    <div class="shop-info"><div class="shop-heading"><h2>Khách sẽ thấy</h2><h3>{data.model.name||'Sản phẩm chưa có tên'}</h3>{#if data.model.description}<p>{data.model.description}</p>{/if}</div>
-   {#if data.fixed_values.length}<section class="spec-summary"><h4>Thông tin sản phẩm</h4>{#each data.fixed_values as a}<p>{a.label}: {a.reference_name||display(a.value)}</p>{/each}</section>{/if}
+   {#if data.fixed_values.length||overallLength}<section class="spec-summary"><h4>Thông tin sản phẩm</h4>{#each data.fixed_values as a}<p>{a.label}: {a.reference_name||display(a.value)}</p>{/each}{#if overallLength}<p>Chiều dài tổng thể: {overallLength}</p>{/if}</section>{/if}
    <p class="price-label">Giá bán</p><strong class="preview-price">{exact?money(exact.price_vnd):'Chưa có giá'}</strong><p class="sku">SKU: {exact?.sku||'Chưa có SKU'}</p>{#if exact?.pack}<p>Quy cách bán: {exact.pack}{#if exact.pack_details} · {exact.pack_details.quantity} {exact.pack_details.base_unit}/{exact.pack_details.selling_unit}{/if}</p>{/if}
    <div class="option-groups">{#each groups as g (g.key)}<fieldset><legend>{g.label}</legend><div class="chips">{#each g.choices as c (c.key)}<button type="button" aria-pressed={picked[g.key]===c.key} disabled={!c.active} onclick={()=>choose(g.key,c.key)}>{c.label}{!c.active?' · ngừng dùng':''}</button>{/each}</div></fieldset>{/each}</div>
    <p class={{"selection-message":true,available:!!exact,unavailable:!exact}} role="status">{selectionMessage}</p>
@@ -48,7 +49,7 @@
   </div>
   <aside class="current-data"><h2 id="preview-current-data" tabindex="-1">Dữ liệu đang xem</h2><p class="selected-label">{label}</p><p class="muted">Mặc định: {defaultLabel}</p>
    <dl><dt>Giá bán</dt><dd>{exact?money(exact.price_vnd):'Chưa có giá'}</dd><dt>SKU</dt><dd>{exact?.sku||'Chưa có SKU'}</dd>{#if exact?.pack}<dt>Quy cách bán</dt><dd>{exact.pack}</dd>{/if}
-   {#each data.fixed_values as a}<dt>{a.label}</dt><dd>{a.reference_name||display(a.value)}</dd>{/each}{#each exact?.technical??[] as a}<dt>{a.label}</dt><dd>{a.reference_name||display(a.value)}</dd>{/each}<dt>Ảnh</dt><dd>{currentImage?(exact?.image&&exact.image!==data.model.image?'Ảnh phiên bản':'Ảnh sản phẩm dùng chung'):'Chưa có ảnh'}</dd></dl>
+   {#each data.fixed_values as a}<dt>{a.label}</dt><dd>{a.reference_name||display(a.value)}</dd>{/each}{#if overallLength}<dt>Chiều dài tổng thể</dt><dd>{overallLength}</dd>{/if}{#each exact?.technical??[] as a}<dt>{a.label}</dt><dd>{a.reference_name||display(a.value)}</dd>{/each}<dt>Ảnh</dt><dd>{currentImage?(exact?.image&&exact.image!==data.model.image?'Ảnh phiên bản':'Ảnh sản phẩm dùng chung'):'Chưa có ảnh'}</dd></dl>
    {#if readiness&&data.model.status==='draft'}<div class="ready-summary"><strong>{readiness.ready?'Sẵn sàng đăng bán':'Chưa sẵn sàng đăng bán'}</strong><p>{readiness.passed_count}/{readiness.total_count} điều kiện đạt{readiness.blockers.length?' · '+readiness.blockers.length+' mục cần xử lý':''}</p></div>{/if}
    <p class="muted">Giá, SKU và thông số theo đúng phiên bản đã chọn; không thay đổi dữ liệu.</p><Button compact variant="secondary" onclick={close}>Quay lại chỉnh sửa</Button>
   </aside>

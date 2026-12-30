@@ -1,4 +1,5 @@
 import type {PackDetails} from '../commerce/domain';
+import type {ProductMeasurements} from '../../lib/catalogMeasurements';
 /** Catalog fixtures from the GRIP browse sample (Figma 864:4562).
  * Prices are integer VND, never cents. Keep unreleased inventory out of this list. */
 export const ASSETS = {
@@ -21,7 +22,7 @@ export type Info = {key:string;title:string;summary:string;body:string};
 export interface CatalogProduct {
   id: string; name: string; price: number; description: string; image: string;
   category: string; fixedValues?:{definition_id:string;label:string;value:unknown;reference_name?:string|null}[];typedDimensions?:TypedDim[];merchandising?:'new'|'hot'|'bestseller'|null;categoryLabel?:string;reason?:string;variantCount?:number;startingPrice?:number; options: string; materials: string[]; finishes: string[]; slug?:string;defaultVariantId?:string;variants?:CatalogVariant[];offer?:Offer;
-  gallery?:GalleryImage[];information?:Info[];warrantySummary?:string|null;related?:{slug:string;name:string;reason:string}[];
+  gallery?:GalleryImage[];information?:Info[];measurements?:ProductMeasurements;warrantySummary?:string|null;related?:{slug:string;name:string;reason:string}[];
 }
 export const products: CatalogProduct[] = [
   {id:'moc', name:'Ghế băng Mộc', price:3190000, description:'Sage · chân gỗ', image:ASSETS.bench, category:'bench', options:'3 màu · 2 kích thước',materials:['Gỗ','Vải dệt'], finishes:['Sage','Than','Đất nung']},

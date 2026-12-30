@@ -1,6 +1,6 @@
 <script lang="ts">
  import {onDestroy,untrack} from 'svelte';import {Button} from '../../lib/foundation';import {staff} from './request';
- import {overallLengthPayload,type LengthUnit,type MeasurementSnapshot} from './overallLength';
+ import {overallLengthPayload,type LengthUnit,type MeasurementSnapshot} from './overallLength';import {overallLengthText} from '../../lib/catalogMeasurements';
  let {id,readOnly=false,onChange}:{id:string;readOnly?:boolean;onChange:()=>void}=$props();
  let snapshot=$state<MeasurementSnapshot|null>(null),raw=$state(''),unit=$state<LengthUnit>('mm'),clear=$state(false),loading=$state(true),busy=$state(false),error=$state(''),notice=$state('');
  let seq=0;const route=(key:string)=>'products/'+encodeURIComponent(key)+'/measurements';
@@ -18,7 +18,7 @@
  {#if loading}<p role="status">Đang tải kích thước…</p>
  {:else if !snapshot}<p role="status">Chưa đọc được kích thước sản phẩm.</p>
  {:else}
-  <p><b>Chiều dài tổng thể:</b> {snapshot.measurements.overallLength?String(snapshot.measurements.overallLength.value)+' mm':'Chưa thiết lập'}</p>
+  <p><b>Chiều dài tổng thể:</b> {overallLengthText(snapshot.measurements)??'Chưa thiết lập'}</p>
   {#if !readOnly}
    {#if snapshot.measurements.overallLength}<label class="check"><input type="checkbox" bind:checked={clear} disabled={busy}/> Bỏ chiều dài tổng thể đã lưu khi lưu thay đổi</label>{/if}
    {#if clear}<p class="muted">Chỉ bỏ thông tin kích thước này; không thay đổi phiên bản.</p>

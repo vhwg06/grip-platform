@@ -17,9 +17,9 @@ struct Variant { id:String, sku:String, label:String, price_vnd:i64, finish:Stri
 #[derive(Serialize,FromRow)]struct Related { slug:String,name:String,reason:String }
 #[derive(Serialize)]struct ProductSuggestion{model:Model,reason:String,starting_price_vnd:Option<i64>}
 #[derive(Serialize)]struct Dimension { key:&'static str,label:&'static str,options:Vec<String> }
-#[derive(Serialize)]struct Detail { fixed_values:Vec<Value>,typed_dimensions:Option<Vec<typed::Dim>>, model:Model,variants:Vec<Variant>,dimensions:Vec<Dimension>,gallery:Vec<Media>,information:Vec<Info>,related:Vec<Related> }
+#[derive(Serialize)]struct Detail { measurements:crate::catalog_refs::ProductMeasurements,fixed_values:Vec<Value>,typed_dimensions:Option<Vec<typed::Dim>>, model:Model,variants:Vec<Variant>,dimensions:Vec<Dimension>,gallery:Vec<Media>,information:Vec<Info>,related:Vec<Related> }
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct ListQuery {q:Option<String>,category:Option<String>,material:Option<String>,max_price:Option<i64>,page:Option<i64>,limit:Option<i64>,sort:Option<String>}
-#[derive(Serialize)]struct Page { items:Vec<Model>,total:i64,page:i64,limit:i64,has_more:bool }
+#[derive(Serialize)]struct Page { items:Vec<Model>,total:i64,page:i64,limit:i64,has_more:bool,revision:String }
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Selection {dimensions:BTreeMap<String,Value>}
 #[derive(Serialize)]struct Resolution{variant:Option<Variant>,compatible:Vec<Dimension>,typed_compatible:Option<Vec<typed::Dim>>}
 const KEYS:[(&str,&str);3]=[("finish","Hoàn thiện"),("size","Kích thước"),("pack","Quy cách")];
@@ -61,10 +61,12 @@ async fn list(State(app):State<App>, Query(q):Query<ListQuery>)->Result<Json<Pag
    "relevant"=>"CASE p.id WHEN 'moc' THEN 0 WHEN 'noma' THEN 1 WHEN 'cella' THEN 2 ELSE 3 END,p.slug",_=>return Err(bad("Thứ tự không hợp lệ."))};
   let mut tx=app.db.begin().await?;
   sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY").execute(&mut *tx).await?;
-  let total=sqlx::query_scalar::<_,i64>(&format!("SELECT count(*) {FROM} {FILTER}")).bind(cat.trim()).bind(term.trim()).bind(material.trim()).bind(q.max_price).fetch_one(&mut *tx).await?;
+  // Detect changed public membership/order anchors across offset pages in the same filtered read model.
+  // Constant-memory aggregate over public fields only; not a full card snapshot or authorization token.
+  let (total,revision):(i64,String)=sqlx::query_as(&format!("SELECT count(*),to_hex(coalesce(bit_xor(hashtextextended(jsonb_build_array(p.id,p.slug,p.name,p.default_variant_id,dv.price_vnd)::text,0)),0)) || ':' || to_hex(coalesce(bit_xor(hashtextextended(jsonb_build_array(p.id,p.slug,p.name,p.default_variant_id,dv.price_vnd)::text,1)),0)) {FROM} {FILTER}")).bind(cat.trim()).bind(term.trim()).bind(material.trim()).bind(q.max_price).fetch_one(&mut *tx).await?;
   let items=sqlx::query_as::<_,Model>(&format!("SELECT {FIELDS} {FROM} {FILTER} ORDER BY {sort} LIMIT $5 OFFSET $6"))
     .bind(cat.trim()).bind(term.trim()).bind(material.trim()).bind(q.max_price).bind(n).bind((p-1)*n).fetch_all(&mut *tx).await?;tx.commit().await?;
-  Ok(Json(Page{items,total,page:p,limit:n,has_more:p*n<total}))
+  Ok(Json(Page{items,total,page:p,limit:n,has_more:p*n<total,revision}))
 }
 async fn model(db:&mut PgConnection,slug:&str)->Result<Model>{
  if !valid_id(slug){return Err(notfound())}
@@ -95,6 +97,7 @@ async fn recommendations(State(a):State<App>,Path(slug):Path<String>)->Result<Js
 async fn detail(State(app):State<App>,Path(slug):Path<String>)->Result<Json<Detail>>{
  let mut tx=app.db.begin().await?;sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY").execute(&mut *tx).await?;
  let m=model(&mut tx,&slug).await?;let vs=variants(&mut tx,&m).await?;
+ let measurements=crate::catalog_refs::product_measurements(&mut tx,&m.id).await?;
  let gallery=sqlx::query_as::<_,Media>("SELECT media_id AS id,path,alt,primary_image FROM catalog_product_media WHERE product_id=$1 ORDER BY position,media_id")
  .bind(&m.id).fetch_all(&mut *tx).await?;
  let fixed_values=sqlx::query_scalar::<_,Value>("SELECT jsonb_build_object('definition_id',d.id,'label',d.name,'value',fv.value,'reference_name',r.name) FROM catalog_fixed_values fv JOIN catalog_refs d ON d.id=fv.definition_id LEFT JOIN catalog_refs r ON r.id=fv.reference_id WHERE fv.product_id=$1 ORDER BY d.position,d.code")
@@ -107,7 +110,7 @@ async fn detail(State(app):State<App>,Path(slug):Path<String>)->Result<Json<Deta
  let typed_dimensions=if vs.iter().any(|v|v.typed_selection.is_some()){Some(typed_compatible(typed::schema(&mut tx,&m.id).await?,&vs,&BTreeMap::new()))}else{None};
  tx.commit().await?;
  let dims=if typed_dimensions.is_some(){Vec::new()}else{compatible(&vs,&BTreeMap::new())};
- Ok(Json(Detail{fixed_values,typed_dimensions,model:m,variants:vs,dimensions:dims,gallery,information,related}))
+ Ok(Json(Detail{measurements,fixed_values,typed_dimensions,model:m,variants:vs,dimensions:dims,gallery,information,related}))
 }
 fn val<'a>(v:&'a Variant,k:&str)->&'a str{match k {"finish"=>&v.finish,"size"=>&v.size,"pack"=>&v.pack,_=>""}}
 // Normalize fully numeric *length* values only. Labels such as "2 chỗ" and pack sizes are distinct enums.
@@ -173,6 +176,7 @@ async fn resolve(State(app):State<App>,Path(slug):Path<String>,Json(selection):J
 pub async fn preview(State(a):State<App>,Path(id):Path<String>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY").execute(&mut *tx).await?;
  let model:Value=sqlx::query_scalar("SELECT jsonb_build_object('id',p.id,'slug',p.slug,'name',p.name,'category',p.category,'description',p.description,'warranty_summary',p.warranty_summary,'image',coalesce((SELECT path FROM catalog_product_media WHERE product_id=p.id AND primary_image),p.image),'default_variant_id',p.default_variant_id,'status',p.status,'merchandising',p.merchandising) FROM products p WHERE p.id=$1").bind(&id).fetch_one(&mut *tx).await?;
+ let measurements=crate::catalog_refs::product_measurements(&mut tx,&id).await?;
  let image=model["image"].as_str();let default=model["default_variant_id"].as_str();
  let mut vs=sqlx::query_as::<_,Variant>("SELECT v.variant_id AS id,v.sku,v.label,v.price_vnd,v.finish,v.size_label AS size,v.pack,v.pack_details,COALESCE((SELECT im.path FROM catalog_variant_media vm JOIN catalog_product_media im USING(product_id,media_id) WHERE (vm.product_id,vm.variant_id)=(v.product_id,v.variant_id) AND vm.primary_image),$3::text) AS image
  FROM catalog_current_variants v WHERE v.product_id=$1 AND v.active AND v.price_vnd>0 AND (NOT EXISTS(SELECT 1 FROM catalog_model_schema s WHERE s.product_id=v.product_id) OR EXISTS(SELECT 1 FROM catalog_typed_ready r WHERE (r.product_id,r.variant_id)=(v.product_id,v.variant_id))) ORDER BY coalesce(v.variant_id=$2,false) DESC,v.variant_id")
@@ -185,5 +189,5 @@ pub async fn preview(State(a):State<App>,Path(id):Path<String>)->Result<Json<Val
  let information=sqlx::query_as::<_,Info>("SELECT section_key AS key,title,summary,body FROM catalog_product_information WHERE product_id=$1 ORDER BY position,section_key").bind(&id).fetch_all(&mut *tx).await?;
  tx.commit().await?;
  let selected=vs.iter().find(|v|default==Some(v.id.as_str()));let price=selected.map(|v|v.price_vnd);let mut p=model.clone();p["price_vnd"]=json!(price);p["variant_count"]=json!(vs.len());
- Ok(Json(json!({"model":p,"default_variant":selected,"variants":vs,"typed_dimensions":typed_dims,"dimensions":legacy_dims,"gallery":gallery,"fixed_values":fixed_values,"information":information,"related":[]})))
+ Ok(Json(json!({"model":p,"measurements":measurements,"default_variant":selected,"variants":vs,"typed_dimensions":typed_dims,"dimensions":legacy_dims,"gallery":gallery,"fixed_values":fixed_values,"information":information,"related":[]})))
 }
