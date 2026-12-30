@@ -371,6 +371,7 @@
       <div class="stack review-recap"><section class="recap-block"><div class="block-title"><h2>Người mua</h2><a href="#/checkout" aria-label="Sửa thông tin người mua">Sửa</a></div><strong>{$draft.customer_name}</strong><p class="muted">{#if $draft.email.trim()}{$draft.email} · {/if}{$draft.phone}</p></section>
         <section class="recap-block"><div class="block-title"><h2>{isPickup?'Nhận hàng':'Giao hàng'}</h2><a href="#/checkout" aria-label="Sửa thông tin giao nhận">Sửa</a></div>
           {#if isPickup}<p>Nhận tại: {$acceptedQuote?.snapshot.fulfillment.venue||$acceptedQuote?.snapshot.fulfillment.label||'Điểm nhận đã chọn'}</p>{#if $acceptedQuote?.snapshot.fulfillment.alternate_collector}<p>Người nhận thay: {$acceptedQuote.snapshot.fulfillment.alternate_collector}</p>{/if}{:else}<p>Người nhận: {$draft.recipient.trim()||$draft.customer_name}</p><p>{$draft.delivery_address}</p>{/if}
+          {#if $draft.note.trim()}<p class="captured-note"><strong>Ghi chú:</strong> {$draft.note}</p>{/if}
           {#if $acceptedQuote}<small class="checkout-schedule">{$acceptedQuote.snapshot.fulfillment.label} · {$acceptedQuote.snapshot.fulfillment.slot}</small>{/if}</section>
         <section class="recap-block"><div class="block-title"><h2>Thanh toán</h2><a href="#/checkout/payment" aria-label="Sửa phương thức thanh toán">Sửa</a></div><p>{$tender==='sandbox'?'Thanh toán sandbox (không thu tiền)':'Thanh toán khi nhận hàng'}</p><small>Thông tin thanh toán cho đơn hiện tại.</small></section>
         {#if $tender==='sandbox'}<label class="field">Kết quả kiểm thử<select value={outcome} onchange={e=>{outcome=e.currentTarget.value as 'approve'|'decline';tenderAttempt.set(null)}}><option value="approve">Ủy quyền giả lập thành công</option><option value="decline">Thanh toán giả lập bị từ chối</option></select></label>{/if}
@@ -416,5 +417,6 @@
 {/if}
 
 <style>
+.captured-note{white-space:pre-wrap;overflow-wrap:anywhere}
   .buyer-form :global([aria-invalid=true]+small){color:var(--danger);font:var(--label)}
 </style>
