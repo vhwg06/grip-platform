@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, referenceMatches, relatedPickerOptions, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, categoryPickerOptions, editorialMediaProjection, findPublic, matchesScheduleFilter, referenceMatches, relatedPickerOptions, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -66,4 +66,19 @@ test('canonical content reference pickers search Vietnamese labels and preserve 
   assert.deepEqual(relatedPickerOptions(items,'no match','self','self'),[]);
   assert.deepEqual(relatedPickerOptions(items,'no match','missing','self'),[]);
   assert.deepEqual(relatedPickerOptions([items[0]],'','self','self'),[]);
+});
+
+test('inventory schedule filter distinguishes pending actions, failures and no schedule',()=>{
+  const noSchedule=row();
+  const publish=schedule(row(),later,null,now,[]);
+  const unpublish=schedule(mutate(row(),'publish',now,[]),null,later,now,[]);
+  const both=schedule(row(),later,after,now,[]);
+  const failed={...row(),schedule_error:'Không thể xuất bản theo lịch'};
+  const rows=[noSchedule,publish,unpublish,both,failed];
+  assert.deepEqual(rows.filter(x=>matchesScheduleFilter(x,'')),rows);
+  assert.deepEqual(rows.filter(x=>matchesScheduleFilter(x,'pending')),[publish,unpublish,both]);
+  assert.deepEqual(rows.filter(x=>matchesScheduleFilter(x,'failed')),[failed]);
+  assert.deepEqual(rows.filter(x=>matchesScheduleFilter(x,'none')),[noSchedule]);
+  assert.equal(failed.status,'draft');
+  assert.equal(unpublish.status,'published');
 });
