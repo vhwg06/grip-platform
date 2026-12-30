@@ -5,7 +5,8 @@ export const viewer = writable<Person | null>(null);
 export const demoPerson: Person = { id:'demo-account', email:'hien@example.test', display_name:'Minh Anh' };
 
 // Never use this UI state for authorization. In live mode the server enforces the cookie session.
-export async function refreshViewer(): Promise<Person | null> {
+export async function refreshViewerIfCurrent(stillCurrent:()=>boolean):Promise<Person|null|undefined>{
+  if(!stillCurrent())return;
   if (!LIVE) {
     let active = false;
     try { active = sessionStorage.getItem('grip:v1:demo-session') === 'active'; } catch { /* ephemeral session */ }
@@ -13,12 +14,15 @@ export async function refreshViewer(): Promise<Person | null> {
     return get(viewer);
   }
   try {
-    const person = await api<Person>('/me'); viewer.set(person); return person;
+    const person = await api<Person>('/me'); if(!stillCurrent())return; viewer.set(person); return person;
   } catch (error) {
+    if(!stillCurrent())return;
     if (error instanceof ApiError && error.status === 401) { viewer.set(null); return null; }
     throw error;
   }
 }
+
+export async function refreshViewer():Promise<Person|null>{return await refreshViewerIfCurrent(()=>true)??null}
 
 export async function signIn(email: string, password: string): Promise<Person> {
   if (!LIVE) throw new Error('Chỉ sử dụng nút tài khoản demo ở chế độ mẫu.');

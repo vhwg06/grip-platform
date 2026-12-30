@@ -18,7 +18,7 @@
   if(lists.some(x=>x.name.toLocaleLowerCase()===n.toLocaleLowerCase()&&(mode!=='rename'||x.id!==selectedId))){err='Tên này đã được dùng.';return}
   if(mode==='rename'&&selected){lists=lists.map(x=>x.id===selectedId?{...x,name:n}:x);persist();mode='';}
   else {const id=crypto.randomUUID();lists=[...lists,{id,name:n,items:[],share:null}];persist();choose(id)}title='';err='';}
- async function remove(id:string){if(shareId)return;try{if(selected){lists=lists.map(x=>x.id===selectedId?{...x,items:x.items.filter(i=>i!==id)}:x);persist()}else await toggleSaved(id);note='Đã xóa khỏi danh sách.'}catch(e){err=messageOf(e)}}
+ async function remove(id:string){if(shareId)return;try{if(selected){lists=lists.map(x=>x.id===selectedId?{...x,items:x.items.filter(i=>i!==id)}:x);persist();note='Đã xóa khỏi danh sách.'}else if(await toggleSaved(id,false))note='Đã xóa khỏi danh sách.'}catch(e){err=messageOf(e)}}
  function setShare(enable:boolean){if(LIVE||!selected||shareId)return;lists=lists.map(x=>x.id===selectedId?{...x,share:enable?crypto.randomUUID():null}:x);persist();note=enable?'Đã bật liên kết xem thử trên thiết bị này.':'Đã thu hồi liên kết.'}
  function copyToList(id:string,target:string){if(!target||LIVE)return;lists=lists.map(x=>x.id===target?{...x,items:[...new Set([...x.items,id])]}:x);persist();note='Đã thêm vào danh sách.';}
  onMount(()=>{inventory=products;loading=false});

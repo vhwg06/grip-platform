@@ -1,13 +1,15 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
- import {refreshViewer} from './session';
+ import {savedActor,captureSavedActor,isSavedActorCurrent,verifySavedActor} from './saved-account';
+ import {mayApplySavedIntent,savedIntentWanted,type SavedActorTicket} from './saved-actor-epoch';
  import {ApiError} from './api';
  import {savedSelections,refreshListingSelections,signInToSave,setSavedSelection,consumeRestoredSelection} from './selection-saved';
  let {productId,variantId,surface,quantity=1,restored=false,beforeAuthenticate}:{productId:string;variantId?:string;surface:'pdp'|'listing';quantity?:number;restored?:boolean;beforeAuthenticate?:()=>void}=$props();
  let phase=$state<''|'auth'|'back'|'failed'>(''),busy=$state(false),wanted=true,notice=$state(''),active=true;
- let stateKey=$state(''),previousRestore=false,panel=$state<HTMLElement>(),trigger=$state<HTMLButtonElement>();
- let current=$derived(productId+'|'+(variantId??'')),isSaved=$derived($savedSelections.some(x=>x.productId===productId&&x.variantId===variantId));
- let shown=$derived(stateKey===current?phase:'');
+ let stateKey=$state(''),stateTicket=$state<SavedActorTicket>(),retryTicket:SavedActorTicket|undefined,previousRestore=false,panel=$state<HTMLElement>(),trigger=$state<HTMLButtonElement>();
+ let current=$derived(productId+'|'+(variantId??'')),isSaved=$derived(!!$savedActor.ownerId&&$savedSelections.some(x=>x.productId===productId&&x.variantId===variantId));
+ let stateMatches=$derived(stateKey===current&&stateTicket?.ownerId===$savedActor.ownerId&&stateTicket?.generation===$savedActor.generation);
+ let shown=$derived(stateMatches?phase:''),shownNotice=$derived(stateMatches?notice:'');
  let left=$state(16),top=$state(16);
  function position(){
   if(!panel||!trigger)return;
@@ -20,20 +22,25 @@
   top=Math.max(8,Math.min(preferred,window.innerHeight-h-8));
  }
  let pdp=$derived(surface==='pdp');
- async function show(next:typeof phase,key:string){if(!active||key!==current)return;stateKey=key;phase=next;await tick();if(panel&&next){trigger?.scrollIntoView({block:'nearest'});position();panel.focus({preventScroll:true})}}
+ async function show(next:typeof phase,key:string,ticket=captureSavedActor()){if(!active||key!==current||!isSavedActorCurrent(ticket))return;stateKey=key;stateTicket=ticket;phase=next;await tick();if(active&&key===current&&isSavedActorCurrent(ticket)&&panel&&next){trigger?.scrollIntoView({block:'nearest'});position();panel.focus({preventScroll:true})}}
+ function publishNotice(value:string,key:string,ticket:SavedActorTicket){if(!active||key!==current||!isSavedActorCurrent(ticket))return;stateKey=key;stateTicket=ticket;phase='';notice=value}
  $effect(()=>{const returned=restored,key=current;if(returned&&!previousRestore)void show('back',key);previousRestore=returned});
  onMount(()=>{if(surface==='listing'){void refreshListingSelections().catch(()=>{});const r=consumeRestoredSelection(productId);if(r&&r.variantId===variantId)void show('back',current)}window.addEventListener('scroll',position,true);window.addEventListener('resize',position);return()=>{active=false;window.removeEventListener('scroll',position,true);window.removeEventListener('resize',position)}});
  function dismiss(){phase='';notice='';trigger?.focus()}
  async function apply(retry=false){
   const pid=productId,vid=variantId,key=current;if(!vid||busy)return;
-  busy=true;notice='';if(!retry)wanted=!isSaved;
-  try{if(!await refreshViewer()){wanted=true;await show('auth',key);return}
-   await setSavedSelection(pid,vid,wanted);
-   if(active&&current===key){phase='';notice=wanted?'Đã lưu lựa chọn.':'Đã bỏ lưu lựa chọn.'}
-  }catch(e){if(e instanceof ApiError&&e.status===401){wanted=true;await show('auth',key)}else await show('failed',key)}
+  const clicked=retry?retryTicket:captureSavedActor();if(!clicked||!isSavedActorCurrent(clicked)){dismiss();return}
+  busy=true;notice='';if(!retry){wanted=savedIntentWanted(clicked,isSaved);retryTicket=clicked;}
+  try{const verified=await verifySavedActor(clicked);if(!active||current!==key||verified.status==='stale')return;
+   if(verified.status==='guest'){if(clicked.ownerId){publishNotice('Tài khoản đã thay đổi. Vui lòng chọn lại thao tác lưu.',key,verified.ticket);return}wanted=true;retryTicket=verified.ticket;await show('auth',key,verified.ticket);return}
+   if(!mayApplySavedIntent(clicked,verified.ticket,wanted)){publishNotice('Tài khoản đã thay đổi. Vui lòng chọn lại thao tác lưu.',key,verified.ticket);return}
+   const ticket=verified.ticket;retryTicket=ticket;
+   if(await setSavedSelection(pid,vid,wanted,ticket))publishNotice(wanted?'Đã lưu lựa chọn.':'Đã bỏ lưu lựa chọn.',key,ticket);
+  }catch(e){const ticket=retryTicket;if(!ticket||!active||current!==key||!isSavedActorCurrent(ticket))return;
+   if(e instanceof ApiError&&e.status===401){publishNotice('Phiên đăng nhập cần được xác nhận lại. Vui lòng chọn lại thao tác lưu.',key,ticket);void refreshListingSelections().catch(()=>{})}else await show('failed',key,ticket)}
   finally{if(active)busy=false}
  }
- function authenticate(){if(!variantId||busy)return;try{if(surface==='listing')beforeAuthenticate?.();signInToSave(productId,variantId,{quantity})}catch{void show('failed',current)}}
+ function authenticate(){if(!variantId||busy||shown!=='auth'||$savedActor.ownerId)return;try{if(surface==='listing')beforeAuthenticate?.();signInToSave(productId,variantId,{quantity})}catch{void show('failed',current)}}
 </script>
 <div class={['contextual-save',surface]}>
  <button bind:this={trigger} class="trigger" aria-label={shown?'Đóng trạng thái lưu':undefined} aria-pressed={isSaved} aria-expanded={!!shown} disabled={busy||!variantId} onclick={()=>shown?dismiss():apply()}>{isSaved?'Đã lưu':'Lưu sản phẩm'}</button>
@@ -43,7 +50,7 @@
   {:else if shown==='back'}<small>SAU KHI ĐĂNG NHẬP</small><h3>Quay lại sản phẩm</h3><p>{pdp?'Đã giữ lại sản phẩm đang xem.':'Vị trí xem được giữ nguyên.'}</p><div class="choices"><button class="saved" onclick={dismiss}>Đã lưu</button><a href="#/saved?list=default&manage=1">Đổi danh sách</a></div>
    <footer><span class="long">Đã lưu vào&nbsp;</span><span class="short">Vào&nbsp;</span>Danh sách mặc định.</footer>
   {:else}<small>KHÔNG THỂ LƯU</small><h3>Chưa thể lưu sản phẩm.</h3><p class="reason">Sản phẩm vẫn ở đây. Hãy thử lại.</p><div class="choices"><button disabled={busy} onclick={()=>apply(true)}>Thử lại</button></div><footer>Không rời khỏi sản phẩm.</footer>{/if}
- </div>{:else if notice}<small class="save-notice" role="status">{notice}</small>{/if}
+ </div>{:else if shownNotice}<small class="save-notice" role="status">{shownNotice}</small>{/if}
 </div>
 <style>
 .contextual-save{position:relative;min-width:0}.contextual-save .trigger,.save-state button,.save-state a{font-family:inherit;cursor:pointer}.trigger{border:1px solid var(--line);border-radius:8px;background:var(--surface);min-height:44px;color:var(--ink);padding:0 16px;font-size:14px}.trigger:disabled{opacity:.6;cursor:not-allowed}.listing .trigger{min-height:36px;color:var(--accent)}
