@@ -1,4 +1,5 @@
 import {api, ApiError} from './api';
+import {exactProductProjection} from './exact-product-projection';
 import type {CatalogProduct} from '../storefront/catalog';
 import type {PackDetails} from '../commerce/domain';
 type ProductDto = {id:string;slug:string;name:string;price_vnd:number;description:string;category:string;image:string|null;default_variant_id:string;variants:{id:string;label:string;price_vnd:number;available:boolean;image?:string;pack?:string|null;pack_details?:PackDetails|null}[]};
@@ -8,7 +9,9 @@ export type SavedProduct = Pick<CatalogProduct,'id'|'name'|'price'|'description'
 // whereas a server error must not be misrepresented as removal from the catalog.
 export async function savedProjection(ids:string[],withGallery=false):Promise<SavedProduct[]> {
  const queue=[...new Set(ids)],out:SavedProduct[]=[];
- async function run(){while(queue.length){const id=queue.shift()!;try{const p=await api<ProductDto>('/products/'+encodeURIComponent(id));const detail=withGallery?await api<{model:{image?:string|null};gallery:{path:string;primary_image:boolean}[]}>('/catalog/products/'+encodeURIComponent(p.slug)):undefined;
+ async function run(){while(queue.length){const id=queue.shift()!;try{const p=exactProductProjection(id,await api<ProductDto>('/products/'+encodeURIComponent(id)));if(!p)continue;
+ const detail=withGallery?await api<{model:{id:string;image?:string|null};gallery:{path:string;primary_image:boolean}[]}>('/catalog/products/'+encodeURIComponent(p.slug)):undefined;
+ if(detail&&!exactProductProjection(id,detail.model))throw Error('Dữ liệu sản phẩm không hợp lệ.');
  const gallery=detail?.gallery??[],image=localAsset(p.image)||localAsset(detail?.model.image)||localAsset(gallery.find(g=>g.primary_image)?.path)||localAsset(gallery[0]?.path);out.push({id:p.id,slug:p.slug,name:p.name,price:p.price_vnd,description:p.description,image,variants:(p.variants??[]).map(v=>({...v,image:localAsset(v.image)})),defaultVariantId:p.default_variant_id})}
  catch(e){if(!(e instanceof ApiError&&e.status===404))throw e}}}
  await Promise.all(Array.from({length:Math.min(4,queue.length)},run));return out;
