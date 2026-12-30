@@ -2,18 +2,18 @@
  import {onMount} from 'svelte';import {staff} from './request';import {Input,Button,StatusBadge} from '../../lib/foundation';
  import {moderationActionLabel,moderationReasonLabel,moderationStateLabel,moderationActor,moderationTime,submittedDayBoundary,moderationReasons,moderationStates,type ModerationEvent} from './review-audit';
  type Review={id:string;product_id:string;rating:number;title:string;body:string;state:string;submitted_at:string;owner_id?:string;order_id?:string;verified_purchase?:boolean};
- let rows=$state<Review[]>([]),selected=$state<Review|null>(null),events=$state<ModerationEvent[]>([]),historyBusy=$state(false),historyError=$state(''),status=$state('pending'),q=$state(''),rating=$state(''),after=$state(''),before=$state(''),offset=$state(0),action=$state(''),reason=$state(''),error=$state(''),busy=$state(false);const names=moderationStates;
+ let rows=$state<Review[]>([]),selected=$state<Review|null>(null),events=$state<ModerationEvent[]>([]),historyBusy=$state(false),historyError=$state(''),status=$state('pending'),q=$state(''),rating=$state(''),after=$state(''),before=$state(''),offset=$state(0),action=$state(''),reason=$state(''),error=$state(''),busy=$state(false),queueFailed=$state(false);const names=moderationStates;
  let shown=$derived(rows.map(r=>({review:r,submitted:moderationTime(r.submitted_at)})));let selectedSubmitted=$derived(moderationTime(selected?.submitted_at));const pageSize=100;
  type Applied={state:string;q:string;rating:string;after:string;before:string;offset:number};
  let applied=$state<Applied>();
  let pendingEmpty=$derived(!!applied&&applied.state==='pending'&&applied.offset===0&&!applied.q&&!applied.rating&&!applied.after&&!applied.before);
  let filterContext=$derived(applied?[moderationStateLabel(applied.state),applied.q?'Có từ khóa tìm kiếm':'',applied.rating?applied.rating+' sao':'',applied.after?'Từ '+applied.after:'',applied.before?'Đến '+applied.before:''].filter(Boolean).join(' · '):'');
  let epoch=0,auditEpoch=0;function closeReview(){selected=null;++auditEpoch;events=[];historyBusy=false;historyError='';action='';reason=''}
- async function load(){const e=++epoch,requested:Applied={state:status,q:q.trim(),rating,after,before,offset};busy=true;error='';closeReview();try{
+ async function load(){const e=++epoch,requested:Applied={state:status,q:q.trim(),rating,after,before,offset};busy=true;queueFailed=false;error='';closeReview();try{
  const params=new URLSearchParams({state:requested.state,limit:String(pageSize),offset:String(requested.offset)});if(requested.rating)params.set('rating',requested.rating);if(requested.q)params.set('q',requested.q);
  const from=submittedDayBoundary(requested.after),to=submittedDayBoundary(requested.before,true);if(from)params.set('submitted_after',from);if(to)params.set('submitted_before',to);
  const data=await staff<Review[]>('engagement/reviews?'+params);if(e===epoch){rows=data;applied=requested;}
- }catch(err){if(e===epoch)error=(err as Error).message;}finally{if(e===epoch)busy=false;}}
+ }catch(err){if(e===epoch){queueFailed=true;error=(err as Error).message;}}finally{if(e===epoch)busy=false;}}
  onMount(()=>{void load();});
  async function open(r:Review){const e=++auditEpoch;selected=r;action='';reason='';error='';events=[];historyError='';historyBusy=true;
  try{const data=await staff<ModerationEvent[]>('engagement/reviews/'+r.id+'/history');if(e===auditEpoch&&selected?.id===r.id)events=data;}
@@ -38,7 +38,7 @@
  {#if !e.reason&&e.action!=='approve'}<small>{moderationReasonLabel(e.reason)}</small>{/if}
 </div>{:else}<p class="muted">Chưa có lịch sử.</p>{/each}{/if}</section>
 {:else}<div class="pills">{#each Object.entries(names) as [key,label]}<button class="pill" aria-pressed={status===key} onclick={()=>{status=key;offset=0;void load();}}>{label}</button>{/each}</div><div class="filter-bar"><Input label="Tìm kiếm" hideLabel type="search" placeholder="Tìm đánh giá hoặc sản phẩm" bind:value={q}/><label><span class="grip-sr">Số sao</span><select bind:value={rating}><option value="">Mọi mức sao</option>{#each [1,2,3,4,5] as n}<option value={String(n)}>{n} sao</option>{/each}</select></label><label>Từ ngày<input type="date" bind:value={after}/></label><label>Đến ngày<input type="date" bind:value={before}/></label><Button compact disabled={busy} onclick={()=>{offset=0;void load()}}>Lọc đánh giá</Button></div>
-{#if busy}<p>Đang tải…</p>{:else}{#each shown as {review:r,submitted}}<article class="queue-row"><div><strong>{r.title||r.product_id}</strong><small>{r.product_id} · {r.rating}/5</small><small class="submitted-time">Ngày gửi: {#if submitted}<time datetime={submitted.iso}>{submitted.label}</time>{:else}Không ghi nhận{/if}</small></div><StatusBadge>{moderationStateLabel(r.state)}</StatusBadge><button class="textlink" onclick={()=>open(r)}>Xem đánh giá</button></article>{:else}{#if !error&&applied}<section class="review-queue-empty" aria-labelledby="review-queue-empty-heading">
+{#if busy}<p>Đang tải…</p>{:else if queueFailed}<Button compact variant="secondary" onclick={()=>void load()}>Thử tải lại danh sách</Button>{:else}{#each shown as {review:r,submitted}}<article class="queue-row"><div><strong>{r.title||r.product_id}</strong><small>{r.product_id} · {r.rating}/5</small><small class="submitted-time">Ngày gửi: {#if submitted}<time datetime={submitted.iso}>{submitted.label}</time>{:else}Không ghi nhận{/if}</small></div><StatusBadge>{moderationStateLabel(r.state)}</StatusBadge><button class="textlink" onclick={()=>open(r)}>Xem đánh giá</button></article>{:else}{#if !error&&applied}<section class="review-queue-empty" aria-labelledby="review-queue-empty-heading">
  <div class="review-empty-top"><small>{pendingEmpty?'ĐANG CHỜ':moderationStateLabel(applied.state)}</small>{#if pendingEmpty}<span class="review-empty-count">0 chờ</span>{/if}</div>
  <h2 id="review-queue-empty-heading">{pendingEmpty?'Không có đánh giá nào đang chờ kiểm duyệt.':'Không có đánh giá phù hợp.'}</h2>
  <p>{pendingEmpty?'Hiện không có đánh giá nào cần xử lý.':'Thử thay đổi bộ lọc hoặc quay lại trang trước.'}</p>

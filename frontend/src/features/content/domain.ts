@@ -16,6 +16,13 @@ export const blockTypes:Record<BlockType,string>={heading:'Tiêu đề mục',pa
 export function documentOf(i:Doc):Doc {return structuredClone({slug:i.slug,title:i.title,summary:i.summary,kind:i.kind,tags:[...i.tags],blocks:i.blocks.map(b=>({...b})),seo_title:i.seo_title??'',seo_description:i.seo_description??''});}
 export const blank=():Doc=>({slug:'',title:'',summary:'',kind:'article',tags:[],blocks:[{kind:'paragraph',value:''}],seo_title:'',seo_description:''});
 export const uploadedMedia=(v:string)=>/^media:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v);
+/** A draft image may be reviewed before its author supplies a meaningful alternative.
+ * Preview labels the missing description explicitly; public projection stays strict. */
+export function editorialMediaProjection(block:Block,preview=false):{value:string;alt:string}|undefined{
+  if(block.kind!=='media'||!preview&&!block.alt?.trim())return;
+  if(!uploadedMedia(block.value)&&!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(block.value))return;
+  return {value:block.value,alt:block.alt?.trim()?block.alt:'Ảnh bản nháp chưa có mô tả thay thế'};
+}
 export function validDocument(d:Doc, complete:boolean, productIds?:readonly string[],allowedTags:readonly string[]=taxonomy):string[]{
   const errors:string[]=[];
   if(!d.title.trim() || d.title.length>180)errors.push('Tiêu đề phải có từ 1 đến 180 ký tự.');
@@ -26,7 +33,13 @@ export function validDocument(d:Doc, complete:boolean, productIds?:readonly stri
   if(d.blocks.length>60||complete&&!d.blocks.length)errors.push('Nội dung cần từ 1 đến 60 khối.');
   for(const [index,b] of d.blocks.entries()){
     if(!Object.hasOwn(blockTypes,b.kind)||b.value.length>5000||complete&&!b.value.trim())errors.push('Khối '+(index+1)+': kiểm tra nội dung.');
-    if(b.kind==='media'&&b.value&&(!uploadedMedia(b.value)&&!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(b.value)||complete&&!b.alt?.trim()))errors.push('Hình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.');
+    if(b.kind==='media'){
+      const field='Khối '+(index+1)+' (Hình ảnh): ';
+      if((b.value || complete) && !uploadedMedia(b.value) && !/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(b.value))
+        errors.push(field+'chọn ảnh đã tải lên hoặc nhập đường dẫn tài nguyên ảnh hợp lệ.');
+      if(complete && !b.alt?.trim())
+        errors.push(field+'nhập mô tả thay thế cho ảnh.');
+    }
     if(complete&&(b.kind==='product'||b.kind==='products')&&productIds&&b.value.split(',').some(id=>!productIds.includes(id.trim())))errors.push('Khối sản phẩm tham chiếu mục không còn khả dụng.');
     if(complete&&b.kind==='category'&&(!b.value.trim()||b.value.length>100))errors.push('Danh mục không hợp lệ.');
   }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySchedules, assertUniqueSlug, blank, findPublic, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
+import { applySchedules, assertUniqueSlug, blank, editorialMediaProjection, findPublic, mutate, projectDoc, publicItems, saveDraft, schedule, validDocument } from '../src/features/content/domain.ts';
 const d={...blank(),title:'Bài viết',slug:'bai-viet',summary:'Giới thiệu',tags:['Phòng khách'],blocks:[{kind:'paragraph',value:'Nội dung'}]};
 const now='2026-02-01T00:00:00Z', later='2026-02-02T00:00:00Z', after='2026-02-03T00:00:00Z';
 const row=()=>projectDoc(d,'one',now);
@@ -10,3 +10,39 @@ test('slug uniqueness spans draft and public versions',()=>{let r=mutate(row(),'
 test('future publication captures revision and date order, cancellation stays nonpublic',()=>{let r=schedule(row(),later,after,now,[]);assert.throws(()=>schedule(r,after,later,now,[]));assert.equal(publicItems([r]).length,0);const off=schedule(r,null,null,now,[]);assert.equal(off.status,'draft');r=saveDraft(r,{...d,title:'Sau khi lên lịch'},now);const [due]=applySchedules([r],later,[]);assert.equal(due.live.title,'Bài viết');assert.equal(due.has_draft_changes,true);assert.equal(publicItems(applySchedules([due],after,[])).length,0);});
 test('invalidated scheduled references retain old live version and observable failure',()=>{const old=mutate(row(),'publish',now,[]);const next=saveDraft(old,{...d,blocks:[{kind:'product',value:'moc'}]},now);const queued=schedule(next,later,null,now,['moc']);const [due]=applySchedules([queued],later,[]);assert.ok(due.schedule_error);assert.equal(due.live.blocks[0].kind,'paragraph');});
 test('published eligibility excludes archived even if previously featured; returns stable sorted search',()=>{const r={...mutate(row(),'publish',now,[]),featured_rank:1};assert.equal(findPublic(publicItems([r]),'bai','Phòng khách','article').length,1);const archive=mutate(r,'archive',later,[]);assert.equal(archive.featured_rank,null);assert.equal(publicItems([archive]).length,0);assert.throws(()=>saveDraft(archive,d,after));});
+
+test('media readiness points to each affected block and reports source and alternative separately', () => {
+  const path = '/assets/chair.png';
+  const doc = {...d, blocks: [
+    {kind:'paragraph',value:'Mở đầu'},
+    {kind:'media',value:path,alt:'  '},
+    {kind:'media',value:'broken',alt:''}
+  ]};
+  const alt2='Khối 2 (Hình ảnh): nhập mô tả thay thế cho ảnh.';
+  const alt3='Khối 3 (Hình ảnh): nhập mô tả thay thế cho ảnh.';
+  const src3='Khối 3 (Hình ảnh): chọn ảnh đã tải lên hoặc nhập đường dẫn tài nguyên ảnh hợp lệ.';
+  assert.deepEqual(validDocument(doc,true),[alt2,src3,alt3]);
+  assert.deepEqual(validDocument(doc,false),[src3]);
+  doc.blocks[1].alt='Ghế gỗ cạnh cửa sổ';
+  assert.deepEqual(validDocument(doc,true),[src3,alt3]);
+  doc.blocks[2].value=path;
+  assert.deepEqual(validDocument(doc,false),[]);
+  assert.deepEqual(validDocument(doc,true),[alt3]);
+  doc.blocks[2].alt='Ghế nhìn từ bên hông';
+  assert.deepEqual(validDocument(doc,true),[]);
+});
+
+test('private draft preview retains valid incomplete media without relaxing public eligibility', () => {
+  const asset={kind:'media',value:'/assets/chair.webp'};
+  const upload={kind:'media',value:'media:12ab34cd-1234-5678-9abc-123456789abc',alt:'  '};
+  for (const block of [asset,upload]) {
+    assert.equal(editorialMediaProjection(block),undefined);
+    assert.deepEqual(editorialMediaProjection(block,true),{value:block.value,alt:'Ảnh bản nháp chưa có mô tả thay thế'});
+    assert.ok(validDocument({...d,blocks:[block]},true).length);
+    assert.deepEqual(validDocument({...d,blocks:[block]},false),[]);
+    const complete={...block,alt:'Ghế gỗ cạnh cửa sổ'};
+    assert.deepEqual(editorialMediaProjection(complete,true),editorialMediaProjection(complete));
+  }
+  assert.equal(editorialMediaProjection({kind:'media',value:'bad-path'},true),undefined);
+  assert.equal(editorialMediaProjection({kind:'paragraph',value:'/assets/chair.webp'},true),undefined);
+});

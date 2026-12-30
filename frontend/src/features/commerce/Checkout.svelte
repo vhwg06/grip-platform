@@ -31,7 +31,7 @@
   function ensureResolvedAdds(){if(!get(pendingAdds).length)return true;message='Vui lòng hoàn tất hoặc bỏ yêu cầu thêm sản phẩm trước khi tiếp tục đặt hàng.';return false;}
   let paymentMethods=$state<{id:TenderMethod;label:string}[]>([{id:'cod',label:'Thanh toán khi nhận hàng'}]),methodError=$state(''),methodBusy=$state(false),outcome=$state<'approve'|'decline'>('approve');
   $effect(()=>{if(step!==2||!api)return;let live=true;methodBusy=true;methodError='';api.paymentMethods().then(v=>{if(live){paymentMethods=v.methods;if(!v.methods.some(m=>m.id===$tender))tender.set('cod');}}).catch(e=>{if(live){methodError=errText(e);paymentMethods=[{id:'cod',label:'Thanh toán khi nhận hàng'}];tender.set('cod')}}).finally(()=>{if(live)methodBusy=false});return()=>{live=false}});
-  let promoBusy=$state(false);
+  let promoBusy=$state(false),promoRevision=$state(0);
   let receipt=$state<ApiOrder|null>(null), receiptBusy=$state(false),receiptError=$state('');
   // A completed purchase owns this history. Do not infer receipt business or
   // quotation from current membership, cart state, or a newly fetched quote.
@@ -47,6 +47,9 @@
   const titles=['Kiểm tra đơn hàng','Thông tin người mua và giao hàng','Thanh toán','Kiểm tra và đặt hàng'];
   const subtitles=['Xác nhận sản phẩm, số lượng và giá trước khi tiếp tục.','Nhập dữ liệu cần để liên hệ và giao đúng đơn này.','Chọn cách thanh toán cho đơn này.','Xem lại thông tin và tổng tiền trước khi tạo đơn.'];
   $effect(()=>{let id=path.split('/')[3];if(step!==4)return;let active=true;receiptError='';
+    // A previous detail request may have been abandoned during navigation.
+    // Only this route can own its loading indicator, including cache/missing-ID paths.
+    receiptBusy=false;
     const recent=get(lastReceipt);if(!id){receipt=null;return;}
     if(recent?.id===id){receipt=recent;return;}
     if(!api){const found=get(orders).find(o=>o.id===id);receipt=found?toView(found):null;return;}
@@ -89,6 +92,7 @@
   function applyCoupon(e:SubmitEvent){
     e.preventDefault();const next=coupon.trim().toUpperCase();
     if(next!==get(couponCode)){couponAppliedFocus=true;couponCode.set(next);}
+    else if(!get(promoSnapshot)){couponAppliedFocus=true;promoRevision++;}
   }
   function removeCoupon(){couponAppliedFocus=false;coupon='';couponOpen=true;couponCode.set('');void focusCouponControl();}
   $effect(()=>{
@@ -118,7 +122,9 @@
     e.preventDefault();await tick();document.getElementById('checkout-business')?.focus();
   }
   $effect(()=>{
-    const rows=$cartLines,code=$couponCode;if(!rows.length||step===4||$acceptedQuote)return;
+    // Re-submitting the same coupon after a failed pricing request must revalidate it.
+    void promoRevision;
+    const rows=$cartLines,code=$couponCode;if(!rows.length||step===4||$acceptedQuote){promoBusy=false;return;}
     let good=true;couponMessage='';promoBusy=true;promoSnapshot.set(null);
     const priceKey=JSON.stringify([rows,code]);const result=api?api.price(rows,code):Promise.resolve(demoPricing(rows.reduce((n,l)=>n+l.quantity*l.price,0),code));
     result.then(v=>{if(!good||JSON.stringify([get(cartLines),get(couponCode)])!==priceKey)return;promoSnapshot.set(v);couponMessage=v.coupon_error?(couponErrors[v.coupon_error]||v.coupon_error):v.coupon?'Đã áp dụng '+v.coupon.code+'.':'';}).catch(e=>{if(good){promoSnapshot.set(null);couponMessage=errText(e);}}).finally(()=>{if(good)promoBusy=false});return()=>{good=false};
