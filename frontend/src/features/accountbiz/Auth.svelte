@@ -1,13 +1,24 @@
 <script lang="ts">
+ import {onDestroy} from 'svelte';import {resolveRoute} from '../../lib/router.js';
+ import {runAuthContinuations} from './auth-continuation';import {authContinuationNotice} from './auth-continuation-notice';
  import './account-visual.css';
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
- import {resumeSave} from './saved';import {resumeCartSave} from './cart-save';import {resumeSavedSelection} from './selection-saved'; import { LIVE, ApiError, messageOf } from './api'; import { localReturnPath, signIn, startDemo } from './session';
+ import {resumeSave} from './saved';import {resumeCartSave} from './cart-save';import {resumeSavedSelection} from './selection-saved'; import { LIVE, ApiError, messageOf } from './api'; import { localReturnPath, signIn, startDemo, viewer } from './session';
  let { returnTo=null }: {returnTo?:string|null}=$props();
- let email=$state(''),password=$state(''),reveal=$state(false),busy=$state(false),error=$state('');
- async function submit(e:SubmitEvent){e.preventDefault(); if(busy)return;error='';busy=true;const back=localReturnPath(returnTo);
-  try{await signIn(email,password);await resumeSave(back);await resumeCartSave(back);await resumeSavedSelection(back);location.hash=back;}
-  catch(e){error=e instanceof ApiError&&e.status===401?'Email hoặc mật khẩu chưa đúng.':messageOf(e)}finally{busy=false;password=''}}
- async function demo(){const back=localReturnPath(returnTo);startDemo();await resumeSave(back);await resumeCartSave(back);await resumeSavedSelection(back);location.hash=back;}
+ let email=$state(''),password=$state(''),reveal=$state(false),busy=$state(false),error=$state('');let active=true;
+ onDestroy(()=>{active=false});
+ async function continueAfterSignIn(back:string,ownerId:string,origin:string){
+  const stillCurrent=()=>active&&$viewer?.id===ownerId&&resolveRoute(location.hash).path===origin;
+  const failed=await runAuthContinuations(back,[{kind:'saved-list',run:resumeSave},{kind:'cart-save',run:resumeCartSave},{kind:'product-save',run:resumeSavedSelection}],stillCurrent);
+  if(!stillCurrent())return;
+  authContinuationNotice.set(failed.length?{path:resolveRoute(back).path,ownerId,failed}:null);
+  location.hash=back;
+ }
+ async function submit(e:SubmitEvent){e.preventDefault(); if(busy)return;error='';busy=true;const back=localReturnPath(returnTo),origin=resolveRoute(location.hash).path;
+  try{let owner:string;try{owner=(await signIn(email,password)).id}catch(e){error=e instanceof ApiError&&e.status===401?'Email hoặc mật khẩu chưa đúng.':messageOf(e);return}
+   await continueAfterSignIn(back,owner,origin);
+  }finally{busy=false;password=''}}
+ async function demo(){if(busy)return;busy=true;error='';try{const back=localReturnPath(returnTo),origin=resolveRoute(location.hash).path;startDemo();const owner=$viewer?.id;if(owner)await continueAfterSignIn(back,owner,origin)}finally{busy=false}}
 </script>
 <section class="ab auth-grid">
  <aside class="auth-context panel subtle"><h2>Tài khoản của tôi</h2><p>Dùng thông tin đã lưu và xem đơn hàng nhanh hơn.</p><small>GRIP nhớ những dữ liệu ổn định để lần mua sau nhẹ hơn.</small><ul><li>Đơn hàng</li><li>Thông tin giao hàng</li><li>Thông tin cá nhân</li></ul></aside>
