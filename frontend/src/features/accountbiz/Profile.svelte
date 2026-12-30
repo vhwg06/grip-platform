@@ -34,7 +34,7 @@
  async function changePassword(e:SubmitEvent){e.preventDefault();if(!LIVE||busy)return;busy=true;actionError='';try{await api('/me/password','POST',{current_password:oldPassword,new_password:newPassword});editCredential=false;securityNote='Đã đổi mật khẩu và cập nhật phiên đăng nhập.'}catch(e){actionError=messageOf(e)}finally{busy=false;oldPassword='';newPassword=''}}
  let businesses=$state<Business[]>([]),activeBusinesses=$derived(businesses.filter(b=>b.status==='active'));
  let currentAddress=$derived(addresses.find(x=>x.primary));
- let nickname=$state(''),phone=$state(''),personEdit=$state(false),profileMsg=$state(''),actionError=$state('');
+ let nickname=$state(''),phone=$state(''),personEdit=$state(false),profileMsg=$state(''),profileActionError=$state(''),actionError=$state('');
  let demoProfile=$state(loadValue('grip:v1:demo-personal',{name:'Minh Anh',phone:''},(x:unknown):x is {name:string;phone:string}=>isRecord(x)&&typeof x.name==='string'&&typeof x.phone==='string'));
  let liveProfile=$state<data.ProfileDto|null>(null),busy=$state(false);
  let profileLoading=$state(LIVE),profileError=$state('');
@@ -54,7 +54,9 @@
   const other=addresses.filter(a=>a.id!==entry.id).map(a=>primary?{...a,primary:false}:a);saveAddresses([...other,entry]);resetAddress();}
  async function removeCurrent(){if(busy||addressEditor!=='delete'||!addressId)return;busy=true;try{if(LIVE){await data.deleteAddress(addressId);addresses=await data.getAddresses()}else saveAddresses(addresses.filter(a=>a.id!==addressId));resetAddress()}catch(e){actionError=messageOf(e)}finally{busy=false}}
  async function makePrimary(a:Address){if(busy)return;busy=true;try{if(LIVE){await data.editAddress(a.id,{label:a.label,contact:a.contact,address:a.address,primary:true});addresses=await data.getAddresses()}else saveAddresses(addresses.map(x=>({...x,primary:x.id===a.id})))}catch(e){actionError=messageOf(e)}finally{busy=false}}
- async function saveProfile(e:SubmitEvent){e.preventDefault();if(busy||!nickname.trim())return;busy=true;try{if(LIVE){liveProfile=await data.setProfile(nickname.trim(),phone.trim());viewer.set(liveProfile)}else{demoProfile={name:nickname.trim(),phone:phone.trim()};saveValue('grip:v1:demo-personal',$state.snapshot(demoProfile))}personEdit=false;profileMsg='Đã lưu thay đổi.'}catch(e){actionError=messageOf(e)}finally{busy=false}}
+ function editProfile(){nickname=display;phone=LIVE?liveProfile?.phone??'':demoProfile.phone;profileMsg='';profileActionError='';personEdit=true;}
+ function cancelProfileEdit(){if(busy)return;profileActionError='';personEdit=false;}
+ async function saveProfile(e:SubmitEvent){e.preventDefault();if(busy)return;profileMsg='';profileActionError='';if(!nickname.trim()){profileActionError='Vui lòng nhập họ tên.';return;}busy=true;try{if(LIVE){liveProfile=await data.setProfile(nickname.trim(),phone.trim());viewer.set(liveProfile)}else{demoProfile={name:nickname.trim(),phone:phone.trim()};saveValue('grip:v1:demo-personal',$state.snapshot(demoProfile))}personEdit=false;profileMsg='Đã lưu thay đổi.'}catch(e){profileActionError=messageOf(e)}finally{busy=false}}
  async function logout(){try{await signOut();savedIds.set([]);savedSelections.set([]);location.replace('#/account/sign-in');}catch(e){actionError=messageOf(e)}}
 </script>
 <section class={['ab account-page',{overview:section==='overview'}]}>
@@ -95,10 +97,10 @@
   <header class="stack sm account-detail-heading"><h1>Thông tin cá nhân</h1><p class="muted">Xem và chỉnh sửa thông tin của tài khoản.</p></header>
   {#if profileLoading}<p aria-busy="true" role="status">Đang tải thông tin cá nhân…</p>
   {:else if profileError}<div class="panel stack"><p role="alert">{profileError}</p><Button variant="secondary" onclick={loadProfile}>Thử lại thông tin cá nhân</Button></div>
-  {:else if personEdit}<form class="panel stack" onsubmit={saveProfile}><Input label="Họ tên" bind:value={nickname} required maxlength={120}/><Input label="Số điện thoại" type="tel" bind:value={phone} maxlength={24}/><div class="row"><Button type="submit" disabled={busy}>Lưu thay đổi</Button><Button variant="secondary" onclick={()=>personEdit=false}>Hủy</Button></div></form>
+  {:else if personEdit}<form class="panel stack" onsubmit={saveProfile}><Input label="Họ tên" bind:value={nickname} required maxlength={120}/><Input label="Số điện thoại" type="tel" bind:value={phone} maxlength={24}/><div class="row"><Button type="submit" disabled={busy}>Lưu thay đổi</Button><Button variant="secondary" disabled={busy} onclick={cancelProfileEdit}>Hủy</Button></div>{#if profileActionError}<p class="warning" role="alert">{profileActionError}</p>{/if}</form>
   {:else}<div class="personal-read-first stack">
    <dl class="personal-rows"><div class="personal-row"><dt>Họ tên</dt><dd>{display}</dd></div><div class="personal-row"><dt>Email</dt><dd>{person.email}</dd></div><div class="personal-row"><dt>Số điện thoại</dt><dd>{(LIVE?liveProfile?.phone:demoProfile.phone)||'Chưa có'}</dd></div></dl>
-   <Button class="personal-edit" variant="secondary" onclick={()=>{nickname=display;phone=LIVE?liveProfile?.phone??'':demoProfile.phone;personEdit=true}}>Chỉnh sửa thông tin</Button>
+   <Button class="personal-edit" variant="secondary" onclick={editProfile}>Chỉnh sửa thông tin</Button>
    <p class="muted account-future-note">Các thay đổi chỉ áp dụng cho những lần mua sau. Đơn hàng đã tạo không thay đổi.</p>
   </div>{/if}
   <small aria-live="polite">{profileMsg}</small>
