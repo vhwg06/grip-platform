@@ -10,7 +10,6 @@ export const toRequest=(r:AfterSale):ApiReturn=>({id:r.id,order_id:r.orderId,lin
 export const startDraft=():CheckoutFields&{email:string;recipient:string;accepted:boolean}=>({customer_name:'',email:'',phone:'',delivery_address:'',recipient:'',note:'',accepted:false});
 /** Session-memory only; never writes contact info to local storage. */
 export const draft=writable(startDraft());
-export const lastReceipt=writable<ApiOrder|null>(null);
 export const checkoutComplete=(d:CheckoutFields,requireAddress=true)=>d.customer_name.trim().length>0 && validBuyerPhone(d.phone) && (!requireAddress||d.delivery_address.trim().length>0);
 export const navigate=(route:string)=>{window.location.hash=route;};
 export const errText=(e:unknown)=>e instanceof Error?e.message:'Không thể hoàn tất. Vui lòng thử lại.';
