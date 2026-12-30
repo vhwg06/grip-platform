@@ -15,7 +15,7 @@ struct Variant { id:String, sku:String, label:String, price_vnd:i64, finish:Stri
 #[derive(Serialize,FromRow)]struct Media { id:String,path:String,alt:String,primary_image:bool }
 #[derive(Serialize,FromRow)]struct Info { key:String,title:String,summary:String,body:String }
 #[derive(Serialize,FromRow)]struct Related { slug:String,name:String,reason:String }
-#[derive(Serialize)]struct ProductSuggestion{model:Model,reason:String}
+#[derive(Serialize)]struct ProductSuggestion{model:Model,reason:String,starting_price_vnd:Option<i64>}
 #[derive(Serialize)]struct Dimension { key:&'static str,label:&'static str,options:Vec<String> }
 #[derive(Serialize)]struct Detail { fixed_values:Vec<Value>,typed_dimensions:Option<Vec<typed::Dim>>, model:Model,variants:Vec<Variant>,dimensions:Vec<Dimension>,gallery:Vec<Media>,information:Vec<Info>,related:Vec<Related> }
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct ListQuery {q:Option<String>,category:Option<String>,material:Option<String>,max_price:Option<i64>,page:Option<i64>,limit:Option<i64>,sort:Option<String>}
@@ -84,10 +84,12 @@ async fn variants(db:&mut PgConnection,m:&Model)->Result<Vec<Variant>>{
 async fn recommendations(State(a):State<App>,Path(slug):Path<String>)->Result<Json<Vec<ProductSuggestion>>>{
  let mut tx=a.db.begin().await?;sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY").execute(&mut *tx).await?;
  let anchor=model(&mut tx,&slug).await?;
- let refs=sqlx::query_as::<_,(String,String)>("SELECT p.slug,r.reason FROM catalog_recommendations r JOIN products p ON p.id=r.related_id
+ let refs=sqlx::query_as::<_,(String,String,Option<i64>)>("SELECT p.slug,r.reason,
+  (SELECT MIN(v.price_vnd) FROM catalog_public_ready_variants v WHERE v.product_id=p.id) AS starting_price_vnd
+ FROM catalog_recommendations r JOIN products p ON p.id=r.related_id
  JOIN catalog_public_ready_variants d ON (d.product_id,d.variant_id)=(p.id,p.default_variant_id) AND d.active AND d.price_vnd>0 WHERE r.product_id=$1 AND p.status='published' ORDER BY r.position,p.slug LIMIT 6")
  .bind(&anchor.id).fetch_all(&mut *tx).await?;
- let mut items=Vec::new();for(slug,reason)in refs{items.push(ProductSuggestion{model:model(&mut tx,&slug).await?,reason})}
+ let mut items=Vec::new();for(slug,reason,starting_price_vnd)in refs{items.push(ProductSuggestion{model:model(&mut tx,&slug).await?,reason,starting_price_vnd})}
  tx.commit().await?;Ok(Json(items))
 }
 async fn detail(State(app):State<App>,Path(slug):Path<String>)->Result<Json<Detail>>{
