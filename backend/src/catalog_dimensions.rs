@@ -172,13 +172,27 @@ async fn tuple_list(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Val
  let variants=sqlx::query_as::<_,(String,String,String,i64,bool,i32,String,String,Option<Value>,bool)>("SELECT sv.variant_id,sv.sku,sv.label,sv.price_vnd,sv.active,coalesce(i.qty,0),t.canonical,sv.pack,sv.pack_details,(sv.active AND sv.price_vnd>0 AND EXISTS(SELECT 1 FROM catalog_typed_ready r WHERE (r.product_id,r.variant_id)=(sv.product_id,sv.variant_id))) AS sale_ready FROM catalog_variant_tuples t JOIN catalog_current_variants sv USING(product_id,variant_id) LEFT JOIN inventory i USING(product_id,variant_id) WHERE t.product_id=$1 ORDER BY t.canonical").bind(&pid).fetch_all(&mut *tx).await?;
  let rows=variants.into_iter().map(|(id,sku,label,price,active,qty,k,pack,pack_details,sale_ready)|json!({"pack_details":pack_details,"variant_id":id,"sku":sku,"label":label,"price_vnd":price,"active":active,"sale_ready":sale_ready,"stock":qty,"canonical":k,"pack":pack,"selection":tuples.get(&id)})).collect::<Vec<_>>();tx.commit().await?;Ok(Json(json!({"revision":r,"variants":rows})))
 }
-#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Selling{revision:i64,price_vnd:i64,active:bool,stock:i32,default_variant_id:Option<String>}
+// A selling operation changes only its explicitly supplied fields. In
+// particular a price/status command must never rewrite commerce inventory.
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Selling{revision:i64,price_vnd:Option<i64>,active:Option<bool>,stock:Option<i32>,default_variant_id:Option<String>}
+fn valid_selling_change(req:&Selling)->bool{
+ req.revision!=0
+ && (req.price_vnd.is_some()||req.active.is_some()||req.stock.is_some()||req.default_variant_id.is_some())
+ && req.price_vnd.is_none_or(|n|(0..=1_000_000_000_000).contains(&n))
+ && req.stock.is_none_or(|n|(0..=1_000_000).contains(&n))
+}
 async fn update_sellable(State(a):State<App>,Path((pid,vid)):Path<(String,String)>,Json(req):Json<Selling>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;let status=guard(&mut tx,&pid,req.revision).await?;
- if req.revision==0||!(0..=1_000_000_000_000).contains(&req.price_vnd)||!(0..=1_000_000).contains(&req.stock){return Err(bad("INVALID_VARIANT_SELLING_DATA"))}
+ if !valid_selling_change(&req){return Err(bad("INVALID_VARIANT_SELLING_DATA"))}
  let bound:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_typed_ready WHERE (product_id,variant_id)=($1,$2))").bind(&pid).bind(&vid).fetch_one(&mut *tx).await?;if !bound{return Err(notfound())}
- sqlx::query("UPDATE sellable_variants SET price_vnd=$3,active=$4 WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).bind(req.price_vnd).bind(req.active).execute(&mut *tx).await?;
- sqlx::query("UPDATE inventory SET qty=$3 WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).bind(req.stock).execute(&mut *tx).await?;
+ let (price_vnd,active):(i64,bool)=if req.price_vnd.is_some()||req.active.is_some(){
+  sqlx::query_as("UPDATE sellable_variants SET price_vnd=COALESCE($3,price_vnd),active=COALESCE($4,active) WHERE product_id=$1 AND variant_id=$2 RETURNING price_vnd,active").bind(&pid).bind(&vid).bind(req.price_vnd).bind(req.active).fetch_one(&mut *tx).await?
+ }else{
+  sqlx::query_as("SELECT price_vnd,active FROM sellable_variants WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).fetch_one(&mut *tx).await?
+ };
+ // Inventory is touched only for an explicit stock edit, never by a
+ // semantic price/status/default operation carrying an old UI snapshot.
+ if let Some(stock)=req.stock{sqlx::query("UPDATE inventory SET qty=$3 WHERE product_id=$1 AND variant_id=$2").bind(&pid).bind(&vid).bind(stock).execute(&mut *tx).await?;}
  if status=="published"{
   let any_ready:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_typed_ready r JOIN sellable_variants v USING(product_id,variant_id) WHERE r.product_id=$1 AND v.active AND v.price_vnd>0)").bind(&pid).fetch_one(&mut *tx).await?;
   if !any_ready{return Err(conflict("VARIANT_NOT_SALE_READY"))}
@@ -188,13 +202,29 @@ async fn update_sellable(State(a):State<App>,Path((pid,vid)):Path<(String,String
  sqlx::query("UPDATE products SET default_variant_id=$2 WHERE id=$1").bind(&pid).bind(id).execute(&mut *tx).await?;}
  let invalid_default:bool=sqlx::query_scalar("SELECT (p.default_variant_id IS NOT NULL OR p.status='published') AND NOT EXISTS(SELECT 1 FROM catalog_public_ready_variants v WHERE (v.product_id,v.variant_id)=(p.id,p.default_variant_id)) FROM products p WHERE p.id=$1").bind(&pid).fetch_one(&mut *tx).await?;if invalid_default{return Err(conflict("DEFAULT_VARIANT_NOT_SALE_READY"))}
  let r=bump(&mut tx,&pid).await?;tx.commit().await?;crate::common::increment_catalog(&a).await;
- Ok(Json(json!({"revision":r,"variant_id":vid,"active":req.active,"price_vnd":req.price_vnd,"stock":req.stock})))
+ let mut result=json!({"revision":r,"variant_id":vid,"active":active,"price_vnd":price_vnd});
+ if let Some(stock)=req.stock{result["stock"]=json!(stock);}
+ Ok(Json(result))
 }
 #[cfg(test)]
 mod tests{
  use super::*;
  fn d(code:&str,n:i32)->Dim{Dim{definition_id:Uuid::new_v4(),code:code.into(),label:code.into(),role:"other".into(),kind:"text".into(),active:true,
  values:(0..n).map(|i|Choice{value:json!(format!("Choice {i}")),label:i.to_string(),key:format!("t:choice {i}"),active:true,reference_id:None}).collect()}}
+ #[test]fn semantic_selling_changes_leave_unmentioned_fields_absent(){
+  let read=|data|serde_json::from_value::<Selling>(data).unwrap();
+  let price=read(json!({"revision":7,"price_vnd":400000}));
+  assert!(valid_selling_change(&price));assert_eq!(price.price_vnd,Some(400000));assert!(price.active.is_none()&&price.stock.is_none());
+  let status=read(json!({"revision":7,"active":false}));
+  assert!(valid_selling_change(&status));assert_eq!(status.active,Some(false));assert!(status.price_vnd.is_none()&&status.stock.is_none());
+  let stock=read(json!({"revision":7,"stock":0}));assert!(valid_selling_change(&stock));assert_eq!(stock.stock,Some(0));
+  let default=read(json!({"revision":7,"default_variant_id":"x"}));assert!(valid_selling_change(&default));assert!(default.stock.is_none());
+  let full=read(json!({"revision":7,"price_vnd":0,"active":true,"stock":2,"default_variant_id":"x"}));
+  assert!(valid_selling_change(&full));assert_eq!(full.stock,Some(2));assert_eq!(full.active,Some(true));
+  for invalid in [json!({"revision":7}),json!({"revision":0,"active":true}),json!({"revision":7,"price_vnd":-1}),json!({"revision":7,"price_vnd":1_000_000_000_001i64}),json!({"revision":7,"stock":1_000_001})]{
+   assert!(!valid_selling_change(&read(invalid)));
+  }
+ }
  #[test]fn preview_keeps_existing_identity_and_excludes_new_retired_fixed_pack(){
   assert_eq!(combination_preview_status(true,false,true),("existing",None));
   assert_eq!(combination_preview_status(true,true,true),("existing",None));
