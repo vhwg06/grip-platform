@@ -9,24 +9,54 @@
   import {onMount,type Snippet} from 'svelte';
   import {get} from 'svelte/store';
   import {reconcileDeliverySelection} from './delivery-selection';
+  import {readCheckoutAccountResource} from './checkout-account-read';
   import {viewer,refreshViewer} from '../accountbiz/session';
   import type {BuyerFieldErrors} from './buyer-validation';
   let {api,children,errors}:{api:OrderService;children?:Snippet;errors?:BuyerFieldErrors}=$props();
   let options=$state<DeliveryOption[]>([]),error=$state(''),pending=$state(false),retry=$state(0),selectionNotice=$state('');
   let business=$state<{id:string;name:string;status:string}[]>([]),addresses=$state<{id:string;label:string;contact:string;address:string;primary:boolean}[]>([]);
   let chosenAddress=$state(''),offeredAddress=$state(''),addressNotice=$state(''),addressLoading=$state(true),businessLoaded=$state(false);
+  let viewerVerified=$state(false),viewerFailed=$state(false),businessFailed=$state(false),addressFailed=$state(false),businessRetry=$state(0),addressRetry=$state(0);
   const option=$derived(options.find(o=>o.id===$fulfillment.option_id&&o.zone===$fulfillment.zone));
   const contextUnavailable=$derived(businessLoaded&&!!$purchaseContext&&!business.some(b=>b.id===$purchaseContext?.businessId));
   $effect(()=>{deliveryPreview.set(!pending&&!error&&option?.slots.length?option:null);});
   const selectedZone=$derived($fulfillment.zone);
   
-  onMount(()=>{let active=true;void refreshViewer().then(async person=>{
-    if(!person||!active)return;
-    const [bs,xs]=await Promise.all([api.businesses(),api.addresses()]);
-    if(!active)return;business=bs.filter(x=>x.status==='active');addresses=xs;businessLoaded=true;
-    const preferred=xs.find(a=>a.primary);
-    if(preferred&&!$draft.delivery_address.trim()&&!$draft.recipient.trim()){applyAddress(preferred.id);addressNotice='Đã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.'}
-  }).catch(e=>{if(active)addressNotice='Không tải được sổ địa chỉ. Bạn vẫn có thể nhập thông tin nhận hàng.'}).finally(()=>{if(active)addressLoading=false});return()=>{active=false;deliveryPreview.set(null)};});
+  let alive=false;
+  async function checkViewer(){
+    viewerVerified=false;viewerFailed=false;addressLoading=true;
+    try{const person=await refreshViewer();if(alive){viewerVerified=true;if(!person)addressLoading=false;}}
+    catch{if(alive){viewerFailed=true;addressLoading=false;}}
+  }
+  onMount(()=>{alive=true;void checkViewer();return()=>{alive=false;deliveryPreview.set(null)};});
+  $effect(()=>{
+    const id=$viewer?.id;void businessRetry;
+    business=[];businessLoaded=false;businessFailed=false;
+    if(!viewerVerified||!id)return;
+    let active=true;
+    void readCheckoutAccountResource(()=>api.businesses(),result=>{
+      if(result.status==='error'){businessFailed=true;return;}
+      business=result.data.filter(x=>x.status==='active');businessLoaded=true;
+    },()=>active&&get(viewer)?.id===id);
+    return()=>{active=false};
+  });
+  $effect(()=>{
+    const id=$viewer?.id;void addressRetry;
+    addresses=[];chosenAddress='';offeredAddress='';addressNotice='';addressFailed=false;
+    if(!viewerVerified)return;
+    if(!id){addressLoading=false;return;}
+    let active=true;addressLoading=true;
+    void readCheckoutAccountResource(()=>api.addresses(),result=>{
+      addressLoading=false;
+      if(result.status==='error'){addressFailed=true;return;}
+      addresses=result.data;
+      const preferred=result.data.find(a=>a.primary);
+      if(preferred&&!$draft.delivery_address.trim()&&!$draft.recipient.trim()){
+        applyAddress(preferred.id);addressNotice='Đã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.';
+      }
+    },()=>active&&get(viewer)?.id===id);
+    return()=>{active=false};
+  });
   $effect(()=>{
     const zone=selectedZone;void retry;void $deliveryOptionsRevision;
     selectionNotice='';
@@ -58,9 +88,12 @@
   function cancelAddress(){offeredAddress='';}
   function buyer(value:string){const b=business.find(b=>b.id===value);purchaseContext.set(b?{businessId:b.id,businessName:b.name}:null);}
 </script>
+{#if viewerFailed}<p class="error" role="alert">Chưa kiểm tra được thông tin tài khoản. Bạn vẫn có thể nhập thông tin giao nhận. <button type="button" class="link" onclick={checkViewer}>Thử lại</button></p>{/if}
+{#if businessFailed}<p class="error" role="alert">Không tải được danh sách doanh nghiệp. <button type="button" class="link" onclick={()=>businessRetry++}>Thử lại</button></p>{/if}
 {#if contextUnavailable}<p class="error" role="alert">Ngữ cảnh doanh nghiệp hiện không khả dụng. {#if $purchaseContext?.handoffId}Quay về báo giá để kiểm tra lựa chọn.{:else}Chọn mua cá nhân hoặc một doanh nghiệp đang hoạt động.{/if}</p>{/if}
 {#if !$purchaseContext?.handoffId&&(business.length||contextUnavailable)}<label class="field">Ngữ cảnh mua hàng<select id="checkout-business" value={$purchaseContext?.businessId||''} onchange={e=>buyer(e.currentTarget.value)}>{#if contextUnavailable}<option value={$purchaseContext?.businessId} disabled>{$purchaseContext?.businessName||'Doanh nghiệp'} · Không khả dụng</option>{/if}<option value="">Mua cá nhân</option>{#each business as b}<option value={b.id}>{b.name}</option>{/each}</select></label>{/if}
 {#if !$viewer&&!addressLoading}<p><a class="link" href="#/account/sign-in?returnTo=%2Fcheckout">Đăng nhập để dùng thông tin giao hàng đã lưu</a></p>{/if}
+{#if addressFailed&&$fulfillment.method!=='pickup'}<p class="error" role="alert">Không tải được sổ địa chỉ. Bạn vẫn có thể nhập thông tin nhận hàng. <button type="button" class="link" onclick={()=>addressRetry++}>Thử lại</button></p>{/if}
 {#if addresses.length&&$fulfillment.method!=='pickup'}<label class="field">Chọn địa chỉ đã lưu<select value={offeredAddress||chosenAddress} onchange={e=>saved(e.currentTarget.value)}><option value="">Nhập mới</option>{#each addresses as a}<option value={a.id}>{a.label}{a.primary?' (Mặc định)':''} · {a.address}</option>{/each}</select></label>{/if}
 {#if offeredAddress&&$fulfillment.method!=='pickup'}<div class="panel"><p>Thay địa chỉ và người nhận trong đơn này bằng thông tin đã lưu?</p><button type="button" class="link" onclick={()=>applyAddress(offeredAddress)}>Dùng địa chỉ này</button> · <button type="button" class="link" onclick={cancelAddress}>Giữ thông tin hiện tại</button></div>{/if}
 {#if addressNotice&&$fulfillment.method!=='pickup'}<small role="status">{addressNotice}</small>{/if}
