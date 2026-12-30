@@ -8,6 +8,17 @@ export type PublicItem = Doc & {id:string; featured_rank:number|null};
 export type RecordItem = PublicItem & {status:Status; revision:number; has_draft_changes:boolean; updated_at:string; publish_at:string|null; unpublish_at:string|null; schedule_error:string|null; live:Doc|null; queued:Doc|null};
 export type CategoryOption={key:string;label:string};
 export const resolveCategory=(value:string,options:readonly CategoryOption[])=>options.find(c=>c.key===value)??options.find(c=>c.label===value);
+/** Filter canonical picker labels without dropping an already selected value.
+ * Stored category labels and related slugs remain supported alongside canonical keys/IDs. */
+export function referenceMatches(query:string,label:string,secondary=''){
+ return normalize(label+' '+secondary).includes(normalize(query));
+}
+export function categoryPickerOptions(options:readonly CategoryOption[],query:string,selected:string){
+ return options.filter(c=>c.key===selected||c.label===selected||referenceMatches(query,c.label,c.key));
+}
+export function relatedPickerOptions(items:readonly PublicItem[],query:string,selected:string,currentId:string){
+ return items.filter(r=>r.id!==currentId&&(r.id===selected||r.slug===selected||referenceMatches(query,r.title,r.slug)));
+}
 export type Mutation = 'publish'|'unpublish'|'archive';
 export const taxonomy = ['Phòng khách','Phòng ngủ','Phòng bếp','Góc làm việc','Không gian nhỏ','Sắp xếp & lưu trữ','Làm việc tại nhà'] as const;
 export const kinds:Record<Kind,string>={article:'Bài viết',guide:'Cẩm nang',landing:'Bộ chủ đề'};
