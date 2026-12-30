@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {captureRequestDecision,matchesDecisionContext,matchesDecisionResponse} from '../src/features/accountbiz/request-decision.ts';
+
+test('only explicit acceptance or decline carries the actual quote reference',()=>{
+ const accept=captureRequestDecision('accept','request-a','quote-a','');
+ const decline=captureRequestDecision('decline','request-a','quote-a','');
+ assert.deepEqual(accept,{kind:'accept',requestId:'request-a',quotationId:'quote-a'});
+ assert.deepEqual(decline,{kind:'decline',requestId:'request-a',quotationId:'quote-a'});
+ for(const unsupported of ['', 'replace','cancel','unknown']){
+  assert.equal(captureRequestDecision(unsupported,'request-a','quote-a',''),null);
+ }
+});
+
+test('revision preserves trimmed explicit feedback without inventing a quote',()=>{
+ assert.deepEqual(captureRequestDecision('revision','request-a',undefined,'  Change size  '),{
+  kind:'revision',requestId:'request-a',note:'Change size'
+ });
+ assert.equal(captureRequestDecision('revision','request-a','quote-a','  '),null);
+ assert.equal(captureRequestDecision('revision','request-a','quote-a',' x '),null);
+});
+
+test('decision requires request ref and accept/decline requires quote ref',()=>{
+ assert.equal(captureRequestDecision('accept',undefined,'quote-a',''),null);
+ assert.equal(captureRequestDecision('decline','request-a',undefined,''),null);
+ assert.equal(captureRequestDecision('revision',undefined,undefined,'Change'),null);
+});
+
+test('accept and decline result context requires same request and same quotation',()=>{
+ for(const action of ['accept','decline']){
+  const intent=captureRequestDecision(action,'request-a','quote-a','');
+  assert.equal(matchesDecisionContext(intent,'request-a','quote-a'),true);
+  assert.equal(matchesDecisionContext(intent,'request-b','quote-a'),false);
+  assert.equal(matchesDecisionContext(intent,'request-a','quote-b'),false);
+  assert.equal(matchesDecisionContext(intent,undefined,undefined),false);
+ }
+});
+
+test('revision context is request-owned and response must match its request identity',()=>{
+ const intent=captureRequestDecision('revision','request-a','quote-a','Change');
+ assert.equal(matchesDecisionContext(intent,'request-a',undefined),true);
+ assert.equal(matchesDecisionContext(intent,'request-b','quote-a'),false);
+ assert.equal(matchesDecisionResponse(intent,'request-a'),true);
+ assert.equal(matchesDecisionResponse(intent,'request-b'),false);
+ assert.equal(matchesDecisionResponse(intent,undefined),false);
+});
