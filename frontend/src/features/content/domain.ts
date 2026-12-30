@@ -26,7 +26,13 @@ export function validDocument(d:Doc, complete:boolean, productIds?:readonly stri
   if(d.blocks.length>60||complete&&!d.blocks.length)errors.push('Nội dung cần từ 1 đến 60 khối.');
   for(const [index,b] of d.blocks.entries()){
     if(!Object.hasOwn(blockTypes,b.kind)||b.value.length>5000||complete&&!b.value.trim())errors.push('Khối '+(index+1)+': kiểm tra nội dung.');
-    if(b.kind==='media'&&b.value&&(!uploadedMedia(b.value)&&!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(b.value)||complete&&!b.alt?.trim()))errors.push('Hình ảnh cần đường dẫn tài nguyên hợp lệ và mô tả thay thế.');
+    if(b.kind==='media'){
+      const field='Khối '+(index+1)+' (Hình ảnh): ';
+      if((b.value || complete) && !uploadedMedia(b.value) && !/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(b.value))
+        errors.push(field+'chọn ảnh đã tải lên hoặc nhập đường dẫn tài nguyên ảnh hợp lệ.');
+      if(complete && !b.alt?.trim())
+        errors.push(field+'nhập mô tả thay thế cho ảnh.');
+    }
     if(complete&&(b.kind==='product'||b.kind==='products')&&productIds&&b.value.split(',').some(id=>!productIds.includes(id.trim())))errors.push('Khối sản phẩm tham chiếu mục không còn khả dụng.');
     if(complete&&b.kind==='category'&&(!b.value.trim()||b.value.length>100))errors.push('Danh mục không hợp lệ.');
   }
