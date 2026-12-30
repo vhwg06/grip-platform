@@ -100,8 +100,13 @@ async fn submit(State(a):State<App>,Extension(s):Extension<Session>,Path(p):Path
 async fn published(State(a):State<App>,Path(p):Path<String>,Query(page):Query<ReviewPage>)->Result<Json<Value>>{
  let offset=page.offset.unwrap_or(0);let limit=page.limit.unwrap_or(20);
  if !(0..=1_000_000).contains(&offset)||!(1..=100).contains(&limit){return Err(bad("Trang đánh giá không hợp lệ."))}
- let rows:Vec<Review>=sqlx::query_as("SELECT id,product_id,rating,title,body,state,submitted_at,published_at FROM product_reviews WHERE product_id=$1 AND state='published' ORDER BY published_at DESC,id LIMIT $2 OFFSET $3").bind(&p).bind(limit).bind(offset).fetch_all(&a.db).await?;
- let (count,average):(i64,Option<f64>)=sqlx::query_as("SELECT count(*),avg(rating)::float8 FROM product_reviews WHERE product_id=$1 AND state='published'").bind(p).fetch_one(&a.db).await?;
+ // Page rows and rating totals must observe the same published set, even if moderation
+ // commits between these reads. Preserve the bounded page and existing JSON projection.
+ let mut tx=a.db.begin().await?;
+ sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY").execute(&mut *tx).await?;
+ let rows:Vec<Review>=sqlx::query_as("SELECT id,product_id,rating,title,body,state,submitted_at,published_at FROM product_reviews WHERE product_id=$1 AND state='published' ORDER BY published_at DESC,id LIMIT $2 OFFSET $3").bind(&p).bind(limit).bind(offset).fetch_all(&mut *tx).await?;
+ let (count,average):(i64,Option<f64>)=sqlx::query_as("SELECT count(*),avg(rating)::float8 FROM product_reviews WHERE product_id=$1 AND state='published'").bind(p).fetch_one(&mut *tx).await?;
+ tx.commit().await?;
  let public_rows:Vec<Value>=rows.into_iter().map(|r|json!({"id":r.id,"product_id":r.product_id,"rating":r.rating,"title":r.title,"body":r.body,"published_at":r.published_at,"author_display":"Khách hàng GRIP","verified_purchase":true})).collect();
  Ok(Json(json!({"count":count,"average":average,"reviews":public_rows,"next_offset":(offset+limit<count).then_some(offset+limit)})))}
 async fn queue(State(a):State<App>,Query(q):Query<Queue>)->Result<Json<Vec<Value>>>{
