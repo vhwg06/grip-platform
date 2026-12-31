@@ -1,4 +1,5 @@
 import {api} from './api';
+import {activeBusinessContext,businessContextKey} from './business-context-selection';
 export type BusinessRole='owner'|'admin'|'member';
 export interface Business {id:string;name:string;status:'active'|'inactive';role:BusinessRole}
 export interface Member {account_id:string;display_name:string;role:BusinessRole}
@@ -16,10 +17,7 @@ export const resolveInvitation=(id:string,accept:boolean)=>api<void>('/membershi
 export const changeRole=(id:string,account_id:string,role:'admin'|'member')=>api<void>(base+'/'+encodeURIComponent(id)+'/members/'+encodeURIComponent(account_id),'PATCH',{role});
 export const removeMember=(id:string,account_id:string)=>api<void>(base+'/'+encodeURIComponent(id)+'/members/'+encodeURIComponent(account_id),'DELETE');
 export const transferOwner=(id:string,account_id:string)=>api<void>(base+'/'+encodeURIComponent(id)+'/transfer','POST',{account_id,confirm:true});
-export function chooseContext(account:string,id:string){try{sessionStorage.setItem('grip:business-context:'+account,id);}catch{/* session-only preference */}}
+export function chooseContext(account:string,id:string){try{sessionStorage.setItem(businessContextKey(account),id);}catch{/* session-only preference */}}
 export function readContext(account:string, businesses:Business[]):Business|null {
- const active=businesses.filter(b=>b.status==='active');
- if(active.length===1)return active[0];
- let id='';try{id=sessionStorage.getItem('grip:business-context:'+account)??''}catch{/* explicit selection below */}
- return active.find(b=>b.id===id)??null;
+ return activeBusinessContext(businesses,()=>sessionStorage.getItem(businessContextKey(account)));
 }

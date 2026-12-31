@@ -6,7 +6,7 @@ use uuid::Uuid;use chrono::{DateTime,Utc};use sqlx::FromRow;
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Name{name:String}
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Sharing{enabled:bool}
 #[derive(Deserialize,Default)]struct Selection{variant_id:Option<String>}
-#[derive(Serialize,FromRow)]struct Item{product_id:String,variant_id:String}
+#[derive(Serialize,Deserialize,FromRow)]struct Item{product_id:String,variant_id:String}
 #[derive(Serialize,FromRow)]struct List{id:Uuid,name:String,is_default:bool,share_ref:Option<Uuid>}
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct ReviewIn{rating:i32,#[serde(default)]title:String,body:String}
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Moderate{action:String,reason:Option<String>}
@@ -36,12 +36,15 @@ async fn get_list(app:&App,owner:Uuid,id:&str)->Result<List>{
 async fn item_refs(app:&App,owner:Uuid,list:&List)->Result<Vec<Item>>{
  if list.is_default {Ok(sqlx::query_as("SELECT product_id,'' AS variant_id FROM saved_products WHERE owner_id=$1 UNION SELECT product_id,variant_id FROM engagement_list_items WHERE list_id=$2 ORDER BY product_id,variant_id").bind(owner).bind(list.id).fetch_all(&app.db).await?)}else{
  Ok(sqlx::query_as("SELECT product_id,variant_id FROM engagement_list_items WHERE list_id=$1 ORDER BY created_at,product_id,variant_id").bind(list.id).fetch_all(&app.db).await?)}}
+fn owner_list_projection(l:List,it:Vec<Item>)->Value{
+ let id=if l.is_default{"default".into()}else{l.id.to_string()};
+ json!({"id":id,"name":l.name,"is_default":l.is_default,"share_ref":l.share_ref,"selections":it,
+  "items":it.iter().map(|i|i.product_id.as_str()).collect::<std::collections::BTreeSet<_>>()})
+}
 async fn lists(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Value>>{
  let user=require_member(&s)?;let _=get_list(&a,user,"default").await?;
  let ls:Vec<List>=sqlx::query_as("SELECT id,name,is_default,share_ref FROM engagement_lists WHERE owner_id=$1 ORDER BY is_default DESC,created_at,id").bind(user).fetch_all(&a.db).await?;
- let mut out=vec![];for l in ls{let it=item_refs(&a,user,&l).await?;let id=if l.is_default{"default".into()}else{l.id.to_string()};
- out.push(json!({"id":id,"name":l.name,"is_default":l.is_default,"share_ref":l.share_ref,"selections":it,
-  "items":it.iter().map(|i|i.product_id.as_str()).collect::<std::collections::BTreeSet<_>>()}));}Ok(Json(json!(out)))}
+ let mut out=vec![];for l in ls{let it=item_refs(&a,user,&l).await?;out.push(owner_list_projection(l,it));}Ok(Json(json!(out)))}
 fn validate_name(n:&str)->Result<()>{if !text_in(n,1,80)||n.trim().to_lowercase()=="đã lưu"{Err(bad("Tên danh sách chưa hợp lệ."))}else{Ok(())}}
 fn validate_named_list_capacity(count:i64)->Result<()>{if count>=100{Err(bad("Đã đạt giới hạn danh sách."))}else{Ok(())}}
 fn valid_selection_ref(product:&str,variant:&str)->bool{valid_id(product)&&(variant.is_empty()||valid_id(variant))}
@@ -78,10 +81,11 @@ async fn remove_item(State(a):State<App>,Extension(s):Extension<Session>,Path((i
  let u=require_member(&s)?;let l=get_list(&a,u,&id).await?;
  if model_only_default(l.is_default,q.variant_id.as_deref().unwrap_or("")){sqlx::query("DELETE FROM saved_products WHERE owner_id=$1 AND product_id=$2").bind(u).bind(p).execute(&a.db).await?;}else{
  sqlx::query("DELETE FROM engagement_list_items WHERE list_id=$1 AND product_id=$2 AND variant_id=coalesce($3,'')").bind(l.id).bind(p).bind(q.variant_id).execute(&a.db).await?;}Ok(StatusCode::NO_CONTENT)}
+fn public_shared_projection(name:String,selections:Vec<Item>)->Value{json!({"name":name,"selections":selections})}
 async fn shared(State(a):State<App>,Path(t):Path<Uuid>)->Result<Json<Value>>{
- // Read the list and items in one snapshot. Return no owner/contact/internal account identifiers.
- let row:(String,Value)=sqlx::query_as("SELECT l.name, CASE WHEN l.is_default THEN (SELECT coalesce(jsonb_agg(jsonb_build_object('product_id',sel.product_id,'variant_id',sel.variant_id) ORDER BY sel.product_id,sel.variant_id),'[]') FROM (SELECT product_id,'' AS variant_id FROM saved_products WHERE owner_id=l.owner_id UNION SELECT product_id,variant_id FROM engagement_list_items WHERE list_id=l.id) sel) ELSE (SELECT coalesce(jsonb_agg(jsonb_build_object('product_id',i.product_id,'variant_id',i.variant_id) ORDER BY i.created_at,i.product_id),'[]') FROM engagement_list_items i WHERE i.list_id=l.id) END AS items FROM engagement_lists l WHERE l.share_ref=$1").bind(t).fetch_one(&a.db).await?;
- Ok(Json(json!({"name":row.0,"selections":row.1})))}
+ // Read the list and items in one snapshot. Decode exact public selection fields, then serialize the shopper-safe DTO.
+ let row:(String,sqlx::types::Json<Vec<Item>>)=sqlx::query_as("SELECT l.name, CASE WHEN l.is_default THEN (SELECT coalesce(jsonb_agg(jsonb_build_object('product_id',sel.product_id,'variant_id',sel.variant_id) ORDER BY sel.product_id,sel.variant_id),'[]') FROM (SELECT product_id,'' AS variant_id FROM saved_products WHERE owner_id=l.owner_id UNION SELECT product_id,variant_id FROM engagement_list_items WHERE list_id=l.id) sel) ELSE (SELECT coalesce(jsonb_agg(jsonb_build_object('product_id',i.product_id,'variant_id',i.variant_id) ORDER BY i.created_at,i.product_id),'[]') FROM engagement_list_items i WHERE i.list_id=l.id) END AS items FROM engagement_lists l WHERE l.share_ref=$1").bind(t).fetch_one(&a.db).await?;
+ Ok(Json(public_shared_projection(row.0,row.1.0)))}
 async fn copy_shared(State(a):State<App>,Extension(s):Extension<Session>,Path(t):Path<Uuid>,Json(input):Json<Name>)->Result<(StatusCode,Json<Value>)>{
  let u=require_member(&s)?;validate_name(&input.name)?;let id=Uuid::new_v4();let mut tx=a.db.begin().await?;
  sqlx::query("SELECT id FROM accounts WHERE id=$1 FOR UPDATE").bind(u).fetch_one(&mut *tx).await?;
@@ -92,9 +96,12 @@ async fn copy_shared(State(a):State<App>,Extension(s):Extension<Session>,Path(t)
  if default{sqlx::query("INSERT INTO engagement_list_items(list_id,product_id) SELECT $1,product_id FROM saved_products WHERE owner_id=$2").bind(id).bind(owner).execute(&mut *tx).await?;} {
  sqlx::query("INSERT INTO engagement_list_items(list_id,product_id,variant_id) SELECT $1,product_id,variant_id FROM engagement_list_items WHERE list_id=$2").bind(id).bind(src).execute(&mut *tx).await?;}tx.commit().await?;
  Ok((StatusCode::CREATED,Json(json!({"id":id}))))}
+fn review_eligibility_projection(already_submitted:bool,delivered_purchase:bool)->Value{
+ json!({"eligible":!already_submitted&&delivered_purchase,"already_submitted":already_submitted})
+}
 async fn eligible(State(a):State<App>,Extension(s):Extension<Session>,Path(p):Path<String>)->Result<Json<Value>>{
  let u=require_member(&s)?;let has:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM product_reviews WHERE owner_id=$1 AND product_id=$2)").bind(u).bind(&p).fetch_one(&a.db).await?;
- let qualifies=!has&&review_purchase(&a,u,&p).await?.is_some();Ok(Json(json!({"eligible":qualifies,"already_submitted":has})))}
+ let qualifies=!has&&review_purchase(&a,u,&p).await?.is_some();Ok(Json(review_eligibility_projection(has,qualifies)))}
 fn validate_review(v:&ReviewIn)->Result<()>{if !(1..=5).contains(&v.rating)||!text_in(&v.body,1,4000)||!text_in(&v.title,0,140){Err(bad("Vui lòng chọn 1–5 sao và nhập nhận xét hợp lệ."))}else{Ok(())}}
 async fn submit(State(a):State<App>,Extension(s):Extension<Session>,Path(p):Path<String>,Json(v):Json<ReviewIn>)->Result<(StatusCode,Json<Value>)>{
  let u=require_member(&s)?;validate_review(&v)?;
@@ -109,6 +116,10 @@ fn review_window(page:&ReviewPage)->Result<(i64,i64)>{
 }
 fn next_review_offset(offset:i64,limit:i64,count:i64)->Option<i64>{(offset+limit<count).then_some(offset+limit)}
 fn public_review_row(r:Review)->Value{json!({"id":r.id,"product_id":r.product_id,"rating":r.rating,"title":r.title,"body":r.body,"published_at":r.published_at,"author_display":"Khách hàng GRIP","verified_purchase":true})}
+fn public_review_page(rows:Vec<Review>,count:i64,average:Option<f64>,revision:String,offset:i64,limit:i64)->Value{
+ let public_rows:Vec<Value>=rows.into_iter().map(public_review_row).collect();
+ json!({"count":count,"average":average,"revision":revision,"reviews":public_rows,"next_offset":next_review_offset(offset,limit,count)})
+}
 async fn published(State(a):State<App>,Path(p):Path<String>,Query(page):Query<ReviewPage>)->Result<Json<Value>>{
  let (offset,limit)=review_window(&page)?;
  // Page rows and rating totals must observe the same published set, even if moderation
@@ -119,8 +130,7 @@ async fn published(State(a):State<App>,Path(p):Path<String>,Query(page):Query<Re
  // Public-only, constant-memory set change detector; not an authorization token.
  let (count,average,revision):(i64,Option<f64>,String)=sqlx::query_as("SELECT count(*),avg(rating)::float8,to_hex(coalesce(bit_xor(hashtextextended(id::text || ':' || coalesce(extract(epoch from published_at)::text,'null'),0)),0)) || ':' || to_hex(coalesce(bit_xor(hashtextextended(id::text || ':' || coalesce(extract(epoch from published_at)::text,'null'),1)),0)) FROM product_reviews WHERE product_id=$1 AND state='published'").bind(p).fetch_one(&mut *tx).await?;
  tx.commit().await?;
- let public_rows:Vec<Value>=rows.into_iter().map(public_review_row).collect();
- Ok(Json(json!({"count":count,"average":average,"revision":revision,"reviews":public_rows,"next_offset":next_review_offset(offset,limit,count)})))}
+ Ok(Json(public_review_page(rows,count,average,revision,offset,limit)))}
 fn queue_scope(q:&Queue)->Result<(String,i64,i64)>{
  let s=q.state.as_deref().unwrap_or("pending");let limit=q.limit.unwrap_or(100);let offset=q.offset.unwrap_or(0);
  if !matches!(s,"pending"|"published"|"hidden"|"rejected")||q.rating.is_some_and(|r|!(1..=5).contains(&r))||q.product_id.as_deref().is_some_and(|p|!valid_id(p))||q.q.as_ref().is_some_and(|x|x.chars().count()>200)||!(1..=500).contains(&limit)||!(0..=1_000_000).contains(&offset)||q.submitted_after.as_ref().zip(q.submitted_before.as_ref()).is_some_and(|(a,b)|a>=b){return Err(bad("Bộ lọc chưa hợp lệ."))}
@@ -239,5 +249,46 @@ mod tests {
   for bad_query in [json!({"state":"draft"}),json!({"rating":0}),json!({"rating":6}),json!({"product_id":"bad/id"}),json!({"q":"ế".repeat(201)}),json!({"limit":0}),json!({"limit":501}),json!({"offset":-1}),json!({"offset":1_000_001}),json!({"submitted_after":"2026-01-02T00:00:00Z","submitted_before":"2026-01-01T00:00:00Z"}),json!({"submitted_after":"2026-01-01T00:00:00Z","submitted_before":"2026-01-01T00:00:00Z"})]{invalid(queue_scope(&query(bad_query)));}
   assert!(queue_scope(&query(json!({"submitted_after":"2026-01-01T00:00:00Z","submitted_before":"2026-01-02T00:00:00Z"}))).is_ok());
   assert!(queue_scope(&query(json!({"submitted_before":"2026-01-02T00:00:00Z"}))).is_ok());
+ }
+}
+
+#[cfg(test)]
+mod projection_tests{
+ use super::*;
+ fn item(product:&str,variant:&str)->Item{Item{product_id:product.into(),variant_id:variant.into()}}
+ #[test] fn default_list_keeps_exact_models_and_variants_separate_from_legacy_product_ids(){
+  let l=List{id:Uuid::from_u128(1),name:"Đã lưu".into(),is_default:true,share_ref:None};
+  let out=owner_list_projection(l,vec![item("model",""),item("model","red"),item("model","blue"),item("other","sku")]);
+  assert_eq!(out["id"],"default");assert_eq!(out["is_default"],true);
+  assert_eq!(out["items"],json!(["model","other"]));
+  assert_eq!(out["selections"],json!([{"product_id":"model","variant_id":""},{"product_id":"model","variant_id":"red"},{"product_id":"model","variant_id":"blue"},{"product_id":"other","variant_id":"sku"}]));
+  assert!(out["share_ref"].is_null());
+ }
+ #[test] fn named_list_projection_preserves_identity_and_private_empty_state(){
+  let id=Uuid::from_u128(9);let l=List{id,name:"Room".into(),is_default:false,share_ref:None};
+  let out=owner_list_projection(l,vec![]);
+  assert_eq!(out["id"],id.to_string());assert_eq!(out["name"],"Room");assert_eq!(out["is_default"],false);
+  assert_eq!(out["items"],json!([]));assert_eq!(out["selections"],json!([]));assert!(out["share_ref"].is_null());
+ }
+ #[test] fn recipient_projection_serializes_only_intentionally_shared_list_and_exact_selection_refs(){
+  // Decoding extra fields must not forward them into the public recipient response.
+  let selections:Vec<Item>=serde_json::from_value(json!([{"product_id":"model","variant_id":"red","owner_id":"not-public"},{"product_id":"model","variant_id":"blue","stock":2}])).unwrap();
+  let out=public_shared_projection("Room".into(),selections);
+  assert_eq!(out,json!({"name":"Room","selections":[{"product_id":"model","variant_id":"red"},{"product_id":"model","variant_id":"blue"}]}));
+  for key in ["id","owner_id","share_ref","email","phone","items"]{assert!(out.get(key).is_none());}
+  assert_eq!(public_shared_projection("Empty".into(),vec![]),json!({"name":"Empty","selections":[]}));
+ }
+ #[test] fn review_eligibility_projection_requires_purchase_and_no_existing_submission(){
+  for (submitted,delivered,eligible) in [(false,false,false),(false,true,true),(true,false,false),(true,true,false)]{
+   assert_eq!(review_eligibility_projection(submitted,delivered),json!({"eligible":eligible,"already_submitted":submitted}));
+  }
+ }
+ #[test] fn public_review_summary_distinguishes_empty_aggregate_and_populated_page(){
+  assert_eq!(public_review_page(vec![],0,None,"rev-empty".into(),0,20),json!({"count":0,"average":null,"revision":"rev-empty","reviews":[],"next_offset":null}));
+  let time="2026-01-01T00:00:00Z".parse::<DateTime<Utc>>().unwrap();
+  let r=Review{id:Uuid::from_u128(2),product_id:"model".into(),rating:4,title:"T".into(),body:"B".into(),state:"published".into(),submitted_at:time,published_at:Some(time)};
+  let page=public_review_page(vec![r],4,Some(4.5),"rev-populated".into(),0,1);
+  assert_eq!(page["count"],4);assert_eq!(page["average"],4.5);assert_eq!(page["reviews"].as_array().unwrap().len(),1);
+  assert_eq!(page["next_offset"],1);assert_eq!(page["revision"],"rev-populated");
  }
 }

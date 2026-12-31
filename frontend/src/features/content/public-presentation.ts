@@ -1,28 +1,11 @@
 import {apiBase} from '../../lib/api-config';
-import {editorialMediaProjection,uploadedMedia,type Block,type Doc,type PublicItem} from './domain';
+import {editorialMediaProjection,uploadedMedia,type Block,type Doc} from './domain';
 export type EditorialImage = {value:string;alt:string};
 export function editorialImage(block:Block,preview=false):EditorialImage|undefined {
  return editorialMediaProjection(block,preview);
-}
-export function firstEditorialImage(doc:Doc):EditorialImage|undefined {
- for(const block of doc.blocks){const image=editorialImage(block);if(image)return image;}
 }
 export function editorialUrl(image:EditorialImage,preview=false){
  return uploadedMedia(image.value)?apiBase+(preview?'/admin/editorial-media/':'/content-media/')+image.value.slice(6):image.value;
 }
 export function editorialHref(item:Doc){return '#/content/'+encodeURIComponent(item.slug);}
-const roomOrder=['Phòng khách','Phòng ngủ','Phòng bếp','Bếp','Làm việc tại nhà'];
-const rooms=new Set(roomOrder);
-const needOrder=['Không gian nhỏ','Sắp xếp & lưu trữ','Làm việc tại nhà'];
-export function discoveryGroups(tags:readonly string[]){
- const names=[...new Set(tags)];
- const needs=names.filter(t=>!rooms.has(t)||t==='Làm việc tại nhà');
- return {rooms:roomOrder.filter(t=>names.includes(t)),needs:[...needOrder.filter(t=>needs.includes(t)),...needs.filter(t=>!needOrder.includes(t))]};
-}
-/** Only published data passed to this function may supply a taxonomy teaser. */
-export function teaserForTag(items:PublicItem[],tag:string,excludeSlug?:string){
- const matches=items.filter(i=>i.tags.includes(tag)&&i.slug!==excludeSlug);
- return matches.find(i=>i.kind==='article'&&firstEditorialImage(i))
-  ??matches.find(i=>i.kind!=='guide'&&firstEditorialImage(i))
-  ??matches.find(i=>i.kind!=='guide')??matches[0];
-}
+export {firstEditorialImage,discoveryGroups,teaserForTag} from './discovery-presentation';

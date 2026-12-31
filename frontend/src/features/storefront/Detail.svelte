@@ -1,4 +1,5 @@
 <script lang="ts">
+  import {reviewPresentation} from './review-presentation';
   import {bindCatalogOffer,currentCatalogOffer,watchCatalogOfferExpiry,type CatalogOffer} from './catalog-offer';
   import {purchaseQuantityValidity} from './purchase-quantity';
   import {overallLengthText} from '../../lib/catalogMeasurements';
@@ -12,7 +13,8 @@
   const desktop=new MediaQuery('min-width: 760px');
   let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),attempting=$state(false);
   let loadedPriceOffer=$state<CatalogOffer|undefined>(),offerClock=$state(0),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
-  let reviewEmpty=$derived(!reviewError&&(!live||review?.count===0));
+  let reviewState=$derived(reviewPresentation(live,review,reviewError));
+  let reviewEmpty=$derived(reviewState.kind==='empty');
   let restoredVariantId=$state<string|undefined>();
   let addPhase=$state<'idle'|'error'|'success'>('idle'),addedQuantity=$state(0),addedUnit=$state('sản phẩm');
   let photo=$state(''), addedVariant=$state(''), preferredVariantId=$state<string|undefined>(), unavailableRestored=$state(false),needsRefresh=$state(false),refreshing=$state(false);let mounted=true;const addOwner=Symbol('PDP add');
@@ -106,7 +108,7 @@
   <div class="gallery"><div class="hero-photo">{#if activeMedia.path}<img src={activeMedia.path} alt={activeMedia.alt}/>{:else}<span>Chưa có ảnh</span>{/if}</div>
    {#if activeGallery.items.length}<div class="thumbs" aria-label="Thư viện ảnh">{#each activeGallery.items as g,i (g.id)}<button aria-label={galleryThumbnailLabel(product.name,g,i)} aria-pressed={g.id===activeMedia.activeId} onclick={()=>photo=g.id}><img src={g.path} alt=""/></button>{/each}</div>{/if}
   </div>
-  <div class="data"><div class="price-proof"><strong class="price">{formatPrice(priceOffer?.effective??price)}</strong>{#if review?.count && review.average!==null}<a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}><Icon name="star" size={16}/> {review.average.toFixed(1)} · {review.count} đánh giá</a>{/if}</div>
+  <div class="data"><div class="price-proof"><strong class="price">{formatPrice(priceOffer?.effective??price)}</strong>{#if reviewState.kind==='published' && reviewState.average!==null}<a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}><Icon name="star" size={16}/> {reviewState.average.toFixed(1)} · {reviewState.count} đánh giá</a>{/if}</div>
     {#if priceOffer}<div class="promoprice"><s>{formatPrice(priceOffer.base)}</s> · {priceOffer.name} · Tiết kiệm {formatPrice(priceOffer.base-priceOffer.effective)}</div>{/if}
     <p class="help">{product.options}</p>
     {#each used as d (d.key)}<fieldset disabled={adding||needsRefresh||refreshing}><legend>{dimensionLabel(d)}</legend><div class="choices">{#each options(d.key) as o}<label class={{selected:chosen[d.key]===o.key,unavailable:!o.compatible}}><input type="radio" name={d.key} checked={chosen[d.key]===o.key} disabled={!o.compatible} onchange={()=>choose(d.key,o.key)}/>{o.label}</label>{/each}</div></fieldset>{/each}
@@ -134,7 +136,7 @@
  {#if reviewEmpty}<p class="review-empty-message">Chưa có đánh giá được hiển thị.</p>
  <div class="review-empty-explainer"><p>Nội dung sẽ xuất hiện sau khi có đánh giá được duyệt.</p><small>Chỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể viết đánh giá.</small></div>
  <div class="review-empty-next"><p>Kiểm tra quyền đánh giá hoặc xem nếu bạn đã gửi đánh giá tại trang đánh giá sản phẩm.</p><a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}>Xem tất cả đánh giá <span aria-hidden="true">›</span></a></div>
- {:else}<p>{#if review?.count}{#if review.average!==null}<Icon name="star" size={16}/> {review.average.toFixed(1)} / 5 · {review.count} đánh giá{:else}{review.count} đánh giá{/if}{:else if reviewError}Chưa tải được đánh giá.{:else}Đang tải đánh giá…{/if}</p><a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}>Xem tất cả đánh giá <span aria-hidden="true">›</span></a>{/if}
+ {:else}<p>{#if reviewState.kind==='published'}{#if reviewState.average!==null}<Icon name="star" size={16}/> {reviewState.average.toFixed(1)} / 5 · {reviewState.count} đánh giá{:else}{reviewState.count} đánh giá{/if}{:else if reviewState.kind==='unavailable'}Chưa tải được đánh giá.{:else}Đang tải đánh giá…{/if}</p><a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}>Xem tất cả đánh giá <span aria-hidden="true">›</span></a>{/if}
  </section>
 <Similar items={alternatives}/></div>
 <style>
