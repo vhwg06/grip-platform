@@ -22,10 +22,10 @@ use crate::{common::*,model::Line,promotions::{self,PricedLine,Quote}};
 pub struct Settlement{pub snapshot:Value,pub promotion:Quote}
 type Tx<'a> = Transaction<'a,Postgres>;
 fn service_sql()->&'static str{"SELECT id,zone,label,method,fee_vnd,capacity,min_days,max_days,assembly_vnd,venue FROM fulfillment_services"}
-fn dates(s:&Service)->impl Iterator<Item=NaiveDate>{
- let today=Utc::now().date_naive();
+fn dates_from(s:&Service,today:NaiveDate)->impl Iterator<Item=NaiveDate>{
  (s.min_days..=s.max_days.min(45)).map(move |d|today+Duration::days(d as i64))
 }
+fn dates(s:&Service)->impl Iterator<Item=NaiveDate>{dates_from(s,Utc::now().date_naive())}
 async fn options(State(a):State<App>,Query(q):Query<Area>)->Result<Json<Value>>{
  if !valid_id(&q.zone){return Err(bad("Khu vực không hợp lệ."))}
  let services=sqlx::query_as::<_,Service>(&format!("{} WHERE zone=$1 AND active ORDER BY method,id",service_sql())).bind(&q.zone).fetch_all(&a.db).await?;
@@ -135,3 +135,38 @@ pub async fn consume(tx:&mut Tx<'_>,_app:&App,s:&Session,id:Uuid,lines:&[Line])-
  Ok(settlement)
 }
 pub fn customer()->Router<App>{Router::new().route("/checkout/options",get(options)).route("/checkout/quote",post(make_quote))}
+
+
+#[cfg(test)]
+mod quote_projection_tests{
+ use super::*;
+ fn line(id:u128,product:&str,variant:&str,quantity:i32)->Line{
+  Line{line_id:Uuid::from_u128(id),product_id:product.into(),variant_id:variant.into(),sku:variant.into(),name:"Synthetic".into(),variant_label:"Choice · Pack 6".into(),finish:"Choice".into(),size:String::new(),pack:"Pack 6".into(),pack_details:Some(json!({"reference_id":"pack","name":"Pack 6","selling_unit":"pack","base_unit":"piece","quantity":6})),quantity,unit_price_vnd:120}
+ }
+ fn service(min_days:i32,max_days:i32)->Service{
+  Service{id:"synthetic".into(),zone:"zone".into(),label:"Fixture".into(),method:"delivery".into(),fee_vnd:25,capacity:1,min_days,max_days,assembly_vnd:None,venue:None}
+ }
+ #[test]fn quote_line_projection_sorted_stable_and_preserves_exact_pack_facts(){
+  let a=line(1,"a","red",2);let b=line(2,"b","blue",1);
+  let first=line_projection(&[b.clone(),a.clone()]);let mut newer_a=a.clone();newer_a.line_id=Uuid::from_u128(9);
+  assert_eq!(first,line_projection(&[newer_a,b]));
+  assert_eq!(first[0]["product_id"],"a");assert_eq!(first[1]["product_id"],"b");
+  assert_eq!(first[0]["quantity"],2);assert_eq!(first[0]["unit_price_vnd"],120);
+  assert_eq!(first[0]["pack_details"]["quantity"],6);assert!(first.iter().all(|v|v.get("line_id").is_none()));
+ }
+ #[test]fn exact_pack_price_or_quantity_drift_changes_canonical_quote_projection(){
+  let accepted=line(1,"a","red",2);let original=line_projection(&[accepted.clone()]);
+  let mut changed=accepted.clone();changed.pack_details.as_mut().unwrap()["quantity"]=json!(5);assert_ne!(line_projection(&[changed]),original);
+  let mut changed=accepted.clone();changed.unit_price_vnd=121;assert_ne!(line_projection(&[changed]),original);
+  let mut changed=accepted.clone();changed.quantity=3;assert_ne!(line_projection(&[changed]),original);
+  let mut changed=accepted.clone();changed.variant_id="blue".into();assert_ne!(line_projection(&[changed]),original);
+  assert_eq!(line_projection(&[accepted]),original);
+ }
+ #[test]fn service_date_window_is_inclusive_and_capped_without_inventing_availability(){
+  let today=NaiveDate::from_ymd_opt(2027,1,30).unwrap();
+  let s=service(1,3);let offered:Vec<_>=dates_from(&s,today).collect();
+  assert_eq!(offered,vec![NaiveDate::from_ymd_opt(2027,1,31).unwrap(),NaiveDate::from_ymd_opt(2027,2,1).unwrap(),NaiveDate::from_ymd_opt(2027,2,2).unwrap()]);
+  let capped=service(44,90);assert_eq!(dates_from(&capped,today).collect::<Vec<_>>(),vec![today+Duration::days(44),today+Duration::days(45)]);
+  let outside=service(46,90);assert_eq!(dates_from(&outside,today).count(),0);
+ }
+}
