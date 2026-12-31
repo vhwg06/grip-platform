@@ -22,6 +22,17 @@ class OwnedSnapshotNoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
 
+def exact_snapshot_json(current, placed):
+    # Python's ordinary equality treats bool/int and int/float as equal.
+    # Preserve exact JSON value types throughout the historical snapshot.
+    if type(current) is not type(placed):
+        return False
+    if isinstance(current,dict):
+        return current.keys()==placed.keys() and all(exact_snapshot_json(current[k],placed[k]) for k in current)
+    if isinstance(current,list):
+        return len(current)==len(placed) and all(exact_snapshot_json(a,b) for a,b in zip(current,placed))
+    return current==placed
+
 def assert_owned_order_snapshot(owner, placed):
     stable=("id","code","created_at","items","total_vnd","checkout_snapshot",
             "customer_name","phone","customer_email","delivery_address","payment_method","note")
@@ -65,7 +76,7 @@ def assert_owned_order_snapshot(owner, placed):
     assert isinstance(current,dict) and all(k in current for k in stable), "owned order snapshot missing documented fields"
     # Compare purchase-time facts, not dynamic lifecycle flags/status. Report
     # only fixed labels, never the synthetic buyer/contact/address or IDs.
-    assert all(type(current[k]) is type(placed[k]) and current[k]==placed[k] for k in stable), "owned order purchase snapshot changed after profile edit"
+    assert all(exact_snapshot_json(current[k],placed[k]) for k in stable), "owned order purchase snapshot changed after profile edit"
 
 def ok(name):print("PASS",name,flush=True)
 assert request(user,"GET","/products")[0]["id"]=="moc"
