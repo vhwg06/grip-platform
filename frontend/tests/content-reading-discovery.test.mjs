@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readingHero,readingGroups,readingProductReferences,readingRelatedReferences} from '../src/features/content/reading-presentation.ts';
+import {readingHero,readingGroups,readingProductReferences,readingRelatedReferences,readingCategoryDestination} from '../src/features/content/reading-presentation.ts';
 import {firstEditorialImage,discoveryGroups,teaserForTag} from '../src/features/content/discovery-presentation.ts';
 import {blank,documentOf,classifyDraftSaveReadback,projectDoc} from '../src/features/content/domain.ts';
 
@@ -119,4 +119,25 @@ test('draft readback treats null and omitted alt as the same canonical absent va
  const create={...intent,path:'/admin/content/new',id:'new',revision:0,creating:true};
  assert.equal(classifyDraftSaveReadback(create,[explicitNull]).kind,'matched');
  assert.equal(classifyDraftSaveReadback(create,[{...explicitNull,slug:'other'}]).kind,'missing');
+});
+
+// CNT-CAT-001/004: the authored Catalog destination stays explicit, even for all products.
+test('all-products Content CTA selects all instead of inheriting the bare Catalog bench default',()=>{
+ for(const categories of [[],[{key:'bench',label:'Ghế băng'},{key:'sofa',label:'Ghế sofa'}]]){
+  const destination=readingCategoryDestination('all',categories);
+  assert.deepEqual(destination,{label:'Khám phá danh mục sản phẩm',href:'#/catalog?category=all',business:false});
+  const url=new URL(destination.href.slice(1),'https://grip.invalid');
+  assert.equal(url.pathname,'/catalog');
+  assert.equal(url.searchParams.get('category'),'all');
+ }
+});
+test('Content category CTA keeps canonical key/label references and omits unknown categories',()=>{
+ const categories=[{key:'bench',label:'Ghế băng'},{key:'sofa',label:'Ghế sofa'},{key:'Ghế đọc & thư giãn',label:'Ghế đọc & thư giãn'}];
+ for(const [value,key,label] of [['bench','bench','ghế băng'],['Ghế băng','bench','ghế băng'],['sofa','sofa','ghế sofa'],['Ghế sofa','sofa','ghế sofa'],['Ghế đọc & thư giãn','Ghế đọc & thư giãn','Ghế đọc & thư giãn']]){
+  const destination=readingCategoryDestination(value,categories);
+  assert.deepEqual(destination,{label:'Khám phá '+label,href:'#/catalog?category='+encodeURIComponent(key),business:false});
+  assert.equal(new URL(destination.href.slice(1),'https://grip.invalid').searchParams.get('category'),key);
+ }
+ for(const value of ['','withdrawn','Sofa','Ghế băng '])assert.equal(readingCategoryDestination(value,categories),undefined);
+ assert.equal(readingCategoryDestination('bench',[]),undefined);
 });

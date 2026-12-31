@@ -1,4 +1,4 @@
-import {editorialMediaProjection as editorialImage,type Block,type Kind,type PublicItem} from './domain.ts';
+import {editorialMediaProjection as editorialImage,resolveCategory,type Block,type CategoryOption,type Kind,type PublicItem} from './domain.ts';
 export type Step = {heading:Block;body:Block[];number:string;title:string};
 export type ReadingGroup =
  | {kind:'prose';blocks:Block[]}
@@ -78,4 +78,12 @@ export function readingProductReferences<T extends {id:string}>(blocks:readonly 
  * references and self-links stay outside the rendered related section. */
 export function readingRelatedReferences(blocks:readonly Block[],items:readonly PublicItem[],currentSlug:string):PublicItem[]{
  return [...new Set(blocks.map(b=>items.find(i=>(i.slug===b.value||i.id===b.value)&&i.slug!==currentSlug)).filter((i):i is PublicItem=>!!i))];
+}
+
+/** An authored all-products CTA must not inherit the default Catalog landing category. */
+export function readingCategoryDestination(value:string,categories:readonly CategoryOption[]){
+ if(value==='all')return {label:'Khám phá danh mục sản phẩm',href:'#/catalog?category=all',business:false};
+ const category=resolveCategory(value,categories);
+ if(!category)return;
+ return {label:'Khám phá '+(category.key==='bench'?'ghế băng':category.key==='sofa'?'ghế sofa':category.label),href:'#/catalog?category='+encodeURIComponent(category.key),business:false};
 }
