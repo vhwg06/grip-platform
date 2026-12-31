@@ -10,7 +10,7 @@
   import {get} from 'svelte/store';
   import {reconcileDeliverySelection} from './delivery-selection';
   import {readCheckoutAccountResource} from './checkout-account-read';
-  import {savedAddressNeedsConfirmation,savedAddressChoicePending,copySavedDeliveryAddress} from './saved-address-choice';
+  import {savedAddressNeedsConfirmation,savedAddressChoicePending,copySavedDeliveryAddress,uniqueSavedDeliveryAddress} from './saved-address-choice';
   import {viewer,refreshViewer} from '../accountbiz/session';
   import type {BuyerFieldErrors} from './buyer-validation';
   let {api,children,errors,addressChoicePending=$bindable(false)}:{api:OrderService;children?:Snippet;errors?:BuyerFieldErrors;addressChoicePending?:boolean}=$props();
@@ -94,14 +94,16 @@
   function currentAddressOwner(){return viewerVerified&&!addressLoading&&!addressFailed&&addressesOwner!==null&&addressesOwner===get(viewer)?.id;}
   function applyAddress(value:string){
     if(!currentAddressOwner())return false;
-    const a=addresses.find(x=>x.id===value);if(!a)return false;
+    const a=uniqueSavedDeliveryAddress(addresses,value);if(!a)return false;
     checkoutDeliveryIntent.claim();
     draft.update(d=>copySavedDeliveryAddress(d,a));chosenAddress=a.id;offeredAddress='';addressNotice='Đã sao chép thông tin. Sửa đơn này không thay đổi sổ địa chỉ.';return true;
   }
   function saved(value:string){
     if(!currentAddressOwner())return;
     if(!value){checkoutDeliveryIntent.claim();chosenAddress='';offeredAddress='';return}
-    const a=addresses.find(x=>x.id===value);if(a&&savedAddressNeedsConfirmation($draft,a))offeredAddress=value;else applyAddress(value);
+    const a=uniqueSavedDeliveryAddress(addresses,value);
+    if(!a){offeredAddress='';return}
+    if(savedAddressNeedsConfirmation($draft,a))offeredAddress=value;else applyAddress(value);
   }
   function cancelAddress(){offeredAddress='';}
   function buyer(value:string){const b=business.find(b=>b.id===value);purchaseContext.set(b?{businessId:b.id,businessName:b.name}:null);}

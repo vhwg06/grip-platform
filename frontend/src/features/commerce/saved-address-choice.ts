@@ -22,6 +22,14 @@ type DeliveryDraft={delivery_address:string;recipient:string};
 type SavedDeliveryAddress={id:string;contact:string;address:string;primary:boolean};
 const hasDeliveryInput=(draft:DeliveryDraft)=>draft.delivery_address!==''||draft.recipient!=='';
 
+/** A saved identity must resolve to exactly one row in the current read.
+ * Conflicting rows for other IDs do not invalidate an unambiguous choice. */
+export function uniqueSavedDeliveryAddress<T extends {id:string}>(entries:readonly T[],id:string):T|undefined{
+ if(typeof id!=='string'||!id)return;
+ const matches=entries.filter(entry=>entry.id===id);
+ return matches.length===1?matches[0]:undefined;
+}
+
 /** Copy primitives into the current draft, never retain or update the Account row. */
 export function copySavedDeliveryAddress<T extends DeliveryDraft>(draft:T,saved:Pick<SavedDeliveryAddress,'address'|'contact'>):T{
  return {...draft,delivery_address:saved.address,recipient:saved.contact};
@@ -45,8 +53,8 @@ export function createCheckoutDeliveryIntent(initial:DeliveryDraft){
   if(owned||hasDeliveryInput(draft)||method==='pickup'||!viewerId||addressesOwnerId!==viewerId)return;
   const defaults=entries.filter(entry=>entry.primary===true);
   if(defaults.length!==1)return;
-  const entry=defaults[0];
-  if(typeof entry.id!=='string'||!entry.id||typeof entry.address!=='string'||!entry.address.trim()||
+  const entry=uniqueSavedDeliveryAddress(entries,defaults[0].id);
+  if(!entry||typeof entry.address!=='string'||!entry.address.trim()||
      typeof entry.contact!=='string'||!entry.contact.trim())return;
   return entry;
  }

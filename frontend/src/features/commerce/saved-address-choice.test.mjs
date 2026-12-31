@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {savedAddressNeedsConfirmation,savedAddressChoicePending,createCheckoutDeliveryIntent,copySavedDeliveryAddress} from './saved-address-choice.ts';
+import {savedAddressNeedsConfirmation,savedAddressChoicePending,createCheckoutDeliveryIntent,copySavedDeliveryAddress,uniqueSavedDeliveryAddress} from './saved-address-choice.ts';
 
 const saved={address:'Saved address',contact:'Saved recipient'};
 
@@ -123,4 +123,26 @@ test('no current account read, missing, malformed or conflicting default never p
   [home,changed]
  ])assert.equal(pick(intent,blank(),'delivery','actor-a','actor-a',entries),undefined);
  assert.equal(pick(intent),home);
+});
+
+test('duplicate selected IDs never silently resolve the wrong row, even when only one is primary',()=>{
+ const intent=createCheckoutDeliveryIntent(blank());
+ const conflicting={...home,primary:false,address:'Different synthetic address',contact:'Different recipient'};
+ for(const entries of [[conflicting,home],[home,conflicting]]){
+  assert.equal(uniqueSavedDeliveryAddress(entries,home.id),undefined);
+  assert.equal(pick(intent,blank(),'delivery','actor-a','actor-a',entries),undefined);
+ }
+ // A later unambiguous read may still prefill an untouched draft.
+ assert.equal(pick(intent),home);
+});
+
+test('only ambiguity of the selected identity blocks a choice; unrelated duplicate nonprimary IDs do not',()=>{
+ const intent=createCheckoutDeliveryIntent(blank());
+ const other={id:'other',primary:false,address:'Synthetic other',contact:'Other recipient'};
+ const entries=[other,home,{...other,address:'Conflicting other'}];
+ assert.equal(uniqueSavedDeliveryAddress(entries,home.id),home);
+ assert.equal(uniqueSavedDeliveryAddress(entries,other.id),undefined);
+ assert.equal(uniqueSavedDeliveryAddress(entries,'missing'),undefined);
+ assert.equal(uniqueSavedDeliveryAddress(entries,''),undefined);
+ assert.equal(pick(intent,blank(),'delivery','actor-a','actor-a',entries),home);
 });
