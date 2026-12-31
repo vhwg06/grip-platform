@@ -60,12 +60,25 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # verified official v4 commit
         with:
           node-version: 24.24.0
+      - name: Check the exact reviewed pilot source before loading any tests
+        working-directory: qa/ui-pilot
+        run: node approved-scope.mjs source
       - name: Install the locked pilot dependencies
         working-directory: qa/ui-pilot
         run: |
           node --version
           npm --version
           npm ci --ignore-scripts --no-audit --no-fund
+      - name: Discover exactly the 18 approved test cases without browser or product
+        working-directory: qa/ui-pilot
+        shell: bash
+        run: |
+          set -euo pipefail
+          discovery="$RUNNER_TEMP/grip-ui-pilot-discovery.json"
+          test ! -e "$discovery"
+          PLAYWRIGHT_JSON_OUTPUT_FILE="$discovery" ./node_modules/.bin/playwright test --list --reporter=json >/dev/null
+          node approved-scope.mjs discovery "$discovery"
+          rm -f "$discovery"
       - name: Install the pinned Playwright Chromium and standard dependencies
         working-directory: qa/ui-pilot
         run: |
@@ -84,7 +97,9 @@ jobs:
           curl --fail --silent --show-error --max-time 10 http://127.0.0.1:4173/readyz >/dev/null
       - name: Run the approved read-only public UI pilot
         working-directory: qa/ui-pilot
-        run: npm test
+        run: |
+          node approved-scope.mjs source
+          npm test -- tests/observable-states.spec.ts
       - name: Validate only allowed sanitized pilot evidence
         id: evidence
         if: always() && steps.checkout.outcome == 'success'
