@@ -28,3 +28,10 @@ export function takeOwnedRestoredIntent(raw:string|null,productId:string,back:st
  try{const item=JSON.parse(raw) as {ownerId?:unknown}|null;if(!item||item.ownerId!==ownerId)return;}catch{return;}
  return takeRestoredIntent(raw,productId,back,now);
 }
+
+/** Presentation only, after the existing actor/route-owned receipt was consumed.
+ * A different/missing current listing default must not inherit the previous saved state. */
+export function listingSaveReceipt(receipt:unknown,currentVariantId:string|undefined):'none'|'back'|'back-other'{
+ if(!receipt||typeof receipt!=='object'||!('variantId' in receipt)||!identifier(receipt.variantId))return 'none';
+ return receipt.variantId===currentVariantId?'back':'back-other';
+}
