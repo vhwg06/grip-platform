@@ -36,8 +36,9 @@ function diagnostic(category, signal) {
 }
 export function validDiagnostic(value) {
   return value !== null && typeof value==='object' && !Array.isArray(value) &&
-    Object.keys(value).length===3 && Object.hasOwn(phases,value.category) &&
-    value.phase===phases[value.category] && signals.has(value.signal);
+    Object.keys(value).sort().join(',')==='category,phase,signal' &&
+    typeof value.category==='string' && typeof value.phase==='string' && typeof value.signal==='string' &&
+    Object.hasOwn(phases,value.category) && value.phase===phases[value.category] && signals.has(value.signal);
 }
 export function mergeDiagnostics(existing, incoming) {
   const result=[];
@@ -61,7 +62,7 @@ function messageCategory(message) {
   const launch=/\bbrowserType\.launch(?:PersistentContext)?\b|\bchromium\.launch\b|\bbrowser\.launch\b|failed to launch (?:chromium|browser)/i.test(s);
   // Attribute sandbox denial only to explicit sandbox/namespace policy wording.
   if(launch && (/no usable sandbox/i.test(s) ||
-    /sandbox[^\n]{0,180}(?:operation not permitted|permission denied|access denied|not supported|disabled by policy)/i.test(s) ||
+    /\b(?:sandbox (?:initialization|setup|creation|namespace|policy)|setuid sandbox|SUID sandbox|namespace sandbox|sandboxing)\b[^\n]{0,120}(?:operation not permitted|permission denied|access denied|not supported|disabled by policy)/i.test(s) ||
     /failed to move to new namespace[^\n]{0,180}(?:operation not permitted|permission denied)/i.test(s)))return 'SANDBOX_POLICY_DENIED';
   if(launch && /(?:operation not permitted|permission denied|access denied|\bEACCES\b|\bEPERM\b)/i.test(s))return 'BROWSER_LAUNCH_PERMISSION_DENIED';
   if(launch && /executable (?:doesn't|does not) exist|browser executable (?:not found|is missing)/i.test(s))return 'BROWSER_EXECUTABLE_UNAVAILABLE';
