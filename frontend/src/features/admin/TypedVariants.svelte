@@ -76,10 +76,12 @@
   busy=true;err='';clearPreview();
   try{
    const reply=await staff<Preview>(root(scope.productId)+'combinations/preview','POST',{});
-   if(!generationVisitCurrent(scope,generationContext()))return;
-   if(!generationPreviewCurrent(scope,generationContext(),reply.revision)){err='Cấu hình đã thay đổi. Xem trước lại tổ hợp.';return;}
+   // A superseding local read/revision silently invalidates both replies and
+   // errors. Only a remote revision mismatch on the current scope needs an alert.
+   if(!generationPreviewCurrent(scope,generationContext(),scope.revision))return;
+   if(reply.revision!==scope.revision){err='Cấu hình đã thay đổi. Xem trước lại tổ hợp.';return;}
    options=reply;previewScope=scope;
-  }catch(e){if(generationVisitCurrent(scope,generationContext()))err=(e as Error).message;}
+  }catch(e){if(generationPreviewCurrent(scope,generationContext(),scope.revision))err=(e as Error).message;}
   finally{if(alive)busy=false;}
  }
  function labelFor(s:Record<string,Value>){return schema.dimensions.map(d=>d.values.find(v=>JSON.stringify(v.value)===JSON.stringify(s[d.definition_id]))?.label||'—').join(' · ')||'Tiêu chuẩn';}
