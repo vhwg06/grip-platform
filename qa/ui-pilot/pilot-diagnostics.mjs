@@ -11,6 +11,7 @@ const phases = Object.freeze({
   PAGE_CREATION_OR_SETUP_ERROR:'fixture-or-page',
   NAVIGATION_ERROR:'navigation',
   PAGE_INTERACTION_ERROR:'page-interaction',
+  PLAYWRIGHT_API_STEP_ERROR:'unknown',
   EXPECTATION_ERROR:'assertion',
   FIXTURE_BROWSER_SETUP_ERROR:'fixture-init',
   FIXTURE_CONTEXT_SETUP_ERROR:'fixture-init',
@@ -70,6 +71,7 @@ function messageCategory(message) {
   if(/\bbrowser\.newContext\s*:/i.test(s))return 'BROWSER_CONTEXT_ERROR';
   if(/\b(?:browserContext\.newPage|browser\.newPage|page\.setViewportSize|browserContext\.route)\s*:/i.test(s))return 'PAGE_CREATION_OR_SETUP_ERROR';
   if(/\bpage\.(?:goto|reload|goBack|goForward)\s*:/i.test(s))return 'NAVIGATION_ERROR';
+  if(/\b(?:locator\.(?:click|fill|press|waitFor|evaluate|screenshot)|page\.(?:click|evaluate|screenshot|waitForURL))\s*:/i.test(s))return 'PAGE_INTERACTION_ERROR';
   if(/(?:^|\n)(?:Error:\s*)?expect\([^\n]*\)\.|(?:^|\n)AssertionError\b/i.test(s))return 'EXPECTATION_ERROR';
   if(/(?:^|\n)(?:Error:\s*)?(?:Missing verified pilot commit\/tree identity|Invalid static case identity)/.test(s))return 'HARNESS_IDENTITY_ERROR';
   if(/(?:^|\n)(?:Error:\s*)?(?:Cannot find module|Cannot find package|ERR_MODULE_NOT_FOUND)/.test(s))return 'HARNESS_MODULE_LOAD_ERROR';
@@ -109,7 +111,7 @@ function failedStepDiagnostics(steps) {
             step.title==='Fixture "page"'?'FIXTURE_PAGE_SETUP_ERROR':'FIXTURE_SETUP_ERROR';
         else category=phase==='teardown'?'FIXTURE_TEARDOWN_ERROR':'FIXTURE_STEP_ERROR';
       }else if(step.category==='expect')category='EXPECTATION_ERROR';
-      else if(step.category==='pw:api')category='PAGE_INTERACTION_ERROR';
+      else if(step.category==='pw:api')category='PLAYWRIGHT_API_STEP_ERROR';
       else if(step.category==='hook')category='HOOK_ERROR';
       if(category)result=mergeDiagnostics(result,[diagnostic(category,'failed-step')]);
       // Report only a specific observed message match, not redundant unknowns per step.
