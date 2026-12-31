@@ -114,3 +114,22 @@ async fn staff_list(State(a):State<App>)->Result<Json<Value>>{let rows:Vec<(Uuid
  Ok(Json(json!(rows.into_iter().map(|(id,name,status,members)|json!({"id":id,"name":name,"status":status,"member_count":members})).collect::<Vec<_>>())))}
 async fn staff_detail(State(a):State<App>,Path(id):Path<Uuid>)->Result<Json<Value>>{let (name,status):(String,String)=sqlx::query_as("SELECT name,status FROM businesses WHERE id=$1").bind(id).fetch_one(&a.db).await?;
  let mut d=member_data(&a,id,false).await?;d["business"]=json!({"id":id,"name":name,"status":status});Ok(Json(d))}
+
+
+#[cfg(test)]
+mod membership_contract_tests{
+ use super::*;
+ #[test]fn ordinary_assignable_roles_and_management_permission_are_distinct(){
+  assert!(role_ok("admin"));assert!(role_ok("member"));
+  assert!(!role_ok("owner"));assert!(!role_ok("unknown"));
+  assert!(must_manage("owner").is_ok());assert!(must_manage("admin").is_ok());
+  assert!(must_manage("member").is_err());assert!(must_manage("unknown").is_err());
+ }
+ #[test]fn chooser_business_projection_is_minimal_and_preserves_active_and_role(){
+  let b=Business{id:Uuid::from_u128(1),name:"Synthetic business".into(),status:"active".into(),role:"member".into()};
+  let value=serde_json::to_value(b).unwrap();
+  assert_eq!(value.as_object().unwrap().len(),4);
+  assert_eq!(value["status"],"active");assert_eq!(value["role"],"member");
+  assert_eq!(value["id"],json!(Uuid::from_u128(1)));assert!(value.get("email").is_none());
+ }
+}
