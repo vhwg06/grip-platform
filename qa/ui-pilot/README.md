@@ -2,8 +2,7 @@
 
 This separate browser lane is **not** the application's Node unit test suite or
 a claim of full SRS/Figma completion. The initial approved scope is the small
-public/anonymous inventory in [PILOT-CASES.md](PILOT-CASES.md), capped at 20
-tests. The source starts from the current reviewed main candidate; the product
+public/anonymous inventory in [PILOT-CASES.md](PILOT-CASES.md) and exact machine-readable [approved-cases.json](approved-cases.json): 18 named tests (8 storefront, 4 account, 6 content/admin), four blocked-only states. The source starts from the current reviewed main candidate; the product
 SHA and Figma subtree are checked again at runtime. No browser or application
 test was executed by the setup author.
 
@@ -23,6 +22,8 @@ test was executed by the setup author.
    permission, browser or fixture fails, stop and record the observed
    blocker; do not disable browser security, switch execution routes to
    evade a denial, or quietly retry on another candidate.
+
+Before installing a browser or starting the product, the workflow verifies the exact reviewed spec/helper Git blob identities and rejects any other test/helper file. The genuine Playwright discovery report (`--list --reporter=json`) must contain exactly these 18 unique approved titles, one project without repeats, retries or static skips/expected failures. No browser/fixture is started for discovery. A scope mismatch stops execution; any deliberate future scope change needs renewed review of the inventory and source. The source identity is checked again just before actual execution.
 
 The workflow runs on a standard GitHub-hosted Ubuntu 24.04 runner, with
 Node 24.24.0 and exact npm package versions plus lockfile integrity. Playwright
@@ -58,7 +59,7 @@ are scoped checks, not a comprehensive accessibility certificate.
 
 Public repository workflow evidence may be visible to repository readers.
 Only explicit public/synthetic PNGs and schema-limited JSON are eligible
-for upload, validated against exact identities and filename/size limits,
+for upload, validated against exact candidate and Figma identities, reviewed case/lane/node/SRS/fixture and viewport/native frame/scope, PNG hashes and dimensions, and filename/size limits. Passing runner cases must have matching scoped functional observations; explicitly blocked-only cases cannot contain runtime capture or be reported as passes. The validator is an evidence-integrity gate, not independent acceptance. Artifacts have
 with 3-day retention; no raw Playwright traces, HAR, DOM, browser logs,
 screenshots on runner failure, auth cookies/storage, tokens, headers,
 private data, or environment files. Runner-summary JSON is the aggregate
