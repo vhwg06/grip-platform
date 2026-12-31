@@ -27,6 +27,56 @@ def req(client, method, path, payload=None, want=200, headers=None):
     data=result.read()
     return json.loads(data) if data else None
 
+# Only the two existing own-address reads in A1 use this scoped reader.
+class OwnedAddressNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def assert_owned_addresses(owner, expected):
+    try:
+        parts=urllib.parse.urlsplit(base)
+        loopback=(parts.scheme=='http' and parts.hostname in ('127.0.0.1','localhost')
+                  and parts.username is None and parts.password is None
+                  and parts.port is not None and 1<=parts.port<=65535
+                  and parts.path=='/api/v1' and not parts.query and not parts.fragment)
+    except ValueError:
+        loopback=False
+    assert loopback, 'owned address read requires exact loopback API base'
+    owner_processors=[h for h in owner.handlers if isinstance(h,urllib.request.HTTPCookieProcessor)]
+    assert len(owner_processors)==1, 'missing existing owner session processor'
+    reader=urllib.request.build_opener(urllib.request.ProxyHandler({}),
+        urllib.request.HTTPCookieProcessor(owner_processors[0].cookiejar),OwnedAddressNoRedirect())
+    url=base+'/me/addresses'
+    request=urllib.request.Request(url,method='GET',headers={'Accept':'application/json'})
+    try:
+        with reader.open(request,timeout=10) as res:
+            status=res.status
+            same_target=res.geturl()==url
+            body=res.read(65537)
+    except urllib.error.HTTPError as exc:
+        status=exc.code
+        exc.close()
+        raise AssertionError('owned address read HTTP status '+str(status)) from None
+    except Exception:
+        raise AssertionError('owned address read failed') from None
+    assert status==200 and same_target, 'owned address read unexpected response'
+    assert len(body)<=65536, 'owned address read exceeds fixture response bound'
+    try:
+        listed=json.loads(body)
+    except ValueError:
+        raise AssertionError('owned address read invalid JSON') from None
+    assert isinstance(listed,list) and len(listed)==len(expected), 'owned address read unexpected fixture row count'
+    fields={'id','label','contact','address','primary'}
+    by_id={}
+    for item in listed:
+        assert isinstance(item,dict) and set(item)==fields, 'owned address read differs from documented DTO'
+        assert isinstance(item['id'],str) and item['id'] and item['id'] not in by_id, 'owned address read invalid or duplicate identity'
+        assert type(item['primary']) is bool, 'owned address read invalid primary field'
+        by_id[item['id']]=item
+    # No assumption about presentation order; exact current fixture identities
+    # and canonical address values are the readback contract.
+    assert by_id==expected, 'owned address read current projection mismatch'
+
 def passed(title): print('PASS',title,flush=True)
 owner, member, public, staff = (client() for _ in range(4))
 pwd=os.environ['GRIP_TEST_PASSWORD']
@@ -40,11 +90,17 @@ req(owner,'PATCH','/me/profile',{'display_name':'Studio buyer','phone':'09000000
 assert req(owner,'GET','/me/profile')['display_name']=='Studio buyer'
 addr={'label':'Studio','contact':'Synthetic','address':'123 Sample','primary':True}
 a=req(owner,'POST','/me/addresses',addr,201); b=req(owner,'POST','/me/addresses',{**addr,'label':'Office'},201)
-assert sum(v['primary'] for v in req(owner,'GET','/me/addresses'))==1
+assert isinstance(a,dict) and isinstance(b,dict) and all(
+    isinstance(v.get('id'),str) and v['id'] for v in (a,b)
+) and a['id']!=b['id'], 'missing distinct existing synthetic address fixture identities'
+expected_a={'id':a['id'],'label':addr['label'],'contact':addr['contact'],'address':addr['address'],'primary':False}
+expected_b={**expected_a,'id':b['id'],'label':'Office','primary':True}
+assert_owned_addresses(owner,{a['id']:expected_a,b['id']:expected_b})
 req(member,'PUT','/me/addresses/'+a['id'],addr,404)
 req(owner,'DELETE','/me/addresses/'+b['id'],want=204)
-assert not any(v['primary'] for v in req(owner,'GET','/me/addresses'))
+assert_owned_addresses(owner,{a['id']:expected_a})
 passed('A1 profile, scoped addresses, single default, explicit no-default state')
+passed('A1 exact owned saved-address DTO readback, distinct current identities and unchanged survivor without default')
 
 bp='/membership/businesses'
 org=req(owner,'POST',bp,{'name':'Synthetic team'},201)
