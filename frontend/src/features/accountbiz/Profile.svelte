@@ -1,6 +1,7 @@
 <script lang="ts">
  import './account-visual.css';import AccountConfirm from './AccountConfirm.svelte';
  import {addressWriteThenRefresh} from './address-write-refresh';
+ import {accountProfileInput,accountAddressInput} from './account-field-validation';
  import {credentialChangeErrors} from './credential-change-validation';
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
  import {savedSelections,refreshSavedSelections} from './selection-saved';import {myBusinesses,type Business} from './membership';import { onMount,tick } from 'svelte'; import * as data from './account-data'; import {viewer} from './session';
@@ -76,10 +77,15 @@
    else addressesError='Chưa tải được danh sách địa chỉ sau khi cập nhật. '+messageOf(result.error);
   }finally{busy=false;addressesLoading=false;}
  }
- async function saveAddress(e:SubmitEvent){e.preventDefault();if(busy)return; if(!label.trim()||!contact.trim()||!address.trim()){actionError='Nhập tên, người nhận và địa chỉ.';return}
+ async function saveAddress(e:SubmitEvent){e.preventDefault();if(busy)return;
+  if(LIVE){
+   const input=accountAddressInput(label,contact,address);
+   if(!input.ok){actionError=input.message;return}
+   const target=addressId,fields={...input.fields,primary};
+   await persistAddressChange(()=>target?data.editAddress(target,fields):data.createAddress(fields),'Đã lưu địa chỉ.');return
+  }
+  if(!label.trim()||!contact.trim()||!address.trim()){actionError='Nhập tên, người nhận và địa chỉ.';return}
   const entry={id:addressId||crypto.randomUUID(),label:label.trim(),contact:contact.trim(),address:address.trim(),primary};
-  if(LIVE){const target=addressId,fields={label:entry.label,contact:entry.contact,address:entry.address,primary};
-   await persistAddressChange(()=>target?data.editAddress(target,fields):data.createAddress(fields),'Đã lưu địa chỉ.');return}
   const other=addresses.filter(a=>a.id!==entry.id).map(a=>primary?{...a,primary:false}:a);saveAddresses([...other,entry]);resetAddress();}
  async function removeCurrent(){if(busy||addressEditor!=='delete'||!addressId)return;
   const target=addressId;
@@ -91,7 +97,12 @@
   busy=true;try{saveAddresses(addresses.map(x=>({...x,primary:x.id===a.id})))}catch(e){actionError=messageOf(e)}finally{busy=false}}
  function editProfile(){nickname=display;phone=LIVE?liveProfile?.phone??'':demoProfile.phone;profileMsg='';profileActionError='';personEdit=true;}
  function cancelProfileEdit(){if(busy)return;profileActionError='';personEdit=false;}
- async function saveProfile(e:SubmitEvent){e.preventDefault();if(busy)return;profileMsg='';profileActionError='';if(!nickname.trim()){profileActionError='Vui lòng nhập họ tên.';return;}busy=true;try{if(LIVE){liveProfile=await data.setProfile(nickname.trim(),phone.trim());viewer.set(liveProfile)}else{demoProfile={name:nickname.trim(),phone:phone.trim()};saveValue('grip:v1:demo-personal',$state.snapshot(demoProfile))}personEdit=false;profileMsg='Đã lưu thay đổi.'}catch(e){profileActionError=messageOf(e)}finally{busy=false}}
+ async function saveProfile(e:SubmitEvent){e.preventDefault();if(busy)return;profileMsg='';profileActionError='';
+  const input=accountProfileInput(nickname,phone);
+  if(LIVE&&!input.ok){profileActionError=input.message;return;}
+  if(!LIVE&&!nickname.trim()){profileActionError='Vui lòng nhập họ tên.';return;}
+  busy=true;try{if(LIVE&&input.ok){liveProfile=await data.setProfile(input.fields.display_name,input.fields.phone);viewer.set(liveProfile)}else{demoProfile={name:nickname.trim(),phone:phone.trim()};saveValue('grip:v1:demo-personal',$state.snapshot(demoProfile))}personEdit=false;profileMsg='Đã lưu thay đổi.'}catch(e){profileActionError=messageOf(e)}finally{busy=false}
+ }
  async function logout(){try{await signOut();savedIds.set([]);savedSelections.set([]);location.replace('#/account/sign-in');}catch(e){actionError=messageOf(e)}}
 </script>
 <section class={['ab account-page',{overview:section==='overview'}]}>
@@ -113,7 +124,7 @@
   {#if addressMessage}<p role="status">{addressMessage}</p>{/if}
   {#if addressEditor==='delete'}<AccountConfirm kind="address" tone="danger" title="Xóa thông tin giao hàng?" description={'Thông tin '+label+' sẽ bị xóa khỏi các lần mua sau.'} compactDescription={label+' sẽ không còn dùng cho lần mua sau.'} confirmLabel="Xóa thông tin" {busy} error={actionError} onCancel={resetAddress} onConfirm={removeCurrent} consequence="Đơn hàng đã tạo sẽ không thay đổi."/>{/if}
   {#if addressEditor&&addressEditor!=='delete'}
-  <form class="panel stack" onsubmit={saveAddress}><h2>{addressEditor==='add'?'Thêm địa chỉ':'Chỉnh sửa địa chỉ'}</h2><Input label="Tên địa chỉ" bind:value={label} required maxlength={60} disabled={busy}/><Input label="Người nhận và liên hệ" bind:value={contact} required maxlength={120} disabled={busy}/><label>Địa chỉ<textarea bind:value={address} required maxlength={300} disabled={busy}></textarea></label>
+  <form class="panel stack" onsubmit={saveAddress}><h2>{addressEditor==='add'?'Thêm địa chỉ':'Chỉnh sửa địa chỉ'}</h2><Input label="Tên địa chỉ" bind:value={label} required maxlength={LIVE?undefined:60} disabled={busy}/><Input label="Người nhận và liên hệ" bind:value={contact} required maxlength={LIVE?undefined:120} disabled={busy}/><label>Địa chỉ<textarea bind:value={address} required maxlength={LIVE?undefined:300} disabled={busy}></textarea></label>
    <label style="display:flex;align-items:center"><input type="checkbox" bind:checked={primary} disabled={busy}/> Đặt làm mặc định</label><div class="row"><Button type="submit" disabled={busy}>Lưu địa chỉ</Button><Button variant="secondary" disabled={busy} onclick={resetAddress}>Hủy</Button></div></form>
   {#if addressEditor==='add'}<p class="muted account-future-note delivery-add-future-note">Thông tin này có thể dùng cho các lần mua sau.</p>{/if}
   {:else if addressesLoading}<p aria-busy="true" role="status">Đang tải thông tin giao hàng…</p>
@@ -133,7 +144,7 @@
   <header class="stack sm account-detail-heading"><h1>Thông tin cá nhân</h1><p class="muted">Xem và chỉnh sửa thông tin của tài khoản.</p></header>
   {#if profileLoading}<p aria-busy="true" role="status">Đang tải thông tin cá nhân…</p>
   {:else if profileError}<div class="panel stack"><p role="alert">{profileError}</p><Button variant="secondary" onclick={loadProfile}>Thử lại thông tin cá nhân</Button></div>
-  {:else if personEdit}<form class="panel stack" onsubmit={saveProfile}><Input label="Họ tên" bind:value={nickname} required maxlength={120}/><Input label="Số điện thoại" type="tel" bind:value={phone} maxlength={24}/><div class="row"><Button type="submit" disabled={busy}>Lưu thay đổi</Button><Button variant="secondary" disabled={busy} onclick={cancelProfileEdit}>Hủy</Button></div>{#if profileActionError}<p class="warning" role="alert">{profileActionError}</p>{/if}</form>
+  {:else if personEdit}<form class="panel stack" onsubmit={saveProfile}><Input label="Họ tên" bind:value={nickname} required maxlength={LIVE?undefined:120}/><Input label="Số điện thoại" type="tel" bind:value={phone} maxlength={LIVE?undefined:24}/><div class="row"><Button type="submit" disabled={busy}>Lưu thay đổi</Button><Button variant="secondary" disabled={busy} onclick={cancelProfileEdit}>Hủy</Button></div>{#if profileActionError}<p class="warning" role="alert">{profileActionError}</p>{/if}</form>
   {:else}<div class="personal-read-first stack">
    <dl class="personal-rows"><div class="personal-row"><dt>Họ tên</dt><dd>{display}</dd></div><div class="personal-row"><dt>Email</dt><dd>{person.email}</dd></div><div class="personal-row"><dt>Số điện thoại</dt><dd>{(LIVE?liveProfile?.phone:demoProfile.phone)||'Chưa có'}</dd></div></dl>
    <Button class="personal-edit" variant="secondary" onclick={editProfile}>Chỉnh sửa thông tin</Button>
