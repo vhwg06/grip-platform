@@ -10,6 +10,7 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: Catalog PUBLIC-001/008; Browse 12–24
   # Pinned SRS: docs/srs/catalog/srs_001_product.md §22 ListPublicProductModels; docs/srs/catalog/02-browse-list-ui-ux.md §§12–24
   # Fixture: compose-public-seed-differs-from-rich-design; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE
   @UC-PLATFORM-CATALOG-BROWSE @browser @untested @SC-PLATFORM-UI-BROWSE-LOADED-DESKTOP
   Scenario: browse-loaded-desktop
     Given a clean anonymous disposable fixture with exactly the three approved public Catalog models moc, noma and cella
@@ -23,6 +24,7 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: Catalog PUBLIC-001/008; Browse 12–24
   # Pinned SRS: docs/srs/catalog/srs_001_product.md §22 ListPublicProductModels; docs/srs/catalog/02-browse-list-ui-ux.md §§12–24
   # Fixture: compose-public-seed-differs-from-rich-design; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE
   @UC-PLATFORM-CATALOG-BROWSE @browser @untested @SC-PLATFORM-UI-BROWSE-LOADED-MOBILE
   Scenario: browse-loaded-mobile
     Given a clean anonymous disposable fixture with exactly the three approved public Catalog models moc, noma and cella
@@ -36,9 +38,11 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: Catalog PUBLIC-008; Browse 18–23
   # Pinned SRS: docs/srs/catalog/srs_001_product.md §22 ListPublicProductModels; docs/srs/catalog/02-browse-list-ui-ux.md §§18–23
   # Fixture: compose-public-seed-differs-from-rich-design; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE, WOOD_FILTER_VARIATION_NOT_IN_SEED
   @UC-PLATFORM-CATALOG-BROWSE-FILTER @browser @untested @SC-PLATFORM-UI-BROWSE-FILTER-DESKTOP
   Scenario: browse-filter-desktop
-    Given the approved three-model synthetic Catalog browse grid and a public wood-material response containing a nonempty proper subset of those models
+    Given the approved three-model synthetic Catalog browse grid and a public wood-material HTTP 200 JSON response with an items array, integer total and shopper-safe fields
+    And the filtered total is nonzero and below the unfiltered total, matches its item count, and each filtered model identity belongs to the approved seed
     When the shopper selects the ordinary “Gỗ” choice in the “Chất liệu” group
     Then the visible count matches the filtered response and every included model is visible in the result grid
     And each excluded model is absent from that grid
@@ -49,6 +53,7 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: Catalog Browse 18–23; keyboard open/close
   # Pinned SRS: docs/srs/catalog/02-browse-list-ui-ux.md §§18–23
   # Fixture: compose-public-seed-differs-from-rich-design; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE
   @UC-PLATFORM-CATALOG-FILTER-DIALOG @browser @untested @SC-PLATFORM-UI-BROWSE-FILTER-MOBILE
   Scenario: browse-filter-mobile
     Given the approved three-model synthetic Catalog browse grid
@@ -62,9 +67,10 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: Catalog PUBLIC-002/003/007; PDP 27–34
   # Pinned SRS: docs/srs/catalog/srs_001_product.md §22 GetPublicProductModel and ResolveVariant; docs/srs/catalog/03-product-detail-ui-ux.md §§27–34
   # Fixture: compose-public-seed-differs-from-rich-design; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE, PUBLIC_PDP_SEED_UNAVAILABLE, SEED_RESOLVE_SHAPE_UNSUPPORTED
   @UC-PLATFORM-CATALOG-PDP-DEFAULT @browser @untested @SC-PLATFORM-UI-PDP-DEFAULT-DESKTOP
   Scenario: pdp-default-desktop
-    Given the approved synthetic Catalog seed and public Mộc detail with shopper-safe fields, exactly one current default variant and registered synthetic variant references
+    Given the approved synthetic Catalog seed and public Mộc detail HTTP 200 JSON with model and variants shape, shopper-safe fields, exactly one current default variant and registered synthetic variant references
     And the default variant selection shape is supported by the approved fixture
     When the shopper opens the Mộc product detail route at the specified viewport
     Then the rendered product heading matches the public model name
@@ -76,9 +82,10 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: Catalog PUBLIC-002/003/007; PDP 27–34
   # Pinned SRS: docs/srs/catalog/srs_001_product.md §22 GetPublicProductModel and ResolveVariant; docs/srs/catalog/03-product-detail-ui-ux.md §§27–34
   # Fixture: compose-public-seed-differs-from-rich-design; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE, PUBLIC_PDP_SEED_UNAVAILABLE, SEED_RESOLVE_SHAPE_UNSUPPORTED
   @UC-PLATFORM-CATALOG-PDP-DEFAULT @browser @untested @SC-PLATFORM-UI-PDP-DEFAULT-MOBILE
   Scenario: pdp-default-mobile
-    Given the approved synthetic Catalog seed and public Mộc detail with shopper-safe fields, exactly one current default variant and registered synthetic variant references
+    Given the approved synthetic Catalog seed and public Mộc detail HTTP 200 JSON with model and variants shape, shopper-safe fields, exactly one current default variant and registered synthetic variant references
     And the default variant selection shape is supported by the approved fixture
     When the shopper opens the Mộc product detail route at the specified viewport
     Then the rendered product heading matches the public model name
@@ -90,9 +97,11 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: ENG-PUB-REV-001/002; ENG-CAT-001/002
   # Pinned SRS: docs/srs/Engagement/02-grip-engagement-srs.md ENG-PUB-REV-001/002 and ENG-CAT-001/002; docs/srs/catalog/03-product-detail-ui-ux.md §44
   # Fixture: compose-public-seed-differs-from-rich-design; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE, PUBLIC_PDP_SEED_UNAVAILABLE, SEED_RESOLVE_SHAPE_UNSUPPORTED, EMPTY_REVIEW_FIXTURE_UNAVAILABLE
   @UC-PLATFORM-CATALOG-PDP-NO-REVIEWS @browser @untested @SC-PLATFORM-UI-PDP-NO-REVIEWS-DESKTOP
   Scenario: pdp-no-reviews-desktop
-    Given the approved synthetic Mộc PDP fixture with public review count zero, null average, empty review list and no next page
+    Given the approved synthetic Mộc PDP fixture with public reviews HTTP 200 JSON, review count zero, null average, empty review list and null next offset
+    And the public Mộc detail preflight has the model and variants shape, shopper-safe fields and one supported current default variant with registered synthetic references
     When the shopper opens the Mộc product detail route at the specified viewport
     Then the reviews panel visibly states “Chưa có đánh giá được hiển thị.”
     And within that panel no zero-rating pattern is observed and the public full-reviews navigation link is visible
@@ -103,9 +112,11 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: ENG-PUB-REV-001/002; ENG-CAT-001/002
   # Pinned SRS: docs/srs/Engagement/02-grip-engagement-srs.md ENG-PUB-REV-001/002 and ENG-CAT-001/002; docs/srs/catalog/03-product-detail-ui-ux.md §44
   # Fixture: compose-public-seed-differs-from-rich-design; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE, PUBLIC_PDP_SEED_UNAVAILABLE, SEED_RESOLVE_SHAPE_UNSUPPORTED, EMPTY_REVIEW_FIXTURE_UNAVAILABLE
   @UC-PLATFORM-CATALOG-PDP-NO-REVIEWS @browser @untested @SC-PLATFORM-UI-PDP-NO-REVIEWS-MOBILE
   Scenario: pdp-no-reviews-mobile
-    Given the approved synthetic Mộc PDP fixture with public review count zero, null average, empty review list and no next page
+    Given the approved synthetic Mộc PDP fixture with public reviews HTTP 200 JSON, review count zero, null average, empty review list and null next offset
+    And the public Mộc detail preflight has the model and variants shape, shopper-safe fields and one supported current default variant with registered synthetic references
     When the shopper opens the Mộc product detail route at the specified viewport
     Then the reviews panel visibly states “Chưa có đánh giá được hiển thị.”
     And within that panel no zero-rating pattern is observed and the public full-reviews navigation link is visible
@@ -116,6 +127,7 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: ACC-PUB-001/002; account guest entry
   # Pinned SRS: docs/srs/Account/02-grip-account-srs.md ACC-PUB-001 (entry and credential mechanism only); ACC-PUB-002 mapped in manifest but not exercised
   # Fixture: anonymous-no-authentication; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE
   @UC-PLATFORM-ACCOUNT-GUEST-FORM @browser @untested @SC-PLATFORM-UI-GUEST-SIGN-IN-DESKTOP
   Scenario: guest-sign-in-desktop
     Given an anonymous session with the shared public Catalog seed preflight satisfied
@@ -130,6 +142,7 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: ACC-PUB-001/002; account guest entry
   # Pinned SRS: docs/srs/Account/02-grip-account-srs.md ACC-PUB-001 (entry and credential mechanism only); ACC-PUB-002 mapped in manifest but not exercised
   # Fixture: anonymous-no-authentication; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE
   @UC-PLATFORM-ACCOUNT-GUEST-FORM @browser @untested @SC-PLATFORM-UI-GUEST-SIGN-IN-MOBILE
   Scenario: guest-sign-in-mobile
     Given an anonymous session with the shared public Catalog seed preflight satisfied
@@ -170,6 +183,7 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: Content public discovery; visible public article link
   # Pinned SRS: docs/srs/Content/02-grip-content-srs.md CNT-DIS-001; docs/srs/Content/03-grip-content-ui-ux-research.md §§6–7
   # Fixture: public-content-seed-or-natural-empty; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE, PUBLISHED_CONTENT_FIXTURE_EMPTY (current classifier recognizes filtered empty copy only; see README)
   @UC-PLATFORM-CONTENT-IDEAS-LOADED @browser @untested @SC-PLATFORM-UI-PUBLIC-IDEAS-LOADED-DESKTOP
   Scenario: public-ideas-loaded-desktop
     Given a clean anonymous fixture with shared public Catalog seed preflight satisfied
@@ -184,6 +198,7 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: Content public discovery; visible public article link
   # Pinned SRS: docs/srs/Content/02-grip-content-srs.md CNT-DIS-001; docs/srs/Content/03-grip-content-ui-ux-research.md §§6–7
   # Fixture: public-content-seed-or-natural-empty; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE, PUBLISHED_CONTENT_FIXTURE_EMPTY (current classifier recognizes filtered empty copy only; see README)
   @UC-PLATFORM-CONTENT-IDEAS-LOADED @browser @untested @SC-PLATFORM-UI-PUBLIC-IDEAS-LOADED-MOBILE
   Scenario: public-ideas-loaded-mobile
     Given a clean anonymous fixture with shared public Catalog seed preflight satisfied
@@ -198,6 +213,7 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: Content discovery empty result and clear
   # Pinned SRS: docs/srs/Content/02-grip-content-srs.md CNT-DIS-001/002; docs/srs/Content/03-grip-content-ui-ux-research.md §6
   # Fixture: public-content-seed-or-natural-empty; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE, NATURAL_EMPTY_CONTENT_FIXTURE_UNAVAILABLE
   @UC-PLATFORM-CONTENT-IDEAS-EMPTY-FILTER @browser @untested @SC-PLATFORM-UI-PUBLIC-IDEAS-EMPTY-DESKTOP
   Scenario: public-ideas-empty-desktop
     Given a clean anonymous fixture with shared public Catalog seed preflight satisfied
@@ -212,6 +228,7 @@ Feature: Existing bounded UI pilot acceptance specifications
   # Manifest SRS: Content discovery empty result and clear
   # Pinned SRS: docs/srs/Content/02-grip-content-srs.md CNT-DIS-001/002; docs/srs/Content/03-grip-content-ui-ux-research.md §6
   # Fixture: public-content-seed-or-natural-empty; disposition: UNTESTED
+  # Existing conditional fixture dispositions: PUBLIC_CATALOG_SEED_UNAVAILABLE, NATURAL_EMPTY_CONTENT_FIXTURE_UNAVAILABLE
   @UC-PLATFORM-CONTENT-IDEAS-EMPTY-FILTER @browser @untested @SC-PLATFORM-UI-PUBLIC-IDEAS-EMPTY-MOBILE
   Scenario: public-ideas-empty-mobile
     Given a clean anonymous fixture with shared public Catalog seed preflight satisfied
