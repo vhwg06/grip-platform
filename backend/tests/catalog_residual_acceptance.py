@@ -101,17 +101,33 @@ def own_bulk_read(path):
 def own_bulk_snapshot():
  return {"model":own_bulk_read(pa+"/gallery"),"typed":own_bulk_read(pa+"/typed-variants"),
   "assignments":{vid:own_bulk_read(path) for vid,path in own_variant_gallery_paths.items()}}
+# Python's ordinary equality treats True, 1 and 1.0 as equal. Require
+# the same JSON types, object fields and list order for these snapshots.
+def strict_bulk_json_equal(actual,expected):
+ if type(actual) is not type(expected):return False
+ if isinstance(actual,dict):
+  return actual.keys()==expected.keys() and all(strict_bulk_json_equal(actual[k],expected[k]) for k in actual)
+ if isinstance(actual,list):
+  return len(actual)==len(expected) and all(strict_bulk_json_equal(a,b) for a,b in zip(actual,expected))
+ return actual==expected
+assert strict_bulk_json_equal({"a":[True,1,1.0],"b":None},{"b":None,"a":[True,1,1.0]})
+assert not strict_bulk_json_equal({"a":[True]},{"a":[1]})
+assert not strict_bulk_json_equal({"a":[1]},{"a":[1.0]})
+assert not strict_bulk_json_equal({"a":[1,2]},{"a":[2,1]})
+assert not strict_bulk_json_equal({"a":None},{})
+
 stable_fields=("sku","canonical","selection","price_vnd","stock","active")
 def typed_commercial_identity(rows):
  assert len(rows)==3 and {x["variant_id"] for x in rows}=={v1,v2,v3},"Bulk Media fixture Variant identity mismatch"
  return {x["variant_id"]:{field:x[field] for field in stable_fields} for x in rows}
 def check_own_bulk_snapshot(snapshot,media_revision,schema_revision,expected_images):
- assert snapshot["model"]["revision"]==media_revision and snapshot["model"]["media"]==gallery["media"],"Bulk Media model gallery order, primary or revision mismatch"
- assert snapshot["typed"]["revision"]==schema_revision,"Bulk Media typed schema revision mismatch"
- assert typed_commercial_identity(snapshot["typed"]["variants"])==typed_commercial_identity(snap["variants"]),"Bulk Media changed commercial or Variant identity"
+ assert type(media_revision) is int and type(schema_revision) is int,"Bulk Media fixture revision type mismatch"
+ assert strict_bulk_json_equal(snapshot["model"]["revision"],media_revision) and strict_bulk_json_equal(snapshot["model"]["media"],gallery["media"]),"Bulk Media model gallery order, primary or revision mismatch"
+ assert strict_bulk_json_equal(snapshot["typed"]["revision"],schema_revision),"Bulk Media typed schema revision mismatch"
+ assert strict_bulk_json_equal(typed_commercial_identity(snapshot["typed"]["variants"]),typed_commercial_identity(snap["variants"])),"Bulk Media changed commercial or Variant identity"
  for vid in (v1,v2,v3):
   received=snapshot["assignments"][vid]
-  assert received["revision"]==media_revision and received["images"]==expected_images[vid],"Bulk Media assignment order, primary or revision mismatch"
+  assert strict_bulk_json_equal(received["revision"],media_revision) and strict_bulk_json_equal(received["images"],expected_images[vid]),"Bulk Media assignment order, primary or revision mismatch"
 
 before_bulk=own_bulk_snapshot()
 check_own_bulk_snapshot(before_bulk,seed["revision"],seed["schema_revision"],{v1:[],v2:old_second,v3:[]})
@@ -125,12 +141,12 @@ assert result["revision"]==seed["revision"]+1
 assert assignments(v1)["images"]==command["items"][0]["images"]
 assert assignments(v2)["images"]==old_second
 assert assignments(v3)["images"]==command["items"][2]["images"]
-assert result["previous_schema_revision"]==seed["schema_revision"] and result["schema_revision"]==seed["schema_revision"]+1,"Bulk Media schema revision did not advance once"
+assert strict_bulk_json_equal(result["previous_schema_revision"],seed["schema_revision"]) and strict_bulk_json_equal(result["schema_revision"],seed["schema_revision"]+1),"Bulk Media schema revision did not advance once"
 accepted_bulk=own_bulk_snapshot()
 check_own_bulk_snapshot(accepted_bulk,result["revision"],result["schema_revision"],{v1:command["items"][0]["images"],v2:old_second,v3:command["items"][2]["images"]})
 assert req("POST",bulk,command,409)["error"]=="STALE_PRODUCT_MODEL"
 assert assignments(v1)["images"]==command["items"][0]["images"]
-assert own_bulk_snapshot()==accepted_bulk,"rejected stale Bulk Media command changed the own-fixture projection"
+assert strict_bulk_json_equal(own_bulk_snapshot(),accepted_bulk),"rejected stale Bulk Media command changed the own-fixture projection"
 print("PASS own Bulk Media staff readback: ordered galleries, coordinated revisions, unchanged failed assignment and commercial identity, complete stale rejection stability.",flush=True)
 print("PASS BULK005 one versioned valid/foreign/valid semantic batch, ordering, unaffected rejected row, stale rollback and anonymous denial")
 
