@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {savedLoadFailure,showSavedEmpty} from './saved-load-state';
  import './saved-hub.css';
  import {onMount,onDestroy,tick,untrack} from 'svelte'; import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
  import {addSavedToCart} from './saved-cart';import {copyShareLink} from './share-clipboard';import {api,ApiError,messageOf} from './api';import {viewer} from './session';import {savedActor,captureSavedActor,isSavedActorCurrent,verifySavedActor} from './saved-account';import type {SavedActorTicket} from './saved-actor-epoch';import {refreshSaved} from './saved';import {refreshSavedSelections} from './selection-saved';import {sharedRecipientSavePath} from './shared-recipient-save';
@@ -48,9 +49,8 @@
   const items=Array.isArray(result)?result.flatMap(l=>l.items):result.selections.map(i=>i.product_id);const found=await savedProjection(items,true);
   if(current()){inventory=found;projectionReady=true}
  }catch(e){if(current()){
-  const shareMissing=!!token&&!listLoaded&&e instanceof ApiError&&e.status===404;
-  loadRetry=!shareMissing;
-  error=shareMissing?'Không tìm thấy danh sách được chia sẻ. Liên kết có thể đã thu hồi.':projectionStarted?'Chưa thể tải thông tin sản phẩm. Vui lòng thử lại.':messageOf(e)
+  const outcome=savedLoadFailure({share:!!token,listLoaded,projectionStarted,status:e instanceof ApiError?e.status:undefined,fallback:messageOf(e)});
+  loadRetry=outcome.retry;error=outcome.message
  }}finally{if(current())loading=false}}
  onMount(()=>{started=true});
  $effect(()=>{if(started)void load(share,$savedActor)});
@@ -110,7 +110,7 @@
  <div class="share-secondary-actions"><button class="link" disabled={busy} onclick={closeShare}>Đóng</button></div>{/if}
  </section>{/if}
  
- {#if !selections.length&&!loading&&!error&&mode!=='create'}
+ {#if showSavedEmpty(selections.length,loading,error,mode)}
  {#if linked&&!share}<section aria-labelledby="empty-list-heading" class="saved-empty-panel saved-state-panel">
   <h2 id="empty-list-heading">{linked.is_default?'Danh sách đã lưu':linked.name}</h2>
   <small class="state-eyebrow">{linked.is_default?'DANH SÁCH MẶC ĐỊNH':'DANH SÁCH CÓ TÊN'}</small>
