@@ -145,6 +145,7 @@ async function capture(c:PilotCase,e:Evidence,page:Page,panel?:Locator):Promise<
     if(c.scope==='panel'&&panel&&await panel.isVisible()){
       await panel.scrollIntoViewIfNeeded();
       box=await panel.boundingBox();
+      if(!box||box.width*box.height>MAX_PIXELS)return;
       take=()=>panel.screenshot({type:'png',scale:'css',animations:'disabled',caret:'hide',timeout:20000});scope='panel';
     }else{
       const size=await page.evaluate(()=>({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}));
@@ -157,7 +158,13 @@ async function capture(c:PilotCase,e:Evidence,page:Page,panel?:Locator):Promise<
     for(let attempt=0;attempt<2;attempt++){
       const next=await take();stable=sha(next)===sha(actual);actual=next;if(stable)break;
     }
-    if(!stable)e.blockReason='UNSTABLE_CAPTURE';
+    if(!stable)e.blockReason??='UNSTABLE_CAPTURE';
+    if(scope==='panel'&&panel){
+      const finalBox=await panel.boundingBox();
+      if(!finalBox||finalBox.width*finalBox.height>MAX_PIXELS)return;
+      if(box&&(['x','y','width','height'] as const).some(k=>Math.abs(finalBox[k]-box![k])>1))e.blockReason??='PANEL_BOUNDS_CHANGED';
+      box=finalBox;
+    }
     const png=PNG.sync.read(actual);
     if(png.width*png.height>MAX_PIXELS)return;
     if(!await savePng(c,'actual',actual))return;
@@ -178,7 +185,7 @@ function exactKeys(v:unknown,keys:string[]):v is Record<string,unknown>{
 function canonicalJson(v:unknown):string{
   if(object(v))return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonicalJson(v[k])).join(',')+'}';
   if(Array.isArray(v))return '['+v.map(canonicalJson).join(',')+']';
-  return JSON.stringify(v);
+  return JSON.stringify(v)??'null';
 }
 function validDimension(v:unknown):boolean{
   if(typeof v==='string')return v.length>0&&v.length<=120;
@@ -258,7 +265,8 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
       await Promise.race([Promise.allSettled(images.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,5000))]);
       return images.every(img=>img.complete&&img.naturalWidth>0);
     });
-    check('viewport-images-decoded',imagesReady);
+    if(!imagesReady&&e.network.blockedExternal)e.blockReason??='EXTERNAL_ASSET_BLOCKED';
+    else check('viewport-images-decoded',imagesReady);
     const width=await page.evaluate(()=>document.documentElement.scrollWidth);
     check('document-horizontal-reflow',width<=c.viewport.width+1,width);
     try{
@@ -267,13 +275,17 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
       e.accessibility=e.axe.length?'FAIL':'PASS_SCOPED';
     }catch{e.accessibility='UNTESTED';}
     const actual=await capture(c,e,page,target?.panel);
-    const expected=actual&&e.blockReason!=='UNSTABLE_CAPTURE'&&e.capture?.scope===c.scope?await renderReference(browser,c,e):undefined;
+    const expected=actual&&!e.blockReason&&!e.network.blockedExternal&&!e.network.blockedMutation&&e.capture?.scope===c.scope?await renderReference(browser,c,e):undefined;
     if(actual&&expected)await compare(c,e,actual,expected);
     else {e.visual='FIXTURE_BLOCKED';e.blockReason??='REFERENCE_OR_CAPTURE_UNAVAILABLE';}
     await target?.afterCapture?.();
     e.functional=e.checks.length>0&&e.checks.every(r=>r.passed)?'PASS_SCOPED':'FAIL';
-    if(e.network.blockedMutation){e.functional='UNTESTED';e.blockReason='OUT_OF_SCOPE_REQUEST_BLOCKED';}
-    if(e.network.blockedExternal){e.visual='FIXTURE_BLOCKED';e.blockReason='EXTERNAL_ASSET_BLOCKED';}
+    if(e.network.blockedMutation||e.network.blockedExternal){
+      if(e.functional!=='FAIL')e.functional='UNTESTED';
+      if(e.accessibility!=='FAIL')e.accessibility='UNTESTED';
+      e.visual='FIXTURE_BLOCKED';
+      e.blockReason=e.network.blockedMutation?'OUT_OF_SCOPE_REQUEST_BLOCKED':'EXTERNAL_ASSET_BLOCKED';
+    }
   }catch(err){
     if(err instanceof FixtureBlocked){
       const observedFailure=e.checks.some(result=>!result.passed);
@@ -282,7 +294,9 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
       if(observedFailure)throw Error('Observed functional check failed before missing fixture: '+c.id);
       test.skip(true,err.message);return;
     }
-    e.functional='FAIL';e.blockReason='PILOT_EXPECTED_STATE_NOT_REACHED';
+    const observedFailure=e.checks.some(result=>!result.passed);
+    e.functional=!observedFailure&&(e.network.blockedExternal||e.network.blockedMutation)?'UNTESTED':'FAIL';
+    e.blockReason=e.network.blockedMutation?'OUT_OF_SCOPE_REQUEST_BLOCKED':e.network.blockedExternal?'EXTERNAL_ASSET_BLOCKED':'PILOT_EXPECTED_STATE_NOT_REACHED';
     // Do not upload DOM, request bodies, console or any raw exception (which may include unrelated data).
     if(page.url().startsWith(productOrigin+'/'))await capture(c,e,page,target?.panel);
   }
