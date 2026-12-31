@@ -155,7 +155,7 @@ mod fulfillment_and_support_tests{
  fn change(to:&str,version:i64)->Transition{Transition{status:to.into(),version}}
  fn case(intent:&str,quantity:i32,description:&str)->NewCase{NewCase{line_id:Uuid::from_u128(1),quantity,intent:intent.into(),description:description.into()}}
  #[test]fn split_conserves_each_exact_line_and_keeps_original_group(){
-  let original=[alloc(1,3),alloc(2,2)],moved=[alloc(1,2),alloc(2,2)];
+  let original=[alloc(1,3),alloc(2,2)];let moved=[alloc(1,2),alloc(2,2)];
   let keep=split_remaining(&original,&moved).ok().unwrap();
   assert_eq!(keep.len(),1);assert_eq!(keep[0].line_id,Uuid::from_u128(1));assert_eq!(keep[0].quantity,1);
   for l in &original{
