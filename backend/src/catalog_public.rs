@@ -35,30 +35,42 @@ pub fn public()->Router<App>{
 // Cart advisory, not part of the public Catalog projection. Never reserves a SKU or exposes counts.
 #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct CartEligibility{product_id:String,variant_id:String,requested_qty:i32}
 #[derive(Serialize)]struct Advisory{eligible:bool,reason:Option<&'static str>}
-async fn cart_eligibility(State(a):State<App>,Json(i):Json<CartEligibility>)->Result<Json<Advisory>>{
+fn validate_cart_eligibility(i:&CartEligibility)->Result<()>{
  if !valid_id(&i.product_id)||!valid_id(&i.variant_id)||i.requested_qty<=0{return Err(bad("Sản phẩm hoặc số lượng không hợp lệ."))}
+ Ok(())
+}
+fn cart_advisory(qty:Option<i32>,requested_qty:i32)->Advisory{
+ let reason=match qty{None=>Some("unavailable"),Some(0)=>Some("out_of_stock"),Some(_) if requested_qty>99=>Some("quantity_limit"),Some(n) if n<requested_qty=>Some("insufficient_quantity"),Some(_)=>None};
+ Advisory{eligible:reason.is_none(),reason}
+}
+async fn cart_eligibility(State(a):State<App>,Json(i):Json<CartEligibility>)->Result<Json<Advisory>>{
+ validate_cart_eligibility(&i)?;
  let qty=sqlx::query_scalar::<_,i32>("SELECT COALESCE(inventory.qty,0) FROM products p
  JOIN catalog_public_ready_variants dv ON (p.id,p.default_variant_id)=(dv.product_id,dv.variant_id) AND dv.active AND dv.price_vnd>0
  JOIN catalog_public_ready_variants sv ON p.id=sv.product_id AND sv.variant_id=$2 AND sv.active AND sv.price_vnd>0
 
  LEFT JOIN inventory ON (inventory.product_id,inventory.variant_id)=(sv.product_id,sv.variant_id) WHERE p.status='published' AND p.id=$1")
  .bind(&i.product_id).bind(&i.variant_id).fetch_optional(&a.db).await?;
- let reason=match qty{None=>Some("unavailable"),Some(0)=>Some("out_of_stock"),Some(_) if i.requested_qty>99=>Some("quantity_limit"),Some(n) if n<i.requested_qty=>Some("insufficient_quantity"),Some(_)=>None};
- Ok(Json(Advisory{eligible:reason.is_none(),reason}))
+ Ok(Json(cart_advisory(qty,i.requested_qty)))
 }
 /// Current public category projection; editorial destinations also require a live Category reference.
 pub(crate) async fn current_category_names(db:&mut PgConnection,require_active:bool)->Result<Vec<String>>{
  Ok(sqlx::query_scalar(&format!("SELECT DISTINCT p.category {FROM} AND (NOT $1::boolean OR EXISTS(SELECT 1 FROM catalog_ref_categories pc JOIN catalog_refs c ON c.id=pc.category_id WHERE pc.product_id=p.id AND c.kind='category' AND c.active AND c.name=p.category)) ORDER BY p.category")).bind(require_active).fetch_all(db).await?)
 }
 async fn categories(State(a):State<App>)->Result<Json<Vec<String>>>{let mut db=a.db.acquire().await?;Ok(Json(current_category_names(&mut db,false).await?))}
-async fn list(State(app):State<App>, Query(q):Query<ListQuery>)->Result<Json<Page>>{
+fn validate_catalog_query(q:&ListQuery)->Result<(i64,i64,&'static str)>{
   let (p,n)=(q.page.unwrap_or(1),q.limit.unwrap_or(24));
   if !(1..=100_000).contains(&p)||!(1..=100).contains(&n){return Err(bad("Trang hoặc số lượng không hợp lệ."))}
-  let cat=q.category.unwrap_or_default();let term=q.q.unwrap_or_default();let material=q.material.unwrap_or_default();
-  if cat.len()>160||term.len()>160||material.len()>160||q.max_price.is_some_and(|n|n<0){return Err(bad("Bộ lọc quá dài."))}
+  if q.category.as_deref().unwrap_or("").len()>160||q.q.as_deref().unwrap_or("").len()>160||q.material.as_deref().unwrap_or("").len()>160||q.max_price.is_some_and(|n|n<0){return Err(bad("Bộ lọc quá dài."))}
   let sort=match q.sort.as_deref().unwrap_or("relevant"){
    "price-asc"=>"dv.price_vnd,p.slug","price-desc"=>"dv.price_vnd DESC,p.slug","name"=>"p.name,p.slug",
    "relevant"=>"CASE p.id WHEN 'moc' THEN 0 WHEN 'noma' THEN 1 WHEN 'cella' THEN 2 ELSE 3 END,p.slug",_=>return Err(bad("Thứ tự không hợp lệ."))};
+  Ok((p,n,sort))
+}
+fn catalog_has_more(page:i64,limit:i64,total:i64)->bool{page*limit<total}
+async fn list(State(app):State<App>, Query(q):Query<ListQuery>)->Result<Json<Page>>{
+  let (p,n,sort)=validate_catalog_query(&q)?;
+  let cat=q.category.unwrap_or_default();let term=q.q.unwrap_or_default();let material=q.material.unwrap_or_default();
   let mut tx=app.db.begin().await?;
   sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY").execute(&mut *tx).await?;
   // Detect changed public membership/order anchors across offset pages in the same filtered read model.
@@ -66,7 +78,7 @@ async fn list(State(app):State<App>, Query(q):Query<ListQuery>)->Result<Json<Pag
   let (total,revision):(i64,String)=sqlx::query_as(&format!("SELECT count(*),to_hex(coalesce(bit_xor(hashtextextended(jsonb_build_array(p.id,p.slug,p.name,p.default_variant_id,dv.price_vnd)::text,0)),0)) || ':' || to_hex(coalesce(bit_xor(hashtextextended(jsonb_build_array(p.id,p.slug,p.name,p.default_variant_id,dv.price_vnd)::text,1)),0)) {FROM} {FILTER}")).bind(cat.trim()).bind(term.trim()).bind(material.trim()).bind(q.max_price).fetch_one(&mut *tx).await?;
   let items=sqlx::query_as::<_,Model>(&format!("SELECT {FIELDS} {FROM} {FILTER} ORDER BY {sort} LIMIT $5 OFFSET $6"))
     .bind(cat.trim()).bind(term.trim()).bind(material.trim()).bind(q.max_price).bind(n).bind((p-1)*n).fetch_all(&mut *tx).await?;tx.commit().await?;
-  Ok(Json(Page{items,total,page:p,limit:n,has_more:p*n<total,revision}))
+  Ok(Json(Page{items,total,page:p,limit:n,has_more:catalog_has_more(p,n,total),revision}))
 }
 async fn model(db:&mut PgConnection,slug:&str)->Result<Model>{
  if !valid_id(slug){return Err(notfound())}
@@ -201,6 +213,84 @@ async fn resolve(State(app):State<App>,Path(slug):Path<String>,Json(selection):J
  let opts=compatible(&vs,&s(&[("finish","Sage")]));assert_eq!(opts.iter().find(|d|d.key=="pack").unwrap().options,vec!["4 chiếc"]);}
  #[test]fn equivalent_lengths_and_enum_labels_are_not_interchangeable(){assert_eq!(canonical("0,125 m"),canonical("125 mm"));assert_ne!(canonical("1"),canonical("1m"));assert_ne!(canonical("Bộ 4 chiếc"),canonical("4"));assert_eq!(canonical(" SAGE "),"option:sage");}
  #[test]fn ambiguous_variants_are_not_silently_substituted(){let vs=[v("a","Sage","1 m",""),v("b","sage","100 cm","")];assert!(exact(&vs,&s(&[("finish","Sage"),("size","1m")])).is_err());}
+
+ fn invalid<T>(r:Result<T>){assert!(matches!(r,Err(e) if e.0==axum::http::StatusCode::UNPROCESSABLE_ENTITY));}
+ fn query(v:Value)->ListQuery{serde_json::from_value(v).unwrap()}
+ #[test]fn catalog_page_bounds_and_continuation_match_contract(){
+  let (p,n,_)=validate_catalog_query(&query(json!({}))).ok().unwrap();assert_eq!((p,n),(1,24));
+  let (p,n,_)=validate_catalog_query(&query(json!({"page":100_000,"limit":100}))).ok().unwrap();assert_eq!((p,n),(100_000,100));
+  for (page,limit) in [(0,24),(-1,24),(100_001,24),(1,0),(1,101)]{invalid(validate_catalog_query(&query(json!({"page":page,"limit":limit}))));}
+  assert!(catalog_has_more(1,24,25));assert!(!catalog_has_more(1,24,24));
+  assert!(!catalog_has_more(2,24,25));assert!(!catalog_has_more(1,24,0));
+ }
+ #[test]fn catalog_filter_and_sort_validation_before_query(){
+  for sort in ["relevant","price-asc","price-desc","name"]{
+   assert!(validate_catalog_query(&query(json!({"sort":sort,"category":"x".repeat(160),"q":"y".repeat(160),"material":"z".repeat(160),"max_price":0}))).is_ok());
+  }
+  for filter in [json!({"sort":"unknown"}),json!({"category":"x".repeat(161)}),json!({"q":"x".repeat(161)}),json!({"material":"x".repeat(161)}),json!({"max_price":-1})]{invalid(validate_catalog_query(&query(filter)));}
+  assert!(serde_json::from_value::<ListQuery>(json!({"unexpected":true})).is_err());
+ }
+ #[test]fn cart_advisory_validates_exact_identity_and_positive_quantity(){
+  let request=|p:&str,v:&str,n|CartEligibility{product_id:p.into(),variant_id:v.into(),requested_qty:n};
+  assert!(validate_cart_eligibility(&request("model-1","sku_2",1)).is_ok());
+  for (p,v,n) in [("","sku",1),("model","",1),("bad/id","sku",1),("model","bad/key",1),("model","sku",0),("model","sku",-1)]{invalid(validate_cart_eligibility(&request(p,v,n)));}
+  assert!(serde_json::from_value::<CartEligibility>(json!({"product_id":"model","variant_id":"v","requested_qty":1,"stock":99})).is_err());
+ }
+ #[test]fn cart_advisory_distinguishes_unavailable_stock_limit_and_exact_packs(){
+  for (stock,requested,reason) in [(None,1,Some("unavailable")),(Some(0),1,Some("out_of_stock")),(Some(100),100,Some("quantity_limit")),(Some(2),3,Some("insufficient_quantity")),(Some(2),2,None),(Some(99),99,None)]{
+   let decision=cart_advisory(stock,requested);assert_eq!(decision.eligible,reason.is_none());assert_eq!(decision.reason,reason);
+   assert_eq!(serde_json::to_value(decision).unwrap(),json!({"eligible":reason.is_none(),"reason":reason}));
+  }
+ }
+ #[test]fn exact_no_dimensions_and_blank_or_unexpected_configuration(){
+  let single=[v("single","","","")];
+  assert!(matches!(exact(&single,&s(&[])),Ok(Some(ref r)) if r.id=="single"));
+  assert!(matches!(exact(&single,&s(&[("finish","Sage")])),Ok(None)));
+  let options=[v("red","Red","","")];
+  for bad in ["","  ","Blue"]{assert!(matches!(exact(&options,&s(&[("finish",bad)])),Ok(None)));}
+  let too_long="a".repeat(121);assert!(matches!(exact(&options,&s(&[("finish",&too_long)])),Ok(None)));
+  assert!(matches!(exact(&options,&s(&[("finish","Red"),("pack","4")])),Ok(None)));
+ }
+ #[test]fn legacy_compatible_deduplicates_equivalent_lengths_in_stable_order(){
+  let vs=[v("a","Sage","100 cm","4 chiếc"),v("b","sage","1 m","6 chiếc"),v("c","Than","200 cm","4 chiếc")];
+  let all=compatible(&vs,&s(&[]));assert_eq!(all.iter().map(|d|d.key).collect::<Vec<_>>(),vec!["finish","size","pack"]);
+  assert_eq!(all[0].options,vec!["Sage","Than"]);assert_eq!(all[1].options,vec!["100 cm","200 cm"]);
+  let constrained=compatible(&vs,&s(&[("size","1m"),("pack","6 chiếc")]));
+  assert_eq!(constrained[0].options,vec!["sage"]);
+  assert_eq!(constrained[2].options,vec!["4 chiếc","6 chiếc"]);
+ }
+ fn choice(value:Value,key:&str,active:bool)->typed::Choice{
+  serde_json::from_value(json!({"value":value,"label":key,"key":key,"active":active})).unwrap()
+ }
+ fn dim(id:u128,code:&str,kind:&str,values:Vec<typed::Choice>)->typed::Dim{
+  typed::Dim{definition_id:uuid::Uuid::from_u128(id),code:code.into(),label:code.into(),role:"other".into(),active:true,kind:kind.into(),values}
+ }
+ #[test]fn typed_public_compatible_keeps_schema_order_and_only_present_combinations(){
+  let finish=dim(1,"finish","text",vec![choice(json!("Blue"),"blue",true),choice(json!("Green"),"green",false),choice(json!("Red"),"red",true)]);
+  let size=dim(2,"size","number",vec![choice(json!({"amount":300,"unit":"mm"}),"300",true),choice(json!({"amount":200,"unit":"mm"}),"200",true)]);
+  let fk=finish.definition_id.to_string();let sk=size.definition_id.to_string();
+  let mut red=v("red","","","");red.typed_selection=Some(json!(BTreeMap::from([(fk.clone(),json!("RED")),(sk.clone(),json!({"amount":20,"unit":"cm"}))])));
+  let mut blue=v("blue","","","");blue.typed_selection=Some(json!(BTreeMap::from([(fk.clone(),json!("Blue")),(sk.clone(),json!({"amount":300,"unit":"mm"}))])));
+  let vs=[red,blue];let dims=vec![finish,size];
+  let all=typed_compatible(dims.clone(),&vs,&BTreeMap::new());
+  assert_eq!(all.iter().map(|d|d.code.as_str()).collect::<Vec<_>>(),vec!["finish","size"]);
+  assert_eq!(all[0].values.iter().map(|o|o.key.as_str()).collect::<Vec<_>>(),vec!["blue","red"]);
+  assert_eq!(all[1].values.iter().map(|o|o.key.as_str()).collect::<Vec<_>>(),vec!["300","200"]);
+  let selected=typed_compatible(dims.clone(),&vs,&BTreeMap::from([(fk.clone(),json!("red"))]));
+  assert_eq!(selected[1].values.iter().map(|o|o.key.as_str()).collect::<Vec<_>>(),vec!["200"]);
+  let by_size=typed_compatible(dims.clone(),&vs,&BTreeMap::from([(sk,json!({"amount":30,"unit":"cm"}))]));
+  assert_eq!(by_size[0].values.iter().map(|o|o.key.as_str()).collect::<Vec<_>>(),vec!["blue"]);
+  let invalid=typed_compatible(dims,&vs,&BTreeMap::from([("unknown".into(),json!("value"))]));
+  assert!(invalid.iter().all(|d|d.values.is_empty()));
+ }
+ #[test]fn shopper_catalog_dto_keeps_exact_price_and_excludes_operational_state(){
+  let model=Model{id:"model".into(),slug:"model".into(),name:"Name".into(),description:"Descriptor".into(),category:"Category".into(),default_variant_id:"v".into(),image:None,price_vnd:120000,variant_count:1,merchandising:None,warranty_summary:Some("Authored summary".into())};
+  let mut variant=v("v","Red","200 mm","Bộ 4");variant.price_vnd=120000;variant.pack_details=Some(json!({"quantity":4,"selling_unit":"bộ","base_unit":"chiếc"}));
+  let model=serde_json::to_value(model).unwrap();let variant=serde_json::to_value(variant).unwrap();
+  assert_eq!(model["default_variant_id"],variant["id"]);assert_eq!(model["price_vnd"],variant["price_vnd"]);
+  assert_eq!(variant["pack_details"]["quantity"],4);assert_eq!(model["warranty_summary"],"Authored summary");
+  for key in ["stock","inventory","warehouse","purchase_limit","order_id","warranty_claim","cost_vnd"]{assert!(model.get(key).is_none()&&variant.get(key).is_none());}
+ }
 }
 /// Staff-only preview reuses shopper-safe display fields and never makes a draft public.
 /// Explicit null for a missing/invalid default; no implicit cheapest or first choice.
