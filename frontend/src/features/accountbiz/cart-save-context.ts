@@ -26,6 +26,36 @@ export function createCartSaveContext(origin:string,line:CartLine){
  };
 }
 
+/** Sticky observation of account identity. Only our immediately following,
+ * guarded authoritative publication may establish a previously unknown owner
+ * or report that the known session expired. Independent actor transitions
+ * invalidate this attempt even when the same actor is restored later. */
+export function createCartSaveOwnerContext(initial:string|null|undefined){
+ let owner=initial??null,valid=true;
+ let publication:{owner:string|null}|null=null;
+ return {
+  observeOwner(value:string|null|undefined){
+   if(!valid)return;
+   const next=value??null;
+   if(publication&&publication.owner===next){owner=next;publication=null;return;}
+   if(next!==owner){valid=false;publication=null;}
+  },
+  acceptViewer(person:{id:string}|null):boolean{
+   if(!valid)return false;
+   const next=person===null?null:person?.id;
+   if((next!==null&&(typeof next!=='string'||!next.trim()))||
+    (owner!==null&&next!==null&&next!==owner)){
+    valid=false;publication=null;return false;
+   }
+   // The existing helper publishes synchronously only after this predicate.
+   // Same-owner refreshes need no allowance for a future independent event.
+   publication=next!==owner?{owner:next}:null;
+   return true;
+  },
+  current:()=>valid
+ };
+}
+
 type DirectSaveContext={visitCurrent:ContinuationGuard;lineCurrent:ContinuationGuard};
 type DirectSavePorts={
  refresh:(current:ContinuationGuard)=>Promise<{id:string}|null|undefined>;

@@ -5,19 +5,19 @@ export const viewer = writable<Person | null>(null);
 export const demoPerson: Person = { id:'demo-account', email:'hien@example.test', display_name:'Minh Anh' };
 
 // Never use this UI state for authorization. In live mode the server enforces the cookie session.
-export async function refreshViewerIfCurrent(stillCurrent:()=>boolean):Promise<Person|null|undefined>{
+export async function refreshViewerIfCurrent(stillCurrent:()=>boolean,acceptViewer:(person:Person|null)=>boolean=()=>true):Promise<Person|null|undefined>{
   if(!stillCurrent())return;
   if (!LIVE) {
     let active = false;
     try { active = sessionStorage.getItem('grip:v1:demo-session') === 'active'; } catch { /* ephemeral session */ }
-    if (active) viewer.set(demoPerson);
+    if (active) { if(!acceptViewer(demoPerson))return; viewer.set(demoPerson); }
     return get(viewer);
   }
   try {
-    const person = await api<Person>('/me'); if(!stillCurrent())return; viewer.set(person); return person;
+    const person = await api<Person>('/me'); if(!stillCurrent()||!acceptViewer(person))return; viewer.set(person); return person;
   } catch (error) {
     if(!stillCurrent())return;
-    if (error instanceof ApiError && error.status === 401) { viewer.set(null); return null; }
+    if (error instanceof ApiError && error.status === 401) { if(!acceptViewer(null))return; viewer.set(null); return null; }
     throw error;
   }
 }

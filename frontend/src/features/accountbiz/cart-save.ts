@@ -6,7 +6,7 @@ import {findProduct} from '../storefront/catalog';
 import {LIVE,api,ApiError} from './api';
 import {refreshViewerIfCurrent,viewer} from './session';
 import {resolveRoute} from '../../lib/router.js';
-import {createCartSaveContext,runDirectCartSave} from './cart-save-context';
+import {createCartSaveContext,createCartSaveOwnerContext,runDirectCartSave} from './cart-save-context';
 import type {ContinuationGuard} from './auth-continuation';
 import {loadValue,saveValue} from './storage';
 
@@ -49,18 +49,20 @@ export async function saveCartLineForLater(line:CartLine,visitSignal?:AbortSigna
  if(busy.has(line.key)||visitSignal?.aborted)return;
  const route=()=>resolveRoute(location.hash).path;
  const origin=route();if(originPath!==undefined&&origin.split('?')[0]!==originPath)return;
- const context=createCartSaveContext(origin,line);
+ const context=createCartSaveContext(origin,line),ownerContext=createCartSaveOwnerContext(get(viewer)?.id);
  let started=false;
  const unsubscribe=cartLines.subscribe(context.observeLines);let observingLine=true;
+ const unsubscribeOwner=viewer.subscribe(person=>ownerContext.observeOwner(person?.id));let observingOwner=true;
  const stopLine=()=>{if(observingLine){observingLine=false;unsubscribe()}};
+ const stopOwner=()=>{if(observingOwner){observingOwner=false;unsubscribeOwner()}};
  // Leaving the originating visit detaches route observation immediately.
- // Keep the line observer only for a legitimately started Save until its
+ // Keep the line/owner observers for a legitimately started Save until its
  // outcome, so an exact owning line may still complete after navigation.
- const exitVisit=()=>{context.invalidateVisit();window.removeEventListener('hashchange',routeChanged);if(!started)stopLine()};
+ const exitVisit=()=>{context.invalidateVisit();window.removeEventListener('hashchange',routeChanged);if(!started){stopLine();stopOwner()}};
  const routeChanged=(event:HashChangeEvent)=>{
   try{context.observeRoute(resolveRoute(new URL(event.newURL).hash).path);if(!context.visitCurrent())exitVisit()}catch{exitVisit()}
  };
- const visitCurrent=()=>{context.observeRoute(route());if(visitSignal?.aborted||!context.visitCurrent())exitVisit();return context.visitCurrent()};
+ const visitCurrent=()=>{context.observeRoute(route());if(visitSignal?.aborted||!context.visitCurrent()||!ownerContext.current())exitVisit();return context.visitCurrent()&&ownerContext.current()};
  window.addEventListener('hashchange',routeChanged);
  visitSignal?.addEventListener('abort',exitVisit,{once:true});
  busy.add(line.key);
@@ -68,8 +70,8 @@ export async function saveCartLineForLater(line:CartLine,visitSignal?:AbortSigna
   if(!visitCurrent())return;
   if(!ordinaryCartEditAllowed(get(purchaseContext))){cartSaveNotice.set(HANDOFF_CART_LOCK_MESSAGE);return;}
   cartSaveNotice.set('');
-  await runDirectCartSave({visitCurrent,lineCurrent:context.lineCurrent},{
-   refresh:refreshViewerIfCurrent,
+  await runDirectCartSave({visitCurrent,lineCurrent:()=>context.lineCurrent()&&ownerContext.current()},{
+   refresh:current=>refreshViewerIfCurrent(current,ownerContext.acceptViewer),
    ensureEditable:()=>assertOrdinaryCartEditable(get(purchaseContext)),
    owner:()=>get(viewer)?.id,
    redirect:()=>redirect(line),
@@ -79,7 +81,7 @@ export async function saveCartLineForLater(line:CartLine,visitSignal?:AbortSigna
     cartSaveNotice.set(e instanceof Error&&e.message===HANDOFF_CART_LOCK_MESSAGE?HANDOFF_CART_LOCK_MESSAGE:'Chưa lưu được lựa chọn. Giỏ hàng vẫn được giữ nguyên.');throw e
    }
   });
- }finally{busy.delete(line.key);stopLine();window.removeEventListener('hashchange',routeChanged);visitSignal?.removeEventListener('abort',exitVisit)}
+ }finally{busy.delete(line.key);stopLine();stopOwner();window.removeEventListener('hashchange',routeChanged);visitSignal?.removeEventListener('abort',exitVisit)}
 }
 export async function resumeCartSave(back:string,stillCurrent:ContinuationGuard=()=>true){if(back!=='/cart'&&back!=='/checkout')return;const owner=get(viewer)?.id;if(!owner||!stillCurrent())return;const current=()=>stillCurrent()&&get(viewer)?.id===owner;let p:Partial<Pending>;
  try{const raw=sessionStorage.getItem(pendingKey);sessionStorage.removeItem(pendingKey);if(!raw)return;p=JSON.parse(raw)}catch{return}
