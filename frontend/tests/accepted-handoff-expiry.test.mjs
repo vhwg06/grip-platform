@@ -14,6 +14,12 @@ test('only an exact known unpurchased accepted handoff expiring at or before now
  assert.equal(acceptedHandoffExpired(withQuote({...quote,valid_until:'2026-01-01T12:00:00Z'}),now),true);
  assert.equal(acceptedHandoffExpired(withQuote({...quote,valid_until:'2026-01-01T19:00:00+07:00'}),now),true);
  assert.equal(acceptedHandoffExpired(withQuote({...quote,valid_until:'2026-01-01T11:59:59.999Z'}),now),true);
+ assert.equal(acceptedHandoffExpired(withQuote({...quote,valid_until:'2026-01-01T11:59:59.999999Z'}),now),true);
+ assert.equal(acceptedHandoffExpired(withQuote({...quote,valid_until:'2026-01-01T12:00:00.000000Z'}),now),true);
+ const subms=withQuote({...quote,valid_until:'2026-01-01T12:00:00.000001Z'});
+ assert.equal(acceptedHandoffExpired(subms,now),false);
+ assert.equal(acceptedHandoffExpired(subms,now+1),true);
+ assert.equal(acceptedHandoffExpired(withQuote({...quote,valid_until:'2026-01-01T19:00:00.000001+07:00'}),now),false);
  assert.equal(acceptedHandoffExpired(withQuote({...quote,valid_until:'2024-02-29T00:00:00Z'}),now),true);
  assert.equal(quote.status,'accepted');
  assert.equal(handoff.order_id,null);
@@ -50,6 +56,7 @@ test('duplicate, competing, noncurrent or conflicting quote identities are neutr
   [quote,oldQuote],
   [oldQuote,quote,quote],
   [{...oldQuote,status:'accepted'},quote],
+  [{...oldQuote,status:'issued'},quote],
   [{...oldQuote,id:quote.id},quote],
   [{...oldQuote,id:' '},quote],
   [oldQuote,{...quote,status:'issued'}],
