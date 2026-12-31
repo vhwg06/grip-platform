@@ -124,12 +124,59 @@ assert req(staff,'GET','/admin'+b)['business']['status']=='inactive'
 passed('M1 invitations, roles, explicit transfer, owner invariant, active/inactive, read-only operator inspection')
 
 ep='/engagement/lists'
+
+# Existing active synthetic share references only. Their values never appear in
+# any added assertion, URL diagnostic, response diagnostic or PASS marker.
+class ActiveShareNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        return None
+def read_active_shared(ref):
+    try:
+        parts=urllib.parse.urlsplit(base)
+        loopback=(parts.scheme=='http' and parts.hostname in ('127.0.0.1','localhost')
+                  and parts.username is None and parts.password is None
+                  and parts.port is not None and 1<=parts.port<=65535
+                  and parts.path=='/api/v1' and not parts.query and not parts.fragment)
+        reference_ok=isinstance(ref,str) and str(uuid.UUID(ref))==ref
+    except (ValueError,TypeError,AttributeError):
+        loopback=False;reference_ok=False
+    assert loopback and reference_ok,'active shared fixture requires exact loopback and a valid existing reference'
+    reader=urllib.request.build_opener(urllib.request.ProxyHandler({}),ActiveShareNoRedirect())
+    url=base+'/engagement/shared/'+ref
+    try:
+        request=urllib.request.Request(url,method='GET',headers={'Accept':'application/json'})
+        with reader.open(request,timeout=10) as response:
+            status=response.status
+            same_target=response.geturl()==url
+            data=response.read(32769)
+    except urllib.error.HTTPError as exc:
+        exc.close()
+        raise AssertionError('active shared fixture read returned unexpected HTTP status') from None
+    except Exception:
+        raise AssertionError('active shared fixture read failed') from None
+    assert status==200 and same_target,'active shared fixture unexpected response'
+    assert len(data)<=32768,'active shared fixture exceeds bounded response'
+    try:
+        result=json.loads(data)
+    except Exception:
+        raise AssertionError('active shared fixture invalid JSON') from None
+    return result
+def assert_active_shared_projection(data,name,expected):
+    assert isinstance(data,dict) and set(data)=={'name','selections'},'active shared fixture does not match public projection'
+    assert data['name']==name,'active shared fixture name mismatch'
+    rows=data['selections']
+    assert isinstance(rows,list) and len(rows)==len(expected),'active shared fixture selection count mismatch'
+    assert all(isinstance(row,dict) and set(row)=={'product_id','variant_id'} and isinstance(row['product_id'],str) and isinstance(row['variant_id'],str) for row in rows),'active shared fixture selection shape mismatch'
+    actual={(row['product_id'],row['variant_id']) for row in rows}
+    assert len(actual)==len(rows) and actual==expected,'active shared fixture expected current selection membership mismatch'
+
 assert req(owner,'GET',ep)[0]['is_default']
 req(owner,'DELETE',ep+'/default',want=409)
 req(owner,'PUT',ep+'/default/items/moc?variant_id=dark',want=204)
 dt=req(owner,'PUT',ep+'/default/share',{'enabled':True})['share_ref']
 shared=req(public,'GET','/engagement/shared/'+dt)['selections'];assert shared==[{'product_id':'moc','variant_id':'dark'}]
 req(owner,'DELETE',ep+'/default/items/moc?variant_id=dark',want=204)
+assert_active_shared_projection(read_active_shared(dt),'Đã lưu',set())
 req(owner,'PUT',ep+'/default/share',{'enabled':False})
 ls=req(owner,'POST',ep,{'name':'Office chairs'},201); l=ep+'/'+ls['id']
 req(owner,'PUT',l+'/items/moc?variant_id=natural',want=204)
@@ -140,13 +187,18 @@ token=req(owner,'PUT',l+'/share',{'enabled':True})['share_ref']
 s='/engagement/shared/'+token
 projection=req(public,'GET',s)
 assert set(projection)=={'name','selections'} and len(projection['selections'])==2
+expected_shared_pairs={('moc','natural'),('moc','dark')}
+assert_active_shared_projection(projection,'Office chairs',expected_shared_pairs)
 copy=req(member,'POST',s+'/copy',{'name':'Independent copy'},201)
+assert_active_shared_projection(read_active_shared(token),'Office chairs',expected_shared_pairs)
 req(owner,'DELETE',l+'/items/moc?variant_id=dark',want=204)
+assert_active_shared_projection(read_active_shared(token),'Office chairs',{('moc','natural')})
 req(owner,'PUT',l+'/share',{'enabled':False})
 req(public,'GET',s,want=404)
 assert len(next(ll for ll in req(member,'GET',ep) if ll['id']==copy['id'])['selections'])==2
 req(owner,'DELETE',l,want=204)
 passed('E1 named/default lists, variant dedup, scoped editing, share/revoke, independent copy')
+passed('E1 active public shared membership: default removal yields empty list, independent recipient copy leaves source unchanged, named owner removal yields exact remaining selection before existing revoke')
 
 rp='/engagement/products/moc'; review={'rating':4,'title':'Solid','body':'Works in our sample office.'}
 

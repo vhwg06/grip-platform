@@ -1,5 +1,5 @@
 """B2B draft and publication gates on a fresh isolated loopback API."""
-import os, json, http.cookiejar, urllib.request, urllib.error, urllib.parse
+import os, json, http.cookiejar, urllib.request, urllib.error, urllib.parse, uuid
 base=os.environ['GRIP_TEST_API'].rstrip('/')
 assert base.startswith(('http://127.0.0.1:', 'http://localhost:'))
 def browser():return urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -72,6 +72,99 @@ def assert_owned_request_list(expected, status):
     assert not {'business_name','acting_display_name'}.intersection(item), 'owned request list exposed staff enrichment'
     assert item==expected, 'owned request list differs from current public request projection'
 
+# Exact historical public snapshot equality, not Python's bool/int equivalence.
+def exact_revision_json(current,original):
+    if type(current) is not type(original):
+        return False
+    if isinstance(current,dict):
+        return current.keys()==original.keys() and all(exact_revision_json(current[k],original[k]) for k in current)
+    if isinstance(current,list):
+        return len(current)==len(original) and all(exact_revision_json(a,b) for a,b in zip(current,original))
+    return current==original
+
+def known_revision_rows(detail,collection,identities):
+    assert isinstance(detail,dict) and isinstance(detail.get(collection),list),'missing known public revision collection'
+    rows=detail[collection]
+    assert len(identities)==2 and all(isinstance(k,str) and k for k in identities) and len(set(identities))==2 and len(rows)==2,'expected two existing distinct revision records'
+    mapped={}
+    for item in rows:
+        assert isinstance(item,dict) and isinstance(item.get('id'),str) and item['id'] and item['id'] not in mapped,'invalid public revision identity'
+        mapped[item['id']]=item
+    assert set(mapped)==set(identities),'public revision identities differ from existing fixture'
+    return mapped
+
+def assert_revision_snapshot(current,original,stable,status,quantity):
+    assert isinstance(current,dict) and isinstance(original,dict) and all(k in current and k in original for k in stable),'missing documented public revision snapshot fields'
+    assert current.get('status')==status,'public revision state differs from expected fixture'
+    assert all(exact_revision_json(current[k],original[k]) for k in stable),'public revision purchase snapshot changed'
+    lines=current['lines']
+    assert isinstance(lines,list) and len(lines)==1 and isinstance(lines[0],dict),'missing original revision line fixture'
+    line=lines[0]
+    assert line.get('product_id')=='moc' and line.get('variant_id')=='natural' and type(line.get('quantity')) is int and line['quantity']==quantity,'public revision line differs from known fixture'
+
+def assert_accepted_revision_readback(old_proposal,old_quote,new_proposal_id,new_issued_quote,accepted):
+    request_id=row.get('id')
+    try:
+        known_id=isinstance(request_id,str) and str(uuid.UUID(request_id))==request_id
+    except (ValueError,TypeError):
+        known_id=False
+    assert known_id and path=='/business/requests/'+request_id,'missing original owned request fixture identity'
+    # Same existing owner's no-follow reader; the request target uses only
+    # this fixture's originally created request, never inferred identifiers.
+    reader=owned_list_reader()
+    url=base+path
+    request=urllib.request.Request(url,method='GET',headers={'Accept':'application/json'})
+    try:
+        with reader.open(request,timeout=15) as res:
+            status=res.status
+            same_target=res.geturl()==url
+            body=res.read(65537)
+    except urllib.error.HTTPError as exc:
+        status=exc.code
+        exc.close()
+        raise AssertionError('owned revision read HTTP status '+str(status)) from None
+    except Exception:
+        raise AssertionError('owned revision read failed') from None
+    assert status==200 and same_target,'owned revision read unexpected response'
+    assert len(body)<=65536,'owned revision read exceeds fixture response bound'
+    try:
+        detail=json.loads(body)
+    except (ValueError,RecursionError):
+        raise AssertionError('owned revision read invalid JSON') from None
+    assert isinstance(detail,dict) and isinstance(detail.get('request'),dict) and isinstance(accepted.get('request'),dict),'missing owned accepted request projection'
+    current_req=detail['request']
+    assert current_req.get('id')==request_id and current_req.get('business_id')==org['id'] and current_req.get('status')=='accepted','owned accepted request projection differs'
+    request_fields=('id','business_id','owner_id','request_type','status')
+    assert all(k in current_req and k in accepted['request'] and exact_revision_json(current_req[k],accepted['request'][k]) for k in request_fields),'owned request context differs from existing public accepted response'
+    proposal_ids=(old_proposal['id'],new_proposal_id)
+    quote_ids=(old_quote['id'],new_issued_quote['id'])
+    proposals=known_revision_rows(detail,'proposals',proposal_ids)
+    accepted_proposals=known_revision_rows(accepted,'proposals',proposal_ids)
+    quotes=known_revision_rows(detail,'quotations',quote_ids)
+    accepted_quotes=known_revision_rows(accepted,'quotations',quote_ids)
+    assert all('notes' not in p for p in proposals.values()),'owned revision read exposed private proposal notes'
+    proposal_fields=('id','request_id','version','summary','lines','created_at','shared_at')
+    quote_fields=('id','request_id','proposal_id','business_id','lines','total_vnd','valid_until','created_at','issued_at')
+    assert type(old_proposal.get('version')) is int and old_proposal['version']==1 and old_proposal.get('status')=='shared' and old_quote.get('status')=='issued','missing original public shared and issued revision fixture'
+    assert old_quote.get('proposal_id')==proposal_ids[0] and new_issued_quote.get('proposal_id')==proposal_ids[1] and new_issued_quote.get('status')=='issued','issued quote fixture proposal relation differs'
+    assert type(proposals[proposal_ids[1]].get('version')) is int and proposals[proposal_ids[1]]['version']==2,'expected second accepted proposal version'
+    assert_revision_snapshot(proposals[proposal_ids[0]],old_proposal,proposal_fields,'superseded',1)
+    assert_revision_snapshot(proposals[proposal_ids[1]],accepted_proposals[proposal_ids[1]],proposal_fields,'accepted',2)
+    assert_revision_snapshot(quotes[quote_ids[0]],old_quote,quote_fields,'superseded',1)
+    assert_revision_snapshot(quotes[quote_ids[1]],new_issued_quote,quote_fields,'accepted',2)
+    assert_revision_snapshot(quotes[quote_ids[1]],accepted_quotes[quote_ids[1]],quote_fields,'accepted',2)
+    for p in proposals.values():
+        assert p.get('request_id')==request_id,'public proposal request relation differs'
+    for q in quotes.values():
+        assert q.get('request_id')==request_id and q.get('business_id')==org['id'],'public quote request or business relation differs'
+        assert type(q['total_vnd']) is int and q['total_vnd']>=0,'public quote total missing or invalid'
+    handoff=detail.get('handoff')
+    prior_handoff=accepted.get('handoff')
+    handoff_fields=('id','request_id','business_id','proposal_id','quotation_id','order_id')
+    assert isinstance(handoff,dict) and isinstance(prior_handoff,dict) and all(k in handoff and k in prior_handoff for k in handoff_fields),'missing accepted handoff projection'
+    assert isinstance(handoff['id'],str) and handoff['id'] and all(exact_revision_json(handoff[k],prior_handoff[k]) for k in handoff_fields),'owned handoff differs from existing accepted response'
+    assert handoff['request_id']==request_id and handoff['business_id']==org['id'] and handoff['proposal_id']==proposal_ids[1] and handoff['quotation_id']==quote_ids[1] and handoff['order_id'] is None,'owned handoff does not reference the accepted revision without order'
+
 assert_owned_request_list(row,'submitted')
 assert req(staff,'GET',admin)['request']['business_name']=='Draft QA synthetic'
 p={'summary':'Initial concept','items':[{'product_id':'moc','variant_id':'natural','quantity':1}], 'notes':'staff confidential','draft':True}
@@ -80,6 +173,8 @@ assert req(customer,'GET',path)['proposals']==[];req(other,'GET',path,want=401)
 r=req(staff,'POST',admin+'/proposal',{**p,'summary':'Updated private concept'});assert r['proposals'][0]['id']==draft['id']
 r=req(staff,'POST',admin+'/proposal/'+draft['id']+'/share');assert r['proposals'][0]['status']=='shared'
 r=req(customer,'GET',path);assert r['proposals'][0]['summary']=='Updated private concept' and 'notes' not in r['proposals'][0]
+assert len(r['proposals'])==1 and r['proposals'][0]['id']==draft['id'],'missing original public proposal fixture'
+old_public_proposal=r['proposals'][0]
 assert_owned_request_list(r['request'],'proposal_shared')
 req(staff,'POST',admin+'/proposal/'+draft['id']+'/share',want=409)
 r=req(staff,'POST',admin+'/quotation',{'proposal_id':draft['id'],'draft':True});q=r['quotations'][0]
@@ -87,6 +182,8 @@ assert q['status']=='draft';assert not req(customer,'GET',path)['quotations']
 req(customer,'POST',path+'/accept',{'quotation_id':q['id']},409)
 r=req(staff,'POST',admin+'/quotation/'+q['id']+'/issue');assert r['quotations'][0]['status']=='issued'
 r=req(customer,'GET',path);assert r['quotations'][0]['id']==q['id']
+assert len(r['quotations'])==1,'missing original public quotation fixture'
+old_public_quote=r['quotations'][0]
 req(customer,'POST',path+'/revisions',{'note':'Need two benches'})
 assert req(customer,'GET',path)['proposals'][0]['version']==1
 p['items'][0]['quantity']=2
@@ -96,6 +193,8 @@ r=req(staff,'POST',admin+'/proposal/'+nextp['id']+'/share');assert r['proposals'
 q2=req(staff,'POST',admin+'/quotation',{'proposal_id':nextp['id']})['quotations'][-1]
 r=req(customer,'POST',path+'/accept',{'quotation_id':q2['id']});assert r['handoff']['order_id'] is None
 assert_owned_request_list(r['request'],'accepted')
+assert_accepted_revision_readback(old_public_proposal,old_public_quote,nextp['id'],q2,r)
 assert not req(customer,'GET','/orders')
+print('PASS owned accepted Business request detail preserves superseded proposal and issued quote snapshots and current handoff without order')
 print('PASS Business Solutions private drafts, explicit share/issue, revisions preserve old history, acceptance not an Order')
 print('PASS owned Business Solutions request list matches public request projection at submitted, shared and accepted stages')
