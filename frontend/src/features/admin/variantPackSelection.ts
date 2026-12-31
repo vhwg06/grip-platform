@@ -46,6 +46,6 @@ export function variantPackPostAckReadCurrent(scope:VariantPackScope,now:Generat
 
 /** A new Pack operation must not discard another existing editor's staged
  * values, including a prior manual-create outcome awaiting its own read. */
-export function packEditorBlocked(manualOpen:boolean,orderOpen:boolean,schemaOpen:boolean,sellingOpen:boolean,manualFresh:boolean):boolean{
- return manualOpen||orderOpen||schemaOpen||sellingOpen||!manualFresh;
+export function packEditorBlocked(manualOpen:boolean,orderOpen:boolean,schemaOpen:boolean,sellingOpen:boolean,technicalOpen:boolean,variantDetailsOpen:boolean,manualFresh:boolean):boolean{
+ return manualOpen||orderOpen||schemaOpen||sellingOpen||technicalOpen||variantDetailsOpen||!manualFresh;
 }

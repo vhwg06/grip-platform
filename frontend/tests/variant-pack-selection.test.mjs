@@ -66,9 +66,9 @@ test('Pack post-ack callback requires exact scoped completed read, not an old or
   assert.equal(variantPackPostAckReadCurrent(scope,{...fresh,...stale},4,5),false);
  }
 });
-test('new Pack operation cannot discard existing manual/order/schema/selling editor or pending manual read',()=>{
- assert.equal(packEditorBlocked(false,false,false,false,true),false);
- for(const inputs of [[true,false,false,false,true],[false,true,false,false,true],[false,false,true,false,true],[false,false,false,true,true],[false,false,false,false,false],[true,true,true,true,false]]){
+test('new Pack operation cannot discard an existing editing buffer or pending manual read',()=>{
+ assert.equal(packEditorBlocked(false,false,false,false,false,false,true),false);
+ for(const inputs of [[true,false,false,false,false,false,true],[false,true,false,false,false,false,true],[false,false,true,false,false,false,true],[false,false,false,true,false,false,true],[false,false,false,false,true,false,true],[false,false,false,false,false,true,true],[false,false,false,false,false,false,false],[true,true,true,true,true,true,false]]){
   assert.equal(packEditorBlocked(...inputs),true);
  }
 });

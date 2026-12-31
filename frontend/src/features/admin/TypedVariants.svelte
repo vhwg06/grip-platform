@@ -26,7 +26,7 @@
  let packRow=$derived(rows.find(row=>row.variant_id===packScope?.variantId));
  let packOptions=$derived(activePackChoices(all));
  let packReadReady=$derived(readFresh&&manualSchemaFresh&&packSchemaFresh);
- let packBlockedByEditor=$derived(packEditorBlocked(!!manualScope,!!orderDraft,editor,!!editId,manualSchemaFresh));
+ let packBlockedByEditor=$derived(packEditorBlocked(!!manualScope,!!orderDraft,editor,!!editId,technicalOpen,rows.some(row=>row.variant_id===variantDetails),manualSchemaFresh));
  let packCurrent=$derived(!!packScope&&variantPackCurrent(packScope,packContext(),packRow,packDimension));
  let packCanSave=$derived(!!packScope&&!packBlockedByEditor&&!!captureVariantPackIntent(packScope,packContext(),packRow,packDimension,all,packChoice));
  let manualCurrent=$derived(!!manualScope&&manualVariantCurrent(manualScope,manualContext()));
