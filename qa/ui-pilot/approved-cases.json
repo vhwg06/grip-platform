@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "authoringCheckpoint": "5ef454c100de5e940008c912f4869298a3065f02",
+  "authoringCheckpoint": "84f2477053237026e5e01b89aa1c203800f1ddae",
   "reviewedFiles": {
-    "tests/observable-states.spec.ts": "3c63035f2ecc1dba070231e810de12e889862dc1",
-    "helpers/evidence.ts": "8a87ac6de8b2e0440b9e4cc1148dae4780061101"
+    "tests/observable-states.spec.ts": "a509307651d6de1360f2d5e9182f9e969963abf6",
+    "helpers/evidence.ts": "dde930483c856dbfb950297432406cc3e0890e40"
   },
   "cases": [
     {
@@ -262,7 +262,7 @@
       "route": "#/content",
       "action": "public-read",
       "scope": "page",
-      "srs": "Content public discovery; published-only list",
+      "srs": "Content public discovery; visible public article link",
       "fixture": "public-content-seed-or-natural-empty",
       "blocked": null
     },
@@ -282,7 +282,7 @@
       "route": "#/content",
       "action": "public-read",
       "scope": "page",
-      "srs": "Content public discovery; published-only list",
+      "srs": "Content public discovery; visible public article link",
       "fixture": "public-content-seed-or-natural-empty",
       "blocked": null
     },
