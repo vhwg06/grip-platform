@@ -42,6 +42,7 @@ test('zero, malformed, negative and excessive discount amounts never produce a b
 test('pending, unbound, absent or demo quote cannot add accepted shipping discount rows',()=>{
  assert.equal(checkoutShippingDiscountPresentation(true,false,pricing,'SHIP'),undefined);
  assert.equal(checkoutShippingDiscountPresentation(true,true,undefined,'SHIP'),undefined);
+ assert.equal(checkoutShippingDiscountPresentation(true,true,null,'SHIP'),undefined);
  assert.equal(checkoutShippingDiscountPresentation(false,true,pricing,'SHIP'),undefined);
  assert.equal(checkoutShippingDiscountPresentation(false,false,pricing,'SHIP'),undefined);
 });

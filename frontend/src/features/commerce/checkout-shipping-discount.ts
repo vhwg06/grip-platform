@@ -5,7 +5,7 @@ type ShippingPricing=Pick<Pricing,'shipping_vnd'|'shipping_discount_vnd'|'coupon
 /** Accepted, currently bound live pricing is the only source of a shipping
  * discount breakdown. This is presentation, not a new payable calculation. */
 export function checkoutShippingDiscountPresentation(
- live:boolean,accepted:boolean,pricing:ShippingPricing|undefined,currentCouponCode:string
+ live:boolean,accepted:boolean,pricing:ShippingPricing|null|undefined,currentCouponCode:string
 ):{gross:number;discount:number;label:string}|undefined {
  if(!live||!accepted||!pricing)return;
  const gross=pricing.shipping_vnd,discount=pricing.shipping_discount_vnd;
