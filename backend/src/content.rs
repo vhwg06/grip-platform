@@ -42,6 +42,9 @@ fn check_doc(d:&Doc,complete:bool)->Result<()>{
  if complete&&(d.summary.trim().is_empty()||d.blocks.is_empty()){return Err(bad("Cần giới thiệu và nội dung trước khi xuất bản."));}
  for b in &d.blocks{
   if !["heading","paragraph","callout","media","product","products","category","related","business"].contains(&b.kind.as_str())||b.value.chars().count()>5000||b.alt.as_ref().is_some_and(|s|s.chars().count()>500) {return Err(bad("Khối không hợp lệ."));}
+  // New publication requires one reference in a single-product block, not a
+  // set. Drafts and already queued/live snapshots retain their saved shape.
+  if complete&&b.kind=="product"&&(b.value.trim().is_empty()||b.value.contains(',')){return Err(bad("Khối sản phẩm cần đúng một sản phẩm. Chọn một sản phẩm hoặc dùng khối nhóm sản phẩm."));}
   if complete&&b.value.trim().is_empty(){return Err(bad("Khối nội dung còn trống."));}
   if b.kind=="media"&&(!b.value.is_empty()&&!valid_media(&b.value)||complete&&b.alt.as_deref().unwrap_or("").trim().is_empty()){return Err(bad("Ảnh cần đường dẫn tài nguyên và mô tả thay thế."));}
   if complete&&b.kind=="category"&&(b.value.len()>100||b.value.trim().is_empty()||b.value.chars().any(char::is_control)){return Err(bad("Danh mục không hợp lệ."));}
@@ -266,6 +269,29 @@ mod tests {use super::*;
   assert!(validate_taxonomy_count(2,2,2).is_ok());
   assert_eq!(validate_taxonomy_count(3,2,2).err().map(|e|e.1),Some("Phân loại chưa được quản trị phê duyệt hoặc trùng lặp."));
   assert_eq!(validate_taxonomy_count(2,2,1).err().map(|e|e.1),Some("Phân loại chưa được quản trị phê duyệt hoặc trùng lặp."));
+ }
+ // CNT-BLK-001/004, CNT-CAT-001: a single Product reference is not a Product set.
+ #[test]fn single_product_cardinality_is_required_only_for_new_publication(){
+  let mut d=doc();
+  for value in ["product-a","  product-a  "]{
+   d.blocks=vec![Block{kind:"product".into(),value:value.into(),alt:None}];
+   assert!(check_doc(&d,false).is_ok());
+   assert!(check_doc(&d,true).is_ok());
+   assert_eq!(product_reference_ids(&d).ok().unwrap(),HashSet::from(["product-a"]));
+  }
+  for value in ["","   ","product-a,product-b","product-a,product-a","product-a,"," ,product-a"]{
+   d.blocks=vec![Block{kind:"product".into(),value:value.into(),alt:None}];
+   assert!(check_doc(&d,false).is_ok());
+   assert_eq!(check_doc(&d,true).err().map(|e|e.1),Some("Khối sản phẩm cần đúng một sản phẩm. Chọn một sản phẩm hoặc dùng khối nhóm sản phẩm."));
+  }
+  // Plural blocks and the resolver for already queued/live snapshots keep
+  // their existing trimming and distinct-reference semantics.
+  d.blocks=vec![Block{kind:"products".into(),value:"product-a, product-b, product-a".into(),alt:None}];
+  assert!(check_doc(&d,true).is_ok());
+  assert_eq!(product_reference_ids(&d).ok().unwrap(),HashSet::from(["product-a","product-b"]));
+  d.blocks[0].kind="product".into();
+  assert!(check_doc(&d,true).is_err());
+  assert_eq!(product_reference_ids(&d).ok().unwrap(),HashSet::from(["product-a","product-b"]));
  }
  // CNT-CAT-001/003/004: actual reference-set shape before live Catalog
  // membership check. Multiple mentions of one ID don't multiply the count.

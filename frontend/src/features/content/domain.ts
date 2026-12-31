@@ -116,7 +116,11 @@ export function seoFieldErrors(d:Pick<Doc,'seo_title'|'seo_description'>){
     description:codePointLength(d.seo_description??'')>500?'Mô tả SEO tối đa 500 ký tự. Rút ngắn mô tả.':''
   };
 }
+type PublicationValidation='new-publication'|'queued-execution';
 export function validDocument(d:Doc, complete:boolean, productIds?:readonly string[],allowedTags:readonly string[]=taxonomy):string[]{
+  return documentIssues(d,complete,productIds,allowedTags,'new-publication');
+}
+function documentIssues(d:Doc,complete:boolean,productIds:readonly string[]|undefined,allowedTags:readonly string[],publication:PublicationValidation):string[]{
   const errors:string[]=[];
   if(!d.title.trim() || codePointLength(d.title)>180)errors.push('Tiêu đề phải có từ 1 đến 180 ký tự.');
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug)||d.slug.length>90)errors.push('Slug chỉ dùng chữ thường không dấu, số và dấu gạch ngang.');
@@ -126,7 +130,9 @@ export function validDocument(d:Doc, complete:boolean, productIds?:readonly stri
   if(d.tags.length>10 || d.tags.some(t=>!allowedTags.includes(t))||new Set(d.tags).size!==d.tags.length)errors.push('Chủ đề không hợp lệ.');
   if(d.blocks.length>60||complete&&!d.blocks.length)errors.push('Nội dung cần từ 1 đến 60 khối.');
   for(const [index,b] of d.blocks.entries()){
-    if(!Object.hasOwn(blockTypes,b.kind)||complete&&!b.value.trim())errors.push('Khối '+(index+1)+': kiểm tra nội dung.');
+    const invalidSingle=complete&&publication==='new-publication'&&b.kind==='product'&&(!b.value.trim()||b.value.includes(','));
+    if(!Object.hasOwn(blockTypes,b.kind)||complete&&!b.value.trim()&&!invalidSingle)errors.push('Khối '+(index+1)+': kiểm tra nội dung.');
+    if(invalidSingle)errors.push('Khối '+(index+1)+' (Sản phẩm): chọn đúng một sản phẩm hoặc dùng khối nhóm sản phẩm.');
     if(codePointLength(b.value)>5000)errors.push('Khối '+(index+1)+': nội dung tối đa 5000 ký tự. Rút ngắn nội dung.');
     if(b.alt!=null&&codePointLength(b.alt)>500)errors.push('Khối '+(index+1)+(b.kind==='media'?' (Hình ảnh)':'')+': mô tả thay thế tối đa 500 ký tự. Rút ngắn mô tả.');
     if(b.kind==='media'){
@@ -136,7 +142,7 @@ export function validDocument(d:Doc, complete:boolean, productIds?:readonly stri
       if(complete && !b.alt?.trim())
         errors.push(field+'nhập mô tả thay thế cho ảnh.');
     }
-    if(complete&&(b.kind==='product'||b.kind==='products')&&productIds&&b.value.split(',').some(id=>!productIds.includes(id.trim()))){
+    if(complete&&!invalidSingle&&(b.kind==='product'||b.kind==='products')&&productIds&&b.value.split(',').some(id=>!productIds.includes(id.trim()))){
       const field='Khối '+(index+1)+' ('+blockTypes[b.kind]+'): ';
       const repair=b.kind==='product'?'chọn sản phẩm còn khả dụng hoặc bỏ khối này.':'thay thế hoặc bỏ sản phẩm không còn khả dụng.';
       errors.push(field+'sản phẩm tham chiếu không còn khả dụng; '+repair);
@@ -176,9 +182,12 @@ export function saveDraft(current:RecordItem,d:Doc,now:string,allowedTags:readon
   return {...current,...documentOf(d),has_draft_changes:JSON.stringify(documentOf(d))!==JSON.stringify(current.live),updated_at:now,revision:current.revision+1};
 }
 export function mutate(r:RecordItem, action:Mutation,now:string,productIds:string[], source:Doc=r,allowedTags:readonly string[]=taxonomy):RecordItem{
+  return transitionContent(r,action,now,productIds,source,allowedTags,'new-publication');
+}
+function transitionContent(r:RecordItem,action:Mutation,now:string,productIds:string[],source:Doc,allowedTags:readonly string[],publication:PublicationValidation):RecordItem{
   if(r.status==='archived')throw Error('Nội dung đã lưu trữ.');
   if(action==='unpublish'&&r.status!=='published')throw Error('Chỉ ngừng xuất bản nội dung đang hiển thị.');
-  if(action==='publish'){const errors=validDocument(source,true,productIds,allowedTags);if(errors.length)throw Error(errors.join(' '));}
+  if(action==='publish'){const errors=documentIssues(source,true,productIds,allowedTags,publication);if(errors.length)throw Error(errors.join(' '));}
   const live=action==='publish'?documentOf(source):null;
   return {...r,live,status:action==='publish'?'published':action==='unpublish'?'unpublished':'archived',
     revision:r.revision+1,updated_at:now,live_order_at:live?now:null,has_draft_changes:!live||JSON.stringify(documentOf(r))!==JSON.stringify(live),featured_rank:live?r.featured_rank:null,
@@ -200,7 +209,9 @@ export function schedule(r:RecordItem,publish_at:string|null,unpublish_at:string
 }
 export function applySchedules(rs:RecordItem[],now:string,productIds:string[],allowedTags:readonly string[]=taxonomy):RecordItem[]{
  return rs.map(original=>{let r=original;
-  if(r.publish_at&&Date.parse(r.publish_at)<=Date.parse(now)){const later=r.unpublish_at,zone=r.schedule_timezone??null;try{r={...mutate(r,'publish',now,productIds,r.queued??r,allowedTags),unpublish_at:later,schedule_timezone:later?zone:null};}
+  // An existing queued snapshot was validated when scheduled. Keep its
+  // original cardinality semantics while retaining all reference checks.
+  if(r.publish_at&&Date.parse(r.publish_at)<=Date.parse(now)){const later=r.unpublish_at,zone=r.schedule_timezone??null;try{r={...transitionContent(r,'publish',now,productIds,r.queued??r,allowedTags,r.queued?'queued-execution':'new-publication'),unpublish_at:later,schedule_timezone:later?zone:null};}
    catch(e){r={...r,publish_at:null,queued:null,unpublish_at:null,schedule_timezone:null,schedule_error:e instanceof Error?e.message:'Không thể xuất bản theo lịch.',revision:r.revision+1};}}
   if(r.unpublish_at&&Date.parse(r.unpublish_at)<=Date.parse(now)&&r.status==='published')r=mutate(r,'unpublish',now,productIds,r,allowedTags);
   return r;
