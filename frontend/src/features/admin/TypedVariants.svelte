@@ -1,6 +1,6 @@
 <script lang="ts">
  import {activePackChoices,packChoiceLabel,variantPackSummary,variantPackRetired,packReferenceId,captureVariantPackIntent,variantPackCurrent,variantPackAcknowledgement,variantPackPostAckReadCurrent,variantPackDeferredReadCurrent,packEditorBlocked,type PackDetails,type VariantPackScope,type VariantPackAck} from './variantPackSelection';
- import {needsDefaultReplacement,defaultReplacementOptions,defaultReplacementCurrent,captureDefaultReplacementIntent,defaultReplacementAcknowledgement,defaultReplacementPostReadCurrent,defaultReplacementParentRequest,defaultReplacementParentConfirmed,defaultReplacementUncertaintyBlocks,defaultReplacementUncertaintyClearedOnRead,type DefaultReplacementParentRequest,type DefaultReplacementParentReadback,type DefaultReplacementScope,type DefaultReplacementAck} from './defaultVariantReplacement';
+ import {needsDefaultReplacement,defaultReplacementOptions,defaultReplacementCurrent,captureDefaultReplacementIntent,defaultReplacementAcknowledgement,defaultReplacementPostReadCurrent,defaultReplacementParentRequest,defaultReplacementParentConfirmed,defaultReplacementUncertaintyBlocks,defaultReplacementRecoveryRequest,defaultReplacementRecoveryConfirmed,type DefaultReplacementUncertainty,type DefaultReplacementParentRequest,type DefaultReplacementParentReadback,type DefaultReplacementScope,type DefaultReplacementAck} from './defaultVariantReplacement';
  import TechnicalEditor from './TechnicalEditor.svelte';import MediaEditor from './MediaEditor.svelte';
  import {generationPreviewCurrent,generationVisitCurrent,captureNewGenerationRows,captureDimensionSchema,dimensionSchemaAcknowledgement,type GenerationContext,type GenerationPreviewScope} from './variantGenerationScope';
  import {captureManualVariantIntent,manualVariantCurrent,manualVariantAcknowledgement,manualPostAckReadCurrent,manualCreateRejectionCanEdit,type ManualVariantAck} from './manualVariantSelection';
@@ -20,7 +20,7 @@
  let gallery=$state<Gallery>({revision:0,media:[]}),bulkMedia=$state<string[]>([]),bulkPrimary=$state(''),mediaOverrides=$state<Record<string,{ids:string[];primary:string}>>({}),bulkPack=$state('');let variantDetails=$state(''),technicalOpen=$state(false);let schema=$state<Schema>({revision:0,dimensions:[]}),rows=$state<Row[]>([]),all=$state<Ref[]>([]),options=$state<Preview|null>(null),selection=$state<string[]>([]),results=$state<Result[]>([]),err=$state(''),msg=$state(''),busy=$state(false),loading=$state(true),readFresh=$state(false),editor=$state(false),definition=$state(''),role=$state('other'),raw=$state(''),unit=$state('mm'),refsSelected=$state<string[]>([]),editId=$state(''),price=$state(0),stock=$state(0),active=$state(false),makeDefault=$state(false),bulkPrice=$state(0),bulkType=$state('price'),checked=$state<string[]>([]);
  let orderDraft=$state<DimensionOrderDraft|null>(null);
  let sellingEdit=$state<SellingEditSnapshot|null>(null);
- let replacementScope=$state<DefaultReplacementScope|null>(null),replacementId=$state(''),replacementUncertainty=$state<DefaultReplacementScope|null>(null);
+ let replacementScope=$state<DefaultReplacementScope|null>(null),replacementId=$state(''),replacementUncertainty=$state<DefaultReplacementUncertainty|null>(null);
  let replacementUncertain=$derived(defaultReplacementUncertaintyBlocks(replacementUncertainty,generationContext(),editId));
  let replacementNeeded=$derived(!!sellingEdit&&needsDefaultReplacement(sellingEdit,{price_vnd:price,stock,active,makeDefault}));
  let replacementOptions=$derived(defaultReplacementOptions(rows,editId));
@@ -28,6 +28,7 @@
  let previewScope=$state<GenerationPreviewScope|null>(null);
  let manualSchemaFresh=$state(false),manualScope=$state<GenerationPreviewScope|null>(null),manualKeys=$state<Record<string,string>>({}),manualSku=$state(''),manualLabel=$state('');
  let packSchemaFresh=$state(false),packScope=$state<VariantPackScope|null>(null),packChoice=$state(''),deferredPackAck=$state<{scope:VariantPackScope;revision:number}|null>(null);
+ let replacementRecoveryBlocked=$derived(!!manualScope||!!orderDraft||editor||!!packScope||technicalOpen||rows.some(row=>row.variant_id===variantDetails)||!!editId&&editId!==replacementUncertainty?.scope.variantId);
  let packDimension=$derived(schema.dimensions.some(d=>d.role==='pack'));
  let packRow=$derived(rows.find(row=>row.variant_id===packScope?.variantId));
  let packOptions=$derived(activePackChoices(all));
@@ -76,9 +77,7 @@
    if(!current())return;
    if(v&&v.revision!==s.revision)throw Error('Dữ liệu phiên bản đã thay đổi trong khi tải. Tải lại để xem trạng thái mới nhất.');
    schema=s;all=r;gallery=g;rows=v?.variants??[];readFresh=true;manualSchemaFresh=true;packSchemaFresh=true;onSchema(s.revision);
-  }catch(e){if(current())err=(e as Error).message;}finally{if(current()){
-   loading=false;if(defaultReplacementUncertaintyClearedOnRead(replacementUncertainty,generationContext()))replacementUncertainty=null;
-  }}
+  }catch(e){if(current())err=(e as Error).message;}finally{if(current())loading=false;}
  }
  onDestroy(()=>{alive=false;routeGeneration++;seq++;});
  $effect(()=>{const k=id;untrack(()=>{
@@ -224,24 +223,42 @@
    const reply=await staff<DefaultReplacementAck>(root(intent.scope.productId)+'typed-variants/'+encodeURIComponent(intent.scope.variantId),'PUT',intent.payload);
    const decision=defaultReplacementAcknowledgement(intent,generationContext(),defaultId,sellingEdit,rows,reply);
    if(decision==='ignore')return;
-   if(decision==='read-required'){replacementScope=null;replacementUncertainty={...intent.scope};err='Chưa xác nhận được kết quả thay phiên bản mặc định. Tải lại trước khi tiếp tục.';return;}
+   if(decision==='read-required'){replacementScope=null;replacementUncertainty={scope:{...intent.scope},minimumRevision:intent.scope.revision};err='Chưa xác nhận được kết quả thay phiên bản mặc định. Tải lại trước khi tiếp tục.';return;}
    msg='Đã nhận phản hồi cập nhật phiên bản. Đang đọc lại phiên bản mặc định.';
+   replacementUncertainty={scope:{...intent.scope},minimumRevision:reply.revision};
    editId='';sellingEdit=null;clearDefaultReplacement();
    const reloadSequence=seq+1;await reload(intent.scope.productId);
    const parentRequest=defaultReplacementParentRequest(intent.scope,generationContext(),reloadSequence,reply.revision);
    if(parentRequest){
     let parentReadback:DefaultReplacementParentReadback|void=undefined;try{parentReadback=await onChange(parentRequest);}catch{/* Retain the acknowledged result without claiming a default read. */}
     if(defaultReplacementPostReadCurrent(intent.scope,generationContext(),reloadSequence,reply.revision)){
-     msg=defaultReplacementParentConfirmed(intent,generationContext(),reloadSequence,reply.revision,parentReadback)?'Đã đọc lại phiên bản mặc định thay thế.':'Đã nhận phản hồi cập nhật nhưng chưa xác nhận được phiên bản mặc định thay thế. Tải lại trang sản phẩm.';
+     if(defaultReplacementParentConfirmed(intent,generationContext(),reloadSequence,reply.revision,parentReadback,rows)){replacementUncertainty=null;msg='Đã đọc lại phiên bản mặc định thay thế.';}
+     else msg='Đã nhận phản hồi cập nhật nhưng chưa xác nhận được phiên bản mặc định thay thế. Đọc lại phiên bản mặc định.';
     }
    }else if(generationVisitCurrent(intent.scope,generationContext())&&seq===reloadSequence){
-    msg='Đã nhận phản hồi cập nhật nhưng chưa đọc lại được phiên bản mặc định. Tải lại dữ liệu.';
+    msg='Đã nhận phản hồi cập nhật nhưng chưa đọc lại được phiên bản mặc định. Đọc lại phiên bản mặc định.';
    }
   }catch(e){
    if(defaultReplacementCurrent(intent.scope,generationContext(),defaultId,sellingEdit,rows)){
-    replacementScope=null;replacementUncertainty={...intent.scope};err=(e as Error).message+' · Tải lại trước khi thay phiên bản mặc định tiếp.';
+    replacementScope=null;replacementUncertainty={scope:{...intent.scope},minimumRevision:intent.scope.revision};err=(e as Error).message+' · Tải lại trước khi thay phiên bản mặc định tiếp.';
    }
   }finally{if(alive)busy=false;}
+ }
+ async function rereadDefaultReplacement(){
+  const pending=replacementUncertainty;
+  if(!pending||busy||loading||disabled||replacementRecoveryBlocked||!generationVisitCurrent(pending.scope,generationContext()))return;
+  editId='';sellingEdit=null;clearDefaultReplacement();busy=true;err='';
+  const rereadSequence=seq+1,stillCurrent=()=>replacementUncertainty===pending&&generationVisitCurrent(pending.scope,generationContext())&&seq===rereadSequence;
+  try{
+   await reload(pending.scope.productId);
+   const request=defaultReplacementRecoveryRequest(pending,generationContext(),rereadSequence);
+   if(!request){if(stillCurrent())msg='Chưa đọc lại được phiên bản mặc định. Thử đọc lại dữ liệu.';return;}
+   const result=await onChange(request);
+   if(stillCurrent()&&defaultReplacementRecoveryConfirmed(pending,generationContext(),rereadSequence,result,rows)){
+    replacementUncertainty=null;msg='Đã đọc lại phiên bản mặc định hiện tại. Kiểm tra trạng thái trước khi quyết định thao tác tiếp.';
+   }else if(stillCurrent())msg='Chưa xác nhận được phiên bản mặc định hiện tại. Thử đọc lại dữ liệu.';
+  }catch(e){if(stillCurrent())err=(e as Error).message+' · Chưa xác nhận được phiên bản mặc định hiện tại.';}
+  finally{if(alive)busy=false;}
  }
  function overrideMedia(vid:string,enabled:boolean){if(enabled)mediaOverrides[vid]={ids:[...bulkMedia],primary:bulkPrimary};else delete mediaOverrides[vid];}
  function moveMedia(vid:string,i:number,delta:number){const o=mediaOverrides[vid];const ordered=[...o.ids];[ordered[i],ordered[i+delta]]=[ordered[i+delta],ordered[i]];o.ids=ordered;}
@@ -321,6 +338,7 @@
  <details class="technical-scope" bind:open={technicalOpen}><summary>Định nghĩa kỹ thuật</summary>{#if technicalOpen}<TechnicalEditor {id} {disabled} onChange={()=>{void reload(id);onChange();}}/>{/if}</details>
  <div class="variants-heading"><div><h2>Các phiên bản</h2><p class="muted">{rows.length} phiên bản đã lưu</p></div><div class="default-summary"><small>Phiên bản hiển thị đầu tiên</small><strong>{defaultId?(rows.find(r=>r.variant_id===defaultId)?.label||'Chưa đọc được phiên bản mặc định đã chọn'):'Chưa chọn phiên bản mặc định'}</strong></div></div>
  <p class="muted">Điều kiện bán của phiên bản không đồng nghĩa sản phẩm đã đăng bán hoặc còn hàng.</p>
+ {#if !disabled&&replacementUncertainty&&!replacementUncertain}<p role="status" class="muted">Cần xác nhận lại phiên bản mặc định trước khi tiếp tục thay mặc định.{replacementRecoveryBlocked?' Đóng các mục đang chỉnh sửa trước khi đọc lại.':''}</p><Button compact variant="secondary" disabled={busy||replacementRecoveryBlocked} onclick={rereadDefaultReplacement}>Đọc lại phiên bản mặc định</Button>{/if}
  {#if !disabled&&!packDimension&&packBlockedByEditor}<p class="muted">Hoàn tất, hủy hoặc đọc lại mục đang chỉnh sửa trước khi chọn quy cách bán.</p>{/if}
  {#if !disabled&&!packDimension&&!packReadReady&&!packScope}<div class="actions"><Button compact variant="secondary" disabled={busy||packBlockedByEditor} onclick={rereadPack}>Tải lại quy cách bán</Button></div>{/if}
  <div class="variant-columns" aria-hidden="true"><span>Phiên bản · SKU</span><span>Giá bán / quy cách</span><span>Trạng thái</span><span>Thao tác</span></div>
@@ -328,7 +346,7 @@
  <div class="variant-actions">{#if !disabled&&editId!==r.variant_id}<Button compact variant="ghost" aria-label="Chỉnh sửa phiên bản" disabled={busy} onclick={()=>edit(r)}><span class="desktop-text">Chỉnh sửa phiên bản</span><span class="mobile-text" aria-hidden="true">Sửa</span></Button>{/if}<Button compact variant="ghost" aria-label={variantDetails===r.variant_id?'Thu gọn':'Thuộc tính kỹ thuật & ảnh'} onclick={()=>variantDetails=variantDetails===r.variant_id?'':r.variant_id}><span class="desktop-text">{variantDetails===r.variant_id?'Thu gọn':'Thuộc tính kỹ thuật & ảnh'}</span><span class="mobile-text" aria-hidden="true">{variantDetails===r.variant_id?'Thu gọn':'Kỹ thuật & ảnh'}</span></Button>{#if !disabled&&!packDimension&&packReadReady&&packScope?.variantId!==r.variant_id}<Button compact variant="ghost" disabled={busy||!!packScope||packBlockedByEditor} aria-label={'Chọn quy cách bán cho '+r.sku} onclick={()=>openPack(r)}><span class="desktop-text">Chọn quy cách bán</span><span class="mobile-text" aria-hidden="true">Quy cách</span></Button>{/if}</div>
  {#if !disabled&&editId===r.variant_id}<div class="variant-inline"><div class="form-grid"><label>Giá bán (₫)<input type="number" min="0" step="1" bind:value={price} disabled={busy}/></label><label>Tồn kho từ dịch vụ thương mại<input type="number" min="0" step="1" bind:value={stock} disabled={busy}/></label><label class="check"><input type="checkbox" bind:checked={active} disabled={busy}/>Hoạt động</label>{#if sellingEdit?.makeDefault}<label class="check"><input type="checkbox" checked={makeDefault&&active&&price!==0} disabled={busy||!active||price===0} onchange={e=>makeDefault=e.currentTarget.checked}/>Giữ phiên bản này làm mặc định</label>
  {#if replacementNeeded}<label>Phiên bản mặc định thay thế<select bind:value={replacementId} disabled={busy||replacementUncertain||!replacementCurrent}><option value="">Chọn phiên bản sẵn sàng bán</option>{#each replacementOptions as replacement (replacement.variant_id)}<option value={replacement.variant_id}>{replacement.label} · {replacement.sku}</option>{/each}</select></label><p class="muted">Chọn một phiên bản khác sẵn sàng bán. Cập nhật phiên bản này và thay mặc định cùng một lần lưu.</p>{#if !replacementCurrent}<p role="alert" class="error-msg">Cấu hình đã thay đổi. Tải lại và mở chỉnh sửa phiên bản trước khi chọn thay thế.</p>{:else if !replacementOptions.length}<p role="status" class="muted">Không có phiên bản khác sẵn sàng bán.</p>{/if}{/if}
- {:else}<label class="check"><input type="checkbox" bind:checked={makeDefault} disabled={busy}/>Phiên bản mặc định</label>{/if}</div>{#if replacementUncertain}<p role="alert" class="error-msg">Chưa xác nhận được kết quả thay mặc định của phiên bản này. Tải lại dữ liệu trước khi lưu tiếp.</p><Button compact variant="secondary" disabled={busy} onclick={()=>{editId='';sellingEdit=null;clearDefaultReplacement();void reload(id);}}>Tải lại và bỏ chỉnh sửa đang nhập</Button>{/if}<div class="actions"><Button compact disabled={busy||replacementUncertain||replacementNeeded&&(!replacementCurrent||!replacementOptions.some(row=>row.variant_id===replacementId))} onclick={update}>Lưu phiên bản</Button><Button compact variant="ghost" disabled={busy} onclick={()=>{editId='';sellingEdit=null;clearDefaultReplacement();}}>Hủy</Button></div></div>{/if}{#if variantDetails===r.variant_id}<div class="variant-inline"><TechnicalEditor {id} variantId={r.variant_id} {disabled} onChange={()=>{void reload(id);onChange();}}/><MediaEditor {id} variantId={r.variant_id} {disabled} onChange={()=>{void reload(id);onChange();}}/></div>{/if}{#if packScope?.variantId===r.variant_id}<section class="variant-inline pack-inline" aria-label={'Quy cách bán của '+r.sku}><h3>Chọn quy cách bán</h3><p><b>Hiện tại:</b> {variantPackSummary(r.pack_details,r.pack)||'Chưa gán quy cách bán'}{variantPackRetired(r.pack_details,all)?' · ngừng dùng':''}</p>
+ {:else}<label class="check"><input type="checkbox" bind:checked={makeDefault} disabled={busy}/>Phiên bản mặc định</label>{/if}</div>{#if replacementUncertain}<p role="alert" class="error-msg">Chưa xác nhận được kết quả thay mặc định của phiên bản này. Tải lại dữ liệu trước khi lưu tiếp.{replacementRecoveryBlocked?' Đóng các mục đang chỉnh sửa khác trước khi đọc lại.':''}</p><Button compact variant="secondary" disabled={busy||replacementRecoveryBlocked} onclick={rereadDefaultReplacement}>Đọc lại mặc định và bỏ chỉnh sửa đang nhập</Button>{/if}<div class="actions"><Button compact disabled={busy||replacementUncertain||replacementNeeded&&(!replacementCurrent||!replacementOptions.some(row=>row.variant_id===replacementId))} onclick={update}>Lưu phiên bản</Button><Button compact variant="ghost" disabled={busy} onclick={()=>{editId='';sellingEdit=null;clearDefaultReplacement();}}>Hủy</Button></div></div>{/if}{#if variantDetails===r.variant_id}<div class="variant-inline"><TechnicalEditor {id} variantId={r.variant_id} {disabled} onChange={()=>{void reload(id);onChange();}}/><MediaEditor {id} variantId={r.variant_id} {disabled} onChange={()=>{void reload(id);onChange();}}/></div>{/if}{#if packScope?.variantId===r.variant_id}<section class="variant-inline pack-inline" aria-label={'Quy cách bán của '+r.sku}><h3>Chọn quy cách bán</h3><p><b>Hiện tại:</b> {variantPackSummary(r.pack_details,r.pack)||'Chưa gán quy cách bán'}{variantPackRetired(r.pack_details,all)?' · ngừng dùng':''}</p>
  {#if !packCurrent}<p class="error-msg" role="alert">Cần tải lại quy cách bán trước khi lưu tiếp. Lựa chọn đang nhập chưa được xác nhận.</p><Button compact variant="secondary" disabled={busy||disabled||packBlockedByEditor} onclick={rereadPack}>Tải lại và bỏ lựa chọn đang nhập</Button>{/if}
  <p class="muted">Quy cách bán là tham chiếu đóng gói dùng chung, không phải số lượng tồn kho.</p>
  <label>Quy cách bán mới<select bind:value={packChoice} disabled={busy||!packCurrent||packBlockedByEditor}><option value="">Chọn quy cách</option>{#each packOptions as option (option.id)}<option value={option.id} disabled={option.id===packScope?.currentPackId}>{packChoiceLabel(option)}{option.id===packScope?.currentPackId?' · đang dùng':''}</option>{/each}</select></label>

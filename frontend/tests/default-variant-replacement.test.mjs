@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {needsDefaultReplacement,defaultReplacementOptions,defaultReplacementCurrent,captureDefaultReplacementIntent,defaultReplacementAcknowledgement,defaultReplacementPostReadCurrent,defaultReplacementParentRequest,defaultReplacementParentReadCurrent,defaultReplacementParentReadback,defaultReplacementParentConfirmed,defaultReplacementUncertaintyBlocks,defaultReplacementUncertaintyClearedOnRead} from '../src/features/admin/defaultVariantReplacement.ts';
+import {needsDefaultReplacement,defaultReplacementOptions,defaultReplacementCurrent,captureDefaultReplacementIntent,defaultReplacementAcknowledgement,defaultReplacementPostReadCurrent,defaultReplacementParentRequest,defaultReplacementParentReadCurrent,defaultReplacementParentReadback,defaultReplacementParentConfirmed,defaultReplacementUncertaintyBlocks,defaultReplacementRecoveryRequest,defaultReplacementRecoveryConfirmed} from '../src/features/admin/defaultVariantReplacement.ts';
 const scope={productId:'model-a',generation:1,sequence:2,revision:4,variantId:'old',defaultId:'old'};
 const now={productId:'model-a',generation:1,sequence:2,revision:4,alive:true,readFresh:true,loading:false,disabled:false};
 const snapshot={productId:'model-a',variantId:'old',revision:4,price_vnd:100000,stock:7,active:true,makeDefault:true};
@@ -72,14 +72,15 @@ test('ACK alone never confirms default; exact returned parent readback evidence 
  const parentNow={...parent,alive:true,live:true,loading:false};
  const actual={id:'model-a',revision:12,defaultVariantId:'new'};
  const evidence=defaultReplacementParentReadback(request,parent,parentNow,actual);
- assert.equal(defaultReplacementParentConfirmed(intent,fresh,3,5,evidence),true);
- assert.equal(defaultReplacementParentConfirmed(intent,fresh,3,5,undefined),false);
- assert.equal(defaultReplacementParentConfirmed(intent,fresh,3,5,{productId:'model-a',defaultId:'new',modelRevision:12}),false);
+ assert.equal(defaultReplacementParentConfirmed(intent,fresh,3,5,evidence,rows),true);
+ assert.equal(defaultReplacementParentConfirmed(intent,fresh,3,5,evidence,rows.filter(row=>row.variant_id!=='new')),false);
+ assert.equal(defaultReplacementParentConfirmed(intent,fresh,3,5,undefined,rows),false);
+ assert.equal(defaultReplacementParentConfirmed(intent,fresh,3,5,{productId:'model-a',defaultId:'new',modelRevision:12},rows),false);
  for(const changed of [{defaultId:'old'},{defaultId:'other'},{productId:'other'},{request:{...request,generation:3}},{request:{...request,sequence:4}},{request:{...request,schemaRevision:6}}]){
-  assert.equal(defaultReplacementParentConfirmed(intent,fresh,3,5,{...evidence,...changed}),false);
+  assert.equal(defaultReplacementParentConfirmed(intent,fresh,3,5,{...evidence,...changed},rows),false);
  }
- assert.equal(defaultReplacementParentConfirmed(intent,{...fresh,generation:3},3,5,evidence),false);
- assert.equal(defaultReplacementParentConfirmed(intent,now,3,5,evidence),false);
+ assert.equal(defaultReplacementParentConfirmed(intent,{...fresh,generation:3},3,5,evidence,rows),false);
+ assert.equal(defaultReplacementParentConfirmed(intent,now,3,5,evidence,rows),false);
  for(const stale of [{productId:'model-b'},{loadSequence:8},{refreshSequence:10},{alive:false},{live:false},{loading:true}]){
   assert.equal(defaultReplacementParentReadCurrent(parent,{...parentNow,...stale}),false);
   assert.equal(defaultReplacementParentReadback(request,parent,{...parentNow,...stale},actual),undefined);
@@ -88,14 +89,26 @@ test('ACK alone never confirms default; exact returned parent readback evidence 
  assert.equal(defaultReplacementParentReadback(request,parent,parentNow,undefined),undefined);
  assert.equal(defaultReplacementParentReadback(request,parent,parentNow,{...actual,defaultVariantId:null}).defaultId,null);
 });
-test('cancelling and reopening the same uncertain replacement row cannot renew write authority without a coherent read',()=>{
- assert.equal(defaultReplacementUncertaintyBlocks(scope,now,'old'),true);
- assert.equal(defaultReplacementUncertaintyBlocks(scope,now,'new'),false);
- assert.equal(defaultReplacementUncertaintyBlocks(scope,{...now,generation:3},'old'),false);
- assert.equal(defaultReplacementUncertaintyClearedOnRead(scope,now),false);
- assert.equal(defaultReplacementUncertaintyClearedOnRead(scope,{...now,sequence:3,readFresh:false}),false);
- assert.equal(defaultReplacementUncertaintyClearedOnRead(scope,{...now,sequence:3,loading:true}),false);
- assert.equal(defaultReplacementUncertaintyClearedOnRead(scope,{...now,sequence:3,revision:3}),false);
- assert.equal(defaultReplacementUncertaintyClearedOnRead(scope,{...now,sequence:3,revision:4}),true);
- assert.equal(defaultReplacementUncertaintyClearedOnRead(scope,{...now,sequence:3,revision:5}),true);
+test('uncertain or acknowledged-but-unconfirmed default write requires both explicit child and authoritative parent readback',()=>{
+ const unknown={scope,minimumRevision:4},known={scope,minimumRevision:5};
+ assert.equal(defaultReplacementUncertaintyBlocks(unknown,now,'old'),true);
+ assert.equal(defaultReplacementUncertaintyBlocks(unknown,now,'new'),false);
+ assert.equal(defaultReplacementUncertaintyBlocks(unknown,{...now,generation:3},'old'),false);
+ const fresh={...now,sequence:3,revision:4};
+ assert.equal(defaultReplacementRecoveryRequest(unknown,now,2),undefined);
+ assert.equal(defaultReplacementRecoveryRequest(unknown,{...fresh,readFresh:false},3),undefined);
+ assert.equal(defaultReplacementRecoveryRequest(known,fresh,3),undefined);
+ const request=defaultReplacementRecoveryRequest(unknown,fresh,3);
+ assert.ok(request);
+ assert.equal(defaultReplacementRecoveryConfirmed(unknown,fresh,3,undefined,rows),false);
+ assert.equal(defaultReplacementUncertaintyBlocks(unknown,fresh,'old'),true); // child-only read does not clear
+ const evidence={request,productId:'model-a',modelRevision:12,defaultId:'old'};
+ assert.equal(defaultReplacementRecoveryConfirmed(unknown,fresh,3,evidence,rows),true);
+ for(const wrong of [{defaultId:null},{defaultId:'missing'},{defaultId:'inactive'},{productId:'other'},{request:{...request,sequence:4}}]){
+  assert.equal(defaultReplacementRecoveryConfirmed(unknown,fresh,3,{...evidence,...wrong},rows),false);
+ }
+ const afterAck={...fresh,revision:5},nextRequest=defaultReplacementRecoveryRequest(known,afterAck,3);
+ assert.equal(defaultReplacementRecoveryConfirmed(known,afterAck,3,undefined,rows),false);
+ assert.equal(defaultReplacementRecoveryConfirmed(known,afterAck,3,{...evidence,request:nextRequest,defaultId:'new'},rows),true);
+ assert.equal(defaultReplacementRecoveryConfirmed(known,{...afterAck,generation:3},3,{...evidence,request:nextRequest,defaultId:'new'},rows),false);
 });

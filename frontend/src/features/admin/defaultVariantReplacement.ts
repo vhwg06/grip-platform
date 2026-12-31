@@ -51,15 +51,28 @@ export function defaultReplacementParentReadback(request:DefaultReplacementParen
  if(!defaultReplacementParentReadCurrent(scope,now)||request.productId!==scope.productId||row?.id!==scope.productId||!Number.isSafeInteger(row.revision)||row.revision<1||!(row.defaultVariantId==null||typeof row.defaultVariantId==='string'))return;
  return {request:{...request},productId:row.id,modelRevision:row.revision,defaultId:row.defaultVariantId??null};
 }
-export function defaultReplacementParentConfirmed(intent:DefaultReplacementIntent,now:GenerationContext,reloadSequence:number,ackRevision:number,readback:DefaultReplacementParentReadback|void):boolean{
+function parentEvidenceMatches(request:DefaultReplacementParentRequest|undefined,readback:DefaultReplacementParentReadback|void):readback is DefaultReplacementParentReadback{
+ return !!request&&!!readback&&!!readback.request&&readback.productId===request.productId&&readback.request.productId===request.productId&&readback.request.generation===request.generation&&readback.request.sequence===request.sequence&&readback.request.schemaRevision===request.schemaRevision&&Number.isSafeInteger(readback.modelRevision)&&readback.modelRevision>0;
+}
+function currentReadyDefault(readback:DefaultReplacementParentReadback,rows:readonly ReplacementRow[]):boolean{
+ return typeof readback.defaultId==='string'&&!!readback.defaultId&&defaultReplacementOptions(rows,'').filter(row=>row.variant_id===readback.defaultId).length===1;
+}
+export function defaultReplacementParentConfirmed(intent:DefaultReplacementIntent,now:GenerationContext,reloadSequence:number,ackRevision:number,readback:DefaultReplacementParentReadback|void,rows:readonly ReplacementRow[]):boolean{
  const request=defaultReplacementParentRequest(intent.scope,now,reloadSequence,ackRevision);
- return !!request&&!!readback&&!!readback.request&&readback.productId===request.productId&&readback.request.productId===request.productId&&readback.request.generation===request.generation&&readback.request.sequence===request.sequence&&readback.request.schemaRevision===request.schemaRevision&&Number.isSafeInteger(readback.modelRevision)&&readback.modelRevision>0&&readback.defaultId===intent.payload.default_variant_id;
+ return parentEvidenceMatches(request,readback)&&currentReadyDefault(readback,rows)&&readback.defaultId===intent.payload.default_variant_id;
 }
-/** Cancelling or reopening a selling form does not resolve an uncertain
- * outcome on that row. Only leave its visit or finish a coherent read. */
-export function defaultReplacementUncertaintyBlocks(scope:DefaultReplacementScope|null,now:GenerationContext,variantId:string):boolean{
- return !!scope&&generationVisitCurrent(scope,now)&&scope.variantId===variantId;
+/** Neither cancel/reopen nor a child-only schema read resolves uncertainty.
+ * A known ACK without its parent proof also remains unresolved. */
+export type DefaultReplacementUncertainty={scope:DefaultReplacementScope;minimumRevision:number};
+export function defaultReplacementUncertaintyBlocks(pending:DefaultReplacementUncertainty|null,now:GenerationContext,variantId:string):boolean{
+ return !!pending&&generationVisitCurrent(pending.scope,now)&&pending.scope.variantId===variantId;
 }
-export function defaultReplacementUncertaintyClearedOnRead(scope:DefaultReplacementScope|null,now:GenerationContext):boolean{
- return !!scope&&generationVisitCurrent(scope,now)&&now.readFresh&&!now.loading&&!now.disabled&&now.sequence>scope.sequence&&Number.isSafeInteger(now.revision)&&now.revision>=scope.revision;
+export function defaultReplacementRecoveryRequest(pending:DefaultReplacementUncertainty,now:GenerationContext,rereadSequence:number):DefaultReplacementParentRequest|undefined{
+ const scope=pending.scope;
+ if(!generationVisitCurrent(scope,now)||!now.readFresh||now.loading||now.disabled||now.sequence!==rereadSequence||rereadSequence<=scope.sequence||!Number.isSafeInteger(now.revision)||now.revision<pending.minimumRevision)return;
+ return {productId:scope.productId,generation:scope.generation,sequence:rereadSequence,schemaRevision:now.revision};
+}
+export function defaultReplacementRecoveryConfirmed(pending:DefaultReplacementUncertainty,now:GenerationContext,rereadSequence:number,readback:DefaultReplacementParentReadback|void,rows:readonly ReplacementRow[]):boolean{
+ const request=defaultReplacementRecoveryRequest(pending,now,rereadSequence);
+ return parentEvidenceMatches(request,readback)&&currentReadyDefault(readback,rows);
 }
