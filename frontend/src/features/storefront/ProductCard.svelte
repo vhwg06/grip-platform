@@ -1,6 +1,6 @@
 <script lang="ts">
   import {currentCatalogOffer,watchCatalogOfferExpiry} from './catalog-offer';
-  import { onDestroy } from 'svelte';import {cartLines} from '../commerce/cart';import {cartEligibility,advisoryMessage,type Advisory} from './repository';import {beginAdd,pendingAdds,isAdding,detachAddOwner} from './pending-add';import {isLive} from '../../lib/api-config';
+  import { onDestroy } from 'svelte';import {cartLines} from '../commerce/cart';import {cartEligibility,advisoryMessage,type Advisory} from './repository';import {beginAdd,pendingAdds,isAdding,detachAddOwner,cardProjectionInvalidationRevision,cardProjectionRequiresReload,invalidateCardProjection} from './pending-add';import {isLive} from '../../lib/api-config';
   import { formatPrice, type CatalogProduct } from './catalog';import ContextualSave from '../accountbiz/ContextualSave.svelte';
   let { product,beforeAuthenticate }: { product: CatalogProduct;beforeAuthenticate?:()=>void } = $props();
   let offerClock=$state(0);
@@ -9,14 +9,18 @@
   const addLabel='Thêm vào giỏ', pendingLabel='Đang thêm…';
   let direct=$derived((product.variantCount??product.variants?.length)===1),attempting=$state(false),notice=$state(''),ok=$state(false),advice=$state<Advisory|undefined>();let mounted=true;const addOwner=Symbol('Catalog card add');
   let pending=$derived(attempting||isAdding($pendingAdds,product.id,product.defaultVariantId));
+  let needsReload=$derived.by(()=>{void $cardProjectionInvalidationRevision;return cardProjectionRequiresReload(product)});
+  $effect(()=>{void product;notice='';ok=false;return()=>detachAddOwner(addOwner)});
   $effect(()=>{const id=product.id,v=product.defaultVariantId,n=$cartLines.filter(x=>x.id===id&&x.variantId===v).reduce((sum,x)=>sum+x.quantity,0)+1;advice=undefined;if(!direct||!isLive||!v)return;const ctl=new AbortController();cartEligibility(id,v,n,ctl.signal).then(r=>{if(!ctl.signal.aborted)advice=r}).catch(()=>{});return()=>ctl.abort()});
   onDestroy(()=>{mounted=false;detachAddOwner(addOwner)});
   async function add(){
-   const id=product.defaultVariantId;if(!direct||!id||pending||advice?.eligible===false)return;
+   const projection=product,id=projection.defaultVariantId;if(!direct||!id||pending||needsReload||advice?.eligible===false)return;
    attempting=true;notice='';ok=false;
-   const result=await beginAdd({productId:product.id,slug:product.slug??product.id,variantId:id,name:product.name,price:product.price,quantity:1,configuration:'',image:product.image,live:isLive,requireSingle:true},addOwner);
+   const result=await beginAdd({productId:projection.id,slug:projection.slug??projection.id,variantId:id,name:projection.name,price:projection.price,quantity:1,configuration:'',image:projection.image,live:isLive,requireSingle:true},addOwner);
+   if(!result.ok&&result.requiresReload)invalidateCardProjection(projection);
    if(!mounted)return;
-   ok=result.ok;notice=result.message;if(result.advisory)advice=result.advisory;attempting=false;
+   attempting=false;if(product!==projection)return;
+   ok=result.ok;notice=result.message;if(result.advisory)advice=result.advisory;
   }
 </script>
 <article class="catalog-card">
@@ -24,7 +28,7 @@
   <div class="copy">{#if product.merchandising}<span class="merch">{product.merchandising==='new'?'Mới':product.merchandising==='hot'?'Nổi bật':'Bán chạy'}</span>{/if}<h3><a href={'#/products/'+encodeURIComponent(product.slug??product.id)}>{product.name}</a></h3>
     <p>{product.description}</p><strong>{formatPrice(offer?.effective??product.price)}</strong>
     {#if offer}<div class="offer"><s>{formatPrice(offer.base)}</s> · Tiết kiệm {formatPrice(offer.base-offer.effective)}</div>{/if}
-    <div class="bottom"><small>{product.options}</small>{#if direct}<button class="direct" data-idle-label={addLabel} data-pending-label={pendingLabel} aria-busy={pending} disabled={pending||advice?.eligible===false} onclick={add}><span>{pending?pendingLabel:advice?.eligible===false?advisoryMessage(advice.reason):addLabel}</span></button>{:else}<a class="detail" data-idle-label={addLabel} data-pending-label={pendingLabel} href={'#/products/'+encodeURIComponent(product.slug??product.id)}><span>Xem chi tiết</span></a>{/if}</div><ContextualSave productId={product.id} variantId={product.defaultVariantId} surface="listing" {beforeAuthenticate}/>{#if notice}<div class="tile-notice" role="status">{notice} {#if ok}<a href="#/cart">Xem giỏ hàng</a>{/if}</div>{/if}
+    <div class="bottom"><small>{product.options}</small>{#if needsReload}<a class="detail" data-idle-label={addLabel} data-pending-label={pendingLabel} href={'#/products/'+encodeURIComponent(product.slug??product.id)}><span>Xem lại sản phẩm</span></a>{:else if direct}<button class="direct" data-idle-label={addLabel} data-pending-label={pendingLabel} aria-busy={pending} disabled={pending||advice?.eligible===false} onclick={add}><span>{pending?pendingLabel:advice?.eligible===false?advisoryMessage(advice.reason):addLabel}</span></button>{:else}<a class="detail" data-idle-label={addLabel} data-pending-label={pendingLabel} href={'#/products/'+encodeURIComponent(product.slug??product.id)}><span>Xem chi tiết</span></a>{/if}</div><ContextualSave productId={product.id} variantId={product.defaultVariantId} surface="listing" {beforeAuthenticate}/>{#if notice}<div class="tile-notice" role="status">{notice} {#if ok}<a href="#/cart">Xem giỏ hàng</a>{/if}</div>{/if}
   </div>
 </article>
 <style>

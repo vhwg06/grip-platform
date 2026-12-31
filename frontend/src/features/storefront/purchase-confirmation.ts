@@ -11,6 +11,22 @@ export function currentSingleVariant(product:CatalogProduct|undefined,expected:S
  if(!product||product.id!==expected.productId||!variant||variant.id!==expected.variantId||product.variants?.length!==1||variant.price_vnd!==expected.price)return;
  return variant;
 }
+/** A current exact-model detail with a ready default can prove a direct-add
+ * projection changed. Missing/mismatched detail is not evidence of a change. */
+export function directAddProjectionChanged(product:CatalogProduct|undefined,expected:SelectionIdentity):boolean{
+ if(!product||product.id!==expected.productId||!product.variants?.some(v=>v.id===product.defaultVariantId))return false;
+ return !currentSingleVariant(product,expected);
+}
+/** Failed immutable intents may only retry without review when not invalidated. */
+export function canRetryPendingAdd(row:{phase:string;requiresReload?:boolean}|undefined):boolean{
+ return row?.phase==='failed'&&row.requiresReload!==true;
+}
+/** Retain invalidation across component remounts of the same projection;
+ * fresh reads construct new model instances. Never retain old objects strongly. */
+export function createCardProjectionInvalidation(){
+ const invalidated=new WeakSet<object>();
+ return {invalidate:(projection:object)=>invalidated.add(projection),requiresReload:(projection:object)=>invalidated.has(projection)};
+}
 function samePack(a:PackDetails|null|undefined,b:PackDetails|null|undefined){
  if(!a||!b)return !a&&!b;
  return a.reference_id===b.reference_id&&a.name===b.name&&a.selling_unit===b.selling_unit&&a.base_unit===b.base_unit&&a.quantity===b.quantity;

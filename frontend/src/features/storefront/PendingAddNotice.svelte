@@ -14,7 +14,7 @@
   <div class={['entry',{failed:row.phase==='failed'}]} role={row.phase==='failed'?'alert':'status'} aria-atomic="true">
    <div class="details"><strong>{row.message}</strong><span>{row.name}{row.configuration?' · '+row.configuration:''} · Số lượng {row.quantity}</span></div>
    <div class="actions">
-    {#if row.phase==='failed'}<Button compact variant="secondary" onclick={()=>retryAdd(row.id)}>Thử lại</Button><Button compact variant="secondary" onclick={()=>dismissAdd(row.id)}>Bỏ yêu cầu</Button>
+    {#if row.phase==='failed'}{#if row.requiresReload}<a href={'#/products/'+encodeURIComponent(row.slug)}>Xem lại sản phẩm</a>{:else}<Button compact variant="secondary" onclick={()=>retryAdd(row.id)}>Thử lại</Button>{/if}<Button compact variant="secondary" onclick={()=>dismissAdd(row.id)}>Bỏ yêu cầu</Button>
     {:else if row.phase==='success'}<Button compact variant="secondary" onclick={()=>dismissDetachedSuccess(row.id)}>Đóng thông báo</Button>{/if}
     <a href="#/cart">Xem giỏ hàng</a>
    </div>
