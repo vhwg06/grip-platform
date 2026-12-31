@@ -134,16 +134,17 @@ test('actual artifact validator rejects unknown enums and extra raw fields at al
   ];
   for(const value of invalid){
     const received=runValidator(value);
-    assert.notEqual(received.status,0);
+    assert.equal(received.error,undefined);
+    assert.equal(received.status,1);
     assert.ok(!received.stdout.includes(marker)&&!received.stderr.includes(marker));
   }
 });
 
 test('actual artifact validator keeps absent diagnosis and unobserved passing dispositions fail-closed',()=>{
   const missing={...summary(),results:[{...summary().results[0],diagnostics:[]}]};
-  assert.notEqual(runValidator(missing).status,0);
-  assert.notEqual(runValidator({...summary(),runnerDiagnostics:[]}).status,0);
+  assert.equal(runValidator(missing).status,1);
+  assert.equal(runValidator({...summary(),runnerDiagnostics:[]}).status,1);
   const unobservedPass={...summary(),counts:{passed:1},
     results:[{...summary().results[0],status:'passed',reportedErrorCount:0,diagnostics:[]}]};
-  assert.notEqual(runValidator(unobservedPass).status,0);
+  assert.equal(runValidator(unobservedPass).status,1);
 });
