@@ -1,8 +1,10 @@
 <script lang="ts">
   import Icon from './Icon.svelte';
+  import {defaultSignInChrome} from '../default-sign-in-chrome';
   import badge from './assets/badge.svg';
   let { cartCount = 0, active = '/catalog' }: { cartCount?: number; active?: string } = $props();
   let menuOpen = $state(false);
+  const signInChrome=$derived(defaultSignInChrome(active));
   const checkoutPath=$derived(active.split("?")[0].replace(/\/$/,""));
   const cartCheckout=$derived(/^\/(?:cart|checkout)(?:\/|$)/.test(checkoutPath));
   const checkoutCompleted=$derived(checkoutPath.startsWith("/checkout/success"));
@@ -33,6 +35,15 @@
       <a href="#/catalog" class="brand" aria-label="GRIP, trang chủ">GRIP</a>
       <span class="checkout-label">Checkout</span>
       {#if !checkoutCompleted}<a href="#/catalog" class="checkout-exit">Thoát</a>{/if}
+    </div>
+  {:else if signInChrome}
+    <div class="sign-in-bar">
+      <a href="#/catalog" class="brand" aria-label="GRIP, trang chủ">GRIP</a>
+      <nav class="sign-in-primary" aria-label="Điều hướng chính">{#each primary as link}
+        <a href={link.href} aria-current={currentOf(link.href)}>{link.label}</a>
+      {/each}</nav>
+      <a href={signInChrome.desktop.accountHref} class="sign-in-account">{signInChrome.desktop.accountLabel}</a>
+      <a href={signInChrome.mobile.backHref} class="sign-in-back">{signInChrome.mobile.backLabel}</a>
     </div>
   {:else}
   <div class="bar">
@@ -79,6 +90,20 @@
     .primary{display:grid;grid-template-columns:100px 130px auto;gap:0;justify-content:start;}
     .primary a:nth-child(3){margin-left:0;}
     .utility{gap:14px;padding-right:20px;}
+  }
+  /* Default Account sign-in, native frames 838:1442 and 840:2057. */
+  .sign-in-bar{height:63px;max-width:1440px;margin:auto;padding:0 clamp(32px,9.45vw,136px) 0 32px;display:flex;align-items:center}
+  .sign-in-bar .brand{flex:0 0 96px;margin:0}
+  .sign-in-primary{display:grid;grid-template-columns:112px 130px auto;align-items:center;font:var(--label);color:var(--muted)}
+  .sign-in-primary a,.sign-in-account{white-space:nowrap}
+  .sign-in-primary a:hover,.sign-in-account:hover{color:var(--accent)}
+  .sign-in-account{margin-left:auto;font:var(--label);padding:12px 0;color:var(--muted)}
+  .sign-in-back{display:none}
+  @media(max-width:800px){
+    .sign-in-bar{padding:0 20px;justify-content:space-between}
+    .sign-in-bar .brand{flex:0 1 auto}
+    .sign-in-primary,.sign-in-account{display:none}
+    .sign-in-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:82px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--subtle);color:var(--muted);font:var(--label);text-decoration:none}
   }
   .checkout-bar{display:flex;align-items:center;height:63px;max-width:1440px;margin:auto;padding:0 32px;gap:54px;font:var(--label)}
   .checkout-label{color:var(--accent)}

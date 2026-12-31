@@ -93,8 +93,8 @@
  .account-page .delivery-add-future-note{display:block}
 }
 
-/* Native composite-derived mobile default 840:2057. Keep the real header
-   and existing catalog-return link; no duplicate account-route loop. */
+/* Native composite-derived mobile default 840:2057. Implicit/contextual
+   Auth retains the existing catalog-return link and ordinary header. */
 .auth-grid .auth-mobile-help{display:none}
 @media(max-width:639px){
  .ab.auth-grid{padding:44px 24px 48px}
@@ -116,4 +116,16 @@
  .ab .membership-context-chooser .context-choice{padding:12px 19px}
  .ab .context-note{margin:0 0 8px}
  .ab .context-continue{width:100%}
+}
+
+/* Default sign-in alone uses the 64px focused header. Preserve the existing
+   desktop card top (120px) and the unchanged phone card top (108px). */
+#grip-main:has(.ab.auth-grid.focused-sign-in){min-height:calc(100dvh - 64px)}
+.ab.auth-grid.focused-sign-in .auth-card .auth-back{text-decoration:none}
+@media(min-width:801px){
+ .ab.auth-grid.focused-sign-in{padding-top:56px}
+}
+@media(max-width:800px){
+ /* The same catalog exit is already in the focused header at these widths. */
+ .ab.auth-grid.focused-sign-in .auth-card .auth-back{display:none}
 }

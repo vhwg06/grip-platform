@@ -18,7 +18,7 @@
 </script>
 {#if !ready}<section class="ab" aria-busy="true">Đang tải tài khoản…</section>
 {:else if error}<section class="ab stack" role="alert"><h1>Chưa thể tải tài khoản</h1><p>{error}</p><Button onclick={init}>Thử lại</Button></section>
-{:else if auth || (!$viewer && !shared && !reviews)}<Auth returnTo={url.searchParams.get('returnTo') ?? (auth?null:path)}/>
+{:else if auth || (!$viewer && !shared && !reviews)}<Auth {path} returnTo={url.searchParams.get('returnTo') ?? (auth?null:path)}/>
 {:else if reviews}{#key url.searchParams.get('product')}<Reviews {url}/>{/key}
 {:else if saved}{#if LIVE}<SavedLive {url}/>{:else}<Saved {url}/>{/if}
 {:else if business}{#if LIVE}<BusinessLive {url}/>{:else}<Business {url}/>{/if}
