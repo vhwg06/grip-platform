@@ -119,6 +119,63 @@ assert preview['typed_dimensions'][1]['definition_id']==sid and preview['gallery
 assert next(x for x in preview['variants'] if x['id']==v2)['technical'][0]['definition_id']==tech
 req(root+'/storefront-preview',guest=True,code=(401,403));req('/catalog/products/'+slug,guest=True,code=404)
 assert 'stock' not in str(list(preview['model'])) and all('stock' not in x for x in preview['variants'])
+
+# Public typed detail is a separate, anonymous observable read model from
+# the staff schema/preview and resolver POST. Use the same ready fixture.
+public_typed_client=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoProjectionRedirect())
+def public_typed_detail():
+    assert slug=='ban-kich-thuoc','public typed fixture slug mismatch'
+    assert projection_base.scheme=='http' and projection_base.hostname in ('127.0.0.1','localhost') and projection_base.port is not None
+    assert projection_base.path=='/api/v1' and projection_base.username is None and projection_base.password is None and not projection_base.query and not projection_base.fragment
+    url=base+'/catalog/products/'+urllib.parse.quote(slug,safe='')
+    try:
+        q=urllib.request.Request(url,method='GET',headers={'Accept':'application/json'})
+        with public_typed_client.open(q,timeout=10) as response:
+            status=response.status
+            same_target=response.geturl()==url
+            payload=response.read(131073)
+    except urllib.error.HTTPError as exc:
+        status=exc.code;exc.close()
+        raise AssertionError('public typed detail HTTP status '+str(status)) from None
+    except (urllib.error.URLError,OSError,ValueError):
+        raise AssertionError('public typed detail read failed') from None
+    assert status==200 and same_target,'public typed detail unexpected response'
+    assert len(payload)<=131072,'public typed detail exceeded bounded fixture response'
+    try: result=json.loads(payload)
+    except (ValueError,UnicodeError):
+        raise AssertionError('public typed detail invalid JSON') from None
+    assert isinstance(result,dict),'public typed detail invalid shape'
+    return result
+
+def assert_public_typed(default_id,available_ids,available_dims):
+    data=public_typed_detail()
+    model=data.get('model')
+    assert isinstance(model,dict) and model.get('id')==pid and model.get('slug')==slug,'public typed detail fixture model mismatch'
+    prices={v:1990000,v2:2190000}
+    assert model.get('default_variant_id')==default_id and model.get('price_vnd')==prices[default_id] and type(model.get('variant_count')) is int and model.get('variant_count')==len(available_ids),'public typed detail current default/price/count mismatch'
+    assert data.get('dimensions')==[] and isinstance(data.get('typed_dimensions'),list),'public typed detail missing canonical dimensions'
+    assert [(g['definition_id'],g['role'],[x['value'] for x in g['values']]) for g in data['typed_dimensions']]==available_dims,'public typed detail ordered available option values mismatch'
+    assert isinstance(data.get('variants'),list) and len(data['variants'])==len(available_ids),'public typed detail ready Variant count mismatch'
+    by_id={x['id']:x for x in data['variants']}
+    assert len(by_id)==len(available_ids) and set(by_id)==set(available_ids),'public typed detail ready Variant identity mismatch'
+    assert [(m['id'],m['path'],m['primary_image']) for m in data['gallery']]==[(m['id'],m['path'],m['primary_image']) for m in photo],'public typed detail ProductModel gallery order/primary mismatch'
+    assert model.get('image')==photo[0]['path'],'public typed detail ProductModel primary image mismatch'
+    for variant_id,x in by_id.items():
+        assert x.get('sku')==initial_typed[variant_id]['sku'] and x.get('typed_selection')==expected_selections[variant_id] and x.get('price_vnd')==prices[variant_id],'public typed detail stable SKU, selection or current price mismatch'
+        pack_data=x.get('pack_details')
+        assert x.get('pack')==four['name'] and isinstance(pack_data,dict),'public typed detail Pack identity missing'
+        assert all(pack_data.get(k)==value for k,value in {'reference_id':four['id'],'name':four['name'],'quantity':4,'selling_unit':'bộ','base_unit':'chiếc'}.items()),'public typed detail Pack composition or selling unit mismatch'
+        technical=x.get('technical')
+        if variant_id==v:
+            assert technical==[],'public typed detail attributed technical value to wrong Variant'
+            assert x.get('image')==photo[0]['path'] and x.get('gallery') is None,'public typed detail Variant without own image did not use ProductModel fallback'
+        else:
+            assert isinstance(technical,list) and len(technical)==1 and technical[0].get('definition_id')==tech and technical[0].get('value')=={'millimetres_scaled':200000000,'scale':1000000},'public typed detail exact scoped technical value missing'
+            assert x.get('image')==photo[1]['path'] and isinstance(x.get('gallery'),list) and len(x['gallery'])==1,'public typed detail assigned Variant gallery missing'
+            media=x['gallery'][0]
+            assert media.get('id')==photo[1]['id'] and media.get('path')==photo[1]['path'] and media.get('primary_image') is True,'public typed detail Variant primary image assignment mismatch'
+    return by_id
+
 # Core publication endpoint is the authoritative lifecycle path with revision and readiness.
 model=next(x for x in req('/admin/products') if x['id']==pid)
 req(root,'PUT',{**{k:model[k] for k in ('id','name','slug','category','description','price_vnd','stock','image','revision','default_variant_id')},'preserve_variants':True,'status':'published','variants':[]})
@@ -128,6 +185,7 @@ merch=req(root+'/merchandising','PUT',{'revision':merch['revision'],'status':'be
 assert req(root+'/merchandising','PUT',{'revision':merch['revision']-1,'status':None},409)['error']=='STALE_PRODUCT_MODEL'
 assert req(root+'/merchandising','PUT',{'revision':merch['revision'],'status':'flash-sale'},422)['error']=='INVALID_MERCHANDISING_STATUS'
 assert req('/catalog/products/'+slug,guest=True)['model']['merchandising']=='bestseller'
+before_public_typed=assert_public_typed(v,[v,v2],[(d['definition_id'],d['role'],d['values']) for d in ds])
 r=req(root+'/dimensions')['revision']
 assert [g['role'] for g in d['typed_dimensions']]==['finish','size','pack'] and d['dimensions']==[] and len(d['variants'])==2
 reso=lambda s:req('/catalog/products/'+slug+'/resolve','POST',{'dimensions':s},guest=True)
@@ -139,6 +197,8 @@ w=next(g for g in selection['typed_compatible'] if g['definition_id']==sid);asse
 assert req(root+'/typed-variants/'+v,'PUT',{'revision':r,'price_vnd':0,'stock':7,'active':False},409)['error']=='DEFAULT_VARIANT_NOT_SALE_READY'
 r=req(root+'/typed-variants/'+v,'PUT',{'revision':r,'price_vnd':0,'stock':7,'active':False,'default_variant_id':v2})['revision']
 assert reso(one)['variant'] is None and req('/catalog/products/'+slug,guest=True)['model']['default_variant_id']==v2
+after_public_typed=assert_public_typed(v2,[v2],[(fid,'finish',[coal['id']]),(sid,'size',[width(1200,'mm')]),(pak,'pack',[four['id']])])
+assert all(after_public_typed[v2][key]==before_public_typed[v2][key] for key in ('sku','typed_selection','price_vnd','pack','pack_details','technical','image','gallery')),'public typed detail surviving Variant changed after default replacement'
 final_typed=own_typed_snapshot(r)
 for variant_id in (v,v2):
     assert all(final_typed[variant_id][key]==initial_typed[variant_id][key] for key in ('sku','canonical','selection')),'typed fixture Variant identity changed'
@@ -162,4 +222,5 @@ assert len(req(rr+'/typed-variants')['variants'])==499
 # New dimension values expand the same schema without changing existing combinations.
 
 lim=limit_schema(32,32,lim);assert req(rr+'/combinations/preview','POST',{},422)['error']=='VARIANT_COMBINATION_LIMIT_EXCEEDED'
+print('PASS public typed Catalog detail: ordered available typed options, current default/price and stable ready Variant identity, exact Pack composition, scoped technical value and assigned/fallback media, inactive option/Variant exclusion with unchanged surviving Variant.',flush=True)
 print('PASS typed catalog: master/enum/number refs, exact unit equivalence, staged drafts, guarded schema revisions, stable SKU+tuple identity, selected generation w/ independent failures + retries, public default and compatible options, inactive exclusion.')
