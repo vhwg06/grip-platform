@@ -1,6 +1,7 @@
 <script lang="ts">
  import { onMount } from 'svelte'; import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
- import { products, formatPrice, type CatalogProduct } from '../storefront/catalog'; 
+ import { products, formatPrice, type CatalogProduct } from '../storefront/catalog';
+ import {savedPdpHref} from '../storefront/saved-pdp-selection'; 
  import {addSavedToCart} from './saved-cart';import {demoSelections,removeDemoSelection} from './cart-save';import { savedIds, refreshSaved, toggleSaved } from './saved'; import { LIVE, messageOf } from './api'; import { loadValue,saveValue,isRecord } from './storage';
  let {url}:{url:URL}=$props();
  type List={id:string;name:string;items:string[];share:string|null};
@@ -40,7 +41,7 @@
    <div class="row">{#if selected.share}<a class="link" href={'#/saved?share='+selected.share}>Mở bản chỉ đọc</a><Button variant="secondary" onclick={()=>setShare(false)}>Thu hồi liên kết</Button>{:else}<Button onclick={()=>setShare(true)}>Bật xem thử</Button>{/if}<Button variant="ghost" onclick={()=>mode=''}>Đóng</Button></div></div>{/if}
   {#if !visible.length&&!loading}<div class="stack sm"><h3>Chưa có sản phẩm</h3><a class="link" href="#/catalog">Khám phá danh mục</a></div>{/if}
   <div class="cards">{#each visible as {id,p,variant} (id+'|'+variant)}<article class="stack sm">{#if p}
-   <img class="item-picture" src={p.image} alt={p.name}/><h3>{p.name}</h3><p class="muted">{p.description}</p><strong>{formatPrice(p.price)}</strong><small>{variant?p.variants?.find(v=>v.id===variant)?.label??variant:p.options}</small><a class="link" href={'#/products/'+encodeURIComponent(p.id)}>Xem chi tiết</a>{#if variant||p.variants?.length===1}<Button onclick={async()=>{try{await addSavedToCart(p.slug??p.id,p.id,variant);note='Đã thêm lựa chọn vào giỏ hàng.'}catch(e){err=e instanceof Error?e.message:messageOf(e)}}}>Thêm vào giỏ hàng</Button>{/if}
+   <img class="item-picture" src={p.image} alt={p.name}/><h3>{p.name}</h3><p class="muted">{p.description}</p><strong>{formatPrice(p.price)}</strong><small>{variant?p.variants?.find(v=>v.id===variant)?.label??variant:p.options}</small><a class="link" href={savedPdpHref(p.id,p.slug??p.id,variant)}>Xem chi tiết</a>{#if variant||p.variants?.length===1}<Button onclick={async()=>{try{await addSavedToCart(p.slug??p.id,p.id,variant);note='Đã thêm lựa chọn vào giỏ hàng.'}catch(e){err=e instanceof Error?e.message:messageOf(e)}}}>Thêm vào giỏ hàng</Button>{/if}
   {:else}<h3>Sản phẩm không còn khả dụng</h3><small>Không thể mua sản phẩm này ở thời điểm hiện tại.</small>{/if}
    {#if !shareId}<button class="link" onclick={()=>variant?removeDemoSelection(id,variant):remove(id)}>Xóa khỏi danh sách</button>{#if lists.length>0&&!variant}<label>Thêm vào danh sách khác<select onchange={e=>{copyToList(id,e.currentTarget.value);e.currentTarget.value=''}}><option value="">Chọn danh sách</option>{#each lists.filter(x=>x.id!==selectedId) as l}<option value={l.id}>{l.name}</option>{/each}</select></label>{/if}{/if}
   </article>{/each}</div>

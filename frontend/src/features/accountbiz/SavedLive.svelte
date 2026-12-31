@@ -6,6 +6,7 @@
  import {savedProjection,type SavedProduct} from './product-projection';import {formatPrice,type Offer} from '../storefront/catalog';import {fetchOffers} from '../storefront/repository';import {savedOfferTargets,savedOfferForSelection,fetchSavedOfferBatches,nextSavedOfferExpiry,unexpiredSavedOffers} from './saved-offers';import {savedPurchaseState} from './saved-purchase-state';
  import {configurationWithoutPack,packName,packCompositionLabel} from '../commerce/purchase-labels';
  import {savedListNameInput,savedListNameText} from './saved-list-name';
+ import {savedPdpHref} from '../storefront/saved-pdp-selection';
  import {canAssignSavedSelection,canAssignOwnerSavedSelection} from './saved-list-assignment';
  type Selection={product_id:string;variant_id:string};type List={id:string;name:string;is_default:boolean;share_ref:string|null;items:string[];selections:Selection[]};
  let {url}:{url:URL}=$props();let selectedId=$derived(url.searchParams.get('list')??'default'),share=$derived(url.searchParams.get('share'));
@@ -136,8 +137,8 @@
  {/if}
  <div class={['hub-cards',{expanded:expanded||manage||!!share}]}>{#each visible as {product_id,variant_id,p,selected,offer,purchaseState,sourceListId,sourceGeneration,image,choice,pack,composition} (product_id+'|'+variant_id)}<article>
  {#if p}
- <a class="photo" href={'#/products/'+encodeURIComponent(p.slug)} aria-label={'Xem '+p.name}>{#if image}<img src={image} alt={p.name}/>{:else}<span>Chưa có ảnh</span>{/if}</a>
- <div class="card-copy"><h3>{p.name}</h3><p>{p.description}</p>{#if !variant_id||selected}{#if offer}<strong>Giá ưu đãi: {formatPrice(offer.effective)}</strong><small>Giá thường: <s>{formatPrice(offer.base)}</s> · Tiết kiệm {formatPrice(offer.base-offer.effective)}</small>{:else}<strong>{!variant_id&&p.variants.length>1?'Giá mặc định: ':''}{formatPrice(selected?.price_vnd??p.price)}</strong>{/if}{/if}<div class="card-bottom"><small>{p.variants.length} lựa chọn</small><a href={'#/products/'+encodeURIComponent(p.slug)}>Xem chi tiết</a></div>
+ <a class="photo" href={savedPdpHref(p.id,p.slug,variant_id)} aria-label={'Xem '+p.name}>{#if image}<img src={image} alt={p.name}/>{:else}<span>Chưa có ảnh</span>{/if}</a>
+ <div class="card-copy"><h3>{p.name}</h3><p>{p.description}</p>{#if !variant_id||selected}{#if offer}<strong>Giá ưu đãi: {formatPrice(offer.effective)}</strong><small>Giá thường: <s>{formatPrice(offer.base)}</s> · Tiết kiệm {formatPrice(offer.base-offer.effective)}</small>{:else}<strong>{!variant_id&&p.variants.length>1?'Giá mặc định: ':''}{formatPrice(selected?.price_vnd??p.price)}</strong>{/if}{/if}<div class="card-bottom"><small>{p.variants.length} lựa chọn</small><a href={savedPdpHref(p.id,p.slug,variant_id)}>Xem chi tiết</a></div>
  {#if variant_id}{#if selected}{#if choice}<small>Biến thể: {choice}</small>{/if}{#if pack}<small>Quy cách: {pack+(composition?' · '+composition:'')}</small>{/if}{#if purchaseState==='unavailable'}<small>Biến thể: Hiện chưa thể mua</small>{/if}{:else}<small>Biến thể: Không còn khả dụng</small>{/if}{:else if purchaseState==='unavailable'}<small>Sản phẩm hiện chưa thể mua</small>{:else if purchaseState==='requires-options'}<small>Chọn tùy chọn ở trang sản phẩm trước khi thêm vào giỏ.</small>{:else if purchaseState==='missing'}<small>Chưa có lựa chọn khả dụng</small>{/if}</div>
  {:else}<h3>Sản phẩm không còn khả dụng</h3><small>Không thể mua sản phẩm này từ danh mục hiện tại.</small>
  {#if !share&&linked}<small class="saved-reference">Tham chiếu đã lưu: {savedReference(product_id,variant_id)}</small>{/if}{/if}
