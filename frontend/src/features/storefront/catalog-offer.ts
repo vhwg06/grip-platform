@@ -16,11 +16,11 @@ export function currentCatalogOffer(offer:CatalogOffer|undefined,productId:strin
  return offer;
 }
 
-export type PDPAvailabilityEvidence={product:object;variant:object;requestedQty:number;reason:string|null};
-/** Only the current exact projection and request context can establish unavailability.
+export type PDPAvailabilityEvidence={product:object;variant:object;reason:string|null};
+/** Only the current exact projection can establish unavailability, independent of requested quantity.
  * A stock shortage is not loss of the public-ready selection. */
-export function currentPdpUnavailable(evidence:PDPAvailabilityEvidence|undefined,product:object,variant:object|undefined,requestedQty:number):boolean{
- return !!evidence&&!!variant&&evidence.product===product&&evidence.variant===variant&&evidence.requestedQty===requestedQty&&evidence.reason==='unavailable';
+export function currentPdpUnavailable(evidence:PDPAvailabilityEvidence|undefined,product:object,variant:object|undefined):boolean{
+ return !!evidence&&!!variant&&evidence.product===product&&evidence.variant===variant&&evidence.reason==='unavailable';
 }
 export type PDPPricePresentation={kind:'resolved';regular:number;display:number;offer:CatalogOffer|undefined}|{kind:'selection-required'|'unavailable'|'refresh-required'};
 /** A PDP price is the exact currently selected ready Variant's price, never a

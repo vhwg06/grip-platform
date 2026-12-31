@@ -74,12 +74,13 @@ test('PDP hides known stale projection prices until explicit refresh, without co
 });
 
 test('only exact current unavailable advisory hides PDP price; stock shortage and stale evidence keep current regular price',()=>{
- const product={id:'model'},selected={id:'variant',price_vnd:100000},evidence={product,variant:selected,requestedQty:2,reason:'unavailable'};
- const unavailable=currentPdpUnavailable(evidence,product,selected,2);
+ const product={id:'model'},selected={id:'variant',price_vnd:100000},evidence={product,variant:selected,reason:'unavailable'};
+ const unavailable=currentPdpUnavailable(evidence,product,selected);
  assert.equal(unavailable,true);
+ assert.equal(currentPdpUnavailable({...evidence,requestedQty:9},product,selected),true);
  assert.deepEqual(pdpPricePresentation('model',selected,bound,unavailable,false,false,before),{kind:'unavailable'});
- for(const [advisory,p,v,n] of [[undefined,product,selected,2],[evidence,{...product},selected,2],[evidence,product,{...selected},2],[evidence,product,{id:'alternate',price_vnd:120000},2],[evidence,product,selected,3],[{...evidence,reason:'out_of_stock'},product,selected,2],[{...evidence,reason:null},product,selected,2]]){
-  assert.equal(currentPdpUnavailable(advisory,p,v,n),false);
-  assert.deepEqual(pdpPricePresentation('model',selected,undefined,currentPdpUnavailable(advisory,p,v,n),false,false,before),{kind:'resolved',regular:100000,display:100000,offer:undefined});
+ for(const [advisory,p,v] of [[undefined,product,selected],[evidence,{...product},selected],[evidence,product,{...selected}],[evidence,product,{id:'alternate',price_vnd:120000}],[{...evidence,reason:'out_of_stock'},product,selected],[{...evidence,reason:null},product,selected]]){
+  assert.equal(currentPdpUnavailable(advisory,p,v),false);
+  assert.deepEqual(pdpPricePresentation('model',selected,undefined,currentPdpUnavailable(advisory,p,v),false,false,before),{kind:'resolved',regular:100000,display:100000,offer:undefined});
  }
 });
