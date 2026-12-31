@@ -34,6 +34,32 @@ export function defaultReplacementAcknowledgement(intent:DefaultReplacementInten
 export function defaultReplacementPostReadCurrent(scope:DefaultReplacementScope,now:GenerationContext,reloadSequence:number,ackRevision:number):boolean{
  return generationVisitCurrent(scope,now)&&now.readFresh&&!now.loading&&!now.disabled&&now.sequence===reloadSequence&&reloadSequence===scope.sequence+1&&ackRevision===scope.revision+1&&Number.isSafeInteger(now.revision)&&now.revision>=ackRevision;
 }
-export function defaultReplacementParentConfirmed(intent:DefaultReplacementIntent,now:GenerationContext,reloadSequence:number,ackRevision:number,observedDefaultId:string,parentReadCompleted:boolean):boolean{
- return parentReadCompleted&&defaultReplacementPostReadCurrent(intent.scope,now,reloadSequence,ackRevision)&&observedDefaultId===intent.payload.default_variant_id;
+export type DefaultReplacementParentRequest={productId:string;generation:number;sequence:number;schemaRevision:number};
+export type DefaultReplacementParentReadback={request:DefaultReplacementParentRequest;productId:string;modelRevision:number;defaultId:string|null};
+type ParentScope={productId:string;loadSequence:number;refreshSequence:number};
+type ParentContext=ParentScope&{alive:boolean;live:boolean;loading:boolean};
+export function defaultReplacementParentRequest(scope:DefaultReplacementScope,now:GenerationContext,reloadSequence:number,ackRevision:number):DefaultReplacementParentRequest|undefined{
+ if(!defaultReplacementPostReadCurrent(scope,now,reloadSequence,ackRevision))return;
+ return {productId:scope.productId,generation:scope.generation,sequence:reloadSequence,schemaRevision:now.revision};
+}
+export function defaultReplacementParentReadCurrent(scope:ParentScope,now:ParentContext):boolean{
+ return now.alive&&now.live&&!now.loading&&!!scope.productId&&scope.productId===now.productId&&scope.loadSequence===now.loadSequence&&scope.refreshSequence===now.refreshSequence;
+}
+/** Return evidence from the actual existing captured parent read, not its
+ * eventual prop value or a callback that may have swallowed a failure. */
+export function defaultReplacementParentReadback(request:DefaultReplacementParentRequest,scope:ParentScope,now:ParentContext,row:{id:string;revision:number;defaultVariantId?:string|null}|undefined):DefaultReplacementParentReadback|undefined{
+ if(!defaultReplacementParentReadCurrent(scope,now)||request.productId!==scope.productId||row?.id!==scope.productId||!Number.isSafeInteger(row.revision)||row.revision<1||!(row.defaultVariantId==null||typeof row.defaultVariantId==='string'))return;
+ return {request:{...request},productId:row.id,modelRevision:row.revision,defaultId:row.defaultVariantId??null};
+}
+export function defaultReplacementParentConfirmed(intent:DefaultReplacementIntent,now:GenerationContext,reloadSequence:number,ackRevision:number,readback:DefaultReplacementParentReadback|void):boolean{
+ const request=defaultReplacementParentRequest(intent.scope,now,reloadSequence,ackRevision);
+ return !!request&&!!readback&&!!readback.request&&readback.productId===request.productId&&readback.request.productId===request.productId&&readback.request.generation===request.generation&&readback.request.sequence===request.sequence&&readback.request.schemaRevision===request.schemaRevision&&Number.isSafeInteger(readback.modelRevision)&&readback.modelRevision>0&&readback.defaultId===intent.payload.default_variant_id;
+}
+/** Cancelling or reopening a selling form does not resolve an uncertain
+ * outcome on that row. Only leave its visit or finish a coherent read. */
+export function defaultReplacementUncertaintyBlocks(scope:DefaultReplacementScope|null,now:GenerationContext,variantId:string):boolean{
+ return !!scope&&generationVisitCurrent(scope,now)&&scope.variantId===variantId;
+}
+export function defaultReplacementUncertaintyClearedOnRead(scope:DefaultReplacementScope|null,now:GenerationContext):boolean{
+ return !!scope&&generationVisitCurrent(scope,now)&&now.readFresh&&!now.loading&&!now.disabled&&now.sequence>scope.sequence&&Number.isSafeInteger(now.revision)&&now.revision>=scope.revision;
 }
