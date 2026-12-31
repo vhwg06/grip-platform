@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -147,4 +147,21 @@ test('actual artifact validator keeps absent diagnosis and unobserved passing di
   const unobservedPass={...summary(),counts:{passed:1},
     results:[{...summary().results[0],status:'passed',reportedErrorCount:0,diagnostics:[]}]};
   assert.equal(runValidator(unobservedPass).status,1);
+});
+
+
+test('actual artifact validator rejects same-total wrong disposition buckets and a contradictory passing outcome',()=>{
+  const wrongBuckets=runValidator({...summary(),counts:{skipped:1}});
+  assert.equal(wrongBuckets.status,1);
+  assert.match(wrongBuckets.stderr,/Runner status buckets do not match actual result dispositions/);
+  const ids=JSON.parse(readFileSync(new URL('./approved-cases.json',import.meta.url),'utf8')).cases.map(item=>item.id);
+  const skipped=ids.map(title=>({title,status:'skipped',expectedStatus:'skipped',durationMs:0,reportedErrorCount:0,diagnostics:[]}));
+  // Exactly 18 approved statuses and counts; only the outcome is inconsistent.
+  const full={...summary(),outcome:'passed',completed:18,runnerErrors:0,runnerDiagnostics:[],counts:{skipped:18},results:skipped};
+  const failedResult={...full,counts:{failed:1,skipped:17},results:[summary().results[0],...skipped.slice(1)]};
+  for(const value of [failedResult,{...full,runnerErrors:1,runnerDiagnostics:[safeObserved]}]){
+    const received=runValidator(value);
+    assert.equal(received.status,1);
+    assert.match(received.stderr,/Passing runner outcome contradicts observed failures/);
+  }
 });
