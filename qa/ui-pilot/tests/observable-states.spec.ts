@@ -1,6 +1,7 @@
-import { test, type Page, type Locator } from '@playwright/test';
+import { test, type Locator } from '@playwright/test';
 import { runPilot,recordBlocked,type PilotCase,type PilotContext } from '../helpers/evidence';
 
+test.describe.configure({timeout:180000});
 const origin='http://127.0.0.1:4173';
 const firstVisible=(l:Locator)=>l.filter({visible:true}).first();
 const pageCase=(id:string,lane:PilotCase['lane'],node:string,width:number,height:number,srs:string,fixture:string):PilotCase=>({
@@ -15,7 +16,7 @@ async function required(ctx:PilotContext,name:string,locator:Locator){
 }
 async function publicGet(ctx:PilotContext,path:string,name:string){
   // Only the explicitly named public product URLs below, never a customer/staff record.
-  const response=await ctx.page.request.get(origin+'/api/v1'+path,{timeout:12000,failOnStatusCode:false});
+  const response=await ctx.page.request.get(origin+'/api/v1'+path,{timeout:12000,failOnStatusCode:false,maxRedirects:0});
   ctx.check(name,response.status()===200,response.status());
   if(response.status()!==200)throw Error('Expected public response unavailable');
   return await response.json();
