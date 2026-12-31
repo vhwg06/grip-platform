@@ -156,6 +156,66 @@ for(const [label,width,height,parent,node] of [['desktop',720,480,720,'1002:9844
   }));
 }
 
+// Guest default sign-in is a focused shell on both approved viewports.
+// These checks observe the existing rendered links only; they never follow them.
+async function checkGuestSignInChrome(ctx:PilotContext,label:'desktop'|'mobile'){
+  const page=ctx.page;
+  if(!ctx.check('guest-default-sign-in-route',page.url()===origin+'/#/account/sign-in'))return;
+  const headers=page.getByRole('banner').filter({visible:true});
+  const headerCount=await headers.count();
+  ctx.check('guest-visible-banner-count',headerCount===1,headerCount);
+  if(headerCount!==1)return;
+  const header=headers.first();
+  const visibleLink=(root:Locator,name:string|RegExp)=>root.getByRole('link',{name,exact:typeof name==='string'}).filter({visible:true});
+  async function checkLink(root:Locator,name:string|RegExp,key:string,href:string,text?:string){
+    const links=visibleLink(root,name), count=await links.count();
+    ctx.check(key+'-visible-count',count===1,count);
+    if(count!==1)return;
+    const link=links.first();
+    ctx.check(key+'-destination',await link.getAttribute('href')===href);
+    // Observe only equality, never record raw page text or URLs.
+    if(text!==undefined)ctx.check(key+'-visible-label',(await link.innerText()).trim()===text);
+  }
+  await checkLink(header,'GRIP, trang chủ','guest-header-brand','#/catalog');
+  for(const [key,name] of [['search','Tìm kiếm'],['saved','Đã lưu'],['cart',/^Giỏ hàng(?:,.*)?$/i]] as const){
+    const count=await visibleLink(header,name).count();
+    ctx.check('guest-header-no-'+key,count===0,count);
+  }
+  const menuCount=await header.getByRole('button',{name:/^(?:Mở|Đóng) menu$/i}).filter({visible:true}).count();
+  ctx.check('guest-header-no-menu-toggle',menuCount===0,menuCount);
+  const nav=header.getByRole('navigation',{name:'Điều hướng chính',exact:true}).filter({visible:true});
+  const navCount=await nav.count();
+  const main=page.getByRole('main').filter({visible:true});
+  const mainCount=await main.count();
+  ctx.check('guest-main-visible-count',mainCount===1,mainCount);
+  const backName=/^(?:←\s*)?Quay lại$/i;
+  if(label==='desktop'){
+    ctx.check('guest-desktop-primary-navigation-visible',navCount===1,navCount);
+    if(navCount===1){
+      await checkLink(nav.first(),'Khám phá','guest-desktop-explore','#/catalog');
+      await checkLink(nav.first(),'Bộ sưu tập','guest-desktop-collections','#/collections');
+      await checkLink(nav.first(),'Về GRIP','guest-desktop-about','#/content');
+    }
+    // Existing Account utility is now a text link, not the old icon-only link.
+    await checkLink(header,'Tài khoản','guest-desktop-account','#/account','Tài khoản');
+    const topBackCount=await visibleLink(header,backName).count();
+    ctx.check('guest-desktop-no-mobile-header-back',topBackCount===0,topBackCount);
+    // Check existing Catalog escape behavior, not the ambiguous Figma back label.
+    if(mainCount===1)await checkLink(main.first(),backName,'guest-desktop-card-back','#/catalog');
+  }else{
+    ctx.check('guest-mobile-no-desktop-navigation',navCount===0,navCount);
+    const accountCount=await visibleLink(header,'Tài khoản').count();
+    ctx.check('guest-mobile-no-desktop-account',accountCount===0,accountCount);
+    await checkLink(header,'Quay lại','guest-mobile-header-back','#/catalog','Quay lại');
+    const allBackCount=await page.getByRole('link',{name:backName}).filter({visible:true}).count();
+    ctx.check('guest-mobile-only-one-visible-back',allBackCount===1,allBackCount);
+    if(mainCount===1){
+      const count=await visibleLink(main.first(),backName).count();
+      ctx.check('guest-mobile-no-visible-card-back',count===0,count);
+    }
+  }
+}
+
 for(const [label,width,node] of [['desktop',1440,'838:1442'],['mobile',390,'840:2057']] as const){
   const c=pageCase('guest-sign-in-'+label,'account',node,width,760,'ACC-PUB-001/002; account guest entry',guestFixture);
   test(c.id,async({page,browser})=>runPilot(c,page,browser,async ctx=>{
@@ -167,6 +227,7 @@ for(const [label,width,node] of [['desktop',1440,'838:1442'],['mobile',390,'840:
     ctx.check('guest-fields-empty',await email.inputValue()===''&&await pass.inputValue()==='');
     ctx.check('email-required',await email.evaluate(el=>(el as HTMLInputElement).required));
     ctx.check('password-required',await pass.evaluate(el=>(el as HTMLInputElement).required));
+    await checkGuestSignInChrome(ctx,label);
     return {afterCapture:async()=>{
       await email.focus();
       let reached=false;

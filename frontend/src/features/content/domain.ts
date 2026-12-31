@@ -100,11 +100,17 @@ export function canSaveDraft(working:boolean,uncertain:boolean,conflict:boolean,
 }
 export const blank=():Doc=>({slug:'',title:'',summary:'',kind:'article',tags:[],blocks:[{kind:'paragraph',value:''}],seo_title:'',seo_description:''});
 export const uploadedMedia=(v:string)=>/^media:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v);
+// Match backend content.rs valid_media for local editorial assets. This is
+// shape validation only; it does not probe resources or change media access.
+function localEditorialAssetPath(value:string):boolean{
+  return value.startsWith('/assets/')&&!value.includes('..')&&!value.includes('//')&&
+    !/[^A-Za-z0-9/_\-.]/.test(value)&&['.png','.jpg','.jpeg','.webp','.avif'].some(ext=>value.endsWith(ext));
+}
 /** A draft image may be reviewed before its author supplies a meaningful alternative.
  * Preview labels the missing description explicitly; public projection stays strict. */
 export function editorialMediaProjection(block:Block,preview=false):{value:string;alt:string}|undefined{
   if(block.kind!=='media'||!preview&&!block.alt?.trim())return;
-  if(!uploadedMedia(block.value)&&!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(block.value))return;
+  if(!uploadedMedia(block.value)&&!localEditorialAssetPath(block.value))return;
   return {value:block.value,alt:block.alt?.trim()?block.alt:'Ảnh bản nháp chưa có mô tả thay thế'};
 }
 const codePointLength=(value:string)=>Array.from(value).length;
@@ -137,7 +143,7 @@ function documentIssues(d:Doc,complete:boolean,productIds:readonly string[]|unde
     if(b.alt!=null&&codePointLength(b.alt)>500)errors.push('Khối '+(index+1)+(b.kind==='media'?' (Hình ảnh)':'')+': mô tả thay thế tối đa 500 ký tự. Rút ngắn mô tả.');
     if(b.kind==='media'){
       const field='Khối '+(index+1)+' (Hình ảnh): ';
-      if((b.value || complete) && !uploadedMedia(b.value) && !/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(b.value))
+      if((b.value || complete) && !uploadedMedia(b.value) && !localEditorialAssetPath(b.value))
         errors.push(field+'chọn ảnh đã tải lên hoặc nhập đường dẫn tài nguyên ảnh hợp lệ.');
       if(complete && !b.alt?.trim())
         errors.push(field+'nhập mô tả thay thế cho ảnh.');
