@@ -52,8 +52,11 @@ async fn login_ok(a:&App,h:&HeaderMap,guest:&Session,p:Profile,code:StatusCode)-
  let version:i64=sqlx::query_scalar("SELECT auth_version FROM accounts WHERE id=$1 AND account_state='active'").bind(p.id).fetch_one(&a.db).await?;let token=rotate_session(a,cookie_id(h,USER_COOKIE),&Session{owner:p.id,member:true,version}).await?;
  let mut resp=(code,Json(p)).into_response();set_cookie(&mut resp,a,USER_COOKIE,&token.to_string(),604800,"/api/v1");Ok(resp)
 }
+fn password_change_shape_valid(d:&PasswordChange)->bool{
+ (12..=128).contains(&d.new_password.len())&&d.current_password.len()<=128&&d.current_password!=d.new_password
+}
 pub async fn change_password(State(a):State<App>,Extension(s):Extension<Session>,h:HeaderMap,Json(d):Json<PasswordChange>)->Result<Response>{
- let id=require_member(&s)?;if !(12..=128).contains(&d.new_password.len())||d.current_password.len()>128||d.current_password==d.new_password{return Err(bad("Kiểm tra mật khẩu hiện tại và mật khẩu mới (12–128 byte)."))}
+ let id=require_member(&s)?;if !password_change_shape_valid(&d){return Err(bad("Kiểm tra mật khẩu hiện tại và mật khẩu mới (12–128 byte)."))}
  limit(&a,format!("grip:change:{id}"),8,300).await?;
  let prior:String=sqlx::query_scalar("SELECT password_hash FROM accounts WHERE id=$1").bind(id).fetch_one(&a.db).await?;
  if !verified(&a,d.current_password,prior.clone()).await?{return Err(unauth())}
@@ -97,3 +100,28 @@ pub async fn staff_login(State(a):State<App>,h:HeaderMap,Json(b):Json<StaffLogin
  let mut r=StatusCode::NO_CONTENT.into_response();set_cookie(&mut r,&a,ADMIN_COOKIE,&id.to_string(),3600,"/api/v1/admin");Ok(r)
 }
 pub async fn staff_logout(State(a):State<App>,h:HeaderMap)->Result<Response>{if let Some(id)=cookie_id(&h,ADMIN_COOKIE){let _:usize=a.cache.clone().del(format!("grip:staff:{id}")).await?;}let mut r=StatusCode::NO_CONTENT.into_response();set_cookie(&mut r,&a,ADMIN_COOKIE,"",0,"/api/v1/admin");Ok(r)}
+
+
+#[cfg(test)]
+mod credential_shape_tests{
+ use super::*;
+ fn change(current:&str,next:&str)->PasswordChange{PasswordChange{current_password:current.into(),new_password:next.into()}}
+ // Shape only. No credential verification, authentication, session or account
+ // operation is executed by these pure tests.
+ #[test]fn new_credential_shape_uses_exact_inclusive_utf8_byte_bounds(){
+  let current="synthetic-current";
+  for n in [12,128]{assert!(password_change_shape_valid(&change(current,&"a".repeat(n))))}
+  for n in [11,129]{assert!(!password_change_shape_valid(&change(current,&"a".repeat(n))))}
+  assert!(password_change_shape_valid(&change(current,&"é".repeat(6))));
+  assert!(!password_change_shape_valid(&change(current,&"é".repeat(5))));
+  assert!(password_change_shape_valid(&change(current,&"😀".repeat(32))));
+  assert!(!password_change_shape_valid(&change(current,&"😀".repeat(33))));
+ }
+ #[test]fn current_credential_shape_bound_and_inequality_preserve_exact_input(){
+  assert!(password_change_shape_valid(&change(&"é".repeat(64),"synthetic-new")));
+  assert!(!password_change_shape_valid(&change(&"é".repeat(65),"synthetic-new")));
+  assert!(!password_change_shape_valid(&change("synthetic-same","synthetic-same")));
+  assert!(password_change_shape_valid(&change("synthetic-same ","synthetic-same")));
+  assert!(password_change_shape_valid(&change(&"é".repeat(6),&"e\u{301}".repeat(6))));
+ }
+}
