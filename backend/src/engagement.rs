@@ -287,8 +287,8 @@ mod projection_tests{
   assert_eq!(public_review_page(vec![],0,None,"rev-empty".into(),0,20),json!({"count":0,"average":null,"revision":"rev-empty","reviews":[],"next_offset":null}));
   let time="2026-01-01T00:00:00Z".parse::<DateTime<Utc>>().unwrap();
   let r=Review{id:Uuid::from_u128(2),product_id:"model".into(),rating:4,title:"T".into(),body:"B".into(),state:"published".into(),submitted_at:time,published_at:Some(time)};
-  let page=public_review_page(vec![r],3,Some(4.5),"rev-populated".into(),0,1);
-  assert_eq!(page["count"],3);assert_eq!(page["average"],4.5);assert_eq!(page["reviews"].as_array().unwrap().len(),1);
+  let page=public_review_page(vec![r],4,Some(4.5),"rev-populated".into(),0,1);
+  assert_eq!(page["count"],4);assert_eq!(page["average"],4.5);assert_eq!(page["reviews"].as_array().unwrap().len(),1);
   assert_eq!(page["next_offset"],1);assert_eq!(page["revision"],"rev-populated");
  }
 }
