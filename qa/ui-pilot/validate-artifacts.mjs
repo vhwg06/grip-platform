@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {existsSync, lstatSync, readdirSync, readFileSync, appendFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import {loadApproved} from './approved-scope.mjs';
 
 // The public-repository artifact lane is fail-closed. Never include raw report,
 // tracing, logs, storage state, environment, or arbitrary files.
@@ -15,7 +16,17 @@ const evidencePattern = new RegExp('^(' + idPattern + ')\\.evidence\\.json$');
 const hash40 = /^[a-f0-9]{40}$/;
 const hash64 = /^[a-f0-9]{64}$/;
 const resultStatuses = new Set(['passed','failed','timedOut','skipped','interrupted']);
-const evidenceStatuses = new Set(['PASS_SCOPED','FAIL','PARTIAL','UNTESTED','FIXTURE_BLOCKED']);
+const functionalStatuses = new Set(['PASS_SCOPED','FAIL','UNTESTED','FIXTURE_BLOCKED']);
+const visualStatuses = new Set(['PARTIAL','UNTESTED','FIXTURE_BLOCKED']);
+const {byId:approved}=loadApproved();
+let manifestNodes;
+function referenceFor(nodeId) {
+  if (!manifestNodes) {
+    const manifest=JSON.parse(readFileSync(resolve('../../figma/meta/manifest.json'),'utf8'));
+    manifestNodes=new Map(manifest.nodes.map(node=>[node.id,node]));
+  }
+  return manifestNodes.get(nodeId);
+}
 
 const ensure = (condition, message) => assert.ok(condition, message);
 function keys(value, allowed) {
@@ -42,9 +53,10 @@ function identity(value) {
 function evidence(value, caseId) {
   keys(value, ['schema','caseId','lane','candidateSha','candidateTree','referenceTree','nodeId','srs','fixture','functional','visual','accessibility','viewport','capture','reference','comparison','checks','axe','network','blockReason','browser']);
   identity(value);
-  ensure(value.caseId === caseId, 'Evidence case ID mismatch');
-  ensure(value.schema === 1 && ['storefront','account','content-admin'].includes(value.lane), 'Invalid evidence schema or lane');
-  if (value.nodeId != null) ensure(typeof value.nodeId === 'string' && /^\d+:\d+$/.test(value.nodeId), 'Invalid Figma node identity');
+  const planned=approved.get(caseId);
+  ensure(planned && value.caseId === caseId, 'Unapproved evidence case ID');
+  ensure(value.schema === 1 && value.lane===planned.lane && value.nodeId===planned.node && value.srs===planned.srs && value.fixture===planned.fixture, 'Evidence case/lane/node/SRS/fixture mismatch');
+  ensure(value.viewport && value.viewport.width===planned.viewport.width && value.viewport.height===planned.viewport.height && value.viewport.deviceScaleFactor===planned.viewport.deviceScaleFactor, 'Evidence viewport mismatch');
   if (value.browser != null) {
     keys(value.browser, ['name','version']);
     ensure(value.browser.name === 'chromium', 'Unexpected pilot browser');
@@ -56,11 +68,15 @@ function evidence(value, caseId) {
     ensure(value.srs.length <= 20, 'Too many SRS references');
     for (const item of value.srs) safeString(item);
   } else if (value.srs != null) safeString(value.srs);
-  for (const key of ['functional','visual','accessibility']) ensure(evidenceStatuses.has(value[key]), 'Invalid evidence status');
+  ensure(functionalStatuses.has(value.functional) && functionalStatuses.has(value.accessibility) && visualStatuses.has(value.visual), 'Invalid scoped evidence status');
+  if (planned.blocked) {
+    ensure(value.functional==='FIXTURE_BLOCKED' && value.visual==='FIXTURE_BLOCKED' && value.accessibility==='FIXTURE_BLOCKED' && value.blockReason===planned.blocked, 'Blocked-only case cannot be accepted');
+    ensure(value.capture===null && value.reference===null && value.comparison===null && value.browser==null && value.checks?.length===0 && value.axe?.length===0 && value.network?.blockedExternal===0 && value.network?.blockedMutation===0, 'Blocked-only case cannot contain runtime interaction');
+  }
   fields(value.viewport, ['width','height','deviceScaleFactor']);
   if (value.capture != null) {
     keys(value.capture, ['scope','width','height','box','sha256']);
-    ensure(['page','panel','page-fallback'].includes(value.capture.scope), 'Invalid capture scope');
+    ensure(planned.scope==='page'?value.capture.scope==='page':['panel','page-fallback'].includes(value.capture.scope), 'Capture scope differs from approved case');
     for (const key of ['width','height']) if (value.capture[key] != null) primitive(value.capture[key]);
     if (value.capture.sha256 != null) ensure(hash64.test(value.capture.sha256), 'Invalid capture digest');
     fields(value.capture.box, ['x','y','width','height']);
@@ -69,12 +85,22 @@ function evidence(value, caseId) {
     keys(value.reference, ['path','sha256','renderSha256','width','height','format']);
     if (value.reference.path != null) {
       safeString(value.reference.path, 600);
+      const original=referenceFor(planned.node);
+      ensure(original?.status==='exported' && original.format==='SVG' && original.bounds.width===planned.native.width && original.bounds.height===planned.native.height && value.reference.path==='figma/'+original.outputPath, 'Reference path differs from approved Figma node');
       ensure(value.reference.path.startsWith('figma/') && value.reference.path.endsWith('.svg') && !value.reference.path.split('/').includes('..'), 'Invalid reference path');
     }
     for (const key of ['sha256','renderSha256']) if (value.reference[key] != null) ensure(hash64.test(value.reference[key]), 'Invalid reference digest');
-    for (const key of ['width','height','format']) if (value.reference[key] != null) primitive(value.reference[key]);
+    ensure(value.reference.width===planned.native.width && value.reference.height===planned.native.height && value.reference.format==='SVG_DERIVED_PNG', 'Native reference dimensions/format mismatch');
   }
   fields(value.comparison, ['changedPixels','totalPixels','ratio','threshold','dimensionsMatch','autoWithinThreshold']);
+  if (value.comparison != null) {
+    const c=value.comparison;
+    ensure(value.capture && value.reference && value.capture.scope===planned.scope, 'Comparison is not the approved capture scope');
+    const total=Math.max(value.capture.width,value.reference.width)*Math.max(value.capture.height,value.reference.height);
+    const dimensionsMatch=value.capture.width===value.reference.width && value.capture.height===value.reference.height;
+    ensure(Number.isInteger(c.changedPixels) && c.changedPixels>=0 && c.changedPixels<=total && c.totalPixels===total && c.ratio===c.changedPixels/total && c.threshold===0.1 && c.dimensionsMatch===dimensionsMatch && c.autoWithinThreshold===(dimensionsMatch && c.ratio<=0.001), 'Inconsistent diagnostic comparison');
+  }
+  if (value.visual==='PARTIAL') ensure(value.capture && value.reference && value.comparison, 'Visual partial needs actual comparison evidence');
   if (value.checks != null) {
     ensure(Array.isArray(value.checks) && value.checks.length <= 60, 'Invalid check count');
     for (const check of value.checks) {
@@ -89,6 +115,8 @@ function evidence(value, caseId) {
     for (const finding of value.axe) fields(finding, ['id','impact','nodeCount']);
   }
   fields(value.network, ['blockedExternal','blockedMutation']);
+  if (value.functional==='PASS_SCOPED') ensure(value.browser && Array.isArray(value.checks) && value.checks.length>0 && value.checks.every(check=>check.passed===true) && value.network?.blockedMutation===0, 'Functional scoped pass missing observed checks');
+  if (value.accessibility==='PASS_SCOPED') ensure(value.browser && Array.isArray(value.axe) && value.axe.length===0, 'Accessibility scoped pass cannot contain violation evidence');
 }
 function runnerSummary(value) {
   keys(value, ['candidateSha','candidateTree','figmaTree','outcome','planned','completed','runnerErrors','counts','results','limitation']);
@@ -96,14 +124,20 @@ function runnerSummary(value) {
   ensure(value.figmaTree === process.env.PILOT_REF_TREE && hash40.test(value.figmaTree ?? ''), 'Runner Figma tree mismatch');
   ensure(['passed','failed','timedout','interrupted'].includes(value.outcome), 'Invalid runner outcome');
   for (const key of ['planned','completed','runnerErrors']) ensure(Number.isInteger(value[key]) && value[key] >= 0, 'Invalid runner count');
-  ensure(value.planned >= 12 && value.planned <= 20 && value.completed <= value.planned, 'Pilot discovery outside approved test scope');
+  ensure(value.planned === approved.size && value.completed <= value.planned, 'Pilot discovery outside approved exact case inventory');
+  if (value.outcome==='passed') ensure(value.completed===value.planned, 'Passing runner did not complete all approved cases');
   keys(value.counts, [...resultStatuses]);
   for (const count of Object.values(value.counts)) ensure(Number.isInteger(count) && count >= 0, 'Invalid status count');
   ensure(Object.values(value.counts).reduce((sum,count) => sum + count, 0) === value.completed, 'Runner counts do not reconcile');
   ensure(Array.isArray(value.results) && value.results.length === value.completed, 'Invalid runner result count');
+  const seen=new Set();
   for (const result of value.results) {
     keys(result, ['title','status','expectedStatus','durationMs']);
     safeString(result.title);
+    const planned=approved.get(result.title);
+    ensure(planned && !seen.has(result.title), 'Unapproved or repeated runner case');
+    seen.add(result.title);
+    if (planned.blocked) ensure(result.status==='skipped' || result.status==='interrupted', 'Blocked-only case cannot pass or execute');
     ensure(resultStatuses.has(result.status) && resultStatuses.has(result.expectedStatus), 'Invalid test status');
     ensure(Number.isFinite(result.durationMs) && result.durationMs >= 0, 'Invalid test duration');
   }
@@ -144,7 +178,7 @@ if (!existsSync(directory)) {
         else runnerSummary(value);
       }
     }
-    ensure(cases.size <= 20 && images.every(image => cases.has(image.id)), 'Unmatched screenshots or excessive case count');
+    ensure(cases.size <= approved.size && images.every(image => cases.has(image.id)), 'Unmatched screenshots or excessive case count');
     for (const image of images) {
       const entry = cases.get(image.id);
       if (image.kind === 'actual') ensure(entry.capture?.sha256 === image.sha256, 'Actual screenshot hash mismatch');
