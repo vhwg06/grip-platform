@@ -8,7 +8,7 @@
   import {createPlacementReceiptHandoff} from './placement-receipt-handoff';
   import type {CartLine} from './domain';
   import { cartLines,cartSubtotal,updateQuantity,removeLine,placeMockOrder,consumeCart,orders,replaceCart } from './cart';
-  import { draft,startDraft,navigate,toView,checkoutComplete,errText } from './order-view';
+  import { draft,resetCheckoutDraft,navigate,toView,checkoutComplete,errText } from './order-view';
   import { money } from './domain';
   import {ServiceError,isOrderEmailValid,type OrderService,type ApiOrder,type TenderMethod} from './api';
   import Delivery from './Delivery.svelte';
@@ -220,7 +220,7 @@
         if(get(acceptedQuote)?.id!==reviewed.id||!handoffReviewCanPlace(reviewed,get(handoffAcknowledgedQuote)))throw Error('Báo giá hoặc xác nhận đã thay đổi. Vui lòng kiểm tra lại.');
         order=await api.place(submitted,{customer_name:$draft.customer_name,phone:$draft.phone,customer_email:$draft.email,delivery_address:isPickup?'':$draft.delivery_address,note:[!isPickup&&$draft.recipient.trim()?'Người nhận: '+$draft.recipient.trim():'',$draft.note].filter(Boolean).join('; ')},reviewed.id,$tender,$tenderAttempt?.id,handoffRevalidationAccepted(reviewed,get(handoffAcknowledgedQuote)));consumeCart(submitted);}
       else {const p=demoPricing(get(cartSubtotal),get(couponCode));if(p.coupon_error)throw new Error(couponErrors[p.coupon_error]);order=toView(placeMockOrder('standard',0,p.coupon_discount_vnd,get(couponCode)));}
-      placementReceiptHandoff.remember(order,receiptActor);draft.set(startDraft());clearCheckout();navigate('/checkout/success/'+encodeURIComponent(order.id));
+      placementReceiptHandoff.remember(order,receiptActor);resetCheckoutDraft();clearCheckout();navigate('/checkout/success/'+encodeURIComponent(order.id));
     }catch(e){if(e instanceof ServiceError&&e.status===409){acceptedQuote.set(null);message=errText(e)+' Vui lòng kiểm tra lại báo giá hiện tại.';}else message=errText(e)}finally{busy=false;}
   }
 </script>

@@ -5,17 +5,18 @@
   import type {OrderService} from './api';
   import {cartLines} from './cart';
   import type {CartLine} from './domain';
-  import {money} from './domain'; import {draft,errText} from './order-view';
+  import {money} from './domain'; import {draft,errText,checkoutDeliveryIntent} from './order-view';
   import {onMount,type Snippet} from 'svelte';
   import {get} from 'svelte/store';
   import {reconcileDeliverySelection} from './delivery-selection';
   import {readCheckoutAccountResource} from './checkout-account-read';
-  import {savedAddressNeedsConfirmation,savedAddressChoicePending} from './saved-address-choice';
+  import {savedAddressNeedsConfirmation,savedAddressChoicePending,copySavedDeliveryAddress} from './saved-address-choice';
   import {viewer,refreshViewer} from '../accountbiz/session';
   import type {BuyerFieldErrors} from './buyer-validation';
   let {api,children,errors,addressChoicePending=$bindable(false)}:{api:OrderService;children?:Snippet;errors?:BuyerFieldErrors;addressChoicePending?:boolean}=$props();
   let options=$state<DeliveryOption[]>([]),error=$state(''),pending=$state(false),retry=$state(0),selectionNotice=$state('');
   let business=$state<{id:string;name:string;status:string}[]>([]),addresses=$state<{id:string;label:string;contact:string;address:string;primary:boolean}[]>([]);
+  let addressesOwner=$state<string|null>(null);
   let chosenAddress=$state(''),offeredAddress=$state(''),addressNotice=$state(''),addressLoading=$state(true),businessLoaded=$state(false);
   let viewerVerified=$state(false),viewerFailed=$state(false),businessFailed=$state(false),addressFailed=$state(false),businessRetry=$state(0),addressRetry=$state(0);
   const option=$derived(options.find(o=>o.id===$fulfillment.option_id&&o.zone===$fulfillment.zone));
@@ -44,20 +45,25 @@
   });
   $effect(()=>{
     const id=$viewer?.id;void addressRetry;
-    addresses=[];chosenAddress='';offeredAddress='';addressNotice='';addressFailed=false;
+    addresses=[];addressesOwner=null;chosenAddress='';offeredAddress='';addressNotice='';addressFailed=false;
     if(!viewerVerified)return;
     if(!id){addressLoading=false;return;}
     let active=true;addressLoading=true;
     void readCheckoutAccountResource(()=>api.addresses(),result=>{
       addressLoading=false;
       if(result.status==='error'){addressFailed=true;return;}
-      addresses=result.data;
-      const preferred=result.data.find(a=>a.primary);
-      if(preferred&&!$draft.delivery_address.trim()&&!$draft.recipient.trim()){
-        applyAddress(preferred.id);addressNotice='Đã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.';
-      }
+      addresses=result.data;addressesOwner=id;
     },()=>active&&get(viewer)?.id===id);
     return()=>{active=false};
+  });
+  $effect(()=>{
+    const actor=$viewer?.id;
+    if(!viewerVerified||addressLoading||addressFailed||offeredAddress)return;
+    // A successful same-owner read can prefill only an untouched delivery
+    // draft. A pickup read is deferred until delivery fields become relevant.
+    const preferred=checkoutDeliveryIntent.defaultCandidate($draft,$fulfillment.method,actor,addressesOwner,addresses);
+    if(preferred&&applyAddress(preferred.id))
+      addressNotice='Đã điền địa chỉ mặc định. Bạn có thể sửa thông tin trên đơn này.';
   });
   $effect(()=>{
     const zone=selectedZone;void retry;void $deliveryOptionsRevision;
@@ -85,8 +91,18 @@
      const fee=option.assembly_vnd??null;if(JSON.stringify(next)!==JSON.stringify(current)||$fulfillment.assembly_unit_fee_vnd!==fee)fulfillment.update(f=>({...f,assembly_lines:next,assembly_unit_fee_vnd:fee,assembly_consent_key:null}));});
   const consentCurrent=$derived(currentAssemblyConsent($fulfillment,$cartLines));
   function acknowledge(checked:boolean){fulfillment.update(f=>({...f,assembly_consent_key:checked?assemblyConsentKey(f,$cartLines):null}));}
-  function applyAddress(value:string){const a=addresses.find(x=>x.id===value);if(a){draft.update(d=>({...d,delivery_address:a.address,recipient:a.contact}));chosenAddress=a.id;offeredAddress='';addressNotice='Đã sao chép thông tin. Sửa đơn này không thay đổi sổ địa chỉ.'}}
-  function saved(value:string){if(!value){chosenAddress='';offeredAddress='';return}const a=addresses.find(x=>x.id===value);if(a&&savedAddressNeedsConfirmation($draft,a))offeredAddress=value;else applyAddress(value);}
+  function currentAddressOwner(){return viewerVerified&&!addressLoading&&!addressFailed&&addressesOwner!==null&&addressesOwner===get(viewer)?.id;}
+  function applyAddress(value:string){
+    if(!currentAddressOwner())return false;
+    const a=addresses.find(x=>x.id===value);if(!a)return false;
+    checkoutDeliveryIntent.claim();
+    draft.update(d=>copySavedDeliveryAddress(d,a));chosenAddress=a.id;offeredAddress='';addressNotice='Đã sao chép thông tin. Sửa đơn này không thay đổi sổ địa chỉ.';return true;
+  }
+  function saved(value:string){
+    if(!currentAddressOwner())return;
+    if(!value){checkoutDeliveryIntent.claim();chosenAddress='';offeredAddress='';return}
+    const a=addresses.find(x=>x.id===value);if(a&&savedAddressNeedsConfirmation($draft,a))offeredAddress=value;else applyAddress(value);
+  }
   function cancelAddress(){offeredAddress='';}
   function buyer(value:string){const b=business.find(b=>b.id===value);purchaseContext.set(b?{businessId:b.id,businessName:b.name}:null);}
 </script>
