@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync, lstatSync, readdirSync, readFileSync, appendFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
+import {createHash} from 'node:crypto';
 
 // The public-repository artifact lane is fail-closed. Never include raw report,
 // tracing, logs, storage state, environment, or arbitrary files.
@@ -39,9 +40,16 @@ function identity(value) {
   ensure(hash40.test(value.candidateTree ?? '') && value.candidateTree === process.env.PILOT_CANDIDATE_TREE, 'Candidate tree mismatch');
 }
 function evidence(value, caseId) {
-  keys(value, ['schema','caseId','lane','candidateSha','candidateTree','referenceTree','nodeId','srs','fixture','functional','visual','accessibility','viewport','capture','reference','comparison','checks','axe','network','blockReason']);
+  keys(value, ['schema','caseId','lane','candidateSha','candidateTree','referenceTree','nodeId','srs','fixture','functional','visual','accessibility','viewport','capture','reference','comparison','checks','axe','network','blockReason','browser']);
   identity(value);
   ensure(value.caseId === caseId, 'Evidence case ID mismatch');
+  ensure(value.schema === 1 && ['storefront','account','content-admin'].includes(value.lane), 'Invalid evidence schema or lane');
+  if (value.nodeId != null) ensure(typeof value.nodeId === 'string' && /^\d+:\d+$/.test(value.nodeId), 'Invalid Figma node identity');
+  if (value.browser != null) {
+    keys(value.browser, ['name','version']);
+    ensure(value.browser.name === 'chromium', 'Unexpected pilot browser');
+    safeString(value.browser.version, 80);
+  }
   ensure(value.referenceTree === process.env.PILOT_REF_TREE && hash40.test(value.referenceTree ?? ''), 'Figma tree mismatch');
   for (const key of ['schema','lane','nodeId','fixture','blockReason']) if (value[key] != null) primitive(value[key]);
   if (Array.isArray(value.srs)) {
@@ -52,7 +60,8 @@ function evidence(value, caseId) {
   fields(value.viewport, ['width','height','deviceScaleFactor']);
   if (value.capture != null) {
     keys(value.capture, ['scope','width','height','box','sha256']);
-    for (const key of ['scope','width','height']) if (value.capture[key] != null) primitive(value.capture[key]);
+    ensure(['page','panel','page-fallback'].includes(value.capture.scope), 'Invalid capture scope');
+    for (const key of ['width','height']) if (value.capture[key] != null) primitive(value.capture[key]);
     if (value.capture.sha256 != null) ensure(hash64.test(value.capture.sha256), 'Invalid capture digest');
     fields(value.capture.box, ['x','y','width','height']);
   }
@@ -87,9 +96,10 @@ function runnerSummary(value) {
   ensure(value.figmaTree === process.env.PILOT_REF_TREE && hash40.test(value.figmaTree ?? ''), 'Runner Figma tree mismatch');
   ensure(['passed','failed','timedout','interrupted'].includes(value.outcome), 'Invalid runner outcome');
   for (const key of ['planned','completed','runnerErrors']) ensure(Number.isInteger(value[key]) && value[key] >= 0, 'Invalid runner count');
-  ensure(value.planned <= 20 && value.completed <= value.planned, 'Pilot exceeded approved test scope');
+  ensure(value.planned >= 12 && value.planned <= 20 && value.completed <= value.planned, 'Pilot discovery outside approved test scope');
   keys(value.counts, [...resultStatuses]);
   for (const count of Object.values(value.counts)) ensure(Number.isInteger(count) && count >= 0, 'Invalid status count');
+  ensure(Object.values(value.counts).reduce((sum,count) => sum + count, 0) === value.completed, 'Runner counts do not reconcile');
   ensure(Array.isArray(value.results) && value.results.length === value.completed, 'Invalid runner result count');
   for (const result of value.results) {
     keys(result, ['title','status','expectedStatus','durationMs']);
@@ -113,7 +123,7 @@ if (!existsSync(directory)) {
   else {
     ensure(names.length <= 81 && names.includes('runner-summary.json'), 'Missing runner summary or excessive output');
     let total = 0;
-    const cases = new Set(), imageCases = new Set();
+    const cases = new Map(), images = [];
     for (const name of names) {
       const path = join(directory, name), file = lstatSync(path);
       const png = name.match(pngPattern), json = name.match(evidencePattern);
@@ -125,16 +135,21 @@ if (!existsSync(directory)) {
         const bytes = readFileSync(path);
         ensure(bytes.length >= 24 && bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])) && bytes.toString('ascii',12,16) === 'IHDR', 'Invalid screenshot format');
         ensure(bytes.readUInt32BE(16) > 0 && bytes.readUInt32BE(16) <= 4096 && bytes.readUInt32BE(20) > 0 && bytes.readUInt32BE(20) <= 10000, 'Screenshot dimensions exceeded limit');
-        imageCases.add(png[1]);
+        images.push({id:png[1],kind:png[2],sha256:createHash('sha256').update(bytes).digest('hex')});
       } else {
         ensure(file.size <= MAX_JSON, 'Evidence JSON size limit exceeded');
         let value;
         try { value = JSON.parse(readFileSync(path, 'utf8')); } catch { throw Error('Invalid evidence JSON'); }
-        if (json) { evidence(value, json[1]); cases.add(json[1]); }
+        if (json) { evidence(value, json[1]); cases.set(json[1], value); }
         else runnerSummary(value);
       }
     }
-    ensure(cases.size <= 20 && [...imageCases].every(id => cases.has(id)), 'Unmatched screenshots or excessive case count');
+    ensure(cases.size <= 20 && images.every(image => cases.has(image.id)), 'Unmatched screenshots or excessive case count');
+    for (const image of images) {
+      const entry = cases.get(image.id);
+      if (image.kind === 'actual') ensure(entry.capture?.sha256 === image.sha256, 'Actual screenshot hash mismatch');
+      if (image.kind === 'reference') ensure(entry.reference?.renderSha256 === image.sha256, 'Reference screenshot hash mismatch');
+    }
     report(true);
   }
 }
