@@ -49,11 +49,16 @@ fn check_doc(d:&Doc,complete:bool)->Result<()>{
  }
  Ok(())
 }
+// Match the actual distinct requested label count with the DB-approved
+// count; the DB query remains the authority for membership.
+fn validate_taxonomy_count(requested:usize,distinct:usize,approved:i64)->Result<()>{
+ if approved!=distinct as i64||distinct!=requested{return Err(bad("Phân loại chưa được quản trị phê duyệt hoặc trùng lặp."));}Ok(())
+}
 async fn check_tags(tx:&mut Transaction<'_,Postgres>,d:&Doc)->Result<()> {
  let tags:HashSet<&str>=d.tags.iter().map(String::as_str).collect();
  let labels:Vec<&str>=tags.into_iter().collect();
  let count:i64=sqlx::query_scalar("SELECT count(*) FROM editorial_taxonomy WHERE label=ANY($1)").bind(&labels).fetch_one(&mut **tx).await?;
- if count!=labels.len() as i64||labels.len()!=d.tags.len(){return Err(bad("Phân loại chưa được quản trị phê duyệt hoặc trùng lặp."));}Ok(())
+ validate_taxonomy_count(d.tags.len(),labels.len(),count)
 }
 // Keep the storefront's canonical browse route keys while resolving real Catalog identities.
 fn category_label(key:&str)->&str{match key{"bench"=>"Ghế băng","sofa"=>"Ghế sofa",other=>other}}
@@ -64,6 +69,13 @@ async fn category_options(State(a):State<App>)->Result<Json<Vec<CategoryOption>>
  let names=crate::catalog_public::current_category_names(&mut db,true).await?;
  Ok(Json(names.into_iter().filter(|n|n!="all"&&category_label(category_key(n))==n)
   .map(|label|CategoryOption{key:category_key(&label).to_owned(),label}).collect()))
+}
+// Product references are an exact set for eligibility validation, not a
+// new product list or copied pricing snapshot. Preserve existing trimming.
+fn product_reference_ids(d:&Doc)->Result<HashSet<&str>>{
+ let ids:HashSet<&str>=d.blocks.iter().filter(|b|b.kind=="product"||b.kind=="products").flat_map(|b|b.value.split(',').map(str::trim)).collect();
+ if ids.len()>100||ids.iter().any(|id|!valid_id(id)){return Err(bad("Tham chiếu sản phẩm không hợp lệ."));}
+ Ok(ids)
 }
 async fn check_refs(tx:&mut Transaction<'_,Postgres>,d:&Doc)->Result<()>{
  check_tags(tx,d).await?;
@@ -85,8 +97,8 @@ async fn check_refs(tx:&mut Transaction<'_,Postgres>,d:&Doc)->Result<()>{
    if !linked{return Err(bad("Nội dung liên quan không còn được xuất bản hoặc trỏ về chính nội dung này."));}
  }
  
- let ids:HashSet<&str>=d.blocks.iter().filter(|b|b.kind=="product"||b.kind=="products").flat_map(|b|b.value.split(',').map(str::trim)).collect();
- if ids.is_empty(){return Ok(());} if ids.len()>100||ids.iter().any(|id|!valid_id(id)){return Err(bad("Tham chiếu sản phẩm không hợp lệ."));}
+ let ids=product_reference_ids(d)?;
+ if ids.is_empty(){return Ok(());}
  let args:Vec<&str>=ids.into_iter().collect();let count:i64=sqlx::query_scalar("SELECT count(*) FROM products p JOIN catalog_public_ready_variants dv ON (dv.product_id,dv.variant_id)=(p.id,p.default_variant_id) AND dv.active AND dv.price_vnd>0 WHERE p.status='published' AND p.id=ANY($1)").bind(&args).fetch_one(&mut **tx).await?;
  if count!=args.len() as i64{return Err(bad("Sản phẩm tham chiếu không còn khả dụng."));} Ok(())
 }
@@ -98,6 +110,12 @@ async fn lock(tx:&mut Transaction<'_,Postgres>,id:Uuid,revision:i64)->Result<Row
  let r:Row=sqlx::query_as("SELECT * FROM editorial_content WHERE id=$1 FOR UPDATE").bind(id).fetch_one(&mut **tx).await?;
  if r.revision!=revision{return Err(conflict("Nội dung đã thay đổi. Tải lại trước khi lưu."));}Ok(r)
 }
+// The actual DB deadline check is still authoritative. Once it says
+// unpublish is due, that action wins over any pending publish snapshot.
+enum DueSnapshot<'a>{Expire,Publish(&'a Doc),NoPending}
+fn due_snapshot(expired:bool,queued:Option<&Doc>)->DueSnapshot<'_>{
+ if expired{DueSnapshot::Expire}else if let Some(snapshot)=queued{DueSnapshot::Publish(snapshot)}else{DueSnapshot::NoPending}
+}
 /// Apply due snapshots under row locks on reads/writes; deadlines always use PostgreSQL/UTC time.
 pub async fn apply_due(db:&PgPool)->Result<()>{
  loop {
@@ -106,14 +124,18 @@ pub async fn apply_due(db:&PgPool)->Result<()>{
   if rows.is_empty(){tx.commit().await?;break;}
   for r in rows {
    let expired:bool=sqlx::query_scalar("SELECT COALESCE($1::timestamptz<=now(),false)").bind(r.unpublish_at).fetch_one(&mut *tx).await?;
-   if expired{
+   match due_snapshot(expired,r.queued.as_ref().map(|q|&q.0)){
+   DueSnapshot::Expire=>{
     sqlx::query("UPDATE editorial_content SET live=NULL,live_order_at=NULL,status='unpublished',publish_at=NULL,unpublish_at=NULL,schedule_timezone=NULL,queued=NULL,featured_rank=NULL,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).execute(&mut *tx).await?;
-   }else if let Some(snapshot)=r.queued{
-    match check_refs(&mut tx,&snapshot.0).await {
+   },
+   DueSnapshot::Publish(snapshot)=>{
+    match check_refs(&mut tx,snapshot).await {
       Ok(())=>{sqlx::query("UPDATE editorial_content SET live=queued,live_order_at=now(),status='published',publish_at=NULL,schedule_timezone=CASE WHEN unpublish_at IS NOT NULL THEN schedule_timezone ELSE NULL END,queued=NULL,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).execute(&mut *tx).await?;},
       Err(error) if error.0==axum::http::StatusCode::UNPROCESSABLE_ENTITY => {sqlx::query("UPDATE editorial_content SET queued=NULL,publish_at=NULL,unpublish_at=NULL,schedule_timezone=NULL,schedule_error=$2,revision=revision+1,updated_at=now() WHERE id=$1").bind(r.id).bind(error.1).execute(&mut *tx).await?;},
       Err(error)=>return Err(error)
     }
+   },
+   DueSnapshot::NoPending=>{}
    }
   }
   tx.commit().await?;
@@ -237,6 +259,50 @@ mod tests {use super::*;
  fn doc()->Doc{Doc{kind:"article".into(),title:"Nội dung".into(),slug:"noi-dung".into(),summary:"Tóm tắt".into(),tags:vec![TAGS[0].into()],blocks:vec![Block{kind:"paragraph".into(),value:"Nội dung mẫu".into(),alt:None}],seo_title:String::new(),seo_description:String::new()}}
  fn instant(v:&str)->DateTime<Utc>{DateTime::parse_from_rfc3339(v).unwrap().with_timezone(&Utc)}
  fn scheduled(p:Option<&str>,u:Option<&str>,zone:Option<&str>)->Schedule{Schedule{revision:3,publish_at:p.map(instant),unpublish_at:u.map(instant),schedule_timezone:zone.map(str::to_owned)}}
+ // CNT-TAX-001/AS-14: deterministic cardinality guard used after DB
+ // membership query. No claim about taxonomy DB contents.
+ #[test]fn controlled_taxonomy_count_rejects_duplicate_or_unknown_labels(){
+  assert!(validate_taxonomy_count(0,0,0).is_ok());
+  assert!(validate_taxonomy_count(2,2,2).is_ok());
+  assert_eq!(validate_taxonomy_count(3,2,2).err().map(|e|e.1),Some("Phân loại chưa được quản trị phê duyệt hoặc trùng lặp."));
+  assert_eq!(validate_taxonomy_count(2,2,1).err().map(|e|e.1),Some("Phân loại chưa được quản trị phê duyệt hoặc trùng lặp."));
+ }
+ // CNT-CAT-001/003/004: actual reference-set shape before live Catalog
+ // membership check. Multiple mentions of one ID don't multiply the count.
+ #[test]fn content_reference_set_trims_deduplicates_and_preserves_exact_ids(){
+  let mut d=doc();assert!(product_reference_ids(&d).ok().unwrap().is_empty());
+  d.blocks=[
+   Block{kind:"paragraph".into(),value:"Not a structured reference".into(),alt:None},
+   Block{kind:"product".into(),value:"  product-a  ".into(),alt:None},
+   Block{kind:"products".into(),value:"product-b, product-a, product-b".into(),alt:None}
+  ].into();
+  let ids=product_reference_ids(&d).ok().unwrap();
+  assert_eq!(ids,HashSet::from(["product-a","product-b"]));
+  for invalid in ["product-a,","",",product-b","bad id","https://example.invalid/x"]{
+   d.blocks=vec![Block{kind:"products".into(),value:invalid.into(),alt:None}];
+   assert_eq!(product_reference_ids(&d).err().map(|e|e.1),Some("Tham chiếu sản phẩm không hợp lệ."));
+  }
+ }
+ #[test]fn content_reference_cap_counts_distinct_products_not_repeated_mentions(){
+  let mut d=doc();let ids=(0..100).map(|i|format!("product-{i}")).collect::<Vec<_>>().join(",");
+  d.blocks=vec![Block{kind:"products".into(),value:ids.clone(),alt:None},Block{kind:"product".into(),value:"product-0".into(),alt:None}];
+  assert_eq!(product_reference_ids(&d).ok().unwrap().len(),100);
+  d.blocks[0].value=ids+",product-100";
+  assert_eq!(product_reference_ids(&d).err().map(|e|e.1),Some("Tham chiếu sản phẩm không hợp lệ."));
+ }
+ // CNT-PUB-004/005/008 and EDT-003: due precedence and chosen queued
+ // snapshot, after the actual SQL deadline predicate has run.
+ #[test]fn expired_unpublish_takes_precedence_and_publish_uses_queued_snapshot_only(){
+  let mut queued=doc();queued.title="Queued revision".into();
+  let mut working=queued.clone();working.title="New unscheduled draft".into();
+  assert!(matches!(due_snapshot(true,Some(&queued)),DueSnapshot::Expire));
+  assert!(matches!(due_snapshot(true,None),DueSnapshot::Expire));
+  assert!(matches!(due_snapshot(false,None),DueSnapshot::NoPending));
+  match due_snapshot(false,Some(&queued)){
+   DueSnapshot::Publish(snapshot)=>{assert!(std::ptr::eq(snapshot,&queued));assert_eq!(snapshot.title,"Queued revision");assert_ne!(snapshot.title,working.title);},
+   _=>panic!("queued snapshot was not selected")
+  }
+ }
  // CNT-PUB-001/002/003, CNT-ARC-001: deterministic lifecycle guard only;
  // publication reference/readiness and actual live write are separate.
  #[test]fn publication_action_state_distinguishes_publish_update_unpublish_and_archive(){
