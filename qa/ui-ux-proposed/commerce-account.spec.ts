@@ -2,6 +2,9 @@
 // A future reviewed scope must preserve the existing isolated synthetic fixture,
 // network guard, and runner approvals. This file neither provisions fixtures nor
 // authorizes browser execution. No login, account change, lookup or order submit.
+// Fresh anonymous synthetic context must be independently reviewed and attested
+// by the future approved runner before any page navigation or screenshot; the
+// attestation is only evidence qualification and never grants execution approval.
 import {test, expect, type Locator, type Page, type TestInfo} from '@playwright/test';
 
 const authoringCheckpoint='fa450701d69448066ce108283fa316201844fbf0';
@@ -12,113 +15,162 @@ type DraftCase={
   route:string;
   node:string;
   reference:{width:number;height:number};
-  viewport:{width:number;height:number};
+  viewport:{width:number;height:number;deviceScaleFactor:1};
   srs:string;
 };
 const cases:readonly DraftCase[]=[
   {id:'proposed-guest-sign-in-desktop',kind:'sign-in',route:'/#/account/sign-in',node:'838:1442',
-   reference:{width:1440,height:760},viewport:{width:1440,height:900},srs:'ACC-PUB-001/002; guest blank form only'},
+   reference:{width:1440,height:760},viewport:{width:1440,height:900,deviceScaleFactor:1},srs:'ACC-PUB-001/002; guest blank form only'},
   {id:'proposed-guest-sign-in-mobile',kind:'sign-in',route:'/#/account/sign-in',node:'840:2057',
-   reference:{width:390,height:760},viewport:{width:390,height:844},srs:'ACC-PUB-001/002; guest blank form only'},
+   reference:{width:390,height:760},viewport:{width:390,height:844,deviceScaleFactor:1},srs:'ACC-PUB-001/002; guest blank form only'},
   {id:'proposed-blank-tracking-desktop',kind:'tracking',route:'/#/orders/track',node:'967:5027',
-   reference:{width:720,height:760},viewport:{width:720,height:760},srs:'Order tracking lookup entry; no lookup submitted'},
+   reference:{width:720,height:760},viewport:{width:720,height:760,deviceScaleFactor:1},srs:'Order tracking lookup entry; no lookup submitted'},
   {id:'proposed-blank-tracking-mobile',kind:'tracking',route:'/#/orders/track',node:'967:5028',
-   reference:{width:390,height:760},viewport:{width:390,height:760},srs:'Order tracking lookup entry; no lookup submitted'},
+   reference:{width:390,height:760},viewport:{width:390,height:760,deviceScaleFactor:1},srs:'Order tracking lookup entry; no lookup submitted'},
 ];
 type Functional='UNTESTED'|'PASS_SCOPED'|'FAIL'|'FIXTURE_BLOCKED';
 type Visual='UNVERIFIED'|'PARTIAL';
 type Evidence={
-  schema:'grip-ui-ux-proposed-v1';draft:boolean;authoringCheckpoint:string;
-  id:string;nodeId:string;srs:string;viewport:DraftCase['viewport'];reference:DraftCase['reference'];
-  fixture:'UNVERIFIED'|'PUBLIC_BLANK_LIVE_FORM_OBSERVED'|'FIXTURE_BLOCKED';
-  reason:string|null;functional:Functional;visual:Visual;visualReason:string;
-  capture:{width:number;height:number;dimensionsMatch:boolean}|null;
-  referenceDiffPerformed:false;
+  schema:1;caseId:string;draft:true;authoringCheckpoint:string;srs:string;route:string;
+  figma:{node:string;native:DraftCase['reference'];scope:'page'};
+  viewport:DraftCase['viewport'];observedViewport?:{width:number;height:number;deviceScaleFactor:number};
+  fixtureQualification:'UNVERIFIED'|'REVIEWED_SYNTHETIC_CONTEXT_AND_PUBLIC_BLANK_FORM_OBSERVED'|'FIXTURE_BLOCKED';
+  functional:Functional;visual:Visual;referenceComparison:'NOT_PERFORMED';
+  checks:Record<string,boolean>;actual?:{width:number;height:number};dimensionsMatch?:boolean;
+  visualReason:string;blocker?:string;
 };
 function evidence(c:DraftCase):Evidence{
-  return {schema:'grip-ui-ux-proposed-v1',draft:true,authoringCheckpoint,id:c.id,nodeId:c.node,srs:c.srs,
-    viewport:c.viewport,reference:c.reference,fixture:'UNVERIFIED',reason:null,functional:'UNTESTED',
-    visual:'UNVERIFIED',visualReason:'NO_SAME_STATE_REFERENCE_DIFF',capture:null,referenceDiffPerformed:false};
+  return {schema:1,caseId:c.id,draft:true,authoringCheckpoint,srs:c.srs,route:c.route,
+    figma:{node:c.node,native:c.reference,scope:'page'},viewport:c.viewport,
+    fixtureQualification:'UNVERIFIED',functional:'UNTESTED',visual:'UNVERIFIED',
+    referenceComparison:'NOT_PERFORMED',checks:{},visualReason:'NO_SAME_STATE_REFERENCE_DIFF'};
 }
 function fixtureBlocked(e:Evidence,reason:string):never{
-  e.fixture='FIXTURE_BLOCKED';e.reason=reason;e.functional='FIXTURE_BLOCKED';
+  e.fixtureQualification='FIXTURE_BLOCKED';e.blocker=reason;e.functional='FIXTURE_BLOCKED';
   test.skip(true,reason);
   throw Error('Fixture not available');
 }
-async function visibleUnique(locator:Locator){
-  await expect(locator).toHaveCount(1);
-  await expect(locator).toBeVisible();
+function checked(e:Evidence,key:string,pass:boolean){
+  e.checks[key]=pass; expect(pass,key).toBe(true);
+}
+async function visibleUnique(locator:Locator,e:Evidence,key:string){
+  const visible=await locator.waitFor({state:'visible',timeout:12000}).then(()=>true,()=>false);
+  checked(e,key,visible&&await locator.count()===1);
   return locator;
 }
-async function blankRequired(field:Locator,e:Evidence,type:string,autocomplete:string){
+async function blankRequired(field:Locator,e:Evidence,key:string,type:string,autocomplete:string){
   // Only a boolean is returned from the DOM; never expose an unexpected field value.
-  if(!await field.evaluate(el=>(el as HTMLInputElement).value===''))fixtureBlocked(e,'PUBLIC_FORM_NOT_BLANK');
-  await expect(field).toHaveAttribute('type',type);
-  await expect(field).toHaveAttribute('autocomplete',autocomplete);
-  expect(await field.evaluate(el=>(el as HTMLInputElement).required)).toBe(true);
-  await expect(field).toBeEnabled();
+  const blank=await field.evaluate(el=>(el as HTMLInputElement).value==='');
+  e.checks[key+'-blank']=blank;
+  if(!blank)fixtureBlocked(e,'PUBLIC_FORM_NOT_BLANK');
+  checked(e,key+'-type',await field.getAttribute('type')===type);
+  checked(e,key+'-autocomplete',await field.getAttribute('autocomplete')===autocomplete);
+  checked(e,key+'-required',await field.evaluate(el=>(el as HTMLInputElement).required));
+  checked(e,key+'-enabled',await field.isEnabled());
 }
-async function tabReaches(page:Page,first:Locator,second:Locator){
+async function tabReaches(page:Page,first:Locator,second:Locator,e:Evidence){
   await first.focus();
-  expect(await first.evaluate(el=>el===document.activeElement)).toBe(true);
+  checked(e,'initial-field-focused',await first.evaluate(el=>el===document.activeElement));
   let reached=false;
   for(let i=0;i<4;i++){
     await page.keyboard.press('Tab'); // No Enter, fill, click, or submission.
     if(await second.evaluate(el=>el===document.activeElement)){reached=true;break;}
   }
-  expect(reached).toBe(true);
+  checked(e,'next-field-keyboard-reachable',reached);
 }
-async function attachPublicCapture(page:Page,info:TestInfo,e:Evidence){
-  // Capture only after observing the expected blank live form. No customer data,
-  // reference fabrication, resize/padding, or automatic visual acceptance.
+async function checkPublicShell(page:Page,e:Evidence){
+  // Known pending-add/auth continuation notices or an alert indicate the
+  // expected fresh public blank state was not observed. Do not capture them.
+  const unexpected=await page.locator('.pending-add-notice, .status[role="alert"], [role="alert"]').filter({visible:true}).count();
+  e.checks['no-unexpected-global-notice']=unexpected===0;
+  if(unexpected!==0)fixtureBlocked(e,'UNEXPECTED_PUBLIC_STATE_NOTICE');
+}
+async function observeViewport(page:Page,e:Evidence){
+  const observed=await page.evaluate(()=>({width:window.innerWidth,height:window.innerHeight,deviceScaleFactor:window.devicePixelRatio}));
+  e.observedViewport=observed;
+  const match=observed.width===e.viewport.width&&observed.height===e.viewport.height&&observed.deviceScaleFactor===e.viewport.deviceScaleFactor;
+  e.checks['observed-viewport-matches']=match;
+  if(!match)fixtureBlocked(e,'EXPECTED_VIEWPORT_OR_DPR_NOT_OBSERVED');
+}
+async function attachPublicCapture(page:Page,info:TestInfo,e:Evidence,fields:readonly Locator[],verifyState?:()=>Promise<void>){
+  // Recheck actual state immediately before capture, without reading any value.
+  // The reviewed fixture prerequisite remains distinct from visual form evidence.
+  if(page.url()!==origin+e.route)fixtureBlocked(e,'EXPECTED_PUBLIC_FORM_ROUTE_UNAVAILABLE');
+  await checkPublicShell(page,e);
+  await observeViewport(page,e);
+  if(verifyState)await verifyState();
+  for(const field of fields)if(!await field.evaluate(el=>(el as HTMLInputElement).value===''))fixtureBlocked(e,'PUBLIC_FORM_NOT_BLANK');
+  // No customer data, reference fabrication, resize/padding, or visual acceptance.
   const bytes=await page.screenshot({fullPage:true,animations:'disabled'});
   const width=bytes.readUInt32BE(16),height=bytes.readUInt32BE(20);
-  const dimensionsMatch=width===e.reference.width&&height===e.reference.height;
-  e.capture={width,height,dimensionsMatch};
+  const dimensionsMatch=width===e.figma.native.width&&height===e.figma.native.height;
+  e.actual={width,height};e.dimensionsMatch=dimensionsMatch;
   e.visual=dimensionsMatch?'UNVERIFIED':'PARTIAL';
   e.visualReason=dimensionsMatch?'SAME_STATE_REFERENCE_DIFF_NOT_PERFORMED':'CAPTURE_REFERENCE_DIMENSIONS_DIFFER';
-  await info.attach(e.id+'-actual.png',{body:bytes,contentType:'image/png'});
+  await info.attach(e.caseId+'-actual.png',{body:bytes,contentType:'image/png'});
 }
 async function checkBlankSignIn(page:Page,info:TestInfo,e:Evidence){
-  await visibleUnique(page.getByRole('heading',{name:'Đăng nhập',exact:true}));
+  await visibleUnique(page.getByRole('heading',{name:'Đăng nhập',exact:true}),e,'sign-in-heading');
   if(await page.getByRole('button',{name:'Dùng tài khoản demo',exact:true}).isVisible())fixtureBlocked(e,'LIVE_GUEST_FORM_UNAVAILABLE');
-  const email=await visibleUnique(page.getByLabel('Email',{exact:true}));
-  const password=await visibleUnique(page.getByLabel('Mật khẩu',{exact:true}));
-  await blankRequired(email,e,'email','email');
-  await blankRequired(password,e,'password','current-password');
-  const submit=await visibleUnique(page.getByRole('button',{name:'Đăng nhập',exact:true}));
-  await expect(submit).toHaveAttribute('type','submit');
-  await expect(submit).toBeEnabled();
-  const reveal=await visibleUnique(page.getByRole('button',{name:'Hiện mật khẩu',exact:true}));
-  await expect(reveal).toHaveAttribute('type','button');
-  e.fixture='PUBLIC_BLANK_LIVE_FORM_OBSERVED';
-  await attachPublicCapture(page,info,e);
-  await tabReaches(page,email,password);
+  const email=await visibleUnique(page.getByLabel('Email',{exact:true}),e,'email-label-control');
+  const password=await visibleUnique(page.getByLabel('Mật khẩu',{exact:true}),e,'password-label-control');
+  await blankRequired(email,e,'email','email','email');
+  await blankRequired(password,e,'password','password','current-password');
+  const submit=await visibleUnique(page.getByRole('button',{name:'Đăng nhập',exact:true}),e,'sign-in-button');
+  checked(e,'sign-in-submit-control',await submit.getAttribute('type')==='submit'&&await submit.isEnabled());
+  const reveal=await visibleUnique(page.getByRole('button',{name:'Hiện mật khẩu',exact:true}),e,'password-reveal-control');
+  checked(e,'password-reveal-non-submit',await reveal.getAttribute('type')==='button');
+  // Blank fields alone never prove an anonymous session or a login flow.
+  e.fixtureQualification='REVIEWED_SYNTHETIC_CONTEXT_AND_PUBLIC_BLANK_FORM_OBSERVED';
+  await attachPublicCapture(page,info,e,[email,password]);
+  await tabReaches(page,email,password,e);
+}
+async function trackingHasNoResult(page:Page,e:Evidence){
+  const trackingRoot=page.locator('.tracking-focus').filter({visible:true});
+  if(await trackingRoot.count()!==1)fixtureBlocked(e,'TRACKING_PUBLIC_FORM_SCOPE_UNAVAILABLE');
+  // An existing result renders a panel/secondary heading here. No content of
+  // that result is read, and a result-bearing fixture is not captured.
+  const results=await trackingRoot.locator(':scope > .panel').filter({visible:true}).count();
+  const resultHeadings=await trackingRoot.getByRole('heading',{level:2}).filter({visible:true}).count();
+  const failure=await page.getByText('Không thể mở đơn hàng',{exact:true}).filter({visible:true}).count();
+  e.checks['tracking-no-result-or-failure']=results===0&&resultHeadings===0&&failure===0;
+  if(!e.checks['tracking-no-result-or-failure'])fixtureBlocked(e,'TRACKING_RESULT_OR_FAILURE_ALREADY_VISIBLE');
+  const populatedCart=await page.getByRole('link',{name:/^Giỏ hàng, .+ sản phẩm$/}).filter({visible:true}).count();
+  e.checks['no-populated-cart-indicator']=populatedCart===0;
+  if(populatedCart!==0)fixtureBlocked(e,'UNEXPECTED_POPULATED_CART_INDICATOR');
 }
 async function checkBlankTracking(page:Page,info:TestInfo,e:Evidence){
-  await visibleUnique(page.getByRole('heading',{name:'Theo dõi đơn hàng',exact:true}));
+  await visibleUnique(page.getByRole('heading',{name:'Theo dõi đơn hàng',exact:true}),e,'tracking-heading');
   if(await page.getByText('Nhập mã để mở đơn demo thuộc phiên của bạn.',{exact:true}).isVisible())fixtureBlocked(e,'LIVE_TRACKING_FORM_UNAVAILABLE');
-  const orderCode=await visibleUnique(page.getByLabel('Mã đơn hàng',{exact:true}));
-  const phone=await visibleUnique(page.getByLabel('Số điện thoại đặt hàng',{exact:true}));
-  await blankRequired(orderCode,e,'text','off');
-  await blankRequired(phone,e,'tel','tel');
-  const submit=await visibleUnique(page.getByRole('button',{name:'Tra cứu đơn hàng',exact:true}));
-  await expect(submit).toHaveAttribute('type','submit');
-  await visibleUnique(page.getByText('Thông tin này chỉ dùng để xác minh quyền xem đơn.',{exact:true}));
-  const history=await visibleUnique(page.getByRole('link',{name:/Đơn hàng của tôi/}));
-  await expect(history).toHaveAttribute('href','#/orders'); // Observe, never follow.
-  await expect(page.getByText('Không thể mở đơn hàng',{exact:true})).toHaveCount(0);
-  e.fixture='PUBLIC_BLANK_LIVE_FORM_OBSERVED';
-  await attachPublicCapture(page,info,e);
-  await tabReaches(page,orderCode,phone);
+  const orderCode=await visibleUnique(page.getByLabel('Mã đơn hàng',{exact:true}),e,'order-code-label-control');
+  const phone=await visibleUnique(page.getByLabel('Số điện thoại đặt hàng',{exact:true}),e,'phone-label-control');
+  await blankRequired(orderCode,e,'order-code','text','off');
+  await blankRequired(phone,e,'phone','tel','tel');
+  const submit=await visibleUnique(page.getByRole('button',{name:'Tra cứu đơn hàng',exact:true}),e,'tracking-button');
+  checked(e,'tracking-submit-control',await submit.getAttribute('type')==='submit');
+  await visibleUnique(page.getByText('Thông tin này chỉ dùng để xác minh quyền xem đơn.',{exact:true}),e,'tracking-privacy-guidance');
+  const history=await visibleUnique(page.getByRole('link',{name:/Đơn hàng của tôi/}),e,'tracking-history-link');
+  checked(e,'tracking-history-destination',await history.getAttribute('href')==='#/orders'); // Observe, never follow.
+  await trackingHasNoResult(page,e);
+  e.fixtureQualification='REVIEWED_SYNTHETIC_CONTEXT_AND_PUBLIC_BLANK_FORM_OBSERVED';
+  await attachPublicCapture(page,info,e,[orderCode,phone],()=>trackingHasNoResult(page,e));
+  await tabReaches(page,orderCode,phone,e);
 }
 for(const c of cases){
   test(c.id,async({page},info)=>{
     const e=evidence(c);
     try{
-      await page.setViewportSize(c.viewport);
+      // This draft has no registered runner. Qualification must be supplied
+      // independently by a future reviewed runner, not inferred from UI,
+      // cookies, storage, a login attempt, or a test-created annotation.
+      const attested=info.annotations.some(item=>item.type==='fixture-qualification'&&item.description==='REVIEWED_FRESH_SYNTHETIC_ANONYMOUS');
+      e.checks['reviewed-fresh-anonymous-fixture-attested']=attested;
+      if(!attested)fixtureBlocked(e,'FUTURE_REVIEWED_FIXTURE_PREREQUISITE_UNAVAILABLE');
+      await page.setViewportSize({width:c.viewport.width,height:c.viewport.height});
       await page.goto(origin+c.route,{waitUntil:'domcontentloaded'});
       if(page.url()!==origin+c.route)fixtureBlocked(e,'EXPECTED_PUBLIC_FORM_ROUTE_UNAVAILABLE');
+      await observeViewport(page,e);
+      await checkPublicShell(page,e);
       if(c.kind==='sign-in')await checkBlankSignIn(page,info,e);
       else await checkBlankTracking(page,info,e);
       e.functional='PASS_SCOPED';
@@ -128,7 +180,7 @@ for(const c of cases){
     }finally{
       // Actual tested revision must be bound separately by the approved runner.
       // The authoring checkpoint is not a claim that this draft ran there.
-      await info.attach(e.id+'-evidence.json',{body:Buffer.from(JSON.stringify(e,null,2)),contentType:'application/json'});
+      await info.attach(e.caseId+'-evidence.json',{body:Buffer.from(JSON.stringify(e,null,2)),contentType:'application/json'});
     }
   });
 }
