@@ -1,7 +1,7 @@
 """Catalog residual canonical semantics. Synthetic localhost only, ordinary staff HTTP API.
 MODEL016 impossible Given is NOT fabricated: verify guards, defensive projection via Rust unit.
 """
-import os, uuid, json, urllib.request, urllib.error, http.cookiejar
+import os, uuid, json, urllib.request, urllib.error, urllib.parse, http.cookiejar
 base=os.environ["GRIP_TEST_API"].rstrip("/")
 assert base.startswith(("http://127.0.0.1:", "http://localhost:"))
 def client():return urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -73,6 +73,48 @@ def img(mid,primary=False):return {"media_id":mid,"primary_image":primary}
 seed=req("PUT",pa+"/typed-variants/"+v2+"/gallery",{"revision":gallery["revision"],"images":[img(own2,True)]})
 def assignments(vid):return req("GET",pa+"/typed-variants/"+vid+"/gallery")
 old_second=assignments(v2)["images"]
+
+# SRS §8/9/16/23, BR-011/014, BULK005: read only the existing
+# operator-owned model and its three Variant projections across the batch.
+class BulkReadNoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,*args,**kwargs):
+  return None
+bulk_read_base=urllib.parse.urlsplit(base)
+assert bulk_read_base.scheme=="http" and bulk_read_base.hostname in ("127.0.0.1","localhost")
+assert bulk_read_base.path=="/api/v1" and bulk_read_base.port is not None
+assert bulk_read_base.username is None and bulk_read_base.password is None and not bulk_read_base.query and not bulk_read_base.fragment
+operator_jar=next(h.cookiejar for h in staff.handlers if isinstance(h,urllib.request.HTTPCookieProcessor))
+bulk_read_client=urllib.request.build_opener(urllib.request.ProxyHandler({}),BulkReadNoRedirect(),urllib.request.HTTPCookieProcessor(operator_jar))
+own_variant_gallery_paths={vid:pa+"/typed-variants/"+vid+"/gallery" for vid in (v1,v2,v3)}
+own_bulk_paths={pa+"/gallery",pa+"/typed-variants",*own_variant_gallery_paths.values()}
+def own_bulk_read(path):
+ assert path in own_bulk_paths,"unexpected Bulk Media fixture path"
+ try:
+  q=urllib.request.Request(base+path,method="GET",headers={"Accept":"application/json"})
+  with bulk_read_client.open(q,timeout=10) as response:
+   assert response.status==200 and response.headers.get_content_type()=="application/json","Bulk Media fixture readback was not successful JSON"
+   payload=response.read(65537)
+   assert len(payload)<=65536,"Bulk Media fixture readback exceeded the response cap"
+  return json.loads(payload)
+ except (urllib.error.URLError,OSError,ValueError):
+  raise AssertionError("Bulk Media fixture read or JSON decoding failed") from None
+def own_bulk_snapshot():
+ return {"model":own_bulk_read(pa+"/gallery"),"typed":own_bulk_read(pa+"/typed-variants"),
+  "assignments":{vid:own_bulk_read(path) for vid,path in own_variant_gallery_paths.items()}}
+stable_fields=("sku","canonical","selection","price_vnd","stock","active")
+def typed_commercial_identity(rows):
+ assert len(rows)==3 and {x["variant_id"] for x in rows}=={v1,v2,v3},"Bulk Media fixture Variant identity mismatch"
+ return {x["variant_id"]:{field:x[field] for field in stable_fields} for x in rows}
+def check_own_bulk_snapshot(snapshot,media_revision,schema_revision,expected_images):
+ assert snapshot["model"]["revision"]==media_revision and snapshot["model"]["media"]==gallery["media"],"Bulk Media model gallery order, primary or revision mismatch"
+ assert snapshot["typed"]["revision"]==schema_revision,"Bulk Media typed schema revision mismatch"
+ assert typed_commercial_identity(snapshot["typed"]["variants"])==typed_commercial_identity(snap["variants"]),"Bulk Media changed commercial or Variant identity"
+ for vid in (v1,v2,v3):
+  received=snapshot["assignments"][vid]
+  assert received["revision"]==media_revision and received["images"]==expected_images[vid],"Bulk Media assignment order, primary or revision mismatch"
+
+before_bulk=own_bulk_snapshot()
+check_own_bulk_snapshot(before_bulk,seed["revision"],seed["schema_revision"],{v1:[],v2:old_second,v3:[]})
 command={"revision":seed["revision"],"items":[{"variant_id":v1,"images":[img(own2),img(own1,True)]},{"variant_id":v2,"images":[img(foreign,True)]},{"variant_id":v3,"images":[img(own1),img(own2,True)]}]}
 bulk=pa+"/typed-variants/bulk-media"
 req("POST",bulk,command,401,anon)
@@ -83,7 +125,12 @@ assert result["revision"]==seed["revision"]+1
 assert assignments(v1)["images"]==command["items"][0]["images"]
 assert assignments(v2)["images"]==old_second
 assert assignments(v3)["images"]==command["items"][2]["images"]
+assert result["previous_schema_revision"]==seed["schema_revision"] and result["schema_revision"]==seed["schema_revision"]+1,"Bulk Media schema revision did not advance once"
+accepted_bulk=own_bulk_snapshot()
+check_own_bulk_snapshot(accepted_bulk,result["revision"],result["schema_revision"],{v1:command["items"][0]["images"],v2:old_second,v3:command["items"][2]["images"]})
 assert req("POST",bulk,command,409)["error"]=="STALE_PRODUCT_MODEL"
 assert assignments(v1)["images"]==command["items"][0]["images"]
+assert own_bulk_snapshot()==accepted_bulk,"rejected stale Bulk Media command changed the own-fixture projection"
+print("PASS own Bulk Media staff readback: ordered galleries, coordinated revisions, unchanged failed assignment and commercial identity, complete stale rejection stability.",flush=True)
 print("PASS BULK005 one versioned valid/foreign/valid semantic batch, ordering, unaffected rejected row, stale rollback and anonymous denial")
 
