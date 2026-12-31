@@ -1,15 +1,18 @@
 <script lang="ts">
- import {onMount,untrack} from 'svelte';import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
+ import {onMount,tick,untrack} from 'svelte';import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
  import {LIVE,api,messageOf} from './api';import {canContinueReviewPage} from './review-page-continuation';import {resolvedReviewEligibility,reviewEligibilityForViewer,type ReviewEligibility} from './review-eligibility';import {recoveryAfterEligibility,canSubmitReview,type ReviewSubmissionRecovery} from './review-submit-recovery';import {viewer} from './session';import {products} from '../storefront/catalog';import {savedProjection,type SavedProduct} from './product-projection';import {orders as demoOrders} from '../commerce/cart';import {loadValue,saveValue} from './storage';
+ import {reviewInput,type ReviewInputErrors,type ReviewInputField} from './review-input';
  let {url}:{url:URL}=$props();let id=$derived(url.searchParams.get('product')??'moc');let currentProduct=$state<SavedProduct|undefined>();let product=$derived(LIVE?currentProduct:products.find(p=>p.id===id));
  type Review={id:string;rating:number;title:string;body:string;published_at:string;verified_purchase:boolean;author_display:string};
  type Summary={count:number;average:number|null;reviews:Review[];next_offset?:number|null;revision?:string};
  let summary=$state<Summary>({count:0,average:null,reviews:[]}),rating=$state(0),title=$state(''),body=$state(''),err=$state(''),busy=$state(false),composing=$state(false),starting=$state(true);
  let reviewReloading=$state(false),reviewReloadNeeded=$state(false),reviewNotice=$state('');
  let eligibility=$state<ReviewEligibility>('unknown'),eligibilityOwner=$state<string>(),eligibilityError=$state(''),submitError=$state(''),submissionRecovery=$state<ReviewSubmissionRecovery>('idle');let eligibilityRequest=0;
+ const formId=$props.id();let fieldErrors=$state<ReviewInputErrors>({});
+ const clearFieldError=(field:ReviewInputField)=>{if(fieldErrors[field])fieldErrors[field]=undefined;};
  let currentEligibility=$derived(reviewEligibilityForViewer(eligibility,eligibilityOwner,$viewer?.id));
  let lastViewerId=untrack(()=>$viewer?.id);
- $effect(()=>{const viewerId=$viewer?.id;if(viewerId!==lastViewerId){lastViewerId=viewerId;eligibilityRequest++;eligibilityOwner=undefined;eligibility='unknown';eligibilityError='';submitError='';submissionRecovery='idle';composing=false;rating=0;title='';body='';}});
+ $effect(()=>{const viewerId=$viewer?.id;if(viewerId!==lastViewerId){lastViewerId=viewerId;eligibilityRequest++;eligibilityOwner=undefined;eligibility='unknown';eligibilityError='';submitError='';fieldErrors={};submissionRecovery='idle';composing=false;rating=0;title='';body='';}});
  async function checkEligibility(){const person=$viewer;if(!person||!product||currentEligibility==='checking')return;
   const request=++eligibilityRequest;eligibilityOwner=person.id;eligibility='checking';eligibilityError='';
   try{let result:{eligible:boolean;already_submitted:boolean};
@@ -28,8 +31,13 @@
  async function more(){const offset=summary.next_offset;if(offset==null||busy||reviewReloading)return;busy=true;err='';reviewNotice='';try{const res=await api<Summary>('/engagement/products/'+encodeURIComponent(id)+'/reviews?offset='+offset);
   if(!canContinueReviewPage(summary,res)){await reloadPublishedReviews();return}
   summary={...res,reviews:[...summary.reviews,...res.reviews.filter(r=>!summary.reviews.some(x=>x.id===r.id))]};}catch(e){err=messageOf(e)}finally{busy=false}}
- async function submit(e:SubmitEvent){e.preventDefault();if(busy||!$viewer||!canSubmitReview(currentEligibility,submissionRecovery))return;const owner=$viewer.id,request=eligibilityRequest;submitError='';if(rating<1||rating>5||!body.trim()){submitError='Chọn từ 1 đến 5 sao và nhập nhận xét.';return}submissionRecovery='idle';busy=true;try{
-  if(LIVE)await api('/engagement/products/'+encodeURIComponent(id)+'/reviews','POST',{rating,title:title.trim(),body:body.trim()});
+ async function submit(e:SubmitEvent){e.preventDefault();if(busy||!$viewer||!canSubmitReview(currentEligibility,submissionRecovery))return;const owner=$viewer.id,request=eligibilityRequest;submitError='';
+  const input=reviewInput(rating,title,body);if(!input.ok){fieldErrors=input.errors;const form=e.currentTarget as HTMLFormElement;await tick();
+   if(form.isConnected&&request===eligibilityRequest&&$viewer?.id===owner){const first=fieldErrors.rating?'rating':fieldErrors.title?'title':fieldErrors.body?'body':undefined;if(first)form.querySelector<HTMLElement>('[name="'+first+'"]')?.focus()}
+   return;
+  }
+  fieldErrors={};submissionRecovery='idle';busy=true;try{
+  if(LIVE)await api('/engagement/products/'+encodeURIComponent(id)+'/reviews','POST',input.fields);
   else{const current=loadValue<string[]>('grip:v1:demo-reviewed',[],(x):x is string[]=>Array.isArray(x));saveValue('grip:v1:demo-reviewed',[...new Set([...current,id])]);}
   if(request===eligibilityRequest&&$viewer?.id===owner){eligibility='submitted';composing=false;}
  }catch(e){if(request===eligibilityRequest&&$viewer?.id===owner){submitError=messageOf(e);submissionRecovery='checking';void checkEligibility()}}finally{busy=false}}
@@ -50,11 +58,18 @@
  {:else if currentEligibility==='submitted'}<p class="notice" role="status">Bạn đã gửi đánh giá. Chỉ nhận xét được duyệt mới hiển thị công khai.</p>
  {:else if currentEligibility==='ineligible'}<p class="muted">Chỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.</p>
  {:else if submissionRecovery==='checking'}<p class="warning" role="alert">Chưa xác nhận được kết quả gửi đánh giá. Bản nháp vẫn được giữ.</p><Button variant="secondary" disabled={busy||!product} onclick={checkEligibility}>Kiểm tra lại kết quả</Button>
- {:else if !composing}<Button onclick={()=>{submitError='';composing=true}}>Viết đánh giá</Button>
- {:else}<form class="panel stack" onsubmit={submit}><h2>Viết đánh giá</h2><fieldset><legend>Trải nghiệm của bạn</legend><div class="row">{#each [1,2,3,4,5] as n}<label><input type="radio" name="rating" value={n} bind:group={rating}/> {n} sao</label>{/each}</div></fieldset>
- <Input label="Tiêu đề (không bắt buộc)" bind:value={title} maxlength={140}/><label>Nội dung đánh giá<textarea required maxlength={4000} bind:value={body}></textarea></label><small>Hãy tập trung vào trải nghiệm sử dụng sản phẩm, không đăng thông tin liên hệ cá nhân.</small>
+ {:else if !composing}<Button onclick={()=>{submitError='';fieldErrors={};composing=true}}>Viết đánh giá</Button>
+ {:else}<form class="panel stack" novalidate onsubmit={submit}><h2>Viết đánh giá</h2>
+ <fieldset aria-describedby={fieldErrors.rating?formId+'-rating-error':undefined}><legend>Trải nghiệm của bạn</legend><div class="row">{#each [1,2,3,4,5] as n}<label><input type="radio" name="rating" value={n} required bind:group={rating} aria-invalid={fieldErrors.rating?'true':undefined} aria-describedby={fieldErrors.rating?formId+'-rating-error':undefined} onchange={()=>clearFieldError('rating')}/> {n} sao</label>{/each}</div>
+ {#if fieldErrors.rating}<small class="warning" id={formId+'-rating-error'}>{fieldErrors.rating}</small>{/if}</fieldset>
+ <Input label="Tiêu đề (không bắt buộc)" id={formId+'-title'} name="title" bind:value={title} error={fieldErrors.title} aria-describedby={formId+'-title-help'} oninput={()=>clearFieldError('title')}/>
+ <small id={formId+'-title-help'}>Tối đa 140 ký tự.</small>
+ <label for={formId+'-body'}>Nội dung đánh giá</label><textarea id={formId+'-body'} name="body" required bind:value={body} aria-invalid={fieldErrors.body?'true':undefined} aria-describedby={formId+'-body-help'+(fieldErrors.body?' '+formId+'-body-error':'')} oninput={()=>clearFieldError('body')}></textarea>
+ <small id={formId+'-body-help'}>Tối đa 4.000 ký tự. Hãy tập trung vào trải nghiệm sử dụng sản phẩm, không đăng thông tin liên hệ cá nhân.</small>
+ {#if fieldErrors.body}<small class="warning" id={formId+'-body-error'}>{fieldErrors.body}</small>{/if}
+ {#if fieldErrors.rating||fieldErrors.title||fieldErrors.body}<p role="alert" class="warning">Kiểm tra các trường đánh giá được đánh dấu.</p>{/if}
  {#if submissionRecovery==='retry-ready'}<p role="status">Lần kiểm tra vừa rồi chưa ghi nhận đánh giá. Bản nháp vẫn ở đây; bạn có thể xem lại và gửi nếu muốn.</p>{/if}
- <div class="row"><Button type="submit" disabled={busy||!canSubmitReview(currentEligibility,submissionRecovery)}>{busy?'Đang gửi…':'Gửi đánh giá'}</Button><Button variant="ghost" onclick={()=>{submitError='';composing=false}}>Hủy</Button></div>{#if submitError}<p role="alert" class="warning">{submitError}</p>{/if}</form>{/if}{/if}
+ <div class="row"><Button type="submit" disabled={busy||!canSubmitReview(currentEligibility,submissionRecovery)}>{busy?'Đang gửi…':'Gửi đánh giá'}</Button><Button variant="ghost" onclick={()=>{submitError='';fieldErrors={};composing=false}}>Hủy</Button></div>{#if submitError}<p role="alert" class="warning">{submitError}</p>{/if}</form>{/if}{/if}
  {#if err}<p role="alert" class="warning">{err}</p>{/if}</div></section>
 
 <style>

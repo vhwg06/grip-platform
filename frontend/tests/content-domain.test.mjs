@@ -47,6 +47,32 @@ test('private draft preview retains valid incomplete media without relaxing publ
   assert.equal(editorialMediaProjection({kind:'paragraph',value:'/assets/chair.webp'},true),undefined);
 });
 
+test('local editorial asset grammar stays consistent across draft validation and preview/public projection',()=>{
+ const alt='Ảnh minh họa phòng khách';
+ for(const value of ['/assets/chair-01.jpg','/assets/content/room.v2.webp','/assets/content/hero.png','/assets/guide_image.jpeg','/assets/room.avif']){
+  const block={kind:'media',value,alt};
+  const doc={...d,blocks:[block]};
+  assert.deepEqual(validDocument(doc,false),[],value);
+  assert.deepEqual(validDocument(doc,true),[],value);
+  assert.deepEqual(editorialMediaProjection(block,true),{value,alt});
+  assert.deepEqual(editorialMediaProjection(block),{value,alt});
+ }
+ const message='Khối 1 (Hình ảnh): chọn ảnh đã tải lên hoặc nhập đường dẫn tài nguyên ảnh hợp lệ.';
+ for(const value of ['/assets/content//room.webp','/assets/content/room..v2.webp','/assets/content/room.bmp','/assets/content/room.WEBP','/assets/content/room photo.webp','https://example.invalid/room.webp']){
+  const block={kind:'media',value,alt};
+  const doc={...d,blocks:[block]};
+  assert.deepEqual(validDocument(doc,false),[message],value);
+  assert.deepEqual(validDocument(doc,true),[message],value);
+  assert.equal(editorialMediaProjection(block,true),undefined,value);
+  assert.equal(editorialMediaProjection(block),undefined,value);
+ }
+ const empty={kind:'media',value:'',alt:''};
+ assert.deepEqual(validDocument({...d,blocks:[empty]},false),[]);
+ assert.ok(validDocument({...d,blocks:[empty]},true).length);
+ assert.equal(editorialMediaProjection(empty,true),undefined);
+ assert.equal(editorialMediaProjection(empty),undefined);
+});
+
 test('canonical content reference pickers search Vietnamese labels and preserve selected legacy or canonical references',()=>{
   const categories=[{key:'bench',label:'Ghế băng'},{key:'sofa',label:'Ghế sofa'},{key:'storage',label:'Tủ lưu trữ'}];
   assert.ok(referenceMatches('  ghe bang ',categories[0].label));
