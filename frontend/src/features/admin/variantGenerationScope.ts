@@ -9,6 +9,19 @@ export function generationPreviewCurrent(scope:GenerationPreviewScope,current:Ge
  return generationVisitCurrent(scope,current)&&current.readFresh&&!current.loading&&!current.disabled&&
   scope.sequence===current.sequence&&scope.revision===current.revision&&scope.revision===replyRevision;
 }
+type DimensionSchemaInput={definition_id:string;role:string;values:unknown[]};
+/** Freeze the exact ordered JSON schema supplied to the existing command. */
+export function captureDimensionSchema(dimensions:readonly DimensionSchemaInput[]):DimensionSchemaInput[]{
+ return JSON.parse(JSON.stringify(dimensions)) as DimensionSchemaInput[];
+}
+type DimensionSchemaAcknowledgement='ignore'|'install'|'read-required';
+/** Only the original fresh editor context can install its acknowledged
+ * next revision. Superseding local reads and visits own all later state. */
+export function dimensionSchemaAcknowledgement(scope:GenerationPreviewScope,current:GenerationContext,replyRevision:unknown):DimensionSchemaAcknowledgement{
+ if(!generationPreviewCurrent(scope,current,scope.revision))return 'ignore';
+ if(!Number.isSafeInteger(scope.revision)||scope.revision<0||typeof replyRevision!=='number'||!Number.isSafeInteger(replyRevision)||replyRevision!==scope.revision+1)return 'read-required';
+ return 'install';
+}
 type PreviewRow={canonical:string;status:string;selection:Record<string,unknown>};
 type SubmittedRow=Pick<PreviewRow,'canonical'|'selection'>;
 /** Freeze exactly the selected new preview rows, in operator order. The

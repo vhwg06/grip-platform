@@ -1,6 +1,6 @@
 <script lang="ts">
  import TechnicalEditor from './TechnicalEditor.svelte';import MediaEditor from './MediaEditor.svelte';
- import {generationPreviewCurrent,generationVisitCurrent,captureNewGenerationRows,type GenerationContext,type GenerationPreviewScope} from './variantGenerationScope';
+ import {generationPreviewCurrent,generationVisitCurrent,captureNewGenerationRows,captureDimensionSchema,dimensionSchemaAcknowledgement,type GenerationContext,type GenerationPreviewScope} from './variantGenerationScope';
  import {onDestroy,untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {money} from './catalog';import {labelGenerationResults,type VariantResult} from './variantGenerationResults';import {variantSaleReadinessLabel} from './variantReadinessPresentation';import {canUsePackDimensionRole} from './packDimensionRole';import {beginDimensionOrder,moveOrderedDimension,moveOrderedValue,removeOrderedValue,canSaveDimensionOrder,dimensionOrderPayload,type DimensionOrderDraft} from './dimensionOrder';import {bulkSellingChange,sellingEditChange,sellingEditCurrent,sellingScopeCurrent,type SellingEditSnapshot} from './sellingChange';
  type Value=unknown;type Choice={key:string;label:string;active:boolean;value:Value};
  type Dim={definition_id:string;code:string;label:string;role:string;values:Choice[];kind:string;active:boolean};
@@ -52,15 +52,24 @@
   if(m.media)gallery={revision:m.revision,media:m.media};if(typeof m.previous_schema_revision==='number'&&typeof m.schema_revision==='number'){if(schema.revision===m.previous_schema_revision){schema={...schema,revision:m.schema_revision};onSchema(m.schema_revision);clearPreview();}else if(schema.revision!==m.schema_revision){clearPreview();err='Dữ liệu có thay đổi đồng thời. Tải lại trước khi lưu phiên bản.';}}});});
  const values=(ds:Dim[])=>ds.map(d=>({definition_id:d.definition_id,role:d.role,values:d.values.map(v=>v.value)}));
  async function setSchema(ds:{definition_id:string;role:string;values:Value[]}[]){
-  if(busy||loading||!readFresh||disabled)return;const key=id,revision=schema.revision,n=seq;busy=true;err='';msg='';
+  if(busy||loading||!readFresh||disabled)return;
+  const scope:GenerationPreviewScope={productId:id,generation:routeGeneration,sequence:seq,revision:schema.revision};
+  const current=()=>generationPreviewCurrent(scope,generationContext(),scope.revision);
+  busy=true;err='';msg='';
   try{
-   const next=await staff<Schema>(root(key)+'dimensions','PUT',{revision,dimensions:ds});
-   if(!alive||key!==id)return;
-   // A newer read may already be in progress; read the acknowledged revision
-   // again rather than installing an older response over a newer context.
-   if(n!==seq){clearPreview();orderDraft=null;await reload(key);return;}
-   schema=next;onSchema(next.revision);clearPreview();msg='Đã lưu nhóm phiên bản.';definition='';raw='';refsSelected=[];editor=false;orderDraft=null;await reload(key);
-  }catch(e){if(alive&&key===id&&n===seq)err=(e as Error).message;}finally{if(alive)busy=false;}
+   const dimensions=captureDimensionSchema(ds);
+   const next=await staff<Schema>(root(scope.productId)+'dimensions','PUT',{revision:scope.revision,dimensions});
+   const decision=dimensionSchemaAcknowledgement(scope,generationContext(),next?.revision);
+   // Do not refresh or clear work from a newer visit/read just because the
+   // command was acknowledged. Any already pending read owns that context.
+   if(decision==='ignore')return;
+   if(decision==='read-required'||!Array.isArray(next?.dimensions)){
+    readFresh=false;err='Chưa xác nhận được cấu hình đã lưu. Tải lại trước khi tiếp tục.';return;
+   }
+   schema=next;clearPreview();msg='Đã lưu nhóm phiên bản.';definition='';raw='';refsSelected=[];editor=false;orderDraft=null;
+   onSchema(next.revision);
+   if(generationVisitCurrent(scope,generationContext())&&seq===scope.sequence&&schema.revision===next.revision&&readFresh&&!loading&&!disabled)await reload(scope.productId);
+  }catch(e){if(current())err=(e as Error).message;}finally{if(alive)busy=false;}
  }
  function beginOrder(){if(busy||loading||!readFresh||disabled||editor||!schema.dimensions.length)return;orderDraft=beginDimensionOrder(id,schema.revision,schema.dimensions);}
  function shiftGroup(key:string,direction:-1|1){if(orderDraft&&orderCurrent&&!busy)orderDraft=moveOrderedDimension(orderDraft,key,direction);}

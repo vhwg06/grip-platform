@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generationPreviewCurrent,generationVisitCurrent,captureNewGenerationRows} from '../src/features/admin/variantGenerationScope.ts';
+import {generationPreviewCurrent,generationVisitCurrent,captureNewGenerationRows,captureDimensionSchema,dimensionSchemaAcknowledgement} from '../src/features/admin/variantGenerationScope.ts';
 
 // Catalog SRS §14 operator-selected generation, §23 fresh optimistic scope.
 const scope={productId:'model-a',generation:2,sequence:7,revision:4};
@@ -41,4 +41,36 @@ test('the zero-dimension manual-first combination remains selectable as a single
  const rows=[{canonical:'',status:'new',selection:{}}];
  assert.deepEqual(captureNewGenerationRows(rows,['']),[{canonical:'',selection:{}}]);
  assert.equal(captureNewGenerationRows(rows,['__none']),undefined);
+});
+
+test('dimension acknowledgement installs only the original live visit, read and next revision',()=>{
+ assert.equal(dimensionSchemaAcknowledgement(scope,current,5),'install');
+ for(const later of [
+  {...current,productId:'model-b'},
+  {...current,generation:4}, // A→B→A
+  {...current,sequence:8},
+  {...current,revision:5}, // same visit, another acknowledged mutation
+  {...current,readFresh:false},
+  {...current,loading:true},
+  {...current,disabled:true},
+  {...current,alive:false}
+ ])assert.equal(dimensionSchemaAcknowledgement(scope,later,5),'ignore');
+ // A malformed response is not a successful installation, and a stale
+ // local context must not show even this response's error.
+ for(const revision of [4,6,undefined,null,'5',NaN])assert.equal(dimensionSchemaAcknowledgement(scope,current,revision),'read-required');
+ assert.equal(dimensionSchemaAcknowledgement(scope,{...current,sequence:8},undefined),'ignore');
+ const initial={...scope,revision:0};
+ assert.equal(dimensionSchemaAcknowledgement(initial,{...current,revision:0},1),'install');
+ assert.equal(dimensionSchemaAcknowledgement(initial,{...current,revision:0},0),'read-required');
+});
+
+test('dimension schema submission preserves exact ordered JSON input independently of later editor state',()=>{
+ const draft=[{definition_id:'length',role:'size',values:[{amount:20,unit:'mm'},{amount:30,unit:'mm'}]},
+  {definition_id:'finish',role:'finish',values:['finish-a']}];
+ const submitted=captureDimensionSchema(draft);
+ draft[0].values[0].amount=40;
+ draft.reverse();
+ assert.deepEqual(submitted,[{definition_id:'length',role:'size',values:[{amount:20,unit:'mm'},{amount:30,unit:'mm'}]},
+  {definition_id:'finish',role:'finish',values:['finish-a']}]);
+ assert.deepEqual(captureDimensionSchema([]),[]); // initial zero-dimension schema
 });

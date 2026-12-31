@@ -11,6 +11,51 @@ def req(c,method,path,data=None,expected=200):
  raw=r.read();statuses=(expected,) if isinstance(expected,int) else expected
  assert r.status in statuses,(method,path,r.status,raw[:256],statuses)
  return json.loads(raw) if raw else None
+
+# Public discovery is a separate observable surface from the detail route.
+# These reads use existing lifecycle fixtures only: no new staff access or writes.
+class DiscoveryNoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,req,fp,code,msg,headers,newurl):
+  raise AssertionError('Unexpected redirect from local public Content collection')
+discovery_base=urllib.parse.urlsplit(base)
+assert discovery_base.scheme=='http' and discovery_base.hostname in ['127.0.0.1','localhost'] and discovery_base.port
+assert discovery_base.path=='/api/v1' and not any((discovery_base.username,discovery_base.password,discovery_base.query,discovery_base.fragment))
+discovery_client=urllib.request.build_opener(urllib.request.ProxyHandler({}),DiscoveryNoRedirect())
+def discovery_list():
+ q=urllib.request.Request(base+'/content',method='GET',headers={'Accept':'application/json'})
+ try:
+  with discovery_client.open(q,timeout=8) as response:
+   assert response.status==200,'Public Content collection did not return HTTP 200'
+   payload=response.read(512*1024+1)
+ except urllib.error.HTTPError as exc:
+  raise AssertionError('Public Content collection returned unexpected HTTP status '+str(exc.code)) from None
+ assert len(payload)<=512*1024,'Public Content collection exceeded bounded fixture payload'
+ try: rows=json.loads(payload)
+ except (ValueError,UnicodeError):raise AssertionError('Public Content collection did not return valid JSON') from None
+ assert isinstance(rows,list) and len(rows)<=100,'Public Content collection did not match bounded fixture shape'
+ assert all(isinstance(r,dict) and isinstance(r.get('id'),str) and r['id'] and isinstance(r.get('slug'),str) and r['slug'] for r in rows),'Public Content collection is missing item identity'
+ assert len({r['id'] for r in rows})==len(rows) and len({r['slug'] for r in rows})==len(rows),'Public Content collection repeated identity'
+ return rows
+def assert_discovery(item_id,item_slug,expected=None,control=None,ranked=False):
+ rows=discovery_list()
+ matches=[r for r in rows if r['id']==item_id or r['slug']==item_slug]
+ if expected is None:
+  assert not matches,'Draft, unpublished or archived fixture appeared in public Content discovery'
+ else:
+  assert len(matches)==1 and matches[0]['id']==item_id and matches[0]['slug']==item_slug,'Published fixture missing or mismatched in public Content discovery'
+  for field,value in expected.items():
+   assert field in matches[0] and matches[0][field]==value,'Public Content discovery projection differs from expected fixture: '+field
+ if control is not None:
+  matches_control=[r for r in rows if r['id']==control['id'] or r['slug']==control['slug']]
+  assert len(matches_control)==1 and matches_control[0]['id']==control['id'] and matches_control[0]['slug']==control['slug'],'Published related fixture control missing from public Content discovery'
+  for field in ('title','kind','summary','tags','featured_rank'):
+   assert field in matches_control[0] and matches_control[0][field]==control[field],'Published related fixture control projection changed: '+field
+  if ranked:
+   assert expected is not None and expected['featured_rank'] is not None and control['featured_rank'] is None
+   assert rows.index(matches[0])<rows.index(matches_control[0]),'Featured fixture must precede the unranked published control'
+def discovery_fields(document,rank=None):
+ return {**{key:document[key] for key in ('title','kind','summary','tags')},'featured_rank':rank}
+
 def raw(c,method,path,data=None,mime=None,expected=200):
  q=urllib.request.Request(base+path,method=method,headers={'Content-Type':mime} if mime else {},data=data)
  try:r=c.open(q,timeout=8)
@@ -46,26 +91,33 @@ assert row['status']=='draft'
 req(staff,'POST','/admin/content',{**doc,'slug':slug+'-bad-tag','tags':['not approved']},422)
 
 req(public,'GET',detail,expected=404)
+assert_discovery(row['id'],slug)
 assert req(staff,'GET',target)['title']==doc['title']
 req(staff,'POST','/admin/content',doc,409)
 req(staff,'PUT',target+'/feature',{'revision':row['revision'],'featured_rank':1},422)
 row=req(staff,'POST',target+'/publish',{'revision':row['revision']});assert req(public,'GET',detail)['title']==doc['title']
+assert_discovery(row['id'],slug,discovery_fields(doc))
 assert raw(public,'GET',media_url)[0]==png
 row=req(staff,'PUT',target+'/feature',{'revision':row['revision'],'featured_rank':2});assert req(public,'GET',detail)['featured_rank']==2
 related=req(staff,'POST','/admin/content',{**doc,'slug':slug+'-related','blocks':[{'kind':'related','value':row['id']}]})
 related_target='/admin/content/'+related['id']
 related=req(staff,'POST',related_target+'/publish',{'revision':related['revision']})
 assert req(public,'GET','/content/'+related['slug'])['blocks'][0]['value']==row['id']
+control={'id':related['id'],'slug':related['slug'],**discovery_fields(doc)}
+assert_discovery(row['id'],slug,discovery_fields(doc,2),control,ranked=True)
 related=req(staff,'PUT',related_target,{**doc,'slug':related['slug'],'blocks':[{'kind':'related','value':related['id']}],'revision':related['revision']})
 req(staff,'POST',related_target+'/publish',{'revision':related['revision']},422)
 
 invalid={**doc,'title':'Nội dung đang sửa','blocks':[{'kind':'product','value':'gone'}]}
 row=req(staff,'PUT',target,{**invalid,'revision':row['revision']});assert row['has_draft_changes']
 assert req(public,'GET',detail)['title']==doc['title']
+assert_discovery(row['id'],slug,discovery_fields(doc,2),control,ranked=True)
 req(staff,'POST',target+'/publish',{'revision':row['revision']},422);assert req(public,'GET',detail)['title']==doc['title']
+assert_discovery(row['id'],slug,discovery_fields(doc,2),control,ranked=True)
 req(staff,'PUT',target,{**doc,'revision':row['revision']-1},409)
 row=req(staff,'PUT',target,{**doc,'title':'Bản đã duyệt','revision':row['revision']})
 row=req(staff,'POST',target+'/unpublish',{'revision':row['revision']});req(public,'GET',detail,expected=404);raw(public,'GET',media_url,expected=404)
+assert_discovery(row['id'],slug,control=control)
 when=lambda n:(datetime.now(timezone.utc)+timedelta(seconds=n)).isoformat()
 req(staff,'PUT',target+'/schedule',{'revision':row['revision'],'publish_at':when(60),'unpublish_at':when(5)},422)
 row=req(staff,'PUT',target+'/schedule',{'revision':row['revision'],'publish_at':when(30),'unpublish_at':None})
@@ -75,11 +127,15 @@ row=req(staff,'PUT',target+'/schedule',{'revision':row['revision'],'publish_at':
 row=req(staff,'PUT',target,{**doc,'title':'Thay đổi chưa xuất bản','revision':row['revision']})
 time.sleep(2.15)
 assert req(public,'GET',detail)['title']=='Bản đã duyệt'
+assert_discovery(row['id'],slug,discovery_fields({**doc,'title':'Bản đã duyệt'}),control)
 row=req(staff,'GET',target);assert row['has_draft_changes']
 row=req(staff,'PUT',target+'/schedule',{'revision':row['revision'],'publish_at':None,'unpublish_at':when(2)})
 time.sleep(2.15);req(public,'GET',detail,expected=404)
+assert_discovery(row['id'],slug,control=control)
 row=req(staff,'GET',target);assert row['status']=='unpublished'
 row=req(staff,'POST',target+'/archive',{'revision':row['revision']});assert row['status']=='archived'
 req(staff,'PUT',target,{**doc,'revision':row['revision']},409)
 assert any(r['id']==row['id'] and r['status']=='archived' for r in req(staff,'GET','/admin/content'))
+assert_discovery(row['id'],slug,control=control)
+print('PASS public Content discovery lifecycle: unique published identity, curated placement, unchanged live snapshot during invalid working edit, queued publication snapshot, draft/unpublished/archived exclusion with published control.')
 print('PASS: guarded Content CMS; private draft; controlled taxonomy; bounded media upload and live-only media access; revision, unique slug; published snapshot; valid/invalid product and related references; curation; scheduled revisions + cancellation; expired visibility; non-destructive archive')
