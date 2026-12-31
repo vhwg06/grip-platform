@@ -12,7 +12,7 @@
   import { money } from './domain';
   import {ServiceError,isOrderEmailValid,type OrderService,type ApiOrder,type TenderMethod} from './api';
   import Delivery from './Delivery.svelte';
-  import {validBuyerPhone,type BuyerFieldErrors} from './buyer-validation';
+  import {buyerFieldErrors} from './buyer-validation';
   import {SAVED_ADDRESS_DECISION_REQUIRED} from './saved-address-choice';
   import {buyerContinuationFingerprint,createQuoteContinuationScope,matchesBuyerContinuation} from './quote-continuation';
   import {currentAssemblyConsent,assemblyQuoteMatches} from './assembly-consent';
@@ -80,16 +80,11 @@
   let buyerAttempted=$state(false),addressChoicePending=$state(false);
   $effect(()=>{if(!addressChoicePending&&message===SAVED_ADDRESS_DECISION_REQUIRED)message='';});
   $effect(()=>{if(step!==1)buyerAttempted=false;});
-  const buyerErrors:BuyerFieldErrors=$derived({
-    name:!$draft.customer_name.trim()?'Vui lòng nhập họ tên.':'',
-    email:!isOrderEmailValid($draft.email)?'Email người mua không hợp lệ.':'',
-    phone:!validBuyerPhone($draft.phone)?($draft.phone.trim()?'Số điện thoại chưa hợp lệ.':'Vui lòng nhập số điện thoại.'):'',
-    address:!isPickup&&!$draft.delivery_address.trim()?'Vui lòng nhập địa chỉ giao hàng.':'',
-    zone:api&&!$fulfillment.zone?'Vui lòng chọn khu vực nhận hàng.':'',
-    service:api&&$fulfillment.zone&&!$fulfillment.option_id?'Vui lòng chọn hình thức nhận hàng.':'',
-    slot:api&&$fulfillment.option_id&&!$fulfillment.slot?'Vui lòng chọn lịch khả dụng.':'',
-    assembly:api&&$fulfillment.assembly_lines.length&&!currentAssemblyConsent($fulfillment,$cartLines)?'Vui lòng xác nhận phí, ngày và sản phẩm lắp đặt hiện tại.':''
-  });
+  const buyerErrors=$derived(buyerFieldErrors({
+    draft:$draft,pickup:isPickup,live:!!api,zone:$fulfillment.zone,optionId:$fulfillment.option_id,slot:$fulfillment.slot,
+    assemblySelected:$fulfillment.assembly_lines.length>0,
+    assemblyConsentCurrent:!!api&&$fulfillment.assembly_lines.length>0&&currentAssemblyConsent($fulfillment,$cartLines)
+  }));
   const correctingBuyer=$derived(buyerAttempted&&Object.values(buyerErrors).some(Boolean));
   const pricingCandidate=$derived($acceptedQuote?.snapshot.commercial||$promoSnapshot);
   const pricingBinding=$derived(api?($acceptedQuote?bindAcceptedCheckoutPricing($cartLines,$couponCode,$acceptedQuote.snapshot):pricingCandidate?bindCartPreviewPricing($cartLines,$couponCode,pricingCandidate):undefined):undefined);
