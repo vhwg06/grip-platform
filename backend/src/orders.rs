@@ -263,7 +263,7 @@ mod exact_order_and_return_tests{
  #[test]fn request_distinguishes_variants_and_preserves_selling_unit_quantity(){
   let b=dto(json!([{"product_id":"chair","variant_id":"red","quantity":99},{"product_id":"chair","variant_id":"blue","quantity":1}]));
   let m=prepare(&b).ok().unwrap();
-  assert_eq!(m.len(),2);assert_eq!(m.get(&("chair".into(),"red".into())),Some(&99));assert_eq!(m.get(&("chair".into(),"blue".into())),Some(&1));
+  assert_eq!(m.len(),2);assert_eq!(m.get(&("chair".to_owned(),"red".to_owned())),Some(&99));assert_eq!(m.get(&("chair".to_owned(),"blue".to_owned())),Some(&1));
  }
  #[test]fn request_rejects_duplicate_selection_invalid_quantity_and_wrong_tender_shape(){
   let l=json!({"product_id":"chair","variant_id":"red","quantity":1});
