@@ -32,6 +32,8 @@ export type PilotContext = {
   check:(name:string,passed:boolean,observed?:boolean|number|null)=>boolean;
   visible:(name:string,locator:Locator)=>Promise<boolean>;
   block:(reason:string)=>never;
+  allowSelection:(product:unknown,variant:unknown)=>boolean;
+  allowResolveDimensions:(dimensions:unknown)=>boolean;
 };
 type CaptureTarget = {panel?:Locator; afterCapture?:()=>Promise<void>};
 class FixtureBlocked extends Error {}
@@ -164,24 +166,79 @@ async function capture(c:PilotCase,e:Evidence,page:Page,panel?:Locator):Promise<
   }catch{return;}
 }
 
-/** All normal product interaction is loopback-only, and no state-changing request is allowed.
- * Catalog resolve is an explicitly documented read-like POST for exact configuration. */
+/** The isolated product may perform three documented read-like POSTs while rendering.
+ * Restrict them to the exact synthetic seed identities and previously observed public ready
+ * variants/default selection; all other methods/targets/bodies remain blocked. */
+const syntheticProducts=new Set(['moc','noma','cella']);
+const identifier=(v:unknown):v is string=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,90}$/.test(v);
+function object(v:unknown):v is Record<string,unknown>{return !!v&&typeof v==='object'&&!Array.isArray(v);}
+function exactKeys(v:unknown,keys:string[]):v is Record<string,unknown>{
+  return object(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
+}
+function canonicalJson(v:unknown):string{
+  if(object(v))return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonicalJson(v[k])).join(',')+'}';
+  if(Array.isArray(v))return '['+v.map(canonicalJson).join(',')+']';
+  return JSON.stringify(v);
+}
+function validDimension(v:unknown):boolean{
+  if(typeof v==='string')return v.length>0&&v.length<=120;
+  if(typeof v==='boolean')return true;
+  return exactKeys(v,['amount','unit'])&&typeof v.amount==='number'&&Number.isFinite(v.amount)&&
+    v.amount>=0&&(v.unit==='mm'||v.unit==='cm');
+}
 async function enforceReadOnly(page:Page,e:Evidence){
+  const selections=new Map<string,Set<string>>();
+  const dimensions=new Set(['{}']);
+  function allowSelection(product:unknown,variant:unknown):boolean{
+    if(typeof product!=='string'||!syntheticProducts.has(product)||!identifier(variant))return false;
+    const set=selections.get(product)??new Set<string>();set.add(variant);selections.set(product,set);return true;
+  }
+  function allowResolveDimensions(value:unknown):boolean{
+    if(!object(value)||Object.keys(value).length>12||!Object.entries(value).every(([k,v])=>identifier(k)&&validDimension(v)))return false;
+    dimensions.add(canonicalJson(value));return true;
+  }
+  function approvedPair(product:unknown,variant:unknown){
+    return typeof product==='string'&&identifier(variant)&&selections.get(product)?.has(variant)===true;
+  }
+  function approvedReadPost(pathname:string,body:unknown):boolean{
+    if(pathname==='/api/v1/promotions/catalog-prices'){
+      return exactKeys(body,['items'])&&Array.isArray(body.items)&&body.items.length>=1&&body.items.length<=12&&
+        body.items.every(item=>exactKeys(item,['product_id','variant_id'])&&approvedPair(item.product_id,item.variant_id))&&
+        new Set(body.items.map(item=>JSON.stringify([item.product_id,item.variant_id]))).size===body.items.length;
+    }
+    if(pathname==='/api/v1/cart/eligibility'){
+      return exactKeys(body,['product_id','variant_id','requested_qty'])&&
+        approvedPair(body.product_id,body.variant_id)&&body.requested_qty===1;
+    }
+    if(pathname==='/api/v1/catalog/products/moc/resolve'){
+      return selections.has('moc')&&exactKeys(body,['dimensions'])&&object(body.dimensions)&&
+        dimensions.has(canonicalJson(body.dimensions));
+    }
+    return false;
+  }
   await page.context().route('**/*',async route=>{
     const r=route.request(),u=new URL(r.url());
     if(u.protocol==='data:'||u.protocol==='about:')return route.continue();
     if(u.origin!==productOrigin){e.network.blockedExternal++;return route.abort();}
     const method=r.method();
-    if(['GET','HEAD','OPTIONS'].includes(method)||
-       (method==='POST'&&/^\/api\/v1\/catalog\/products\/[a-zA-Z0-9_-]+\/resolve$/.test(u.pathname)))return route.continue();
+    if(['GET','HEAD','OPTIONS'].includes(method))return route.continue();
+    if(method==='POST'&&!u.search&&!u.hash){
+      let body:unknown;
+      try{
+        const raw=r.postData();
+        if(raw&&raw.length<=8192&&/^application\/json(?:\s*;|$)/i.test(r.headers()['content-type']??''))body=JSON.parse(raw);
+      }catch{/* fail closed */}
+      if(approvedReadPost(u.pathname,body))return route.continue();
+    }
     e.network.blockedMutation++;return route.abort();
   });
+  return {allowSelection,allowResolveDimensions};
 }
 export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(ctx:PilotContext)=>Promise<CaptureTarget|void>){
   const e=initial(c);e.browser={name:'chromium',version:browser.version()};
   await mkdir(output,{recursive:true});
   await page.setViewportSize(c.viewport);
-  await enforceReadOnly(page,e);
+  const readScope=await enforceReadOnly(page,e);
   const check=(name:string,passed:boolean,observed:boolean|number|null=null)=>{
     e.checks.push({name,passed,observed});return passed;
   };
@@ -192,7 +249,7 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
   const block=(reason:string):never=>{throw new FixtureBlocked(reason);};
   let target:CaptureTarget|undefined;
   try{
-    target=(await exercise({page,check,visible,block}))||undefined;
+    target=(await exercise({page,check,visible,block,...readScope}))||undefined;
     const imagesReady=await page.evaluate(async()=>{
       await document.fonts.ready;
       const images=Array.from(document.images).filter(img=>{
@@ -219,8 +276,11 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
     if(e.network.blockedExternal){e.visual='FIXTURE_BLOCKED';e.blockReason='EXTERNAL_ASSET_BLOCKED';}
   }catch(err){
     if(err instanceof FixtureBlocked){
-      e.functional=e.visual=e.accessibility='FIXTURE_BLOCKED';e.blockReason=err.message;
-      await saveEvidence(c,e);test.skip(true,err.message);return;
+      const observedFailure=e.checks.some(result=>!result.passed);
+      e.functional=observedFailure?'FAIL':'FIXTURE_BLOCKED';e.visual=e.accessibility='FIXTURE_BLOCKED';e.blockReason=err.message;
+      await saveEvidence(c,e);
+      if(observedFailure)throw Error('Observed functional check failed before missing fixture: '+c.id);
+      test.skip(true,err.message);return;
     }
     e.functional='FAIL';e.blockReason='PILOT_EXPECTED_STATE_NOT_REACHED';
     // Do not upload DOM, request bodies, console or any raw exception (which may include unrelated data).
