@@ -2,20 +2,21 @@
   import {reviewPresentation} from './review-presentation';
   import {bindCatalogOffer,currentCatalogOffer,pdpPricePresentation,currentPdpUnavailable,watchCatalogOfferExpiry,type CatalogOffer,type PDPAvailabilityEvidence} from './catalog-offer';
   import {purchaseQuantityValidity} from './purchase-quantity';
+  import {initialSavedPdpSelection,type SavedPdpHint} from './saved-pdp-selection';
   import {overallLengthText} from '../../lib/catalogMeasurements';
   import {chooseSelectionPrefix,projectedSelectionChoices} from '../../lib/catalogSelection';
   import {onDestroy,onMount,untrack} from 'svelte';import {MediaQuery} from 'svelte/reactivity';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';import {catalogGalleryProjection,galleryMediaState,galleryThumbnailLabel} from './gallery-media';
   import {formatPrice, type CatalogProduct,type CatalogVariant} from './catalog';
   import {getCatalogDetail,curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding,detachAddOwner,dismissAdd,localCartPreview,closeCartPreview} from './pending-add';
   import {refreshSavedSelections,consumeRestoredSelection} from '../accountbiz/selection-saved';import ContextualSave from '../accountbiz/ContextualSave.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
-  let {product,items,live}:{product:CatalogProduct;items:CatalogProduct[];live:boolean}=$props();
+  let {product,items,live,savedHint={kind:'none'}}:{product:CatalogProduct;items:CatalogProduct[];live:boolean;savedHint?:SavedPdpHint}=$props();
   let overallLength=$derived(overallLengthText(product.measurements));
   const desktop=new MediaQuery('min-width: 760px');
   let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),attempting=$state(false);
   let loadedPriceOffer=$state<CatalogOffer|undefined>(),offerClock=$state(0),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
   let reviewState=$derived(reviewPresentation(live,review,reviewError));
   let reviewEmpty=$derived(reviewState.kind==='empty');
-  let restoredVariantId=$state<string|undefined>();
+  let restoredVariantId=$state<string|undefined>(),initialIntentReady=$state(false);
   let addPhase=$state<'idle'|'error'|'success'>('idle'),addedQuantity=$state(0),addedUnit=$state('sản phẩm');
   let photo=$state(''), addedVariant=$state(''), preferredVariantId=$state<string|undefined>(), unavailableRestored=$state(false),needsRefresh=$state(false),refreshing=$state(false);let mounted=true;const addOwner=Symbol('PDP add');
   function technicalValue(v:unknown):string{if(typeof v==='boolean')return v?'Có':'Không';if(v&&typeof v==='object'&&'mm'in v)return String(v.mm)+' mm';if(v&&typeof v==='object'&&'millimetres_scaled'in v&&'scale'in v)return (Number(v.millimetres_scaled)/Number(v.scale)).toLocaleString('vi-VN')+' mm';return String(v??'')}
@@ -23,7 +24,7 @@
   let used=$derived(allDimensions(product));
   function dimensionLabel(d:{key:string;label:string}){return product.id==='cella'&&d.key==='finish'?'Chất liệu':d.label}
   const matchesSelected=(v:CatalogVariant)=>used.every(d=>chosen[d.key]&&chosen[d.key]===chosenKey(v,d));
-  let sel=$derived(unavailableRestored?undefined:(vs.find(v=>v.id===preferredVariantId&&matchesSelected(v))??vs.find(matchesSelected))),
+  let sel=$derived(!initialIntentReady||unavailableRestored?undefined:(vs.find(v=>v.id===preferredVariantId&&matchesSelected(v))??vs.find(matchesSelected))),
     selection=$derived(used.map(d=>chosenLabel(d,chosen[d.key])).filter(Boolean).join(' · '));
   let adding=$derived(attempting||isAdding($pendingAdds,product.id,sel?.id));
   let total=$derived($cartLines.filter(l=>l.id===product.id && l.variantId===sel?.id).reduce((sum,l)=>sum+l.quantity,0));
@@ -40,19 +41,24 @@
   function clearAddFeedback(){if(sel)dismissAdd(JSON.stringify([product.id,sel.id]));addPhase='idle';status='';error=false;if($localCartPreview?.productId===product.id)closeCartPreview();}
   function retryAvailability(){clearAddFeedback();advisoryRetry++}
   function defaults(){restoredVariantId=undefined;clearAddFeedback();detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=def?.id;chosen=Object.fromEntries(used.map(d=>[d.key,def?chosenKey(def,d):'']));qty=1;error=false;status='';photo=''}
-  // Storefront keys Detail by loaded ProductModel id. The authenticated Save return
-  // context is consumed once after that exact product and its current variants load.
-  // Never replay the Save request or silently select a different/default SKU.
+  // Restore only view state for the exact current Catalog selection. The one-shot
+  // authenticated Save acknowledgement still takes precedence over a saved-card link.
   onMount(()=>{
    const restored=consumeRestoredSelection(product.id);
-   if(!restored){preferredVariantId=def?.id;if(def)chosen=Object.fromEntries(used.map(group=>[group.key,chosenKey(def!,group)]));return}
-   qty=restored.quantity??1;
-   const target=vs.find(v=>v.id===restored.variantId);
-   if(!target||used.some(group=>!chosenKey(target,group))){
-    unavailableRestored=true;chosen={};error=true;status='Lựa chọn đã lưu hiện không còn khả dụng. Hãy chọn cấu hình phù hợp khác.';return;
+   const initial=initialSavedPdpSelection(product,used,savedHint,restored);
+   if(initial.kind==='default'){
+    preferredVariantId=def?.id;if(def)chosen=Object.fromEntries(used.map(group=>[group.key,chosenKey(def!,group)]));
+   }else{
+    qty=initial.quantity;
+    if(initial.kind==='unavailable'){
+     unavailableRestored=true;chosen={};error=true;status='Lựa chọn đã lưu hiện không còn khả dụng. Hãy chọn cấu hình phù hợp khác.';
+    }else{
+     preferredVariantId=initial.variantId;chosen=initial.chosen;
+     if(initial.restoredFromAuth)restoredVariantId=initial.variantId;
+     error=false;status='';
+    }
    }
-   preferredVariantId=target.id;chosen=Object.fromEntries(used.map(group=>[group.key,chosenKey(target,group)]));
-   restoredVariantId=target.id;error=false;status='';
+   initialIntentReady=true;
   });
   function choose(k:string,value:string){
    restoredVariantId=undefined;clearAddFeedback();detachAddOwner(addOwner);unavailableRestored=false;preferredVariantId=undefined;
