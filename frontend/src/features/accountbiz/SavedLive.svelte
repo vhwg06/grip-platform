@@ -5,14 +5,16 @@
  import {addSavedToCart} from './saved-cart';import {copyShareLink} from './share-clipboard';import {api,ApiError,messageOf} from './api';import {viewer} from './session';import {savedActor,captureSavedActor,isSavedActorCurrent,verifySavedActor} from './saved-account';import type {SavedActorTicket} from './saved-actor-epoch';import {refreshSaved} from './saved';import {refreshSavedSelections} from './selection-saved';import {sharedRecipientSavePath} from './shared-recipient-save';
  import {savedProjection,type SavedProduct} from './product-projection';import {formatPrice,type Offer} from '../storefront/catalog';import {fetchOffers} from '../storefront/repository';import {savedOfferTargets,savedOfferForSelection,fetchSavedOfferBatches,nextSavedOfferExpiry,unexpiredSavedOffers} from './saved-offers';import {savedPurchaseState} from './saved-purchase-state';
  import {configurationWithoutPack,packName,packCompositionLabel} from '../commerce/purchase-labels';
+ import {savedListNameInput,savedListNameText} from './saved-list-name';
  type Selection={product_id:string;variant_id:string};type List={id:string;name:string;is_default:boolean;share_ref:string|null;items:string[];selections:Selection[]};
  let {url}:{url:URL}=$props();let selectedId=$derived(url.searchParams.get('list')??'default'),share=$derived(url.searchParams.get('share'));
  let lists=$state<List[]>([]),listTicket=$state<SavedActorTicket>(),remote=$state<{name:string;selections:Selection[]}|null>(null);
  let ownedLists=$derived(listTicket?.ownerId===$savedActor.ownerId&&listTicket?.generation===$savedActor.generation&&!!$savedActor.ownerId?lists:[]),linked=$derived(ownedLists.find(l=>l.id===selectedId));
  let manage=$state(false),expanded=$state(false);
  let createTrigger=$state<HTMLButtonElement>(),createPanel=$state<HTMLDivElement>();
- async function openCreate(){if(busy||loading||share)return;mode='create';title='';await tick();createPanel?.querySelector('input')?.focus();}
- async function closeCreate(){if(busy)return;mode='';title='';await tick();createTrigger?.focus();}
+ let nameError=$state('');
+ async function openCreate(){if(busy||loading||share)return;mode='create';title='';nameError='';await tick();createPanel?.querySelector('input')?.focus();}
+ async function closeCreate(){if(busy)return;mode='';title='';nameError='';await tick();createTrigger?.focus();}
  let shareTrigger=$state<HTMLButtonElement>(),copyNotice=$state(''),copyBusy=$state(false);
  function openShare(){if(busy||loading||!linked||share)return;copyNotice='';mode='share';}
  async function closeShare(){if(busy)return;mode='';copyNotice='';await tick();shareTrigger?.focus();}
@@ -30,10 +32,10 @@
  async function confirmDelete(){const target=linked;if(!target||target.is_default||mode!=='delete'||busy)return;
   await mutate(async current=>{await api(base+'/'+encodeURIComponent(target.id),'DELETE');if(current())location.hash='/saved'},'Đã xóa danh sách.');
  }
- $effect(()=>{void selectedId;manage=url.searchParams.get('manage')==='1';expanded=false;mode=''});
+ $effect(()=>{void selectedId;manage=url.searchParams.get('manage')==='1';expanded=false;mode='';nameError=''});
  let inventory=$state<SavedProduct[]>([]),projectionReady=$state(false),loadRetry=$state(false),started=$state(false),busy=$state(false),loading=$state(true),error=$state(''),mode=$state(''),title=$state(''),note=$state(''),seq=0;let active=true,uiActorGeneration=untrack(()=>$savedActor.generation);
  onDestroy(()=>{active=false;seq++});
- $effect(()=>{const generation=$savedActor.generation;if(generation!==uiActorGeneration){uiActorGeneration=generation;mode='';title='';note='';copyNotice='';manage=false;expanded=false}});
+ $effect(()=>{const generation=$savedActor.generation;if(generation!==uiActorGeneration){uiActorGeneration=generation;mode='';title='';nameError='';note='';copyNotice='';manage=false;expanded=false}});
  let currentOffers=$state(new Map<string,Offer>());
  let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(projectionReady?selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id),offer=savedOfferForSelection(i,p,currentOffers),purchaseState=savedPurchaseState(p,i.variant_id);return {...i,p,selected,offer,purchaseState,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}):[]);
  // Owner's saved selection references are already authorized by the private list.
@@ -66,7 +68,9 @@
   const path=selection&&sharedRecipientSavePath(selection,p);if(!path)return;
   busy=true;error='';note='';try{await api(path,'PUT');if(current()){note='Đã lưu sản phẩm vào danh sách của bạn.';await Promise.allSettled([refreshSaved(),refreshSavedSelections()]);}}catch(e){if(current())error=messageOf(e)}finally{busy=false}
  }
- async function submitName(e:SubmitEvent){e.preventDefault();if(!title.trim())return;const name=title.trim();await mutate(async current=>{
+ async function submitName(e:SubmitEvent){e.preventDefault();if(busy)return;const input=savedListNameInput(title);
+  if(!input.ok){nameError=input.message;const form=e.currentTarget as HTMLFormElement,ticket=captureSavedActor();await tick();if(active&&form.isConnected&&isSavedActorCurrent(ticket))form.querySelector<HTMLInputElement>('input[name="saved-list-name"]')?.focus();return;}
+  nameError='';const name=input.name;await mutate(async current=>{
   if(mode==='create'){const created=await api<{id:string}>(base,'POST',{name});if(current())location.hash='/saved?list='+created.id}
   else if(mode==='copy'&&share){const created=await api<{id:string}>('/engagement/shared/'+encodeURIComponent(share)+'/copy','POST',{name});if(current())location.hash='/saved?list='+created.id}
   else if(linked){await api(base+'/'+encodeURIComponent(linked.id),'PATCH',{name})}})}
@@ -82,17 +86,18 @@
  <div class="hub-body">
  {#if (share?remote:linked)}<header class="list-head"><div><h2><span class="mobile-copy">Sản phẩm trong&nbsp;</span>{share?remote?.name:linked?.is_default?'Đã lưu':linked?.name}</h2><small>{selections.length} sản phẩm</small></div>
  {#if linked&&!share}<button class="action" aria-expanded={manage} onclick={()=>manage=!manage}>{manage?'Đóng quản lý':'Xem danh sách'}</button>
- {:else if remote&&$viewer}<Button variant="secondary" onclick={()=>{mode='copy';title=(remote?.name??'Danh sách')+' (bản sao)'}}>Sao chép danh sách</Button>{:else if remote}<a href={'#/account/sign-in?returnTo='+encodeURIComponent('/saved?share='+share)} class="cta secondary">Đăng nhập để sao chép danh sách</a>{/if}</header>{/if}
- {#if manage&&linked&&!share}<div class="row list-management"><button bind:this={shareTrigger} class="link" aria-expanded={mode==='share'} disabled={busy||loading} onclick={openShare}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';title=linked?.name??''}}>Đổi tên</button><button bind:this={deleteTrigger} class="link" aria-expanded={mode==='delete'} disabled={busy||loading} onclick={openDelete}>Xóa danh sách</button>{/if}</div>{/if}
+ {:else if remote&&$viewer}<Button variant="secondary" onclick={()=>{mode='copy';nameError='';title=(remote?.name??'Danh sách')+' (bản sao)'}}>Sao chép danh sách</Button>{:else if remote}<a href={'#/account/sign-in?returnTo='+encodeURIComponent('/saved?share='+share)} class="cta secondary">Đăng nhập để sao chép danh sách</a>{/if}</header>{/if}
+ {#if manage&&linked&&!share}<div class="row list-management"><button bind:this={shareTrigger} class="link" aria-expanded={mode==='share'} disabled={busy||loading} onclick={openShare}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{mode='rename';nameError='';title=linked?.name??''}}>Đổi tên</button><button bind:this={deleteTrigger} class="link" aria-expanded={mode==='delete'} disabled={busy||loading} onclick={openDelete}>Xóa danh sách</button>{/if}</div>{/if}
  {#if mode==='create'&&!share}<div bind:this={createPanel} role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="create-list-heading" aria-describedby="create-list-privacy" class="saved-create-panel saved-state-panel" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeCreate();}}}>
  <small class="state-eyebrow">TẠO DANH SÁCH</small><h2 id="create-list-heading">Tạo danh sách mới</h2>
  <p class="state-helper">Tên danh sách giúp bạn gom sản phẩm theo ý định.</p>
- <form class="create-list-form" onsubmit={submitName}>
-  <div class="create-name-field"><Input label="Tên danh sách" required maxlength={80} bind:value={title} disabled={busy}/></div>
+ <form class="create-list-form" novalidate onsubmit={submitName}>
+  <div class="create-name-field"><Input label="Tên danh sách" name="saved-list-name" required bind:value={title} error={nameError} oninput={()=>nameError=''} disabled={busy}/></div>
+  {#if nameError}<p class="grip-sr" role="alert">{nameError}</p>{/if}
   <small id="create-list-privacy" class="state-privacy">Riêng tư theo mặc định</small>
-  <div class="create-list-actions"><button type="button" disabled={busy} onclick={closeCreate}>Hủy</button><button type="submit" disabled={busy||!title.trim()}>Tạo danh sách</button></div>
+  <div class="create-list-actions"><button type="button" disabled={busy} onclick={closeCreate}>Hủy</button><button type="submit" disabled={busy||!savedListNameText(title)}>Tạo danh sách</button></div>
  </form></div>
- {:else if ['copy','rename'].includes(mode)}<form class="panel subtle stack" onsubmit={submitName}><Input label="Tên danh sách" required maxlength={80} bind:value={title}/><div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>mode=''}>Hủy</Button></div></form>
+ {:else if ['copy','rename'].includes(mode)}<form class="panel subtle stack" novalidate onsubmit={submitName}><Input label="Tên danh sách" name="saved-list-name" required bind:value={title} error={nameError} oninput={()=>nameError=''}/>{#if nameError}<p class="grip-sr" role="alert">{nameError}</p>{/if}<div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>{mode='';nameError=''}}>Hủy</Button></div></form>
  {:else if mode==='delete'&&linked&&!linked.is_default}<div role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="delete-list-heading" aria-describedby="delete-list-description" class="saved-delete-dialog" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeDelete();}}}>
  <small class="delete-eyebrow">XÓA DANH SÁCH</small><h3 id="delete-list-heading">Xóa danh sách “{linked.name}”?</h3>
  <p id="delete-list-description">Sản phẩm không bị xóa khỏi Catalog.</p>
