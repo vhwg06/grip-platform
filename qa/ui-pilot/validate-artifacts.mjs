@@ -77,19 +77,19 @@ function evidence(value, caseId) {
   if (value.capture != null) {
     keys(value.capture, ['scope','width','height','box','sha256']);
     ensure(planned.scope==='page'?value.capture.scope==='page':['panel','page-fallback'].includes(value.capture.scope), 'Capture scope differs from approved case');
-    for (const key of ['width','height']) if (value.capture[key] != null) primitive(value.capture[key]);
-    if (value.capture.sha256 != null) ensure(hash64.test(value.capture.sha256), 'Invalid capture digest');
+    ensure(Number.isInteger(value.capture.width) && value.capture.width>0 && Number.isInteger(value.capture.height) && value.capture.height>0 && hash64.test(value.capture.sha256 ?? ''), 'Invalid capture dimensions/digest');
     fields(value.capture.box, ['x','y','width','height']);
   }
   if (value.reference != null) {
     keys(value.reference, ['path','sha256','renderSha256','width','height','format']);
-    if (value.reference.path != null) {
+    ensure(typeof value.reference.path==='string', 'Missing native reference path');
+    {
       safeString(value.reference.path, 600);
       const original=referenceFor(planned.node);
       ensure(original?.status==='exported' && original.format==='SVG' && original.bounds.width===planned.native.width && original.bounds.height===planned.native.height && value.reference.path==='figma/'+original.outputPath, 'Reference path differs from approved Figma node');
       ensure(value.reference.path.startsWith('figma/') && value.reference.path.endsWith('.svg') && !value.reference.path.split('/').includes('..'), 'Invalid reference path');
     }
-    for (const key of ['sha256','renderSha256']) if (value.reference[key] != null) ensure(hash64.test(value.reference[key]), 'Invalid reference digest');
+    for (const key of ['sha256','renderSha256']) ensure(hash64.test(value.reference[key] ?? ''), 'Invalid reference digest');
     ensure(value.reference.width===planned.native.width && value.reference.height===planned.native.height && value.reference.format==='SVG_DERIVED_PNG', 'Native reference dimensions/format mismatch');
   }
   fields(value.comparison, ['changedPixels','totalPixels','ratio','threshold','dimensionsMatch','autoWithinThreshold']);
@@ -142,6 +142,7 @@ function runnerSummary(value) {
     ensure(Number.isFinite(result.durationMs) && result.durationMs >= 0, 'Invalid test duration');
   }
   safeString(value.limitation);
+  return value.results;
 }
 function report(hasEvidence) {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'has_evidence=' + String(hasEvidence) + '\n');
@@ -158,6 +159,7 @@ if (!existsSync(directory)) {
     ensure(names.length <= 81 && names.includes('runner-summary.json'), 'Missing runner summary or excessive output');
     let total = 0;
     const cases = new Map(), images = [];
+    let runnerResults;
     for (const name of names) {
       const path = join(directory, name), file = lstatSync(path);
       const png = name.match(pngPattern), json = name.match(evidencePattern);
@@ -169,20 +171,30 @@ if (!existsSync(directory)) {
         const bytes = readFileSync(path);
         ensure(bytes.length >= 24 && bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])) && bytes.toString('ascii',12,16) === 'IHDR', 'Invalid screenshot format');
         ensure(bytes.readUInt32BE(16) > 0 && bytes.readUInt32BE(16) <= 4096 && bytes.readUInt32BE(20) > 0 && bytes.readUInt32BE(20) <= 10000, 'Screenshot dimensions exceeded limit');
-        images.push({id:png[1],kind:png[2],sha256:createHash('sha256').update(bytes).digest('hex')});
+        images.push({id:png[1],kind:png[2],width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20),sha256:createHash('sha256').update(bytes).digest('hex')});
       } else {
         ensure(file.size <= MAX_JSON, 'Evidence JSON size limit exceeded');
         let value;
         try { value = JSON.parse(readFileSync(path, 'utf8')); } catch { throw Error('Invalid evidence JSON'); }
         if (json) { evidence(value, json[1]); cases.set(json[1], value); }
-        else runnerSummary(value);
+        else runnerResults=runnerSummary(value);
       }
     }
     ensure(cases.size <= approved.size && images.every(image => cases.has(image.id)), 'Unmatched screenshots or excessive case count');
     for (const image of images) {
       const entry = cases.get(image.id);
-      if (image.kind === 'actual') ensure(entry.capture?.sha256 === image.sha256, 'Actual screenshot hash mismatch');
-      if (image.kind === 'reference') ensure(entry.reference?.renderSha256 === image.sha256, 'Reference screenshot hash mismatch');
+      if (image.kind === 'actual') ensure(entry.capture?.sha256 === image.sha256 && entry.capture.width===image.width && entry.capture.height===image.height, 'Actual screenshot hash/dimensions mismatch');
+      if (image.kind === 'reference') ensure(entry.reference?.renderSha256 === image.sha256 && entry.reference.width===image.width && entry.reference.height===image.height, 'Reference screenshot hash/dimensions mismatch');
+      if (image.kind === 'diff') ensure(entry.comparison && image.width===Math.max(entry.capture.width,entry.reference.width) && image.height===Math.max(entry.capture.height,entry.reference.height), 'Diagnostic diff dimensions mismatch');
+    }
+    for (const [id,entry] of cases) {
+      const kinds=images.filter(image=>image.id===id).map(image=>image.kind);
+      ensure((entry.capture!=null)===kinds.includes('actual') && (entry.reference!=null)===kinds.includes('reference') && (entry.comparison!=null)===kinds.includes('diff'), 'Evidence metadata has no matching screenshot');
+    }
+    ensure(Array.isArray(runnerResults), 'Missing validated runner results');
+    for (const result of runnerResults) if (result.status==='passed') {
+      const entry=cases.get(result.title);
+      ensure(entry?.functional==='PASS_SCOPED' && entry.accessibility!=='FAIL', 'Passing test lacks matching scoped observation');
     }
     report(true);
   }
