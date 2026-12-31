@@ -47,10 +47,11 @@ async function catalogSeed(ctx:PilotContext):Promise<CatalogPage>{
 async function browse(ctx:PilotContext){
   const result=await catalogSeed(ctx);
   await ctx.page.goto('/#/catalog',{waitUntil:'domcontentloaded'});
-  for(const model of result.items.filter(m=>['moc','noma','cella'].includes(m.id))){
-    await required(ctx,'seed-product-visible',firstVisible(ctx.page.getByText(model.name,{exact:true})));
+  const grid=await required(ctx,'browse-result-grid-visible',resultsGrid(ctx.page));
+  for(const model of result.items){
+    await required(ctx,'seed-product-visible-in-grid',firstVisible(grid.getByText(model.name,{exact:true})));
   }
-  await required(ctx,'browse-result-count-visible',firstVisible(ctx.page.getByText(countLabel(result.total))));
+  await required(ctx,'browse-result-count-visible',resultCount(ctx.page,result.total));
   return result;
 }
 async function pdp(ctx:PilotContext){
@@ -66,7 +67,7 @@ async function pdp(ctx:PilotContext){
   }
   const variant=defaults[0];
   const selection=variant.typed_selection??Object.fromEntries(['finish','size','pack'].filter(k=>typeof variant[k]==='string'&&variant[k]).map(k=>[k,variant[k]]));
-  if(!ctx.check('exact-default-resolve-shape-registered',ctx.allowResolveDimensions(selection)))ctx.block('SEED_RESOLVE_SHAPE_UNSUPPORTED');
+  if(!ctx.allowResolveDimensions(selection))ctx.block('SEED_RESOLVE_SHAPE_UNSUPPORTED');
   await ctx.page.goto('/#/products/moc',{waitUntil:'domcontentloaded'});
   await required(ctx,'product-title-visible',firstVisible(ctx.page.getByRole('heading',{name:result.model.name,exact:true})));
   const price=Number(result.model.price_vnd);
@@ -95,13 +96,17 @@ for(const [label,width,height,node] of [['desktop',1440,2360,'864:4561'],['mobil
     const unfiltered=await browse(ctx);
     const filtered=await publicGet(ctx,browseQuery+'&material='+encodeURIComponent('Gỗ'),'material-filter-http-200') as CatalogPage;
     if(!Array.isArray(filtered.items)||!Number.isInteger(filtered.total))throw Error('Public filter response unavailable');
-    if(filtered.total===0||filtered.total>=unfiltered.total)ctx.block('WOOD_FILTER_VARIATION_NOT_IN_SEED');
+    if(filtered.total===0||filtered.total>=unfiltered.total||filtered.items.length!==filtered.total||!filtered.items.every(m=>seedModels.includes(m.id)))ctx.block('WOOD_FILTER_VARIATION_NOT_IN_SEED');
     const group=await required(ctx,'material-group-visible',firstVisible(page.getByText('Chất liệu',{exact:true})));
     const wood=firstVisible(page.getByText('Gỗ',{exact:true}));
     if(!await wood.isVisible())await group.click();
     await required(ctx,'wood-filter-choice-visible',wood);await wood.click();
-    await required(ctx,'material-filter-count-visible',firstVisible(page.getByText(countLabel(filtered.total))));
-    for(const model of filtered.items)await required(ctx,'filtered-product-visible',firstVisible(page.getByText(model.name,{exact:true})));
+    await required(ctx,'material-filter-count-visible',resultCount(page,filtered.total));
+    const grid=await required(ctx,'filtered-result-grid-visible',resultsGrid(page));
+    for(const model of filtered.items)await required(ctx,'filtered-product-visible-in-grid',firstVisible(grid.getByText(model.name,{exact:true})));
+    for(const excluded of unfiltered.items.filter(m=>!filtered.items.some(f=>f.id===m.id))){
+      ctx.check('excluded-product-absent-from-result-grid',await grid.getByText(excluded.name,{exact:true}).count()===0);
+    }
   }));
 }
 {
@@ -137,7 +142,7 @@ for(const [label,width,height,parent,node] of [['desktop',720,480,720,'1002:9844
     const empty=await required(ctx,'honest-no-review-copy',firstVisible(page.getByText('Chưa có đánh giá được hiển thị.',{exact:true})));
     const panel=nearestSection(empty);
     if(await panel.isVisible()){
-      ctx.check('empty-review-no-fabricated-zero-rating',await panel.getByText(/(?:^|\D)0(?:[.,]0+)?\s*(?:\/\s*5|sao|★|[·•]\s*0\s+đánh giá)/i).count()===0);
+      ctx.check('empty-review-no-observed-zero-rating-pattern',await panel.getByText(/(?:^|\D)0(?:[.,]0+)?\s*(?:\/\s*5|sao|★|[·•]\s*0\s+đánh giá)/i).count()===0);
       await required(ctx,'public-review-navigation',firstVisible(panel.getByRole('link',{name:/Xem tất cả đánh giá/i})));
       return {panel};
     }
@@ -177,7 +182,7 @@ for(const [label,width,height,node] of [['desktop',1440,1140,'864:3790'],['mobil
     await catalogSeed(ctx); // Permit only known seed default offers if public Content renders product references.
     await page.goto('/#/content',{waitUntil:'domcontentloaded'});
     await required(ctx,'ideas-hub-heading',firstVisible(page.getByRole('heading',{name:/Ý tưởng & cảm hứng/i})));
-    const article=firstVisible(page.locator('a[href^="#/content/"]'));
+    const article=firstVisible(page.locator('main a[href^="#/content/"]'));
     try{await article.waitFor({state:'visible',timeout:10000});}
     catch{if(await firstVisible(page.getByText(emptyContent)).isVisible())ctx.block('PUBLISHED_CONTENT_FIXTURE_EMPTY');throw Error('Expected public content link not present');}
     ctx.check('public-content-link-visible',await article.isVisible());
