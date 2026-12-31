@@ -47,6 +47,56 @@ other={fid:sage['id'],sid:width(120,'cm'),pak:four['id']}
 assert req(root+'/variants/create','POST',{'revision':r,'selection':other,'sku':' TYPED-2 '},409)['error']=='SKU_ALREADY_EXISTS'
 assert req(root+'/variants/create','POST',{'revision':r,'selection':{**two,'abcdef':'unexpected'},'sku':'test-extra'},422)['error']=='UNEXPECTED_DIMENSION_VALUE'
 row=req(root+'/typed-variants')['variants'];assert len(row)==2 and all(not x['active'] and x['price_vnd']==0 for x in row)
+# SRS §8/9/12/18/23: same-state staff schema and Variant projection.
+# Reuse the already authenticated operator's cookie jar, without inspecting it.
+# These added GETs are only for this suite's own typed-table fixture.
+class NoProjectionRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):
+        return None
+
+projection_base=urllib.parse.urlsplit(base)
+assert projection_base.scheme=='http' and projection_base.hostname in ('127.0.0.1','localhost')
+assert projection_base.path=='/api/v1' and projection_base.port is not None
+assert projection_base.username is None and projection_base.password is None and not projection_base.query and not projection_base.fragment
+operator_jar=next(h.cookiejar for h in staff.handlers if isinstance(h,urllib.request.HTTPCookieProcessor))
+projection_client=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoProjectionRedirect(),urllib.request.HTTPCookieProcessor(operator_jar))
+
+def own_typed_projection(suffix):
+    assert suffix in ('/dimensions','/typed-variants')
+    try:
+        q=urllib.request.Request(base+root+suffix,method='GET',headers={'Accept':'application/json'})
+        with projection_client.open(q,timeout=10) as response:
+            assert response.status==200,'typed fixture projection was not successful'
+            payload=response.read(65537)
+            assert len(payload)<=65536,'typed fixture projection exceeded the response cap'
+        return json.loads(payload)
+    except (urllib.error.URLError,OSError,ValueError):
+        raise AssertionError('typed fixture projection read or JSON decoding failed') from None
+
+expected_selections={
+    v:{fid:sage['id'],sid:width(100,'cm'),pak:four['id']},
+    v2:{fid:coal['id'],sid:width(1200,'mm'),pak:four['id']}
+}
+def own_typed_snapshot(expected_revision):
+    dimensions=own_typed_projection('/dimensions')
+    variants=own_typed_projection('/typed-variants')
+    assert dimensions['revision']==variants['revision']==expected_revision,'typed fixture revision mismatch'
+    actual_dimensions=dimensions['dimensions']
+    assert [(d['definition_id'],d['role'],[x['value'] for x in d['values']]) for d in actual_dimensions]==[(d['definition_id'],d['role'],d['values']) for d in ds],'typed fixture ordered dimension values mismatch'
+    actual_rows=variants['variants']
+    assert len(actual_rows)==2 and {x['variant_id'] for x in actual_rows}=={v,v2},'typed fixture identity membership mismatch'
+    assert all(isinstance(x[key],str) and x[key] for x in actual_rows for key in ('canonical','sku')) and len({x['canonical'] for x in actual_rows})==len({x['sku'] for x in actual_rows})==2,'typed fixture canonical or SKU identity mismatch'
+    by_id={x['variant_id']:x for x in actual_rows}
+    for variant_id,x in by_id.items():
+        assert x['selection']==expected_selections[variant_id],'typed fixture stored selection mismatch'
+        pack_details=x['pack_details']
+        assert pack_details['reference_id']==four['id'] and pack_details['quantity']==4 and pack_details['selling_unit']=='bộ' and pack_details['base_unit']=='chiếc','typed fixture Pack identity or selling-unit mismatch'
+    assert by_id[v2]['sku']=='typed-2','typed fixture normalized manual SKU mismatch'
+    assert own_typed_projection('/dimensions')==dimensions and own_typed_projection('/typed-variants')==variants,'typed fixture repeat reads changed the same-state projection'
+    return by_id
+
+initial_typed=own_typed_snapshot(r)
+assert all(x['active'] is False and x['sale_ready'] is False and x['price_vnd']==0 for x in initial_typed.values()),'new typed fixture Variants must remain inactive and not sale-ready'
 req('/catalog/products/'+slug,guest=True,code=404)
 assert req(root+'/dimensions','PUT',{'revision':0,'dimensions':ds},409)['error']=='STALE_PRODUCT_MODEL'
 assert req(root+'/dimensions','PUT',{'revision':r,'dimensions':ds[1:]},409)['error']=='VARIANT_DIMENSION_LOCKED'
@@ -89,6 +139,12 @@ w=next(g for g in selection['typed_compatible'] if g['definition_id']==sid);asse
 assert req(root+'/typed-variants/'+v,'PUT',{'revision':r,'price_vnd':0,'stock':7,'active':False},409)['error']=='DEFAULT_VARIANT_NOT_SALE_READY'
 r=req(root+'/typed-variants/'+v,'PUT',{'revision':r,'price_vnd':0,'stock':7,'active':False,'default_variant_id':v2})['revision']
 assert reso(one)['variant'] is None and req('/catalog/products/'+slug,guest=True)['model']['default_variant_id']==v2
+final_typed=own_typed_snapshot(r)
+for variant_id in (v,v2):
+    assert all(final_typed[variant_id][key]==initial_typed[variant_id][key] for key in ('sku','canonical','selection')),'typed fixture Variant identity changed'
+assert final_typed[v]['active'] is False and final_typed[v]['sale_ready'] is False and final_typed[v]['price_vnd']==0,'inactive typed fixture Variant readiness mismatch'
+assert final_typed[v2]['active'] is True and final_typed[v2]['sale_ready'] is True and final_typed[v2]['price_vnd']==2190000,'replacement typed fixture Variant readiness mismatch'
+print('PASS typed own-fixture staff ordered schema, same-state revisions, stable Variant identity and readiness',flush=True)
 # Real limits use independent Cartesian and persisted counts; the first rejected batch writes nothing.
 limit_id='typed-limits';rr='/admin/products/'+limit_id
 req('/admin/products','POST',{'id':limit_id,'name':'Thử giới hạn','category':'Ghế băng','price_vnd':0,'stock':0,'status':'draft','variants':[]},(200,201))
