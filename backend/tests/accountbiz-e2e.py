@@ -149,6 +149,76 @@ req(owner,'DELETE',l,want=204)
 passed('E1 named/default lists, variant dedup, scoped editing, share/revoke, independent copy')
 
 rp='/engagement/products/moc'; review={'rating':4,'title':'Solid','body':'Works in our sample office.'}
+
+# Separate anonymous review-list observations on the already-created E2 fixture.
+# Only one model and one-page-size window is in scope; no additional writes or actors.
+class PublicReviewNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        return None
+def read_public_review_page(offset):
+    assert type(offset) is int and offset in (0,1), 'unexpected review page in the bounded fixture'
+    try:
+        parts=urllib.parse.urlsplit(base)
+        loopback=(parts.scheme=='http' and parts.hostname in ('127.0.0.1','localhost')
+                  and parts.username is None and parts.password is None
+                  and parts.port is not None and 1<=parts.port<=65535
+                  and parts.path=='/api/v1' and not parts.query and not parts.fragment)
+    except ValueError:
+        loopback=False
+    assert loopback,'public review read requires exact loopback API base'
+    reader=urllib.request.build_opener(urllib.request.ProxyHandler({}),PublicReviewNoRedirect())
+    url=base+'/engagement/products/moc/reviews?offset='+str(offset)+'&limit=1'
+    request=urllib.request.Request(url,method='GET',headers={'Accept':'application/json'})
+    try:
+        with reader.open(request,timeout=10) as response:
+            status=response.status
+            same_target=response.geturl()==url
+            data=response.read(65537)
+    except urllib.error.HTTPError as exc:
+        status=exc.code
+        exc.close()
+        raise AssertionError('public review read HTTP status '+str(status)) from None
+    except Exception:
+        raise AssertionError('public review read failed') from None
+    assert status==200 and same_target,'public review read unexpected response'
+    assert len(data)<=65536,'public review read exceeds fixture response bound'
+    try:
+        page=json.loads(data)
+    except (ValueError,UnicodeError):
+        raise AssertionError('public review read invalid JSON') from None
+    assert isinstance(page,dict) and isinstance(page.get('reviews'),list),'public review collection invalid shape'
+    return page
+def assert_public_review_page(offset,total,expected_id=None):
+    from datetime import datetime
+    page=read_public_review_page(offset)
+    assert type(page.get('count')) is int and page['count']==total,'public review count differs from expected fixture visibility'
+    assert 'average' in page,'public review average missing'
+    if total==0:
+        assert page['average'] is None,'empty public review collection must have null average'
+    else:
+        assert total==1 and type(page['average']) in (int,float) and page['average']==review['rating'],'published review aggregate differs from single fixture rating'
+    assert 'next_offset' in page and page['next_offset'] is None,'single-review fixture must not advertise another page'
+    assert isinstance(page.get('revision'),str) and page['revision'].strip(),'public review continuation revision missing'
+    rows=page['reviews']
+    published_at=None
+    if expected_id is None:
+        assert rows==[],'empty or terminal review page unexpectedly contains a row'
+    else:
+        assert total==1 and offset==0 and len(rows)==1 and isinstance(rows[0],dict),'expected single published review fixture missing'
+        row=rows[0]
+        assert row.get('id')==expected_id and row.get('product_id')=='moc','published review identity differs from fixture'
+        assert type(row.get('rating')) is int and row['rating']==review['rating'],'published review rating differs from fixture'
+        assert row.get('title')==review['title'] and row.get('body')==review['body'],'published review text differs from fixture'
+        assert row.get('verified_purchase') is True and isinstance(row.get('author_display'),str) and row['author_display'].strip(),'published review lacks verified purchase or display author'
+        published_at=row.get('published_at')
+        assert isinstance(published_at,str) and published_at,'published review date missing'
+        try:
+            stamp=datetime.fromisoformat(published_at[:-1]+'+00:00' if published_at.endswith('Z') else published_at)
+        except ValueError:
+            raise AssertionError('published review date invalid') from None
+        assert stamp.tzinfo is not None and stamp.utcoffset() is not None,'published review date lacks timezone'
+    return page['revision'],published_at
+
 req(public,'POST',rp+'/reviews',review,401)
 assert not req(member,'GET',rp+'/eligibility')['eligible']
 req(member,'POST',rp+'/reviews',review,409)
@@ -160,6 +230,7 @@ for state in ('confirmed','shipping','delivered'): req(staff,'PATCH','/admin/ord
 assert req(owner,'GET',rp+'/eligibility')['eligible']
 r=req(owner,'POST',rp+'/reviews',review,201)
 assert r['state']=='pending' and req(public,'GET',rp+'/reviews')['count']==0
+pending_revision,_=assert_public_review_page(0,0)
 req(owner,'POST',rp+'/reviews',review,409)
 queue=req(staff,'GET','/admin/engagement/reviews?state=pending&rating=4&q=Solid&product_id=moc')
 assert len(queue)==1 and queue[0]['order_id']==order['id'] and queue[0]['owner_id']==owner_acc['id'] and queue[0]['verified_purchase']
@@ -169,10 +240,18 @@ ad='/admin/engagement/reviews/'+r['id']
 req(staff,'POST',ad+'/moderate',{'action':'approve'})
 pub=req(public,'GET',rp+'/reviews'); assert pub['count']==1 and pub['average']==4 and pub['reviews'][0]['body']==review['body']
 assert pub['reviews'][0]['verified_purchase'] and pub['reviews'][0]['author_display']
+published_revision,published_date=assert_public_review_page(0,1,r['id'])
+assert published_revision!=pending_revision,'published review did not change public continuation revision'
+repeat_revision,repeat_date=assert_public_review_page(0,1,r['id'])
+terminal_revision,_=assert_public_review_page(1,1)
+assert repeat_revision==terminal_revision==published_revision and repeat_date==published_date,'stable published review window changed revision or date'
 assert req(public,'GET',rp+'/reviews?offset=1&limit=1')['reviews']==[]
 req(public,'GET',rp+'/reviews?limit=0',want=422)
 req(staff,'POST',ad+'/moderate',{'action':'hide','reason':'off_topic'})
 assert req(public,'GET',rp+'/reviews')['count']==0
+hidden_revision,_=assert_public_review_page(0,0)
+assert hidden_revision!=published_revision,'hiding review did not change public continuation revision'
 assert [event['action'] for event in req(staff,'GET',ad+'/history')]==['approve','hide']
 assert req(owner,'GET',rp+'/eligibility')['already_submitted']
 passed('E2 delivered order eligibility, one review, moderation, public-only aggregate, audit')
+passed('E2 public review visibility: empty null aggregate, one published fixture projection, stable repeated/terminal page revision, visibility changes after approve/hide; no multi-populated-page claim')
