@@ -5,15 +5,13 @@
  import EditorialMedia from './EditorialMedia.svelte';
  import EditorialCard from './EditorialCard.svelte';
  import {editorialImage} from './public-presentation';
- import {readingGroups,readingHero} from './reading-presentation';
+ import {readingGroups,readingHero,readingProductReferences,readingRelatedReferences} from './reading-presentation';
  let {doc,items,products,categories,preview=false}:{doc:Doc;items:PublicItem[];products:CatalogProduct[];categories:CategoryOption[];preview?:boolean}=$props();
  let hero=$derived(readingHero(doc.blocks,preview)),groups=$derived(readingGroups(hero.rest,doc.kind,preview));
  let outline=$derived(groups.flatMap(g=>g.kind==='steps'?g.steps:[]));
  let isGuide=$derived(doc.kind==='guide'),isLanding=$derived(doc.kind==='landing');
- const unique=<T,>(xs:T[])=>[...new Set(xs)];
- const refIds=(blocks:Block[])=>unique(blocks.flatMap(b=>b.value.split(',').map(id=>id.trim()).filter(Boolean)));
- const productRefs=(blocks:Block[])=>refIds(blocks).map(id=>({id,product:products.find(p=>p.id===id)}));
- const relatedRefs=(blocks:Block[])=>unique(blocks.map(b=>items.find(i=>(i.slug===b.value||i.id===b.value)&&i.slug!==doc.slug)).filter((i):i is PublicItem=>!!i));
+ const productRefs=(blocks:Block[])=>readingProductReferences(blocks,products);
+ const relatedRefs=(blocks:Block[])=>readingRelatedReferences(blocks,items,doc.slug);
  function target(block:Block){
   if(block.kind==='business')return {label:block.value,href:!preview&&doc.kind==='guide'?'#/business/new?source=guide&slug='+encodeURIComponent(doc.slug):'#/business',business:true};
   const category=resolveCategory(block.value,categories);

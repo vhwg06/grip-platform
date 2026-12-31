@@ -1,5 +1,4 @@
-import type {Block,Kind} from './domain';
-import {editorialImage} from './public-presentation';
+import {editorialMediaProjection as editorialImage,type Block,type Kind,type PublicItem} from './domain.ts';
 export type Step = {heading:Block;body:Block[];number:string;title:string};
 export type ReadingGroup =
  | {kind:'prose';blocks:Block[]}
@@ -67,4 +66,16 @@ export function readingGroups(blocks:Block[],kind:Kind,preview=false):ReadingGro
   i++;
  }
  return out;
+}
+
+/** Preserve authored reference order and distinguish unavailable IDs instead
+ * of manufacturing a product or retaining copied commerce data. */
+export function readingProductReferences<T extends {id:string}>(blocks:readonly Block[],products:readonly T[]){
+ const ids=[...new Set(blocks.flatMap(b=>b.value.split(',').map(id=>id.trim()).filter(Boolean)))];
+ return ids.map(id=>({id,product:products.find(p=>p.id===id)}));
+}
+/** Input items are the current public projection. Unknown/withdrawn
+ * references and self-links stay outside the rendered related section. */
+export function readingRelatedReferences(blocks:readonly Block[],items:readonly PublicItem[],currentSlug:string):PublicItem[]{
+ return [...new Set(blocks.map(b=>items.find(i=>(i.slug===b.value||i.id===b.value)&&i.slug!==currentSlug)).filter((i):i is PublicItem=>!!i))];
 }

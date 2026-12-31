@@ -82,7 +82,8 @@ export const taxonomy = ['Phòng khách','Phòng ngủ','Phòng bếp','Góc là
 export const kinds:Record<Kind,string>={article:'Bài viết',guide:'Cẩm nang',landing:'Bộ chủ đề'};
 export const statuses:Record<Status,string>={draft:'Bản nháp',published:'Đã xuất bản',unpublished:'Đã ngừng xuất bản',archived:'Đã lưu trữ'};
 export const blockTypes:Record<BlockType,string>={heading:'Tiêu đề mục',paragraph:'Đoạn văn',callout:'Ghi chú',product:'Sản phẩm',products:'Nhóm sản phẩm',media:'Hình ảnh',category:'Danh mục',related:'Nội dung liên quan',business:'Giải pháp doanh nghiệp'};
-export function documentOf(i:Doc):Doc {return structuredClone({slug:i.slug,title:i.title,summary:i.summary,kind:i.kind,tags:[...i.tags],blocks:i.blocks.map(b=>({...b})),seo_title:i.seo_title??'',seo_description:i.seo_description??''});}
+/** Canonical server Option alt: null and absent are the same; empty authored text stays explicit. */
+export function documentOf(i:Doc):Doc {return structuredClone({slug:i.slug,title:i.title,summary:i.summary,kind:i.kind,tags:[...i.tags],blocks:i.blocks.map(b=>{const block={...b};if(block.alt==null)delete block.alt;return block;}),seo_title:i.seo_title??'',seo_description:i.seo_description??''});}
 export type DraftSaveIntent={path:string;id:string;revision:number;creating:boolean;document:Doc};
 type DraftReadbackRow=Doc&{id:string;revision:number};
 /** Reconcile against the exact submitted identity/document, never a later
