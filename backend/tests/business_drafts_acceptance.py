@@ -102,7 +102,7 @@ def assert_revision_snapshot(current,original,stable,status,quantity):
     line=lines[0]
     assert line.get('product_id')=='moc' and line.get('variant_id')=='natural' and type(line.get('quantity')) is int and line['quantity']==quantity,'public revision line differs from known fixture'
 
-def assert_accepted_revision_readback(old_proposal,old_quote,new_proposal_id,new_issued_quote,accepted):
+def read_owned_revision_detail():
     request_id=row.get('id')
     try:
         known_id=isinstance(request_id,str) and str(uuid.UUID(request_id))==request_id
@@ -131,6 +131,40 @@ def assert_accepted_revision_readback(old_proposal,old_quote,new_proposal_id,new
         detail=json.loads(body)
     except (ValueError,RecursionError):
         raise AssertionError('owned revision read invalid JSON') from None
+    return request_id,detail
+
+def assert_shared_revision_readback(old_proposal,old_quote,new_proposal_id,shared):
+    request_id,detail=read_owned_revision_detail()
+    assert isinstance(detail,dict) and isinstance(detail.get('request'),dict) and isinstance(shared,dict) and isinstance(shared.get('request'),dict),'missing owned shared revision projection'
+    current_req=detail['request']
+    request_fields=('id','business_id','owner_id','request_type')
+    assert all(k in current_req and k in row and k in shared['request'] and exact_revision_json(current_req[k],row[k]) and exact_revision_json(current_req[k],shared['request'][k]) for k in request_fields),'owned shared revision request context differs'
+    assert current_req['id']==request_id and current_req['business_id']==org['id'] and current_req.get('status')=='proposal_shared' and shared['request'].get('status')=='proposal_shared','owned shared revision stage differs from existing fixture'
+    proposal_ids=(old_proposal['id'],new_proposal_id)
+    proposals=known_revision_rows(detail,'proposals',proposal_ids)
+    shared_proposals=known_revision_rows(shared,'proposals',proposal_ids)
+    assert all('notes' not in p for p in proposals.values()),'owned shared revision exposed private proposal notes'
+    proposal_fields=('id','request_id','version','summary','lines','created_at','shared_at')
+    quote_fields=('id','request_id','proposal_id','business_id','lines','total_vnd','valid_until','created_at','issued_at')
+    assert type(old_proposal.get('version')) is int and old_proposal['version']==1 and old_proposal.get('status')=='shared' and old_quote.get('status')=='issued','missing original public shared and issued revision fixture'
+    current_proposal=shared_proposals[new_proposal_id]
+    assert type(current_proposal.get('version')) is int and current_proposal['version']==2 and current_proposal.get('status')=='shared','missing second shared proposal fixture'
+    assert_revision_snapshot(proposals[proposal_ids[0]],old_proposal,proposal_fields,'superseded',1)
+    assert_revision_snapshot(proposals[new_proposal_id],current_proposal,proposal_fields,'shared',2)
+    assert all(p.get('request_id')==request_id for p in proposals.values()),'owned shared proposal request relation differs'
+    # Before q2 is issued, the only public quotation is q1; its known
+    # immutable snapshot refers to superseded p1, not the sole shared p2.
+    quotes=detail.get('quotations')
+    assert isinstance(quotes,list) and len(quotes)==1 and isinstance(quotes[0],dict),'expected singleton previous public quotation'
+    previous=quotes[0]
+    assert isinstance(old_quote.get('id'),str) and old_quote['id'] and previous.get('id')==old_quote['id'],'missing known previous public quotation identity'
+    assert_revision_snapshot(previous,old_quote,quote_fields,'superseded',1)
+    assert previous['request_id']==request_id and previous['business_id']==org['id'] and previous['proposal_id']==proposal_ids[0] and previous['proposal_id']!=new_proposal_id,'previous quotation relation differs from superseded proposal fixture'
+    assert type(previous['total_vnd']) is int and previous['total_vnd']>=0,'previous public quotation total missing or invalid'
+    assert 'handoff' in detail and detail['handoff'] is None,'unexpected handoff for shared proposal before quotation issue'
+
+def assert_accepted_revision_readback(old_proposal,old_quote,new_proposal_id,new_issued_quote,accepted):
+    request_id,detail=read_owned_revision_detail()
     assert isinstance(detail,dict) and isinstance(detail.get('request'),dict) and isinstance(accepted.get('request'),dict),'missing owned accepted request projection'
     current_req=detail['request']
     assert current_req.get('id')==request_id and current_req.get('business_id')==org['id'] and current_req.get('status')=='accepted','owned accepted request projection differs'
@@ -190,6 +224,8 @@ p['items'][0]['quantity']=2
 r=req(staff,'POST',admin+'/proposal',p);nextp=r['proposals'][-1];assert nextp['id']!=draft['id'] and nextp['version']==2
 assert len(req(customer,'GET',path)['proposals'])==1
 r=req(staff,'POST',admin+'/proposal/'+nextp['id']+'/share');assert r['proposals'][0]['status']=='superseded'
+assert_shared_revision_readback(old_public_proposal,old_public_quote,nextp['id'],r)
+print('PASS owned Business request midpoint preserves previous quote and exposes sole shared proposal without current quotation or handoff')
 q2=req(staff,'POST',admin+'/quotation',{'proposal_id':nextp['id']})['quotations'][-1]
 r=req(customer,'POST',path+'/accept',{'quotation_id':q2['id']});assert r['handoff']['order_id'] is None
 assert_owned_request_list(r['request'],'accepted')
