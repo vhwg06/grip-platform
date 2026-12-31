@@ -1,4 +1,6 @@
 import type {Ref} from './refs';
+import {ApiError} from './adminApi.ts';
+const NEW_REFERENCE_ID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 export type ReferenceScope={key:string;visit:number;read:number};
 export type ReferenceContext=ReferenceScope&{alive:boolean};
@@ -26,10 +28,17 @@ export function referenceAcknowledged(intent:ReferenceSaveIntent,reply:unknown):
  if(!reply||typeof reply!=='object')return false;
  const r=reply as Partial<Ref>,v=intent.record;
  if(typeof r.name!=='string'||!r.name.trim()||r.kind!==v.kind||!Number.isSafeInteger(r.revision)||r.revision!==v.revision+1)return false;
- return intent.scope.key==='new'?typeof r.id==='string'&&!!r.id.trim()&&r.id===r.id.trim()&&r.id!=='new'&&!intent.knownIds.includes(r.id):r.id===v.id&&r.id===intent.scope.key;
+ return intent.scope.key==='new'?typeof r.id==='string'&&r.id.length===36&&NEW_REFERENCE_ID.test(r.id)&&!intent.knownIds.includes(r.id):r.id===v.id&&r.id===intent.scope.key;
 }
 
 // Only actual local pre-request validation proves no command was attempted.
 export class ReferenceInputError extends Error {}
-export function referenceFailureNeedsRead(error:unknown):boolean {return !(error instanceof ReferenceInputError);}
+// These exact Reference route domain errors occur before transaction commit.
+// The duplicate response is the common SQL unique-violation rollback mapping.
+const VALIDATION_REJECTIONS=new Set(['INVALID_REFERENCE_METADATA','INVALID_VALUE_KIND','INVALID_LENGTH_UNIT','MASTER_KIND_MISMATCH','INVALID_REFERENCE_PARENT','INVALID_PACK_SELLING_UNIT','INVALID_SWATCH','CATEGORY_HIERARCHY_CYCLE']);
+export function referenceFailureNeedsRead(error:unknown):boolean {
+ if(error instanceof ReferenceInputError)return false;
+ if(!(error instanceof ApiError))return true;
+ return !((error.status===422&&VALIDATION_REJECTIONS.has(error.message))||(error.status===409&&error.message==='Bản ghi đã tồn tại.'));
+}
 export function retainUncertainNewReference(key:string,uncertain:boolean):boolean {return key==='new'&&uncertain;}
