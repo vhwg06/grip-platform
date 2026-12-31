@@ -16,6 +16,23 @@ export function currentCatalogOffer(offer:CatalogOffer|undefined,productId:strin
  return offer;
 }
 
+export type PDPAvailabilityEvidence={product:object;variant:object;reason:string|null};
+/** Only the current exact projection can establish unavailability, independent of requested quantity.
+ * A stock shortage is not loss of the public-ready selection. */
+export function currentPdpUnavailable(evidence:PDPAvailabilityEvidence|undefined,product:object,variant:object|undefined):boolean{
+ return !!evidence&&!!variant&&evidence.product===product&&evidence.variant===variant&&evidence.reason==='unavailable';
+}
+export type PDPPricePresentation={kind:'resolved';regular:number;display:number;offer:CatalogOffer|undefined}|{kind:'selection-required'|'unavailable'|'refresh-required'};
+/** A PDP price is the exact currently selected ready Variant's price, never a
+ * fallback ProductModel default when the shopper's configuration is unresolved. */
+export function pdpPricePresentation(productId:string,selected:{id:string;price_vnd:number}|undefined,offer:CatalogOffer|undefined,unavailableSelection:boolean,missingSelection:boolean,refreshRequired:boolean,now=Date.now()):PDPPricePresentation{
+ if(refreshRequired)return {kind:'refresh-required'};
+ if(unavailableSelection)return {kind:'unavailable'};
+ if(!selected)return {kind:missingSelection?'selection-required':'unavailable'};
+ const regular=selected.price_vnd,matched=currentCatalogOffer(offer,productId,selected.id,regular,now);
+ return {kind:'resolved',regular,display:matched?.effective??regular,offer:matched};
+}
+
 /** Known expiry only; no timer for an untimed, malformed or already-ended projection. */
 export function catalogOfferExpiryDelay(offer:Offer|undefined,now:number):number|undefined{
  if(offer?.validUntil==null)return;

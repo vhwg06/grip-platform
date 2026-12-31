@@ -23,6 +23,7 @@
   import {bindCartPreviewPricing} from '../storefront/cart-preview-pricing';
   import {bindAcceptedCheckoutPricing} from './checkout-pricing-binding';
   import {checkoutLineDisplayText} from './checkout-line-display';
+  import {checkoutShippingDiscountPresentation} from './checkout-shipping-discount';
   import Button from '../../lib/foundation/Button.svelte';
   import Input from '../../lib/foundation/Input.svelte';
   let {path,api}:{path:string;api:OrderService|null}=$props();
@@ -130,6 +131,7 @@
   const previewShipping=$derived(previewOption?.fee_vnd??null);
   const previewAssembly=$derived(previewOption?.assembly_vnd!=null?$fulfillment.assembly_lines.reduce((n,l)=>n+l.quantity,0)*previewOption.assembly_vnd:0);
   const displayedShipping=$derived($acceptedQuote?money($acceptedQuote.snapshot.commercial.shipping_vnd-$acceptedQuote.snapshot.commercial.shipping_discount_vnd):previewShipping!==null?money(previewShipping)+' · dự kiến':api?'Tính sau khi chọn dịch vụ':'Miễn phí (demo)');
+  const shippingDiscount=$derived(checkoutShippingDiscountPresentation(!!api,!!$acceptedQuote,shownPricing,$couponCode));
   const displayedAssembly=$derived($acceptedQuote?.snapshot?.assembly_vnd??previewAssembly);
   const displayedTotal=$derived($acceptedQuote?.snapshot.total_vnd??(shownPricing?.total_vnd??$cartSubtotal)+(previewShipping??0)+previewAssembly);
   const selectedContextLink=$derived($purchaseContext?.handoffId?handoffReturnPath($purchaseContext.returnTo):'/checkout');
@@ -300,7 +302,7 @@
         {#if compactSummary}<button type="button" class="link summary-toggle" aria-expanded={summaryOpen} aria-controls="checkout-summary-details" onclick={()=>summaryOpen=!summaryOpen}>{summaryOpen?'Thu gọn':'Xem chi tiết'}</button>{/if}
       </div>
       {#if compactSummary&&!summaryOpen}
-        {#if step!==0}<div class="compact-lines">{#each $cartLines as l (l.key)}<div>{l.name}{#if packName(displayPack(l))}<small>{packQuantityLabel(l.quantity,displayPack(l),displayPackDetails(l))}</small>{#if packCompositionLabel(displayPack(l),displayPackDetails(l))}<small>{packCompositionLabel(displayPack(l),displayPackDetails(l))}</small>{/if}{:else} × {l.quantity}{/if}</div>{/each}<p>Vận chuyển <span>{displayedShipping}</span></p></div>{/if}
+        {#if step!==0}<div class="compact-lines">{#each $cartLines as l (l.key)}<div>{l.name}{#if packName(displayPack(l))}<small>{packQuantityLabel(l.quantity,displayPack(l),displayPackDetails(l))}</small>{#if packCompositionLabel(displayPack(l),displayPackDetails(l))}<small>{packCompositionLabel(displayPack(l),displayPackDetails(l))}</small>{/if}{:else} × {l.quantity}{/if}</div>{/each}<p>Vận chuyển <span>{shippingDiscount?money(shippingDiscount.gross):displayedShipping}</span></p>{#if shippingDiscount}<p>{shippingDiscount.label} <span>−{money(shippingDiscount.discount)}</span></p>{/if}</div>{/if}
         <strong class="compact-total">{api&&!shownPricing?pricingStatusText:money(displayedTotal)}</strong>
       {/if}
       {#if api&&promoReadError&&!$acceptedQuote}<p class="error" role="alert">{promoReadError} <button type="button" class="link" disabled={promoBusy} onclick={()=>promoRevision++}>Thử tải lại giá</button></p>{/if}
@@ -309,7 +311,7 @@
       <dl class="rows"><div><dt>Tạm tính</dt><dd>{api&&!shownPricing?pricingStatusText:money(shownPricing?.regular_merchandise_vnd??$cartSubtotal)}</dd></div>{#if step===0&&shownPricing}
         {#if shownPricing.automatic_discount_vnd>0}<div class="cart-promo-breakdown automatic-breakdown"><dt>Ưu đãi sản phẩm</dt><dd>Tự động · Giảm {money(shownPricing.automatic_discount_vnd)}</dd></div>{/if}
         {#if appliedCoupon||shownPricing.coupon_discount_vnd>0}<div class="cart-promo-breakdown coupon-breakdown"><dt>Mã khuyến mãi</dt><dd>{appliedCoupon?.code?appliedCoupon.code+' · ':''}{shownPricing.coupon_discount_vnd>0?'Giảm '+money(shownPricing.coupon_discount_vnd):'Kiểm tra hiệu lực khi chọn dịch vụ'}</dd></div>{/if}
-      {:else if shownPricing&&(shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)>0}<div><dt>Giảm giá</dt><dd>−{money(shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)}</dd></div>{/if}<div><dt>Giao/nhận hàng</dt><dd>{displayedShipping}</dd></div>{#if displayedAssembly}<div><dt>Lắp đặt</dt><dd>{money(displayedAssembly)}{#if !$acceptedQuote} · dự kiến{/if}</dd></div>{/if}<div class="total"><dt>{step===0?'Tổng tạm tính':step===3&&$acceptedQuote?'Tổng thanh toán':!$acceptedQuote&&previewOption?'Tổng dự kiến':'Tổng hiện tại'}</dt><dd>{api&&!shownPricing?pricingStatusText:money(displayedTotal)}</dd></div></dl>
+      {:else if shownPricing&&(shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)>0}<div><dt>Giảm giá</dt><dd>−{money(shownPricing.automatic_discount_vnd+shownPricing.coupon_discount_vnd)}</dd></div>{/if}<div><dt>Giao/nhận hàng</dt><dd>{shippingDiscount?money(shippingDiscount.gross):displayedShipping}</dd></div>{#if shippingDiscount}<div><dt>{shippingDiscount.label}</dt><dd>−{money(shippingDiscount.discount)}</dd></div>{/if}{#if displayedAssembly}<div><dt>Lắp đặt</dt><dd>{money(displayedAssembly)}{#if !$acceptedQuote} · dự kiến{/if}</dd></div>{/if}<div class="total"><dt>{step===0?'Tổng tạm tính':step===3&&$acceptedQuote?'Tổng thanh toán':!$acceptedQuote&&previewOption?'Tổng dự kiến':'Tổng hiện tại'}</dt><dd>{api&&!shownPricing?pricingStatusText:money(displayedTotal)}</dd></div></dl>
       {#if previewOption&&!$acceptedQuote}<p class="coupon-recheck">Phí theo dịch vụ đã chọn;{#if $couponCode} ưu đãi vận chuyển (nếu có) và{/if} tổng tiền sẽ được xác nhận trước khi thanh toán.</p>{/if}
       {#if $acceptedQuote&&step!==0}<p class="checkout-schedule">Lịch đã chọn: {$acceptedQuote.snapshot.fulfillment.slot}</p>{/if}
       {#if step===3&&validBuyer&&!unresolvedAdds}<div class="review-placement"><Button class="checkout-cta" disabled={busy||!$draft.accepted||(Boolean(api)&&!$acceptedQuote)||($acceptedQuote?.snapshot.handoff?.revalidation_required&&!handoffAccepted)} onclick={submit}>{busy?'Đang đặt hàng…':'Đặt hàng'}</Button><p>Sau khi đặt, đơn hàng được tạo và Checkout kết thúc.</p></div>{/if}
