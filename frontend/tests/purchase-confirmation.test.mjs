@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {currentSingleVariant,purchaseProjectionStatus,addIntentKey,pendingIntentMatches,localCartPreviewAllowed,detachedSuccessAllowed} from '../src/features/storefront/purchase-confirmation.ts';
+import {currentSingleVariant,directAddProjectionChanged,canRetryPendingAdd,createCardProjectionInvalidation,purchaseProjectionStatus,addIntentKey,pendingIntentMatches,localCartPreviewAllowed,detachedSuccessAllowed} from '../src/features/storefront/purchase-confirmation.ts';
 
 const pack={reference_id:'pack-a',name:'Bộ 4',selling_unit:'bộ',base_unit:'chiếc',quantity:4};
 const variant={id:'v1',sku:'SKU-1',label:'Đỏ · 200 mm · Bộ 4',finish:'Đỏ',size:'200 mm',pack:'Bộ 4',price_vnd:120000,pack_details:pack};
@@ -57,4 +57,31 @@ test('local success preview is limited to storefront; detached success excludes 
  assert.equal(localCartPreviewAllowed('/account'),false);
  assert.equal(detachedSuccessAllowed('#/account'),true);
  assert.equal(localCartPreviewAllowed('/catalogue'),false);
+});
+
+test('only a confirmed current exact-model direct-add mismatch requires new shopper review',()=>{
+ assert.equal(directAddProjectionChanged(product,identity),false);
+ for(const changed of [{...product,variants:[{...variant,price_vnd:100000}]},{...product,defaultVariantId:'v2',variants:[{...variant,id:'v2'}]},{...product,variants:[variant,{...variant,id:'v2'}]}]){
+  assert.equal(directAddProjectionChanged(changed,identity),true);
+ }
+ for(const unknown of [undefined,{...product,id:'other'},{...product,variants:[]},{...product,defaultVariantId:'missing'}]){
+  assert.equal(directAddProjectionChanged(unknown,identity),false);
+ }
+});
+test('invalidated failed intent never exposes retry; ordinary failed intent still can retry',()=>{
+ assert.equal(canRetryPendingAdd({phase:'failed',requiresReload:true}),false);
+ assert.equal(canRetryPendingAdd({phase:'failed',requiresReload:false}),true);
+ assert.equal(canRetryPendingAdd({phase:'failed'}),true);
+ for(const row of [undefined,{phase:'pending'},{phase:'success'}])assert.equal(canRetryPendingAdd(row),false);
+});
+test('card requires review for same invalidated projection but accepts a genuinely new snapshot',()=>{
+ const invalidation=createCardProjectionInvalidation();
+ assert.equal(invalidation.requiresReload(product),false);
+ invalidation.invalidate(product);
+ assert.equal(invalidation.requiresReload(product),true);
+ const remounted=product;
+ assert.equal(invalidation.requiresReload(remounted),true);
+ assert.equal(invalidation.requiresReload({...product}),false);
+ assert.equal(invalidation.requiresReload({...product,variants:[{...variant,price_vnd:100000}]}),false);
+ assert.equal(invalidation.requiresReload(product),true);
 });

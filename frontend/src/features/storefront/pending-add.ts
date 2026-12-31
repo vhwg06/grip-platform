@@ -3,7 +3,7 @@ import {addToCart,cartLines} from '../commerce/cart';
 import {MAX_QUANTITY,lineKey,type ProductSelection,type PackDetails} from '../commerce/domain';
 import {advisoryMessage,cartEligibility,checkConfiguration,getCatalogDetail,type Advisory} from './repository';
 import type {CatalogVariant} from './catalog';
-import {addIntentKey,pendingIntentMatches,currentSingleVariant,purchaseProjectionStatus,localCartPreviewAllowed,detachedSuccessAllowed} from './purchase-confirmation';
+import {addIntentKey,pendingIntentMatches,currentSingleVariant,directAddProjectionChanged,canRetryPendingAdd,createCardProjectionInvalidation,purchaseProjectionStatus,localCartPreviewAllowed,detachedSuccessAllowed} from './purchase-confirmation';
 
 /** An explicit click owns this immutable exact selection. The SPA may navigate
  * while validation is underway; only the intent manager writes the cart. */
@@ -15,7 +15,7 @@ export interface AddIntent {
 }
 export interface PendingAdd {
  id:string; name:string; variantId:string; configuration:string; quantity:number; slug:string;
- phase:'pending'|'failed'; message:string; locallyPresented:boolean;
+ phase:'pending'|'failed'; message:string; locallyPresented:boolean; requiresReload?:boolean;
 }
 export type AddResult = {ok:true;message:string;advisory?:Advisory}|{ok:false;message:string;advisory?:Advisory;requiresReload?:boolean};
 /** One local canonical preview, opened only after an actual committed Add.
@@ -24,6 +24,10 @@ export type LocalCartPreview={key:string;productId:string;variantId:string;quant
 export const localCartPreview=writable<LocalCartPreview|null>(null);
 export const closeCartPreview=()=>localCartPreview.set(null);
 const rows=writable<PendingAdd[]>([]);
+const cardInvalidation=createCardProjectionInvalidation(),cardInvalidationRevision=writable(0);
+export const cardProjectionInvalidationRevision=derived(cardInvalidationRevision,v=>v);
+export const cardProjectionRequiresReload=cardInvalidation.requiresReload;
+export function invalidateCardProjection(projection:object){if(!cardInvalidation.requiresReload(projection)){cardInvalidation.invalidate(projection);cardInvalidationRevision.update(v=>v+1)}}
 export const pendingAdds=derived(rows,r=>r);
 export const hasPendingAdds=derived(rows,r=>r.some(x=>x.phase==='pending'));
 /** Completed cart mutations are feedback only, never unresolved purchase state. */
@@ -50,7 +54,7 @@ const idOf=addIntentKey;
 export const isAdding=(entries:readonly PendingAdd[],productId:string,variantId?:string)=>pendingIntentMatches(entries,productId,variantId);
 const countFor=(i:AddIntent)=>get(cartLines).filter(l=>l.id===i.productId&&l.variantId===i.variantId).reduce((sum,l)=>sum+l.quantity,0);
 function replace(row:PendingAdd){rows.update(old=>[...old.filter(x=>x.id!==row.id),row]);}
-function record(id:string,i:AddIntent,phase:PendingAdd['phase'],message:string):PendingAdd{return {id,name:i.name,variantId:i.variantId,configuration:i.configuration,quantity:i.quantity,slug:i.slug,phase,message,locallyPresented:owners.has(id)};}
+function record(id:string,i:AddIntent,phase:PendingAdd['phase'],message:string,requiresReload=false):PendingAdd{return {id,name:i.name,variantId:i.variantId,configuration:i.configuration,quantity:i.quantity,slug:i.slug,phase,message,locallyPresented:owners.has(id),...(requiresReload?{requiresReload:true}:{})};}
 function announceDetachedSuccess(id:string,i:AddIntent){
  if(owners.has(id)||!canPresentDetachedSuccess())return;
  dismissDetachedSuccess(id);
@@ -76,7 +80,7 @@ async function perform(id:string,i:AddIntent):Promise<AddResult>{
   let expected=i.snapshot;
   if(i.requireSingle){
    const p=await getCatalogDetail(i.slug,ctl.signal),v=currentSingleVariant(p,i);
-   if(!p||!v)throw Error('Cấu hình đã thay đổi. Hãy xem chi tiết sản phẩm.');
+   if(!p||!v){requiresReload=i.live&&directAddProjectionChanged(p,i);throw Error(requiresReload?'Lựa chọn hoặc giá đã thay đổi. Hãy xem lại sản phẩm và xác nhận lại trước khi thêm.':'Chưa xác nhận được cấu hình. Hãy xem chi tiết sản phẩm.');}
    dimensions=v.typed_selection??Object.fromEntries(Object.entries({finish:v.finish,size:v.size,pack:v.pack}).filter(([,value])=>value));
    const label=v.typed_selection?v.label:[v.finish,v.size,v.pack].filter(Boolean).join(' · ');
    line={...line,name:p.name,variant:label||v.label,configuration:label,pack:v.pack||undefined,packDetails:v.pack_details??null,image:v.image||p.image};expected=v;shown={...i,configuration:label};replace(record(id,shown,'pending','Đang thêm vào giỏ…'));
@@ -115,7 +119,7 @@ async function perform(id:string,i:AddIntent):Promise<AddResult>{
   return {ok:true,message:'Đã thêm vào giỏ hàng.',advisory:advice};
  }catch(e){
   const message=ctl.signal.aborted?'Hết thời gian kiểm tra. Hãy thử lại.':e instanceof TypeError?'Không thể kết nối. Hãy thử lại.':e instanceof Error?e.message:'Không thể thêm vào giỏ.';
-  replace(record(id,shown,'failed',message));return {ok:false,message,advisory:advice,requiresReload};
+  replace(record(id,shown,'failed',message,requiresReload));return {ok:false,message,advisory:advice,requiresReload};
  }finally{clearTimeout(timeout);running.delete(id);}
 }
 function start(id:string,i:AddIntent,owner?:symbol):Promise<AddResult>{
@@ -133,5 +137,5 @@ export function beginAdd(raw:AddIntent,owner?:symbol):Promise<AddResult>{
  return start(id,intent,owner);
 }
 export function retryAdd(id:string):Promise<AddResult|undefined>{
- const i=intents.get(id);return i?start(id,i):Promise.resolve(undefined);
+ const i=intents.get(id),row=get(rows).find(r=>r.id===id);return i&&canRetryPendingAdd(row)?start(id,i):Promise.resolve(undefined);
 }

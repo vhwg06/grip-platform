@@ -332,7 +332,7 @@
               <p role="status">{request.message}</p>
             {:else}
               <p class="error" role="alert">Không thể thêm vào giỏ. {request.message}</p>
-              <div class="actions"><Button compact variant="secondary" onclick={()=>retryAdd(request.id)}>Thử lại</Button><Button compact variant="secondary" onclick={()=>dismissAdd(request.id)}>Bỏ yêu cầu</Button><a href={'#/products/'+encodeURIComponent(request.slug)}>Xem sản phẩm</a></div>
+              <div class="actions">{#if !request.requiresReload}<Button compact variant="secondary" onclick={()=>retryAdd(request.id)}>Thử lại</Button>{/if}<Button compact variant="secondary" onclick={()=>dismissAdd(request.id)}>Bỏ yêu cầu</Button><a href={'#/products/'+encodeURIComponent(request.slug)}>{request.requiresReload?'Xem lại sản phẩm':'Xem sản phẩm'}</a></div>
             {/if}
           </article>
         {/each}
