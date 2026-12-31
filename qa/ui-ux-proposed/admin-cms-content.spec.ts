@@ -16,7 +16,7 @@
  * All three private pairs: FIXTURE_BLOCKED in this proposal; no navigation,
  * login, credential entry, private capture, or invented synthetic records.
  */
-import {test,expect,type Page,type Locator,type TestInfo} from '@playwright/test';
+import {test,expect,type Page,type Locator,type TestInfo,type Response} from '@playwright/test';
 
 type Dimensions={width:number;height:number};
 type Case={caseId:string;mode:'empty'|'discovery';node:string;native:Dimensions;viewport:Dimensions};
@@ -28,6 +28,7 @@ type Evidence={
  actual?:Dimensions;panelBounds?:Dimensions;blocker?:string;
 };
 type Result={evidence:Evidence;screenshot?:Buffer};
+type AnonymousObservation={saw401:boolean;unconfirmed:boolean;signedIn:boolean};
 const cases:Case[]=[
  {caseId:'ideas-discovery-desktop',mode:'discovery',node:'864:3790',native:{width:1440,height:1140},viewport:{width:1440,height:900}},
  {caseId:'ideas-discovery-mobile',mode:'discovery',node:'864:3830',native:{width:390,height:1540},viewport:{width:390,height:844}},
@@ -56,13 +57,28 @@ function matchingViewport(e:Evidence){
  const v=e.observedViewport;
  return !!v&&v.width===e.viewport.width&&v.height===e.viewport.height&&v.deviceScaleFactor===e.viewport.deviceScaleFactor;
 }
-async function observePublicFixture(page:Page,e:Evidence):Promise<{total:number;guides:number}|null>{
+function observeOrdinarySession(r:Response,anon:AnonymousObservation){
+ if(r.url()!==syntheticOrigin+'/api/v1/me'||r.request().method()!=='GET')return;
+ // Only status of an ordinary app request; never read /me content or auth state.
+ if(!r.request().redirectedFrom()&&r.status()===401)anon.saw401=true;
+ else{anon.unconfirmed=true;if(!r.request().redirectedFrom()&&r.status()===200)anon.signedIn=true;}
+}
+function anonymousConfirmed(anon:AnonymousObservation){return anon.saw401&&!anon.unconfirmed;}
+function blockUnconfirmedAnonymous(e:Evidence,anon:AnonymousObservation){
+ e.checks['ordinary-anonymous-session-confirmed']=false;
+ e.fixtureQualification='PUBLIC_ANONYMOUS_FIXTURE_UNCONFIRMED';
+ stop(e,anon.signedIn?'ANONYMOUS_FIXTURE_UNAVAILABLE':'ANONYMOUS_SESSION_RESPONSE_UNCONFIRMED',anon.signedIn?'FIXTURE_BLOCKED':'UNTESTED');
+}
+async function observePublicFixture(page:Page,e:Evidence,anon:AnonymousObservation):Promise<{total:number;guides:number}|null>{
  // Observe the page's real public GET, not an extra fixture request. Never
  // attach a body, headers, titles, slug or IDs from this response.
- const [response]=await Promise.all([
+ const [response,me]=await Promise.all([
   page.waitForResponse(r=>r.url()===syntheticOrigin+'/api/v1/content'&&r.request().method()==='GET',{timeout:10000}),
+  page.waitForResponse(r=>r.url()===syntheticOrigin+'/api/v1/me'&&r.request().method()==='GET',{timeout:10000}).catch(()=>null),
   page.goto('/#/content',{waitUntil:'domcontentloaded'}),
  ]);
+ if(!me||!anonymousConfirmed(anon)){blockUnconfirmedAnonymous(e,anon);return null;}
+ e.checks['ordinary-anonymous-session-confirmed']=true;
  const declared=response.headers()['content-length'];
  const size=declared&&/^\d+$/.test(declared)?Number(declared):NaN;
  const exact=response.status()===200&&!response.request().redirectedFrom()&&Number.isSafeInteger(size)&&size>0&&size<=fixtureCap;
@@ -76,17 +92,18 @@ async function observePublicFixture(page:Page,e:Evidence):Promise<{total:number;
  e.checks['public-list-shape-confirmed']=true;
  return {total:rows.length,guides:rows.filter(row=>row.kind==='guide').length};
 }
-async function captureActual(page:Page,result:Result,panel?:Locator){
+async function captureActual(page:Page,result:Result,anon:AnonymousObservation,panel?:Locator){
  const e=result.evidence;
  try{
   // Only the observed semantic panel or natural full page; no state
   // fabrication, masks, resizing, reference replacement, or visual PASS.
   e.observedViewport=await actualViewport(page);
-  if(!matchingViewport(e))return;
+  if(!matchingViewport(e)||!anonymousConfirmed(anon))return;
   const viewportBox=panel?await panel.boundingBox():await page.evaluate(()=>({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}));
   if(!viewportBox||!Number.isFinite(viewportBox.width)||!Number.isFinite(viewportBox.height)||viewportBox.width<=0||viewportBox.height<=0||viewportBox.width*viewportBox.height>pixelCap)return;
+  if(!anonymousConfirmed(anon))return;
   const png=panel?await panel.screenshot({timeout:5000}):await page.screenshot({fullPage:true,timeout:5000});
-  if(png.length<24||png.length>pngCap||png.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')return;
+  if(!anonymousConfirmed(anon)||png.length<24||png.length>pngCap||png.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')return;
   const actual={width:png.readUInt32BE(16),height:png.readUInt32BE(20)};
   if(actual.width<=0||actual.height<=0||actual.width*actual.height>pixelCap)return;
   e.actual=actual;
@@ -98,12 +115,18 @@ async function inspect(page:Page,c:Case,testInfo:TestInfo):Promise<Result>{
  const e:Evidence={schema:1,caseId:c.caseId,figma:{node:c.node,native:c.native,scope:c.mode==='empty'?'panel':'page'},viewport:{...c.viewport,deviceScaleFactor:1},fixtureQualification:'PUBLIC_FIXTURE_UNPROVEN',functional:'UNTESTED',visual:'UNVERIFIED',referenceComparison:'NOT_PERFORMED',checks:{}};
  const result:Result={evidence:e};
  if(testInfo.project.use.baseURL!==syntheticOrigin){stop(e,'EXACT_EXISTING_SYNTHETIC_TARGET_UNAVAILABLE','UNTESTED');return result;}
+ // Configuration presence only: do not read a storageState value, file, or cookie.
+ if(Object.hasOwn(testInfo.project.use,'storageState')){stop(e,'CONFIGURED_STORAGE_STATE_NOT_ELIGIBLE','UNTESTED');return result;}
+ const anon:AnonymousObservation={saw401:false,unconfirmed:false,signedIn:false};
+ const sessionResponse=(r:Response)=>observeOrdinarySession(r,anon);
+ page.on('response',sessionResponse);
  try{
   await page.setViewportSize(c.viewport);
   e.observedViewport=await actualViewport(page);
   if(!matchingViewport(e)){stop(e,'EXACT_VIEWPORT_UNAVAILABLE','UNTESTED');return result;}
-  const fixture=await observePublicFixture(page,e);
-  if(!fixture){stop(e,'PUBLIC_FIXTURE_RESPONSE_UNCONFIRMED','UNTESTED');return result;}
+  const fixture=await observePublicFixture(page,e,anon);
+  if(!fixture){if(!e.blocker)stop(e,'PUBLIC_FIXTURE_RESPONSE_UNCONFIRMED','UNTESTED');return result;}
+  if(!anonymousConfirmed(anon)){blockUnconfirmedAnonymous(e,anon);return result;}
   e.fixtureQualification=fixture.total?'PUBLIC_SYNTHETIC_LIST_NONEMPTY_DESIGN_CONTENT_MAY_DIFFER':'PUBLIC_SYNTHETIC_LIST_NATURALLY_EMPTY';
   const heading=page.getByRole('heading',{name:'Ý tưởng & cảm hứng',exact:true});
   const region=page.getByRole('region',{name:'Danh sách nội dung',exact:true});
@@ -120,7 +143,7 @@ async function inspect(page:Page,c:Case,testInfo:TestInfo):Promise<Result>{
    await check(e,'published-content-link-visible',()=>cards.first().getByRole('link').first().isVisible());
   }
   if(c.mode==='discovery'){
-   await captureActual(page,result);e.functional='PASS_SCOPED';return result;
+   await captureActual(page,result,anon);e.functional='PASS_SCOPED';return result;
   }
   if(fixture.guides>0){
    e.fixtureQualification='PUBLIC_SYNTHETIC_GUIDE_FILTER_HAS_RESULTS';
@@ -131,6 +154,7 @@ async function inspect(page:Page,c:Case,testInfo:TestInfo):Promise<Result>{
   // empty Guide result and clear via normal keyboard navigation.
   await check(e,'type-picker-visible',()=>typePicker.isVisible());
   await check(e,'guide-choice-present',async()=>await typePicker.getByRole('option',{name:'Cẩm nang',exact:true}).count()===1);
+  if(!anonymousConfirmed(anon)){blockUnconfirmedAnonymous(e,anon);return result;}
   await typePicker.selectOption('guide');
   await check(e,'guide-filter-selected',async()=>await typePicker.inputValue()==='guide');
   await check(e,'filtered-guide-heading',()=>page.getByRole('heading',{name:'Hướng dẫn mua sắm',exact:true}).isVisible());
@@ -140,7 +164,8 @@ async function inspect(page:Page,c:Case,testInfo:TestInfo):Promise<Result>{
   const clear=region.getByRole('link',{name:'Xóa bộ lọc',exact:true});
   await check(e,'filtered-clear-visible',()=>clear.isVisible());
   e.fixtureQualification=fixture.total?'PUBLIC_SYNTHETIC_GUIDE_EMPTY_FROM_NONEMPTY_LIST':'PUBLIC_SYNTHETIC_GUIDE_EMPTY_FROM_NATURAL_EMPTY_LIST';
-  await captureActual(page,result,region);
+  await captureActual(page,result,anon,region);
+  if(!anonymousConfirmed(anon)){blockUnconfirmedAnonymous(e,anon);return result;}
   await clear.focus();await page.keyboard.press('Enter');
   await check(e,'keyboard-clear-restores-ideas',()=>heading.isVisible());
   await check(e,'keyboard-clear-restores-type-picker',async()=>await typePicker.inputValue()==='');
@@ -149,6 +174,14 @@ async function inspect(page:Page,c:Case,testInfo:TestInfo):Promise<Result>{
   e.functional=error instanceof ScopedAssertionFailure?'FAIL':'UNTESTED';
   e.blocker=error instanceof ScopedAssertionFailure?'OBSERVED_SCOPED_UI_ASSERTION_FAILED':'OBSERVATION_INCOMPLETE';
   return result;
+ }finally{
+  page.off('response',sessionResponse);
+  if(anon.unconfirmed){
+   // A later normal response invalidates eligibility too; never attach an
+   // image from an uncertain anonymous visit.
+   delete result.screenshot;delete e.actual;delete e.panelBounds;e.visual='UNVERIFIED';
+   blockUnconfirmedAnonymous(e,anon);
+  }
  }
 }
 for(const c of cases){
