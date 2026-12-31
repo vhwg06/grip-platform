@@ -27,8 +27,10 @@
   import Button from '../../lib/foundation/Button.svelte';
   import Input from '../../lib/foundation/Input.svelte';
   let {path,api}:{path:string;api:OrderService|null}=$props();
-  let savingLine=$state('');
-  async function saveLater(line:CartLine){if(savingLine)return;savingLine=line.key;try{await saveCartLineForLater(line)}catch{}finally{savingLine=''}}
+  let savingLine=$state('');let cartSaveVisit:AbortController|null=null;
+  // This signal only invalidates the UI visit; it never cancels a sent Save.
+  $effect(()=>{void path;return()=>cartSaveVisit?.abort()});
+  async function saveLater(line:CartLine){if(savingLine)return;const visit=new AbortController();cartSaveVisit=visit;savingLine=line.key;try{await saveCartLineForLater(line,visit.signal,path)}catch{}finally{if(cartSaveVisit===visit)cartSaveVisit=null;savingLine=''}}
   let packRecovery=$state<{quote:Accepted;key:string}|null>(null);
   const packChanges=$derived($cartLines.map(line=>({line,current:quotePurchaseLine(line,packRecovery?.quote.snapshot.lines??[])})));
   let busy=$state(false),message=$state(''),couponOpen=$state(false),coupon=$state(''),couponMessage=$state('');

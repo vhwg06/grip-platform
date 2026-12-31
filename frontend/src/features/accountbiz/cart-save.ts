@@ -4,7 +4,9 @@ import type {CartLine} from '../commerce/domain';
 import {purchaseContext,ordinaryCartEditAllowed,assertOrdinaryCartEditable,HANDOFF_CART_LOCK_MESSAGE} from '../commerce/purchase-context';
 import {findProduct} from '../storefront/catalog';
 import {LIVE,api,ApiError} from './api';
-import {refreshViewer,viewer} from './session';
+import {refreshViewerIfCurrent,viewer} from './session';
+import {resolveRoute} from '../../lib/router.js';
+import {createCartSaveContext,runDirectCartSave} from './cart-save-context';
 import type {ContinuationGuard} from './auth-continuation';
 import {loadValue,saveValue} from './storage';
 
@@ -43,10 +45,42 @@ function redirect(line:CartLine){const back=location.hash.slice(1).startsWith('/
  try{sessionStorage.setItem(pendingKey,JSON.stringify(p))}catch{throw Error('Thiết bị không lưu được ngữ cảnh. Đăng nhập rồi thử lại; giỏ hàng vẫn được giữ.')}
  location.hash='/account/sign-in?returnTo='+encodeURIComponent(back);
 }
-export async function saveCartLineForLater(line:CartLine){if(busy.has(line.key))return;if(!ordinaryCartEditAllowed(get(purchaseContext))){cartSaveNotice.set(HANDOFF_CART_LOCK_MESSAGE);return;}busy.add(line.key);cartSaveNotice.set('');
- try{const person=await refreshViewer();assertOrdinaryCartEditable(get(purchaseContext));if(!person){redirect(line);return}await saveExact(line)}
- catch(e){if(e instanceof ApiError&&e.status===401&&ordinaryCartEditAllowed(get(purchaseContext))){redirect(line);return}cartSaveNotice.set(e instanceof Error&&e.message===HANDOFF_CART_LOCK_MESSAGE?HANDOFF_CART_LOCK_MESSAGE:'Chưa lưu được lựa chọn. Giỏ hàng vẫn được giữ nguyên.');throw e}
- finally{busy.delete(line.key)}}
+export async function saveCartLineForLater(line:CartLine,visitSignal?:AbortSignal,originPath?:string){
+ if(busy.has(line.key)||visitSignal?.aborted)return;
+ const route=()=>resolveRoute(location.hash).path;
+ const origin=route();if(originPath!==undefined&&origin.split('?')[0]!==originPath)return;
+ const context=createCartSaveContext(origin,line);
+ let started=false;
+ const unsubscribe=cartLines.subscribe(context.observeLines);let observingLine=true;
+ const stopLine=()=>{if(observingLine){observingLine=false;unsubscribe()}};
+ // Leaving the originating visit detaches route observation immediately.
+ // Keep the line observer only for a legitimately started Save until its
+ // outcome, so an exact owning line may still complete after navigation.
+ const exitVisit=()=>{context.invalidateVisit();window.removeEventListener('hashchange',routeChanged);if(!started)stopLine()};
+ const routeChanged=(event:HashChangeEvent)=>{
+  try{context.observeRoute(resolveRoute(new URL(event.newURL).hash).path);if(!context.visitCurrent())exitVisit()}catch{exitVisit()}
+ };
+ const visitCurrent=()=>{context.observeRoute(route());if(visitSignal?.aborted||!context.visitCurrent())exitVisit();return context.visitCurrent()};
+ window.addEventListener('hashchange',routeChanged);
+ visitSignal?.addEventListener('abort',exitVisit,{once:true});
+ busy.add(line.key);
+ try{
+  if(!visitCurrent())return;
+  if(!ordinaryCartEditAllowed(get(purchaseContext))){cartSaveNotice.set(HANDOFF_CART_LOCK_MESSAGE);return;}
+  cartSaveNotice.set('');
+  await runDirectCartSave({visitCurrent,lineCurrent:context.lineCurrent},{
+   refresh:refreshViewerIfCurrent,
+   ensureEditable:()=>assertOrdinaryCartEditable(get(purchaseContext)),
+   owner:()=>get(viewer)?.id,
+   redirect:()=>redirect(line),
+   save:current=>{started=true;return saveExact(line,current)},
+   fail:(e,mayRedirect)=>{
+    if(e instanceof ApiError&&e.status===401&&ordinaryCartEditAllowed(get(purchaseContext))){if(mayRedirect)redirect(line);return}
+    cartSaveNotice.set(e instanceof Error&&e.message===HANDOFF_CART_LOCK_MESSAGE?HANDOFF_CART_LOCK_MESSAGE:'Chưa lưu được lựa chọn. Giỏ hàng vẫn được giữ nguyên.');throw e
+   }
+  });
+ }finally{busy.delete(line.key);stopLine();window.removeEventListener('hashchange',routeChanged);visitSignal?.removeEventListener('abort',exitVisit)}
+}
 export async function resumeCartSave(back:string,stillCurrent:ContinuationGuard=()=>true){if(back!=='/cart'&&back!=='/checkout')return;const owner=get(viewer)?.id;if(!owner||!stillCurrent())return;const current=()=>stillCurrent()&&get(viewer)?.id===owner;let p:Partial<Pending>;
  try{const raw=sessionStorage.getItem(pendingKey);sessionStorage.removeItem(pendingKey);if(!raw)return;p=JSON.parse(raw)}catch{return}
  if(!p||p.back!==back||typeof p.at!=='number'||Date.now()-p.at<0||Date.now()-p.at>900000)return;
