@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bindCatalogOffer,currentCatalogOffer,pdpPricePresentation,catalogOfferExpiryDelay,watchCatalogOfferExpiry} from '../src/features/storefront/catalog-offer.ts';
+import {bindCatalogOffer,currentCatalogOffer,pdpPricePresentation,currentPdpUnavailable,catalogOfferExpiryDelay,watchCatalogOfferExpiry} from '../src/features/storefront/catalog-offer.ts';
 
 const before=Date.parse('2028-01-01T00:00:00Z'),end='2028-01-01T00:01:00Z';
 const quote={base:100000,effective:80000,name:'Automatic discount',validUntil:end};
@@ -71,4 +71,15 @@ test('PDP hides known stale projection prices until explicit refresh, without co
  const selected={id:'variant',price_vnd:100000,available:false};
  assert.deepEqual(pdpPricePresentation('model',selected,bound,false,false,true,before),{kind:'refresh-required'});
  assert.deepEqual(pdpPricePresentation('model',selected,undefined,false,false,false,before),{kind:'resolved',regular:100000,display:100000,offer:undefined});
+});
+
+test('only exact current unavailable advisory hides PDP price; stock shortage and stale evidence keep current regular price',()=>{
+ const product={id:'model'},selected={id:'variant',price_vnd:100000},evidence={product,variant:selected,requestedQty:2,reason:'unavailable'};
+ const unavailable=currentPdpUnavailable(evidence,product,selected,2);
+ assert.equal(unavailable,true);
+ assert.deepEqual(pdpPricePresentation('model',selected,bound,unavailable,false,false,before),{kind:'unavailable'});
+ for(const [advisory,p,v,n] of [[undefined,product,selected,2],[evidence,{...product},selected,2],[evidence,product,{...selected},2],[evidence,product,{id:'alternate',price_vnd:120000},2],[evidence,product,selected,3],[{...evidence,reason:'out_of_stock'},product,selected,2],[{...evidence,reason:null},product,selected,2]]){
+  assert.equal(currentPdpUnavailable(advisory,p,v,n),false);
+  assert.deepEqual(pdpPricePresentation('model',selected,undefined,currentPdpUnavailable(advisory,p,v,n),false,false,before),{kind:'resolved',regular:100000,display:100000,offer:undefined});
+ }
 });

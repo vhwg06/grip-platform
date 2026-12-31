@@ -1,10 +1,10 @@
 <script lang="ts">
   import {reviewPresentation} from './review-presentation';
-  import {bindCatalogOffer,currentCatalogOffer,pdpPricePresentation,watchCatalogOfferExpiry,type CatalogOffer} from './catalog-offer';
+  import {bindCatalogOffer,currentCatalogOffer,pdpPricePresentation,currentPdpUnavailable,watchCatalogOfferExpiry,type CatalogOffer,type PDPAvailabilityEvidence} from './catalog-offer';
   import {purchaseQuantityValidity} from './purchase-quantity';
   import {overallLengthText} from '../../lib/catalogMeasurements';
   import {chooseSelectionPrefix,projectedSelectionChoices} from '../../lib/catalogSelection';
-  import {onDestroy,onMount} from 'svelte';import {MediaQuery} from 'svelte/reactivity';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';import {catalogGalleryProjection,galleryMediaState,galleryThumbnailLabel} from './gallery-media';
+  import {onDestroy,onMount,untrack} from 'svelte';import {MediaQuery} from 'svelte/reactivity';import {allDimensions,chosenKey,chosenLabel,payloadFor} from './configuration';import {catalogGalleryProjection,galleryMediaState,galleryThumbnailLabel} from './gallery-media';
   import {formatPrice, type CatalogProduct,type CatalogVariant} from './catalog';
   import {getCatalogDetail,curatedSuggestions,fetchOffers,reviews,cartEligibility,advisoryMessage,type Advisory} from './repository';import {cartLines} from '../commerce/cart';import {beginAdd,pendingAdds,isAdding,detachAddOwner,dismissAdd,localCartPreview,closeCartPreview} from './pending-add';
   import {refreshSavedSelections,consumeRestoredSelection} from '../accountbiz/selection-saved';import ContextualSave from '../accountbiz/ContextualSave.svelte';import Icon from '../../lib/foundation/Icon.svelte';import Similar from './Similar.svelte';import Delivery from './Delivery.svelte';
@@ -28,8 +28,9 @@
   let adding=$derived(attempting||isAdding($pendingAdds,product.id,sel?.id));
   let total=$derived($cartLines.filter(l=>l.id===product.id && l.variantId===sel?.id).reduce((sum,l)=>sum+l.quantity,0));
   let limit=$derived(Math.max(0,99-total)), missingGroups=$derived(used.filter(d=>!chosen[d.key]).map(d=>dimensionLabel(d)));
-  let priceState=$derived.by(()=>{void offerClock;return pdpPricePresentation(product.id,sel,loadedPriceOffer,unavailableRestored,missingGroups.length>0,needsRefresh||refreshing)});
   let advisory=$state<Advisory|undefined>(),checking=$state(false),checkError=$state(false),advisoryRetry=$state(0),advisoryVariant:string|undefined;
+  let priceAvailability=$state.raw<PDPAvailabilityEvidence|undefined>();let priceAvailabilityEpoch=0;
+  let priceState=$derived.by(()=>{void offerClock;return pdpPricePresentation(product.id,sel,loadedPriceOffer,unavailableRestored||currentPdpUnavailable(priceAvailability,product,sel,total+qty),missingGroups.length>0,needsRefresh||refreshing)});
   let stockBlocked=$derived(advisory?.reason==='out_of_stock'||advisory?.reason==='unavailable'||(!advisory&&sel?.available===false));
   let quantityValidity=$derived(purchaseQuantityValidity(qty,limit));
   let blocked=$derived(needsRefresh||refreshing||!sel||stockBlocked||quantityValidity.invalid||quantityValidity.overLimit);
@@ -67,10 +68,11 @@
   async function add(){
    if(adding||blocked||!sel||addPhase==='success'||(!retryable&&(checking||checkError||advisory?.eligible===false)))return;
    const selected=sel,config={...chosen},n=qty,oldPrice=selected.price_vnd,label=selection;
+   const projection=product,requestedQty=total+n,priceEpoch=priceAvailabilityEpoch;
    attempting=true;addPhase='idle';status='Đang xử lý · Không rời màn hình';error=false;
    const result=await beginAdd({productId:product.id,slug:product.slug??product.id,variantId:selected.id,name:product.name,price:oldPrice,quantity:n,configuration:label,variant:label||selected.label,pack:selected.pack||undefined,packDetails:selected.pack_details,snapshot:{sku:selected.sku,label:selected.label,finish:selected.finish,size:selected.size},image:selected.image||product.image,live,dimensions:payloadFor(used,config)},addOwner);
    if(!mounted)return;
-   if(result.advisory){advisory=result.advisory;advisoryVariant=selected.id}
+   if(result.advisory){advisory=result.advisory;advisoryVariant=selected.id;if(priceEpoch===priceAvailabilityEpoch)priceAvailability={product:projection,variant:selected,requestedQty,reason:result.advisory.reason}}
    if(!result.ok&&result.requiresReload)needsRefresh=true;
    error=!result.ok;status=result.message;
    if(result.ok){addPhase='success';addedVariant=label;addedQuantity=n;addedUnit=selected.pack_details?.selling_unit||'sản phẩm';}
@@ -98,7 +100,7 @@
   let alternatives=$state<CatalogProduct[]>([]);
   $effect(()=>{const id=product.id,slug=product.slug??id;if(!live){alternatives=items.filter(p=>p.id!==id&&p.category===product.category).slice(0,3).map(p=>({...p,reason:'Cùng danh mục với '+product.name+'.'}));return}
    alternatives=[];const ctl=new AbortController();curatedSuggestions(slug,ctl.signal).then(r=>{if(!ctl.signal.aborted)alternatives=r}).catch(()=>{});return()=>ctl.abort()});
-  $effect(()=>{const v=sel,n=total+qty;void advisoryRetry;if(advisoryVariant!==v?.id){advisory=undefined;advisoryVariant=v?.id}checkError=false;checking=false;if(!live||!v||!Number.isInteger(n)||n<1)return;const ctl=new AbortController();checking=true;cartEligibility(product.id,v.id,n,ctl.signal).then(r=>{if(!ctl.signal.aborted)advisory=r}).catch(()=>{if(!ctl.signal.aborted)checkError=true}).finally(()=>{if(!ctl.signal.aborted)checking=false});return()=>ctl.abort()});
+  $effect(()=>{const p=product,v=sel,n=total+qty;void advisoryRetry;const priceEpoch=++priceAvailabilityEpoch;if(!untrack(()=>currentPdpUnavailable(priceAvailability,p,v,n)))priceAvailability=undefined;if(advisoryVariant!==v?.id){advisory=undefined;advisoryVariant=v?.id}checkError=false;checking=false;if(!live||!v||!Number.isInteger(n)||n<1)return;const ctl=new AbortController();checking=true;cartEligibility(p.id,v.id,n,ctl.signal).then(r=>{if(!ctl.signal.aborted){advisory=r;if(priceEpoch===priceAvailabilityEpoch)priceAvailability={product:p,variant:v,requestedQty:n,reason:r.reason}}}).catch(()=>{if(!ctl.signal.aborted)checkError=true}).finally(()=>{if(!ctl.signal.aborted)checking=false});return()=>ctl.abort()});
   let activeGallery=$derived(catalogGalleryProjection(product.gallery??[],product.image,sel));
   let activeMedia=$derived(galleryMediaState(product.name,activeGallery.items,photo,activeGallery.fallbackPath,activeGallery.primaryId));
 </script>

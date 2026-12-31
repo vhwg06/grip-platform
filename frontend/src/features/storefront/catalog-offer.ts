@@ -16,12 +16,18 @@ export function currentCatalogOffer(offer:CatalogOffer|undefined,productId:strin
  return offer;
 }
 
+export type PDPAvailabilityEvidence={product:object;variant:object;requestedQty:number;reason:string|null};
+/** Only the current exact projection and request context can establish unavailability.
+ * A stock shortage is not loss of the public-ready selection. */
+export function currentPdpUnavailable(evidence:PDPAvailabilityEvidence|undefined,product:object,variant:object|undefined,requestedQty:number):boolean{
+ return !!evidence&&!!variant&&evidence.product===product&&evidence.variant===variant&&evidence.requestedQty===requestedQty&&evidence.reason==='unavailable';
+}
 export type PDPPricePresentation={kind:'resolved';regular:number;display:number;offer:CatalogOffer|undefined}|{kind:'selection-required'|'unavailable'|'refresh-required'};
 /** A PDP price is the exact currently selected ready Variant's price, never a
  * fallback ProductModel default when the shopper's configuration is unresolved. */
-export function pdpPricePresentation(productId:string,selected:{id:string;price_vnd:number}|undefined,offer:CatalogOffer|undefined,unavailableRestored:boolean,missingSelection:boolean,refreshRequired:boolean,now=Date.now()):PDPPricePresentation{
+export function pdpPricePresentation(productId:string,selected:{id:string;price_vnd:number}|undefined,offer:CatalogOffer|undefined,unavailableSelection:boolean,missingSelection:boolean,refreshRequired:boolean,now=Date.now()):PDPPricePresentation{
  if(refreshRequired)return {kind:'refresh-required'};
- if(unavailableRestored)return {kind:'unavailable'};
+ if(unavailableSelection)return {kind:'unavailable'};
  if(!selected)return {kind:missingSelection?'selection-required':'unavailable'};
  const regular=selected.price_vnd,matched=currentCatalogOffer(offer,productId,selected.id,regular,now);
  return {kind:'resolved',regular,display:matched?.effective??regular,offer:matched};
