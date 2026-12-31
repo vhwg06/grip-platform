@@ -178,6 +178,15 @@ async function evidence(page:Page,testInfo:TestInfo,c:Case,exercise:(obs:Observa
   let thrown:Error|undefined;
   const storageConfigured=testInfo.project.use.storageState!==undefined;
   const anon=anonymousObservation(page);
+  const expectedRoute=c.id.startsWith('browse')?'/catalog':'/products/moc';
+  async function requireCaptureState(){
+    await anon.requireAnonymous();
+    const viewport=page.viewportSize(),dpr=await page.evaluate(()=>window.devicePixelRatio);
+    if(viewport)observedViewport={...viewport,deviceScaleFactor:dpr};
+    if(!exactUrl(page,expectedRoute))throw new StateNotReached('CAPTURE_ROUTE_MISMATCH');
+    if(viewport?.width!==c.viewport[0]||viewport.height!==c.viewport[1]||dpr!==1)throw new FixtureBlocked('CAPTURE_VIEWPORT_OR_DPR_MISMATCH');
+    if(anon.status()!=='ANONYMOUS_401')throw new StateNotReached('CAPTURE_ANONYMOUS_OBSERVATION_UNCERTAIN');
+  }
   try{
     if(storageConfigured)throw new FixtureBlocked('CONFIGURED_STORAGE_STATE_NOT_ALLOWED');
     await page.setViewportSize({width:c.viewport[0],height:c.viewport[1]});
@@ -185,16 +194,17 @@ async function evidence(page:Page,testInfo:TestInfo,c:Case,exercise:(obs:Observa
     if(viewport)observedViewport={...viewport,deviceScaleFactor:dpr};
     if(viewport?.width!==c.viewport[0]||viewport.height!==c.viewport[1]||dpr!==1)throw new FixtureBlocked('VIEWPORT_OR_DPR_MISMATCH');
     const result=await exercise(observations,anon.requireAnonymous);
-    await anon.requireAnonymous();
+    await requireCaptureState();
     // Actual pixels at the existing target state only; no generated reference or scaling.
     const dimensions=c.scope==='panel'&&result.panel?await result.panel.boundingBox():
       c.scope==='page'?await page.evaluate(()=>({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight})):null;
     if(c.scope==='panel'&&dimensions)panelBounds={width:dimensions.width,height:dimensions.height};
     if(dimensions&&dimensions.width>0&&dimensions.height>0&&dimensions.width*dimensions.height<=12000000){
       let pixels:Buffer|undefined;
+      await requireCaptureState();
       try{pixels=c.scope==='panel'&&result.panel?await result.panel.screenshot({timeout:8000}):await page.screenshot({fullPage:true,timeout:8000});}catch{/* actual capture unavailable */}
-      // Discard without attaching if the app's anonymous state changed or became uncertain during capture.
-      await anon.requireAnonymous();
+      // Discard without attaching if the route, exact viewport/DPR, or confirmed anonymous state changed during capture.
+      await requireCaptureState();
       if(pixels&&pixels.length<=5*1024*1024&&pixels.length>=24&&pixels.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))){
         actual={width:pixels.readUInt32BE(16),height:pixels.readUInt32BE(20)};
         await testInfo.attach(c.id+'.actual.png',{body:pixels,contentType:'image/png'});screenshot='attached';
@@ -216,7 +226,7 @@ async function evidence(page:Page,testInfo:TestInfo,c:Case,exercise:(obs:Observa
       schema:1,caseId:c.id,authoredAgainst:AUTHORED_AGAINST,candidateSha:sha&&/^[a-f0-9]{40}$/.test(sha)?sha:null,
       figma:{node:c.node,native:{width:c.native[0],height:c.native[1]},scope:c.scope},
       viewport:{width:c.viewport[0],height:c.viewport[1],deviceScaleFactor:1},observedViewport,
-      fixtureQualification:c.fixture,expectedRoute:c.id.startsWith('browse')?'#/catalog':'#/products/moc',anonymousObservation:anon.status(),storageStateConfigured:storageConfigured,
+      fixtureQualification:c.fixture,expectedRoute:'#'+expectedRoute,anonymousObservation:anon.status(),storageStateConfigured:storageConfigured,
       functional,visual:'UNVERIFIED',referenceComparison:'NOT_PERFORMED',checks,actual,panelBounds,screenshot,srs:c.srs,blocker:blocker||undefined,
       comment:'No independent same-state reference diff or environment/guard verdict is implied.'
     },null,2))});
