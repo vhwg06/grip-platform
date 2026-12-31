@@ -2,9 +2,11 @@
  import {onDestroy} from 'svelte';import {resolveRoute} from '../../lib/router.js';
  import {runAuthContinuations,createContinuationGuard} from './auth-continuation';import {authContinuationNotice} from './auth-continuation-notice';
  import './account-visual.css';
+ import {defaultSignInChrome} from '../../lib/default-sign-in-chrome';
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
  import {resumeSave} from './saved';import {resumeCartSave} from './cart-save';import {resumeSavedSelection} from './selection-saved'; import { LIVE, ApiError, messageOf } from './api'; import { localReturnPath, signIn, startDemo, viewer } from './session';
- let { returnTo=null }: {returnTo?:string|null}=$props();
+ let { returnTo=null,path='' }: {returnTo?:string|null;path?:string}=$props();
+ const signInChrome=$derived(defaultSignInChrome(path));
  let email=$state(''),password=$state(''),reveal=$state(false),busy=$state(false),error=$state('');let active=true,cleanupContinuation=()=>{};
  onDestroy(()=>{active=false;cleanupContinuation()});
  async function continueAfterSignIn(back:string,ownerId:string,origin:string){
@@ -25,9 +27,9 @@
   }finally{busy=false;password=''}}
  async function demo(){if(busy)return;busy=true;error='';try{const back=localReturnPath(returnTo),origin=resolveRoute(location.hash).path;startDemo();const owner=$viewer?.id;if(owner)await continueAfterSignIn(back,owner,origin)}finally{busy=false}}
 </script>
-<section class="ab auth-grid">
+<section class={["ab auth-grid",signInChrome&&"focused-sign-in"]}>
  <aside class="auth-context panel subtle"><h2>Tài khoản của tôi</h2><p>Dùng thông tin đã lưu và xem đơn hàng nhanh hơn.</p><small>GRIP nhớ những dữ liệu ổn định để lần mua sau nhẹ hơn.</small><ul><li>Đơn hàng</li><li>Thông tin giao hàng</li><li>Thông tin cá nhân</li></ul></aside>
- <div class="auth-card panel"><a class="link auth-back" href="#/catalog">← Quay lại</a><h1>Đăng nhập</h1>
+ <div class="auth-card panel"><a class="link auth-back" href={signInChrome?.desktop.backHref??"#/catalog"}>{signInChrome?.desktop.backLabel??"← Quay lại"}</a><h1>Đăng nhập</h1>
  <form onsubmit={LIVE?submit:e=>{e.preventDefault();void demo()}}>
  <div class="auth-email"><Input label="Email" type="email" required={LIVE} disabled={!LIVE} placeholder="Nhập email" maxlength={254} bind:value={email} autocomplete={LIVE?'email':'off'}/></div>
  <div class="auth-pass"><Input label="Mật khẩu" type={reveal?'text':'password'} required={LIVE} disabled={!LIVE} placeholder="Nhập mật khẩu" minlength={1} maxlength={256} bind:value={password} autocomplete={LIVE?'current-password':'off'}/>
