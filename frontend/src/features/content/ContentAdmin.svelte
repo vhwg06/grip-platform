@@ -1,5 +1,6 @@
 <script lang="ts">
  import {onMount,tick} from 'svelte';
+ import {captureEditorFeatureIntent,editorFeatureCurrent,editorFeatureAcknowledgement,type EditorFeatureContext} from './editor-feature';
  import {formatScheduledTime} from './schedule-time';
  import {contentApi,ContentError,type StaffItem} from './repository';
  import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,comparePublicOrder,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,schedulePublicationBlockers,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,mediaUploadTargetMatches,type MediaUploadTarget,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
@@ -30,6 +31,7 @@
  const saveAllowed=$derived(canSaveDraft(working,uncertain,conflict,source?.status==='archived',!!pendingSave));
  const unsaved=$derived(!creating&&!!source&&JSON.stringify(documentOf(draft))!==JSON.stringify(documentOf(source)));
  const lifecycleLocked=$derived(working||unsaved||uncertain||conflict||!!pendingSave);
+ const canSaveEditorFeature=$derived(!!captureEditorFeatureIntent(featureContext(),rank??null));
  const typeChoices:{kind:Kind;label:string;description:string}[]=[
   {kind:'article',label:'Bài viết ý tưởng',description:'Câu chuyện, ngữ cảnh và sản phẩm liên quan.'},
   {kind:'guide',label:'Hướng dẫn',description:'Giúp người đọc đưa ra một quyết định cụ thể.'},
@@ -68,11 +70,13 @@
  function localTime(iso:string|null){if(!iso)return '';const d=new Date(iso);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
  function reset(s?:StaffItem){draft=s?documentOf(s):blank();currentId=s?.id??'new';revision=s?.revision??0;rank=s?.featured_rank??undefined;pubTime=localTime(s?.publish_at??null);offTime=localTime(s?.unpublish_at??null);scheduleIssues={publish:'',unpublish:''};action=null;removing=null;cancelSchedule=false;activeBlock=s?null:0;scheduleOpen=false;}
  function url(id:string,suffix=''){return '#/admin/content/'+encodeURIComponent(id)+suffix;}
- let epoch=0;
+ let epoch=0,featureVisit=0,featureRoute:string|undefined,featureAlive=true;
+ $effect(()=>{const here=path;if(here!==featureRoute){featureRoute=here;featureVisit++;}});
+ function featureContext():EditorFeatureContext{return {path,visit:featureVisit,read:epoch,id,currentId,revision,editing,alive:featureAlive,waiting,blocked:lifecycleLocked,source};}
  async function load(){const ticket=++epoch;waiting=true;error='';unauthorized=false;loadFailed=false;
   try{const [a,b,c,t,opts]=await Promise.all([contentApi.inventory(),contentApi.public(),listCatalog(new AbortController().signal),contentApi.taxonomy(),contentApi.categories()]);if(ticket!==epoch)return false;data=a;published=b;if(!editing&&!pendingSave){uncertain=false;conflict=false;failedOperation=null;}projectionStale=false;projectionWarning='';catalog=c;tags=t;categories=opts;return true;}
   catch(e){if(ticket===epoch){setError(e);loadFailed=true;}return false;}finally{if(ticket===epoch)waiting=false;}}
- onMount(()=>{const mq=window.matchMedia('(max-width:760px)');const update=()=>filtersOpen=!mq.matches;update();mq.addEventListener('change',update);void load();return()=>{mq.removeEventListener('change',update);epoch++;};});
+ onMount(()=>{const mq=window.matchMedia('(max-width:760px)');const update=()=>filtersOpen=!mq.matches;update();mq.addEventListener('change',update);void load();return()=>{mq.removeEventListener('change',update);featureAlive=false;epoch++;};});
  $effect(()=>{if(waiting)return;const key=id;if(creating){
   if(!selectedKind){if(currentId)currentId='';creationKey=null;return;}
   if(currentId!=='new'||creationKey!==selectedKind){reset();draft.kind=selectedKind;creationKey=selectedKind;}
@@ -156,6 +160,25 @@
   return command(()=>contentApi.schedule(id,revision,p?.toISOString()??null,o?.toISOString()??null,zone),'Đã cập nhật lịch.','schedule');
  }
  async function createTag(){if(working||!tagName.trim())return;begin('taxonomy');try{tags=await contentApi.addTag(tagName);tagName='';message='Đã tạo phân loại.';}catch(e){failed(e,'taxonomy');}finally{end();}}
+ async function saveEditorFeature(){
+  const intent=captureEditorFeatureIntent(featureContext(),rank??null);
+  if(!intent)return;
+  begin('feature');action=null;
+  try{
+   const updated=await contentApi.feature(intent.id,intent.revision,intent.rank);
+   const decision=editorFeatureAcknowledgement(intent,featureContext(),updated);
+   if(decision.kind==='ignore')return;
+   if(decision.kind==='read-required'){
+    uncertain=true;conflict=false;failedOperation='feature';error='Chưa xác nhận được vị trí nổi bật. Đọc lại trạng thái trước khi tiếp tục; các thay đổi đang nhập vẫn được giữ.';return;
+   }
+   // Feature updates placement/revision only. In particular do not reset the
+   // working document, active block, or staged publication/schedule fields.
+   data=data.map(r=>r.id===updated.id?updated:r);revision=decision.revision;rank=decision.rank??undefined;
+   uncertain=false;conflict=false;error='';failedOperation=null;
+   message='Đã cập nhật thứ tự nổi bật. Các thay đổi đang nhập vẫn được giữ.';
+   operation='refresh';await refreshProjection(true);
+  }catch(e){if(editorFeatureCurrent(intent,featureContext()))failed(e,'feature');}finally{end();}
+ }
  async function place(r:StaffItem,rank:number|null){if(working||uncertain||conflict)return;begin('feature');try{const updated=await contentApi.feature(r.id,r.revision,rank);data=data.map(x=>x.id===updated.id?updated:x);delete placementRanks[r.id];message='Đã cập nhật vị trí nổi bật.';operation='refresh';await refreshProjection(true);}catch(e){failed(e,'feature');}finally{end();}}
  function toggleTag(t:string){draft.tags=draft.tags.includes(t)?draft.tags.filter(x=>x!==t):[...draft.tags,t];}
  function blockElement(n:number){return document.getElementById('content-block-'+n);}
@@ -339,7 +362,7 @@
          <Button compact variant="secondary" disabled={publicationContext.locked||(!pubTime&&!offTime)||!!scheduleContentBlockers.length} onclick={schedule}>Lưu lịch</Button>
          
         </details>
-        {#if source.status==='published'}<details><summary>Vị trí nổi bật</summary><label>Thứ tự (0–10000)<input type="number" min="0" max="10000" step="1" bind:value={rank}/></label><Button compact variant="secondary" onclick={()=>command(()=>contentApi.feature(id,revision,rank??null),'Đã cập nhật thứ tự nổi bật.','feature')}>Lưu vị trí</Button></details>{/if}
+        {#if source.status==='published'}<details><summary>Vị trí nổi bật</summary><label>Thứ tự (0–10000)<input type="number" min="0" max="10000" step="1" bind:value={rank}/></label><Button compact variant="secondary" disabled={!canSaveEditorFeature} onclick={saveEditorFeature}>Lưu vị trí</Button></details>{/if}
         <Button variant="ghost" disabled={publicationContext.locked} onclick={()=>requestAction('archive')}>Lưu trữ nội dung</Button>
        </fieldset>{/if}
        {#if action}<section id="publication-confirm" class="confirm" aria-label="Xác nhận thao tác"><p>{action.op==='publish'?'Xuất bản bản đã lưu để khách hàng có thể xem?':action.op==='unpublish'?'Ngừng hiển thị nội dung này trên website?':'Lưu trữ nội dung? Bản ghi được giữ lại và không còn hiển thị công khai.'}</p>
