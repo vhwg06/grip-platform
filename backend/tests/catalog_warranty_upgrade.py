@@ -37,9 +37,15 @@ if phase=='r10':
 else:
  f=json.loads(state.read_text());pid=f['pid'];slug=f['slug'];path='/admin/products/'+pid
  current=call(guest,'GET','/catalog/products/'+slug);assert current['model']['warranty_summary'] is None
- comparable={**current,'model':dict(current['model'])};comparable['model'].pop('warranty_summary')
- assert comparable==f['old'],(comparable['model'],f['old']['model'])
- historical=call(customer,'GET','/orders/'+f['order']['id']);assert historical==f['order']
+ # Preserve the R10 contract while allowing explicitly additive fields from
+ # later migrations. A legacy order must still have no captured buyer email.
+ comparable={k:v for k,v in current.items() if k!='measurements'}
+ comparable['model']={k:v for k,v in current['model'].items() if k!='warranty_summary'}
+ comparable['variants']=[{k:v for k,v in variant.items() if k!='gallery'} for variant in current['variants']]
+ assert comparable==f['old'],{k:(f['old'].get(k),comparable.get(k)) for k in f['old'].keys()|comparable.keys() if f['old'].get(k)!=comparable.get(k)}
+ historical=call(customer,'GET','/orders/'+f['order']['id'])
+ assert historical.get('customer_email') is None
+ assert {k:v for k,v in historical.items() if k!='customer_email'}==f['order']
  def product():return next(p for p in call(staff,'GET','/admin/products') if p['id']==pid)
  def update(extra):
   p=product();body={k:p[k] for k in ('id','name','slug','category','description','price_vnd','stock','image','revision','default_variant_id','status')}

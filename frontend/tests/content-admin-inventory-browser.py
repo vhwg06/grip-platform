@@ -19,7 +19,7 @@ with sync_playwright() as pw:
  r=staff.request.put(base+'/api/v1/admin/content/'+posted['id']+'/feature',data={'revision':posted['revision'],'featured_rank':1});assert r.status==200
  posted=r.json();drafted=draft('draft','guide')
  future=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(days=1)).isoformat()
- r=staff.request.put(base+'/api/v1/admin/content/'+drafted['id']+'/schedule',data={'revision':drafted['revision'],'publish_at':future,'unpublish_at':None});assert r.status==200;drafted=r.json()
+ r=staff.request.put(base+'/api/v1/admin/content/'+drafted['id']+'/schedule',data={'revision':drafted['revision'],'publish_at':future,'unpublish_at':None,'schedule_timezone':'Asia/Bangkok'});assert r.status==200;drafted=r.json()
  removed=action(action(draft('unpublished','landing'),'publish'),'unpublish')
  archived=action(draft('archived','article'),'archive')
  for width in (390,720,1440):

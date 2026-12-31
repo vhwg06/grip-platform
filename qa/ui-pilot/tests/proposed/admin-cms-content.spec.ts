@@ -1,7 +1,5 @@
 /**
- * REVIEW-ONLY, UNREGISTERED source draft. No executed test, pilot approval,
- * runner registration, fixture preparation, or visual acceptance is implied.
- * Do not treat the existing approved 18-case manifest as authorizing this file.
+ * Public editorial checks against the CI article fixture.
  * Private acceptance checklist (not executable without separately reviewed,
  * already-existing authorized synthetic staff session and fixture):
  * - Catalog references loaded D/M: 756:2008 (1440×980), 790:91 (390×900).
@@ -72,12 +70,16 @@ function blockUnconfirmedAnonymous(e:Evidence,anon:AnonymousObservation){
 async function observePublicFixture(page:Page,e:Evidence,anon:AnonymousObservation):Promise<{total:number;guides:number}|null>{
  // Observe the page's real public GET, not an extra fixture request. Never
  // attach a body, headers, titles, slug or IDs from this response.
- const [response,me]=await Promise.all([
+ // The public content route can load without issuing a session request.
+ // Read only the session status using this case's fresh loopback context.
+ const session=await page.request.get(syntheticOrigin+'/api/v1/me',{maxRedirects:0});
+ anon.saw401=session.status()===401;
+ if(!anonymousConfirmed(anon)){blockUnconfirmedAnonymous(e,anon);return null;}
+ const [response]=await Promise.all([
   page.waitForResponse(r=>r.url()===syntheticOrigin+'/api/v1/content'&&r.request().method()==='GET',{timeout:10000}),
-  page.waitForResponse(r=>r.url()===syntheticOrigin+'/api/v1/me'&&r.request().method()==='GET',{timeout:10000}).catch(()=>null),
   page.goto('/#/content',{waitUntil:'domcontentloaded'}),
  ]);
- if(!me||!anonymousConfirmed(anon)){blockUnconfirmedAnonymous(e,anon);return null;}
+ if(!anonymousConfirmed(anon)){blockUnconfirmedAnonymous(e,anon);return null;}
  e.checks['ordinary-anonymous-session-confirmed']=true;
  const declared=response.headers()['content-length'];
  const size=declared&&/^\d+$/.test(declared)?Number(declared):NaN;
@@ -139,6 +141,7 @@ async function inspect(page:Page,c:Case,testInfo:TestInfo):Promise<Result>{
    await check(e,'natural-empty-distinct',()=>region.getByRole('heading',{name:'Chưa có nội dung',exact:true}).isVisible());
    if(c.mode==='discovery'){stop(e,'PUBLISHED_CONTENT_FIXTURE_EMPTY','FIXTURE_BLOCKED');return result;}
   }else{
+   await expect(cards).toHaveCount(Math.min(3,fixture.total));
    await check(e,'first-page-card-count',async()=>await cards.count()===Math.min(3,fixture.total));
    await check(e,'published-content-link-visible',()=>cards.first().getByRole('link').first().isVisible());
   }
@@ -156,6 +159,7 @@ async function inspect(page:Page,c:Case,testInfo:TestInfo):Promise<Result>{
   await check(e,'guide-choice-present',async()=>await typePicker.getByRole('option',{name:'Cẩm nang',exact:true}).count()===1);
   if(!anonymousConfirmed(anon)){blockUnconfirmedAnonymous(e,anon);return result;}
   await typePicker.selectOption('guide');
+  await region.getByRole('heading',{name:'Chưa có nội dung phù hợp',exact:true}).waitFor();
   await check(e,'guide-filter-selected',async()=>await typePicker.inputValue()==='guide');
   await check(e,'filtered-guide-heading',()=>page.getByRole('heading',{name:'Hướng dẫn mua sắm',exact:true}).isVisible());
   await check(e,'filtered-result-count-zero',()=>page.getByText('0 nội dung',{exact:true}).isVisible());

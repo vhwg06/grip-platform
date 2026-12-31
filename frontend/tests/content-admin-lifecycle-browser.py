@@ -48,7 +48,7 @@ with sync_playwright() as pw:
    if route.request.method in ['PUT','POST']:route.fulfill(status=503,json={'error':'Synthetic temporary server failure'})
    else:route.continue_()
   def expect_transport_copy():
-   alert=p.locator('.operation-error')
+   alert=p.locator('.operation-error[role=alert]')
    expect(alert).to_contain_text('Không nhận được phản hồi từ máy chủ. Kiểm tra kết nối mạng rồi thử lại.')
    expect(alert).to_contain_text('Chưa xác nhận được kết quả.')
    expect(alert).not_to_contain_text('Failed to fetch')
@@ -74,7 +74,7 @@ with sync_playwright() as pw:
   expect(p.get_by_role('button',name='Giữ thay đổi',exact=True)).to_be_visible()
   p.get_by_role('button',name='Giữ thay đổi',exact=True).click()
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' local unsaved')
-  expect(p.locator('.operation-error')).to_contain_text('Nội dung đã thay đổi. Tải lại trước khi lưu.')
+  expect(p.locator('.operation-error[role=alert]')).to_contain_text('Nội dung đã thay đổi. Tải lại trước khi lưu.')
   p.get_by_role('button',name='Tải lại bản đã lưu',exact=True).click()
   p.get_by_role('button',name='Xác nhận tải lại',exact=True).click()
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' external saved')
@@ -90,9 +90,9 @@ with sync_playwright() as pw:
   saved('Đã đọc lại trạng thái hiện tại')
   # A distinct HTTP failure keeps the real status and diagnostic details.
   p.route(ep,reject);action('Xuất bản ngay')
-  expect(p.locator('.operation-error')).to_contain_text('Máy chủ chưa trả về kết quả thành công (HTTP 503).')
-  expect(p.locator('.operation-error')).to_contain_text('Synthetic temporary server failure')
-  expect(p.locator('.operation-error')).to_contain_text('Chưa xác nhận được kết quả.')
+  expect(p.locator('.operation-error[role=alert]')).to_contain_text('Máy chủ chưa trả về kết quả thành công (HTTP 503).')
+  expect(p.locator('.operation-error[role=alert]')).to_contain_text('Synthetic temporary server failure')
+  expect(p.locator('.operation-error[role=alert]')).to_contain_text('Chưa xác nhận được kết quả.')
   assert public().status==404 and current()['status']=='draft'
   expect(p.get_by_role('button',name='Xuất bản ngay',exact=True)).to_be_disabled()
   p.unroute(ep,reject)

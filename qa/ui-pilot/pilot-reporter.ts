@@ -21,7 +21,7 @@ export default class PilotReporter implements Reporter {
 
   onBegin(_config: FullConfig, suite: Suite) {
     this.planned = suite.allTests().length;
-    console.log('UI pilot planned tests: ' + this.planned);
+    console.log('Browser regression planned tests: ' + this.planned);
   }
 
   onTestEnd(test: TestCase, result: TestResult) {
@@ -33,6 +33,10 @@ export default class PilotReporter implements Reporter {
       ...diagnoseTestResult(result),
     };
     this.results.push(entry);
+    const blockers = test.annotations.filter(annotation =>
+      annotation.type === 'skip' && /^[A-Z0-9_]+$/.test(annotation.description ?? '')
+    ).map(annotation => annotation.description);
+    for (const blocker of blockers) console.log('Fixture blocker: ' + blocker);
     console.log(entry.status + ': ' + entry.title +
       (entry.diagnostics.length ? ' [diagnostics: ' + entry.diagnostics.map(d=>d.category+'@'+d.phase).join(',') + ']' : ''));
   }
@@ -43,19 +47,22 @@ export default class PilotReporter implements Reporter {
     this.runnerErrors++;
     const diagnostics=diagnoseReportedError(error);
     this.runnerDiagnostics=mergeDiagnostics(this.runnerDiagnostics,diagnostics);
-    console.log('UI pilot runner diagnostic: '+diagnostics.map(d=>d.category+'@'+d.phase).join(','));
+    console.log('Browser runner diagnostic: '+diagnostics.map(d=>d.category+'@'+d.phase).join(','));
   }
 
   onEnd(result: FullResult) {
     const counts: Record<string, number> = {};
     for (const item of this.results) counts[item.status] = (counts[item.status] ?? 0) + 1;
+    const requireExecution = process.env.GRIP_BROWSER_FIXTURES === 'ready';
+    const incomplete = this.results.length !== this.planned || (counts.skipped ?? 0) > 0;
+    const outcome = requireExecution && incomplete ? 'failed' : result.status;
     const directory = resolve('test-results/pilot');
     mkdirSync(directory, {recursive:true});
     writeFileSync(resolve(directory, 'runner-summary.json'), JSON.stringify({
       candidateSha: process.env.PILOT_CANDIDATE_SHA,
       candidateTree: process.env.PILOT_CANDIDATE_TREE,
       figmaTree: process.env.PILOT_REF_TREE,
-      outcome: result.status,
+      outcome,
       planned: this.planned,
       completed: this.results.length,
       runnerErrors: this.runnerErrors,
@@ -64,6 +71,10 @@ export default class PilotReporter implements Reporter {
       results: this.results,
       limitation: 'Scoped browser pilot; skipped tests are not passes; visual comparison is separate evidence. Diagnostics are observed categories, not a confirmed root cause.',
     }, null, 2) + '\n');
-    console.log('UI pilot result: ' + result.status + ' ' + JSON.stringify(counts));
+    console.log('Browser regression result: ' + outcome + ' ' + JSON.stringify(counts));
+    if (requireExecution && incomplete) {
+      console.error('CI requires every discovered browser case to execute.');
+      return {status: 'failed' as const};
+    }
   }
 }

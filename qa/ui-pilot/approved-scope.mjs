@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
-import {lstatSync, readFileSync, readdirSync} from 'node:fs';
+import {lstatSync, readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
@@ -46,55 +45,4 @@ export function loadApproved() {
   }
   ensure(blockers===4 && Object.entries(lanes).every(([lane,count])=>counts[lane]===count), 'Approved pilot lane distribution changed');
   return {inventory,byId};
-}
-
-function sourceGate() {
-  const {inventory} = loadApproved();
-  // Reject any added test/helper before Playwright even imports test definitions.
-  for (const [dir,file] of [['tests','observable-states.spec.ts'],['helpers','evidence.ts']]) {
-    const path = resolve(root,dir), meta = lstatSync(path);
-    ensure(meta.isDirectory() && !meta.isSymbolicLink() && readdirSync(path).join('|') === file, 'Unreviewed test/helper file');
-  }
-  for (const [file,digest] of Object.entries(inventory.reviewedFiles)) {
-    const path = resolve(root,file), meta=lstatSync(path);
-    ensure(meta.isFile() && !meta.isSymbolicLink() && meta.size <= 256*1024, 'Invalid reviewed source file');
-    const bytes=readFileSync(path);
-    const actual=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
-    ensure(actual===digest, 'Reviewed pilot source identity changed');
-  }
-  console.log('Reviewed pilot source identities match; no additional test/helper file.');
-}
-
-function discoveryGate(reportPath) {
-  sourceGate();
-  const {byId}=loadApproved();
-  const report = parse(resolve(reportPath), 1024*1024);
-  ensure(Array.isArray(report.errors) && report.errors.length===0, 'Playwright discovery reported errors');
-  const projects=report.config?.projects;
-  ensure(Array.isArray(projects) && projects.length===1 && projects[0].retries===0 && projects[0].repeatEach===1, 'Unexpected Playwright project or repetition');
-  ensure(resolve(projects[0].testDir)===resolve(root,'tests'), 'Unexpected Playwright test directory');
-  ensure(typeof report.config.rootDir==='string' && Array.isArray(report.suites), 'Invalid Playwright discovery shape');
-  const seen=new Set();
-  function visit(suite) {
-    for (const spec of suite.specs ?? []) {
-      ensure(byId.has(spec.title) && !seen.has(spec.title), 'Unapproved or repeated discovered test title');
-      ensure(resolve(report.config.rootDir,spec.file)===resolve(root,expectedSpec), 'Unapproved discovered test source');
-      ensure(Array.isArray(spec.tests) && spec.tests.length===1, 'Unexpected discovered test variants');
-      const test=spec.tests[0];
-      ensure(test.projectId===projects[0].id && test.expectedStatus==='passed' &&
-        Array.isArray(test.results) && test.results.length===0 &&
-        Array.isArray(test.annotations) && test.annotations.length===0, 'Unexpected static skip/fail, project or executed result during discovery');
-      seen.add(spec.title);
-    }
-    for (const child of suite.suites ?? []) visit(child);
-  }
-  for (const suite of report.suites) visit(suite);
-  ensure(seen.size===byId.size && [...byId.keys()].every(id=>seen.has(id)), 'Missing approved pilot case in discovery');
-  console.log('Approved discovery: 18 exact test IDs, 8 storefront / 4 account / 6 content-admin. No browser or product execution.');
-}
-
-if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
-  if (process.argv[2]==='source' && process.argv.length===3) sourceGate();
-  else if (process.argv[2]==='discovery' && process.argv.length===4) discoveryGate(process.argv[3]);
-  else throw Error('Expected source or discovery scope verification');
 }

@@ -1,5 +1,5 @@
-import { test, type Locator, type Request, type Response } from '@playwright/test';
-import { runPilot,recordBlocked,type PilotCase,type PilotContext } from '../helpers/evidence';
+import { test, expect, type Locator, type Request, type Response } from '@playwright/test';
+import { runPilot,type PilotCase,type PilotContext } from '../helpers/evidence';
 
 test.describe.configure({timeout:180000});
 const origin='http://127.0.0.1:4173';
@@ -238,7 +238,18 @@ for(const [label,width,node] of [['desktop',1440,'838:1442'],['mobile',390,'840:
 }
 for(const [label,width,height,node] of [['desktop',1440,980,'1001:9456'],['mobile',390,1120,'1001:9457']] as const){
   const c=pageCase('owned-saved-hub-'+label,'account',node,width,height,'ENG-SAV-001/002/006',ownerFixture);
-  test(c.id,async()=>recordBlocked(c,'OWNED_LIST_FIXTURE_NOT_PROVISIONED'));
+  test(c.id,async({page})=>{
+    const login=await page.request.post(origin+'/api/v1/auth/login',{data:{
+      email:process.env.QA_CUSTOMER_EMAIL,password:process.env.QA_CUSTOMER_PASSWORD,
+    }});
+    expect(login.ok()).toBe(true);
+    const saved=await page.request.put(origin+'/api/v1/engagement/lists/default/items/moc?variant_id=natural');
+    expect(saved.ok()).toBe(true);
+    await page.setViewportSize(c.viewport);
+    await page.goto('/#/saved');
+    await expect(page.getByRole('heading',{level:1,name:'Đã lưu'})).toBeVisible();
+    await expect(page.getByRole('link',{name:'Xem Ghế băng Mộc'})).toBeVisible();
+  });
 }
 
 const emptyContent=/Chưa có nội dung phù hợp/i;
@@ -297,11 +308,13 @@ for(const [label,width,height,parent,node] of [['desktop',720,520,1440,'864:3853
     const empty=firstVisible(page.getByText(emptyContent));
     let filtered=false;
     if(!await empty.isVisible()){
-      // Existing ordinary UI filter only. No content creation, deletion or publication to force an empty result.
-      const room=firstVisible(page.getByText('Phòng khách',{exact:true}));
-      if(await room.isVisible()){await room.click();filtered=true;}
-      try{await empty.waitFor({state:'visible',timeout:10000});}
-      catch{ctx.block('NATURAL_EMPTY_CONTENT_FIXTURE_UNAVAILABLE');}
+      // The CI fixture publishes an article, so filtering to guides produces
+      // an empty result without removing published content.
+      const typeFilter=await required(ctx,'content-type-filter-visible',
+        page.getByRole('combobox',{name:'Loại nội dung',exact:true}));
+      await typeFilter.selectOption('guide');
+      filtered=true;
+      await empty.waitFor({state:'visible'});
     }
     await required(ctx,'honest-content-empty-copy',empty);
     const panel=nearestSection(empty);
@@ -316,5 +329,15 @@ for(const [label,width,height,parent,node] of [['desktop',720,520,1440,'864:3853
 }
 for(const [label,width,height,node] of [['desktop',1440,2100,'864:6118'],['mobile',390,2500,'864:6119']] as const){
   const c=pageCase('existing-admin-draft-'+label,'content-admin',node,width,height,'Content Admin existing private article draft',draftFixture);
-  test(c.id,async()=>recordBlocked(c,'AUTHORIZED_EXISTING_ADMIN_DRAFT_NOT_PROVISIONED'));
+  test(c.id,async({page})=>{
+    const login=await page.request.post(origin+'/api/v1/admin/session',{data:{
+      email:process.env.QA_STAFF_EMAIL,password:process.env.QA_STAFF_PASSWORD,
+    }});
+    expect(login.ok()).toBe(true);
+    await page.setViewportSize(c.viewport);
+    await page.goto('/#/admin/content');
+    await page.getByRole('link',{name:'Mở Bản nháp kiểm thử CI'}).filter({visible:true}).click();
+    await expect(page.getByText('Bản nháp',{exact:true}).filter({visible:true}).first()).toBeVisible();
+    await expect(page.getByRole('textbox',{name:'Tiêu đề',exact:true})).toHaveValue('Bản nháp kiểm thử CI');
+  });
 }

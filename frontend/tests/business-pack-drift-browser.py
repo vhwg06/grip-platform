@@ -119,12 +119,12 @@ with sync_playwright() as pw:
   expect(page.get_by_role('heading',name='Giỏ hàng đang trống')).to_be_visible()
   at(page,'/business/request/'+rid)
   btn(page,'Tiếp tục mua từ báo giá').click()
-  expect(btn(page,'Tiếp tục đặt hàng')).to_be_enabled()
+  expect(btn(page,'Tiếp tục')).to_be_enabled()
   cart=page.locator('.cartline').filter(has_text=name);expect(cart).to_have_count(1)
   expect(cart.get_by_text('2 bộ × '+NEW,exact=True)).to_be_visible()
   stored=page.evaluate("() => JSON.parse(localStorage.getItem('grip.commerce.v1')).cart[0]")
   assert stored['variantId']==vid and stored['quantity']==2 and stored['pack']==NEW and stored['packDetails']['quantity']==5 and stored['packDetails']['reference_id']==pack_id,stored
-  btn(page,'Tiếp tục đặt hàng').click()
+  btn(page,'Tiếp tục').click()
   summary=page.get_by_role('complementary',name='Tóm tắt đơn hàng')
   expect(summary.get_by_text('2 bộ × '+NEW,exact=True)).to_be_visible()
   page.get_by_label('Họ tên',exact=True).fill('QA Pack buyer')
@@ -144,13 +144,13 @@ with sync_playwright() as pw:
   c=changes[0];assert c['reason']=='changed' and c['quoted_pack']==OLD and c['current_pack']==NEW
   assert c['quoted_pack_details']['reference_id']==c['current_pack_details']['reference_id']==pack_id
   assert c['quoted_pack_details']['quantity']==4 and c['current_pack_details']['quantity']==5
-  page.get_by_role('checkbox',name=PAY,exact=True).check();btn(page,'Kiểm tra đơn hàng').click()
+  page.get_by_role('checkbox',name=PAY,exact=True).check();btn(page,'Xem lại đơn hàng').click()
   expect(page.get_by_text(OLD+' · 1 bộ gồm 4 chiếc',exact=True)).to_be_visible()
   expect(page.get_by_text(NEW+' · 1 bộ gồm 5 chiếc',exact=True)).to_be_visible()
-  expect(btn(page,'Xác nhận đặt hàng')).to_be_disabled()
+  expect(btn(page,'Đặt hàng')).to_be_disabled()
   consent=page.get_by_role('checkbox',name=ACK,exact=True);expect(consent).not_to_be_checked();consent.check()
   with page.expect_response(lambda x:x.url.endswith('/api/v1/orders') and x.request.method=='POST') as placed:
-   btn(page,'Xác nhận đặt hàng').click()
+   btn(page,'Đặt hàng').click()
   assert placed.value.ok and placed.value.request.post_data_json['handoff_revalidation_accepted'] is True
   order=placed.value.json();item=order['items'][0]
   assert (item['product_id'],item['variant_id'],item['sku'],item['quantity'],item['unit_price_vnd'])==(pid,vid,sku,2,120000)

@@ -16,10 +16,10 @@ def add(page,slug,name):
  page.locator("#purchase-quantity").fill("2")
  button(page,"Thêm vào giỏ").click()
  page.locator("header a.cart").click()
- expect(button(page,"Tiếp tục đặt hàng")).to_be_enabled()
+ expect(button(page,"Tiếp tục")).to_be_enabled()
 def cart(page):return page.evaluate("JSON.parse(localStorage.getItem('grip.commerce.v1')).cart")
 def buyer(page):
- button(page,"Tiếp tục đặt hàng").click()
+ button(page,"Tiếp tục").click()
  page.get_by_label("Họ tên",exact=True).fill("QA Pack buyer")
  page.get_by_label("Số điện thoại",exact=True).fill("0900004321")
  page.get_by_label("Địa chỉ giao hàng",exact=True).fill("QA local address")
@@ -33,11 +33,11 @@ def quote(page):
  return got.value.json()["snapshot"]
 def place(page,variant,sku,label,qty):
  page.get_by_role("checkbox",name=PAY,exact=True).check()
- button(page,"Kiểm tra đơn hàng").click()
- expect(page.get_by_role("heading",name="Kiểm tra & đặt hàng",exact=True)).to_be_visible()
+ button(page,"Xem lại đơn hàng").click()
+ expect(page.get_by_role("heading",name="Kiểm tra và đặt hàng",exact=True)).to_be_visible()
  expect(page.get_by_role("complementary").get_by_text("2 bộ × "+label,exact=True)).to_be_visible()
  with page.expect_response(lambda x:x.url.endswith("/api/v1/orders") and x.request.method=="POST") as got:
-  button(page,"Xác nhận đặt hàng").click()
+  button(page,"Đặt hàng").click()
  assert got.value.ok,got.value.text()
  order=got.value.json(); l=order["items"][0];assert (l["variant_id"],l["sku"],l["quantity"],l["pack"],l["pack_details"]["quantity"],order["total_vnd"])==(variant,sku,2,label,qty,320000),order
  expect(page.get_by_role("heading",name="Đã đặt hàng thành công")).to_be_visible()

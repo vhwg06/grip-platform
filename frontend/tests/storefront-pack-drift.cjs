@@ -80,7 +80,7 @@ try{
     const row=page.locator('.cartline').filter({hasText:item.name});await row.waitFor();
     assert.match(await row.innerText(),new RegExp(label));assert.match(await row.locator('.line-total strong').innerText(),/240[. ,]000/);
     // Real normal direct checkout must accept the canonical line, not a stale label.
-    await page.getByRole('button',{name:'Tiếp tục đặt hàng',exact:true}).click();
+    await page.getByRole('button',{name:'Tiếp tục',exact:true}).click();
     await page.getByLabel('Họ tên',{exact:true}).fill('QA Pack buyer');
     await page.getByLabel('Số điện thoại',{exact:true}).fill('0900004321');
     await page.getByLabel('Địa chỉ giao hàng',{exact:true}).fill('QA local address');

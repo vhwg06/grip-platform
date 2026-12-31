@@ -36,7 +36,7 @@ with sync_playwright() as p:
    initial_reads=read_count();assert initial_reads<=3,initial_reads
    page.wait_for_timeout(350);assert read_count()==initial_reads,"Unexpected recursive initial refresh"
    page.get_by_role("button",name="Đổi lịch giao nhận",exact=True).click()
-   page.get_by_label("Lịch mới").select_option(index=1)
+   page.get_by_role("region",name="Đổi lịch giao nhận").get_by_role("radio").first.check()
    group=staff.get(f"/api/v1/admin/orders/{oid}/fulfillment").json()["groups"][0];original=group["slot"]
    assert staff.patch(f"/api/v1/admin/orders/{oid}",data={"status":"confirmed"}).ok
    # Parent status and group have both changed since the customer loaded detail.

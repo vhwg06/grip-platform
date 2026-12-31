@@ -28,6 +28,7 @@ For exact candidate checkout, pinned developer tool versions, and reproducible c
 
 - `cd frontend && npm ci && npm run check && npm test && VITE_API_MODE=live VITE_API_BASE_URL=/api/v1 npm run build`
 - `cd backend && cargo test --locked --all-targets && cargo build --locked --bins`
-- CI runs independent isolated PostgreSQL + Redis HTTP acceptance suites. See [backend instructions](backend/README.md). Never run fixture mutation suites against production.
+- GitHub Actions runs Rust, frontend, HTTP, database upgrade and browser tests on every push and pull request. The integration jobs use disposable PostgreSQL and Redis fixtures.
+- New frontend unit tests use the `*.test.*` convention under `frontend/src` or `frontend/tests`. Place HTTP suites under `backend/tests`, register the baseline revision and phases for each `*_upgrade.py` suite in `scripts/ci-upgrade-suites.sh`, and place Playwright specs under `qa/ui-pilot/tests`. Standalone browser scripts under `frontend/tests` are discovered by `scripts/ci-browser-suites.sh`.
 
 Docker Compose is intended for local development. Production requires TLS, audited operator access/provisioning, an actual payment and logistics integration if business needs it, reliable backups, operational monitoring and deployment verification. Never publish the .env file or customer data.

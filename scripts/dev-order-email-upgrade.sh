@@ -43,18 +43,3 @@ NEWBIN="${GRIP_UPGRADE_BIN:?required synchronized R22 binary directory}"
 for i in {1..80};do curl --noproxy '*' -fsS "$GRIP_API_PROXY_TARGET/readyz" >/dev/null 2>&1 && break;sleep .25;done
 curl --noproxy '*' -fsS "$GRIP_API_PROXY_TARGET/readyz" >/dev/null
 QA_UPGRADE_PHASE=r22 python3 tests/order_email_snapshot_upgrade.py
-# Developer-only schema invariant, same isolated synthetic DB. An UPDATE must
-# not retrofit any historical absent contact or alter captured buyer contact.
-python3 - <<'PY'
-import os,subprocess
-from urllib.parse import urlsplit
-db=urlsplit(os.environ['DATABASE_URL'])
-assert db.hostname=='127.0.0.1' and db.path=='/grip_test'
-base=['psql','-h',db.hostname,'-p',str(db.port),'-U','grip','-d','grip_test','-v','ON_ERROR_STOP=1','-tA','-c']
-for where in ["customer_email IS NULL","customer_email='QA+Case@example.test'"]:
- check=subprocess.run(base+["UPDATE orders SET customer_email='forbidden@example.test' WHERE "+where],capture_output=True,text=True)
- assert check.returncode!=0 and 'Order customer email is immutable' in check.stderr
-actual=subprocess.check_output(base+["SELECT count(*) FROM orders WHERE customer_email IS NULL OR customer_email='QA+Case@example.test'"],text=True)
-assert actual.strip()=='3'
-print('PASS schema-level immutable email guard on captured and historical null contacts')
-PY

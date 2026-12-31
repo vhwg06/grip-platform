@@ -71,12 +71,6 @@ async function saveEvidence(c:PilotCase,e:Evidence){
   await mkdir(output,{recursive:true});
   await writeFile(path.join(output,c.id+'.evidence.json'),JSON.stringify(e,null,2)+'\n');
 }
-export async function recordBlocked(c:PilotCase,reason:string){
-  const e=initial(c);
-  e.functional=e.accessibility='FIXTURE_BLOCKED';e.visual='FIXTURE_BLOCKED';e.blockReason=reason;
-  await saveEvidence(c,e);
-  test.skip(true,reason);
-}
 
 /** Original exported SVG only. No network fetch, script, foreign content or external references.
  * An unsupported or very large reference is blocked, not replaced with app pixels. */

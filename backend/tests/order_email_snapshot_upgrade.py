@@ -1,5 +1,5 @@
 """Actual R21 -> R22 upgrade and captured contact, isolated local synthetic orders only."""
-import os,json,uuid,http.cookiejar,urllib.request,urllib.error
+import os,json,uuid,http.cookiejar,urllib.request,urllib.error,subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 base=os.environ['GRIP_TEST_API'].rstrip('/')
@@ -61,3 +61,14 @@ else:
  assert confirmed['customer_email']==placed['customer_email'] and confirmed['items']==placed['items'] and confirmed['total_vnd']==placed['total_vnd'] and confirmed['checkout_snapshot']==placed['checkout_snapshot']
  assert req(customer,'GET','/orders/'+nid)==historical
  print('PASS R22 real PG migration legacy null and replay; invalid rollback, optional/canonical capture, immutable lifecycle, owner/staff isolation, phone lookup redacted, no duplicate')
+
+ # Verify the same immutability at the database boundary.
+ db=urlsplit(os.environ['DATABASE_URL'])
+ assert db.hostname=='127.0.0.1' and db.path=='/grip_test'
+ base=['psql','-h',db.hostname,'-p',str(db.port),'-U','grip','-d','grip_test','-v','ON_ERROR_STOP=1','-tA','-c']
+ for where in ["customer_email IS NULL","customer_email='QA+Case@example.test'"]:
+  check=subprocess.run(base+["UPDATE orders SET customer_email='forbidden@example.test' WHERE "+where],capture_output=True,text=True)
+  assert check.returncode!=0 and 'Order customer email is immutable' in check.stderr
+ actual=subprocess.check_output(base+["SELECT count(*) FROM orders WHERE customer_email IS NULL OR customer_email='QA+Case@example.test'"],text=True)
+ assert actual.strip()=='3'
+ print('PASS schema-level immutable email guard on captured and historical null contacts')

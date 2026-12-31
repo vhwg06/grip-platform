@@ -1,30 +1,13 @@
 name: GRIP verification
-on:
-  push:
-    branches-ignore:
-      - 'qa/**'
-      - 'validation/**'
-  pull_request:
+on: [push, pull_request]
 permissions:
   contents: read
-  actions: read
+env:
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
 jobs:
-  scope:
-    runs-on: ubuntu-latest
-    outputs:
-      full: ${{ steps.scope.outputs.full }}
-      reused: ${{ steps.scope.outputs.reused }}
-    steps:
-      - uses: actions/checkout@v4
-      - id: scope
-        name: Select scoped or exact-SHA full gate
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash scripts/ci-scope.sh
   frontend:
     name: Frontend verification
-    needs: scope
-    if: needs.scope.outputs.reused != 'true'
     runs-on: ubuntu-latest
     defaults: {run: {working-directory: frontend}}
     steps:
@@ -35,28 +18,39 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+        id: frontend-dependencies
       - run: npm run check
       - run: npm test
+        if: ${{ !cancelled() && steps.frontend-dependencies.outcome == 'success' }}
+      - name: Browser diagnostics unit tests
+        if: ${{ !cancelled() }}
+        working-directory: qa/ui-pilot
+        run: node --test "**/*.test.mjs"
       - run: npm run build
         env: {VITE_API_BASE_URL: /api/v1, VITE_API_MODE: live}
-  api-quick:
-    name: Scoped Rust unit verification
-    needs: scope
-    if: needs.scope.outputs.full != 'true'
+  build-api:
+    name: Build API test binaries
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults: {run: {working-directory: backend}}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: rustup update stable --no-self-update
-      - run: cargo +stable test --locked --all-targets
+      - run: cargo +stable build --locked --bins
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        with:
+          name: api-test-binaries
+          path: |
+            backend/target/debug/grip-api
+            backend/target/debug/grip-provision
+          if-no-files-found: error
+          retention-days: 1
   full-api:
     name: Full API regression
-    needs: scope
-    if: needs.scope.outputs.full == 'true' && needs.scope.outputs.reused != 'true'
+    needs: build-api
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    services:
+    timeout-minutes: 50
+    services: &test-services
       postgres:
         image: postgres:17-alpine
         env: {POSTGRES_DB: grip_test, POSTGRES_USER: grip, POSTGRES_PASSWORD: ephemeral_ci_only}
@@ -66,20 +60,76 @@ jobs:
         image: redis:8-alpine
         ports: ['6379:6379']
         options: --health-cmd "redis-cli ping" --health-interval 3s --health-timeout 4s --health-retries 15
-    env:
+    env: &test-environment
       DATABASE_URL: postgresql://grip:ephemeral_ci_only@127.0.0.1:5432/grip_test
       REDIS_URL: redis://127.0.0.1:6379/0
       PGPASSWORD: ephemeral_ci_only
       COOKIE_SECURE: 'false'
       BIND_ADDR: 127.0.0.1:18080
-      GRIP_CI_DISPOSABLE: 'yes'
-    defaults: {run: {working-directory: backend}}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/download-artifact@v4
+        with:
+          name: api-test-binaries
+          path: backend/target/debug
+      - run: chmod +x backend/target/debug/grip-api backend/target/debug/grip-provision
       - run: rustup update stable --no-self-update
-      - run: cargo +stable test --locked --all-targets
-      - run: cargo +stable build --locked --bins
-      - name: Install fixture reset clients
+      - name: Install PostgreSQL and Redis clients
         run: sudo apt-get update -qq && sudo apt-get install -y postgresql-client redis-tools
-      - name: Real PostgreSQL/Redis HTTP suites, fresh fixture for each
-        run: bash ../scripts/ci-api-suites.sh
+      - name: Rust tests
+        run: cargo +stable test --locked --all-targets
+        working-directory: backend
+      - name: HTTP acceptance suites
+        if: ${{ !cancelled() }}
+        run: bash scripts/ci-api-suites.sh
+      - name: Historical database upgrade suites
+        if: ${{ !cancelled() }}
+        run: bash scripts/ci-upgrade-suites.sh
+  browser:
+    name: Browser regression (${{ matrix.shard }})
+    needs: build-api
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    services: *test-services
+    env: *test-environment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            qa/ui-pilot/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: api-test-binaries
+          path: backend/target/debug
+      - run: chmod +x backend/target/debug/grip-api backend/target/debug/grip-provision
+      - name: Install PostgreSQL and Redis clients
+        run: sudo apt-get update -qq && sudo apt-get install -y postgresql-client redis-tools
+      - name: Install browser test dependencies
+        run: |
+          npm ci --prefix frontend
+          npm ci --prefix qa/ui-pilot
+          qa/ui-pilot/node_modules/.bin/playwright install --with-deps chromium
+          python3 -m pip install playwright==1.58.0
+      - name: Build live and mock frontends
+        working-directory: frontend
+        run: |
+          VITE_API_BASE_URL=/api/v1 VITE_API_MODE=live npm run build
+          VITE_API_MODE=mock npm run build -- --outDir dist/browser-mock
+      - name: Run browser scenarios
+        env:
+          TEST_SHARD: ${{ matrix.shard }}
+        run: bash scripts/ci-browser-suites.sh "$TEST_SHARD" 6

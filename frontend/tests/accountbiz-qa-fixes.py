@@ -64,6 +64,7 @@ with sync_playwright() as pw:
         staff.get_by_role('button',name='Dùng mã thiết lập quản trị').click()
         staff.get_by_label('Mã truy cập quản trị').fill(os.environ['ADMIN_TOKEN'])
         staff.get_by_role('button',name='Đăng nhập',exact=True).click()
+        staff.get_by_role('button',name='Xem yêu cầu và lịch sử',exact=True).click()
         expect(staff.get_by_text('Đang tư vấn',exact=True)).to_be_visible()
         expect(staff.get_by_text('Tin nhắn · Private fixture notes · Sample consultation result',exact=True)).to_be_visible()
         assert 'async' not in staff.locator('body').inner_text().split()

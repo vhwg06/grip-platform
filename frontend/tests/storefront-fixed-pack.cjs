@@ -57,7 +57,7 @@ try{
     await page.waitForFunction(()=>document.querySelector('#purchase-quantity')?.value==='2'&&!document.querySelector('.actions button')?.disabled);
     assert.match(await page.locator('.pack-note').innerText(),/2 bộ × Bộ 4 QA/);
     await page.getByRole('button',{name:'Thêm vào giỏ',exact:true}).click();await page.getByText('Đã thêm vào giỏ hàng.',{exact:false}).first().waitFor();
-    await page.locator('header a.cart').click();await page.getByRole('heading',{name:'Giỏ hàng của bạn',level:1}).waitFor();
+    await page.locator('header a.cart').click();await page.getByRole('heading',{name:'Kiểm tra đơn hàng',level:1}).waitFor();
     const line=page.locator('.cartline').filter({hasText:item.name});await line.waitFor();
     const cart=await page.evaluate(()=>JSON.parse(localStorage.getItem('grip.commerce.v1')).cart);
     assert.equal(cart.length,1);assert.equal(cart[0].id,item.id);assert.equal(cart[0].variantId,item.variantId);assert.equal(cart[0].quantity,2);assert.equal(cart[0].price,PRICE);assert.equal(cart[0].pack,PACK);

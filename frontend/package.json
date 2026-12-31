@@ -11,7 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs src/features/commerce/*.test.mjs"
+    "test": "node --experimental-strip-types --test \"{src,tests}/**/*.test.{js,mjs,cjs,ts,mts,cts}\""
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^6.0.0",

@@ -1,0 +1,161 @@
+#!/bin/bash
+set -euo pipefail
+source "$(dirname "$0")/ci-fixture.sh"
+cd "$repo_root/frontend"
+shopt -s globstar nullglob
+
+# Each shard runs its own services. Reset mutable state between scenarios.
+shard="${1:-0}"
+shards="${2:-1}"
+if (( shards < 1 || shard < 0 || shard >= shards )); then
+    echo 'Expected a zero-based shard index and a positive shard count.' >&2
+    exit 2
+fi
+suite_dir=$(mktemp -d)
+live_pid= mock_pid= live_dev_pid= mock_dev_pid=
+cleanup() {
+    for pid in "$live_pid" "$mock_pid" "$live_dev_pid" "$mock_dev_pid"; do
+        if [[ -n "$pid" ]]; then
+            kill "$pid" 2>/dev/null || true
+            wait "$pid" 2>/dev/null || true
+        fi
+    done
+    rm -rf -- "$suite_dir"
+}
+trap cleanup EXIT
+
+export NODE_PATH="$repo_root/qa/ui-pilot/node_modules${NODE_PATH:+:$NODE_PATH}"
+: "${CHROMIUM:=$(node -p "require('playwright').chromium.executablePath()")}"
+export CHROMIUM GRIP_CHROMIUM="$CHROMIUM" CHROMIUM_PATH="$CHROMIUM" BROWSER_PATH="$CHROMIUM"
+export GRIP_API_PROXY_TARGET=http://127.0.0.1:18080
+live=http://127.0.0.1:4173
+mock=http://127.0.0.1:5173
+live_dev=http://127.0.0.1:5197
+mock_dev=http://127.0.0.1:5174
+
+python3 "$repo_root/scripts/qa-proxy.py" "$repo_root/frontend/dist" 18080 4173 >"$suite_dir/live.log" 2>&1 &
+live_pid=$!
+python3 "$repo_root/scripts/qa-proxy.py" "$repo_root/frontend/dist/browser-mock" 18080 5173 >"$suite_dir/mock.log" 2>&1 &
+mock_pid=$!
+VITE_API_MODE=live VITE_API_BASE_URL=/api/v1 node node_modules/vite/bin/vite.js --strictPort --port 5197 >"$suite_dir/live-dev.log" 2>&1 &
+live_dev_pid=$!
+VITE_API_MODE=mock node node_modules/vite/bin/vite.js --strictPort --port 5174 >"$suite_dir/mock-dev.log" 2>&1 &
+mock_dev_pid=$!
+for url in "$live" "$mock" "$live_dev" "$mock_dev"; do
+    if ! curl --retry 30 --retry-delay 1 --retry-connrefused -fsS "$url" >/dev/null; then
+        cat "$suite_dir/"*.log >&2
+        exit 1
+    fi
+done
+
+browser_fixture() {
+    fixture_reset && fixture_credentials || return 1
+    export QA_CUSTOMER_EMAIL="$GRIP_TEST_EMAIL" QA_CUSTOMER_PASSWORD="$GRIP_TEST_PASSWORD"
+    export QA_OTHER_EMAIL=other@example.test QA_STAFF_EMAIL=ci-admin@example.test QA_SUPPORT_EMAIL=ci-support@example.test
+    QA_OTHER_PASSWORD=$(openssl rand -hex 20) &&
+    QA_STAFF_PASSWORD=$(openssl rand -hex 20) &&
+    QA_SUPPORT_PASSWORD=$(openssl rand -hex 20) || return 1
+    export QA_OTHER_PASSWORD QA_STAFF_PASSWORD QA_SUPPORT_PASSWORD
+    for secret in "$QA_OTHER_PASSWORD" "$QA_STAFF_PASSWORD" "$QA_SUPPORT_PASSWORD"; do
+        echo "::add-mask::$secret"
+    done
+    fixture_provision "$GRIP_PROVISION_BIN" "$QA_CUSTOMER_PASSWORD" "$QA_CUSTOMER_EMAIL" &&
+    fixture_provision "$GRIP_PROVISION_BIN" "$QA_OTHER_PASSWORD" "$QA_OTHER_EMAIL" &&
+    fixture_start_api "$repo_root/backend/target/debug/grip-api" &&
+    python3 "$repo_root/scripts/ci-browser-data.py" staff
+}
+
+run_scenario() (
+    trap fixture_stop_api EXIT
+    local scenario=$1 web=$live
+    local -a args=()
+    fixture_dir=$(mktemp -d "$suite_dir/case-XXXXXX")
+    export GRIP_SANDBOX_TENDER=false
+    case "$scenario" in
+        tests/admin-browser.cjs|tests/storefront-browser.cjs|tests/smoke-content.py|tests/accountbiz-ui.py:mock)
+            web=$mock ;;
+        tests/commerce/browser_flow.py)
+            web=$mock_dev ;;
+        tests/commerce/live_browser_flow.py|tests/commerce/repair5_browser.py)
+            web=$live_dev ;;
+        tests/commerce/sandbox_tender_browser.py)
+            web=$live_dev
+            export GRIP_SANDBOX_TENDER=true ;;
+    esac
+    export PUBLIC_ORIGIN="$web"
+    export GRIP_TEST_WEB="$web" GRIP_BASE_URL="$web" GRIP_URL="$web/" QA_WEB_URL="$web" QA_API_URL="$web/api/v1"
+    export BUYER_EVIDENCE="$fixture_dir" TRACK_EVIDENCE="$fixture_dir" GRIP_SCREENSHOTS="$fixture_dir"
+    if [[ "$web" == "$live" || "$web" == "$live_dev" ]]; then
+        browser_fixture || exit 1
+    fi
+
+    case "$scenario" in
+        tests/storefront-live.cjs)
+            python3 "$repo_root/backend/tests/catalog_browser_seed.py" || exit 1 ;;
+        tests/storefront-typed.cjs)
+            python3 "$repo_root/backend/tests/catalog_dimensions_acceptance.py" || exit 1 ;;
+        tests/commerce/staff_order_contact_browser.py)
+            export QA_FIXTURE_PROFILE=split
+            QA_FIXTURE_JSON=$(python3 "$repo_root/scripts/ci-browser-data.py" order) || exit 1
+            export QA_FIXTURE_JSON ;;
+        tests/account-order-status-browser.py|tests/commerce/personal_receipt_visual_browser.py)
+            args+=(--place-fake-cod) ;;
+        tests/commerce/coupon_native_visual_browser.py|tests/commerce/order_tracking_visual_browser.py)
+            args+=(--candidate) ;;
+        tests/smoke-content.py)
+            args+=(--base "$web" --out "$fixture_dir") ;;
+        tests/accountbiz-ui.py)
+            args+=(--live) ;;
+        tests/accountbiz-ui.py:mock)
+            scenario=tests/accountbiz-ui.py ;;
+        tests/release17_saved_hub_browser.py:mobile)
+            scenario=tests/release17_saved_hub_browser.py
+            args+=(--width 390) ;;
+        tests/commerce/handoff_pack_review_browser.py:desktop|tests/commerce/direct_pack_drift_browser.py:desktop)
+            scenario=${scenario%:desktop}
+            export GRIP_TEST_WIDTH=1440 ;;
+        playwright)
+            python3 "$repo_root/scripts/ci-browser-data.py" editorial || exit 1
+            cd "$repo_root/qa/ui-pilot" || exit 1
+            export PILOT_CANDIDATE_SHA="$(git rev-parse HEAD)"
+            export PILOT_CANDIDATE_TREE="$(git rev-parse 'HEAD^{tree}')"
+            export PILOT_REF_TREE="$(git rev-parse HEAD:figma)"
+            GRIP_BROWSER_FIXTURES=ready npm test
+            exit $? ;;
+    esac
+
+    cd "$fixture_dir" || exit 1
+    case "$scenario" in
+        *.cjs) timeout --kill-after=10s 180s node "$repo_root/frontend/$scenario" "${args[@]}" ;;
+        *.py) timeout --kill-after=10s 180s python3 "$repo_root/frontend/$scenario" "${args[@]}" ;;
+        *.sh) timeout --kill-after=10s 180s bash "$repo_root/frontend/$scenario" "${args[@]}" ;;
+    esac
+)
+
+scenarios=()
+for scenario in tests/**/*.py tests/**/*.cjs tests/**/*.sh; do
+    # This module is imported by suites in both the browser and HTTP lanes.
+    [[ "$scenario" == tests/qa5_pack_fixture.py || "$scenario" == */__init__.py ]] || scenarios+=("$scenario")
+done
+scenarios+=(
+    tests/accountbiz-ui.py:mock
+    tests/release17_saved_hub_browser.py:mobile
+    tests/commerce/handoff_pack_review_browser.py:desktop
+    tests/commerce/direct_pack_drift_browser.py:desktop
+    playwright
+)
+
+failed=0
+for index in "${!scenarios[@]}"; do
+    if (( index % shards != shard )); then continue; fi
+    scenario=${scenarios[$index]}
+    echo "::group::$scenario"
+    if run_scenario "$scenario"; then
+        echo "PASS $scenario"
+    else
+        echo "::error::Browser scenario failed: $scenario"
+        failed=1
+    fi
+    echo '::endgroup::'
+done
+exit "$failed"

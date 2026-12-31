@@ -1,6 +1,5 @@
 import { test, expect, type Page, type Locator, type Request, type Response, type TestInfo } from '@playwright/test';
 
-// Proposed, unregistered public UI evidence cases. No runtime result or design parity is implied.
 const ORIGIN = 'http://127.0.0.1:4173';
 const AUTHORED_AGAINST = 'fa450701d69448066ce108283fa316201844fbf0';
 const SEED = ['moc', 'noma', 'cella'];

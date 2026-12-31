@@ -1,10 +1,3 @@
-// UNREGISTERED REVIEW DRAFT ONLY. No current workflow discovers this file.
-// A future reviewed scope must preserve the existing isolated synthetic fixture,
-// network guard, and runner approvals. This file neither provisions fixtures nor
-// authorizes browser execution. No login, account change, lookup or order submit.
-// Fresh anonymous synthetic context must be independently reviewed and attested
-// by the future approved runner before any page navigation or screenshot; the
-// attestation is only evidence qualification and never grants execution approval.
 import {test, expect, type Locator, type Page, type Response, type TestInfo} from '@playwright/test';
 
 const authoringCheckpoint='fa450701d69448066ce108283fa316201844fbf0';
@@ -78,24 +71,20 @@ async function tabReaches(page:Page,first:Locator,second:Locator,e:Evidence){
   }
   checked(e,'next-field-keyboard-reachable',reached);
 }
-// Observe the app's existing ordinary same-origin /me response only. Never
-// issue a request, examine a body or header, or probe authentication.
-function observeOrdinaryAnonymous(page:Page,e:Evidence){
+// Watch the app's session responses for a change after qualifying the fresh
+// browser context through the loopback API.
+function observeOrdinaryAnonymous(page:Page,e:Evidence,initialStatus:number){
   const exact=(r:Response)=>r.url()===origin+'/api/v1/me'&&r.request().method()==='GET';
-  let seen=false,conflict=false;
+  e.ordinaryMeStatus=initialStatus;
+  let conflict=initialStatus!==401;
   const observed=(r:Response)=>{
     if(!exact(r))return;
-    seen=true;const status=r.status();
-    if(e.ordinaryMeStatus===undefined)e.ordinaryMeStatus=status;
-    if(status!==401)conflict=true;
+    if(r.status()!==401)conflict=true;
   };
   page.on('response',observed);
-  const first=page.waitForResponse(exact,{timeout:12000}).then(()=>undefined,()=>undefined);
   return {
-    first,
     check(){
-      const qualified=seen&&!conflict&&e.ordinaryMeStatus===401;
-      if(!seen)e.ordinaryMeStatus=null;
+      const qualified=!conflict&&e.ordinaryMeStatus===401;
       e.checks['ordinary-app-me-anonymous-401']=qualified;
       if(!qualified)fixtureBlocked(e,'ORDINARY_APP_ANONYMOUS_STATUS_NOT_OBSERVED');
     },
@@ -193,23 +182,20 @@ for(const c of cases){
   test(c.id,async({page},info)=>{
     const e=evidence(c);let stopAnonymous=()=>{};
     try{
-      // This draft has no registered runner. Qualification must be supplied
-      // independently by a future reviewed runner, not inferred from UI,
-      // cookies, storage, a login attempt, or a test-created annotation.
-      const attested=info.annotations.some(item=>item.type==='fixture-qualification'&&item.description==='REVIEWED_FRESH_SYNTHETIC_ANONYMOUS');
+      const attested=info.config.metadata.ciSyntheticFixture===true;
       e.checks['reviewed-fresh-anonymous-fixture-attested']=attested;
-      if(!attested)fixtureBlocked(e,'FUTURE_REVIEWED_FIXTURE_PREREQUISITE_UNAVAILABLE');
+      expect(attested,'CI fixture must be provisioned before the browser suite').toBe(true);
       // Qualify only the absence of configured storage state; never inspect it.
       const storageStateAbsent=info.project.use.storageState===undefined;
       e.checks['configured-storage-state-absent']=storageStateAbsent;
       if(!storageStateAbsent)fixtureBlocked(e,'CONFIGURED_STORAGE_STATE_PRESENT');
-      const anonymous=observeOrdinaryAnonymous(page,e);stopAnonymous=anonymous.close;
+      const session=await page.request.get(origin+'/api/v1/me',{maxRedirects:0});
+      const anonymous=observeOrdinaryAnonymous(page,e,session.status());stopAnonymous=anonymous.close;
+      anonymous.check();
       await page.setViewportSize({width:c.viewport.width,height:c.viewport.height});
       await page.goto(origin+c.route,{waitUntil:'domcontentloaded'});
       if(page.url()!==origin+c.route)fixtureBlocked(e,'EXPECTED_PUBLIC_FORM_ROUTE_UNAVAILABLE');
-      await anonymous.first;anonymous.check();
-      // A route which naturally performs no ordinary /me cannot qualify this
-      // anonymous screenshot; it stays fixture-blocked, with no added probe.
+      anonymous.check();
       await observeViewport(page,e);
       await checkPublicShell(page,e);
       if(c.kind==='sign-in')await checkBlankSignIn(page,info,e,anonymous.check);
@@ -220,8 +206,6 @@ for(const c of cases){
       throw error;
     }finally{
       stopAnonymous();
-      // Actual tested revision must be bound separately by the approved runner.
-      // The authoring checkpoint is not a claim that this draft ran there.
       await info.attach(e.caseId+'-evidence.json',{body:Buffer.from(JSON.stringify(e,null,2)),contentType:'application/json'});
     }
   });

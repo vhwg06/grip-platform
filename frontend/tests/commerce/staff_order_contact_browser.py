@@ -17,11 +17,11 @@ with sync_playwright() as pw:
  choice=next(x for x in customer.request.get(api+'/checkout/options?zone=HCM').json()['options'] if x['method']=='pickup')
  items=[{'product_id':'moc','variant_id':'natural','quantity':1}]
  q=customer.request.post(api+'/checkout/quote',data={'items':items,'zone':'HCM','option_id':choice['id'],'slot':choice['slots'][0]});assert q.ok
- phone='090 (000) 0042';email='Buyer+Case@example.test'
+ phone='090 000 0042';email='Buyer+Case@example.test'
  body={'items':items,'quote_id':q.json()['id'],'customer_name':'Synthetic contact buyer','phone':phone,'customer_email':'  Buyer+Case@EXAMPLE.TEST  ','payment_method':'cod'}
  key=str(uuid.uuid4())
  resp=customer.request.post(api+'/orders',headers={'Idempotency-Key':key},data=body)
- assert resp.status==201
+ assert resp.status==201,resp.text()
  order=resp.json();assert order['customer_email']==email
  replay=customer.request.post(api+'/orders',headers={'Idempotency-Key':key},data={**body,'customer_email':email})
  assert replay.status==200 and replay.json()==order
@@ -37,8 +37,8 @@ with sync_playwright() as pw:
   for term in ('BUYER+CASE@EXAMPLE.TEST','buyer+case','0900000042','090 (000) 0042','+84 90 000 0042',order['code'].lower()):
    search.fill(term);expect(p.locator('.queue-row')).to_have_count(1);expect(p.locator('.queue-row .row-name')).to_have_text(order['code'])
   # Search matches captured buyer contact only, not any account login email.
-  search.fill(os.environ['QA_OTHER_EMAIL']);expect(p.get_by_role('heading',name='Không tìm thấy kết quả')).to_be_visible()
-  search.fill(os.environ['QA_CUSTOMER_EMAIL']);expect(p.get_by_role('heading',name='Không tìm thấy kết quả')).to_be_visible()
+  search.fill(os.environ['QA_OTHER_EMAIL']);expect(p.get_by_role('heading',name='Không tìm thấy đơn hàng',exact=True)).to_be_visible()
+  search.fill(os.environ['QA_CUSTOMER_EMAIL']);expect(p.get_by_role('heading',name='Không tìm thấy đơn hàng',exact=True)).to_be_visible()
   search.fill('buyer+case');p.locator('.queue-row .row-name').click()
   expect(p.get_by_text('Email đặt hàng: '+email,exact=True)).to_be_visible()
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
