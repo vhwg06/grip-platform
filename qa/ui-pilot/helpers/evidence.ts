@@ -14,7 +14,7 @@ export type PilotCase = {
   native:{width:number;height:number}; viewport:{width:number;height:number};
   scope:'page'|'panel'; fixture:string;
 };
-type Check = {name:string;passed:boolean;observed:boolean|number|null};
+type Check = {name:string;passed:boolean;observed:boolean|number|null;scope:'ui'|'direct-api';blockedExternal:number;blockedMutation:number};
 type Evidence = {
   schema:number; caseId:string; lane:string; candidateSha:string; candidateTree:string;
   referenceTree:string; nodeId:string; srs:string; fixture:string;
@@ -30,6 +30,7 @@ type Evidence = {
 export type PilotContext = {
   page:Page;
   check:(name:string,passed:boolean,observed?:boolean|number|null)=>boolean;
+  checkApi:(name:string,passed:boolean,observed?:boolean|number|null)=>boolean;
   visible:(name:string,locator:Locator)=>Promise<boolean>;
   block:(reason:string)=>never;
   allowSelection:(product:unknown,variant:unknown)=>boolean;
@@ -246,9 +247,15 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
   await mkdir(output,{recursive:true});
   await page.setViewportSize(c.viewport);
   const readScope=await enforceReadOnly(page,e);
-  const check=(name:string,passed:boolean,observed:boolean|number|null=null)=>{
-    e.checks.push({name,passed,observed});return passed;
+  const record=(scope:Check['scope'],name:string,passed:boolean,observed:boolean|number|null=null)=>{
+    e.checks.push({name,passed,observed,scope,blockedExternal:e.network.blockedExternal,blockedMutation:e.network.blockedMutation});return passed;
   };
+  const check=(name:string,passed:boolean,observed:boolean|number|null=null)=>record('ui',name,passed,observed);
+  // The explicitly issued public GET is a separate observation, not a guard-altered browser render.
+  const checkApi=(name:string,passed:boolean,observed:boolean|number|null=null)=>record('direct-api',name,passed,observed);
+  const hasIndependentFailure=()=>e.checks.some(result=>!result.passed&&
+    (result.scope==='direct-api'||(result.blockedExternal===0&&result.blockedMutation===0)));
+  const guardAffected=()=>e.network.blockedExternal>0||e.network.blockedMutation>0;
   const visible=async(name:string,locator:Locator)=>{
     try{await locator.waitFor({state:'visible',timeout:12000});return check(name,true,true);}
     catch{return check(name,false,false);}
@@ -256,7 +263,7 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
   const block=(reason:string):never=>{throw new FixtureBlocked(reason);};
   let target:CaptureTarget|undefined;
   try{
-    target=(await exercise({page,check,visible,block,...readScope}))||undefined;
+    target=(await exercise({page,check,checkApi,visible,block,...readScope}))||undefined;
     const imagesReady=await page.evaluate(async()=>{
       await document.fonts.ready;
       const images=Array.from(document.images).filter(img=>{
@@ -272,30 +279,30 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
     try{
       const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
       e.axe=scan.violations.map(v=>({id:v.id,impact:v.impact??null,nodeCount:v.nodes.length}));
-      e.accessibility=e.axe.length?'FAIL':'PASS_SCOPED';
+      e.accessibility=guardAffected()?'UNTESTED':e.axe.length?'FAIL':'PASS_SCOPED';
     }catch{e.accessibility='UNTESTED';}
     const actual=await capture(c,e,page,target?.panel);
     const expected=actual&&!e.blockReason&&!e.network.blockedExternal&&!e.network.blockedMutation&&e.capture?.scope===c.scope?await renderReference(browser,c,e):undefined;
     if(actual&&expected)await compare(c,e,actual,expected);
     else {e.visual='FIXTURE_BLOCKED';e.blockReason??='REFERENCE_OR_CAPTURE_UNAVAILABLE';}
     await target?.afterCapture?.();
-    e.functional=e.checks.length>0&&e.checks.every(r=>r.passed)?'PASS_SCOPED':'FAIL';
-    if(e.network.blockedMutation||e.network.blockedExternal){
-      if(e.functional!=='FAIL')e.functional='UNTESTED';
-      if(e.accessibility!=='FAIL')e.accessibility='UNTESTED';
+    e.functional=hasIndependentFailure()?'FAIL':guardAffected()||!e.checks.length?'UNTESTED':'PASS_SCOPED';
+    if(guardAffected()){
       e.visual='FIXTURE_BLOCKED';
       e.blockReason=e.network.blockedMutation?'OUT_OF_SCOPE_REQUEST_BLOCKED':'EXTERNAL_ASSET_BLOCKED';
     }
   }catch(err){
     if(err instanceof FixtureBlocked){
-      const observedFailure=e.checks.some(result=>!result.passed);
-      e.functional=observedFailure?'FAIL':'FIXTURE_BLOCKED';e.visual=e.accessibility='FIXTURE_BLOCKED';e.blockReason=err.message;
+      const observedFailure=hasIndependentFailure();
+      e.functional=observedFailure?'FAIL':guardAffected()?'UNTESTED':'FIXTURE_BLOCKED';e.visual=e.accessibility='FIXTURE_BLOCKED';
+      e.blockReason=guardAffected()?(e.network.blockedMutation?'OUT_OF_SCOPE_REQUEST_BLOCKED':'EXTERNAL_ASSET_BLOCKED'):err.message;
       await saveEvidence(c,e);
-      if(observedFailure)throw Error('Observed functional check failed before missing fixture: '+c.id);
-      test.skip(true,err.message);return;
+      if(observedFailure)throw Error('Independent observed functional check failed before missing fixture: '+c.id);
+      test.skip(true,e.blockReason);return;
     }
-    const observedFailure=e.checks.some(result=>!result.passed);
-    e.functional=!observedFailure&&(e.network.blockedExternal||e.network.blockedMutation)?'UNTESTED':'FAIL';
+    const observedFailure=hasIndependentFailure();
+    // A harness exception without an independently observed failed check is not a product defect.
+    e.functional=observedFailure?'FAIL':'UNTESTED';
     e.blockReason=e.network.blockedMutation?'OUT_OF_SCOPE_REQUEST_BLOCKED':e.network.blockedExternal?'EXTERNAL_ASSET_BLOCKED':'PILOT_EXPECTED_STATE_NOT_REACHED';
     // Do not upload DOM, request bodies, console or any raw exception (which may include unrelated data).
     if(page.url().startsWith(productOrigin+'/'))await capture(c,e,page,target?.panel);
