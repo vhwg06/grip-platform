@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {currentSingleVariant,directAddProjectionChanged,canRetryPendingAdd,createCardProjectionInvalidation,purchaseProjectionStatus,addIntentKey,pendingIntentMatches,localCartPreviewAllowed,detachedSuccessAllowed} from '../src/features/storefront/purchase-confirmation.ts';
+import {currentSingleVariant,directAddProjectionChanged,canRetryPendingAdd,createCardProjectionInvalidation,purchaseProjectionStatus,addIntentKey,pendingIntentMatches,localCartPreviewAllowed,publicContentReadingRoute,localCartPreviewForOwner,contentCartPreviewMatches,detachedSuccessAllowed} from '../src/features/storefront/purchase-confirmation.ts';
 
 const pack={reference_id:'pack-a',name:'Bộ 4',selling_unit:'bộ',base_unit:'chiếc',quantity:4};
 const variant={id:'v1',sku:'SKU-1',label:'Đỏ · 200 mm · Bộ 4',finish:'Đỏ',size:'200 mm',pack:'Bộ 4',price_vnd:120000,pack_details:pack};
@@ -84,4 +84,36 @@ test('card requires review for same invalidated projection but accepts a genuine
  assert.equal(invalidation.requiresReload({...product}),false);
  assert.equal(invalidation.requiresReload({...product,variants:[{...variant,price_vnd:100000}]}),false);
  assert.equal(invalidation.requiresReload(product),true);
+});
+
+test('only canonical public Content reading routes can host the existing committed-add preview',()=>{
+ for(const route of ['/content/story','/content/guide-buying?from=home','/content/landing-2026']){
+  assert.equal(publicContentReadingRoute(route),true);
+  assert.equal(localCartPreviewAllowed(route),true);
+ }
+ for(const route of ['/content','/content?tag=room','/ideas','/guides','/admin/content/article/preview','/content/story/other','/content/story/','/content/Story']){
+  assert.equal(publicContentReadingRoute(route),false);
+  assert.equal(localCartPreviewAllowed(route),false);
+ }
+});
+test('local preview is owned by exact originating route, not a later visited route or missing owner',()=>{
+ assert.equal(localCartPreviewForOwner('/content/story','/content/story'),true);
+ assert.equal(localCartPreviewForOwner('/content/story?from=home','/content/story?from=home'),true);
+ assert.equal(localCartPreviewForOwner('/content/story?from=home','/content/story'),false);
+ assert.equal(localCartPreviewForOwner('/content/story','/content/other'),false);
+ assert.equal(localCartPreviewForOwner('/catalog','/content/story'),false);
+ assert.equal(localCartPreviewForOwner('/content/story','/cart'),false);
+ assert.equal(localCartPreviewForOwner('/admin/content/article/preview','/admin/content/article/preview'),false);
+ assert.equal(localCartPreviewForOwner('/content','/content'),false);
+ assert.equal(localCartPreviewForOwner(undefined,'/content/story'),false);
+ assert.equal(localCartPreviewForOwner('',''),true);
+});
+
+test('Content preview waits for its exact ready visit, preventing a previous same-route preview from mounting',()=>{
+ assert.equal(contentCartPreviewMatches('/content/story','visit-a','visit-a','/content/story'),true);
+ assert.equal(contentCartPreviewMatches('/content/story','visit-b','visit-a','/content/story'),false);
+ assert.equal(contentCartPreviewMatches('/content/story','','visit-a','/content/story'),false);
+ assert.equal(contentCartPreviewMatches('/content/story','visit-b','visit-b','/content/other'),false);
+ assert.equal(contentCartPreviewMatches('/content','hub','hub','/content'),false);
+ assert.equal(contentCartPreviewMatches('/admin/content/story/preview','admin','admin','/admin/content/story/preview'),false);
 });

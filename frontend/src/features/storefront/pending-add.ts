@@ -3,7 +3,7 @@ import {addToCart,cartLines} from '../commerce/cart';
 import {MAX_QUANTITY,lineKey,type ProductSelection,type PackDetails} from '../commerce/domain';
 import {advisoryMessage,cartEligibility,checkConfiguration,getCatalogDetail,type Advisory} from './repository';
 import type {CatalogVariant} from './catalog';
-import {addIntentKey,pendingIntentMatches,currentSingleVariant,directAddProjectionChanged,canRetryPendingAdd,createCardProjectionInvalidation,purchaseProjectionStatus,localCartPreviewAllowed,detachedSuccessAllowed} from './purchase-confirmation';
+import {addIntentKey,pendingIntentMatches,currentSingleVariant,directAddProjectionChanged,canRetryPendingAdd,createCardProjectionInvalidation,purchaseProjectionStatus,localCartPreviewForOwner,detachedSuccessAllowed} from './purchase-confirmation';
 
 /** An explicit click owns this immutable exact selection. The SPA may navigate
  * while validation is underway; only the intent manager writes the cart. */
@@ -23,6 +23,7 @@ export type AddResult = {ok:true;message:string;advisory?:Advisory}|{ok:false;me
 export type LocalCartPreview={key:string;productId:string;variantId:string;quantity:number;route:string};
 export const localCartPreview=writable<LocalCartPreview|null>(null);
 export const closeCartPreview=()=>localCartPreview.set(null);
+export const closeCartPreviewForRoute=(route:string)=>localCartPreview.update(preview=>preview?.route===route?null:preview);
 const rows=writable<PendingAdd[]>([]);
 const cardInvalidation=createCardProjectionInvalidation(),cardInvalidationRevision=writable(0);
 export const cardProjectionInvalidationRevision=derived(cardInvalidationRevision,v=>v);
@@ -49,7 +50,7 @@ function canPresentDetachedSuccess(){
 }
 const intents=new Map<string,AddIntent>();
 const running=new Map<string,Promise<AddResult>>();
-const owners=new Map<string,symbol>();
+const owners=new Map<string,{owner:symbol;route:string|undefined}>();
 const idOf=addIntentKey;
 export const isAdding=(entries:readonly PendingAdd[],productId:string,variantId?:string)=>pendingIntentMatches(entries,productId,variantId);
 const countFor=(i:AddIntent)=>get(cartLines).filter(l=>l.id===i.productId&&l.variantId===i.variantId).reduce((sum,l)=>sum+l.quantity,0);
@@ -65,7 +66,7 @@ function announceDetachedSuccess(id:string,i:AddIntent){
 function remove(id:string){owners.delete(id);rows.update(old=>old.filter(x=>x.id!==id));intents.delete(id);}
 /** Local PDP/card notice owns feedback only while that component still displays the intent. */
 export function detachAddOwner(owner:symbol){
- const detached=new Set<string>();for(const [id,which] of owners){if(which===owner){owners.delete(id);detached.add(id)}}
+ const detached=new Set<string>();for(const [id,which] of owners){if(which.owner===owner){owners.delete(id);detached.add(id)}}
  if(detached.size)rows.update(old=>old.map(r=>detached.has(r.id)?{...r,locallyPresented:false}:r));
 }
 export function dismissAdd(id:string){if(!running.has(id)&&get(rows).some(r=>r.id===id&&r.phase==='failed'))remove(id);}
@@ -104,9 +105,12 @@ async function perform(id:string,i:AddIntent):Promise<AddResult>{
   // Refuse stale validation rather than cap/truncate the customer's explicit qty.
   if(countFor(i)!==previous)throw Error('Giỏ hàng đã thay đổi. Hãy thử lại để giữ đúng số lượng.');
   addToCart(line);
-  if(owners.has(id)&&typeof window!=='undefined'){
+  const owner=owners.get(id);
+  if(owner&&typeof window!=='undefined'){
    const route=window.location.hash.slice(1);
-   if(localCartPreviewAllowed(route)){
+   // Hash can change before the initiating component's destroy handler runs.
+   if(owner.route!==route)owners.delete(id);
+   else if(localCartPreviewForOwner(owner.route,route)){
     const key=lineKey(line.id,line.variantId??line.variant,line.configuration,line.pack,line.packDetails);
     const committed=get(cartLines).find(l=>l.key===key||lineKey(l.id,l.variantId??l.variant,l.configuration,l.pack,l.packDetails)===key);
     if(committed)localCartPreview.set({key:committed.key,productId:i.productId,variantId:i.variantId,quantity:i.quantity,route});
@@ -125,7 +129,7 @@ async function perform(id:string,i:AddIntent):Promise<AddResult>{
 function start(id:string,i:AddIntent,owner?:symbol):Promise<AddResult>{
  const existing=running.get(id);if(existing)return existing;
  dismissDetachedSuccess(id);
- intents.set(id,i);if(owner)owners.set(id,owner);else owners.delete(id);
+ intents.set(id,i);if(owner)owners.set(id,{owner,route:typeof window!=='undefined'?window.location.hash.slice(1):undefined});else owners.delete(id);
  const task=Promise.resolve().then(()=>perform(id,i));running.set(id,task);
  replace(record(id,i,'pending','Đang thêm vào giỏ…'));
  return task;
