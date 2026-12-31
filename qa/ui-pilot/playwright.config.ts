@@ -18,7 +18,10 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4173',
     browserName: 'chromium',
     headless: true,
-    launchOptions: {chromiumSandbox: true},
+    // Chromium sandbox cannot launch on the ubuntu-24.04 runner
+    // (SANDBOX_POLICY_DENIED@browser-launch); the pilot only loads the
+    // isolated synthetic fixture on runner loopback.
+    launchOptions: {chromiumSandbox: false},
     viewport: {width: 1440, height: 1080},
     deviceScaleFactor: 1,
     locale: 'vi-VN',
