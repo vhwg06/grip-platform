@@ -153,7 +153,7 @@ function runnerSummary(value) {
   for (const count of Object.values(value.counts)) ensure(Number.isInteger(count) && count >= 0, 'Invalid status count');
   ensure(Object.values(value.counts).reduce((sum,count) => sum + count, 0) === value.completed, 'Runner counts do not reconcile');
   ensure(Array.isArray(value.results) && value.results.length === value.completed, 'Invalid runner result count');
-  const seen=new Set();
+  const seen=new Set(), actualCounts={};
   for (const result of value.results) {
     keys(result, ['title','status','expectedStatus','durationMs','reportedErrorCount','diagnostics']);
     safeString(result.title);
@@ -162,11 +162,14 @@ function runnerSummary(value) {
     seen.add(result.title);
     if (planned.blocked) ensure(result.status==='skipped' || result.status==='interrupted', 'Blocked-only case cannot pass or execute');
     ensure(resultStatuses.has(result.status) && resultStatuses.has(result.expectedStatus), 'Invalid test status');
+    actualCounts[result.status]=(actualCounts[result.status]??0)+1;
     ensure(Number.isFinite(result.durationMs) && result.durationMs >= 0, 'Invalid test duration');
     ensure(Number.isInteger(result.reportedErrorCount) && result.reportedErrorCount>=0, 'Invalid reported test error count');
     diagnosticList(result.diagnostics);
     ensure((['failed','timedOut','interrupted'].includes(result.status))===(result.diagnostics.length>0), 'Test disposition lacks matching bounded diagnostics');
   }
+  ensure(Object.keys(value.counts).length===Object.keys(actualCounts).length && Object.entries(actualCounts).every(([status,count])=>value.counts[status]===count), 'Runner status buckets do not match actual result dispositions');
+  if (value.outcome==='passed') ensure(value.runnerErrors===0 && !actualCounts.failed && !actualCounts.timedOut && !actualCounts.interrupted, 'Passing runner outcome contradicts observed failures');
   safeString(value.limitation);
   return value.results;
 }
