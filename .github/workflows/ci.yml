@@ -30,7 +30,8 @@ jobs:
         env: {VITE_API_BASE_URL: /api/v1, VITE_API_MODE: live}
   build-api:
     name: Build API test binaries
-    runs-on: ubuntu-latest
+    # Build on the same Ubuntu release as the consumers of the binaries.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +49,7 @@ jobs:
   full-api:
     name: Full API regression
     needs: build-api
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 50
     services: &test-services
       postgres:
@@ -91,7 +92,8 @@ jobs:
   browser:
     name: Browser regression (${{ matrix.shard }})
     needs: build-api
-    runs-on: ubuntu-latest
+    # Playwright 1.58.2 supports Chromium on Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
       fail-fast: false
