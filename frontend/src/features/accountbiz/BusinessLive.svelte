@@ -57,7 +57,7 @@
  $effect(()=>{void url.pathname;void url.search;void $viewer?.id;void active?.id;return()=>intakeAttempt.invalidate();});
  let quotation=$derived(detail?.quotations?.at(-1));let timeline=$derived(detail?requestTimeline(detail):[]);
  let quotationSource=$derived(quotation&&detail?quotationIdentity(quotation,detail.proposals):null);
- let revisionPresentation=$derived(businessRevisionPresentation(detail?.request.status??'',quotation,detail?.proposals??[]));
+ let revisionPresentation=$derived(businessRevisionPresentation(detail?.request.status??'',quotation,detail?.proposals??[],detail?.quotations??[]));
  let consultationRows=$derived(detail?.consultations.map(c=>({...c,planned:consultationSchedule(c.scheduled_at)}))??[]);
  let handoffProblem=$state<{title:string;message:string;shortages:HandoffShortage[]}|null>(null);let handoffAlert=$state<HTMLElement|undefined>(undefined);
  let mounted=$state(false),readError=$state(''),membershipError=$state('');
