@@ -1,4 +1,4 @@
-import { test, expect, type Page, type Locator, type Response, type TestInfo } from '@playwright/test';
+import { test, expect, type Page, type Locator, type Request, type Response, type TestInfo } from '@playwright/test';
 
 // Proposed, unregistered public UI evidence cases. No runtime result or design parity is implied.
 const ORIGIN = 'http://127.0.0.1:4173';
@@ -13,6 +13,7 @@ type Catalog = { items:Model[]; total:number };
 type Detail = { model:Model; variants:Variant[] };
 class FixtureBlocked extends Error {}
 class ObservedFailure extends Error {}
+class StateNotReached extends Error {}
 
 const visible = (l:Locator) => l.filter({visible:true}).first();
 const exactUrl = (page:Page, route:string) => page.url() === ORIGIN + '/#' + route;
@@ -42,13 +43,51 @@ async function see(observations:Observation[], name:string, locator:Locator):Pro
   check(observations,name,shown);
   return locator;
 }
-// Observe the normal public GET started by the page, rather than replaying or injecting responses.
-function responseFor(page:Page, path:string, matchesQuery: (u:URL)=>boolean = ()=>true):Promise<Response> {
-  return page.waitForResponse(r=> {
+// Observe the ordinary public GET initiated by the page, never replay or inject responses.
+// Dispose the observer on success, timeout, failed navigation, or a failed prerequisite.
+function responseFor(page:Page,path:string,matchesQuery:(u:URL)=>boolean=()=>true){
+  let resolve!:(r:Response|undefined)=>void,done=false,timer:ReturnType<typeof setTimeout>|undefined;
+  const result=new Promise<Response|undefined>(accept=>{resolve=accept});
+  function finish(response?:Response){
+    if(done)return;done=true;if(timer)clearTimeout(timer);page.off('response',observe);resolve(response);
+  }
+  function observe(r:Response){
     const u=new URL(r.url());
-    return u.origin===ORIGIN && u.pathname==='/api/v1'+path && r.request().method()==='GET' &&
-      !r.request().redirectedFrom() && matchesQuery(u);
-  },{timeout:15000});
+    if(u.origin===ORIGIN&&u.pathname==='/api/v1'+path&&r.request().method()==='GET'&&!r.request().redirectedFrom()&&matchesQuery(u))finish(r);
+  }
+  page.on('response',observe);timer=setTimeout(()=>finish(),15000);
+  return {result,close:()=>finish()};
+}
+async function observedResponse(observer:ReturnType<typeof responseFor>):Promise<Response>{
+  const response=await observer.result;if(!response)throw new StateNotReached('EXPECTED_PUBLIC_RESPONSE_NOT_OBSERVED');return response;
+}
+// Status-only observation of the app's own ordinary GET /me. No credential, body, direct probe, or session transfer.
+function anonymousObservation(page:Page){
+  const exact=(r:Request)=>r.url()===ORIGIN+'/api/v1/me';
+  const seen=new Map<Request,number|undefined>();let unknown=false;
+  const started=(r:Request)=>{if(!exact(r))return;if(r.method()!=='GET'||r.redirectedFrom()||seen.size>=8){unknown=true;return}seen.set(r,undefined)};
+  const answered=(r:Response)=>{const q=r.request();if(!exact(q))return;if(!seen.has(q)){unknown=true;return}seen.set(q,r.status())};
+  const failed=(r:Request)=>{if(exact(r))unknown=true};
+  page.on('request',started);page.on('response',answered);page.on('requestfailed',failed);
+  function status():'ANONYMOUS_401'|'ABSENT'|'NON_ANONYMOUS'|'UNCERTAIN'{
+    if(unknown)return 'UNCERTAIN';
+    if([...seen.values()].some(x=>x!==undefined&&x!==401))return 'NON_ANONYMOUS';
+    if(!seen.size)return 'ABSENT';
+    return [...seen.values()].every(x=>x===401)?'ANONYMOUS_401':'UNCERTAIN';
+  }
+  async function requireAnonymous(){
+    const deadline=Date.now()+8000;
+    while(Date.now()<deadline&&!unknown&&['ABSENT','UNCERTAIN'].includes(status()))await new Promise<void>(resolve=>setTimeout(resolve,150));
+    const result=status();
+    if(result==='ABSENT'||result==='NON_ANONYMOUS')throw new FixtureBlocked(result==='ABSENT'?'ANONYMOUS_OBSERVATION_ABSENT':'NON_ANONYMOUS_STATE');
+    if(result!=='ANONYMOUS_401')throw new StateNotReached('ANONYMOUS_OBSERVATION_UNCERTAIN');
+  }
+  return {status,requireAnonymous,close:()=>{page.off('request',started);page.off('response',answered);page.off('requestfailed',failed)}};
+}
+async function stableCheck(obs:Observation[],name:string,read:()=>Promise<boolean>){
+  let consecutive=0,passed=false;
+  try{await expect.poll(async()=>{let ok=false;try{ok=await read()}catch{/* transient surface */}consecutive=ok?consecutive+1:0;return consecutive>=2},{timeout:10000,intervals:[150,300,500]}).toBe(true);passed=true;}catch{/* bounded observed result */}
+  check(obs,name,passed);
 }
 async function publicJson(observations:Observation[], response:Response, name:string):Promise<unknown> {
   check(observations,name+'-http-200',response.status()===200);
@@ -62,7 +101,8 @@ const browseQuery=(u:URL, material?:string) => u.searchParams.get('page')==='1' 
   u.searchParams.get('category')==='Ghế băng' && (u.searchParams.get('material')??'')===(material??'');
 async function parseCatalog(obs:Observation[], response:Response, label:string):Promise<Catalog> {
   const value=await publicJson(obs,response,label) as Catalog;
-  check(obs,label+'-shape',!!value&&Array.isArray(value.items)&&value.items.length<=100&&Number.isInteger(value.total)&&value.items.every(modelShape));
+  check(obs,label+'-shape',!!value&&Array.isArray(value.items)&&value.items.length<=100&&Number.isInteger(value.total)&&value.total>=0&&value.total>=value.items.length&&value.items.every(modelShape));
+  check(obs,label+'-unique-model-identities',new Set(value.items.map(m=>m.id)).size===value.items.length);
   check(obs,label+'-shopper-fields',shopperSafe(value));
   return value;
 }
@@ -70,6 +110,7 @@ async function cards(obs:Observation[], page:Page, models:Model[], total:number)
   const grid=await see(obs,'result-grid-visible',visible(page.locator('.catalog-results .grid')));
   const count=page.locator('.toolbar [aria-live="polite"]').filter({hasText:new RegExp('^\\s*'+total+'\\s+sản phẩm\\s*$','i')});
   await see(obs,'result-count-visible',visible(count));
+  await stableCheck(obs,'exact-rendered-card-count',async()=>await grid.locator('.catalog-card').count()===models.length);
   for(const model of models) {
     const card=visible(grid.locator('.catalog-card').filter({has:page.getByRole('heading',{name:model.name,exact:true})}));
     await see(obs,'exact-current-card-visible',card);
@@ -82,19 +123,26 @@ async function cards(obs:Observation[], page:Page, models:Model[], total:number)
     }
   }
 }
-async function browse(obs:Observation[], page:Page):Promise<Catalog> {
+async function browse(obs:Observation[],page:Page,requireAnonymous:()=>Promise<void>):Promise<Catalog> {
   const incoming=responseFor(page,'/catalog/products',u=>browseQuery(u));
-  await page.goto(ORIGIN+'/#/catalog',{waitUntil:'domcontentloaded'});
-  const result=await parseCatalog(obs,await incoming,'catalog-default');
+  let result:Catalog;
+  try{
+    await page.goto(ORIGIN+'/#/catalog',{waitUntil:'domcontentloaded'});
+    await requireAnonymous();
+    result=await parseCatalog(obs,await observedResponse(incoming),'catalog-default');
+  }finally{incoming.close()}
   if(result.total!==SEED.length||!knownSeed(result.items))throw new FixtureBlocked('PUBLIC_CATALOG_SEED_UNAVAILABLE');
   await cards(obs,page,result.items,result.total);
   check(obs,'browse-current-route',exactUrl(page,'/catalog'));
   return result;
 }
-async function pdp(obs:Observation[],page:Page):Promise<Detail> {
-  const incoming=responseFor(page,'/catalog/products/moc');
-  await page.goto(ORIGIN+'/#/products/moc',{waitUntil:'domcontentloaded'});
-  const result=await publicJson(obs,await incoming,'product-detail') as Detail;
+async function pdp(obs:Observation[],page:Page,requireAnonymous:()=>Promise<void>):Promise<Detail> {
+  const incoming=responseFor(page,'/catalog/products/moc');let result:Detail;
+  try{
+    await page.goto(ORIGIN+'/#/products/moc',{waitUntil:'domcontentloaded'});
+    await requireAnonymous();
+    result=await publicJson(obs,await observedResponse(incoming),'product-detail') as Detail;
+  }finally{incoming.close()}
   check(obs,'product-detail-shape',!!result&&modelShape(result.model)&&Array.isArray(result.variants)&&result.variants.length<=100&&result.variants.every(variantShape));
   check(obs,'product-detail-shopper-fields',shopperSafe(result));
   if(result.model.id!=='moc')throw new FixtureBlocked('PUBLIC_PDP_SEED_UNAVAILABLE');
@@ -102,12 +150,17 @@ async function pdp(obs:Observation[],page:Page):Promise<Detail> {
   check(obs,'exact-default-variant',defaults.length===1);
   const selected=defaults[0];
   await see(obs,'product-title',visible(page.getByRole('heading',{name:result.model.name,exact:true})));
-  const price=await see(obs,'pdp-price-current',visible(page.locator('.price-proof .price')));
-  const regular=visible(page.locator('.promoprice s'));
-  const text=await (await regular.isVisible()?regular:price).innerText();
-  check(obs,'pdp-regular-price-exact',Number(text.replace(/[^0-9]/g,''))===selected.price_vnd);
-  const sku=await see(obs,'pdp-selected-sku-visible',visible(page.locator('.sku,.mobile-sku')));
-  check(obs,'pdp-selected-sku-exact',(await sku.locator('b').innerText()).trim()===selected.sku);
+  const sku=visible(page.locator('.sku,.mobile-sku'));
+  await stableCheck(obs,'pdp-selected-sku-exact',async()=>await sku.isVisible()&&(await sku.locator('b').innerText()).trim()===selected.sku);
+  const price=visible(page.locator('.price-proof .price')),regular=visible(page.locator('.promoprice s'));
+  await stableCheck(obs,'pdp-regular-and-displayed-price-exact',async()=>{
+    if(!await price.isVisible())return false;
+    const displayed=(await price.innerText()).replace(/[^0-9]/g,'');
+    if(!displayed)return false;
+    if(!await regular.isVisible())return Number(displayed)===selected.price_vnd;
+    const base=(await regular.innerText()).replace(/[^0-9]/g,'');
+    return !!base&&Number(base)===selected.price_vnd&&Number.isSafeInteger(Number(displayed))&&Number(displayed)>=0&&Number(displayed)<selected.price_vnd;
+  });
   if(typeof selected.finish==='string'&&selected.finish) {
     const radio=await see(obs,'pdp-current-finish-visible',visible(page.getByRole('radio',{name:selected.finish,exact:true})));
     check(obs,'pdp-current-finish-checked',await radio.isChecked());
@@ -116,44 +169,60 @@ async function pdp(obs:Observation[],page:Page):Promise<Detail> {
   return result;
 }
 
-async function evidence(page:Page, testInfo:TestInfo, c:Case, exercise:(obs:Observation[])=>Promise<Result>):Promise<void> {
+async function evidence(page:Page,testInfo:TestInfo,c:Case,exercise:(obs:Observation[],requireAnonymous:()=>Promise<void>)=>Promise<Result>):Promise<void>{
   const observations:Observation[]=[];
-  let functional:'PASS_SCOPED'|'FAIL_OBSERVED'|'FIXTURE_BLOCKED'|'UNTESTED'='UNTESTED';
+  let functional:'PASS_SCOPED'|'FAIL'|'FIXTURE_BLOCKED'|'UNTESTED'='UNTESTED';
   let screenshot:'attached'|'unavailable'|'size-capped'='unavailable';
-  let reason='NOT_EXECUTED_TO_COMPLETION',captureBoxCss:{width:number;height:number}|undefined,devicePixelRatio:number|undefined;
+  let blocker='NOT_EXECUTED_TO_COMPLETION',actual:{width:number;height:number}|undefined,panelBounds:{width:number;height:number}|undefined;
+  let observedViewport:{width:number;height:number;deviceScaleFactor:number}|undefined;
   let thrown:Error|undefined;
-  try {
+  const storageConfigured=testInfo.project.use.storageState!==undefined;
+  const anon=anonymousObservation(page);
+  try{
+    if(storageConfigured)throw new FixtureBlocked('CONFIGURED_STORAGE_STATE_NOT_ALLOWED');
     await page.setViewportSize({width:c.viewport[0],height:c.viewport[1]});
-    devicePixelRatio=await page.evaluate(()=>window.devicePixelRatio);
-    const result=await exercise(observations);
-    // Actual pixels at the existing target state only; no generated reference or image scaling.
-    const dimensions=c.scope==='panel'&&result.panel ? await result.panel.boundingBox() :
-      c.scope==='page' ? await page.evaluate(()=>({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight})) : null;
+    const viewport=page.viewportSize(),dpr=await page.evaluate(()=>window.devicePixelRatio);
+    if(viewport)observedViewport={...viewport,deviceScaleFactor:dpr};
+    if(viewport?.width!==c.viewport[0]||viewport.height!==c.viewport[1]||dpr!==1)throw new FixtureBlocked('VIEWPORT_OR_DPR_MISMATCH');
+    const result=await exercise(observations,anon.requireAnonymous);
+    await anon.requireAnonymous();
+    // Actual pixels at the existing target state only; no generated reference or scaling.
+    const dimensions=c.scope==='panel'&&result.panel?await result.panel.boundingBox():
+      c.scope==='page'?await page.evaluate(()=>({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight})):null;
+    if(c.scope==='panel'&&dimensions)panelBounds={width:dimensions.width,height:dimensions.height};
     if(dimensions&&dimensions.width>0&&dimensions.height>0&&dimensions.width*dimensions.height<=12000000){
-      captureBoxCss={width:dimensions.width,height:dimensions.height};
-      try{
-        const pixels=c.scope==='panel'&&result.panel?await result.panel.screenshot({timeout:8000}):await page.screenshot({fullPage:true,timeout:8000});
-        if(pixels.length<=5*1024*1024){await testInfo.attach(c.id+'.actual.png',{body:pixels,contentType:'image/png'});screenshot='attached';}
-        else screenshot='size-capped';
-      }catch{/* screenshot unavailable is not a visual result */}
+      let pixels:Buffer|undefined;
+      try{pixels=c.scope==='panel'&&result.panel?await result.panel.screenshot({timeout:8000}):await page.screenshot({fullPage:true,timeout:8000});}catch{/* actual capture unavailable */}
+      // Discard without attaching if the app's anonymous state changed or became uncertain during capture.
+      await anon.requireAnonymous();
+      if(pixels&&pixels.length<=5*1024*1024&&pixels.length>=24&&pixels.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))){
+        actual={width:pixels.readUInt32BE(16),height:pixels.readUInt32BE(20)};
+        await testInfo.attach(c.id+'.actual.png',{body:pixels,contentType:'image/png'});screenshot='attached';
+      }else if(pixels&&pixels.length>5*1024*1024)screenshot='size-capped';
     }else if(dimensions)screenshot='size-capped';
     if(c.scope==='page'&&dimensions)check(observations,'document-horizontal-reflow',dimensions.width<=c.viewport[0]+1);
     if(result.afterCapture)await result.afterCapture();
-    functional='PASS_SCOPED';reason='ACTUAL_BOUNDED_CHECKS_ONLY';
+    await anon.requireAnonymous();
+    functional='PASS_SCOPED';blocker='';
   }catch(e){
-    if(e instanceof FixtureBlocked){functional='FIXTURE_BLOCKED';reason=e.message;}
-    else if(e instanceof ObservedFailure){functional='FAIL_OBSERVED';reason='OBSERVED_ASSERTION_FAILED_REVIEW_REQUIRED';thrown=new Error('Bounded UI observation failed; see evidence.');}
-    else{functional='UNTESTED';reason='RUNNER_OR_STATE_NOT_REACHED';thrown=new Error('Expected observable state was not reached; see evidence.');}
+    if(e instanceof FixtureBlocked){functional='FIXTURE_BLOCKED';blocker=e.message;}
+    else if(e instanceof StateNotReached){functional='UNTESTED';blocker=e.message;thrown=new Error('Expected bounded state was not confirmed; see evidence.');}
+    else if(e instanceof ObservedFailure){functional=anon.status()==='ANONYMOUS_401'?'FAIL':'UNTESTED';blocker='OBSERVED_ASSERTION_FAILED_REVIEW_REQUIRED';thrown=new Error('Bounded observation requires review; see evidence.');}
+    else{functional='UNTESTED';blocker='RUNNER_OR_STATE_NOT_REACHED';thrown=new Error('Expected observable state was not reached; see evidence.');}
   }finally{
     const sha=process.env.GITHUB_SHA;
+    const checks:Record<string,boolean>={};for(const o of observations)checks[o.name]=(checks[o.name]??true)&&o.passed;
     await testInfo.attach(c.id+'.evidence.json',{contentType:'application/json',body:Buffer.from(JSON.stringify({
-      case:c.id,authoredAgainst:AUTHORED_AGAINST,candidateSha:sha&&/^[a-f0-9]{40}$/.test(sha)?sha:null,
-      figma:{node:c.node,native:{width:c.native[0],height:c.native[1]},referenceDiff:'NOT_PERFORMED',verdict:'UNVERIFIED'},
-      viewport:page.viewportSize(),devicePixelRatio,scope:c.scope,captureBoxCss,screenshot,fixture:c.fixture,srs:c.srs,
-      functional,reason,observations,comment:'No independent same-state reference diff or environment/guard verdict is implied.'
+      schema:1,caseId:c.id,authoredAgainst:AUTHORED_AGAINST,candidateSha:sha&&/^[a-f0-9]{40}$/.test(sha)?sha:null,
+      figma:{node:c.node,native:{width:c.native[0],height:c.native[1]},scope:c.scope},
+      viewport:{width:c.viewport[0],height:c.viewport[1],deviceScaleFactor:1},observedViewport,
+      fixtureQualification:c.fixture,expectedRoute:c.id.startsWith('browse')?'#/catalog':'#/products/moc',anonymousObservation:anon.status(),storageStateConfigured:storageConfigured,
+      functional,visual:'UNVERIFIED',referenceComparison:'NOT_PERFORMED',checks,actual,panelBounds,screenshot,srs:c.srs,blocker:blocker||undefined,
+      comment:'No independent same-state reference diff or environment/guard verdict is implied.'
     },null,2))});
+    anon.close();
   }
-  if(functional==='FIXTURE_BLOCKED')test.skip(true,reason);
+  if(functional==='FIXTURE_BLOCKED')test.skip(true,blocker);
   if(thrown)throw thrown;
 }
 
@@ -164,19 +233,22 @@ for(const [label,width,height,browseNode,pdpNode,reviewNode,reviewWidth,reviewHe
 ] as const){
   test('proposed Browse '+label,async({page},info)=>{
     const c:Case={id:'browse-'+label,node:browseNode,native:[width,height],viewport:[width,width===390?844:900],scope:'page',fixture:catalogFixture,srs:'Catalog PUBLIC-001/008; Browse 12–24; Listing Add 22A'};
-    await evidence(page,info,c,async obs=>{await browse(obs,page);return {};});
+    await evidence(page,info,c,async (obs,requireAnonymous)=>{await browse(obs,page,requireAnonymous);return {};});
   });
   test('proposed PDP '+label,async({page},info)=>{
     const c:Case={id:'pdp-'+label,node:pdpNode,native:[width,width===390?2600:1800],viewport:[width,width===390?844:900],scope:'page',fixture:catalogFixture,srs:'Catalog PUBLIC-002/003/007; PDP 29–35'};
-    await evidence(page,info,c,async obs=>{await pdp(obs,page);return {};});
+    await evidence(page,info,c,async (obs,requireAnonymous)=>{await pdp(obs,page,requireAnonymous);return {};});
   });
   test('proposed PDP empty public reviews '+label,async({page},info)=>{
     const c:Case={id:'empty-reviews-'+label,node:reviewNode,native:[reviewWidth,reviewHeight],viewport:[parent,parent===390?844:900],scope:'panel',fixture:'natural-zero-public-review-fixture-only',srs:'ENG-PUB-REV-001/002; ENG-CAT-001/002'};
-    await evidence(page,info,c,async obs=>{
+    await evidence(page,info,c,async (obs,requireAnonymous)=>{
       const incoming=responseFor(page,'/engagement/products/moc/reviews');
-      await pdp(obs,page);
-      const body=await publicJson(obs,await incoming,'public-reviews') as {count:number;average:number|null;reviews:unknown[];next_offset:number|null};
-      check(obs,'review-shape',!!body&&Number.isInteger(body.count)&&Array.isArray(body.reviews)&&body.reviews.length<=100);
+      let body:{count:number;average:number|null;reviews:unknown[];next_offset:number|null};
+      try{
+        await pdp(obs,page,requireAnonymous);
+        body=await publicJson(obs,await observedResponse(incoming),'public-reviews') as typeof body;
+      }finally{incoming.close()}
+      check(obs,'review-shape',!!body&&Number.isInteger(body.count)&&body.count>=0&&Array.isArray(body.reviews)&&body.reviews.length<=100);
       if(body.count!==0)throw new FixtureBlocked('EMPTY_REVIEW_FIXTURE_UNAVAILABLE');
       check(obs,'truthful-zero-review-aggregate',body.average===null&&body.reviews.length===0&&body.next_offset===null);
       const empty=await see(obs,'empty-review-message',visible(page.getByText('Chưa có đánh giá được hiển thị.',{exact:true})));
@@ -192,15 +264,18 @@ for(const [label,width,height,browseNode,pdpNode,reviewNode,reviewWidth,reviewHe
 
 test('proposed Browse desktop material filter',async({page},info)=>{
   const c:Case={id:'browse-material-desktop',node:'924:112',native:[1440,2360],viewport:[1440,900],scope:'page',fixture:catalogFixture,srs:'Catalog PUBLIC-008; Browse 18–23'};
-  await evidence(page,info,c,async obs=>{
-    const unfiltered=await browse(obs,page);
+  await evidence(page,info,c,async (obs,requireAnonymous)=>{
+    const unfiltered=await browse(obs,page,requireAnonymous);
     const group=await see(obs,'material-group',visible(page.getByText('Chất liệu',{exact:true})));
-    const wood=visible(page.getByText('Gỗ',{exact:true}));
+    const wood=visible(page.getByRole('radio',{name:'Gỗ',exact:true}));
     if(!await wood.isVisible())await group.click();
     await see(obs,'wood-option',wood);
-    const incoming=responseFor(page,'/catalog/products',u=>browseQuery(u,'Gỗ'));
-    await wood.click();
-    const filtered=await parseCatalog(obs,await incoming,'catalog-wood');
+    const incoming=responseFor(page,'/catalog/products',u=>browseQuery(u,'Gỗ'));let filtered:Catalog;
+    try{
+      await wood.check();
+      filtered=await parseCatalog(obs,await observedResponse(incoming),'catalog-wood');
+    }finally{incoming.close()}
+    check(obs,'wood-filter-selected-and-expanded',await wood.isVisible()&&await wood.isChecked());
     if(filtered.total<1||filtered.items.length!==filtered.total||filtered.total>=unfiltered.total||!filtered.items.every(m=>SEED.includes(m.id)))throw new FixtureBlocked('WOOD_FILTER_VARIATION_NOT_IN_SEED');
     await cards(obs,page,filtered.items,filtered.total);
     const grid=visible(page.locator('.catalog-results .grid'));
@@ -211,8 +286,8 @@ test('proposed Browse desktop material filter',async({page},info)=>{
 
 test('proposed Browse mobile filter keyboard and focus',async({page},info)=>{
   const c:Case={id:'browse-filter-mobile',node:'924:243',native:[390,2220],viewport:[390,844],scope:'page',fixture:catalogFixture,srs:'Catalog Browse 18–23; mobile filter keyboard'};
-  await evidence(page,info,c,async obs=>{
-    await browse(obs,page);
+  await evidence(page,info,c,async (obs,requireAnonymous)=>{
+    await browse(obs,page,requireAnonymous);
     const opener=await see(obs,'filter-opener',visible(page.getByRole('button',{name:/Lọc sản phẩm/i})));
     await opener.click();
     const dialog=await see(obs,'filter-dialog',visible(page.getByRole('dialog')));
