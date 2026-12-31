@@ -59,8 +59,7 @@ are scoped checks, not a comprehensive accessibility certificate.
 
 Public repository workflow evidence may be visible to repository readers.
 Only explicit public/synthetic PNGs and schema-limited JSON are eligible
-for upload, validated against exact candidate and Figma identities, reviewed case/lane/node/SRS/fixture and viewport/native frame/scope, PNG hashes and dimensions, and filename/size limits. Passing runner cases must have matching scoped functional observations; explicitly blocked-only cases cannot contain runtime capture or be reported as passes. The validator is an evidence-integrity gate, not independent acceptance. Artifacts have
-with 3-day retention; no raw Playwright traces, HAR, DOM, browser logs,
+for upload, validated against exact candidate and Figma identities, reviewed case/lane/node/SRS/fixture and viewport/native frame/scope, PNG hashes and dimensions, and filename/size limits. Passing runner cases must have matching scoped functional observations; explicitly blocked-only cases cannot contain runtime capture or be reported as passes. The validator is an evidence-integrity gate, not independent acceptance. Artifacts have 3-day retention; no raw Playwright traces, HAR, DOM, browser logs,
 screenshots on runner failure, auth cookies/storage, tokens, headers,
 private data, or environment files. Runner-summary JSON is the aggregate
 actual runner disposition, not a count of accepted SRS requirements. A
