@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
 import {diagnoseReportedError,diagnoseTestResult,mergeDiagnostics,validDiagnostic} from './pilot-diagnostics.mjs';
 
 const first=message=>diagnoseReportedError({message})[0];
@@ -14,6 +19,7 @@ test('explicit browser sandbox or namespace denial is distinguished from other l
   const ordinary=first('browserType.launch: EACCES while starting browser');
   assert.equal(ordinary.category,'BROWSER_LAUNCH_PERMISSION_DENIED');
   assert.equal(first('Operation not permitted').category,'OTHER_REPORTED_ERROR');
+  assert.equal(first('browserType.launch: metadata mentions sandbox before unrelated permission denied').category,'BROWSER_LAUNCH_PERMISSION_DENIED');
 });
 
 test('explicit executable/dependency/launch messages retain different fixed categories',()=>{
@@ -75,6 +81,7 @@ test('only enum diagnostics survive nested messages, stacks, values or arbitrary
   assert.ok(!serialized.includes(marker));
   assert.ok(diagnostics.every(d=>Object.keys(d).sort().join(',')==='category,phase,signal'));
   assert.equal(validDiagnostic({...diagnostics[0],raw:marker}),false);
+  assert.equal(validDiagnostic({...diagnostics[0],category:[diagnostics[0].category]}),false);
   assert.equal(validDiagnostic({category:'SANDBOX_POLICY_DENIED',phase:'unknown',signal:'error-message'}),false);
   assert.deepEqual(mergeDiagnostics(diagnostics,diagnostics),diagnostics);
 });
@@ -82,4 +89,61 @@ test('only enum diagnostics survive nested messages, stacks, values or arbitrary
 test('passed and deliberately skipped statuses do not emit failure diagnostics',()=>{
   assert.deepEqual(diagnoseTestResult(result('passed')),{reportedErrorCount:0,diagnostics:[]});
   assert.deepEqual(diagnoseTestResult(result('skipped')),{reportedErrorCount:0,diagnostics:[]});
+});
+
+
+// Execute the actual public-artifact validator against an isolated synthetic
+// summary only. No browser, app, network, CI run, real data, or upload.
+const candidate='a'.repeat(40),tree='b'.repeat(40),figma='c'.repeat(40);
+const validator=fileURLToPath(new URL('./validate-artifacts.mjs',import.meta.url));
+const safeObserved={category:'BROWSER_LAUNCH_ERROR',phase:'browser-launch',signal:'error-message'};
+const summary=()=>({
+  candidateSha:candidate,candidateTree:tree,figmaTree:figma,outcome:'failed',planned:18,completed:1,
+  runnerErrors:1,runnerDiagnostics:[safeObserved],counts:{failed:1},
+  results:[{title:'browse-loaded-desktop',status:'failed',expectedStatus:'passed',durationMs:0,reportedErrorCount:1,diagnostics:[safeObserved]}],
+  limitation:'Synthetic summary fixture; no product observation.',
+});
+function runValidator(value){
+  const fixture=mkdtempSync(join(tmpdir(),'grip-pilot-diag-test-'));
+  try{
+    const directory=join(fixture,'test-results','pilot');
+    mkdirSync(directory,{recursive:true});
+    writeFileSync(join(directory,'runner-summary.json'),JSON.stringify(value));
+    return spawnSync(process.execPath,[validator],{cwd:fixture,encoding:'utf8',timeout:10000,maxBuffer:128*1024,
+      env:{PILOT_CANDIDATE_SHA:candidate,PILOT_CANDIDATE_TREE:tree,PILOT_REF_TREE:figma}});
+  }finally{rmSync(fixture,{recursive:true,force:true});}
+}
+
+test('actual artifact validator accepts the new bounded diagnosis on an otherwise scoped failed runner summary',()=>{
+  const received=runValidator(summary());
+  assert.equal(received.status,0,received.stderr);
+  assert.match(received.stdout,/Validated bounded synthetic UI evidence/);
+});
+
+test('actual artifact validator rejects unknown enums and extra raw fields at all diagnostic levels',()=>{
+  const marker='DUMMY_DIAGNOSTIC_MARKER';
+  const invalid=[
+    {...summary(),rawError:marker},
+    {...summary(),runnerDiagnostics:[{...safeObserved,category:'UNKNOWN_UNAPPROVED_CATEGORY'}]},
+    {...summary(),runnerDiagnostics:[{...safeObserved,phase:'invalid-phase'}]},
+    {...summary(),runnerDiagnostics:[{...safeObserved,signal:'raw-error'}]},
+    {...summary(),runnerDiagnostics:[{...safeObserved,raw:marker}]},
+    {...summary(),results:[{...summary().results[0],rawError:marker}]},
+    {...summary(),results:[{...summary().results[0],diagnostics:[{...safeObserved,message:marker}]}]},
+    {...summary(),results:[{...summary().results[0],diagnostics:[{...safeObserved,category:[safeObserved.category]}]}]},
+  ];
+  for(const value of invalid){
+    const received=runValidator(value);
+    assert.notEqual(received.status,0);
+    assert.ok(!received.stdout.includes(marker)&&!received.stderr.includes(marker));
+  }
+});
+
+test('actual artifact validator keeps absent diagnosis and unobserved passing dispositions fail-closed',()=>{
+  const missing={...summary(),results:[{...summary().results[0],diagnostics:[]}]};
+  assert.notEqual(runValidator(missing).status,0);
+  assert.notEqual(runValidator({...summary(),runnerDiagnostics:[]}).status,0);
+  const unobservedPass={...summary(),counts:{passed:1},
+    results:[{...summary().results[0],status:'passed',reportedErrorCount:0,diagnostics:[]}]};
+  assert.notEqual(runValidator(unobservedPass).status,0);
 });
