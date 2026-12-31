@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {activePackChoices,packChoiceLabel,variantPackSummary,variantPackRetired,packReferenceId,captureVariantPackIntent,variantPackCurrent,variantPackAcknowledgement,variantPackPostAckReadCurrent} from '../src/features/admin/variantPackSelection.ts';
+import {activePackChoices,packChoiceLabel,variantPackSummary,variantPackRetired,packReferenceId,captureVariantPackIntent,variantPackCurrent,variantPackAcknowledgement,variantPackPostAckReadCurrent,packEditorBlocked} from '../src/features/admin/variantPackSelection.ts';
 const scope={productId:'model-a',generation:1,sequence:3,revision:4,variantId:'variant-a',currentPackId:'old-pack'};
 const now={productId:'model-a',generation:1,sequence:3,revision:4,alive:true,readFresh:true,loading:false,disabled:false};
 const old={reference_id:'old-pack',name:'Hộp 6',selling_unit:'Hộp',base_unit:'Chiếc',quantity:6};
@@ -64,5 +64,11 @@ test('Pack post-ack callback requires exact scoped completed read, not an old or
  assert.equal(variantPackPostAckReadCurrent(scope,{...fresh,revision:6},4,5),true);
  for(const stale of [{productId:'model-b'},{generation:2},{sequence:5},{revision:4},{readFresh:false},{loading:true},{disabled:true},{alive:false}]){
   assert.equal(variantPackPostAckReadCurrent(scope,{...fresh,...stale},4,5),false);
+ }
+});
+test('new Pack operation cannot discard existing manual/order/schema/selling editor or pending manual read',()=>{
+ assert.equal(packEditorBlocked(false,false,false,false,true),false);
+ for(const inputs of [[true,false,false,false,true],[false,true,false,false,true],[false,false,true,false,true],[false,false,false,true,true],[false,false,false,false,false],[true,true,true,true,false]]){
+  assert.equal(packEditorBlocked(...inputs),true);
  }
 });

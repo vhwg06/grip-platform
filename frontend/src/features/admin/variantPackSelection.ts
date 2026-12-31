@@ -43,3 +43,9 @@ export function variantPackAcknowledgement(intent:VariantPackIntent,now:Generati
 export function variantPackPostAckReadCurrent(scope:VariantPackScope,now:GenerationContext,reloadSequence:number,ackRevision:number):boolean{
  return generationVisitCurrent(scope,now)&&now.readFresh&&!now.loading&&!now.disabled&&now.sequence===reloadSequence&&reloadSequence===scope.sequence+1&&ackRevision===scope.revision+1&&Number.isSafeInteger(now.revision)&&now.revision>=ackRevision;
 }
+
+/** A new Pack operation must not discard another existing editor's staged
+ * values, including a prior manual-create outcome awaiting its own read. */
+export function packEditorBlocked(manualOpen:boolean,orderOpen:boolean,schemaOpen:boolean,sellingOpen:boolean,manualFresh:boolean):boolean{
+ return manualOpen||orderOpen||schemaOpen||sellingOpen||!manualFresh;
+}
