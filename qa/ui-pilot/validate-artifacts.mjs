@@ -104,9 +104,10 @@ function evidence(value, caseId) {
   if (value.checks != null) {
     ensure(Array.isArray(value.checks) && value.checks.length <= 60, 'Invalid check count');
     for (const check of value.checks) {
-      keys(check, ['name','passed','observed']);
+      keys(check, ['name','passed','observed','scope','blockedExternal','blockedMutation']);
       safeString(check.name);
-      ensure(typeof check.passed === 'boolean', 'Invalid check status');
+      ensure(typeof check.passed === 'boolean' && ['ui','direct-api'].includes(check.scope), 'Invalid check status or observation scope');
+      for (const key of ['blockedExternal','blockedMutation']) ensure(Number.isInteger(check[key]) && check[key]>=0, 'Invalid per-check guard count');
       ensure(check.observed == null || typeof check.observed === 'boolean' || (typeof check.observed === 'number' && Number.isFinite(check.observed)), 'Invalid check observation');
     }
   }
@@ -115,8 +116,23 @@ function evidence(value, caseId) {
     for (const finding of value.axe) fields(finding, ['id','impact','nodeCount']);
   }
   fields(value.network, ['blockedExternal','blockedMutation']);
-  if (value.functional==='PASS_SCOPED') ensure(value.browser && Array.isArray(value.checks) && value.checks.length>0 && value.checks.every(check=>check.passed===true) && value.network?.blockedMutation===0, 'Functional scoped pass missing observed checks');
-  if (value.accessibility==='PASS_SCOPED') ensure(value.browser && Array.isArray(value.axe) && value.axe.length===0, 'Accessibility scoped pass cannot contain violation evidence');
+  ensure(Array.isArray(value.checks) && Array.isArray(value.axe) && value.network, 'Missing scoped observations');
+  for (const key of ['blockedExternal','blockedMutation']) {
+    ensure(Number.isInteger(value.network[key]) && value.network[key]>=0, 'Invalid final guard count');
+    let previous=0;
+    for (const check of value.checks) {
+      ensure(check[key]>=previous && check[key]<=value.network[key], 'Guard counts do not reconcile with check order');
+      previous=check[key];
+    }
+  }
+  const independentFailure=value.checks.some(check=>!check.passed && (check.scope==='direct-api' || (check.blockedExternal===0 && check.blockedMutation===0)));
+  const guardAffected=value.network.blockedExternal>0 || value.network.blockedMutation>0;
+  ensure((value.functional==='FAIL')===independentFailure, 'Independent functional failures cannot be suppressed or invented');
+  if (guardAffected && !independentFailure) ensure(value.functional==='UNTESTED', 'Guard-altered UI observations are not independent verdicts');
+  if (value.functional==='PASS_SCOPED') ensure(value.browser && value.checks.length>0 && value.checks.every(check=>check.passed===true) && !guardAffected, 'Functional scoped pass missing independent observed checks');
+  if (value.visual==='PARTIAL') ensure(!guardAffected, 'Guard-altered screenshot comparison is not an independent visual observation');
+  if (value.accessibility==='PASS_SCOPED') ensure(value.browser && value.axe.length===0, 'Accessibility scoped pass cannot contain violation evidence');
+  if (value.accessibility==='FAIL') ensure(value.browser && value.axe.length>0, 'Accessibility fail requires observed scan findings');
 }
 function runnerSummary(value) {
   keys(value, ['candidateSha','candidateTree','figmaTree','outcome','planned','completed','runnerErrors','counts','results','limitation']);
