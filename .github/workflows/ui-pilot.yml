@@ -21,7 +21,7 @@ jobs:
     if: >-
       github.repository == 'vhwg06/grip-platform' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && github.event.before == 'b1650132b5dae39906fcb216b2f3748ec152255e' &&
+      (github.event_name == 'push' && github.event.before == 'c367280070671a5ff817f2d783060eea26a9bdea' &&
       github.event.after == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.run_attempt == 1))
     runs-on: ubuntu-24.04
@@ -48,7 +48,7 @@ jobs:
             [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
             test "$EXPECTED_SHA" = "$GITHUB_SHA"
           elif [ "$GITHUB_EVENT_NAME" = push ]; then
-            test "$PUSH_BEFORE" = b1650132b5dae39906fcb216b2f3748ec152255e
+            test "$PUSH_BEFORE" = c367280070671a5ff817f2d783060eea26a9bdea
             test "$PUSH_AFTER" = "$GITHUB_SHA"
             test "$GITHUB_RUN_ATTEMPT" = 1
           else
@@ -68,7 +68,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             # One direct normal successor; the approved scope/product tree must be untouched.
-            test "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA b1650132b5dae39906fcb216b2f3748ec152255e"
+            test "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA c367280070671a5ff817f2d783060eea26a9bdea"
             test "$(git diff-tree --no-commit-id --name-only -r HEAD)" = .github/workflows/ui-pilot.yml
           fi
           test -z "$(git status --porcelain)"
