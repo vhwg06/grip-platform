@@ -1,8 +1,8 @@
 <script lang="ts">
  import {onMount,tick,untrack} from 'svelte';import Button from '../../lib/foundation/Button.svelte';import Input from '../../lib/foundation/Input.svelte';
- import {LIVE,api,messageOf} from './api';import {canContinueReviewPage} from './review-page-continuation';import {resolvedReviewEligibility,reviewEligibilityForViewer,type ReviewEligibility} from './review-eligibility';import {recoveryAfterEligibility,canSubmitReview,type ReviewSubmissionRecovery} from './review-submit-recovery';import {viewer} from './session';import {products} from '../storefront/catalog';import {savedProjection,type SavedProduct} from './product-projection';import {orders as demoOrders} from '../commerce/cart';import {loadValue,saveValue} from './storage';
+ import {LIVE,api,ApiError,messageOf} from './api';import {apiBase} from '../../lib/api-config';import {reviewAuthor,anonymousReviewPageRequest,anonymousReviewProductRequest,publicReviewProductProjection,type PublicReviewRequest,type ReviewProductProjection} from './public-review-session';import {canContinueReviewPage} from './review-page-continuation';import {resolvedReviewEligibility,reviewEligibilityForViewer,type ReviewEligibility} from './review-eligibility';import {recoveryAfterEligibility,canSubmitReview,type ReviewSubmissionRecovery} from './review-submit-recovery';import {viewer} from './session';import {products} from '../storefront/catalog';import {savedProjection} from './product-projection';import {orders as demoOrders} from '../commerce/cart';import {loadValue,saveValue} from './storage';
  import {reviewInput,type ReviewInputErrors,type ReviewInputField} from './review-input';
- let {url}:{url:URL}=$props();let id=$derived(url.searchParams.get('product')??'moc');let currentProduct=$state<SavedProduct|undefined>();let product=$derived(LIVE?currentProduct:products.find(p=>p.id===id));
+ let {url,publicOnly=false}:{url:URL;publicOnly?:boolean}=$props();let id=$derived(url.searchParams.get('product')??'moc');let currentProduct=$state<ReviewProductProjection|undefined>();let product=$derived(LIVE?currentProduct:products.find(p=>p.id===id));
  type Review={id:string;rating:number;title:string;body:string;published_at:string;verified_purchase:boolean;author_display:string};
  type Summary={count:number;average:number|null;reviews:Review[];next_offset?:number|null;revision?:string};
  let summary=$state<Summary>({count:0,average:null,reviews:[]}),rating=$state(0),title=$state(''),body=$state(''),err=$state(''),busy=$state(false),composing=$state(false),starting=$state(true);
@@ -10,40 +10,55 @@
  let eligibility=$state<ReviewEligibility>('unknown'),eligibilityOwner=$state<string>(),eligibilityError=$state(''),submitError=$state(''),submissionRecovery=$state<ReviewSubmissionRecovery>('idle');let eligibilityRequest=0;
  const formId=$props.id();let fieldErrors=$state<ReviewInputErrors>({});
  const clearFieldError=(field:ReviewInputField)=>{if(fieldErrors[field])fieldErrors[field]=undefined;};
- let currentEligibility=$derived(reviewEligibilityForViewer(eligibility,eligibilityOwner,$viewer?.id));
- let lastViewerId=untrack(()=>$viewer?.id);
- $effect(()=>{const viewerId=$viewer?.id;if(viewerId!==lastViewerId){lastViewerId=viewerId;eligibilityRequest++;eligibilityOwner=undefined;eligibility='unknown';eligibilityError='';submitError='';fieldErrors={};submissionRecovery='idle';composing=false;rating=0;title='';body='';}});
- async function checkEligibility(){const person=$viewer;if(!person||!product||currentEligibility==='checking')return;
+ let author=$derived(reviewAuthor(publicOnly,$viewer));
+ let currentEligibility=$derived(reviewEligibilityForViewer(eligibility,eligibilityOwner,author?.id));
+ let lastViewerId=untrack(()=>author?.id);
+ $effect(()=>{const viewerId=author?.id;if(viewerId!==lastViewerId){lastViewerId=viewerId;eligibilityRequest++;eligibilityOwner=undefined;eligibility='unknown';eligibilityError='';submitError='';fieldErrors={};submissionRecovery='idle';composing=false;rating=0;title='';body='';}});
+ async function checkEligibility(){const person=author;if(publicOnly||!person||!product||currentEligibility==='checking')return;
   const request=++eligibilityRequest;eligibilityOwner=person.id;eligibility='checking';eligibilityError='';
   try{let result:{eligible:boolean;already_submitted:boolean};
    if(LIVE)result=await api('/engagement/products/'+encodeURIComponent(id)+'/eligibility');
    else{const submitted=loadValue<string[]>('grip:v1:demo-reviewed',[],(x):x is string[]=>Array.isArray(x)&&x.every(i=>typeof i==='string')).includes(id);result={already_submitted:submitted,eligible:$demoOrders.some(o=>o.status==='delivered'&&o.lines.some(l=>l.id===id))&&!submitted}}
-   if(request===eligibilityRequest&&$viewer?.id===person.id){eligibility=resolvedReviewEligibility(result);submissionRecovery=recoveryAfterEligibility(submissionRecovery,eligibility);if(submissionRecovery==='recorded'){composing=false;submitError=''}}
-  }catch(e){if(request===eligibilityRequest&&$viewer?.id===person.id){eligibility='unavailable';eligibilityError=messageOf(e)}}
+   if(request===eligibilityRequest&&!publicOnly&&author?.id===person.id){eligibility=resolvedReviewEligibility(result);submissionRecovery=recoveryAfterEligibility(submissionRecovery,eligibility);if(submissionRecovery==='recorded'){composing=false;submitError=''}}
+  }catch(e){if(request===eligibilityRequest&&!publicOnly&&author?.id===person.id){eligibility='unavailable';eligibilityError=messageOf(e)}}
  }
- async function hydrate(){starting=true;err='';reviewReloadNeeded=false;reviewNotice='';try{if(LIVE){const [reviews,found]=await Promise.all([api<Summary>('/engagement/products/'+encodeURIComponent(id)+'/reviews'),savedProjection([id])]);summary=reviews;currentProduct=found[0];if(!currentProduct){err='Sản phẩm không còn khả dụng.';return}}
-  if($viewer)void checkEligibility();
+ async function anonymousRead<T>(request:PublicReviewRequest|undefined):Promise<T>{
+  if(!request)throw new ApiError(400,'Không thể tải dữ liệu công khai.');
+  const response=await fetch(apiBase+request.path,request.init);
+  if(!response.ok)throw new ApiError(response.status,'Không thể tải dữ liệu công khai.');
+  return response.json() as Promise<T>;
+ }
+ function readPublished(offset?:number):Promise<Summary>{
+  if(publicOnly)return anonymousRead<Summary>(anonymousReviewPageRequest(id,offset));
+  return api<Summary>('/engagement/products/'+encodeURIComponent(id)+'/reviews'+(offset===undefined?'':'?offset='+offset));
+ }
+ async function readReviewProduct():Promise<ReviewProductProjection|undefined>{
+  if(!publicOnly)return (await savedProjection([id]))[0];
+  return publicReviewProductProjection(id,await anonymousRead<unknown>(anonymousReviewProductRequest(id)));
+ }
+ async function hydrate(){starting=true;err='';reviewReloadNeeded=false;reviewNotice='';try{if(LIVE){const [reviews,found]=await Promise.all([readPublished(),readReviewProduct()]);currentProduct=found;if(publicOnly&&!found){err='Sản phẩm không còn khả dụng.';return}summary=reviews;if(!currentProduct){err='Sản phẩm không còn khả dụng.';return}}
+  if(!publicOnly&&author)void checkEligibility();
  }catch(e){err=messageOf(e)}finally{starting=false}}
  onMount(()=>{void hydrate()});
  async function reloadPublishedReviews(){if(reviewReloading)return;reviewReloading=true;reviewReloadNeeded=false;reviewNotice='';err='';summary={count:0,average:null,reviews:[]};
-  try{summary=await api<Summary>('/engagement/products/'+encodeURIComponent(id)+'/reviews');reviewNotice='Đã tải lại đánh giá từ đầu để giữ danh sách hiện tại.';}
+  try{summary=await readPublished();reviewNotice='Đã tải lại đánh giá từ đầu để giữ danh sách hiện tại.';}
   catch(e){err=messageOf(e);reviewReloadNeeded=true}finally{reviewReloading=false}}
- async function more(){const offset=summary.next_offset;if(offset==null||busy||reviewReloading)return;busy=true;err='';reviewNotice='';try{const res=await api<Summary>('/engagement/products/'+encodeURIComponent(id)+'/reviews?offset='+offset);
+ async function more(){const offset=summary.next_offset;if(offset==null||busy||reviewReloading)return;busy=true;err='';reviewNotice='';try{const res=await readPublished(offset);
   if(!canContinueReviewPage(summary,res)){await reloadPublishedReviews();return}
   summary={...res,reviews:[...summary.reviews,...res.reviews.filter(r=>!summary.reviews.some(x=>x.id===r.id))]};}catch(e){err=messageOf(e)}finally{busy=false}}
- async function submit(e:SubmitEvent){e.preventDefault();if(busy||!$viewer||!canSubmitReview(currentEligibility,submissionRecovery))return;const owner=$viewer.id,request=eligibilityRequest;submitError='';
+ async function submit(e:SubmitEvent){e.preventDefault();if(publicOnly||busy||!author||!canSubmitReview(currentEligibility,submissionRecovery))return;const owner=author.id,request=eligibilityRequest;submitError='';
   const input=reviewInput(rating,title,body);if(!input.ok){fieldErrors=input.errors;const form=e.currentTarget as HTMLFormElement;await tick();
-   if(form.isConnected&&request===eligibilityRequest&&$viewer?.id===owner){const first=fieldErrors.rating?'rating':fieldErrors.title?'title':fieldErrors.body?'body':undefined;if(first)form.querySelector<HTMLElement>('[name="'+first+'"]')?.focus()}
+   if(form.isConnected&&request===eligibilityRequest&&!publicOnly&&author?.id===owner){const first=fieldErrors.rating?'rating':fieldErrors.title?'title':fieldErrors.body?'body':undefined;if(first)form.querySelector<HTMLElement>('[name="'+first+'"]')?.focus()}
    return;
   }
   fieldErrors={};submissionRecovery='idle';busy=true;try{
   if(LIVE)await api('/engagement/products/'+encodeURIComponent(id)+'/reviews','POST',input.fields);
   else{const current=loadValue<string[]>('grip:v1:demo-reviewed',[],(x):x is string[]=>Array.isArray(x));saveValue('grip:v1:demo-reviewed',[...new Set([...current,id])]);}
-  if(request===eligibilityRequest&&$viewer?.id===owner){eligibility='submitted';composing=false;}
- }catch(e){if(request===eligibilityRequest&&$viewer?.id===owner){submitError=messageOf(e);submissionRecovery='checking';void checkEligibility()}}finally{busy=false}}
+  if(request===eligibilityRequest&&!publicOnly&&author?.id===owner){eligibility='submitted';composing=false;}
+ }catch(e){if(request===eligibilityRequest&&!publicOnly&&author?.id===owner){submitError=messageOf(e);submissionRecovery='checking';void checkEligibility()}}finally{busy=false}}
 </script>
 <section class="ab"><div class="stack narrow"><a href={'#/products/'+encodeURIComponent(product?.slug??id)} class="link">← Sản phẩm</a><h1>Đánh giá sản phẩm</h1>
- {#if product}<div class="row panel">{#if product.image}<img src={product.image} alt={product.name} width="72" height="72" style="object-fit:cover"/>{/if}<div><h3>{product.name}</h3><small>{product.description}</small></div></div>{/if}
+ {#if product}<div class="row panel">{#if !publicOnly&&product.image}<img src={product.image} alt={product.name} width="72" height="72" style="object-fit:cover"/>{/if}<div><h3>{product.name}</h3><small>{product.description}</small></div></div>{/if}
  {#if starting}<p aria-busy="true">Đang tải đánh giá…</p>{:else}
  {#if reviewReloading}<p role="status">Đang tải lại đánh giá công khai…</p>
  {:else if reviewReloadNeeded}<p>Chưa thể tải lại danh sách đánh giá.</p><Button variant="secondary" disabled={busy} onclick={reloadPublishedReviews}>Thử lại</Button>
@@ -51,7 +66,8 @@
  {#each summary.reviews as r}<article class="panel stack sm"><strong>{r.rating} / 5 · {r.title}</strong><small>{r.author_display} · {new Date(r.published_at).toLocaleDateString('vi-VN')} {r.verified_purchase?'· Đã mua hàng':''}</small><p>{r.body}</p></article>{/each}{#if summary.next_offset!=null}<Button variant="secondary" disabled={busy} onclick={more}>Xem thêm đánh giá</Button>{/if}
  {:else if !err&&product}<section class="review-list-empty" aria-labelledby="review-list-empty-title"><h2 id="review-list-empty-title">Chưa có đánh giá đã được duyệt cho sản phẩm này.</h2><div class="review-list-empty-explainer"><p>Nội dung sẽ xuất hiện sau khi có đánh giá được duyệt.</p><small>Viết đánh giá chỉ dành cho người mua đủ điều kiện.</small></div></section>{/if}
  {#if reviewNotice}<p role="status">{reviewNotice}</p>{/if}
- {#if !$viewer}<a class="cta secondary" href={'#/account/sign-in?returnTo='+encodeURIComponent('/engagement/reviews?product='+encodeURIComponent(id))}>Đăng nhập để kiểm tra quyền đánh giá</a>
+ {#if publicOnly}<p class="muted" role="status">Bạn vẫn có thể đọc đánh giá công khai. Hãy thử lại tải tài khoản ở trên trước khi kiểm tra quyền đánh giá.</p>
+ {:else if !author}<a class="cta secondary" href={'#/account/sign-in?returnTo='+encodeURIComponent('/engagement/reviews?product='+encodeURIComponent(id))}>Đăng nhập để kiểm tra quyền đánh giá</a>
  {:else if currentEligibility==='unknown'}<p class="muted">Chưa xác nhận được quyền đánh giá.</p><Button variant="secondary" disabled={starting||busy} onclick={product?checkEligibility:hydrate}>Thử lại</Button>
  {:else if currentEligibility==='checking'}<p role="status">{submissionRecovery==='checking'?'Đang xác nhận kết quả gửi đánh giá…':'Đang kiểm tra quyền đánh giá…'}</p>
  {:else if currentEligibility==='unavailable'}<p class="warning" role="alert">{submissionRecovery==='checking'?'Chưa xác nhận được kết quả gửi đánh giá. Bản nháp vẫn được giữ.':'Chưa kiểm tra được quyền đánh giá.'} {eligibilityError}</p><Button variant="secondary" disabled={busy} onclick={checkEligibility}>{submissionRecovery==='checking'?'Kiểm tra lại kết quả':'Thử lại'}</Button>
