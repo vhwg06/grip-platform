@@ -1,5 +1,5 @@
 """Run with the temporary local PostgreSQL/Redis fixture; synthetic orders only."""
-import http.cookiejar, json, os, urllib.request, urllib.error, uuid
+import http.cookiejar, json, os, urllib.request, urllib.error, urllib.parse, uuid
 base=os.environ["GRIP_TEST_API"].rstrip("/")
 assert base.startswith(("http://127.0.0.1:","http://localhost:"))
 def client():return urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -61,10 +61,66 @@ for g in view["groups"]:
     req(staff,"POST",p,{"version":x["version"],"status":"completed"})
 assert req(guest,"GET",path)["status"]=="delivered"
 r=req(guest,"POST",path+"/support",{**case,"intent":"damaged"},(200,201))
+# Observe only the established order owner's ordinary case collection.
+# Submitted and in-review are already exercised by the existing fixture.
+class OwnedSupportNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        return None
+
+def assert_owned_support_case(owner,original,expected,status,next_step):
+    fields={'id','order_id','line_id','quantity','intent','description','status','next_step','created_at','updated_at'}
+    stable=('id','order_id','line_id','quantity','intent','description','created_at')
+    assert isinstance(original,dict) and set(original)==fields and isinstance(expected,dict) and set(expected)==fields,'missing documented support case fixture projection'
+    assert all(type(expected[k]) is type(original[k]) and expected[k]==original[k] for k in stable),'support case stable context changed'
+    assert expected['status']==status and expected['next_step']==next_step,'support case fixture not at intended stage'
+    try:
+        parts=urllib.parse.urlsplit(base)
+        loopback=(parts.scheme=='http' and parts.hostname in ('127.0.0.1','localhost')
+                  and parts.username is None and parts.password is None
+                  and parts.port is not None and 1<=parts.port<=65535
+                  and parts.path=='/api/v1' and not parts.query and not parts.fragment)
+    except ValueError:
+        loopback=False
+    assert loopback,'owned case read requires exact loopback API base'
+    processors=[h for h in owner.handlers if isinstance(h,urllib.request.HTTPCookieProcessor)]
+    assert len(processors)==1,'missing existing owner session processor'
+    reader=urllib.request.build_opener(urllib.request.ProxyHandler({}),
+        urllib.request.HTTPCookieProcessor(processors[0].cookiejar),OwnedSupportNoRedirect())
+    url=base+'/support-cases'
+    request=urllib.request.Request(url,method='GET',headers={'Accept':'application/json'})
+    try:
+        with reader.open(request,timeout=10) as response:
+            response_status=response.status
+            same_target=response.geturl()==url
+            data=response.read(65537)
+    except urllib.error.HTTPError as exc:
+        response_status=exc.code
+        exc.close()
+        raise AssertionError('owned case read HTTP status '+str(response_status)) from None
+    except Exception:
+        raise AssertionError('owned case read failed') from None
+    assert response_status==200 and same_target,'owned case read unexpected response'
+    assert len(data)<=65536,'owned case read exceeds fixture response bound'
+    try:
+        rows=json.loads(data)
+    except (ValueError,RecursionError):
+        raise AssertionError('owned case read invalid JSON') from None
+    assert isinstance(rows,list) and len(rows)==1 and isinstance(rows[0],dict),'expected existing singleton owned support case'
+    item=rows[0]
+    assert set(item)==fields,'owned case read differs from documented Case DTO'
+    assert all(type(item[k]) is type(expected[k]) and item[k]==expected[k] for k in fields),'owned case read current projection mismatch'
+
+assert isinstance(r,dict) and all(k in r for k in ('id','order_id','line_id','quantity','intent','description','created_at','updated_at')),'missing existing support case fixture'
+assert isinstance(r['id'],str) and r['id'] and r['id']!=created['id'],'case reference missing or not distinct from order'
+assert r['order_id']==created['id'] and r['line_id']==line['line_id'],'support case fixture source order or item differs'
+assert type(r['quantity']) is int and r['quantity']==case['quantity'] and r['intent']=='damaged' and r['description']==case['description'],'support case fixture submitted values differ'
+assert isinstance(r['created_at'],str) and r['created_at'] and isinstance(r['updated_at'],str) and r['updated_at'],'support case fixture timestamps missing'
 other_cases=req(other,"GET","/support-cases");assert not other_cases
-assert req(guest,"GET","/support-cases")[0]["id"]==r["id"]
+assert_owned_support_case(guest,r,r,"submitted",None)
 updated=req(staff,"POST","/admin/support-cases/"+r["id"]+"/transition",{"status":"in_review","next_step":"QA next step"})
 assert updated["status"]=="in_review" and updated["next_step"]
+assert_owned_support_case(guest,r,updated,"in_review","QA next step")
+print("PASS owned support case submitted and in-review projection; stable order/item and current customer-safe next step",flush=True)
 req(staff,"POST","/admin/support-cases/"+r["id"]+"/transition",{"status":"closed"})
 for _ in range(2):req(guest,"POST",path+"/returns",{"line_id":line["line_id"],"quantity":1,"reason":"QA two partial returns"},201)
 req(guest,"POST",path+"/returns",{"line_id":line["line_id"],"quantity":1,"reason":"Exceeds historical quantity"},409)
