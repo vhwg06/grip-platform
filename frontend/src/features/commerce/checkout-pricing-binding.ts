@@ -1,7 +1,7 @@
 import type {CartLine} from './domain';
 import type {Pricing,QuoteSnapshot} from './checkout-state';
-import {quotePurchaseLine} from './purchase-labels';
-import {bindCartPreviewPricing,cartPreviewPricingKey,type CartPreviewPricing} from '../storefront/cart-preview-pricing';
+import {quotePurchaseLine} from './purchase-labels.ts';
+import {bindCartPreviewPricing,cartPreviewPricingKey,type CartPreviewPricing} from '../storefront/cart-preview-pricing.ts';
 
 type PriceLine=NonNullable<Pricing['lines']>[number];
 const pair=(product:string,variant:string)=>JSON.stringify([product,variant]);
