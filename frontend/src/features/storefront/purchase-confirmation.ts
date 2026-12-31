@@ -43,9 +43,25 @@ export const addIntentKey=(productId:string,variantId:string)=>JSON.stringify([p
 export function pendingIntentMatches(entries:readonly {id:string;phase:string}[],productId:string,variantId?:string):boolean{
  return !!variantId&&entries.some(r=>r.id===addIntentKey(productId,variantId)&&r.phase==='pending');
 }
-/** Keep canonical preview on storefront routes; detached feedback must not overlap checkout/cart/admin. */
+/** Only an actual canonical public reading route can host Content product feedback. */
+export function publicContentReadingRoute(route:string):boolean{
+ const path=route.split('?')[0];
+ if(!path.startsWith('/content/'))return false;
+ const slug=path.slice('/content/'.length);
+ return slug.length>=1&&slug.length<=90&&!/[^a-z0-9-]/.test(slug)&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
+}
+/** Keep canonical preview on allowed public product surfaces, never checkout/cart/admin. */
 export function localCartPreviewAllowed(route:string):boolean{
- const path=route.split('?')[0];return !path||path==='/'||/^\/(?:catalog|collections|search|products)(?:\/|$)/.test(path);
+ const path=route.split('?')[0];return !path||path==='/'||/^\/(?:catalog|collections|search|products)(?:\/|$)/.test(path)||publicContentReadingRoute(route);
+}
+/** A locally presented Add belongs to the exact route, including query, where it started. */
+export function localCartPreviewForOwner(ownerRoute:string|undefined,currentRoute:string):boolean{
+ return ownerRoute!==undefined&&ownerRoute===currentRoute&&localCartPreviewAllowed(currentRoute);
+}
+/** Content renders the same canonical preview only after its current reading visit
+ * has established ownership and cleared any prior visit's feedback. */
+export function contentCartPreviewMatches(route:string,scope:string,readyScope:string,previewRoute:string|undefined):boolean{
+ return !!scope&&scope===readyScope&&publicContentReadingRoute(route)&&localCartPreviewForOwner(previewRoute,route);
 }
 export function detachedSuccessAllowed(hash:string):boolean{
  const path=hash.replace(/^#/, '').split('?')[0];return !/^\/(?:cart|checkout|admin)(?:\/|$)/.test(path);

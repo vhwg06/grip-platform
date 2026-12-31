@@ -199,10 +199,47 @@ assert after["checkout_snapshot"]["commercial"]["coupon"]["code"]=="HELLO"
 assert_owned_promo(owned_promo_expected(a,{**automatic,"value":25},True))
 assert_owned_promo(owned_promo_expected(p,coupon,True,code="HELLO",minimum=1000,used=1))
 print("PASS authoritative checkout revalidation and failed rollback, two concurrent buyers/one redemption, idempotent replay, preserved historical line/coupon evidence")
+def assert_ship_quote_arithmetic(quote,free_id,base_prices):
+    # Reconcile only the already returned accepted SHIP checkout snapshot.
+    assert isinstance(quote,dict) and isinstance(quote.get("snapshot"),dict),"missing existing SHIP checkout quote snapshot"
+    snap=quote["snapshot"]
+    assert isinstance(snap.get("commercial"),dict) and isinstance(snap.get("fulfillment"),dict),"missing SHIP commercial or delivery projection"
+    commercial=snap["commercial"]; fulfillment=snap["fulfillment"]
+    fields=("regular_merchandise_vnd","automatic_discount_vnd","coupon_discount_vnd","shipping_vnd","shipping_discount_vnd","total_vnd")
+    assert all(type(commercial.get(k)) is int and commercial[k]>=0 for k in fields),"SHIP commercial money fields must be nonnegative integral VND"
+    gross=commercial["shipping_vnd"]; discount=commercial["shipping_discount_vnd"]
+    assert gross>0 and discount==gross and commercial["coupon_discount_vnd"]==0,"SHIP must reduce only the positive selected shipping fee"
+    assert fulfillment.get("id")=="hcm-delivery" and fulfillment.get("zone")=="HCM" and fulfillment.get("method")=="delivery" and type(fulfillment.get("fee_vnd")) is int and fulfillment["fee_vnd"]==gross,"SHIP fee differs from the selected delivery service"
+    coupon=commercial.get("coupon")
+    assert isinstance(free_id,str) and free_id and isinstance(coupon,dict) and coupon.get("id")==free_id and coupon.get("code")=="SHIP" and coupon.get("effect")=="free_shipping" and "coupon_error" in commercial and commercial["coupon_error"] is None,"missing exact normalized accepted SHIP coupon evidence"
+    expected={("moc","natural"),("noma","natural")}
+    assert isinstance(base_prices,dict) and set(base_prices)==expected and all(type(v) is int and v>0 for v in base_prices.values()),"missing earlier exact regular price fixture"
+    lines=commercial.get("lines")
+    assert isinstance(lines,list) and len(lines)==2,"expected two existing SHIP line selections"
+    seen=set(); regular=automatic=effective=0
+    for line in lines:
+        assert isinstance(line,dict) and isinstance(line.get("product_id"),str) and isinstance(line.get("variant_id"),str),"missing SHIP commercial line identity"
+        key=(line["product_id"],line["variant_id"])
+        assert key in expected and key not in seen and type(line.get("quantity")) is int and line["quantity"]==1,"SHIP line differs from existing selection and quantity fixture"
+        seen.add(key)
+        money_fields=("base_unit_vnd","effective_unit_vnd","automatic_vnd","coupon_vnd")
+        assert all(type(line.get(k)) is int and line[k]>=0 for k in money_fields),"SHIP line money fields must be nonnegative integral VND"
+        base=line["base_unit_vnd"]; net=line["effective_unit_vnd"]; qty=line["quantity"]
+        assert base==base_prices[key] and net<=base and line["automatic_vnd"]==(base-net)*qty and line["coupon_vnd"]==0,"SHIP line base, effective or discount arithmetic differs"
+        assert (line["automatic_vnd"]>0 if key==("moc","natural") else line["automatic_vnd"]==0),"SHIP must preserve the existing targeted automatic offer and unaffected control"
+        regular+=base*qty; automatic+=line["automatic_vnd"]; effective+=net*qty
+    assert seen==expected and commercial["regular_merchandise_vnd"]==regular and commercial["automatic_discount_vnd"]==automatic and regular-automatic==effective,"SHIP aggregate merchandise amounts do not reconcile"
+    payable=regular-automatic+gross-discount
+    assert commercial["total_vnd"]==payable==effective,"SHIP commercial payable must deduct the service fee exactly once"
+    assert type(snap.get("assembly_vnd")) is int and snap["assembly_vnd"]==0 and isinstance(snap.get("assembly_lines"),list) and not snap["assembly_lines"],"unexpected assembly charge or selection in existing SHIP quote"
+    assert type(snap.get("total_vnd")) is int and snap["total_vnd"]==payable,"accepted SHIP payable differs from reconciled commercial amount"
+
 free=create({"name":"Miễn vận chuyển","kind":"coupon","code":"SHIP","effect":"free_shipping","apply_to":"all"})
-toggle(free,"activate");value=draft(client(),"ship")["snapshot"]["commercial"];assert value["shipping_vnd"]>0 and value["shipping_discount_vnd"]==value["shipping_vnd"] and value["coupon_discount_vnd"]==0
+toggle(free,"activate");ship_quote=draft(client(),"ship");value=ship_quote["snapshot"]["commercial"];assert value["shipping_vnd"]>0 and value["shipping_discount_vnd"]==value["shipping_vnd"] and value["coupon_discount_vnd"]==0
+assert_ship_quote_arithmetic(ship_quote,free,{("moc","natural"):regular_catalog_moc["base_unit_vnd"],("noma","natural"):regular_catalog_noma["base_unit_vnd"]})
 owned_promo_ids.add(free)
 assert_owned_promo(owned_promo_expected(free,{"name":"Miễn vận chuyển","kind":"coupon","effect":"free_shipping","apply_to":"all"},True,code="SHIP"))
 print("PASS own Promotion detail: normalized rule fields, inactive edits, activation, unchanged rejected edit, current value and usage, free shipping defaults.",flush=True)
 print("PASS free shipping uses the accepted service fee only")
+print("PASS existing accepted SHIP quote reconciles exact two merchandise lines, selected delivery discount and payable once")
 print("PASS regular Catalog list/detail price and identity invariant before activation, active 10 percent, deactivation and edited/reactivated 25 percent configuration; distinct observed 10 percent automatic card price with unaffected model control; no 25 percent effective-price claim")

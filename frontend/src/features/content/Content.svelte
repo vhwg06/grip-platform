@@ -1,5 +1,9 @@
 <script lang="ts">
- import {tick} from 'svelte';
+ import {tick,onDestroy} from 'svelte';
+ import CartPreview from '../storefront/CartPreview.svelte';
+ import {localCartPreview,closeCartPreviewForRoute} from '../storefront/pending-add';
+ import {contentCartPreviewMatches} from '../storefront/purchase-confirmation';
+ import {isLive} from '../../lib/api-config';
  import {contentApi} from './repository';
  import {findPublic,kinds,taxonomy,type CategoryOption,type PublicItem,type Kind} from './domain';
  import {listCatalog} from '../storefront/repository';
@@ -25,6 +29,9 @@
  let error=$derived(contentOutcome.key===publicKey&&contentOutcome.status==='failed'?contentOutcome.message||'Không tải được nội dung.':'');
  let doc=$derived(contentOutcome.key===publicKey&&contentOutcome.status==='ready'?items.find(i=>i.slug===slug):undefined);
  let detailScope=$derived(!isAdmin&&slug&&doc?readingCatalogVisitKey(path,publicKey,contentOutcome.visit,doc.id):'');
+ let previousPreviewScope='',previousPreviewRoute='';let readyPreviewScope=$state('');
+ $effect(()=>{const scope=detailScope,route=path;if(previousPreviewScope!==scope){if(previousPreviewScope)closeCartPreviewForRoute(previousPreviewRoute);if(scope)closeCartPreviewForRoute(route)}readyPreviewScope=scope;previousPreviewScope=scope;previousPreviewRoute=route;});
+ onDestroy(()=>{if(previousPreviewScope)closeCartPreviewForRoute(previousPreviewRoute)});
  let demand=$derived(readingCatalogDemand(detailScope?doc?.blocks??[]:[]));
  let productRetry=$state(0),categoryRetry=$state(0);
  let productKey=$derived(detailScope&&demand.productIds.length?JSON.stringify([detailScope,productRetry]):'');
@@ -117,6 +124,7 @@
  </section>
  </div>
 {/if}
+{#if $localCartPreview&&contentCartPreviewMatches(path,detailScope,readyPreviewScope,$localCartPreview.route)}<CartPreview live={isLive} preview={$localCartPreview} onClose={()=>closeCartPreviewForRoute(path)}/>{/if}
 <style>
  .hub{max-width:1440px;margin:auto;background:var(--surface);padding:20px 48px 64px;min-height:calc(100vh - 72px);overflow-wrap:anywhere}.hub h1{font:var(--page-heading);margin:0}.hub h2{font:600 22px/28px var(--font);margin:0 0 12px}.hub h3{font:600 18px/24px var(--font);margin:0 0 8px}.label{font:var(--label);color:var(--accent);margin:0 0 12px}
  .page-intro{display:flex;align-items:center;gap:24px;justify-content:space-between;margin:0 0 12px}.crumb{font:var(--label);color:var(--muted);margin:0 0 32px}.crumb a{color:inherit}.intro-desc,.result-count{font:400 14px/20px var(--font);color:var(--muted);margin:0 0 16px}.result-count{flex-shrink:0;margin:0}

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import {onMount,untrack,tick} from 'svelte';
+  import {onMount,onDestroy,untrack,tick} from 'svelte';
+  import {defaultReplacementParentReadCurrent,defaultReplacementParentReadback,type DefaultReplacementParentRequest,type DefaultReplacementParentReadback} from './defaultVariantReplacement';
   import Merchandising from './Merchandising.svelte';
   import StorefrontPreview from './StorefrontPreview.svelte';
   import CatalogScopeSummary from './CatalogScopeSummary.svelte';
@@ -28,9 +29,10 @@
   let creating=$derived(editId==='new'),notFound=$state(false);
   let filtered=$derived(filterProducts(rows,q,status));
   let store:ReturnType<typeof makeCatalogRepository>;
-  let initialised=$state(false),loadSeq=0;
+  let initialised=$state(false),loadSeq=0,typedRefreshSeq=0,productAlive=true;
   const statuses:ProductStatus[]=['draft','published','archived'];
   onMount(()=>{try{store=makeCatalogRepository(window.localStorage);}catch{store=makeCatalogRepository();} initialised=true;});
+  onDestroy(()=>{productAlive=false;typedRefreshSeq++;});
   function showError(e:unknown){if(e instanceof ApiError && e.status===401){unauthorized();return;}error=e instanceof Error?e.message:'Không thể hoàn tất thao tác.';}
   async function load(id:string,keepEditor=false){
     const seq=++loadSeq; ++readinessSeq;mediaMutation=null;readiness=null;readinessMap={};readinessError='';readinessBusy=false;typedKnown=false;typedRevision=0;loading=true;error='';notFound=false;confirmRemove=false;preview=false;selected=[];bulk=undefined;
@@ -63,7 +65,27 @@
       if(creating)location.hash='/admin/products/'+encodeURIComponent(saved.id);else await load(editId,!nextStatus&&draft.status==='published');
     }catch(e){if(e instanceof ApiError&&e.readiness){readiness=e.readiness;confirmRemove=false;error='PRODUCT_NOT_PUBLISHABLE · Sản phẩm chưa đủ điều kiện đăng bán.';}else{showError(e);confirmRemove=false;}}finally{busy=false;}
   }
-  async function refreshTyped(){try{const fresh=(await api.products()).find(x=>x.id===editId);if(fresh){rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;savedImage=fresh.image;await refreshReadiness(editId);}}catch(e){showError(e);}}
+  function refreshTyped():Promise<void>;
+  function refreshTyped(request:DefaultReplacementParentRequest):Promise<DefaultReplacementParentReadback|void>;
+  async function refreshTyped(request?:DefaultReplacementParentRequest):Promise<DefaultReplacementParentReadback|void>{
+    const read=++typedRefreshSeq;
+    if(request){
+      // The atomic replacement needs the actual returned default ID from its
+      // existing parent read, not a late editId lookup or incidental prop.
+      const scope={productId:editId,loadSequence:loadSeq,refreshSequence:read};
+      const context=()=>({productId:editId,loadSequence:loadSeq,refreshSequence:typedRefreshSeq,alive:productAlive,live,loading});
+      if(request.productId!==scope.productId||!defaultReplacementParentReadCurrent(scope,context()))return;
+      try{
+        const fresh=(await api.products()).find(x=>x.id===scope.productId);
+        const result=defaultReplacementParentReadback(request,scope,context(),fresh);
+        if(!result||!fresh)return;
+        rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;savedImage=fresh.image;await refreshReadiness(scope.productId);
+        if(defaultReplacementParentReadCurrent(scope,context()))return result;
+      }catch(e){if(defaultReplacementParentReadCurrent(scope,context()))showError(e);}
+      return;
+    }
+    try{const fresh=(await api.products()).find(x=>x.id===editId);if(fresh){rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;savedImage=fresh.image;await refreshReadiness(editId);}}catch(e){showError(e);}
+  }
   async function togglePreview(){preview=!preview;await tick();if(preview){window.scrollTo({top:0,behavior:'instant'});document.getElementById('preview-heading')?.focus({preventScroll:true});}else{const trigger=workspaceMode==='lifecycle'?'lifecycle-preview-trigger':workspaceMode==='editor'?'product-preview-trigger':'readiness-heading';document.getElementById(trigger)?.focus({preventScroll:true});}}
   async function showReadiness(){workspaceMode='readiness';confirmRemove=false;await tick();window.scrollTo({top:0,behavior:'instant'});document.getElementById('readiness-heading')?.focus({preventScroll:true});await refreshReadiness(editId);}
   async function showEditor(){workspaceMode='editor';confirmRemove=false;await tick();window.scrollTo({top:0,behavior:'instant'});document.getElementById('workspace-heading')?.focus({preventScroll:true});}
