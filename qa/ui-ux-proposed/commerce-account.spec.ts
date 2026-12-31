@@ -132,8 +132,11 @@ async function attachPublicCapture(page:Page,info:TestInfo,e:Evidence,fields:rea
   verifyAnonymous();await checkPublicShell(page,e);
   if(verifyState)await verifyState();
   for(const field of fields)if(!await field.evaluate(el=>(el as HTMLInputElement).value===''))fixtureBlocked(e,'PUBLIC_FORM_NOT_BLANK');
+  await observeViewport(page,e);
+  if(page.url()!==origin+e.route)fixtureBlocked(e,'EXPECTED_PUBLIC_FORM_ROUTE_UNAVAILABLE');
   const width=bytes.readUInt32BE(16),height=bytes.readUInt32BE(20);
   const dimensionsMatch=width===e.figma.native.width&&height===e.figma.native.height;
+  verifyAnonymous();
   e.actual={width,height};e.dimensionsMatch=dimensionsMatch;
   e.visual=dimensionsMatch?'UNVERIFIED':'PARTIAL';
   e.visualReason=dimensionsMatch?'SAME_STATE_REFERENCE_DIFF_NOT_PERFORMED':'CAPTURE_REFERENCE_DIMENSIONS_DIFFER';
