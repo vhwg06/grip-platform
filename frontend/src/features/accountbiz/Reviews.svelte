@@ -60,7 +60,7 @@
  {:else if submissionRecovery==='checking'}<p class="warning" role="alert">Chưa xác nhận được kết quả gửi đánh giá. Bản nháp vẫn được giữ.</p><Button variant="secondary" disabled={busy||!product} onclick={checkEligibility}>Kiểm tra lại kết quả</Button>
  {:else if !composing}<Button onclick={()=>{submitError='';fieldErrors={};composing=true}}>Viết đánh giá</Button>
  {:else}<form class="panel stack" novalidate onsubmit={submit}><h2>Viết đánh giá</h2>
- <fieldset aria-describedby={fieldErrors.rating?formId+'-rating-error':undefined}><legend>Trải nghiệm của bạn</legend><div class="row">{#each [1,2,3,4,5] as n}<label><input type="radio" name="rating" value={n} required bind:group={rating} aria-invalid={fieldErrors.rating?'true':undefined} aria-describedby={fieldErrors.rating?formId+'-rating-error':undefined} onchange={()=>clearFieldError('rating')}/> {n} sao</label>{/each}</div>
+ <fieldset aria-describedby={fieldErrors.rating?formId+'-rating-error':undefined}><legend>Trải nghiệm của bạn</legend><div class="row">{#each [1,2,3,4,5] as n}<label><input type="radio" name="rating" value={n} required bind:group={rating} aria-describedby={fieldErrors.rating?formId+'-rating-error':undefined} onchange={()=>clearFieldError('rating')}/> {n} sao</label>{/each}</div>
  {#if fieldErrors.rating}<small class="warning" id={formId+'-rating-error'}>{fieldErrors.rating}</small>{/if}</fieldset>
  <Input label="Tiêu đề (không bắt buộc)" id={formId+'-title'} name="title" bind:value={title} error={fieldErrors.title} aria-describedby={formId+'-title-help'} oninput={()=>clearFieldError('title')}/>
  <small id={formId+'-title-help'}>Tối đa 140 ký tự.</small>
