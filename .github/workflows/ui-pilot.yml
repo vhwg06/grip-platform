@@ -62,10 +62,15 @@ jobs:
           node-version: 24.24.0
       - name: Install the locked pilot dependencies
         working-directory: qa/ui-pilot
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: |
+          node --version
+          npm --version
+          npm ci --ignore-scripts --no-audit --no-fund
       - name: Install the pinned Playwright Chromium and standard dependencies
         working-directory: qa/ui-pilot
-        run: ./node_modules/.bin/playwright install --with-deps chromium
+        run: |
+          ./node_modules/.bin/playwright --version
+          ./node_modules/.bin/playwright install --with-deps chromium
       - name: Build and start isolated synthetic GRIP on runner loopback
         id: fixture
         shell: bash
@@ -73,6 +78,8 @@ jobs:
           set -euo pipefail
           test ! -e .env
           ./scripts/init-env.sh
+          printf 'PILOT_FIXTURE_CREATED=true\n' >> "$GITHUB_ENV"
+          docker compose version
           docker compose up --build -d --wait --wait-timeout 180
           curl --fail --silent --show-error --max-time 10 http://127.0.0.1:4173/readyz >/dev/null
       - name: Run the approved read-only public UI pilot
@@ -97,7 +104,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -f .env ]; then
+          if [ "${PILOT_FIXTURE_CREATED:-}" = true ] && [ -f .env ]; then
             docker compose down --volumes --remove-orphans
             rm -f .env
           fi
