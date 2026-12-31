@@ -1,0 +1,207 @@
+import { test, type Browser, type Page, type Locator } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { PNG } from 'pngjs';
+import pixelmatch from 'pixelmatch';
+
+type Status = 'PASS_SCOPED' | 'FAIL' | 'UNTESTED' | 'FIXTURE_BLOCKED';
+type Visual = 'PARTIAL' | 'UNTESTED' | 'FIXTURE_BLOCKED';
+type Box = { x:number; y:number; width:number; height:number };
+export type PilotCase = {
+  id:string; lane:'storefront'|'account'|'content-admin'; node:string; srs:string;
+  native:{width:number;height:number}; viewport:{width:number;height:number};
+  scope:'page'|'panel'; fixture:string;
+};
+type Check = {name:string;passed:boolean;observed:boolean|number|null};
+type Evidence = {
+  schema:number; caseId:string; lane:string; candidateSha:string; candidateTree:string;
+  referenceTree:string; nodeId:string; srs:string; fixture:string;
+  functional:Status; visual:Visual; accessibility:Status;
+  viewport:{width:number;height:number;deviceScaleFactor:number};
+  capture:{scope:string;width:number;height:number;box:Box|null;sha256:string}|null;
+  reference:{path:string;sha256:string;renderSha256:string;width:number;height:number;format:'SVG_DERIVED_PNG'}|null;
+  comparison:{changedPixels:number;totalPixels:number;ratio:number;threshold:number;dimensionsMatch:boolean;autoWithinThreshold:boolean}|null;
+  checks:Check[]; axe:{id:string;impact:string|null;nodeCount:number}[];
+  network:{blockedExternal:number;blockedMutation:number}; blockReason:string|null;
+};
+export type PilotContext = {
+  page:Page;
+  check:(name:string,passed:boolean,observed?:boolean|number|null)=>boolean;
+  visible:(name:string,locator:Locator)=>Promise<boolean>;
+  block:(reason:string)=>never;
+};
+type CaptureTarget = {panel?:Locator; afterCapture?:()=>Promise<void>};
+class FixtureBlocked extends Error {}
+const output=path.resolve(process.cwd(),'test-results/pilot');
+const designRoot=path.resolve(process.cwd(),'../../figma');
+const productOrigin='http://127.0.0.1:4173';
+const sha=(buf:Buffer)=>createHash('sha256').update(buf).digest('hex');
+const MAX_REFERENCE_BYTES=40*1024*1024;
+const MAX_PIXELS=16_000_000;
+const THRESHOLD=0.1;
+const REVIEW_RATIO=0.001;
+const isHex=(s:unknown)=>typeof s==='string'&&/^[0-9a-f]{40}$/.test(s);
+const imageName=(c:PilotCase,kind:string)=>path.join(output,c.id+'.'+kind+'.png');
+
+function initial(c:PilotCase):Evidence{
+  const candidateSha=process.env.PILOT_CANDIDATE_SHA;
+  const candidateTree=process.env.PILOT_CANDIDATE_TREE;
+  const referenceTree=process.env.PILOT_REF_TREE;
+  if(!isHex(candidateSha)||!isHex(candidateTree)||!isHex(referenceTree))throw Error('Missing verified pilot commit/tree identity');
+  if(!/^[a-z0-9-]+$/.test(c.id)||!/^\d+:\d+$/.test(c.node))throw Error('Invalid static case identity');
+  return {schema:1,caseId:c.id,lane:c.lane,candidateSha:candidateSha!,candidateTree:candidateTree!,referenceTree:referenceTree!,
+    nodeId:c.node,srs:c.srs,fixture:c.fixture,functional:'UNTESTED',visual:'UNTESTED',accessibility:'UNTESTED',
+    viewport:{...c.viewport,deviceScaleFactor:1},capture:null,reference:null,comparison:null,checks:[],axe:[],
+    network:{blockedExternal:0,blockedMutation:0},blockReason:null};
+}
+async function saveEvidence(c:PilotCase,e:Evidence){
+  await mkdir(output,{recursive:true});
+  await writeFile(path.join(output,c.id+'.evidence.json'),JSON.stringify(e,null,2)+'\n');
+}
+export async function recordBlocked(c:PilotCase,reason:string){
+  const e=initial(c);
+  e.functional=e.accessibility='FIXTURE_BLOCKED';e.visual='FIXTURE_BLOCKED';e.blockReason=reason;
+  await saveEvidence(c,e);
+  test.skip(true,reason);
+}
+
+/** Original exported SVG only. No network fetch, script, foreign content or external references.
+ * An unsupported or very large reference is blocked, not replaced with app pixels. */
+function selfContainedSvg(svg:string):boolean{
+  if(!/<svg(?:\s|>)/i.test(svg)||/<!DOCTYPE|<!ENTITY|<\s*(?:script|foreignObject|iframe|object|embed)\b|(?:\s)on[a-z]+\s*=|@import/i.test(svg))return false;
+  const allowed=(value:string)=>value.startsWith('#')||/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,/i.test(value);
+  for(const match of svg.matchAll(/(?:\b(?:href|src))\s*=\s*["']([^"']*)["']/gi))if(!allowed(match[1].trim()))return false;
+  for(const match of svg.matchAll(/url\(\s*(['"]?)(.*?)\1\s*\)/gi))if(!allowed(match[2].trim()))return false;
+  return true;
+}
+type ManifestNode={id:string;category:string;status:string;format:string;outputPath:string;bounds:{width:number;height:number}};
+let manifestPromise:Promise<{nodes:ManifestNode[]}>|undefined;
+async function renderReference(browser:Browser,c:PilotCase,e:Evidence):Promise<Buffer|undefined>{
+  try{
+    const manifest=await (manifestPromise??=readFile(path.join(designRoot,'meta/manifest.json'),'utf8').then(JSON.parse));
+    const node=manifest.nodes.find(item=>item.id===c.node);
+    if(!node||!['screen','state'].includes(node.category)||node.status!=='exported'||node.format!=='SVG'||
+      node.bounds.width!==c.native.width||node.bounds.height!==c.native.height||!node.outputPath.endsWith('.svg'))return;
+    const root=await realpath(designRoot);
+    const input=await realpath(path.join(root,node.outputPath));
+    if(!input.startsWith(root+path.sep))return;
+    const meta=await stat(input);
+    if(!meta.isFile()||meta.size>MAX_REFERENCE_BYTES||c.native.width*c.native.height>MAX_PIXELS)return;
+    const bytes=await readFile(input);
+    if(!selfContainedSvg(bytes.toString('utf8')))return;
+    const ref=await browser.newContext({viewport:c.native,deviceScaleFactor:1,offline:true,serviceWorkers:'block'});
+    try{
+      await ref.route('**/*',route=>route.request().url().startsWith('data:')?route.continue():route.abort());
+      const p=await ref.newPage();
+      await p.setContent('<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'"></head><body style="margin:0;background:white"><img alt="" style="display:block" src="data:image/svg+xml;base64,'+bytes.toString('base64')+'"></body></html>',{waitUntil:'load',timeout:60000});
+      const size=await p.locator('img').evaluate(async element=>{
+        const image=element as HTMLImageElement;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};
+      });
+      if(size.width!==c.native.width||size.height!==c.native.height)return;
+      const raster=await p.screenshot({type:'png',scale:'css',animations:'disabled',caret:'hide'});
+      const png=PNG.sync.read(raster);
+      if(png.width!==size.width||png.height!==size.height)return;
+      e.reference={path:node.outputPath,sha256:sha(bytes),renderSha256:sha(raster),width:png.width,height:png.height,format:'SVG_DERIVED_PNG'};
+      await writeFile(imageName(c,'reference'),raster);return raster;
+    }finally{await ref.close();}
+  }catch{return;}
+}
+function padded(png:PNG,width:number,height:number){
+  const out=new PNG({width,height});out.data.fill(255);
+  // Preserve original pixel coordinates and dimensions; no resizing.
+  PNG.bitblt(png,out,0,0,png.width,png.height,0,0);return out;
+}
+async function compare(c:PilotCase,e:Evidence,actual:Buffer,expected:Buffer){
+  const a=PNG.sync.read(actual),b=PNG.sync.read(expected);
+  const width=Math.max(a.width,b.width),height=Math.max(a.height,b.height);
+  if(width*height>MAX_PIXELS)return;
+  const dimensionsMatch=a.width===b.width&&a.height===b.height;
+  const lhs=dimensionsMatch?a:padded(a,width,height),rhs=dimensionsMatch?b:padded(b,width,height);
+  const diff=new PNG({width,height});
+  const changedPixels=pixelmatch(rhs.data,lhs.data,diff.data,width,height,{threshold:THRESHOLD,includeAA:false});
+  const totalPixels=width*height,ratio=changedPixels/totalPixels;
+  e.comparison={changedPixels,totalPixels,ratio,threshold:THRESHOLD,dimensionsMatch,
+    autoWithinThreshold:dimensionsMatch&&ratio<=REVIEW_RATIO};
+  await writeFile(imageName(c,'diff'),PNG.sync.write(diff));
+  // Always requires independent human acceptance of same fixture, visual differences and content.
+  e.visual='PARTIAL';
+}
+async function capture(c:PilotCase,e:Evidence,page:Page,panel?:Locator):Promise<Buffer|undefined>{
+  try{
+    let actual:Buffer,box:Box|null=null,scope:string='page';
+    if(c.scope==='panel'&&panel&&await panel.isVisible()){
+      await panel.scrollIntoViewIfNeeded();
+      box=await panel.boundingBox();
+      actual=await panel.screenshot({type:'png',scale:'css',animations:'disabled',caret:'hide',timeout:20000});scope='panel';
+    }else{
+      const size=await page.evaluate(()=>({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}));
+      if(size.width*size.height>MAX_PIXELS)return;
+      actual=await page.screenshot({type:'png',fullPage:true,scale:'css',animations:'disabled',caret:'hide',timeout:20000});
+      if(c.scope==='panel')scope='page-fallback';
+    }
+    const png=PNG.sync.read(actual);
+    if(png.width*png.height>MAX_PIXELS)return;
+    e.capture={scope,width:png.width,height:png.height,box,sha256:sha(actual)};
+    await writeFile(imageName(c,'actual'),actual);return actual;
+  }catch{return;}
+}
+
+/** All normal product interaction is loopback-only, and no state-changing request is allowed.
+ * Catalog resolve is an explicitly documented read-like POST for exact configuration. */
+async function enforceReadOnly(page:Page,e:Evidence){
+  await page.context().route('**/*',async route=>{
+    const r=route.request(),u=new URL(r.url());
+    if(u.protocol==='data:'||u.protocol==='about:')return route.continue();
+    if(u.origin!==productOrigin){e.network.blockedExternal++;return route.abort();}
+    const method=r.method();
+    if(['GET','HEAD','OPTIONS'].includes(method)||
+       (method==='POST'&&/^\/api\/v1\/catalog\/products\/[a-zA-Z0-9_-]+\/resolve$/.test(u.pathname)))return route.continue();
+    e.network.blockedMutation++;return route.abort();
+  });
+}
+export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(ctx:PilotContext)=>Promise<CaptureTarget|void>){
+  const e=initial(c);
+  await mkdir(output,{recursive:true});
+  await page.setViewportSize(c.viewport);
+  await enforceReadOnly(page,e);
+  const check=(name:string,passed:boolean,observed:boolean|number|null=null)=>{
+    e.checks.push({name,passed,observed});return passed;
+  };
+  const visible=async(name:string,locator:Locator)=>{
+    try{await locator.waitFor({state:'visible',timeout:12000});return check(name,true,true);}
+    catch{return check(name,false,false);}
+  };
+  const block=(reason:string):never=>{throw new FixtureBlocked(reason);};
+  let target:CaptureTarget|void=undefined;
+  try{
+    target=await exercise({page,check,visible,block});
+    await page.evaluate(()=>document.fonts.ready);
+    const width=await page.evaluate(()=>document.documentElement.scrollWidth);
+    check('document-horizontal-reflow',width<=c.viewport.width+1,width);
+    try{
+      const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      e.axe=scan.violations.map(v=>({id:v.id,impact:v.impact??null,nodeCount:v.nodes.length}));
+      e.accessibility=e.axe.length?'FAIL':'PASS_SCOPED';
+    }catch{e.accessibility='UNTESTED';}
+    const actual=await capture(c,e,page,target?.panel);
+    const expected=await renderReference(browser,c,e);
+    if(actual&&expected&&e.capture?.scope===c.scope)await compare(c,e,actual,expected);
+    else {e.visual='FIXTURE_BLOCKED';e.blockReason='REFERENCE_OR_CAPTURE_UNAVAILABLE';}
+    await target?.afterCapture?.();
+    e.functional=e.checks.length>0&&e.checks.every(r=>r.passed)?'PASS_SCOPED':'FAIL';
+    if(e.network.blockedMutation){e.functional='UNTESTED';e.blockReason='OUT_OF_SCOPE_REQUEST_BLOCKED';}
+    if(e.network.blockedExternal){e.visual='FIXTURE_BLOCKED';e.blockReason='EXTERNAL_ASSET_BLOCKED';}
+  }catch(err){
+    if(err instanceof FixtureBlocked){
+      e.functional=e.visual=e.accessibility='FIXTURE_BLOCKED';e.blockReason=err.message;
+      await saveEvidence(c,e);test.skip(true,err.message);return;
+    }
+    e.functional='FAIL';e.blockReason='PILOT_EXPECTED_STATE_NOT_REACHED';
+    // Do not upload DOM, request bodies, console or any raw exception (which may include unrelated data).
+    if(page.url().startsWith(productOrigin+'/'))await capture(c,e,page,target?.panel);
+  }
+  await saveEvidence(c,e);
+  if(e.functional!=='PASS_SCOPED'||e.accessibility==='FAIL')throw Error('Pilot scoped functional/a11y evidence requires review: '+c.id);
+}
