@@ -16,6 +16,68 @@ def request(c,method,path,body=None,want=200,extra=None):
     return json.loads(raw) if raw else None
 user,guest,other,staff,support=client(),client(),client(),client(),client()
 def login(c,email=None):return request(c,"POST","/auth/login",{"email":email or os.environ["GRIP_TEST_EMAIL"],"password":os.environ["GRIP_TEST_PASSWORD"]})
+# This reader strengthens only the existing same-owner order detail GET
+# following the existing Account profile edit, not placement or other flows.
+class OwnedSnapshotNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def exact_snapshot_json(current, placed):
+    # Python's ordinary equality treats bool/int and int/float as equal.
+    # Preserve exact JSON value types throughout the historical snapshot.
+    if type(current) is not type(placed):
+        return False
+    if isinstance(current,dict):
+        return current.keys()==placed.keys() and all(exact_snapshot_json(current[k],placed[k]) for k in current)
+    if isinstance(current,list):
+        return len(current)==len(placed) and all(exact_snapshot_json(a,b) for a,b in zip(current,placed))
+    return current==placed
+
+def assert_owned_order_snapshot(owner, placed):
+    stable=("id","code","created_at","items","total_vnd","checkout_snapshot",
+            "customer_name","phone","customer_email","delivery_address","payment_method","note")
+    assert isinstance(placed,dict) and all(k in placed for k in stable), "missing original synthetic purchase snapshot fixture"
+    assert isinstance(placed["items"],list) and len(placed["items"])==2 and isinstance(placed["checkout_snapshot"],dict), "missing original synthetic two-line purchase fixture"
+    assert type(placed["total_vnd"]) is int and (placed["customer_email"] is None or isinstance(placed["customer_email"],str)), "invalid original purchase snapshot fixture"
+    try:
+        order_id=placed["id"]
+        valid_id=isinstance(order_id,str) and str(uuid.UUID(order_id))==order_id
+        parts=urllib.parse.urlsplit(base)
+        loopback=(parts.scheme=="http" and parts.hostname in ("127.0.0.1","localhost")
+                  and parts.username is None and parts.password is None
+                  and parts.port is not None and 1<=parts.port<=65535
+                  and parts.path=="/api/v1" and not parts.query and not parts.fragment)
+    except (ValueError,TypeError):
+        valid_id=loopback=False
+    assert valid_id and loopback, "owned order read requires original fixture identity and exact loopback API base"
+    owner_processors=[h for h in owner.handlers if isinstance(h,urllib.request.HTTPCookieProcessor)]
+    assert len(owner_processors)==1, "missing existing owner session processor"
+    reader=urllib.request.build_opener(urllib.request.ProxyHandler({}),
+        urllib.request.HTTPCookieProcessor(owner_processors[0].cookiejar),OwnedSnapshotNoRedirect())
+    url=base+"/orders/"+order_id
+    req=urllib.request.Request(url,method="GET",headers={"Accept":"application/json"})
+    try:
+        with reader.open(req,timeout=8) as res:
+            status=res.status
+            same_target=res.geturl()==url
+            body=res.read(65537)
+    except urllib.error.HTTPError as exc:
+        status=exc.code
+        exc.close()
+        raise AssertionError("owned order snapshot HTTP status "+str(status)) from None
+    except Exception:
+        raise AssertionError("owned order snapshot read failed") from None
+    assert status==200 and same_target, "owned order snapshot unexpected response"
+    assert len(body)<=65536, "owned order snapshot exceeds fixture response bound"
+    try:
+        current=json.loads(body)
+    except ValueError:
+        raise AssertionError("owned order snapshot invalid JSON") from None
+    assert isinstance(current,dict) and all(k in current for k in stable), "owned order snapshot missing documented fields"
+    # Compare purchase-time facts, not dynamic lifecycle flags/status. Report
+    # only fixed labels, never the synthetic buyer/contact/address or IDs.
+    assert all(exact_snapshot_json(current[k],placed[k]) for k in stable), "owned order purchase snapshot changed after profile edit"
+
 def ok(name):print("PASS",name,flush=True)
 assert request(user,"GET","/products")[0]["id"]=="moc"
 p=request(user,"GET","/products/moc");assert "stock" not in p and "stock" not in p["variants"][0] and p["default_variant_id"]=="natural"
@@ -55,7 +117,9 @@ def checkout(c,items,extra=None):
 items=[{"product_id":"moc","variant_id":"natural","quantity":1},{"product_id":"moc","variant_id":"dark","quantity":1}]
 order=checkout(user,items);assert len(order["items"])==2 and {x["variant_id"] for x in order["items"]}=={"natural","dark"}
 od="/orders/"+order["id"];request(other,"GET",od,want=404);assert order["can_cancel"] and not order["can_return"]
-before=order["items"];request(user,"PATCH","/me/profile",{"display_name":"Changed","phone":"0900000999"});assert request(user,"GET",od)["items"]==before
+before=order["items"];request(user,"PATCH","/me/profile",{"display_name":"Changed","phone":"0900000999"})
+assert_owned_order_snapshot(user,order)
+ok("owned order purchase, buyer and delivery snapshot unchanged after profile edit")
 request(user,"POST",od+"/returns",{"line_id":before[0]["line_id"],"quantity":1,"reason":"Không phù hợp"},409)
 for status in ["confirmed","shipping","delivered"]:request(staff,"PATCH","/admin"+od,{"status":status})
 assert request(user,"GET",od)["can_return"] and not request(user,"GET",od)["can_cancel"]

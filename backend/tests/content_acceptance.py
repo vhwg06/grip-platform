@@ -88,6 +88,43 @@ slug='edition-'+uuid.uuid4().hex[:12]
 doc={'title':'Bản thử nghiệm','slug':slug,'kind':'guide','summary':'Một quy trình được kiểm thử.','tags':['Phòng khách',tag],'blocks':[{'kind':'heading','value':'Bắt đầu'},{'kind':'product','value':'moc'},{'kind':'media','value':media,'alt':'Ảnh minh họa thử nghiệm'}]}
 row=req(staff,'POST','/admin/content',doc); target='/admin/content/'+row['id']; detail='/content/'+slug
 assert row['status']=='draft'
+
+# CNT-ADM-EDT-002/003/004, CNT-PUB-001/002/004, CNT-MED-001,
+# CNT-A11Y-001 and CNT-ARC-001/002: the editor's own saved document and
+# owned synthetic media must read back exactly through ordinary staff GETs.
+# The exact local API base was already validated by the discovery helper.
+class StaffDetailNoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,*args,**kwargs):
+  return None
+editor_jar=next(h.cookiejar for h in staff.handlers if isinstance(h,urllib.request.HTTPCookieProcessor))
+editor_read_client=urllib.request.build_opener(urllib.request.ProxyHandler({}),StaffDetailNoRedirect(),urllib.request.HTTPCookieProcessor(editor_jar))
+owned_media_path='/admin/editorial-media/'+media[6:]
+def own_editor_response(path,accept,limit):
+ assert (path,accept,limit) in ((target,'application/json',64*1024),(owned_media_path,'image/png',512*1024)),'unexpected staff fixture projection'
+ try:
+  q=urllib.request.Request(base+path,method='GET',headers={'Accept':accept})
+  with editor_read_client.open(q,timeout=8) as response:
+   assert response.status==200,'staff fixture readback was not successful'
+   payload=response.read(limit+1)
+   assert len(payload)<=limit,'staff fixture readback exceeded the response cap'
+   return payload,response.headers.get_content_type()
+ except (urllib.error.URLError,OSError):
+  raise AssertionError('staff fixture readback failed') from None
+
+def assert_own_editor_document(ack,expected,status,dirty,rank):
+ payload,mime=own_editor_response(target,'application/json',64*1024)
+ assert mime=='application/json','staff fixture detail MIME mismatch'
+ try: saved=json.loads(payload)
+ except (ValueError,UnicodeError):raise AssertionError('staff fixture detail did not return valid JSON') from None
+ assert isinstance(saved,dict),'staff fixture detail shape mismatch'
+ assert saved['id']==ack['id'] and saved['revision']==ack['revision'],'staff fixture detail identity or revision mismatch'
+ assert saved['status']==status and saved['has_draft_changes'] is dirty and saved['featured_rank']==rank,'staff fixture lifecycle or draft state mismatch'
+ for field in ('slug','kind','title','summary','tags','blocks'):
+  assert saved[field]==expected[field],'staff fixture working document mismatch: '+field
+ for field in ('seo_title','seo_description'):
+  assert saved[field]==expected.get(field,''),'staff fixture SEO default mismatch: '+field
+
+assert_own_editor_document(row,doc,'draft',True,None)
 req(staff,'POST','/admin/content',{**doc,'slug':slug+'-bad-tag','tags':['not approved']},422)
 
 req(public,'GET',detail,expected=404)
@@ -99,6 +136,7 @@ row=req(staff,'POST',target+'/publish',{'revision':row['revision']});assert req(
 assert_discovery(row['id'],slug,discovery_fields(doc))
 assert raw(public,'GET',media_url)[0]==png
 row=req(staff,'PUT',target+'/feature',{'revision':row['revision'],'featured_rank':2});assert req(public,'GET',detail)['featured_rank']==2
+assert_own_editor_document(row,doc,'published',False,2)
 related=req(staff,'POST','/admin/content',{**doc,'slug':slug+'-related','blocks':[{'kind':'related','value':row['id']}]})
 related_target='/admin/content/'+related['id']
 related=req(staff,'POST',related_target+'/publish',{'revision':related['revision']})
@@ -110,9 +148,13 @@ req(staff,'POST',related_target+'/publish',{'revision':related['revision']},422)
 
 invalid={**doc,'title':'Nội dung đang sửa','blocks':[{'kind':'product','value':'gone'}]}
 row=req(staff,'PUT',target,{**invalid,'revision':row['revision']});assert row['has_draft_changes']
+assert_own_editor_document(row,invalid,'published',True,2)
 assert req(public,'GET',detail)['title']==doc['title']
 assert_discovery(row['id'],slug,discovery_fields(doc,2),control,ranked=True)
 req(staff,'POST',target+'/publish',{'revision':row['revision']},422);assert req(public,'GET',detail)['title']==doc['title']
+assert_own_editor_document(row,invalid,'published',True,2)
+owned_png,owned_mime=own_editor_response(owned_media_path,'image/png',512*1024)
+assert owned_mime=='image/png' and owned_png==png,'staff fixture media bytes or MIME changed'
 assert_discovery(row['id'],slug,discovery_fields(doc,2),control,ranked=True)
 req(staff,'PUT',target,{**doc,'revision':row['revision']-1},409)
 row=req(staff,'PUT',target,{**doc,'title':'Bản đã duyệt','revision':row['revision']})
@@ -129,13 +171,16 @@ time.sleep(2.15)
 assert req(public,'GET',detail)['title']=='Bản đã duyệt'
 assert_discovery(row['id'],slug,discovery_fields({**doc,'title':'Bản đã duyệt'}),control)
 row=req(staff,'GET',target);assert row['has_draft_changes']
+assert_own_editor_document(row,{**doc,'title':'Thay đổi chưa xuất bản'},'published',True,None)
 row=req(staff,'PUT',target+'/schedule',{'revision':row['revision'],'publish_at':None,'unpublish_at':when(2)})
 time.sleep(2.15);req(public,'GET',detail,expected=404)
 assert_discovery(row['id'],slug,control=control)
 row=req(staff,'GET',target);assert row['status']=='unpublished'
 row=req(staff,'POST',target+'/archive',{'revision':row['revision']});assert row['status']=='archived'
+assert_own_editor_document(row,{**doc,'title':'Thay đổi chưa xuất bản'},'archived',True,None)
 req(staff,'PUT',target,{**doc,'revision':row['revision']},409)
 assert any(r['id']==row['id'] and r['status']=='archived' for r in req(staff,'GET','/admin/content'))
 assert_discovery(row['id'],slug,control=control)
+print('PASS own CMS staff detail: working revision and ordered blocks through existing lifecycle; unchanged owned synthetic media bytes and MIME.',flush=True)
 print('PASS public Content discovery lifecycle: unique published identity, curated placement, unchanged live snapshot during invalid working edit, queued publication snapshot, draft/unpublished/archived exclusion with published control.')
 print('PASS: guarded Content CMS; private draft; controlled taxonomy; bounded media upload and live-only media access; revision, unique slug; published snapshot; valid/invalid product and related references; curation; scheduled revisions + cancellation; expired visibility; non-destructive archive')
