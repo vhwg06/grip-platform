@@ -3,6 +3,7 @@ import {existsSync, lstatSync, readdirSync, readFileSync, appendFileSync} from '
 import {join, resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {loadApproved} from './approved-scope.mjs';
+import {validDiagnostic} from './pilot-diagnostics.mjs';
 
 // The public-repository artifact lane is fail-closed. Never include raw report,
 // tracing, logs, storage state, environment, or arbitrary files.
@@ -134,12 +135,18 @@ function evidence(value, caseId) {
   if (value.accessibility==='PASS_SCOPED') ensure(value.browser && value.axe.length===0, 'Accessibility scoped pass cannot contain violation evidence');
   if (value.accessibility==='FAIL') ensure(value.browser && value.axe.length>0, 'Accessibility fail requires observed scan findings');
 }
+function diagnosticList(value) {
+  ensure(Array.isArray(value) && value.length<=24 && value.every(validDiagnostic), 'Invalid enumerated runner diagnostics');
+  ensure(new Set(value.map(item=>item.category+'|'+item.signal)).size===value.length, 'Repeated runner diagnostic');
+}
 function runnerSummary(value) {
-  keys(value, ['candidateSha','candidateTree','figmaTree','outcome','planned','completed','runnerErrors','counts','results','limitation']);
+  keys(value, ['candidateSha','candidateTree','figmaTree','outcome','planned','completed','runnerErrors','runnerDiagnostics','counts','results','limitation']);
   identity(value);
   ensure(value.figmaTree === process.env.PILOT_REF_TREE && hash40.test(value.figmaTree ?? ''), 'Runner Figma tree mismatch');
   ensure(['passed','failed','timedout','interrupted'].includes(value.outcome), 'Invalid runner outcome');
   for (const key of ['planned','completed','runnerErrors']) ensure(Number.isInteger(value[key]) && value[key] >= 0, 'Invalid runner count');
+  diagnosticList(value.runnerDiagnostics);
+  ensure((value.runnerErrors>0)===(value.runnerDiagnostics.length>0), 'Runner error count lacks observed diagnostic');
   ensure(value.planned === approved.size && value.completed <= value.planned, 'Pilot discovery outside approved exact case inventory');
   if (value.outcome==='passed') ensure(value.completed===value.planned, 'Passing runner did not complete all approved cases');
   keys(value.counts, [...resultStatuses]);
@@ -148,7 +155,7 @@ function runnerSummary(value) {
   ensure(Array.isArray(value.results) && value.results.length === value.completed, 'Invalid runner result count');
   const seen=new Set();
   for (const result of value.results) {
-    keys(result, ['title','status','expectedStatus','durationMs']);
+    keys(result, ['title','status','expectedStatus','durationMs','reportedErrorCount','diagnostics']);
     safeString(result.title);
     const planned=approved.get(result.title);
     ensure(planned && !seen.has(result.title), 'Unapproved or repeated runner case');
@@ -156,6 +163,9 @@ function runnerSummary(value) {
     if (planned.blocked) ensure(result.status==='skipped' || result.status==='interrupted', 'Blocked-only case cannot pass or execute');
     ensure(resultStatuses.has(result.status) && resultStatuses.has(result.expectedStatus), 'Invalid test status');
     ensure(Number.isFinite(result.durationMs) && result.durationMs >= 0, 'Invalid test duration');
+    ensure(Number.isInteger(result.reportedErrorCount) && result.reportedErrorCount>=0, 'Invalid reported test error count');
+    diagnosticList(result.diagnostics);
+    ensure((['failed','timedOut','interrupted'].includes(result.status))===(result.diagnostics.length>0), 'Test disposition lacks matching bounded diagnostics');
   }
   safeString(value.limitation);
   return value.results;
