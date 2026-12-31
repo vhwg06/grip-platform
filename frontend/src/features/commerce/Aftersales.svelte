@@ -6,9 +6,10 @@
   import {captureAftersalesSubmission,matchesAftersalesDraft,matchesAftersalesResponse} from './aftersales-submission';
   import {aftersalesEligibility,aftersalesQuantityLimit,aftersalesReasonMinimum,aftersalesReasonValid} from './aftersales-eligibility';
   import {readAftersalesCaseIndex,readAftersalesCaseSource} from './aftersales-case-context';
+  import {aftersalesStatusLabel} from './aftersales-status';
   import type {ApiOrder, ApiReturn, ApiCase, FulfillmentView, OrderService} from './api';
   import {orders,afterSaleRequests,submitMockAfterSale} from './cart';
-  import {statusLabel,toView,toRequest,navigate,dateText,errText} from './order-view';
+  import {toView,toRequest,navigate,dateText,errText} from './order-view';
   import AftersalesEntry from './AftersalesEntry.svelte';
   import Button from '../../lib/foundation/Button.svelte';
   import StatusBadge from '../../lib/foundation/StatusBadge.svelte';
@@ -162,7 +163,7 @@
     {/if}
   {:else if caseId}
     {#if card}<div class="case-detail"><header><h1>{card.intent==='return'?'Yêu cầu trả hàng':'Hồ sơ hỗ trợ sau mua'}</h1><p class="muted">Mã này liên kết với đơn hàng và sản phẩm.</p></header>
-      <section class="next-panel case-status"><small>Mã yêu cầu</small><strong class="case-ref">{card.id}</strong><small>Trạng thái yêu cầu</small><StatusBadge>{card.status==='received'?'Đã nhận':statusLabel[card.status]||card.status}</StatusBadge><small>Ngày gửi: {dateText(card.created_at)}</small></section>
+      <section class="next-panel case-status"><small>Mã yêu cầu</small><strong class="case-ref">{card.id}</strong><small>Trạng thái yêu cầu</small><StatusBadge>{aftersalesStatusLabel(card.intent,card.status,!!api)}</StatusBadge><small>Ngày gửi: {dateText(card.created_at)}</small></section>
       <section class="reason-panel"><h2>Sản phẩm liên quan</h2>{#if caseSourcePending}<p role="status">Đang tải thông tin đơn hàng nguồn…</p>{:else if caseSourceError}<p class="error" role="alert">Chưa tải được thông tin đơn hàng nguồn. {caseSourceError}</p><Button variant="secondary" onclick={()=>caseSourceNonce++}>Tải lại thông tin đơn hàng</Button>{:else if cardItem}<p>{cardItem.name} · {cardItem.variant_label||''}{card.quantity?' · Số lượng: '+card.quantity:''}</p>{:else}<p>Thông tin sản phẩm chưa khả dụng.</p>{/if}
         {#if cardOrder}<p class="muted">Đơn hàng {cardOrder.code||cardOrder.id}</p>{/if}<dl><dt>Loại yêu cầu</dt><dd>{intents.find(i=>i[0]===card.intent)?.[1]||'Yêu cầu hỗ trợ'}</dd><dt>{card.intent==='return'?'Lý do trả hàng':'Mô tả vấn đề'}</dt><dd>{card.reason}</dd></dl>
       </section>{#if card.next_step}<section class="next-panel"><h2>Bước tiếp theo</h2><p>{card.next_step}</p></section>{/if}
@@ -171,7 +172,7 @@
   {:else}
     <h1>Yêu cầu sau mua</h1><p class="muted">Tra cứu yêu cầu liên quan đến đơn đã mua.</p>
     {#if !cases.length}<div class="empty"><h2>Chưa có yêu cầu</h2><p>Mở một đơn hàng để xem hỗ trợ và điều kiện trả sản phẩm.</p><a class="call" href="#/orders">Xem đơn hàng</a></div>
-    {:else}<ul class="case-list">{#each cases as c(c.id)}<li><a href={'#/aftersales/'+encodeURIComponent(c.id)}>{c.id}</a><span>{statusLabel[c.status]||c.status}</span><small>{dateText(c.created_at)}</small></li>{/each}</ul>{/if}
+    {:else}<ul class="case-list">{#each cases as c(c.id)}<li><a href={'#/aftersales/'+encodeURIComponent(c.id)}>{c.id}</a><span>{aftersalesStatusLabel(c.intent,c.status,!!api)}</span><small>{dateText(c.created_at)}</small></li>{/each}</ul>{/if}
   {/if}
 </div>
 
