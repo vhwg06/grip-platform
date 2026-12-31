@@ -104,6 +104,55 @@ test('product reference readiness identifies each unavailable product or group b
   assert.deepEqual(validDocument(docs,true,products),[]);
 });
 
+test('single-product blocks require exactly one reference for publish or schedule but incomplete drafts remain editable',()=>{
+ const products=['moc','noma'];
+ const message='Khối 2 (Sản phẩm): chọn đúng một sản phẩm hoặc dùng khối nhóm sản phẩm.';
+ for(const value of ['moc','  moc  ']){
+  const doc={...d,blocks:[{kind:'paragraph',value:'Mở đầu'},{kind:'product',value}]};
+  assert.deepEqual(validDocument(doc,false,products),[]);
+  assert.deepEqual(validDocument(doc,true,products),[]);
+  const r=saveDraft(row(),doc,now);
+  assert.equal(mutate(r,'publish',now,products).live.blocks[1].value,value);
+  assert.equal(schedule(r,later,null,now,products).queued.blocks[1].value,value);
+ }
+ for(const value of ['','   ','moc,noma','moc,moc','moc,',' ,moc']){
+  const doc={...d,blocks:[{kind:'paragraph',value:'Mở đầu'},{kind:'product',value}]};
+  assert.deepEqual(validDocument(doc,false,products),[]);
+  assert.deepEqual(validDocument(doc,true,products),[message]);
+  assert.deepEqual(validDocument(doc,true),[message]);
+  const r=saveDraft(row(),doc,now);
+  assert.equal(r.blocks[1].value,value);
+  assert.throws(()=>mutate(r,'publish',now,products),/chọn đúng một sản phẩm/);
+  assert.throws(()=>schedule(r,later,null,now,products),/chọn đúng một sản phẩm/);
+ }
+ const group={...d,blocks:[{kind:'products',value:'moc, noma, moc'}]};
+ assert.deepEqual(validDocument(group,true,products),[]);
+ assert.equal(mutate(projectDoc(group,'plural',now),'publish',now,products).live.blocks[0].value,group.blocks[0].value);
+ assert.match(validDocument({...d,blocks:[{kind:'product',value:'withdrawn'}]},true,products)[0],/không còn khả dụng/);
+});
+
+test('existing queued single-product snapshots keep prior semantics and current reference checks',()=>{
+ const products=['moc','noma'];
+ const legacy={...d,blocks:[{kind:'product',value:'moc,noma'}]};
+ const old=mutate(row(),'publish',now,[]);
+ const draft=saveDraft(old,legacy,now);
+ const queued={...draft,publish_at:later,queued:legacy};
+ assert.throws(()=>schedule(draft,later,null,now,products),/chọn đúng một sản phẩm/);
+ const [due]=applySchedules([queued],later,products);
+ assert.deepEqual(due.live.blocks,legacy.blocks);
+ assert.equal(due.status,'published');
+ assert.equal(due.queued,null);
+ assert.equal(due.schedule_error,null);
+ const [removed]=applySchedules([queued],later,['moc']);
+ assert.match(removed.schedule_error,/không còn khả dụng/);
+ assert.deepEqual(removed.live.blocks,old.live.blocks);
+ assert.equal(removed.status,'published');
+ assert.deepEqual(publicItems([due])[0].blocks,legacy.blocks);
+ const [missingSnapshot]=applySchedules([{...queued,queued:null}],later,products);
+ assert.match(missingSnapshot.schedule_error,/chọn đúng một sản phẩm/);
+ assert.deepEqual(missingSnapshot.live.blocks,old.live.blocks);
+});
+
 test('optional SEO metadata validates field-specific Unicode code point limits matching backend',()=>{
   const title='Tiêu đề SEO tối đa 180 ký tự. Rút ngắn tiêu đề.';
   const description='Mô tả SEO tối đa 500 ký tự. Rút ngắn mô tả.';
