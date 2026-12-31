@@ -227,6 +227,75 @@ items=[{'product_id':'moc','variant_id':'natural','quantity':1}]
 q=req(owner,'POST','/checkout/quote',{'items':items,'zone':'HCM','option_id':opt['id'],'slot':opt['slots'][0]})
 order=req(owner,'POST','/orders',{'items':items,'quote_id':q['id'],'customer_name':'Synthetic buyer','phone':'0900000000','delivery_address':'Test studio','payment_method':'cod'},201,{'Idempotency-Key':str(uuid.uuid4())})
 for state in ('confirmed','shipping','delivered'): req(staff,'PATCH','/admin/orders/'+order['id'],{'status':state})
+
+# Canonical own-history on this existing singleton personal delivered fixture.
+# No additional placement, actor, cursor probe or history mutation.
+class OwnedHistoryNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        return None
+
+def exact_history_json(current,placed):
+    if type(current) is not type(placed):
+        return False
+    if isinstance(current,dict):
+        return current.keys()==placed.keys() and all(exact_history_json(current[k],placed[k]) for k in current)
+    if isinstance(current,list):
+        return len(current)==len(placed) and all(exact_history_json(a,b) for a,b in zip(current,placed))
+    return current==placed
+
+def assert_owned_history_singleton(owner,placed):
+    stable=('id','code','created_at','total_vnd','items')
+    assert isinstance(placed,dict) and all(k in placed for k in stable),'missing original owned order fixture'
+    assert all(isinstance(placed[k],str) and placed[k] for k in ('id','code','created_at')),'missing original order identity or date'
+    assert type(placed['total_vnd']) is int and isinstance(placed['items'],list) and len(placed['items'])==1,'missing original one-line purchase projection'
+    snapshot=placed.get('checkout_snapshot')
+    assert isinstance(snapshot,dict) and isinstance(snapshot.get('fulfillment'),dict) and snapshot['fulfillment'].get('method')=='delivery','missing original accepted delivery fixture'
+    try:
+        parts=urllib.parse.urlsplit(base)
+        loopback=(parts.scheme=='http' and parts.hostname in ('127.0.0.1','localhost')
+                  and parts.username is None and parts.password is None
+                  and parts.port is not None and 1<=parts.port<=65535
+                  and parts.path=='/api/v1' and not parts.query and not parts.fragment)
+    except ValueError:
+        loopback=False
+    assert loopback,'owned history read requires exact loopback API base'
+    processors=[h for h in owner.handlers if isinstance(h,urllib.request.HTTPCookieProcessor)]
+    assert len(processors)==1,'missing existing owner session processor'
+    reader=urllib.request.build_opener(urllib.request.ProxyHandler({}),
+        urllib.request.HTTPCookieProcessor(processors[0].cookiejar),OwnedHistoryNoRedirect())
+    url=base+'/orders/page?limit=1'
+    request=urllib.request.Request(url,method='GET',headers={'Accept':'application/json'})
+    try:
+        with reader.open(request,timeout=10) as response:
+            status=response.status
+            same_target=response.geturl()==url
+            data=response.read(65537)
+    except urllib.error.HTTPError as exc:
+        status=exc.code
+        exc.close()
+        raise AssertionError('owned history read HTTP status '+str(status)) from None
+    except Exception:
+        raise AssertionError('owned history read failed') from None
+    assert status==200 and same_target,'owned history read unexpected response'
+    assert len(data)<=65536,'owned history read exceeds fixture response bound'
+    try:
+        page=json.loads(data)
+    except (ValueError,RecursionError):
+        raise AssertionError('owned history read invalid JSON') from None
+    assert isinstance(page,dict) and set(page)=={'orders','next_cursor'},'owned history page invalid envelope'
+    rows=page['orders']
+    assert isinstance(rows,list) and len(rows)==1 and isinstance(rows[0],dict),'expected one existing owned order fixture row'
+    assert page['next_cursor'] is None,'singleton fixture unexpectedly advertises continuation'
+    current=rows[0]
+    assert all(k in current for k in stable) and current.get('status')=='delivered','owned history lacks expected delivered list projection'
+    assert all(exact_history_json(current[k],placed[k]) for k in stable),'owned history purchase projection differs from existing placed order'
+    current_snapshot=current.get('checkout_snapshot')
+    assert isinstance(current_snapshot,dict) and 'fulfillment' in current_snapshot,'owned history missing accepted fulfillment projection'
+    assert exact_history_json(current_snapshot['fulfillment'],snapshot['fulfillment']),'owned history accepted fulfillment differs from placement'
+
+assert_owned_history_singleton(owner,order)
+passed('E2 owned canonical order-history singleton page, delivered projection, terminal no-next-cursor')
+
 assert req(owner,'GET',rp+'/eligibility')['eligible']
 r=req(owner,'POST',rp+'/reviews',review,201)
 assert r['state']=='pending' and req(public,'GET',rp+'/reviews')['count']==0
