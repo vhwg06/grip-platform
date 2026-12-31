@@ -136,3 +136,39 @@ mod slug_tests{
   assert!(normalized_slug(&"a".repeat(160)).len()<=90);
  }
 }
+
+#[cfg(test)]
+mod shopper_projection_tests{
+ use super::*;
+ use serde_json::{json,Value};
+ fn product(stock:i32,variant_stocks:[i32;2])->Product{
+  serde_json::from_value(json!({
+   "revision":7,"default_variant_id":"v-red","id":"model","slug":"model-slug","name":"Product","category":"Category","description":"Description","warranty_summary":"Authored warranty summary",
+   "price_vnd":120000,"stock":stock,"status":"published","image":"/assets/model.webp",
+   "variants":[
+    {"id":"v-red","label":"Red · 200 mm · Bộ 4","stock":variant_stocks[0],"sku":"SKU-RED","finish":"Red","size":"200 mm","pack":"Bộ 4","price_vnd":120000,"pack_details":{"reference_id":"pack-1","name":"Bộ 4","selling_unit":"bộ","base_unit":"chiếc","quantity":4}},
+    {"id":"v-blue","label":"Blue","stock":variant_stocks[1],"sku":"SKU-BLUE","finish":"Blue","size":"","pack":"","price_vnd":100000}
+   ]
+  })).unwrap()
+ }
+ #[test] fn legacy_shopper_projection_retains_exact_default_and_variant_pack_information(){
+  let raw=product(1,[1,0]);let out=shopper_projection(raw);
+  assert_eq!(out["id"],"model");assert_eq!(out["slug"],"model-slug");
+  assert_eq!(out["default_variant_id"],"v-red");assert_eq!(out["price_vnd"],120000);
+  assert_eq!(out["warranty_summary"],"Authored warranty summary");
+  let rows=out["variants"].as_array().unwrap();assert_eq!(rows.len(),2);
+  assert_eq!(rows[0]["id"],"v-red");assert_eq!(rows[0]["sku"],"SKU-RED");
+  assert_eq!(rows[0]["pack_details"],json!({"reference_id":"pack-1","name":"Bộ 4","selling_unit":"bộ","base_unit":"chiếc","quantity":4}));
+  assert_eq!(rows[1]["id"],"v-blue");assert_eq!(rows[1]["price_vnd"],100000);
+ }
+ #[test] fn legacy_shopper_projection_strips_operational_counts_and_internal_revision(){
+  for (stock,variant_stocks,available) in [(0,[0,0],false),(1,[0,1],true),(7,[3,4],true)]{
+   let out=shopper_projection(product(stock,variant_stocks));
+   assert_eq!(out["available"],Value::Bool(available));
+   assert!(out.get("stock").is_none());assert!(out.get("revision").is_none());
+   for (row,qty) in out["variants"].as_array().unwrap().iter().zip(variant_stocks){
+    assert_eq!(row["available"],Value::Bool(qty>0));assert!(row.get("stock").is_none());
+   }
+  }
+ }
+}
