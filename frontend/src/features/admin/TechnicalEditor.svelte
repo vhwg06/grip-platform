@@ -1,6 +1,7 @@
 <script lang="ts">
+ import {technicalValueLabel} from './technicalValuePresentation';
  import {onDestroy,untrack} from 'svelte';import {Button} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {technicalValueChanges,technicalSnapshotRevision} from './technicalValueChanges';
- type Def={definition_id:string;code:string;label:string;kind:string;unit:string|null;target_kind:string|null;active:boolean};type Evidence={definition_id:string;label:string;value:unknown;reference_name?:string};
+ type Def={definition_id:string;code:string;label:string;kind:string;unit:string|null;target_kind:string|null;active:boolean};type Evidence={definition_id:string;label:string;value:unknown;reference_name?:string|null};
  let {id,variantId='',disabled=false,onChange}:{id:string;variantId?:string;disabled?:boolean;onChange:()=>void}=$props();
  let revision=$state(0),defs=$state<Def[]>([]),all=$state<Ref[]>([]),assigned=$state<string[]>([]),values=$state<Evidence[]>([]),raw=$state<Record<string,string>>({}),units=$state<Record<string,string>>({}),clearIds=$state<string[]>([]),err=$state(''),msg=$state(''),busy=$state(false),loaded=$state(false),loading=$state(true),seq=0,saveSeq=0;
  const root=(k:string)=>'products/'+encodeURIComponent(k)+'/';const route=(k:string,v:string)=>root(k)+'typed-variants/'+encodeURIComponent(v)+'/technical';
@@ -43,7 +44,7 @@
 <section class="panel"><h3>{variantId?'Thuộc tính kỹ thuật phiên bản':'Định nghĩa kỹ thuật'}</h3>{#if err}<p class="error-msg" role="alert">{err}</p>{/if}{#if msg}<p role="status">{msg}</p>{/if}
 {#if loading}<p role="status">Đang tải thuộc tính kỹ thuật…</p>
 {:else if loaded}{#if variantId}
-{#each defs as d}<div><p>{d.label}: {values.find(v=>v.definition_id===d.definition_id)?.reference_name||JSON.stringify(values.find(v=>v.definition_id===d.definition_id)?.value??'Chưa có')}</p>{#if !disabled&&d.active}
+{#each defs as d}<div><p>{d.label}: {technicalValueLabel(d.kind,values.find(v=>v.definition_id===d.definition_id))}</p>{#if !disabled&&d.active}
 {#if values.some(v=>v.definition_id===d.definition_id)}<label class="check"><input type="checkbox" bind:group={clearIds} value={d.definition_id}/> Bỏ giá trị {d.label} khi lưu thay đổi</label>{/if}
 {#if clearIds.includes(d.definition_id)}<p class="muted">Chỉ bỏ giá trị kỹ thuật này. Phiên bản và tổ hợp lựa chọn giữ nguyên.</p>
 {:else}{#if d.kind==='enum'||d.kind==='master_reference'}<label>Giá trị {d.label}<select bind:value={raw[d.definition_id]}><option value="">Giữ giá trị</option>{#each choice(d) as c}<option value={c.id}>{c.name}</option>{/each}</select></label>
