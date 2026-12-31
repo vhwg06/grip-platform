@@ -6,6 +6,7 @@
  import {savedProjection,type SavedProduct} from './product-projection';import {formatPrice,type Offer} from '../storefront/catalog';import {fetchOffers} from '../storefront/repository';import {savedOfferTargets,savedOfferForSelection,fetchSavedOfferBatches,nextSavedOfferExpiry,unexpiredSavedOffers} from './saved-offers';import {savedPurchaseState} from './saved-purchase-state';
  import {configurationWithoutPack,packName,packCompositionLabel} from '../commerce/purchase-labels';
  import {savedListNameInput,savedListNameText} from './saved-list-name';
+ import {canAssignSavedSelection,canAssignOwnerSavedSelection} from './saved-list-assignment';
  type Selection={product_id:string;variant_id:string};type List={id:string;name:string;is_default:boolean;share_ref:string|null;items:string[];selections:Selection[]};
  let {url}:{url:URL}=$props();let selectedId=$derived(url.searchParams.get('list')??'default'),share=$derived(url.searchParams.get('share'));
  let lists=$state<List[]>([]),listTicket=$state<SavedActorTicket>(),remote=$state<{name:string;selections:Selection[]}|null>(null);
@@ -37,7 +38,7 @@
  onDestroy(()=>{active=false;seq++});
  $effect(()=>{const generation=$savedActor.generation;if(generation!==uiActorGeneration){uiActorGeneration=generation;mode='';title='';nameError='';note='';copyNotice='';manage=false;expanded=false}});
  let currentOffers=$state(new Map<string,Offer>());
- let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(projectionReady?selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id),offer=savedOfferForSelection(i,p,currentOffers),purchaseState=savedPurchaseState(p,i.variant_id);return {...i,p,selected,offer,purchaseState,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}):[]);
+ let selections=$derived(share?remote?.selections??[]:linked?.selections??[]),visible=$derived(projectionReady?selections.map(i=>{const p=inventory.find(p=>p.id===i.product_id),selected=p?.variants.find(v=>v.id===i.variant_id),offer=savedOfferForSelection(i,p,currentOffers),purchaseState=savedPurchaseState(p,i.variant_id);return {...i,p,selected,offer,purchaseState,sourceListId:linked?.id,sourceGeneration:listTicket?.generation,image:selected?.image||p?.image,choice:configurationWithoutPack(selected?.label,selected?.pack),pack:packName(selected?.pack),composition:packCompositionLabel(selected?.pack,selected?.pack_details)}}):[]);
  // Owner's saved selection references are already authorized by the private list.
  // When Catalog no longer projects the product, never infer a title, SKU or image.
  const savedReference=(p:string,v:string)=>'Sản phẩm '+p+(v?' · Biến thể '+v:'');
@@ -62,6 +63,14 @@
  $effect(()=>{const snapshot=currentOffers,now=Date.now(),expiry=nextSavedOfferExpiry(snapshot,now);if(expiry===undefined)return;const timer=setTimeout(()=>{if(currentOffers===snapshot)currentOffers=unexpiredSavedOffers(snapshot,Date.now())},Math.min(2_147_483_647,Math.max(1,expiry-now)));return()=>clearTimeout(timer)});
  async function mutate(fn:(current:()=>boolean)=>Promise<unknown>,msg='Đã lưu thay đổi.'){const ticket=captureSavedActor(),current=()=>active&&isSavedActorCurrent(ticket);if(busy||!ticket.ownerId||uiActorGeneration!==ticket.generation||!current())return;busy=true;error='';try{await fn(current);if(!current())return;await load(share,ticket);if(current()){mode='';note=msg}}catch(e){if(current())error=messageOf(e)}finally{busy=false}}
  async function add(p:SavedProduct,v:string){const ticket=captureSavedActor(),current=()=>active&&isSavedActorCurrent(ticket);if(busy||!current()||!selections.some(s=>s.product_id===p.id&&s.variant_id===v))return;busy=true;error='';note='';try{await addSavedToCart(p.slug,p.id,v);if(current())note='Đã thêm lựa chọn vào giỏ hàng.'}catch(e){if(current())error=e instanceof Error?e.message:messageOf(e)}finally{busy=false}}
+ async function assignSavedItem(sourceId:string|undefined,sourceGeneration:number|undefined,productId:string,variantId:string,dest:string){
+  const ticket=captureSavedActor(),source=linked;
+  if(!active||share||busy||loading||!projectionReady||!ticket.ownerId||!isSavedActorCurrent(ticket)||uiActorGeneration!==ticket.generation||sourceGeneration!==ticket.generation||listTicket?.ownerId!==ticket.ownerId||listTicket?.generation!==ticket.generation)return;
+  const selection={product_id:productId,variant_id:variantId},p=inventory.find(row=>row.id===productId);
+  if(!canAssignOwnerSavedSelection(selection,p,sourceId,source,dest,ownedLists))return;
+  const path=itemPath(dest,productId,variantId);
+  await mutate(()=>api(path,'PUT'),'Đã thêm vào danh sách.');
+ }
  async function saveSharedItem(productId:string,variantId:string){
   const ticket=captureSavedActor(),current=()=>active&&isSavedActorCurrent(ticket);if(!share||!$viewer||!ticket.ownerId||!current()||busy||loading||!projectionReady)return;
   const selection=remote?.selections.find(s=>s.product_id===productId&&s.variant_id===variantId),p=inventory.find(row=>row.id===productId);
@@ -125,7 +134,7 @@
   <a class="empty-list-cta" href="#/catalog">Khám phá sản phẩm</a>
  </section>{:else}<p>Danh sách trống. <a class="link" href="#/catalog">Khám phá danh mục</a></p>{/if}
  {/if}
- <div class={['hub-cards',{expanded:expanded||manage||!!share}]}>{#each visible as {product_id,variant_id,p,selected,offer,purchaseState,image,choice,pack,composition} (product_id+'|'+variant_id)}<article>
+ <div class={['hub-cards',{expanded:expanded||manage||!!share}]}>{#each visible as {product_id,variant_id,p,selected,offer,purchaseState,sourceListId,sourceGeneration,image,choice,pack,composition} (product_id+'|'+variant_id)}<article>
  {#if p}
  <a class="photo" href={'#/products/'+encodeURIComponent(p.slug)} aria-label={'Xem '+p.name}>{#if image}<img src={image} alt={p.name}/>{:else}<span>Chưa có ảnh</span>{/if}</a>
  <div class="card-copy"><h3>{p.name}</h3><p>{p.description}</p>{#if !variant_id||selected}{#if offer}<strong>Giá ưu đãi: {formatPrice(offer.effective)}</strong><small>Giá thường: <s>{formatPrice(offer.base)}</s> · Tiết kiệm {formatPrice(offer.base-offer.effective)}</small>{:else}<strong>{!variant_id&&p.variants.length>1?'Giá mặc định: ':''}{formatPrice(selected?.price_vnd??p.price)}</strong>{/if}{/if}<div class="card-bottom"><small>{p.variants.length} lựa chọn</small><a href={'#/products/'+encodeURIComponent(p.slug)}>Xem chi tiết</a></div>
@@ -136,7 +145,7 @@
  {/if}
  {#if share&&$viewer&&sharedRecipientSavePath({product_id,variant_id},p)}<Button variant="secondary" disabled={busy||loading} onclick={()=>saveSharedItem(product_id,variant_id)}>Lưu vào danh sách của tôi</Button>{/if}
  {#if !share&&linked}<button class="link" aria-label={!p?'Xóa khỏi danh sách: '+savedReference(product_id,variant_id):undefined} disabled={busy} onclick={()=>mutate(()=>api(itemPath(linked!.id,product_id,variant_id),'DELETE'),'Đã xóa lựa chọn khỏi danh sách.')}>Xóa khỏi danh sách</button>
- {#if ownedLists.length>1}<label>Thêm vào danh sách khác<select disabled={busy} onchange={e=>{const dest=e.currentTarget.value;e.currentTarget.value='';if(dest)void mutate(()=>api(itemPath(dest,product_id,variant_id),'PUT'),'Đã thêm vào danh sách.')}}><option value="">Chọn danh sách</option>{#each ownedLists.filter(l=>l.id!==linked?.id) as l}<option value={l.id}>{l.name}</option>{/each}</select></label>{/if}{/if}
+ {#if ownedLists.length>1}{#if canAssignSavedSelection({product_id,variant_id},p)}<label>Thêm vào danh sách khác<select disabled={busy||loading} onchange={e=>{const dest=e.currentTarget.value;e.currentTarget.value='';if(dest)void assignSavedItem(sourceListId,sourceGeneration,product_id,variant_id,dest)}}><option value="">Chọn danh sách</option>{#each ownedLists.filter(l=>l.id!==linked?.id) as l}<option value={l.id}>{l.name}</option>{/each}</select></label>{:else}<small>Không thể thêm lựa chọn này vào danh sách khác từ Catalog hiện tại.</small>{/if}{/if}{/if}
  </div>{/if}
  </article>{/each}</div>
  {#if !share&&!manage}<button class="action more desktop-copy" hidden={visible.length<=2} aria-expanded={expanded} onclick={()=>expanded=!expanded}>{expanded?'Thu gọn':'+ '+(visible.length-2)+' sản phẩm khác'}</button><button class="action more mobile-copy" hidden={visible.length<=1} aria-expanded={expanded} onclick={()=>expanded=!expanded}>{expanded?'Thu gọn':'+ '+(visible.length-1)+' sản phẩm khác'}</button>{/if}
