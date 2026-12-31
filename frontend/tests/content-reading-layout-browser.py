@@ -77,7 +77,7 @@ with sync_playwright() as pw:
   image_loaded('Authored landing section image')
   expect(page.get_by_role('heading',name='Authored seasonal section',exact=True)).to_be_visible()
   assert page.locator('.refs .catalog-card').count()==2
-  expect(page.get_by_role('link',name='Khám phá danh mục sản phẩm →',exact=True)).to_have_attribute('href','#/catalog')
+  expect(page.get_by_role('link',name='Khám phá danh mục sản phẩm →',exact=True)).to_have_attribute('href','#/catalog?category=all')
   expect(page.locator('.related-grid').get_by_role('link',name=article['title'],exact=True)).to_have_attribute('href','#/content/'+article['slug'])
   if evidence:page.screenshot(path=str(Path(evidence)/f'landing-{width}.png'),full_page=True)
   assert not errors,errors

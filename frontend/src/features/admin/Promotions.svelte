@@ -1,12 +1,12 @@
 <script lang="ts">
  import {onMount,untrack,tick} from 'svelte';import {Input,Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';
- import {isLive} from '../../lib/api-config';import {products as demoProducts} from '../storefront/catalog';import {money} from './catalog';import {type Promo,type PromoInput,newPromo,promoStatus,validatePromo} from './promoModel';
+ import {isLive} from '../../lib/api-config';import {products as demoProducts} from '../storefront/catalog';import {money} from './catalog';import {type Promo,type PromoInput,newPromo,promoStatus,validatePromo,promoValidityField,promoValidityValue} from './promoModel';
  let {id=''}:{id?:string}=$props();let rows=$state<Promo[]>([]),products=$state<{id:string;name:string;category:string}[]>([]),ready=$state(false),busy=$state(false),error=$state(''),notice=$state(''),q=$state(''),filter=$state(''),editing=$state(false),confirm=$state(false);
- let d=$state<PromoInput>(newPromo('coupon')),start=$state(''),end=$state(''),lookup=$state('');let current=$derived(rows.find(p=>p.id===id)),loading=$state(false),kindFilter=$state<''|Promo['kind']>('');
+ let d=$state<PromoInput>(newPromo('coupon')),start=$state(''),end=$state(''),lookup=$state('');let startBaseline=$state(promoValidityField(null)),endBaseline=$state(promoValidityField(null));let current=$derived(rows.find(p=>p.id===id)),loading=$state(false),kindFilter=$state<''|Promo['kind']>('');
  const key='grip.demo.admin.promotions.v2',enc=encodeURIComponent,items=$derived(rows.filter(p=>(!q||(p.name+' '+(p.code||'')).toLowerCase().includes(q.toLowerCase()))&&(!filter||promoStatus(p)===filter)&&(!kindFilter||p.kind===kindFilter)));
  const labels={coupon:'Mã khuyến mãi',automatic:'Giảm giá tự động'},effectLabel=(p:PromoInput)=>p.effect==='percent'?'−'+p.value+'%':p.effect==='free_shipping'?'Miễn phí vận chuyển':'−'+money(p.value);
- function datetime(x:string|null){if(!x)return '';const date=new Date(x);return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);}
- function refreshDraft(p?:Promo){d=p?structuredClone($state.snapshot(p)):newPromo(kindFilter||'coupon');start=datetime(d.valid_from);end=datetime(d.valid_until);lookup='';}
+ function refreshValidityFields(){startBaseline=promoValidityField(d.valid_from);endBaseline=promoValidityField(d.valid_until);start=startBaseline.localMinute;end=endBaseline.localMinute;}
+ function refreshDraft(p?:Promo){d=p?structuredClone($state.snapshot(p)):newPromo(kindFilter||'coupon');refreshValidityFields();lookup='';}
  let seq=0;
  async function load(k:string){const n=++seq;loading=true;error='';confirm=false;try{
   const [r,ps]=isLive?await Promise.all([staff<Promo[]>('promotions'),staff<{id:string;name:string;category:string}[]>('products')]):[JSON.parse(localStorage.getItem(key)||'[]') as Promo[],demoProducts.map(p=>({id:p.id,name:p.name,category:p.category}))];
@@ -16,7 +16,7 @@
  async function openKind(k:Promo['kind']){kindFilter=k;await tick();const el=document.getElementById('promo-list-heading');el?.scrollIntoView({block:'start',behavior:'instant'});el?.focus({preventScroll:true});}
  function saveMock(row:Promo){const list=[row,...rows.filter(p=>p.id!==row.id)];localStorage.setItem(key,JSON.stringify(list));rows=list;}
  async function save(){if(busy)return;error='';busy=true;try{
-  const src=structuredClone($state.snapshot(d));src.valid_from=start?new Date(start).toISOString():null;src.valid_until=end?new Date(end).toISOString():null;
+  const src=structuredClone($state.snapshot(d));src.valid_from=promoValidityValue(start,startBaseline);src.valid_until=promoValidityValue(end,endBaseline);
   const val=validatePromo(src,rows,id);if(current?.active)throw Error('Tắt khuyến mãi trước khi sửa cấu hình.');
   const data=Object.fromEntries(Object.entries(val).filter(([k])=>!['id','active','usage_count'].includes(k)));
   const row=isLive?await staff<Promo>('promotions'+(id==='new'?'':'/'+enc(id)),id==='new'?'POST':'PUT',data):{...val,id:current?.id??crypto.randomUUID(),active:false,usage_count:current?.usage_count??0};
@@ -36,7 +36,7 @@
  </section><section class="promo-list" aria-labelledby="promo-list-heading"><h2 id="promo-list-heading" tabindex="-1">{kindFilter?labels[kindFilter]:'Tất cả khuyến mãi'}</h2><div class="filter-bar"><Input label="Tìm kiếm" type="search" placeholder="Tìm theo tên hoặc mã" hideLabel bind:value={q}/><label><span class="grip-sr">Trạng thái</span><select bind:value={filter}><option value="">Tất cả trạng thái</option>{#each ['Đang áp dụng','Sắp tới','Đã hết hạn','Đã tắt'] as s}<option>{s}</option>{/each}</select></label></div>
  {#each items as p}<article class="queue-row"><div><a class="row-name" href={'#/admin/promotions/'+p.id}>{p.name}</a><small>{p.code||labels[p.kind]} · {effectLabel(p)}</small></div><StatusBadge>{promoStatus(p)}</StatusBadge><a href={'#/admin/promotions/'+p.id}>Xem chi tiết</a></article>{:else}<div class="empty">Chưa có khuyến mãi phù hợp. <a href="#/admin/promotions/new">Tạo khuyến mãi</a></div>{/each}</section>
 {:else if editing}
- <form class="panel" onsubmit={(e)=>{e.preventDefault();void save();}}>{#if id==='new'}<h2>Chọn loại khuyến mãi</h2><div class="pills">{#each ['coupon','automatic'] as k}<button type="button" class="pill" aria-pressed={d.kind===k} onclick={()=>{d=newPromo(k as Promo['kind']);start='';end='';}}>{labels[k as Promo['kind']]}</button>{/each}</div>{/if}
+ <form class="panel" onsubmit={(e)=>{e.preventDefault();void save();}}>{#if id==='new'}<h2>Chọn loại khuyến mãi</h2><div class="pills">{#each ['coupon','automatic'] as k}<button type="button" class="pill" aria-pressed={d.kind===k} onclick={()=>{d=newPromo(k as Promo['kind']);refreshValidityFields();}}>{labels[k as Promo['kind']]}</button>{/each}</div>{/if}
  <div class="form-grid"><Input required label="Tên nội bộ" bind:value={d.name}/>{#if d.kind==='coupon'}<label>Mã khuyến mãi<input required type="text" bind:value={d.code}/></label>{/if}
  <label>Giảm<select bind:value={d.effect}><option value="percent">Phần trăm</option><option value="fixed">Số tiền</option>{#if d.kind==='coupon'}<option value="free_shipping">Miễn phí vận chuyển</option>{/if}</select></label>
  {#if d.effect!=='free_shipping'}<label>{d.effect==='percent'?'Giá trị giảm (%)':'Giá trị giảm (₫)'}<input required type="number" min="1" max={d.effect==='percent'?100:undefined} bind:value={d.value}/></label>{/if}

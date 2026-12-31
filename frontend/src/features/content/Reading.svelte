@@ -1,11 +1,11 @@
 <script lang="ts">
- import {kinds,resolveCategory,type Block,type CategoryOption,type Doc,type PublicItem} from './domain';
+ import {kinds,type Block,type CategoryOption,type Doc,type PublicItem} from './domain';
  import type {CatalogProduct} from '../storefront/catalog';
  import ProductCard from '../storefront/ProductCard.svelte';
  import EditorialMedia from './EditorialMedia.svelte';
  import EditorialCard from './EditorialCard.svelte';
  import {editorialImage} from './public-presentation';
- import {readingGroups,readingHero,readingProductReferences,readingRelatedReferences} from './reading-presentation';
+ import {readingGroups,readingHero,readingProductReferences,readingRelatedReferences,readingCategoryDestination} from './reading-presentation';
  let {doc,items,products,categories,preview=false}:{doc:Doc;items:PublicItem[];products:CatalogProduct[];categories:CategoryOption[];preview?:boolean}=$props();
  let hero=$derived(readingHero(doc.blocks,preview)),groups=$derived(readingGroups(hero.rest,doc.kind,preview));
  let outline=$derived(groups.flatMap(g=>g.kind==='steps'?g.steps:[]));
@@ -14,8 +14,7 @@
  const relatedRefs=(blocks:Block[])=>readingRelatedReferences(blocks,items,doc.slug);
  function target(block:Block){
   if(block.kind==='business')return {label:block.value,href:!preview&&doc.kind==='guide'?'#/business/new?source=guide&slug='+encodeURIComponent(doc.slug):'#/business',business:true};
-  const category=resolveCategory(block.value,categories);
-  if(block.value==='all'||category)return {label:'Khám phá '+(block.value==='all'?'danh mục sản phẩm':category!.key==='bench'?'ghế băng':category!.key==='sofa'?'ghế sofa':category!.label),href:block.value==='all'?'#/catalog':'#/catalog?category='+encodeURIComponent(category!.key),business:false};
+  return readingCategoryDestination(block.value,categories);
  }
 </script>
 {#snippet textBlock(b:Block)}

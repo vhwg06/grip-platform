@@ -15,3 +15,16 @@ export function validatePromo(d:PromoInput,all:Promo[],id=''){
  if(d.valid_from&&d.valid_until&&Date.parse(d.valid_from)>=Date.parse(d.valid_until))throw Error('Ngày kết thúc phải sau ngày bắt đầu.');
  return d;
 }
+
+/** Local controls show minute precision. Keep the exact saved instant (including
+ * its original offset/seconds/fraction) unless the operator changes this field. */
+export type PromoValidityField={original:string|null;localMinute:string};
+export function promoValidityField(original:string|null):PromoValidityField{
+ if(!original)return {original,localMinute:''};
+ const date=new Date(original);
+ return {original,localMinute:new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+}
+export function promoValidityValue(value:string,baseline:PromoValidityField):string|null{
+ if(value===baseline.localMinute)return baseline.original;
+ return value?new Date(value).toISOString():null;
+}
