@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "authoringCheckpoint": "84f2477053237026e5e01b89aa1c203800f1ddae",
+  "authoringCheckpoint": "70d9c55a0dba8200ba92df83b5ec5b1c50b57f9d",
   "reviewedFiles": {
-    "tests/observable-states.spec.ts": "a509307651d6de1360f2d5e9182f9e969963abf6",
-    "helpers/evidence.ts": "dde930483c856dbfb950297432406cc3e0890e40"
+    "tests/observable-states.spec.ts": "a5aade3194bd41261d727ef080db4ddb2d03f969",
+    "helpers/evidence.ts": "415865a677cb5e794315a4215c606421b756ae78"
   },
   "cases": [
     {
