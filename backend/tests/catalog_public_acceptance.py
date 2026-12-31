@@ -18,6 +18,58 @@ def keys(data):
         for v in data:yield from keys(v)
 def safe(data):
     assert not set(keys(data)).intersection({'inventory','stock','warehouse','qty','quantity','orders','purchase_limit','warranty_claim'})
+
+# Exact same filtered read across bounded offset pages, before/after the
+# existing synthetic category move. No added writes or alternate routes.
+class PagingNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        raise AssertionError('Unexpected redirect from local public Catalog page')
+paging_base=urllib.parse.urlsplit(base)
+assert paging_base.scheme=='http' and paging_base.hostname in ['127.0.0.1','localhost'] and paging_base.port
+assert paging_base.path=='/api/v1' and not any((paging_base.username,paging_base.password,paging_base.query,paging_base.fragment))
+paging_client=urllib.request.build_opener(urllib.request.ProxyHandler({}),PagingNoRedirect())
+def read_price_page(number):
+    assert type(number) is int and 1<=number<=4
+    query=urllib.parse.urlencode({'category':'Ghế băng','sort':'price-desc','limit':'1','page':str(number)})
+    request=urllib.request.Request(base+'/catalog/products?'+query,method='GET',headers={'Accept':'application/json'})
+    try:
+        with paging_client.open(request,timeout=8) as response:
+            assert response.status==200,'Public Catalog page did not return HTTP 200'
+            data=response.read(128*1024+1)
+    except urllib.error.HTTPError as exc:
+        raise AssertionError('Public Catalog page returned unexpected HTTP status '+str(exc.code)) from None
+    assert len(data)<=128*1024,'Public Catalog page exceeded bounded fixture payload'
+    try: page=json.loads(data)
+    except (ValueError,UnicodeError):raise AssertionError('Public Catalog page did not return valid JSON') from None
+    assert isinstance(page,dict) and isinstance(page.get('items'),list),'Public Catalog page has invalid shape'
+    return page
+def assert_price_page(number,expected,total):
+    page=read_price_page(number)
+    assert type(page.get('page')) is int and page['page']==number and type(page.get('limit')) is int and page['limit']==1,'Public Catalog page/limit did not match requested window'
+    assert type(page.get('total')) is int and page['total']==total,'Synthetic category membership count differs from expected fixture'
+    assert type(page.get('has_more')) is bool and page['has_more']==(number<total),'Public Catalog continuation does not match filtered total'
+    assert isinstance(page.get('revision'),str) and page['revision'].strip(),'Public Catalog continuation revision missing'
+    rows=page['items']
+    assert len(rows)==(1 if expected is not None else 0),'Public Catalog page returned missing or unexpected item'
+    if expected is not None:
+        row=rows[0]
+        assert isinstance(row,dict) and type(row.get('price_vnd')) is int and row['price_vnd']>0,'Public Catalog page price missing or invalid'
+        actual=(row.get('id'),row.get('slug'),row['price_vnd'])
+        assert actual==expected,'Public Catalog page differs from expected synthetic product/price/order'
+        return page['revision'],actual
+    return page['revision'],None
+def assert_price_window(expected):
+    revisions=[];observed=[]
+    for number,item in enumerate([*expected,None],1):
+        revision,row=assert_price_page(number,item,len(expected));revisions.append(revision)
+        if row is not None:observed.append(row)
+    assert len({row[0] for row in observed})==len(expected),'Public Catalog continuation duplicated model identity'
+    assert len({row[1] for row in observed})==len(expected),'Public Catalog continuation duplicated slug'
+    for left,right in zip(observed,observed[1:]):
+        assert left[2]>=right[2] and (left[2]!=right[2] or left[1]<right[1]),'Price-desc continuation lost descending price or stable slug tie order'
+    assert len(set(revisions))==1,'Stable filtered Catalog window changed revision across pages'
+    return revisions[0]
+
 url='/catalog/products'; p=lambda query='':req(url+query)
 with_pages=p('?page=1&limit=2'); rest=p('?page=2&limit=2')
 assert with_pages['total']==rest['total']==3 and with_pages['has_more'] and not rest['has_more']
@@ -26,10 +78,20 @@ assert p('?category='+urllib.parse.quote('Ghế băng')+'&max_price=2500000')['i
 assert [x['id'] for x in p('?material='+urllib.parse.quote('Gỗ'))['items']]==['moc','cella']
 assert [x['id'] for x in p('?sort=price-asc')['items']][:1]==['noma'];assert p('?q=CELLA')['total']==1;assert [x['id'] for x in p('?q=ghe%20moc')['items']]==['moc']
 req(url+'?page=0',expect=422);req(url+'?sort=unknown',expect=422)
+# Known fresh fixture: two distinct ProductModels with equal higher prices
+# straddle page boundaries, followed by the lower-priced third model.
+bench_price_order=[('cella','cella',3190000),('moc','moc',3190000),('noma','noma',2480000)]
+initial_revision=assert_price_window(bench_price_order)
+repeat_revision,_=assert_price_page(1,bench_price_order[0],3)
+assert repeat_revision==initial_revision,'Repeated unchanged filtered Catalog page changed revision'
 mutate("UPDATE products SET category='Ghế sofa' WHERE id='cella'")
 assert [x['id'] for x in p('?category='+urllib.parse.quote('Ghế sofa')+'&limit=1')['items']]==['cella']
 assert set(req('/catalog/categories'))=={'Ghế sofa','Ghế băng'}
+changed_revision=assert_price_window(bench_price_order[1:])
+assert changed_revision!=initial_revision,'Public Catalog continuation revision failed to change with filtered membership'
 mutate("UPDATE products SET category='Ghế băng' WHERE id='cella'")
+# Confirm the ordinary restored first page without assuming opaque token reuse.
+assert_price_page(1,bench_price_order[0],3)
 detail=p('/moc');safe(detail);assert detail['model']['default_variant_id']=='natural'
 assert detail['gallery'][0]['primary_image'] and detail['related'] and detail['information'] and detail['variants'][0]['id']=='natural'
 assert [v['key'] for v in detail['dimensions']]==['finish']
@@ -65,4 +127,5 @@ mutate("UPDATE products SET status='draft' WHERE id='noma'")
 assert p()['total']==1;req(url+'/noma',expect=404);req(url+'/noma/resolve',{'dimensions':{}},expect=404)
 assert p('/cella')['related']==[]
 mutate("UPDATE products SET status='archived' WHERE id='cella'");assert p()['total']==0;req(url+'/cella',expect=404) 
+print('PASS public Catalog price-desc continuation: tied stable slug order across pages, truthful totals and terminal empty pages, stable revision within unchanged windows and changed revision after existing category move, restored first-page membership.')
 print('PASS public catalog: deterministic pages, filters, safe DTO, stable slug, readiness, default, ordered gallery, selected-image fallback, exact/canonical resolution, active-only recommendations.')
