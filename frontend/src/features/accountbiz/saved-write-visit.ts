@@ -24,3 +24,16 @@ export function canRefreshSavedOwner(actorCurrent:boolean,ownerRoute:boolean,cur
 export function confirmedRedirectMessage<T>(receipt:SavedRedirectReceipt<T>|undefined,arrival:SavedWriteVisit,actorCurrent:boolean):string{
  return receipt&&actorCurrent&&receipt.route===arrival.route&&receipt.visit===arrival.visit?receipt.message:'';
 }
+
+export type SavedNameAction={kind:'create'}|{kind:'copy';share:string}|{kind:'rename';id:string};
+type NameActionContext={ownerId:string|undefined;ownerRoute:boolean;share:string|null;remoteReady:boolean;selectedId:string;linked:{id:string;is_default:boolean}|undefined;ownedIds:readonly string[]};
+/** A naming form belongs to one explicit existing action, never a fallback PATCH or no-op acknowledgement. */
+export function savedNameAction(mode:string,context:NameActionContext):SavedNameAction|undefined{
+ if(!context.ownerId)return;
+ if(mode==='create'&&context.ownerRoute&&!context.share)return {kind:'create'};
+ if(mode==='copy'&&!context.ownerRoute&&context.share&&context.remoteReady)return {kind:'copy',share:context.share};
+ if(mode==='rename'&&context.ownerRoute&&!context.share&&context.linked&&!context.linked.is_default&&context.linked.id===context.selectedId&&context.ownedIds.includes(context.linked.id))return {kind:'rename',id:context.linked.id};
+}
+export function sameSavedNameAction(a:SavedNameAction,b:SavedNameAction):boolean{
+ return a.kind==='create'&&b.kind==='create'||a.kind==='copy'&&b.kind==='copy'&&a.share===b.share||a.kind==='rename'&&b.kind==='rename'&&a.id===b.id;
+}
