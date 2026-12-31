@@ -17,9 +17,11 @@ async function required(ctx:PilotContext,name:string,locator:Locator){
 async function publicGet(ctx:PilotContext,path:string,name:string){
   // Only the explicitly named public product URLs below, never a customer/staff record.
   const response=await ctx.page.request.get(origin+'/api/v1'+path,{timeout:12000,failOnStatusCode:false,maxRedirects:0});
-  ctx.check(name,response.status()===200,response.status());
+  ctx.checkApi(name,response.status()===200,response.status());
   if(response.status()!==200)throw Error('Expected public response unavailable');
-  return await response.json();
+  try{
+    const body=await response.json();ctx.checkApi(name+'-json',true,true);return body;
+  }catch{ctx.checkApi(name+'-json',false,false);throw Error('Expected public JSON unavailable');}
 }
 const forbidden=['stock','inventory','warehouse','order_id','purchase_limit','warranty_claim','owner_id','email','phone'];
 function shopperSafe(value:unknown):boolean{
@@ -36,13 +38,13 @@ const resultsGrid=(page:PilotContext['page'])=>firstVisible(page.locator('.catal
 const resultCount=(page:PilotContext['page'],n:number)=>firstVisible(page.locator('.toolbar [aria-live="polite"]').filter({hasText:countLabel(n)}));
 async function catalogSeed(ctx:PilotContext):Promise<CatalogPage>{
   const result=await publicGet(ctx,browseQuery,'catalog-read-http-200') as CatalogPage;
-  if(!ctx.check('catalog-page-has-items-and-total',Array.isArray(result.items)&&Number.isInteger(result.total)))throw Error('Invalid public Catalog response');
-  ctx.check('catalog-page-shopper-fields',shopperSafe(result));
+  if(!ctx.checkApi('catalog-page-has-items-and-total',Array.isArray(result.items)&&Number.isInteger(result.total)))throw Error('Invalid public Catalog response');
+  ctx.checkApi('catalog-page-shopper-fields',shopperSafe(result));
   const ids=result.items.map(m=>m.id);
-  ctx.check('catalog-model-identities-distinct',new Set(ids).size===ids.length,ids.length);
+  ctx.checkApi('catalog-model-identities-distinct',new Set(ids).size===ids.length,ids.length);
   if(result.total!==seedModels.length||ids.length!==seedModels.length||!seedModels.every(id=>ids.includes(id)))ctx.block('PUBLIC_CATALOG_SEED_UNAVAILABLE');
   for(const model of result.items){
-    if(!ctx.check('synthetic-default-reference-registered',ctx.allowSelection(model.id,model.default_variant_id)))throw Error('Synthetic default reference missing');
+    if(!ctx.checkApi('synthetic-default-reference-registered',ctx.allowSelection(model.id,model.default_variant_id)))throw Error('Synthetic default reference missing');
   }
   return result;
 }
@@ -59,13 +61,13 @@ async function browse(ctx:PilotContext){
 async function pdp(ctx:PilotContext){
   await catalogSeed(ctx); // Authorize only the actual seed defaults for ordinary related-card offer reads.
   const result=await publicGet(ctx,'/catalog/products/moc','product-detail-http-200');
-  if(!ctx.check('product-detail-shape',!!result?.model&&Array.isArray(result.variants)))throw Error('Invalid public detail');
+  if(!ctx.checkApi('product-detail-shape',!!result?.model&&Array.isArray(result.variants)))throw Error('Invalid public detail');
   if(result.model.id!=='moc')ctx.block('PUBLIC_PDP_SEED_UNAVAILABLE');
-  ctx.check('product-detail-shopper-fields',shopperSafe(result));
+  ctx.checkApi('product-detail-shopper-fields',shopperSafe(result));
   const defaults=result.variants.filter((v:{id:string})=>v.id===result.model.default_variant_id);
-  if(!ctx.check('explicit-current-default-variant',defaults.length===1,defaults.length))throw Error('Current default unavailable');
+  if(!ctx.checkApi('explicit-current-default-variant',defaults.length===1,defaults.length))throw Error('Current default unavailable');
   for(const variant of result.variants){
-    if(!ctx.check('synthetic-pdp-variant-registered',ctx.allowSelection('moc',variant.id)))throw Error('Synthetic variant reference missing');
+    if(!ctx.checkApi('synthetic-pdp-variant-registered',ctx.allowSelection('moc',variant.id)))throw Error('Synthetic variant reference missing');
   }
   const variant=defaults[0];
   const selection=variant.typed_selection??Object.fromEntries(['finish','size','pack'].filter(k=>typeof variant[k]==='string'&&variant[k]).map(k=>[k,variant[k]]));
@@ -77,7 +79,7 @@ async function pdp(ctx:PilotContext){
     const formatted=new Intl.NumberFormat('vi-VN').format(price);
     // A visible exact current regular price, possibly including the currency suffix.
     await required(ctx,'product-price-visible',firstVisible(ctx.page.getByText(new RegExp(formatted.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')+'\\s*(?:₫|đ|VND)','i'))));
-  }else ctx.check('product-price-positive-safe',false);
+  }else ctx.checkApi('product-price-positive-safe',false);
 }
 function nearestSection(text:Locator):Locator{return text.locator('xpath=ancestor::section[1]');}
 
@@ -97,7 +99,8 @@ for(const [label,width,height,node] of [['desktop',1440,2360,'864:4561'],['mobil
   test(c.id,async({page,browser})=>runPilot(c,page,browser,async ctx=>{
     const unfiltered=await browse(ctx);
     const filtered=await publicGet(ctx,browseQuery+'&material='+encodeURIComponent('Gỗ'),'material-filter-http-200') as CatalogPage;
-    if(!Array.isArray(filtered.items)||!Number.isInteger(filtered.total))throw Error('Public filter response unavailable');
+    if(!ctx.checkApi('material-filter-response-shape',Array.isArray(filtered.items)&&Number.isInteger(filtered.total)))throw Error('Public filter response unavailable');
+    ctx.checkApi('material-filter-shopper-fields',shopperSafe(filtered));
     if(filtered.total===0||filtered.total>=unfiltered.total||filtered.items.length!==filtered.total||!filtered.items.every(m=>seedModels.includes(m.id)))ctx.block('WOOD_FILTER_VARIATION_NOT_IN_SEED');
     const group=await required(ctx,'material-group-visible',firstVisible(page.getByText('Chất liệu',{exact:true})));
     const wood=firstVisible(page.getByText('Gỗ',{exact:true}));
@@ -137,9 +140,9 @@ for(const [label,width,height,parent,node] of [['desktop',720,480,720,'1002:9844
   test(c.id,async({page,browser})=>runPilot(c,page,browser,async ctx=>{
     const summary=await publicGet(ctx,'/engagement/products/moc/reviews','public-reviews-http-200');
     if(summary?.count!==0)ctx.block('EMPTY_REVIEW_FIXTURE_UNAVAILABLE');
-    ctx.check('empty-review-null-average',summary.average===null);
-    ctx.check('empty-review-list',Array.isArray(summary.reviews)&&summary.reviews.length===0);
-    ctx.check('empty-review-no-next-page',summary.next_offset===null);
+    ctx.checkApi('empty-review-null-average',summary.average===null);
+    ctx.checkApi('empty-review-list',Array.isArray(summary.reviews)&&summary.reviews.length===0);
+    ctx.checkApi('empty-review-no-next-page',summary.next_offset===null);
     await pdp(ctx);
     const empty=await required(ctx,'honest-no-review-copy',firstVisible(page.getByText('Chưa có đánh giá được hiển thị.',{exact:true})));
     const panel=nearestSection(empty);
