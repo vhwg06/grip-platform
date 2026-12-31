@@ -282,9 +282,10 @@
     </section>
    {/if}
      <fieldset disabled={locked} class="editor-fields">
-      <Input label="Tiêu đề" bind:value={draft.title} maxlength={180}/>
+      <!-- Native maxlength counts UTF-16 units; allow valid astral characters. validDocument enforces the canonical character limit. -->
+      <Input label="Tiêu đề" bind:value={draft.title} maxlength={360}/>
       <div class="editor-meta"><Input label="Slug (đường dẫn công khai)" bind:value={draft.slug} maxlength={90} placeholder="vi-du-bai-viet"/><label>Loại nội dung<select aria-label="Loại nội dung" bind:value={draft.kind}>{#each Object.entries(kinds) as [k,v]}<option value={k as Kind}>{v}</option>{/each}</select></label></div>
-      <label>Giới thiệu<textarea bind:value={draft.summary} maxlength={500} rows="3"></textarea></label>
+      <label>Giới thiệu<textarea bind:value={draft.summary} maxlength={1000} rows="3"></textarea></label>
       <button type="button" class="taxonomy-summary" onclick={focusSettings}><small>Phòng / Chủ đề</small><b>{draft.tags.join(' · ')||'Chưa chọn phân loại'}</b><span>Sửa phân loại</span></button>
       <div class="block-heading"><h2>{structureTitle}</h2><p class="muted">Dùng nút Lên/Xuống để thay đổi thứ tự đọc. Mở một khối để chỉnh sửa.</p></div>
       {#each draft.blocks as b,i}
@@ -303,9 +304,9 @@
          {#if !categories.length}<p role="status" class="muted">Chưa có danh mục riêng để chọn. Vẫn có thể chọn Tất cả sản phẩm.</p>
          {:else if pickerQuery.trim()&&!categories.some(c=>referenceMatches(pickerQuery,c.label,c.key))}<p role="status" class="muted">Không tìm thấy danh mục phù hợp. Thử từ khóa khác.</p>{/if}
          <label>Danh mục<select aria-label="Danh mục" bind:value={b.value}><option value="all">Tất cả sản phẩm</option>{#if b.value!=='all'&&!resolveCategory(b.value,categories)}<option value={b.value} disabled>Danh mục không khả dụng ({b.value})</option>{/if}{#each categoryPickerOptions(categories,pickerQuery,b.value) as c (c.key)}<option value={b.value===c.label?c.label:c.key}>{c.label}</option>{/each}</select></label>
-        {:else if b.kind==='media'}{#if isLive}<label>Ảnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)<input type="file" accept="image/png,image/jpeg,image/webp" onchange={e=>uploadImage(i,e)} disabled={working}/></label>{/if}<Input label="Tài nguyên ảnh" bind:value={b.value}/><Input label="Mô tả thay thế" value={b.alt??''} oninput={e=>b.alt=e.currentTarget.value}/>
+        {:else if b.kind==='media'}{#if isLive}<label>Ảnh nội dung (PNG/JPEG/WebP, tối đa 4 MiB)<input type="file" accept="image/png,image/jpeg,image/webp" onchange={e=>uploadImage(i,e)} disabled={working}/></label>{/if}<Input label="Tài nguyên ảnh" bind:value={b.value}/><Input label="Mô tả thay thế" value={b.alt??''} maxlength={1000} oninput={e=>b.alt=e.currentTarget.value}/>
 
-        {:else}<label>Nội dung<textarea bind:value={b.value} maxlength={5000} rows={b.kind==='paragraph'?4:2}></textarea></label>{/if}
+        {:else}<label>Nội dung<textarea bind:value={b.value} maxlength={10000} rows={b.kind==='paragraph'?4:2}></textarea></label>{/if}
        </div>{/if}
        {#if removing===i}<div class="block-confirm" role="alert"><b>Xóa khối nội dung khỏi bản nháp?</b><p>Chỉ bản nháp hiện tại bị thay đổi. Bản công khai không thay đổi.</p><button type="button" onclick={()=>deleteBlock(i)}>Bỏ khối</button><button type="button" class="keep-block" onclick={()=>removing=null}>Giữ lại</button></div>{/if}
        <div class="block-footer"><button type="button" class="remove-block" aria-label={'Xóa khối '+(i+1)} onclick={()=>askRemove(i)}>Xóa</button><button type="button" class="edit-block" aria-label={activeBlock===i?'Thu gọn khối '+(i+1):'Sửa khối '+(i+1)} onclick={()=>activeBlock===i?closeBlock(i):openBlock(i)}>{activeBlock===i?'Thu gọn':'Sửa'}</button></div>
