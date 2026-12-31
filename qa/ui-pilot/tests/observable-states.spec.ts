@@ -1,4 +1,4 @@
-import { test, type Locator } from '@playwright/test';
+import { test, type Locator, type Request, type Response } from '@playwright/test';
 import { runPilot,recordBlocked,type PilotCase,type PilotContext } from '../helpers/evidence';
 
 test.describe.configure({timeout:180000});
@@ -185,12 +185,46 @@ for(const [label,width,height,node] of [['desktop',1440,1140,'864:3790'],['mobil
   const c=pageCase('public-ideas-loaded-'+label,'content-admin',node,width,height,'Content public discovery; visible public article link',contentFixture);
   test(c.id,async({page,browser})=>runPilot(c,page,browser,async ctx=>{
     await catalogSeed(ctx); // Permit only known seed default offers if public Content renders product references.
-    await page.goto('/#/content',{waitUntil:'domcontentloaded'});
-    await required(ctx,'ideas-hub-heading',firstVisible(page.getByRole('heading',{name:/Ý tưởng & cảm hứng/i})));
-    const article=firstVisible(page.locator('main a[href^="#/content/"]'));
-    try{await article.waitFor({state:'visible',timeout:10000});}
-    catch{if(await firstVisible(page.getByText(emptyContent)).isVisible())ctx.block('PUBLISHED_CONTENT_FIXTURE_EMPTY');throw Error('Expected public content link not present');}
-    ctx.check('public-content-link-visible',await article.isVisible());
+    // Observe only the existing public list request; do not send a new request.
+    // Fail closed on duplicates, pending/failed responses or any uncertain body.
+    const listUrl=origin+'/api/v1/content', bareUrl=origin+'/#/content';
+    const matches=(r:Request)=>r.url()===listUrl&&r.method()==='GET';
+    let count=0,received=0,finished=false,failed=false;
+    let observed:Request|undefined, response:Response|undefined;
+    const started=(r:Request)=>{if(matches(r)){count++;if(count===1)observed=r;}};
+    const seen=(r:Response)=>{if(matches(r.request())){received++;if(r.request()===observed)response=r;}};
+    const complete=(r:Request)=>{if(r===observed)finished=true;};
+    const broken=(r:Request)=>{if(r===observed)failed=true;};
+    page.on('request',started);page.on('response',seen);
+    page.on('requestfinished',complete);page.on('requestfailed',broken);
+    try{
+      await page.goto('/#/content',{waitUntil:'domcontentloaded'});
+      await required(ctx,'ideas-hub-heading',firstVisible(page.getByRole('heading',{name:/Ý tưởng & cảm hứng/i})));
+      const article=firstVisible(page.locator('main a[href^="#/content/"]'));
+      try{await article.waitFor({state:'visible',timeout:10000});}
+      catch{
+        if(page.url()===bareUrl&&count===1&&received===1&&finished&&!failed&&response?.status()===200&&
+           !observed?.redirectedFrom()){
+          // Only retain a boolean; no response body or exception leaves memory.
+          let timer:ReturnType<typeof setTimeout>|undefined;
+          const empty=await Promise.race([
+            response.json().then((value:unknown)=>Array.isArray(value)&&value.length===0,()=>false),
+            new Promise<boolean>(resolve=>{timer=setTimeout(()=>resolve(false),2000);}),
+          ]).finally(()=>clearTimeout(timer));
+          if(empty&&page.url()===bareUrl&&count===1&&received===1&&finished&&!failed&&
+             await firstVisible(page.getByRole('region',{name:'Danh sách nội dung',exact:true})
+               .getByRole('heading',{name:'Chưa có nội dung',exact:true})).isVisible()&&
+             !await article.isVisible()&&page.url()===bareUrl&&count===1&&received===1&&!failed){
+            ctx.block('PUBLISHED_CONTENT_FIXTURE_EMPTY');
+          }
+        }
+        throw Error('Expected public content link not present');
+      }
+      ctx.check('public-content-link-visible',await article.isVisible());
+    }finally{
+      page.off('request',started);page.off('response',seen);
+      page.off('requestfinished',complete);page.off('requestfailed',broken);
+    }
   }));
 }
 for(const [label,width,height,parent,node] of [['desktop',720,520,1440,'864:3853'],['mobile',390,600,390,'864:3861']] as const){

@@ -2,7 +2,7 @@
   "schema": 1,
   "authoringCheckpoint": "70d9c55a0dba8200ba92df83b5ec5b1c50b57f9d",
   "reviewedFiles": {
-    "tests/observable-states.spec.ts": "a5aade3194bd41261d727ef080db4ddb2d03f969",
+    "tests/observable-states.spec.ts": "294730eb8b2893ba3398bfa5063c922df3092d16",
     "helpers/evidence.ts": "415865a677cb5e794315a4215c606421b756ae78"
   },
   "cases": [
