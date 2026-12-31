@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "authoringCheckpoint": "5ef454c100de5e940008c912f4869298a3065f02",
+  "reviewedFiles": {
+    "tests/observable-states.spec.ts": "3c63035f2ecc1dba070231e810de12e889862dc1",
+    "helpers/evidence.ts": "8a87ac6de8b2e0440b9e4cc1148dae4780061101"
+  },
+  "cases": [
+    {
+      "id": "browse-loaded-desktop",
+      "lane": "storefront",
+      "node": "864:4561",
+      "native": {
+        "width": 1440,
+        "height": 2360
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/catalog",
+      "action": "public-read",
+      "scope": "page",
+      "srs": "Catalog PUBLIC-001/008; Browse 12–24",
+      "fixture": "compose-public-seed-differs-from-rich-design",
+      "blocked": null
+    },
+    {
+      "id": "browse-loaded-mobile",
+      "lane": "storefront",
+      "node": "864:4562",
+      "native": {
+        "width": 390,
+        "height": 2220
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/catalog",
+      "action": "public-read",
+      "scope": "page",
+      "srs": "Catalog PUBLIC-001/008; Browse 12–24",
+      "fixture": "compose-public-seed-differs-from-rich-design",
+      "blocked": null
+    },
+    {
+      "id": "browse-filter-desktop",
+      "lane": "storefront",
+      "node": "924:112",
+      "native": {
+        "width": 1440,
+        "height": 2360
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/catalog",
+      "action": "public-filter",
+      "scope": "page",
+      "srs": "Catalog PUBLIC-008; Browse 18–23",
+      "fixture": "compose-public-seed-differs-from-rich-design",
+      "blocked": null
+    },
+    {
+      "id": "browse-filter-mobile",
+      "lane": "storefront",
+      "node": "924:243",
+      "native": {
+        "width": 390,
+        "height": 2220
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/catalog",
+      "action": "public-filter-dialog-keyboard",
+      "scope": "page",
+      "srs": "Catalog Browse 18–23; keyboard open/close",
+      "fixture": "compose-public-seed-differs-from-rich-design",
+      "blocked": null
+    },
+    {
+      "id": "pdp-default-desktop",
+      "lane": "storefront",
+      "node": "864:4563",
+      "native": {
+        "width": 1440,
+        "height": 1800
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/products/moc",
+      "action": "public-read-resolve",
+      "scope": "page",
+      "srs": "Catalog PUBLIC-002/003/007; PDP 27–34",
+      "fixture": "compose-public-seed-differs-from-rich-design",
+      "blocked": null
+    },
+    {
+      "id": "pdp-default-mobile",
+      "lane": "storefront",
+      "node": "864:4564",
+      "native": {
+        "width": 390,
+        "height": 2600
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/products/moc",
+      "action": "public-read-resolve",
+      "scope": "page",
+      "srs": "Catalog PUBLIC-002/003/007; PDP 27–34",
+      "fixture": "compose-public-seed-differs-from-rich-design",
+      "blocked": null
+    },
+    {
+      "id": "pdp-no-reviews-desktop",
+      "lane": "storefront",
+      "node": "1002:9844",
+      "native": {
+        "width": 720,
+        "height": 480
+      },
+      "viewport": {
+        "width": 720,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/products/moc",
+      "action": "public-read-resolve",
+      "scope": "panel",
+      "srs": "ENG-PUB-REV-001/002; ENG-CAT-001/002",
+      "fixture": "compose-public-seed-differs-from-rich-design",
+      "blocked": null
+    },
+    {
+      "id": "pdp-no-reviews-mobile",
+      "lane": "storefront",
+      "node": "1002:9845",
+      "native": {
+        "width": 390,
+        "height": 600
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/products/moc",
+      "action": "public-read-resolve",
+      "scope": "panel",
+      "srs": "ENG-PUB-REV-001/002; ENG-CAT-001/002",
+      "fixture": "compose-public-seed-differs-from-rich-design",
+      "blocked": null
+    },
+    {
+      "id": "guest-sign-in-desktop",
+      "lane": "account",
+      "node": "838:1442",
+      "native": {
+        "width": 1440,
+        "height": 760
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/account/sign-in",
+      "action": "guest-blank-form-keyboard",
+      "scope": "page",
+      "srs": "ACC-PUB-001/002; account guest entry",
+      "fixture": "anonymous-no-authentication",
+      "blocked": null
+    },
+    {
+      "id": "guest-sign-in-mobile",
+      "lane": "account",
+      "node": "840:2057",
+      "native": {
+        "width": 390,
+        "height": 760
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/account/sign-in",
+      "action": "guest-blank-form-keyboard",
+      "scope": "page",
+      "srs": "ACC-PUB-001/002; account guest entry",
+      "fixture": "anonymous-no-authentication",
+      "blocked": null
+    },
+    {
+      "id": "owned-saved-hub-desktop",
+      "lane": "account",
+      "node": "1001:9456",
+      "native": {
+        "width": 1440,
+        "height": 980
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/saved",
+      "action": "explicit-fixture-blocked-no-access",
+      "scope": "page",
+      "srs": "ENG-SAV-001/002/006",
+      "fixture": "owned-list-auth-fixture-not-provisioned",
+      "blocked": "OWNED_LIST_FIXTURE_NOT_PROVISIONED"
+    },
+    {
+      "id": "owned-saved-hub-mobile",
+      "lane": "account",
+      "node": "1001:9457",
+      "native": {
+        "width": 390,
+        "height": 1120
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/saved",
+      "action": "explicit-fixture-blocked-no-access",
+      "scope": "page",
+      "srs": "ENG-SAV-001/002/006",
+      "fixture": "owned-list-auth-fixture-not-provisioned",
+      "blocked": "OWNED_LIST_FIXTURE_NOT_PROVISIONED"
+    },
+    {
+      "id": "public-ideas-loaded-desktop",
+      "lane": "content-admin",
+      "node": "864:3790",
+      "native": {
+        "width": 1440,
+        "height": 1140
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/content",
+      "action": "public-read",
+      "scope": "page",
+      "srs": "Content public discovery; published-only list",
+      "fixture": "public-content-seed-or-natural-empty",
+      "blocked": null
+    },
+    {
+      "id": "public-ideas-loaded-mobile",
+      "lane": "content-admin",
+      "node": "864:3830",
+      "native": {
+        "width": 390,
+        "height": 1540
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/content",
+      "action": "public-read",
+      "scope": "page",
+      "srs": "Content public discovery; published-only list",
+      "fixture": "public-content-seed-or-natural-empty",
+      "blocked": null
+    },
+    {
+      "id": "public-ideas-empty-desktop",
+      "lane": "content-admin",
+      "node": "864:3853",
+      "native": {
+        "width": 720,
+        "height": 520
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/content",
+      "action": "public-natural-empty-filter-keyboard-clear",
+      "scope": "panel",
+      "srs": "Content discovery empty result and clear",
+      "fixture": "public-content-seed-or-natural-empty",
+      "blocked": null
+    },
+    {
+      "id": "public-ideas-empty-mobile",
+      "lane": "content-admin",
+      "node": "864:3861",
+      "native": {
+        "width": 390,
+        "height": 600
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "route": "#/content",
+      "action": "public-natural-empty-filter-keyboard-clear",
+      "scope": "panel",
+      "srs": "Content discovery empty result and clear",
+      "fixture": "public-content-seed-or-natural-empty",
+      "blocked": null
+    },
+    {
+      "id": "existing-admin-draft-desktop",
+      "lane": "content-admin",
+      "node": "864:6118",
+      "native": {
+        "width": 1440,
+        "height": 2100
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "route": "no-draft-route",
+      "action": "explicit-fixture-blocked-no-access",
+      "scope": "page",
+      "srs": "Content Admin existing private article draft",
+      "fixture": "authorized-existing-admin-draft-not-provisioned",
+      "blocked": "AUTHORIZED_EXISTING_ADMIN_DRAFT_NOT_PROVISIONED"
+    },
+    {
+      "id": "existing-admin-draft-mobile",
+      "lane": "content-admin",
+      "node": "864:6119",
+      "native": {
+        "width": 390,
+        "height": 2500
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "route": "no-draft-route",
+      "action": "explicit-fixture-blocked-no-access",
+      "scope": "page",
+      "srs": "Content Admin existing private article draft",
+      "fixture": "authorized-existing-admin-draft-not-provisioned",
+      "blocked": "AUTHORIZED_EXISTING_ADMIN_DRAFT_NOT_PROVISIONED"
+    }
+  ]
+}
