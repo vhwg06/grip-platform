@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {captureManualVariantIntent,manualVariantCurrent,manualVariantAcknowledgement,manualPostAckReadCurrent} from '../src/features/admin/manualVariantSelection.ts';
+import {captureManualVariantIntent,manualVariantCurrent,manualVariantAcknowledgement,manualPostAckReadCurrent,manualCreateRejectionCanEdit} from '../src/features/admin/manualVariantSelection.ts';
 const scope={productId:'model-a',generation:1,sequence:3,revision:4};
 const now={...scope,alive:true,readFresh:true,loading:false,disabled:false};
 const dims=[
@@ -57,5 +57,12 @@ test('post-create refresh callback only follows its own fresh successful read',(
  assert.equal(manualPostAckReadCurrent(scope,{...refreshed,revision:6},4,5),true);
  for(const stale of [{productId:'model-b'},{generation:3},{sequence:5},{revision:4},{loading:true},{readFresh:false},{disabled:true},{alive:false}]){
   assert.equal(manualPostAckReadCurrent(scope,{...refreshed,...stale},4,5),false);
+ }
+});
+test('manual retry eligibility only accepts exact deterministic pre-commit domain rejection',()=>{
+ for(const code of ['DUPLICATE_VARIANT_COMBINATION','SKU_ALREADY_EXISTS'])assert.equal(manualCreateRejectionCanEdit(409,code),true);
+ for(const code of ['INVALID_SKU','INVALID_DIMENSION_VALUE','MASTER_INACTIVE','VARIANT_COMBINATION_LIMIT_EXCEEDED'])assert.equal(manualCreateRejectionCanEdit(422,code),true);
+ for(const [status,code] of [[409,'STALE_PRODUCT_MODEL'],[409,'PRODUCT_MODEL_NOT_ACTIVE'],[422,'ATTRIBUTE_OPTION_INACTIVE'],[429,'INVALID_SKU'],[500,'SKU_ALREADY_EXISTS'],[409,'SKU_ALREADY_EXISTS extra'],[422,'invalid_sku'],[undefined,undefined],[undefined,'INVALID_SKU'],[422,undefined]]){
+  assert.equal(manualCreateRejectionCanEdit(status,code),false);
  }
 });

@@ -30,3 +30,9 @@ export function manualVariantAcknowledgement(scope:GenerationPreviewScope,now:Ge
 export function manualPostAckReadCurrent(scope:GenerationPreviewScope,now:GenerationContext,reloadSequence:number,ackRevision:number):boolean{
  return generationVisitCurrent(scope,now)&&now.readFresh&&!now.loading&&!now.disabled&&now.sequence===reloadSequence&&reloadSequence===scope.sequence+1&&ackRevision===scope.revision+1&&Number.isSafeInteger(now.revision)&&now.revision>=ackRevision;
 }
+/** Only exact documented domain rejections from the create command prove
+ * this submission did not persist. Any other outcome requires a fresh read. */
+export function manualCreateRejectionCanEdit(status:unknown,code:unknown):boolean{
+ return status===409&&(code==='DUPLICATE_VARIANT_COMBINATION'||code==='SKU_ALREADY_EXISTS')||
+  status===422&&(code==='INVALID_SKU'||code==='INVALID_DIMENSION_VALUE'||code==='MASTER_INACTIVE'||code==='VARIANT_COMBINATION_LIMIT_EXCEEDED');
+}

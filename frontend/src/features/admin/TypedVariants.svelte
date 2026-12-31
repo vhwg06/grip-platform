@@ -1,7 +1,8 @@
 <script lang="ts">
  import TechnicalEditor from './TechnicalEditor.svelte';import MediaEditor from './MediaEditor.svelte';
  import {generationPreviewCurrent,generationVisitCurrent,captureNewGenerationRows,captureDimensionSchema,dimensionSchemaAcknowledgement,type GenerationContext,type GenerationPreviewScope} from './variantGenerationScope';
- import {captureManualVariantIntent,manualVariantCurrent,manualVariantAcknowledgement,manualPostAckReadCurrent,type ManualVariantAck} from './manualVariantSelection';
+ import {captureManualVariantIntent,manualVariantCurrent,manualVariantAcknowledgement,manualPostAckReadCurrent,manualCreateRejectionCanEdit,type ManualVariantAck} from './manualVariantSelection';
+ import {ApiError} from './adminApi';
  import {onDestroy,untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {money} from './catalog';import {labelGenerationResults,type VariantResult} from './variantGenerationResults';import {variantSaleReadinessLabel} from './variantReadinessPresentation';import {canUsePackDimensionRole} from './packDimensionRole';import {beginDimensionOrder,moveOrderedDimension,moveOrderedValue,removeOrderedValue,canSaveDimensionOrder,dimensionOrderPayload,type DimensionOrderDraft} from './dimensionOrder';import {bulkSellingChange,sellingEditChange,sellingEditCurrent,sellingScopeCurrent,type SellingEditSnapshot} from './sellingChange';
  type Value=unknown;type Choice={key:string;label:string;active:boolean;value:Value};
  type Dim={definition_id:string;code:string;label:string;role:string;values:Choice[];kind:string;active:boolean};
@@ -30,6 +31,7 @@
  function manualContext():GenerationContext{return {...generationContext(),readFresh:readFresh&&manualSchemaFresh};}
  function clearPreview(){options=null;previewScope=null;selection=[];}
  function clearManual(){manualScope=null;manualKeys={};manualSku='';manualLabel='';}
+ function rereadManual(){if(busy||loading||!alive||disabled)return;void reload(id);}
  function openManual(){if(busy||loading||!readFresh||!manualSchemaFresh||disabled||!schema.revision||editor||orderDraft)return;clearManual();manualScope={productId:id,generation:routeGeneration,sequence:seq,revision:schema.revision};}
  // Do not expose a schema with stale/unknown variant rows or call onSchema from a superseded read.
  async function reload(key:string){
@@ -127,11 +129,14 @@
    const reply=await staff<ManualVariantAck>(root(intent.scope.productId)+'variants/create','POST',intent.payload);
    const decision=manualVariantAcknowledgement(intent.scope,manualContext(),reply);
    if(decision==='ignore')return;
-   if(decision==='read-required'){readFresh=false;clearManual();clearPreview();err='Chưa xác nhận được phiên bản đã tạo. Tải lại trước khi tiếp tục.';return;}
+   if(decision==='read-required'){manualSchemaFresh=false;err='Chưa xác nhận được phiên bản đã tạo. Tải lại trước khi tiếp tục.';return;}
    results=labelGenerationResults([{index:0,status:reply.status,variant_id:reply.variant_id}],[intent.combinationLabel]);resultKind='generation';msg='Đã nhận kết quả tạo một phiên bản; xem kết quả bên dưới.';
    clearManual();clearPreview();const reloadSequence=seq+1;await reload(intent.scope.productId);
    if(manualPostAckReadCurrent(intent.scope,manualContext(),reloadSequence,reply.revision))onChange();
-  }catch(e){if(manualVariantCurrent(intent.scope,manualContext()))err=(e as Error).message;}finally{if(alive)busy=false;}
+  }catch(e){if(manualVariantCurrent(intent.scope,manualContext())){
+   err=(e as Error).message;
+   if(!(e instanceof ApiError&&manualCreateRejectionCanEdit(e.status,e.message))){manualSchemaFresh=false;err=(err?err+' · ':'')+'Chưa xác nhận được kết quả hoặc cấu hình. Tải lại trước khi tạo tiếp.';}
+  }}finally{if(alive)busy=false;}
  }
  function edit(r:Row){
   if(busy||loading||!readFresh||disabled)return;
@@ -190,7 +195,7 @@
 {:else}
  {#each schema.dimensions as d}<div class="dimension-row"><div><b>{d.label}</b><small class="dimension-options">{#each d.values as v,i (v.key)}{#if i>0}<span class="option-separator"> · </span>{/if}<span class="dimension-chip">{v.label}{v.active?'':' (ngừng dùng)'}</span>{/each}</small></div>{#if !disabled}<Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={()=>{definition=d.definition_id;role=d.role;editor=true;raw='';refsSelected=[];}}>Thêm giá trị</Button><Button compact variant="ghost" disabled={rows.length>0||busy||!!orderDraft} onclick={()=>setSchema(values(schema.dimensions.filter(x=>x.definition_id!==d.definition_id)))}>Bỏ nhóm</Button>{/if}</div>{:else}<p>Sản phẩm có thể dùng một phiên bản tiêu chuẩn.</p>{/each}
  {#if !disabled}
- <div class="actions"><Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={()=>{editor=!editor;definition='';raw='';refsSelected=[];}}>Thêm nhóm</Button><Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={preview}>Xem trước tổ hợp</Button>{#if !manualScope}<Button compact variant="secondary" disabled={busy||!!orderDraft||editor||!manualSchemaFresh} onclick={openManual}>Tạo thủ công</Button>{/if}{#if schema.dimensions.length&&!orderDraft}<Button compact variant="ghost" disabled={busy||editor} onclick={beginOrder}>Sắp xếp nhóm và giá trị</Button>{/if}</div>
+ <div class="actions"><Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={()=>{editor=!editor;definition='';raw='';refsSelected=[];}}>Thêm nhóm</Button><Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={preview}>Xem trước tổ hợp</Button>{#if !manualScope}{#if manualSchemaFresh}<Button compact variant="secondary" disabled={busy||!!orderDraft||editor} onclick={openManual}>Tạo thủ công</Button>{:else}<Button compact variant="secondary" disabled={busy} onclick={rereadManual}>Tải lại cấu hình</Button>{/if}{/if}{#if schema.dimensions.length&&!orderDraft}<Button compact variant="ghost" disabled={busy||editor} onclick={beginOrder}>Sắp xếp nhóm và giá trị</Button>{/if}</div>
  {#if orderDraft}
   <section class="inset panel order-editor" aria-label="Sắp xếp nhóm và giá trị">
    <h3>Sắp xếp nhóm và giá trị</h3><p class="muted">Thứ tự chỉ thay đổi cách hiển thị. Chỉ bỏ giá trị chưa được phiên bản sử dụng; hệ thống kiểm tra khi lưu.</p>
@@ -216,7 +221,7 @@
  {:else if definitionRef?.value_kind==='number'}<label>Giá trị độ dài (phân cách dấu phẩy)<input bind:value={raw}/></label><label>Đơn vị<select bind:value={unit}><option>mm</option><option>cm</option></select></label>
  {:else if definitionRef?.value_kind==='boolean'}<p>Có / Không</p>{:else if definitionRef}<label>Giá trị phân cách dấu phẩy<input bind:value={raw}/></label>{/if}{#if !packRoleAllowed}<p role="status" class="error-msg">Nhóm quy cách bán cần định nghĩa tham chiếu đến Pack. Chọn định nghĩa hoặc vai trò khác.</p>{/if}<Button compact disabled={!definition||busy||!packRoleAllowed} onclick={addDimension}>Lưu nhóm</Button></div>{/if}
  {#if manualScope}<section class="inset panel" aria-label="Tạo thủ công một phiên bản"><h3>Tạo thủ công</h3><p class="muted">Chọn đúng một giá trị cho mỗi nhóm. Chỉ tạo phiên bản này, không tạo các tổ hợp khác.</p>
- {#if !manualCurrent}<p role="alert" class="error-msg">Cấu hình đã thay đổi. Hủy rồi mở lại để chọn theo dữ liệu mới nhất.</p>{/if}
+ {#if !manualCurrent}<p role="alert" class="error-msg">Cần tải lại cấu hình trước khi tạo tiếp. Các giá trị đang nhập chưa được xác nhận.</p><Button compact variant="secondary" disabled={busy} onclick={rereadManual}>Tải lại và bỏ giá trị đang nhập</Button>{/if}
  {#each schema.dimensions as d (d.definition_id)}<label>{d.label}<select bind:value={manualKeys[d.definition_id]} disabled={!manualCurrent||busy||!d.active}><option value="">Chọn giá trị</option>{#each d.values.filter(v=>v.active) as v (v.key)}<option value={v.key}>{v.label}</option>{/each}</select></label>{#if !d.active||!d.values.some(v=>v.active)}<p class="muted">Nhóm này không còn giá trị hoạt động để tạo phiên bản mới.</p>{/if}{:else}<p>Phiên bản tiêu chuẩn (không có nhóm lựa chọn).</p>{/each}
  <label>SKU<input bind:value={manualSku} disabled={!manualCurrent||busy}/></label><label>Tên phiên bản (tùy chọn)<input bind:value={manualLabel} disabled={!manualCurrent||busy}/></label>
  <div class="actions"><Button compact variant="secondary" disabled={busy||!manualCanCreate} onclick={createManual}>Tạo một phiên bản</Button><Button compact variant="ghost" disabled={busy} onclick={clearManual}>Hủy</Button></div></section>{/if}
