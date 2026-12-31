@@ -18,6 +18,7 @@
   import {currentAssemblyConsent,assemblyQuoteMatches} from './assembly-consent';
   import {packName,packQuantityLabel,configurationWithoutPack,quotePurchaseLine,purchasePacksMatchQuote,cartUnitsLabel,describePack,packCompositionLabel,refreshPackSelections} from './purchase-labels';
   import {handoffRevalidationAccepted,handoffReviewCanPlace,handoffReturnPath} from './handoff-review';
+  import {handoffUnitPriceChanges} from './handoff-price-review';
   import {fulfillment,purchaseContext,couponCode,promoSnapshot,acceptedQuote,clearCheckout,tender,tenderAttempt,deliveryOptionsRevision,deliveryPreview,handoffAcknowledgedQuote,type Accepted} from './checkout-state';
   import {demoPricing,couponErrors} from './est';
   import {bindCartPreviewPricing} from '../storefront/cart-preview-pricing';
@@ -123,6 +124,7 @@
   const displayPackDetails=(l:CartLine)=>{const q=acceptedLine(l);return q?q.pack_details??null:l.packDetails;};
   const unitsLabel=$derived(cartUnitsLabel($cartLines.map(l=>({...l,pack:displayPack(l),packDetails:displayPackDetails(l)}))));
   const handoffAccepted=$derived(handoffRevalidationAccepted($acceptedQuote,$handoffAcknowledgedQuote));
+  const handoffPriceChanges=$derived(handoffUnitPriceChanges($acceptedQuote?.snapshot,!!api&&!!pricingBinding));
   const requireCurrentPackDetails=$derived(!!$purchaseContext?.handoffId);
   function acknowledgeHandoff(checked:boolean){const q=get(acceptedQuote);handoffAcknowledgedQuote.set(checked&&q?.snapshot.handoff?.revalidation_required?q.id:null);}
   const packRecoveryMessage=()=>get(purchaseContext)?.handoffId?'Quy cách hoặc số lượng bán hiện tại đã thay đổi. Vui lòng quay về báo giá doanh nghiệp để lấy lại giỏ hàng đúng lựa chọn.':'Quy cách hoặc số lượng bán đã thay đổi. Vui lòng về giỏ hàng và chọn lại sản phẩm.';
@@ -412,6 +414,11 @@
         {#if $acceptedQuote?.snapshot.handoff?.revalidation_required}
           <div class="panel stack"><h2>Xác nhận điều kiện từ báo giá</h2><p>Giá, tổng tiền hoặc quy cách hiện tại khác báo giá gốc. Kiểm tra các điều kiện trước khi đặt.</p>
           {#if $acceptedQuote.snapshot.handoff.quoted_total_vnd!=null}<dl class="rows"><div><dt>Tổng báo giá gốc</dt><dd>{money($acceptedQuote.snapshot.handoff.quoted_total_vnd)}</dd></div><div><dt>Tổng đơn hiện tại</dt><dd>{money($acceptedQuote.snapshot.total_vnd)}</dd></div></dl>{/if}
+          {#each handoffPriceChanges??[] as change (change.key)}
+            <div class="panel"><strong>{change.name}</strong>{#if change.variantLabel}<small>{change.variantLabel}</small>{/if}
+              <dl class="rows"><div><dt>Đơn giá trong báo giá gốc</dt><dd>{money(change.quotedUnitVnd)}</dd></div><div><dt>Đơn giá hiện tại (chưa ưu đãi)</dt><dd>{money(change.currentUnitVnd)}</dd></div></dl>
+            </div>
+          {/each}
           {#each $acceptedQuote.snapshot.handoff.pack_revalidation||[] as change}
             <div class="panel"><strong>{$acceptedQuote.snapshot.lines.find(l=>l.product_id===change.product_id&&l.variant_id===change.variant_id)?.name||'Dòng sản phẩm trong báo giá'}</strong><small>{$acceptedQuote.snapshot.lines.find(l=>l.product_id===change.product_id&&l.variant_id===change.variant_id)?.variant_label||''}</small>
               <dl class="rows"><div><dt>Quy cách báo giá gốc</dt><dd>{describePack(change.quoted_pack,change.quoted_pack_details)}</dd></div><div><dt>Quy cách hiện tại</dt><dd>{describePack(change.current_pack,change.current_pack_details)}</dd></div></dl>
