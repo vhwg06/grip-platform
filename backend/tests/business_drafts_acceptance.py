@@ -18,6 +18,27 @@ path='/business/requests/'+row['id']; admin='/admin'+path
 
 # Observe the existing current owner's request-list projection at the known
 # stages of this already-created isolated fixture. Do not add any mutations.
+class OwnedListNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def owned_list_reader():
+    try:
+        parts=urllib.parse.urlsplit(base)
+        loopback=(parts.scheme=='http' and parts.hostname in ('127.0.0.1','localhost')
+                  and parts.username is None and parts.password is None
+                  and parts.port is not None and 1<=parts.port<=65535
+                  and parts.path=='/api/v1' and not parts.query and not parts.fragment)
+    except ValueError:
+        loopback=False
+    assert loopback, 'owned request list requires exact loopback API base'
+    owner_processors=[h for h in customer.handlers if isinstance(h,urllib.request.HTTPCookieProcessor)]
+    assert len(owner_processors)==1, 'missing existing owner session processor'
+    # A separate read-only client shares only the existing owner's jar.
+    # Never reconfigure the ordinary fixture opener or follow a 3xx.
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}),
+        urllib.request.HTTPCookieProcessor(owner_processors[0].cookiejar),OwnedListNoRedirect())
+
 def assert_owned_request_list(expected, status):
     stable=('id','business_id','owner_id','request_type','summary','requirements')
     assert isinstance(expected,dict) and all(k in expected and k in row for k in stable), 'missing existing public request fixture'
@@ -27,9 +48,10 @@ def assert_owned_request_list(expected, status):
     url=base+'/business/requests?'+urllib.parse.urlencode({'business_id':org['id']})
     # Reuse the already-authorized owner's existing session. Bound response
     # bytes and report only fixed failure labels/status, never bodies/IDs.
+    reader=owned_list_reader()
     request=urllib.request.Request(url,headers={'Accept':'application/json'},method='GET')
     try:
-        with customer.open(request,timeout=15) as res:
+        with reader.open(request,timeout=15) as res:
             response_status=res.status
             same_target=res.geturl()==url
             body=res.read(65537)
