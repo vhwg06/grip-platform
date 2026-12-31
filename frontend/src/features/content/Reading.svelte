@@ -6,16 +6,20 @@
  import EditorialCard from './EditorialCard.svelte';
  import {editorialImage} from './public-presentation';
  import {readingGroups,readingHero,readingProductReferences,readingRelatedReferences,readingCategoryDestination} from './reading-presentation';
- let {doc,items,products,categories,preview=false}:{doc:Doc;items:PublicItem[];products:CatalogProduct[];categories:CategoryOption[];preview?:boolean}=$props();
+ import {requiresCategoryProjection,type ReadingProjectionStatus} from './reading-catalog-state';
+ let {doc,items,products,categories,preview=false,productStatus='ready',categoryStatus='ready',retryProducts,retryCategories}:{doc:Doc;items:PublicItem[];products:CatalogProduct[];categories:CategoryOption[];preview?:boolean;productStatus?:ReadingProjectionStatus;categoryStatus?:ReadingProjectionStatus;retryProducts?:()=>void;retryCategories?:()=>void}=$props();
  let hero=$derived(readingHero(doc.blocks,preview)),groups=$derived(readingGroups(hero.rest,doc.kind,preview));
  let outline=$derived(groups.flatMap(g=>g.kind==='steps'?g.steps:[]));
  let isGuide=$derived(doc.kind==='guide'),isLanding=$derived(doc.kind==='landing');
- const productRefs=(blocks:Block[])=>readingProductReferences(blocks,products);
+ const productRefs=(blocks:Block[])=>readingProductReferences(blocks,preview||productStatus==='ready'?products:[]);
  const relatedRefs=(blocks:Block[])=>readingRelatedReferences(blocks,items,doc.slug);
  function target(block:Block){
   if(block.kind==='business')return {label:block.value,href:!preview&&doc.kind==='guide'?'#/business/new?source=guide&slug='+encodeURIComponent(doc.slug):'#/business',business:true};
+  if(!preview&&requiresCategoryProjection(block)&&categoryStatus!=='ready')return;
   return readingCategoryDestination(block.value,categories);
  }
+ const categoryUnresolved=(blocks:Block[])=>!preview&&categoryStatus!=='ready'&&blocks.some(requiresCategoryProjection);
+ const actionBandVisible=(blocks:Block[])=>preview||categoryUnresolved(blocks)||blocks.some(b=>target(b));
 </script>
 {#snippet textBlock(b:Block)}
  {#if b.kind==='heading'}<h2>{b.value}</h2>
@@ -34,8 +38,13 @@
  {/each}</div>
 {/snippet}
 {#snippet actionBand(blocks:Block[])}
- {#if preview||blocks.some(b=>target(b))}
- <aside class="action-band"><h2>{blocks.some(b=>b.kind==='category'&&target(b))?'Tiếp tục chọn sản phẩm':'Tiếp tục với GRIP'}</h2>{@render actionLinks(blocks)}</aside>
+ {#if actionBandVisible(blocks)}
+ <aside class={['action-band',categoryUnresolved(blocks)&&'catalog-unresolved']}><h2>{categoryUnresolved(blocks)||blocks.some(b=>b.kind==='category'&&target(b))?'Tiếp tục chọn sản phẩm':'Tiếp tục với GRIP'}</h2>
+  {#if categoryUnresolved(blocks)}
+   {#if categoryStatus==='pending'}<p class="degraded" role="status">Đang tải danh mục…</p>{:else}<p class="degraded" role="alert">Chưa tải được danh mục.</p>{#if retryCategories}<button type="button" class="catalog-retry" onclick={retryCategories}>Thử lại danh mục</button>{/if}{/if}
+  {/if}
+  {@render actionLinks(blocks)}
+ </aside>
  {/if}
 {/snippet}
 <article class="content-reading">
@@ -78,13 +87,17 @@
   {:else if group.kind==='commerce'}
    {const refs=$derived(productRefs(group.blocks))}
    {const available=$derived(refs.filter(r=>!!r.product))}
-   {const actionVisible=$derived(group.actions.some(b=>target(b))||(preview&&group.actions.length>0))}
+   {const actionVisible=$derived(group.actions.length>0&&actionBandVisible(group.actions))}
    {#if available.length||preview||refs.length}
     <section class="commerce-section">
      {#if available.length}<h2>{isLanding?'Sản phẩm được chọn trong câu chuyện':'Sản phẩm trong câu chuyện'}</h2><p class="commerce-note">Giá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.</p>{/if}
      <div class={['commerce-layout',available.length>0&&actionVisible&&'has-side']}>
       {#if available.length}<div class="refs">{#each available as row (row.id)}<div class="ref-card"><ProductCard product={row.product!}/></div>{/each}</div>
-      {:else if refs.length&&!preview}<p class="degraded">Gợi ý sản phẩm hiện không khả dụng.</p>{/if}
+      {:else if refs.length&&!preview}
+       {#if productStatus==='pending'}<p class="degraded" role="status">Đang tải gợi ý sản phẩm…</p>
+       {:else if productStatus==='failed'}<p class="degraded" role="alert">Chưa tải được gợi ý sản phẩm.</p>{#if retryProducts}<button type="button" class="catalog-retry" onclick={retryProducts}>Thử lại sản phẩm</button>{/if}
+       {:else}<p class="degraded">Gợi ý sản phẩm hiện không khả dụng.</p>{/if}
+      {/if}
       {#if preview}{#each refs.filter(r=>!r.product) as r}<p class="warning">Sản phẩm tham chiếu không khả dụng: {r.id}</p>{/each}{/if}
       {#if actionVisible}{@render actionBand(group.actions)}{/if}
      </div>
@@ -109,6 +122,7 @@
  .callout,.mode,.degraded{background:var(--subtle);padding:20px;border-radius:12px;margin:0 0 16px;color:var(--muted);font:400 14px/21px var(--font)}.mode{color:var(--ink);margin:0 0 24px}.warning{color:var(--danger)}
  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;list-style:none;margin:28px 0 0;padding:0}.steps li{border:1px solid var(--line);border-radius:12px;min-height:226px;padding:20px;background:var(--surface);display:grid;align-content:start;gap:14px}.steps li:nth-child(2n){background:var(--subtle)}.step-number{display:block;font:600 22px/26px var(--font);color:var(--accent)}.steps h3{font:600 16px/22px var(--font);margin:0 0 16px}
  .action-band{min-width:0;background:#e5d9c8;border-radius:12px;padding:28px;min-height:164px;display:flex;align-items:center;justify-content:space-between;gap:24px}.action-band h2{margin:0}.action-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--surface);text-decoration:none;font:var(--label);overflow-wrap:anywhere;text-align:center}.cta.business-cta{background:var(--surface);color:var(--accent);border:1px solid var(--line)}.cta:hover{text-decoration:underline}
+ .action-band.catalog-unresolved{display:grid;grid-template-columns:minmax(0,1fr);align-content:center}.catalog-retry{min-height:44px;max-width:100%;width:fit-content;justify-self:start;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent);font:var(--label);cursor:pointer;overflow-wrap:anywhere}.catalog-retry:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
  .commerce-note{color:var(--muted);font:400 13px/18px var(--font);margin:0 0 24px}.commerce-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.commerce-layout.has-side{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start}.commerce-layout.has-side .action-band{display:grid;align-content:center;min-height:250px;background:var(--subtle)}.refs{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));min-width:0;max-width:100%}.ref-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:15px}.ref-card:nth-child(2n){background:var(--subtle)}.ref-card :global(.catalog-card .photo img){aspect-ratio:298/110}.ref-card :global(.catalog-card .copy){padding:12px 0 4px}
  .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),300px));gap:24px}.related-grid :global(.editorial-card:nth-child(2n)){background:var(--subtle)}
  @media(max-width:760px){.content-reading{padding:28px 24px 40px;min-height:calc(100vh - 64px)}.reading-hero,.reading-hero.split,.reading-hero.landing.split{grid-template-columns:1fr;gap:28px;margin-bottom:40px}.reading-hero.landing.split{grid-template-areas:"visual" "text"}.landing.split .hero-copy{padding:0}.hero-image,.landing .hero-image{height:190px}.crumb{margin-bottom:22px}h1{font:600 27px/34px var(--font);max-width:none}.intro{font:400 13px/19px var(--font)}.story{gap:32px}.story h2{font:600 19px/25px var(--font);margin-bottom:12px}.paired,.paired.image-first{grid-template-columns:1fr;gap:24px}.paired figure{height:152px}.landing~.story .paired-copy{padding:18px}.standalone figure{min-height:0}.with-outline .hero-image{height:132px;border-radius:12px 0 0 12px}.hero-secondary.with-outline:has(.hero-image){grid-template-columns:1fr}.with-outline .hero-image,.with-outline .guide-outline{grid-area:1/1}.with-outline .hero-image{min-height:132px;height:100%;border-radius:12px;opacity:.35}.with-outline .guide-outline{position:relative;background:rgba(241,236,228,.78)}.guide-outline{padding:18px 20px;min-height:132px}.guide-outline h2{font:600 16px/22px var(--font)}.guide-outline ul{font:400 12px/17px var(--font)}.steps{grid-template-columns:1fr;gap:24px;margin-top:18px}.steps li{min-height:138px;padding:20px 16px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px}.steps h3{margin-bottom:12px}.paragraph{font:400 13px/19px var(--font)}.action-band{display:grid;align-content:center;min-height:150px;padding:20px;gap:20px}.action-links{gap:8px}.cta{padding:10px 12px}.commerce-layout.has-side{grid-template-columns:1fr;gap:24px}.commerce-layout.has-side .action-band{min-height:150px}.refs{grid-template-columns:1fr;gap:18px}.related-grid{grid-template-columns:1fr;gap:16px}}

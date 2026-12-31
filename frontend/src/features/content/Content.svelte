@@ -9,15 +9,30 @@
  import EditorialCard from './EditorialCard.svelte';
  import EditorialMedia from './EditorialMedia.svelte';
  import {discoveryGroups,editorialHref,firstEditorialImage,teaserForTag} from './public-presentation';
+ import {readingCatalogDemand,readingCatalogVisitKey,currentReadingProjection,type ReadingProjectionSnapshot} from './reading-catalog-state';
  let {path}:{path:string}=$props();
- let tags=$state<string[]>([...taxonomy]),items=$state<PublicItem[]>([]),products=$state<CatalogProduct[]>([]),categories=$state<CategoryOption[]>([]),busy=$state(true),error=$state(''),refresh=$state(0);
+ let tags=$state<string[]>([...taxonomy]),items=$state<PublicItem[]>([]),refresh=$state(0);
+ let contentVisit=0;
+ let contentOutcome=$state<{key:string;visit:number;status:'pending'|'ready'|'failed';message?:string}>({key:'',visit:0,status:'pending'});
  let isAdmin=$derived(path.startsWith('/admin/content'));
  let u=$derived(new URL(path,'https://grip.invalid'));
  let slug=$derived(u.pathname.startsWith('/content/')?u.pathname.slice(9):'');
  let tag=$derived(u.searchParams.get('tag')??''),q=$derived(u.searchParams.get('q')??''),kind=$derived(u.pathname==='/guides'?'guide':u.searchParams.get('kind')??'');
  let filtered=$derived(findPublic(items,q,tag,kind));
  let featured=$derived([...items].filter(x=>x.featured_rank!==null&&x.featured_rank!==undefined).sort((a,b)=>(a.featured_rank??0)-(b.featured_rank??0)));
- let doc=$derived(items.find(i=>i.slug===slug));
+ let publicKey=$derived(JSON.stringify([isAdmin,slug,refresh]));
+ let busy=$derived(contentOutcome.key!==publicKey||contentOutcome.status==='pending');
+ let error=$derived(contentOutcome.key===publicKey&&contentOutcome.status==='failed'?contentOutcome.message||'Không tải được nội dung.':'');
+ let doc=$derived(contentOutcome.key===publicKey&&contentOutcome.status==='ready'?items.find(i=>i.slug===slug):undefined);
+ let detailScope=$derived(!isAdmin&&slug&&doc?readingCatalogVisitKey(path,publicKey,contentOutcome.visit,doc.id):'');
+ let demand=$derived(readingCatalogDemand(detailScope?doc?.blocks??[]:[]));
+ let productRetry=$state(0),categoryRetry=$state(0);
+ let productKey=$derived(detailScope&&demand.productIds.length?JSON.stringify([detailScope,productRetry]):'');
+ let categoryKey=$derived(detailScope&&demand.categories?JSON.stringify([detailScope,categoryRetry]):'');
+ let productSnapshot=$state<ReadingProjectionSnapshot<CatalogProduct>>(),categorySnapshot=$state<ReadingProjectionSnapshot<CategoryOption>>();
+ let productProjection=$derived(currentReadingProjection(productKey,productSnapshot)),categoryProjection=$derived(currentReadingProjection(categoryKey,categorySnapshot));
+ function retryProducts(){if(productKey&&productProjection.status==='failed')productRetry++}
+ function retryCategories(){if(categoryKey&&categoryProjection.status==='failed')categoryRetry++}
  let groups=$derived(discoveryGroups(tags));
  let chosenGuide=$derived(featured.find(x=>x.kind==='guide')??items.find(x=>x.kind==='guide'));
  let lead=$derived(featured[0]);
@@ -30,9 +45,23 @@
  async function revealMore(){const previous=shown.length;limit+=3;await tick();cardList?.querySelectorAll<HTMLAnchorElement>('.editorial-card h3 a')[previous]?.focus();}
  function filter(key:string,value:string){const params=new URLSearchParams(u.search);if(u.pathname==='/guides')params.set('kind','guide');if(value)params.set(key,value);else params.delete(key);location.hash='/content'+(params.size?'?'+params.toString():'');}
  function search(e:SubmitEvent){e.preventDefault();filter('q',String(new FormData(e.currentTarget as HTMLFormElement).get('q')??''));}
- $effect(()=>{const staff=isAdmin;const _retry=refresh;const _currentSlug=slug;if(staff)return;const ac=new AbortController();busy=true;error='';
-  Promise.all([contentApi.public(ac.signal),listCatalog(ac.signal).catch(()=>[] as CatalogProduct[]),contentApi.taxonomy(ac.signal),contentApi.categories(ac.signal).catch(()=>[] as CategoryOption[])]).then(([news,goods,terms,opts])=>{if(!ac.signal.aborted){items=news;products=goods;tags=terms;categories=opts;}})
-  .catch(e=>{if(!ac.signal.aborted)error=e instanceof Error?e.message:'Không tải được nội dung.';}).finally(()=>{if(!ac.signal.aborted)busy=false;});
+ $effect(()=>{const key=publicKey,visit=++contentVisit;contentOutcome={key,visit,status:'pending'};if(isAdmin)return;
+  const ac=new AbortController(),current=()=>!ac.signal.aborted&&publicKey===key&&contentVisit===visit;
+  Promise.all([contentApi.public(ac.signal),contentApi.taxonomy(ac.signal)]).then(([news,terms])=>{if(current()){items=news;tags=terms;contentOutcome={key,visit,status:'ready'}}})
+  .catch(e=>{if(current())contentOutcome={key,visit,status:'failed',message:e instanceof Error?e.message:'Không tải được nội dung.'}});
+  return()=>ac.abort();});
+ // Editorial prose and discovery are independent of current commerce projection.
+ $effect(()=>{const key=productKey,ids=demand.productIds;if(!key){productSnapshot=undefined;return;}
+  const ac=new AbortController(),current=()=>!ac.signal.aborted&&productKey===key;
+  productSnapshot={key,status:'pending',rows:[]};
+  listCatalog(ac.signal).then(goods=>{if(current())productSnapshot={key,status:'ready',rows:goods.filter(p=>ids.includes(p.id))}})
+   .catch(()=>{if(current())productSnapshot={key,status:'failed',rows:[]}});
+  return()=>ac.abort();});
+ $effect(()=>{const key=categoryKey;if(!key){categorySnapshot=undefined;return;}
+  const ac=new AbortController(),current=()=>!ac.signal.aborted&&categoryKey===key;
+  categorySnapshot={key,status:'pending',rows:[]};
+  contentApi.categories(ac.signal).then(opts=>{if(current())categorySnapshot={key,status:'ready',rows:opts}})
+   .catch(()=>{if(current())categorySnapshot={key,status:'failed',rows:[]}});
   return()=>ac.abort();});
 </script>
 <svelte:head>{#if !isAdmin}<meta name="description" content={doc?.seo_description||doc?.summary||'Khám phá ý tưởng và cẩm nang nội thất GRIP.'} />{/if}</svelte:head>
@@ -40,7 +69,7 @@
 {:else if busy}<div class="hub"><h1>Ý tưởng &amp; cảm hứng</h1><p role="status">Đang tải nội dung…</p></div>
 {:else if error}<div class="hub"><h1>Chưa tải được nội dung</h1><p role="alert">{error}</p><button onclick={()=>refresh++}>Thử lại</button></div>
 {:else if slug}
- {#if doc}<div><Reading {doc} {items} {products} {categories}/></div>{:else}<div class="hub"><h1>Nội dung không khả dụng</h1><a href="#/content">Trở lại Ý tưởng</a></div>{/if}
+ {#if doc}<div><Reading {doc} {items} products={productProjection.rows} categories={categoryProjection.rows} productStatus={productProjection.status} categoryStatus={categoryProjection.status} {retryProducts} {retryCategories}/></div>{:else}<div class="hub"><h1>Nội dung không khả dụng</h1><a href="#/content">Trở lại Ý tưởng</a></div>{/if}
 {:else}
  <div class="hub">
  {#if !general}<nav class="crumb" aria-label="Đường dẫn"><a href="#/content">Ý tưởng</a><span aria-hidden="true"> / </span>{title}</nav>{/if}
