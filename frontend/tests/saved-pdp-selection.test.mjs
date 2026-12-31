@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {savedPdpHref,parseSavedPdpHint,initialSavedPdpSelection} from '../src/features/storefront/saved-pdp-selection.ts';
+import {savedPdpHref,parseSavedPdpHint,initialSavedPdpSelection,productDetailRequestKey} from '../src/features/storefront/saved-pdp-selection.ts';
+import {listingRequestState} from '../src/features/storefront/listing-request-state.ts';
 
 const defaultVariant={id:'v-default',finish:'Natural',size:'100',pack:'Pack 1'};
 const savedVariant={id:'v-saved',finish:'Dark',size:'120',pack:'Pack 4',available:false};
@@ -40,4 +41,18 @@ test('typed saved Variant restores every current canonical dimension, including 
  const typedProduct={...product,variants:[typedVariant]};
  assert.deepEqual(initialSavedPdpSelection(typedProduct,typedGroups,hint),{kind:'selected',quantity:1,variantId:'v-saved',chosen:{'finish-id':'dark','size-id':'120cm'},restoredFromAuth:false});
  assert.deepEqual(initialSavedPdpSelection({...typedProduct,variants:[{...typedVariant,typed_selection:{'finish-id':'dark'}}]},typedGroups,hint),{kind:'unavailable',quantity:1});
+});
+
+test('PDP mount waits for current slug/retry outcome; old products and failures cannot mount the new hint',()=>{
+ const loaded=productDetailRequestKey('model-a',0),next=productDetailRequestKey('model-b',0),retry=productDetailRequestKey('model-a',1);
+ assert.equal(listingRequestState(loaded,loaded,''),'ready');
+ assert.equal(listingRequestState(next,loaded,''),'pending');
+ assert.equal(listingRequestState(retry,loaded,''),'pending');
+ assert.equal(listingRequestState(next,'',loaded),'pending');
+ assert.equal(listingRequestState(next,'',next),'failed');
+ assert.equal(listingRequestState(next,next,''),'ready');
+ // Leaving PDP clears outcomes, even a later visit to the original slug must await its read.
+ assert.equal(listingRequestState(loaded,'',''),'pending');
+ // Query-only hint changes keep the same slug/retry and use the current resolved model.
+ assert.equal(productDetailRequestKey('model-a',0),loaded);
 });

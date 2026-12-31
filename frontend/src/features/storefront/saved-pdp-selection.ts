@@ -27,3 +27,8 @@ export function initialSavedPdpSelection(product:CatalogProduct,groups:readonly 
  if(!target||groups.some(g=>!chosenKey(target,g)))return {kind:'unavailable',quantity};
  return {kind:'selected',quantity,variantId:target.id,chosen:Object.fromEntries(groups.map(g=>[g.key,chosenKey(target,g)])),restoredFromAuth:!!restored};
 }
+
+/** PDP query hints change only view selection; the existing product fetch is scoped to slug + retry. */
+export function productDetailRequestKey(slug:string,retry:number):string{
+ return JSON.stringify([slug,retry]);
+}
