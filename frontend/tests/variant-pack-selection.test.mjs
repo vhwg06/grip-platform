@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {activePackChoices,packChoiceLabel,variantPackSummary,variantPackRetired,packReferenceId,captureVariantPackIntent,variantPackCurrent,variantPackAcknowledgement,variantPackPostAckReadCurrent,packEditorBlocked} from '../src/features/admin/variantPackSelection.ts';
+import {activePackChoices,packChoiceLabel,variantPackSummary,variantPackRetired,packReferenceId,captureVariantPackIntent,variantPackCurrent,variantPackAcknowledgement,variantPackPostAckReadCurrent,variantPackDeferredReadCurrent,packEditorBlocked} from '../src/features/admin/variantPackSelection.ts';
 const scope={productId:'model-a',generation:1,sequence:3,revision:4,variantId:'variant-a',currentPackId:'old-pack'};
 const now={productId:'model-a',generation:1,sequence:3,revision:4,alive:true,readFresh:true,loading:false,disabled:false};
 const old={reference_id:'old-pack',name:'Hộp 6',selling_unit:'Hộp',base_unit:'Chiếc',quantity:6};
@@ -71,4 +71,21 @@ test('new Pack operation cannot discard an existing editing buffer or pending ma
  for(const inputs of [[true,false,false,false,false,false,true],[false,true,false,false,false,false,true],[false,false,true,false,false,false,true],[false,false,false,true,false,false,true],[false,false,false,false,true,false,true],[false,false,false,false,false,true,true],[false,false,false,false,false,false,false],[true,true,true,true,true,true,false]]){
   assert.equal(packEditorBlocked(...inputs),true);
  }
+});
+test('acknowledged Pack write defers its reload when another editing buffer opens during flight',()=>{
+ const intent=captureVariantPackIntent(scope,now,row,false,refs,'new-pack');
+ const ack={revision:5,variant_id:'variant-a',pack_id:'new-pack',pack:'Tên mới'};
+ assert.equal(variantPackAcknowledgement(intent,now,row,false,ack,false),'install');
+ assert.equal(variantPackAcknowledgement(intent,now,row,false,ack,true),'saved-read-deferred');
+ assert.equal(variantPackAcknowledgement(intent,now,row,false,{...ack,revision:6},true),'read-required');
+ assert.equal(variantPackAcknowledgement(intent,{...now,generation:3},row,false,ack,true),'ignore');
+});
+test('deferred Pack ACK reconciles only after explicit own fresh read in the same visit',()=>{
+ const fresh={...now,sequence:7,revision:6};
+ assert.equal(variantPackDeferredReadCurrent(scope,fresh,7,5),true);
+ assert.equal(variantPackDeferredReadCurrent(scope,{...fresh,revision:5},7,5),true);
+ for(const stale of [{productId:'model-b'},{generation:3},{sequence:8},{revision:4},{readFresh:false},{loading:true},{disabled:true},{alive:false}]){
+  assert.equal(variantPackDeferredReadCurrent(scope,{...fresh,...stale},7,5),false);
+ }
+ assert.equal(variantPackDeferredReadCurrent(scope,now,scope.sequence,5),false);
 });

@@ -35,10 +35,13 @@ export function captureVariantPackIntent(scope:VariantPackScope,now:GenerationCo
  if(!variantPackCurrent(scope,now,row,packDimension)||!choice||choice===scope.currentPackId||activePackChoices(refs).filter(ref=>ref.id===choice).length!==1)return;
  return {scope:{...scope},payload:{revision:scope.revision,pack_id:choice}};
 }
-type Decision='ignore'|'install'|'read-required';
-export function variantPackAcknowledgement(intent:VariantPackIntent,now:GenerationContext,row:PackRow|undefined,packDimension:boolean,ack:VariantPackAck|null|undefined):Decision{
+type Decision='ignore'|'install'|'read-required'|'saved-read-deferred';
+export function variantPackAcknowledgement(intent:VariantPackIntent,now:GenerationContext,row:PackRow|undefined,packDimension:boolean,ack:VariantPackAck|null|undefined,competingEditor=false):Decision{
  if(!variantPackCurrent(intent.scope,now,row,packDimension))return 'ignore';
- return ack?.variant_id===intent.scope.variantId&&ack.pack_id===intent.payload.pack_id&&Number.isSafeInteger(ack.revision)&&ack.revision===intent.scope.revision+1&&typeof ack.pack==='string'&&!!ack.pack.trim()?'install':'read-required';
+ if(!(ack?.variant_id===intent.scope.variantId&&ack.pack_id===intent.payload.pack_id&&Number.isSafeInteger(ack.revision)&&ack.revision===intent.scope.revision+1&&typeof ack.pack==='string'&&!!ack.pack.trim()))return 'read-required';
+ // Another editor may have opened while the write was in flight. Its local
+ // draft must not be discarded by the acknowledged write's refresh.
+ return competingEditor?'saved-read-deferred':'install';
 }
 export function variantPackPostAckReadCurrent(scope:VariantPackScope,now:GenerationContext,reloadSequence:number,ackRevision:number):boolean{
  return generationVisitCurrent(scope,now)&&now.readFresh&&!now.loading&&!now.disabled&&now.sequence===reloadSequence&&reloadSequence===scope.sequence+1&&ackRevision===scope.revision+1&&Number.isSafeInteger(now.revision)&&now.revision>=ackRevision;
@@ -48,4 +51,10 @@ export function variantPackPostAckReadCurrent(scope:VariantPackScope,now:Generat
  * values, including a prior manual-create outcome awaiting its own read. */
 export function packEditorBlocked(manualOpen:boolean,orderOpen:boolean,schemaOpen:boolean,sellingOpen:boolean,technicalOpen:boolean,variantDetailsOpen:boolean,manualFresh:boolean):boolean{
  return manualOpen||orderOpen||schemaOpen||sellingOpen||technicalOpen||variantDetailsOpen||!manualFresh;
+}
+
+/** A later explicit reread after a deferred ACK can occur after other scope
+ * reads, but must itself be completed freshly in the original visit. */
+export function variantPackDeferredReadCurrent(scope:VariantPackScope,now:GenerationContext,rereadSequence:number,ackRevision:number):boolean{
+ return generationVisitCurrent(scope,now)&&now.readFresh&&!now.loading&&!now.disabled&&now.sequence===rereadSequence&&rereadSequence>scope.sequence&&ackRevision===scope.revision+1&&Number.isSafeInteger(now.revision)&&now.revision>=ackRevision;
 }

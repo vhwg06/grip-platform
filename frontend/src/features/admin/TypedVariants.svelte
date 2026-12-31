@@ -1,5 +1,5 @@
 <script lang="ts">
- import {activePackChoices,packChoiceLabel,variantPackSummary,variantPackRetired,packReferenceId,captureVariantPackIntent,variantPackCurrent,variantPackAcknowledgement,variantPackPostAckReadCurrent,packEditorBlocked,type PackDetails,type VariantPackScope,type VariantPackAck} from './variantPackSelection';
+ import {activePackChoices,packChoiceLabel,variantPackSummary,variantPackRetired,packReferenceId,captureVariantPackIntent,variantPackCurrent,variantPackAcknowledgement,variantPackPostAckReadCurrent,variantPackDeferredReadCurrent,packEditorBlocked,type PackDetails,type VariantPackScope,type VariantPackAck} from './variantPackSelection';
  import TechnicalEditor from './TechnicalEditor.svelte';import MediaEditor from './MediaEditor.svelte';
  import {generationPreviewCurrent,generationVisitCurrent,captureNewGenerationRows,captureDimensionSchema,dimensionSchemaAcknowledgement,type GenerationContext,type GenerationPreviewScope} from './variantGenerationScope';
  import {captureManualVariantIntent,manualVariantCurrent,manualVariantAcknowledgement,manualPostAckReadCurrent,manualCreateRejectionCanEdit,type ManualVariantAck} from './manualVariantSelection';
@@ -21,11 +21,11 @@
  let sellingEdit=$state<SellingEditSnapshot|null>(null);
  let previewScope=$state<GenerationPreviewScope|null>(null);
  let manualSchemaFresh=$state(false),manualScope=$state<GenerationPreviewScope|null>(null),manualKeys=$state<Record<string,string>>({}),manualSku=$state(''),manualLabel=$state('');
- let packSchemaFresh=$state(false),packScope=$state<VariantPackScope|null>(null),packChoice=$state('');
+ let packSchemaFresh=$state(false),packScope=$state<VariantPackScope|null>(null),packChoice=$state(''),deferredPackAck=$state<{scope:VariantPackScope;revision:number}|null>(null);
  let packDimension=$derived(schema.dimensions.some(d=>d.role==='pack'));
  let packRow=$derived(rows.find(row=>row.variant_id===packScope?.variantId));
  let packOptions=$derived(activePackChoices(all));
- let packReadReady=$derived(readFresh&&manualSchemaFresh&&packSchemaFresh);
+ let packReadReady=$derived(readFresh&&manualSchemaFresh&&packSchemaFresh&&!deferredPackAck);
  let packBlockedByEditor=$derived(packEditorBlocked(!!manualScope,!!orderDraft,editor,!!editId,technicalOpen,rows.some(row=>row.variant_id===variantDetails),manualSchemaFresh));
  let packCurrent=$derived(!!packScope&&variantPackCurrent(packScope,packContext(),packRow,packDimension));
  let packCanSave=$derived(!!packScope&&!packBlockedByEditor&&!!captureVariantPackIntent(packScope,packContext(),packRow,packDimension,all,packChoice));
@@ -40,7 +40,15 @@
  function manualContext():GenerationContext{return {...generationContext(),readFresh:readFresh&&manualSchemaFresh};}
  function packContext():GenerationContext{return {...generationContext(),readFresh:packReadReady};}
  function clearPack(){packScope=null;packChoice='';}
- function rereadPack(){if(busy||loading||!alive||disabled||packBlockedByEditor)return;void reload(id);}
+ async function rereadPack(){
+  if(busy||loading||!alive||disabled||packBlockedByEditor)return;
+  const deferred=deferredPackAck,key=id,nextRead=seq+1;
+  if(!deferred){void reload(key);return;}
+  await reload(key);
+  if(deferredPackAck===deferred&&!packBlockedByEditor&&variantPackDeferredReadCurrent(deferred.scope,generationContext(),nextRead,deferred.revision)){
+   deferredPackAck=null;msg='Đã đọc lại quy cách bán hiện tại.';onChange();
+  }
+ }
  function openPack(row:Row){
   if(busy||loading||!packReadReady||packBlockedByEditor||disabled||packDimension||schema.revision<=0||packScope||!rows.some(r=>r.variant_id===row.variant_id))return;
   packScope={productId:id,generation:routeGeneration,sequence:seq,revision:schema.revision,variantId:row.variant_id,currentPackId:packReferenceId(row.pack_details)};packChoice='';
@@ -65,7 +73,7 @@
  }
  onDestroy(()=>{alive=false;routeGeneration++;seq++;});
  $effect(()=>{const k=id;untrack(()=>{
-  routeGeneration++;clearPreview();clearManual();clearPack();results=[];resultKind="generation";editor=false;orderDraft=null;editId='';sellingEdit=null;technicalOpen=false;
+  routeGeneration++;clearPreview();clearManual();clearPack();deferredPackAck=null;results=[];resultKind="generation";editor=false;orderDraft=null;editId='';sellingEdit=null;technicalOpen=false;
   // These selections refer to this ProductModel's exact variant/media identities.
   checked=[];bulkMedia=[];bulkPrimary='';mediaOverrides={};msg='';void reload(k);
  });});
@@ -161,10 +169,12 @@
   busy=true;err='';msg='';
   try{
    const reply=await staff<VariantPackAck>(root(intent.scope.productId)+'typed-variants/'+encodeURIComponent(intent.scope.variantId)+'/pack','PUT',intent.payload);
-   const decision=variantPackAcknowledgement(intent,packContext(),packRow,packDimension,reply);
+   const decision=variantPackAcknowledgement(intent,packContext(),packRow,packDimension,reply,packBlockedByEditor);
    if(decision==='ignore')return;
    if(decision==='read-required'){packSchemaFresh=false;err='Chưa xác nhận được quy cách bán đã lưu. Tải lại trước khi tiếp tục.';return;}
-   msg='Đã lưu quy cách bán cho phiên bản.';clearPack();const reloadSequence=seq+1;await reload(intent.scope.productId);
+   msg='Đã lưu quy cách bán cho phiên bản.';clearPack();
+   if(decision==='saved-read-deferred'){packSchemaFresh=false;deferredPackAck={scope:intent.scope,revision:reply.revision};msg+=' Hoàn tất hoặc đóng mục đang chỉnh sửa, rồi tải lại quy cách bán. Không cần lưu lại.';return;}
+   const reloadSequence=seq+1;await reload(intent.scope.productId);
    if(variantPackPostAckReadCurrent(intent.scope,packContext(),reloadSequence,reply.revision))onChange();
   }catch(e){
    if(variantPackCurrent(intent.scope,packContext(),packRow,packDimension)){
