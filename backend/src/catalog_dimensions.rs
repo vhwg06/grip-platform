@@ -486,15 +486,26 @@ mod tests{
   assert!(!technical_definition_assignment_allowed(None,false));
   assert!(!technical_definition_assignment_allowed(None,true));
  }
+ #[test]fn technical_definition_staff_readback_retains_scope_status_and_own_usage(){
+  let definitions=vec![json!({"definition_id":"unused","active":false,"has_values":false}),json!({"definition_id":"used","active":false,"has_values":true})];
+  let readback=technical_definitions_response(4,"draft",definitions.clone());
+  assert_eq!(readback,json!({"revision":4,"status":"draft","definitions":definitions}));
+  assert_eq!(technical_definitions_response(5,"published",Vec::new()),json!({"revision":5,"status":"published","definitions":[]}));
+ }
  #[test]fn combinations_guard_cartesian_before_expansion(){for(n,m,expected)in[(10,10,100),(11,10,110),(40,25,1000)]{assert_eq!(combos(&[d("a",n),d("b",m)]).ok().unwrap().0,expected);}
  assert!(matches!(combos(&[d("a",40),d("b",26)]),Err(e) if e.1=="VARIANT_COMBINATION_LIMIT_EXCEEDED"));}
 }
 #[derive(Deserialize)]struct TechDefs{revision:i64,definition_ids:Vec<Uuid>}
 #[derive(Deserialize)]struct TechValues{revision:i64,values:Selection}
 async fn definitions(db:&mut PgConnection,pid:&str)->Result<Vec<Value>>{
- Ok(sqlx::query_scalar("SELECT jsonb_build_object('definition_id',d.id,'code',d.code,'label',d.name,'kind',d.value_kind,'unit',d.unit,'target_kind',d.target_kind,'active',d.active) FROM catalog_technical_definitions td JOIN catalog_refs d ON d.id=td.definition_id WHERE td.product_id=$1 ORDER BY td.position,d.code").bind(pid).fetch_all(db).await?)
+ Ok(sqlx::query_scalar("SELECT jsonb_build_object('definition_id',d.id,'code',d.code,'label',d.name,'kind',d.value_kind,'unit',d.unit,'target_kind',d.target_kind,'active',d.active,'has_values',EXISTS(SELECT 1 FROM catalog_technical_values tv WHERE tv.product_id=td.product_id AND tv.definition_id=td.definition_id)) FROM catalog_technical_definitions td JOIN catalog_refs d ON d.id=td.definition_id WHERE td.product_id=$1 ORDER BY td.position,d.code").bind(pid).fetch_all(db).await?)
 }
-async fn technical_defs(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;model_lock(&mut tx,&pid).await?;let d=definitions(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"definitions":d})))}
+// The same locked model status and own-definition usage predicate are exposed
+// only in the existing staff readback; mutation guards remain authoritative.
+fn technical_definitions_response(revision:i64,status:&str,definitions:Vec<Value>)->Value{
+ json!({"revision":revision,"status":status,"definitions":definitions})
+}
+async fn technical_defs(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;let st=model_lock(&mut tx,&pid).await?;let d=definitions(&mut tx,&pid).await?;let r=rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(technical_definitions_response(r,&st,d)))}
 // Definition deactivation blocks new assignment, not retention of a
 // definition already attached to this model. Missing/nondefinition IDs fail.
 fn technical_definition_assignment_allowed(active:Option<bool>,retained:bool)->bool{
@@ -522,7 +533,7 @@ async fn set_technical_defs(State(a):State<App>,Path(pid):Path<String>,Json(v):J
   if in_use{return Err(bad("ATTRIBUTE_SCOPE_CONFLICT"))}
   sqlx::query("INSERT INTO catalog_technical_definitions VALUES($1,$2,$3) ON CONFLICT(product_id,definition_id) DO UPDATE SET position=excluded.position").bind(&pid).bind(id).bind(p as i32).execute(&mut *tx).await?;
   sqlx::query("UPDATE catalog_refs SET ever_used=true WHERE id=$1").bind(id).execute(&mut *tx).await?;
- }let r=bump(&mut tx,&pid).await?;let d=definitions(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"definitions":d})))
+ }let r=bump(&mut tx,&pid).await?;let d=definitions(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(technical_definitions_response(r,&st,d)))
 }
 async fn technical_get(State(a):State<App>,Path((pid,vid)):Path<(String,String)>)->Result<Json<Value>>{let mut tx=a.db.begin().await?;model_lock(&mut tx,&pid).await?;let values=technical_values(&mut tx,&pid,&vid).await?;let r=rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"values":values})))}
 pub async fn technical_values(db:&mut PgConnection,pid:&str,vid:&str)->Result<Vec<Value>>{Ok(sqlx::query_scalar("SELECT jsonb_build_object('definition_id',d.id,'label',d.name,'value',tv.value,'reference_name',r.name) FROM catalog_technical_values tv JOIN catalog_refs d ON d.id=tv.definition_id JOIN catalog_technical_definitions td ON td.product_id=tv.product_id AND td.definition_id=tv.definition_id LEFT JOIN catalog_refs r ON r.id=tv.reference_id WHERE tv.product_id=$1 AND tv.variant_id=$2 ORDER BY td.position").bind(pid).bind(vid).fetch_all(db).await?)}
