@@ -19,6 +19,13 @@ fn validate(v:&Input)->Result<()>{
  if v.kind=="pack"{if !v.selling_unit.as_deref().is_some_and(|s|text_in(s,1,60))||!v.base_unit.as_deref().is_some_and(|s|text_in(s,1,60))||!v.quantity.is_some_and(|n|n>0){return Err(bad("INVALID_PACK_SELLING_UNIT"))}}else if v.selling_unit.is_some()||v.base_unit.is_some()||v.quantity.is_some(){return Err(bad("INVALID_PACK_SELLING_UNIT"))}
  if v.swatch.as_ref().is_some_and(|s|!matches!(v.kind.as_str(),"finish"|"option")||!s.starts_with('/')||s.starts_with("//")||s.contains('\\')||s.len()>512){return Err(bad("INVALID_SWATCH"))}Ok(())
 }
+// Pure semantic edit guard; DB-dependent parent/scope checks still run in save.
+fn validate_reference_edit(o:&Ref,v:&Input)->Result<()>{
+ if Some(o.revision)!=v.revision{return Err(conflict("STALE_REFERENCE"))}
+ if o.kind!=v.kind{return Err(conflict("REFERENCE_KIND_IMMUTABLE"))}
+ if o.ever_used && (o.code!=v.code||o.value_kind!=v.value_kind||o.unit!=v.unit||o.target_kind!=v.target_kind||(o.kind=="option"&&o.parent_id!=v.parent_id)){return Err(conflict("ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE"))}
+ Ok(())
+}
 async fn save(a:App,id:Option<Uuid>,v:Input)->Result<Json<Ref>>{validate(&v)?;let mut tx=a.db.begin().await?;
  // Pack changes have no hierarchy. Lock affected product rows first (same order as
  // SKU/fixed-reference commands and purchase validation). Do not rewrite variant text.
@@ -30,9 +37,7 @@ async fn save(a:App,id:Option<Uuid>,v:Input)->Result<Json<Ref>>{validate(&v)?;le
  };
  let old=if let Some(id)=id{Some(sqlx::query_as::<_,Ref>("SELECT * FROM catalog_refs WHERE id=$1").bind(id).fetch_one(&mut *tx).await?)}else{None};
  if let Some(o)=&old{
- if Some(o.revision)!=v.revision{return Err(conflict("STALE_REFERENCE"))}
- if o.kind!=v.kind{return Err(conflict("REFERENCE_KIND_IMMUTABLE"))}
- if o.ever_used && (o.code!=v.code||o.value_kind!=v.value_kind||o.unit!=v.unit||o.target_kind!=v.target_kind||(o.kind=="option"&&o.parent_id!=v.parent_id)){return Err(conflict("ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE"))}
+ validate_reference_edit(o,&v)?;
  if o.kind=="definition"&&o.value_kind.as_deref()==Some("enum")&&v.value_kind!=o.value_kind{
  let n:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_refs WHERE parent_id=$1 AND kind='option')").bind(o.id).fetch_one(&mut *tx).await?;if n{return Err(conflict("ATTRIBUTE_OPTION_IN_USE"))}}
  }
@@ -245,10 +250,99 @@ async fn readiness_list(State(a):State<App>)->Result<Json<std::collections::BTre
 #[cfg(test)]
 mod defensive_readiness_tests {
  use super::*;
+ fn facts()->ReadinessFacts{ReadinessFacts{id:"draft-checked".into(),name_ok:true,category_ok:true,primary_ok:true,default_id:Some("ready-variant".into()),default_ready:true,sale_ready:true,dimensions_ok:true,scope_ok:true,fixed_ok:true,option_counts:vec![]}}
+ // MODEL007 exact structured projection and arithmetic, not physical
+ // nonpersistence or SQL predicate execution.
+ #[test]
+ fn readiness_reports_all_blockers_with_exact_target_and_counts(){
+  let mut f=facts();f.name_ok=false;f.category_ok=false;f.primary_ok=false;f.default_id=None;f.default_ready=false;f.sale_ready=false;f.dimensions_ok=false;f.scope_ok=false;f.fixed_ok=false;
+  let r=from_facts(f);assert!(!r.ready);assert_eq!((r.passed_count,r.total_count),(0,8));
+  assert_eq!(r.blockers.iter().map(|i|i.code).collect::<Vec<_>>(),vec!["MISSING_NAME","INVALID_CATEGORY","INVALID_FIXED_ATTRIBUTE","ATTRIBUTE_SCOPE_CONFLICT","INVALID_VARIANT_DIMENSION","MISSING_PRIMARY_MEDIA","NO_SALE_READY_VARIANT","DEFAULT_VARIANT_REQUIRED"]);
+  assert!(r.blockers.iter().all(|i|i.target_id=="draft-checked"&&i.scope=="product_model"&&!i.section.is_empty()&&!i.field.is_empty()&&!i.message.is_empty()));
+  assert!(r.warnings.is_empty());
+ }
+ #[test]
+ fn cartesian_warning_is_nonblocking_and_does_not_change_readiness_count(){
+  let mut f=facts();f.option_counts=vec![10,10];let r=from_facts(f);assert!(r.ready);assert_eq!((r.passed_count,r.total_count),(8,8));assert!(r.warnings.is_empty());
+  let mut f=facts();f.option_counts=vec![10,11];let r=from_facts(f);assert!(r.ready);assert_eq!((r.passed_count,r.total_count),(8,8));
+  assert_eq!(r.warnings.len(),1);assert_eq!(r.warnings[0].code,"VARIANT_COMBINATION_WARNING");assert_eq!(r.warnings[0].section,"variants");assert_eq!(r.warnings[0].target_id,"draft-checked");
+  let mut f=facts();f.fixed_ok=false;f.scope_ok=false;f.option_counts=vec![10,11];let r=from_facts(f);
+  assert!(!r.ready);assert_eq!((r.passed_count,r.total_count),(6,8));assert_eq!(r.blockers.iter().map(|i|i.code).collect::<Vec<_>>(),vec!["INVALID_FIXED_ATTRIBUTE","ATTRIBUTE_SCOPE_CONFLICT"]);assert_eq!(r.warnings.len(),1);
+ }
  #[test]
  fn existing_invalid_default_is_a_structured_publication_blocker() {
   let r=from_facts(ReadinessFacts{id:"draft-existing".into(),name_ok:true,category_ok:true,primary_ok:true,default_id:Some("zero-price".into()),default_ready:false,sale_ready:true,dimensions_ok:true,scope_ok:true,fixed_ok:true,option_counts:vec![]});
   assert!(!r.ready); assert_eq!(r.blockers.len(),1); let issue=&r.blockers[0];
   assert_eq!(issue.code,"DEFAULT_VARIANT_NOT_SALE_READY"); assert_eq!(issue.scope,"variant"); assert_eq!(issue.target_id,"zero-price"); assert_eq!(issue.field,"default_variant_id");
+ }
+}
+
+#[cfg(test)]
+mod reference_validation_tests{
+ use super::*;
+ fn input(kind:&str,value_kind:Option<&str>)->Input{
+  serde_json::from_value(json!({"kind":kind,"code":"stable","name":"Display name","value_kind":value_kind,"revision":7})).unwrap()
+ }
+ fn old_ref(v:&Input,used:bool)->Ref{
+  Ref{id:Uuid::from_u128(100),kind:v.kind.clone(),code:v.code.clone(),name:v.name.clone(),description:v.description.clone(),position:v.position,active:v.active.unwrap_or(true),parent_id:v.parent_id,value_kind:v.value_kind.clone(),unit:v.unit.clone(),unit_family:v.unit_family.clone(),target_kind:v.target_kind.clone(),swatch:v.swatch.clone(),selling_unit:v.selling_unit.clone(),quantity:v.quantity,base_unit:v.base_unit.clone(),ever_used:used,revision:7}
+ }
+ fn error(result:Result<()>)->Option<&'static str>{result.err().map(|e|e.1)}
+ // SC-GREEN-MASTER-004: exercise the actual typed vocabulary validator.
+ #[test]fn validates_each_definition_kind_and_rejects_incompatible_unit_or_reference_metadata(){
+  for kind in ["text","boolean","enum"]{assert!(validate(&input("definition",Some(kind))).is_ok());}
+  let mut number=input("definition",Some("number"));number.unit=Some("mm".into());number.unit_family=Some("length".into());
+  assert!(validate(&number).is_ok());number.unit=Some("cm".into());assert!(validate(&number).is_ok());
+  number.unit=Some("kg".into());assert_eq!(error(validate(&number)),Some("INVALID_LENGTH_UNIT"));
+  number.unit=Some("mm".into());number.unit_family=Some("weight".into());assert_eq!(error(validate(&number)),Some("INVALID_LENGTH_UNIT"));
+  let mut boolean=input("definition",Some("boolean"));boolean.unit=Some("mm".into());
+  assert_eq!(error(validate(&boolean)),Some("INVALID_LENGTH_UNIT"));boolean.unit=None;boolean.target_kind=Some("pack".into());
+  assert_eq!(error(validate(&boolean)),Some("MASTER_KIND_MISMATCH"));
+  let mut master=input("definition",Some("master_reference"));
+  for target in ["material","finish","pack"]{master.target_kind=Some(target.into());assert!(validate(&master).is_ok());}
+  master.target_kind=Some("category".into());assert_eq!(error(validate(&master)),Some("MASTER_KIND_MISMATCH"));
+  assert_eq!(error(validate(&input("definition",Some("unsupported")))),Some("INVALID_VALUE_KIND"));
+  assert_eq!(error(validate(&input("material",Some("text")))),Some("INVALID_VALUE_KIND"));
+ }
+ // SC-GREEN-MASTER-001/005/008: pure shape only; parent ownership/activity
+ // and actual uniqueness remain transactional, not certified by this test.
+ #[test]fn parent_and_pack_metadata_are_scoped_to_their_correct_reference_kinds(){
+  let parent=Uuid::from_u128(101);
+  let mut category=input("category",None);assert!(validate(&category).is_ok());category.parent_id=Some(parent);assert!(validate(&category).is_ok());
+  let mut option=input("option",None);assert_eq!(error(validate(&option)),Some("INVALID_REFERENCE_PARENT"));
+  option.parent_id=Some(parent);assert!(validate(&option).is_ok());
+  let mut material=input("material",None);material.parent_id=Some(parent);assert_eq!(error(validate(&material)),Some("INVALID_REFERENCE_PARENT"));
+  material.parent_id=None;material.quantity=Some(1);assert_eq!(error(validate(&material)),Some("INVALID_PACK_SELLING_UNIT"));
+  let mut pack=input("pack",None);pack.selling_unit=Some("Bộ".into());pack.base_unit=Some("chiếc".into());pack.quantity=Some(6);
+  assert!(validate(&pack).is_ok());pack.quantity=Some(0);assert_eq!(error(validate(&pack)),Some("INVALID_PACK_SELLING_UNIT"));
+  pack.quantity=Some(6);pack.base_unit=None;assert_eq!(error(validate(&pack)),Some("INVALID_PACK_SELLING_UNIT"));
+ }
+ #[test]fn swatches_are_only_valid_for_finish_and_option_with_local_path_metadata(){
+  let mut finish=input("finish",None);finish.swatch=Some("/assets/finish.png".into());assert!(validate(&finish).is_ok());
+  for bad_path in ["https://example.invalid/swatch.png","//example.invalid/swatch.png","/assets\\bad.png"]{
+   finish.swatch=Some(bad_path.into());assert_eq!(error(validate(&finish)),Some("INVALID_SWATCH"));
+  }
+  let mut option=input("option",None);option.parent_id=Some(Uuid::from_u128(102));option.swatch=Some("/assets/option.webp".into());assert!(validate(&option).is_ok());
+  let mut material=input("material",None);material.swatch=Some("/assets/material.png".into());assert_eq!(error(validate(&material)),Some("INVALID_SWATCH"));
+ }
+ // MASTER005/007/008: test the same edit guard called inside save's
+ // transaction, without fabricating a database state/lock test.
+ #[test]fn used_reference_allows_display_edits_but_rejects_semantic_change_and_stale_version(){
+  let mut v=input("definition",Some("number"));v.unit=Some("mm".into());
+  let old=old_ref(&v,true);v.name="Renamed".into();v.description="New description".into();v.position=9;v.active=Some(false);
+  assert!(validate_reference_edit(&old,&v).is_ok());
+  v.unit=Some("cm".into());assert_eq!(error(validate_reference_edit(&old,&v)),Some("ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE"));
+  v.unit=Some("mm".into());v.code="new-key".into();assert_eq!(error(validate_reference_edit(&old,&v)),Some("ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE"));
+  v.code=old.code.clone();v.value_kind=Some("text".into());assert_eq!(error(validate_reference_edit(&old,&v)),Some("ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE"));
+  v.value_kind=old.value_kind.clone();v.revision=Some(6);assert_eq!(error(validate_reference_edit(&old,&v)),Some("STALE_REFERENCE"));
+  let mut reference=input("definition",Some("master_reference"));reference.target_kind=Some("material".into());let old=old_ref(&reference,true);
+  reference.target_kind=Some("pack".into());assert_eq!(error(validate_reference_edit(&old,&reference)),Some("ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE"));
+ }
+ #[test]fn used_option_cannot_move_definition_and_master_kind_is_always_immutable(){
+  let mut option=input("option",None);option.parent_id=Some(Uuid::from_u128(103));let old=old_ref(&option,true);
+  option.name="New label".into();option.position=5;option.swatch=Some("/assets/option.png".into());assert!(validate_reference_edit(&old,&option).is_ok());
+  option.parent_id=Some(Uuid::from_u128(104));assert_eq!(error(validate_reference_edit(&old,&option)),Some("ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE"));
+  option.parent_id=old.parent_id;option.code="new-code".into();assert_eq!(error(validate_reference_edit(&old,&option)),Some("ATTRIBUTE_DEFINITION_SEMANTIC_IMMUTABLE"));
+  let mut material=input("material",None);let old=old_ref(&material,false);material.kind="finish".into();
+  assert_eq!(error(validate_reference_edit(&old,&material)),Some("REFERENCE_KIND_IMMUTABLE"));
  }
 }

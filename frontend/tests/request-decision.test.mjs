@@ -74,3 +74,17 @@ test('non-conflict failures retain ordinary validation/error recovery',async()=>
  for(const status of [400,401,403,422,undefined])await handleDecisionFailure(status,()=>true,()=>{errors++},async()=>assert.fail('unnecessary refresh'));
  assert.equal(errors,5);
 });
+
+test('a conflict recovery already in flight cannot replace a subsequent request view',async()=>{
+ const states=[];let complete;
+ const loader=createBusinessRequestLoader(state=>states.push(state),String);
+ const previous=new Promise(resolve=>{complete=resolve});
+ const recovery=handleDecisionFailure(409,()=>true,()=>assert.fail('conflict is read recovery'),()=>loader.load(()=>previous));
+ assert.deepEqual(states.at(-1),{status:'loading'});
+ const current={request:{id:'request-b'},quotations:[{id:'quote-b',status:'issued'}]};
+ await loader.load(async()=>current);
+ complete({request:{id:'request-a'},quotations:[{id:'quote-a',status:'expired'}]});
+ await recovery;
+ assert.deepEqual(states.at(-1),{status:'ready',data:current});
+ assert.equal(states.filter(s=>s.status==='ready').length,1);
+});

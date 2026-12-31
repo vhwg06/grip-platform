@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {currentSingleVariant,purchaseProjectionStatus,addIntentKey,pendingIntentMatches,localCartPreviewAllowed,detachedSuccessAllowed} from '../src/features/storefront/purchase-confirmation.ts';
+
+const pack={reference_id:'pack-a',name:'Bộ 4',selling_unit:'bộ',base_unit:'chiếc',quantity:4};
+const variant={id:'v1',sku:'SKU-1',label:'Đỏ · 200 mm · Bộ 4',finish:'Đỏ',size:'200 mm',pack:'Bộ 4',price_vnd:120000,pack_details:pack};
+const product={id:'model',defaultVariantId:'v1',variants:[variant]};
+const identity={productId:'model',variantId:'v1',price:120000};
+const expected={variantId:'v1',price:120000,pack:'Bộ 4',packDetails:pack,snapshot:variant};
+
+test('direct Add requires the exact current single ready configuration, not an arbitrary default',()=>{
+ assert.equal(currentSingleVariant(product,identity),variant);
+ for(const model of [undefined,{...product,id:'other'},{...product,defaultVariantId:'other'},{...product,variants:[]},{...product,variants:[variant,{...variant,id:'v2'}]},{...product,variants:[{...variant,price_vnd:100000}]}]){
+  assert.equal(currentSingleVariant(model,identity),undefined);
+ }
+ assert.equal(currentSingleVariant(product,{...identity,variantId:'other'}),undefined);
+});
+
+test('resolver confirmation separates unavailable identity from changed exact selling snapshot',()=>{
+ assert.equal(purchaseProjectionStatus(variant,expected),'current');
+ assert.equal(purchaseProjectionStatus(null,expected),'unavailable');
+ assert.equal(purchaseProjectionStatus({...variant,id:'other'},expected),'unavailable');
+ for(const change of [{price_vnd:100000},{pack:'Bộ 6'},{sku:'SKU-2'},{label:'Khác'},{finish:'Xanh'},{size:'300 mm'}]){
+  assert.equal(purchaseProjectionStatus({...variant,...change},expected),'changed');
+ }
+ assert.equal(purchaseProjectionStatus({...variant,sku:'SKU-2'},{...expected,snapshot:undefined}),'current','optional source snapshot retains existing direct semantics');
+});
+
+test('Pack drift requires explicit reload including reference, name, unit, composition and amount',()=>{
+ for(const change of [{reference_id:'another'},{name:'Hộp mới'},{selling_unit:'hộp'},{base_unit:'cặp'},{quantity:6}]){
+  assert.equal(purchaseProjectionStatus({...variant,pack_details:{...pack,...change}},expected),'changed');
+ }
+ assert.equal(purchaseProjectionStatus({...variant,pack_details:null},expected),'changed');
+ assert.equal(purchaseProjectionStatus({...variant,pack:'',pack_details:null},{...expected,pack:undefined,packDetails:undefined}),'current');
+ assert.equal(purchaseProjectionStatus({...variant,pack_details:{...pack}},expected),'current');
+});
+
+test('pending ownership is exact ProductModel and Variant, failed intent does not block as pending',()=>{
+ const entries=[{id:addIntentKey('model','v1'),phase:'pending'},{id:addIntentKey('model','v2'),phase:'failed'},{id:addIntentKey('other','v1'),phase:'failed'}];
+ assert.equal(pendingIntentMatches(entries,'model','v1'),true);
+ assert.equal(pendingIntentMatches(entries,'model','v2'),false);
+ assert.equal(pendingIntentMatches(entries,'other','v1'),false);
+ assert.equal(pendingIntentMatches(entries,'model',undefined),false);
+ assert.equal(pendingIntentMatches([],'model','v1'),false);
+ assert.notEqual(addIntentKey('a','b-c'),addIntentKey('a-b','c'));
+});
+
+test('local success preview is limited to storefront; detached success excludes owned commerce/admin routes',()=>{
+ for(const route of ['', '/', '/catalog?category=bench','/collections','/search?q=Noma','/products/model']){
+  assert.equal(localCartPreviewAllowed(route),true);
+  assert.equal(detachedSuccessAllowed('#'+route),true);
+ }
+ for(const route of ['/cart','/cart?x=1','/checkout','/checkout/review','/admin','/admin/products']){
+  assert.equal(localCartPreviewAllowed(route),false);
+  assert.equal(detachedSuccessAllowed('#'+route),false);
+ }
+ assert.equal(localCartPreviewAllowed('/account'),false);
+ assert.equal(detachedSuccessAllowed('#/account'),true);
+ assert.equal(localCartPreviewAllowed('/catalogue'),false);
+});

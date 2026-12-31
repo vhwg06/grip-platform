@@ -2,7 +2,7 @@
 import {validScheduleTimezone} from './schedule-time.ts';
 export type Kind = 'article'|'guide'|'landing';
 export type BlockType = 'heading'|'paragraph'|'callout'|'product'|'products'|'media'|'category'|'related'|'business';
-export type Block = {kind:BlockType; value:string; alt?:string};
+export type Block = {kind:BlockType; value:string; alt?:string|null};
 export type MediaUploadTarget={path:string;documentId:string;epoch:number;index:number;block:Block};
 /** Uploaded media belongs to the exact editor/block that requested it, not
  * whatever block happens to occupy that index after an async response. */
@@ -106,25 +106,28 @@ export function editorialMediaProjection(block:Block,preview=false):{value:strin
   if(!uploadedMedia(block.value)&&!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(block.value))return;
   return {value:block.value,alt:block.alt?.trim()?block.alt:'Ảnh bản nháp chưa có mô tả thay thế'};
 }
+const codePointLength=(value:string)=>Array.from(value).length;
 /** Match backend Rust chars().count(), not UTF-16 code units. Optional SEO fields
  * may be empty; only out-of-range metadata is invalid. */
 export function seoFieldErrors(d:Pick<Doc,'seo_title'|'seo_description'>){
   return {
-    title:Array.from(d.seo_title??'').length>180?'Tiêu đề SEO tối đa 180 ký tự. Rút ngắn tiêu đề.':'',
-    description:Array.from(d.seo_description??'').length>500?'Mô tả SEO tối đa 500 ký tự. Rút ngắn mô tả.':''
+    title:codePointLength(d.seo_title??'')>180?'Tiêu đề SEO tối đa 180 ký tự. Rút ngắn tiêu đề.':'',
+    description:codePointLength(d.seo_description??'')>500?'Mô tả SEO tối đa 500 ký tự. Rút ngắn mô tả.':''
   };
 }
 export function validDocument(d:Doc, complete:boolean, productIds?:readonly string[],allowedTags:readonly string[]=taxonomy):string[]{
   const errors:string[]=[];
-  if(!d.title.trim() || d.title.length>180)errors.push('Tiêu đề phải có từ 1 đến 180 ký tự.');
+  if(!d.title.trim() || codePointLength(d.title)>180)errors.push('Tiêu đề phải có từ 1 đến 180 ký tự.');
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug)||d.slug.length>90)errors.push('Slug chỉ dùng chữ thường không dấu, số và dấu gạch ngang.');
   if(!Object.hasOwn(kinds,d.kind))errors.push('Chọn loại nội dung hợp lệ.');
-  if(d.summary.length>500 || (complete&&!d.summary.trim()))errors.push('Nhập phần giới thiệu, tối đa 500 ký tự.');
+  if(codePointLength(d.summary)>500 || (complete&&!d.summary.trim()))errors.push('Nhập phần giới thiệu, tối đa 500 ký tự.');
   const seo=seoFieldErrors(d);if(seo.title)errors.push(seo.title);if(seo.description)errors.push(seo.description);
   if(d.tags.length>10 || d.tags.some(t=>!allowedTags.includes(t))||new Set(d.tags).size!==d.tags.length)errors.push('Chủ đề không hợp lệ.');
   if(d.blocks.length>60||complete&&!d.blocks.length)errors.push('Nội dung cần từ 1 đến 60 khối.');
   for(const [index,b] of d.blocks.entries()){
-    if(!Object.hasOwn(blockTypes,b.kind)||b.value.length>5000||complete&&!b.value.trim())errors.push('Khối '+(index+1)+': kiểm tra nội dung.');
+    if(!Object.hasOwn(blockTypes,b.kind)||complete&&!b.value.trim())errors.push('Khối '+(index+1)+': kiểm tra nội dung.');
+    if(codePointLength(b.value)>5000)errors.push('Khối '+(index+1)+': nội dung tối đa 5000 ký tự. Rút ngắn nội dung.');
+    if(b.alt!=null&&codePointLength(b.alt)>500)errors.push('Khối '+(index+1)+(b.kind==='media'?' (Hình ảnh)':'')+': mô tả thay thế tối đa 500 ký tự. Rút ngắn mô tả.');
     if(b.kind==='media'){
       const field='Khối '+(index+1)+' (Hình ảnh): ';
       if((b.value || complete) && !uploadedMedia(b.value) && !/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(b.value))

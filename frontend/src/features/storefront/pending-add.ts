@@ -3,6 +3,7 @@ import {addToCart,cartLines} from '../commerce/cart';
 import {MAX_QUANTITY,lineKey,type ProductSelection,type PackDetails} from '../commerce/domain';
 import {advisoryMessage,cartEligibility,checkConfiguration,getCatalogDetail,type Advisory} from './repository';
 import type {CatalogVariant} from './catalog';
+import {addIntentKey,pendingIntentMatches,currentSingleVariant,purchaseProjectionStatus,localCartPreviewAllowed,detachedSuccessAllowed} from './purchase-confirmation';
 
 /** An explicit click owns this immutable exact selection. The SPA may navigate
  * while validation is underway; only the intent manager writes the cart. */
@@ -40,14 +41,13 @@ export function clearDetachedSuccesses(){
 }
 function canPresentDetachedSuccess(){
  if(typeof window==='undefined')return false;
- const path=window.location.hash.replace(/^#/, '').split('?')[0];
- return !/^\/(?:cart|checkout|admin)(?:\/|$)/.test(path);
+ return detachedSuccessAllowed(window.location.hash);
 }
 const intents=new Map<string,AddIntent>();
 const running=new Map<string,Promise<AddResult>>();
 const owners=new Map<string,symbol>();
-const idOf=(productId:string,variantId:string)=>JSON.stringify([productId,variantId]);
-export const isAdding=(entries:readonly PendingAdd[],productId:string,variantId?:string)=>!!variantId&&entries.some(r=>r.id===idOf(productId,variantId)&&r.phase==='pending');
+const idOf=addIntentKey;
+export const isAdding=(entries:readonly PendingAdd[],productId:string,variantId?:string)=>pendingIntentMatches(entries,productId,variantId);
 const countFor=(i:AddIntent)=>get(cartLines).filter(l=>l.id===i.productId&&l.variantId===i.variantId).reduce((sum,l)=>sum+l.quantity,0);
 function replace(row:PendingAdd){rows.update(old=>[...old.filter(x=>x.id!==row.id),row]);}
 function record(id:string,i:AddIntent,phase:PendingAdd['phase'],message:string):PendingAdd{return {id,name:i.name,variantId:i.variantId,configuration:i.configuration,quantity:i.quantity,slug:i.slug,phase,message,locallyPresented:owners.has(id)};}
@@ -66,10 +66,6 @@ export function detachAddOwner(owner:symbol){
 }
 export function dismissAdd(id:string){if(!running.has(id)&&get(rows).some(r=>r.id===id&&r.phase==='failed'))remove(id);}
 
-function samePack(a:PackDetails|null|undefined,b:PackDetails|null|undefined){
- if(!a||!b)return !a&&!b;
- return a.reference_id===b.reference_id&&a.name===b.name&&a.selling_unit===b.selling_unit&&a.base_unit===b.base_unit&&a.quantity===b.quantity;
-}
 async function perform(id:string,i:AddIntent):Promise<AddResult>{
  const ctl=new AbortController();const timeout=setTimeout(()=>ctl.abort(),15000);
  let advice:Advisory|undefined,shown=i,requiresReload=false;
@@ -79,17 +75,17 @@ async function perform(id:string,i:AddIntent):Promise<AddResult>{
   let line:ProductSelection={id:i.productId,variantId:i.variantId,name:i.name,price:i.price,quantity:i.quantity,variant:i.variant||i.configuration,configuration:i.configuration,pack:i.pack,packDetails:i.packDetails,image:i.image};
   let expected=i.snapshot;
   if(i.requireSingle){
-   const p=await getCatalogDetail(i.slug,ctl.signal),v=p?.variants?.find(x=>x.id===p.defaultVariantId);
-   if(!p||p.id!==i.productId||!v||v.id!==i.variantId||p.variants?.length!==1||v.price_vnd!==i.price)throw Error('Cấu hình đã thay đổi. Hãy xem chi tiết sản phẩm.');
+   const p=await getCatalogDetail(i.slug,ctl.signal),v=currentSingleVariant(p,i);
+   if(!p||!v)throw Error('Cấu hình đã thay đổi. Hãy xem chi tiết sản phẩm.');
    dimensions=v.typed_selection??Object.fromEntries(Object.entries({finish:v.finish,size:v.size,pack:v.pack}).filter(([,value])=>value));
    const label=v.typed_selection?v.label:[v.finish,v.size,v.pack].filter(Boolean).join(' · ');
    line={...line,name:p.name,variant:label||v.label,configuration:label,pack:v.pack||undefined,packDetails:v.pack_details??null,image:v.image||p.image};expected=v;shown={...i,configuration:label};replace(record(id,shown,'pending','Đang thêm vào giỏ…'));
   }
   if(i.live){
    const confirmed=await checkConfiguration(i.slug,dimensions??{},ctl.signal);
-   if(!confirmed||confirmed.id!==i.variantId){advice={eligible:false,reason:'unavailable'};throw Error(advisoryMessage(advice.reason))}
-   if(confirmed.price_vnd!==i.price|| (confirmed.pack||'')!==(line.pack||'') || !samePack(confirmed.pack_details,line.packDetails) ||
-      (expected&&(confirmed.sku!==expected.sku||confirmed.label!==expected.label||confirmed.finish!==expected.finish||confirmed.size!==expected.size))){
+   const projection=purchaseProjectionStatus(confirmed,{variantId:i.variantId,price:i.price,pack:line.pack,packDetails:line.packDetails,snapshot:expected});
+   if(!confirmed||projection==='unavailable'){advice={eligible:false,reason:'unavailable'};throw Error(advisoryMessage(advice.reason))}
+   if(projection==='changed'){
     requiresReload=true;
     throw Error('Lựa chọn, quy cách hoặc giá đã thay đổi. Hãy tải lại thông tin sản phẩm và xác nhận lại trước khi thêm.');
    }
@@ -105,8 +101,8 @@ async function perform(id:string,i:AddIntent):Promise<AddResult>{
   if(countFor(i)!==previous)throw Error('Giỏ hàng đã thay đổi. Hãy thử lại để giữ đúng số lượng.');
   addToCart(line);
   if(owners.has(id)&&typeof window!=='undefined'){
-   const route=window.location.hash.slice(1),path=route.split('?')[0];
-   if(!path||path==='/'||/^\/(?:catalog|collections|search|products)(?:\/|$)/.test(path)){
+   const route=window.location.hash.slice(1);
+   if(localCartPreviewAllowed(route)){
     const key=lineKey(line.id,line.variantId??line.variant,line.configuration,line.pack,line.packDetails);
     const committed=get(cartLines).find(l=>l.key===key||lineKey(l.id,l.variantId??l.variant,l.configuration,l.pack,l.packDetails)===key);
     if(committed)localCartPreview.set({key:committed.key,productId:i.productId,variantId:i.variantId,quantity:i.quantity,route});

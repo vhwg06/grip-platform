@@ -211,6 +211,101 @@ mod tests{
  use super::*;
  fn d(code:&str,n:i32)->Dim{Dim{definition_id:Uuid::new_v4(),code:code.into(),label:code.into(),role:"other".into(),kind:"text".into(),active:true,
  values:(0..n).map(|i|Choice{value:json!(format!("Choice {i}")),label:i.to_string(),key:format!("t:choice {i}"),active:true,reference_id:None}).collect()}}
+ // SC-GREEN-VARIANT-002/003: exact semantic errors on the actual
+ // canonical selection helper, independent of persistence.
+ #[test]fn exact_selection_requires_each_known_dimension_and_valid_typed_value(){
+  let mut a=d("A",2);a.definition_id=Uuid::from_u128(1);
+  let mut b=d("B",1);b.definition_id=Uuid::from_u128(2);
+  let dims=[a.clone(),b.clone()];
+  let ak=a.definition_id.to_string();let bk=b.definition_id.to_string();
+  let mut selected=Selection::from([(ak.clone(),json!("Choice 0"))]);
+  assert_eq!(exact(&dims,&selected,false).err().map(|e|e.1),Some("MISSING_DIMENSION_VALUE"));
+  selected.insert(bk.clone(),json!("Choice 0"));selected.insert(Uuid::from_u128(3).to_string(),json!("Choice 0"));
+  assert_eq!(exact(&dims,&selected,false).err().map(|e|e.1),Some("UNEXPECTED_DIMENSION_VALUE"));
+  selected.remove(&Uuid::from_u128(3).to_string());selected.insert(bk.clone(),json!(false));
+  assert_eq!(exact(&dims,&selected,false).err().map(|e|e.1),Some("INVALID_DIMENSION_VALUE"));
+  selected.insert(bk.clone(),json!("out of schema"));
+  assert_eq!(exact(&dims,&selected,false).err().map(|e|e.1),Some("INVALID_DIMENSION_VALUE"));
+  selected.insert(bk,json!("Choice 0"));
+  assert!(exact(&dims,&selected,false).is_ok());
+ }
+ // MASTER006/007/008 and VARIANT003/013: metadata retirement blocks
+ // creation, not exact identity lookup of an already stored selection.
+ #[test]fn retired_reference_and_definition_have_distinct_errors_but_historical_identity_survives(){
+  let id=Uuid::from_u128(10);let option=Uuid::from_u128(11);
+  let mut dim=Dim{definition_id:id,code:"colour".into(),label:"Colour".into(),role:"finish".into(),kind:"enum".into(),active:true,
+   values:vec![Choice{value:json!(option.to_string()),key:"e:stable-blue".into(),label:"Blue renamed".into(),active:false,reference_id:Some(option)}]};
+  let selected=Selection::from([(id.to_string(),json!(option.to_string()))]);
+  assert_eq!(exact(&[dim.clone()],&selected,false).err().map(|e|e.1),Some("ATTRIBUTE_OPTION_INACTIVE"));
+  let historic=exact(&[dim.clone()],&selected,true).ok().unwrap().0;
+  assert_eq!(historic,"colour=e:stable-blue");
+  dim.active=false;
+  assert_eq!(exact(&[dim.clone()],&selected,false).err().map(|e|e.1),Some("ATTRIBUTE_DEFINITION_INACTIVE"));
+  assert_eq!(exact(&[dim.clone()],&selected,true).ok().unwrap().0,historic);
+  dim.active=true;dim.kind="master_reference".into();dim.values[0].key=format!("r:{option}");
+  assert_eq!(exact(&[dim.clone()],&selected,false).err().map(|e|e.1),Some("MASTER_INACTIVE"));
+  assert!(matches_public(&[dim],&selected,&selected));
+ }
+ // VARIANT006/011 and PUBLIC resolution: stable typed keys, not labels
+ // or unit display, determine the actual canonical/read-compatible tuple.
+ #[test]fn public_match_uses_equivalent_length_and_distinct_stable_enum_ids(){
+  let size_id=Uuid::from_u128(20);let color_id=Uuid::from_u128(21);
+  let blue=Uuid::from_u128(22);let other=Uuid::from_u128(23);
+  let size=Dim{definition_id:size_id,code:"size".into(),label:"Size".into(),role:"size".into(),kind:"number".into(),active:true,
+   values:vec![Choice{value:json!({"amount":20,"unit":"cm"}),key:"n:200000000".into(),label:"20 cm".into(),active:true,reference_id:None}]};
+  let mut color=Dim{definition_id:color_id,code:"colour".into(),label:"Colour".into(),role:"finish".into(),kind:"enum".into(),active:true,
+   values:vec![
+    Choice{value:json!(blue.to_string()),key:"e:blue".into(),label:"Same visible label".into(),active:true,reference_id:Some(blue)},
+    Choice{value:json!(other.to_string()),key:"e:other".into(),label:"Same visible label".into(),active:true,reference_id:Some(other)}
+   ]};
+  let stored=Selection::from([(size_id.to_string(),json!({"amount":20,"unit":"cm"})),(color_id.to_string(),json!(blue.to_string()))]);
+  let equivalent=Selection::from([(size_id.to_string(),json!({"amount":200,"unit":"mm"})),(color_id.to_string(),json!(blue.to_string()))]);
+  assert!(matches_public(&[size.clone(),color.clone()],&equivalent,&stored));
+  assert!(compatible_option(&size,&stored[&size_id.to_string()],&equivalent[&size_id.to_string()]));
+  assert!(!compatible_option(&color,&json!(blue.to_string()),&json!(other.to_string())));
+  assert!(!compatible_option(&color,&json!("Same visible label"),&json!(blue.to_string())));
+  let original=exact(&[size.clone(),color.clone()],&stored,false).ok().unwrap().0;
+  color.label="Renamed group".into();color.values.reverse();color.values[1].label="Renamed label".into();
+  assert_eq!(exact(&[color.clone(),size.clone()],&equivalent,false).ok().unwrap().0,original);
+  let mut different=equivalent.clone();different.insert(color_id.to_string(),json!(other.to_string()));
+  assert!(!matches_public(&[size.clone(),color.clone()],&different,&stored));
+  different.remove(&size_id.to_string());assert!(!matches_public(&[size,color],&different,&stored));
+ }
+ // GENERATION: actual ordered Cartesian output, including a model with zero
+ // dimensions, is not just a threshold count or automatic persistence.
+ #[test]fn cartesian_rows_keep_display_order_and_unique_canonical_combinations(){
+  let (total,empty)=combos(&[]).ok().unwrap();assert_eq!(total,1);assert_eq!(empty,vec![Selection::new()]);
+  let mut a=d("A",2);a.definition_id=Uuid::from_u128(30);
+  let mut b=d("B",2);b.definition_id=Uuid::from_u128(31);b.values.reverse();
+  let dims=[a.clone(),b.clone()];let (total,rows)=combos(&dims).ok().unwrap();
+  assert_eq!(total,4);let ak=a.definition_id.to_string();let bk=b.definition_id.to_string();
+  let actual:Vec<_>=rows.iter().map(|r|(r[&ak].clone(),r[&bk].clone())).collect();
+  assert_eq!(actual,vec![(json!("Choice 0"),json!("Choice 1")),(json!("Choice 0"),json!("Choice 0")),(json!("Choice 1"),json!("Choice 1")),(json!("Choice 1"),json!("Choice 0"))]);
+  let canonical:BTreeSet<_>=rows.iter().map(|r|exact(&dims,r,false).ok().unwrap().0).collect();
+  assert_eq!(canonical.len(),4);
+ }
+ #[test]fn typed_normalization_rejects_precision_overflow_and_cross_kind_coercion(){
+  assert_eq!(length(&json!({"amount":0.123456,"unit":"mm"})).map(|v|v.0),Some(123456));
+  assert!(length(&json!({"amount":0.1234567,"unit":"mm"})).is_none());
+  assert!(length(&json!({"amount":i64::MAX,"unit":"cm"})).is_none());
+  assert!(length(&json!({"amount":"20","unit":"mm"})).is_none());
+  assert_eq!(raw_norm("boolean",&json!(false)).as_deref(),Some("b:false"));
+  assert!(raw_norm("boolean",&json!("false")).is_none());
+  assert!(raw_norm("text",&json!(" \t ")).is_none());
+  assert!(raw_norm("enum",&json!("display label")).is_none());
+ }
+ // Wave26 semantic PUT: malformed/defaulted JSON must never be interpreted
+ // as deliberate stock or status values. Explicit zero/false remain valid.
+ #[test]fn selling_request_strict_dto_rejects_malformed_fields_and_ignores_null_as_absent(){
+  for invalid in [json!({"price_vnd":1}),json!({"revision":1,"price_vnd":1.5}),json!({"revision":1,"active":"false"}),
+   json!({"revision":1,"stock":1.5}),json!({"revision":1,"stock":2147483648i64}),json!({"revision":1,"price_vnd":1,"inventory":5})]{
+   assert!(serde_json::from_value::<Selling>(invalid).is_err());
+  }
+  let empty: Selling=serde_json::from_value(json!({"revision":1,"price_vnd":null,"stock":null,"active":null})).unwrap();
+  assert!(!valid_selling_change(&empty));
+  let partial: Selling=serde_json::from_value(json!({"revision":1,"price_vnd":0,"active":false,"stock":null})).unwrap();
+  assert!(valid_selling_change(&partial));assert_eq!(partial.price_vnd,Some(0));assert_eq!(partial.active,Some(false));assert!(partial.stock.is_none());
+ }
  #[test]fn semantic_selling_changes_leave_unmentioned_fields_absent(){
   let read=|data|serde_json::from_value::<Selling>(data).unwrap();
   let price=read(json!({"revision":7,"price_vnd":400000}));

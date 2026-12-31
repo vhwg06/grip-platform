@@ -167,12 +167,22 @@ async fn transition(a:&App,id:Uuid,owner:Option<Uuid>,to:&str,actor:&str)->Resul
 }
 pub async fn cancel(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>)->Result<Json<Order>>{transition(&a,id,Some(s.owner),"cancelled","customer").await}
 pub async fn staff_transition(State(a):State<App>,Extension(st):Extension<Staff>,Path(id):Path<Uuid>,Json(body):Json<Change>)->Result<Json<Order>>{transition(&a,id,None,&body.status,&st.actor_id).await}
+fn return_input_valid(body:&NewReturn)->bool{text_in(&body.reason,2,1000)&&(1..=99).contains(&body.quantity)}
+fn return_line<'a>(lines:&'a[Line],body:&NewReturn)->Result<&'a Line>{
+ let mut candidates=lines.iter().filter(|l|body.line_id.map_or_else(||body.product_id.as_deref()==Some(&l.product_id),|id|id==l.line_id));
+ let line=candidates.next().ok_or_else(||bad("Dòng sản phẩm không có trong đơn."))?;
+ if candidates.next().is_some(){return Err(bad("Vui lòng chọn đúng dòng sản phẩm."))}
+ Ok(line)
+}
+fn return_quantity_allowed(purchased:i32,used:i64,requested:i32)->bool{
+ used>=0&&requested>0&&used.checked_add(i64::from(requested)).is_some_and(|q|q<=i64::from(purchased))
+}
 pub async fn submit_return(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<Uuid>,Json(body):Json<NewReturn>)->Result<(StatusCode,Json<Return>)>{
- if !text_in(&body.reason,2,1000)||!(1..=99).contains(&body.quantity){return Err(bad("Vui lòng kiểm tra lý do và số lượng."))}
+ if !return_input_valid(&body){return Err(bad("Vui lòng kiểm tra lý do và số lượng."))}
  let mut tx=a.db.begin().await?;let (status,lines)=sqlx::query_as::<_,(String,sqlx::types::Json<Vec<Line>>)>("SELECT status,items FROM orders WHERE id=$1 AND owner_id=$2 FOR UPDATE")
  .bind(id).bind(s.owner).fetch_one(&mut *tx).await?;if status!="delivered"{return Err(conflict("Đơn hàng chưa đủ điều kiện trả hàng."))}
- let mut candidates=lines.0.iter().filter(|l|body.line_id.map_or_else(||body.product_id.as_deref()==Some(&l.product_id),|id|id==l.line_id));let line=candidates.next().ok_or_else(||bad("Dòng sản phẩm không có trong đơn."))?;if candidates.next().is_some(){return Err(bad("Vui lòng chọn đúng dòng sản phẩm."))}
- let used:i64=sqlx::query_scalar("SELECT coalesce(sum(quantity),0) FROM return_requests WHERE order_id=$1 AND line_id=$2 AND status<>'rejected'").bind(id).bind(line.line_id).fetch_one(&mut *tx).await?;if used+body.quantity as i64>line.quantity as i64{return Err(conflict("Số lượng trả vượt số lượng đủ điều kiện."))}
+ let line=return_line(&lines.0,&body)?;
+ let used:i64=sqlx::query_scalar("SELECT coalesce(sum(quantity),0) FROM return_requests WHERE order_id=$1 AND line_id=$2 AND status<>'rejected'").bind(id).bind(line.line_id).fetch_one(&mut *tx).await?;if !return_quantity_allowed(line.quantity,used,body.quantity){return Err(conflict("Số lượng trả vượt số lượng đủ điều kiện."))}
  let r=sqlx::query_as("INSERT INTO return_requests(id,order_id,product_id,line_id,quantity,reason) VALUES($1,$2,$3,$4,$5,$6) RETURNING *").bind(Uuid::new_v4()).bind(id).bind(&line.product_id).bind(line.line_id).bind(body.quantity).bind(body.reason.trim()).fetch_one(&mut *tx).await?;tx.commit().await?;Ok((StatusCode::CREATED,Json(r)))
 }
 pub async fn returns(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json<Vec<Return>>>{Ok(Json(sqlx::query_as("SELECT r.* FROM return_requests r JOIN orders o ON o.id=r.order_id WHERE o.owner_id=$1 ORDER BY r.created_at DESC").bind(s.owner).fetch_all(&a.db).await?))}
@@ -234,4 +244,60 @@ mod buyer_phone_prepare_tests {
   assert_eq!(replay_id(Some((id,None)),&changed).err().unwrap().0,StatusCode::CONFLICT);
  }
 
+}
+
+
+#[cfg(test)]
+mod exact_order_and_return_tests{
+ use super::*;
+ fn dto(items:Value)->NewOrder{
+  serde_json::from_value(json!({"items":items,"quote_id":Uuid::from_u128(1),"customer_name":"Synthetic","phone":"0900000000","payment_method":"cod"})).unwrap()
+ }
+ fn line(id:u128,product:&str,variant:&str,quantity:i32)->Line{
+  Line{line_id:Uuid::from_u128(id),product_id:product.into(),variant_id:variant.into(),sku:variant.into(),name:"Synthetic".into(),variant_label:"Choice".into(),finish:String::new(),size:String::new(),pack:"Pack 6".into(),pack_details:Some(json!({"quantity":6})),quantity,unit_price_vnd:100}
+ }
+ fn returning(line_id:Option<Uuid>,product_id:Option<&str>,quantity:i32,reason:&str)->NewReturn{
+  NewReturn{line_id,product_id:product_id.map(str::to_owned),quantity,reason:reason.into()}
+ }
+
+ #[test]fn request_distinguishes_variants_and_preserves_selling_unit_quantity(){
+  let b=dto(json!([{"product_id":"chair","variant_id":"red","quantity":99},{"product_id":"chair","variant_id":"blue","quantity":1}]));
+  let m=prepare(&b).ok().unwrap();
+  assert_eq!(m.len(),2);assert_eq!(m.get(&("chair".to_owned(),"red".to_owned())),Some(&99));assert_eq!(m.get(&("chair".to_owned(),"blue".to_owned())),Some(&1));
+ }
+ #[test]fn request_rejects_duplicate_selection_invalid_quantity_and_wrong_tender_shape(){
+  let l=json!({"product_id":"chair","variant_id":"red","quantity":1});
+  assert!(prepare(&dto(json!([l.clone(),l.clone()]))).is_err());
+  for quantity in [0,100,-1]{assert!(prepare(&dto(json!([{"product_id":"chair","variant_id":"red","quantity":quantity}]))).is_err());}
+  assert!(prepare(&dto(json!([]))).is_err());
+  let mut b=dto(json!([l.clone()]));b.payment_attempt_id=Some(Uuid::from_u128(2));assert!(prepare(&b).is_err());
+  b.payment_method="unsupported".into();b.payment_attempt_id=None;assert!(prepare(&b).is_err());
+ }
+ #[test]fn order_wire_contract_does_not_accept_client_commercial_total(){
+  let b=dto(json!([{"product_id":"chair","variant_id":"red","quantity":1}]));
+  let mut raw=serde_json::to_value(b).unwrap();raw["total_vnd"]=json!(1);
+  assert!(serde_json::from_value::<NewOrder>(raw).is_err());
+  let b=dto(json!([{"product_id":"chair","variant_id":"red","quantity":1}]));
+  let mut raw=serde_json::to_value(b).unwrap();raw["items"][0]["unit_price_vnd"]=json!(1);
+  assert!(serde_json::from_value::<NewOrder>(raw).is_err());
+ }
+ #[test]fn return_exact_line_ref_wins_and_legacy_product_must_be_unique(){
+  let lines=[line(1,"chair","red",2),line(2,"chair","blue",3),line(3,"desk","natural",1)];
+  let b=returning(Some(Uuid::from_u128(2)),Some("desk"),1,"Damaged");
+  assert_eq!(return_line(&lines,&b).ok().unwrap().line_id,Uuid::from_u128(2));
+  assert!(return_line(&lines,&returning(None,Some("chair"),1,"Damaged")).is_err());
+  assert_eq!(return_line(&lines,&returning(None,Some("desk"),1,"Damaged")).ok().unwrap().line_id,Uuid::from_u128(3));
+  assert!(return_line(&lines,&returning(Some(Uuid::from_u128(9)),Some("desk"),1,"Damaged")).is_err());
+ }
+ #[test]fn return_quantity_is_remaining_purchased_units_not_pack_pieces(){
+  let l=line(1,"chair","red",3);
+  assert!(return_quantity_allowed(l.quantity,2,1));
+  assert!(!return_quantity_allowed(l.quantity,2,2));assert!(!return_quantity_allowed(l.quantity,3,1));
+  assert!(!return_quantity_allowed(l.quantity,0,18));assert!(!return_quantity_allowed(l.quantity,-1,1));assert!(!return_quantity_allowed(l.quantity,i64::MAX,1));
+ }
+ #[test]fn return_reason_and_quantity_validate_trimmed_unicode_not_bytes(){
+  assert!(return_input_valid(&returning(Some(Uuid::from_u128(1)),None,99,"  lỗi  ")));
+  for (quantity,reason) in [(0,"valid"),(100,"valid"),(1," é "),(1,"a\0b"),(1,"  ")]{assert!(!return_input_valid(&returning(None,Some("chair"),quantity,reason)));}
+  assert!(!return_input_valid(&returning(None,Some("chair"),1,&"é".repeat(1001))));
+ }
 }

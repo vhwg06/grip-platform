@@ -192,4 +192,111 @@ mod tests{
  #[test]fn unknown_code_and_no_match(){let lines=[line("x",90,1)];let mut c=mk("coupon","percent",15);c.apply_to="categories".into();c.target_ids=DbJson(vec!["Khác".into()]);
  assert_eq!(ok(calculate(&lines,0,Some("demo"),&[c],Utc::now())).coupon_error.as_deref(),Some("NOT_APPLICABLE"));assert_eq!(ok(calculate(&lines,0,Some("no"),&[],Utc::now())).coupon_error.as_deref(),Some("INVALID_CODE"));}
  #[test]fn overflow_rejected(){assert!(calculate(&[line("x",i64::MAX,2)],0,None,&[],Utc::now()).is_err());}
+ // Deterministic SRS cases: PRO-I01/I02/I04/I05/I07, §§6–13. These exercise
+ // the real calculator and authoring validator, not persistence or redemption.
+ fn fixed_now()->DateTime<Utc>{DateTime::<Utc>::from_timestamp(1_700_000_000,0).unwrap()}
+ fn input(kind:&str,effect:&str,value:i64)->Input{Input{name:"  Ưu đãi  ".into(),kind:kind.into(),code:(kind=="coupon").then(||"  demo-1  ".into()),effect:effect.into(),value,apply_to:"all".into(),target_ids:vec![],minimum_vnd:0,usage_limit:None,valid_from:None,valid_until:None}}
+
+ #[test]fn automatic_best_saving_once_with_stable_ties_and_base_price(){
+  let mut later=mk("automatic","percent",20);later.id=Uuid::from_u128(20);
+  let mut earlier=mk("automatic","fixed",20);earlier.id=Uuid::from_u128(10);
+  let mut weaker=mk("automatic","percent",10);weaker.id=Uuid::from_u128(1);
+  let lines=[line("x",100,3)];
+  for promos in [[later.clone(),weaker.clone(),earlier.clone()],[earlier.clone(),later.clone(),weaker.clone()]]{
+   let q=ok(calculate(&lines,0,None,&promos,fixed_now()));
+   assert_eq!((q.regular_merchandise_vnd,q.automatic_discount_vnd,q.total_vnd),(300,60,240));
+   assert_eq!((q.lines[0].base_unit_vnd,q.lines[0].effective_unit_vnd),(100,80));
+   assert_eq!(q.lines[0].automatic.as_ref().map(|p|p.id),Some(earlier.id));
+   assert_eq!(lines[0].unit_price_vnd,100);
+  }
+ }
+ #[test]fn validity_start_inclusive_end_exclusive_and_inactive_automatic(){
+  let now=fixed_now();let mut c=mk("coupon","percent",50);c.valid_from=Some(now);c.valid_until=Some(now+chrono::Duration::seconds(1));
+  let l=[line("x",100,1)];
+  let before=ok(calculate(&l,0,Some(" demo "),&[c.clone()],now-chrono::Duration::seconds(1)));
+  assert_eq!(before.coupon_error.as_deref(),Some("NOT_STARTED"));assert_eq!(before.total_vnd,100);
+  let at=ok(calculate(&l,0,Some("DeMo"),&[c.clone()],now));assert_eq!(at.coupon_discount_vnd,50);assert!(at.coupon_error.is_none());
+  let end=ok(calculate(&l,0,Some("DEMO"),&[c.clone()],now+chrono::Duration::seconds(1)));
+  assert_eq!(end.coupon_error.as_deref(),Some("EXPIRED"));assert_eq!(end.total_vnd,100);
+  c.active=false;assert_eq!(ok(calculate(&l,0,Some("demo"),&[c],now)).coupon_error.as_deref(),Some("INVALID_CODE"));
+  let mut auto=mk("automatic","fixed",100);auto.active=false;
+  let mut scheduled=mk("automatic","fixed",100);scheduled.valid_from=Some(now+chrono::Duration::seconds(1));
+  let mut expired=mk("automatic","fixed",100);expired.valid_until=Some(now);
+  assert_eq!(ok(calculate(&l,0,None,&[auto,scheduled,expired],now)).automatic_discount_vnd,0);
+ }
+ #[test]fn scoped_coupon_minimum_is_post_automatic_and_excludes_shipping(){
+  let mut a=mk("automatic","percent",25);a.apply_to="products".into();a.target_ids=DbJson(vec!["x".into()]);
+  let mut c=mk("coupon","percent",10);c.apply_to="categories".into();c.target_ids=DbJson(vec!["Gỗ".into()]);c.minimum_vnd=151;
+  let mut other=line("y",500,1);other.category="Kim loại".into();
+  let l=[line("x",100,2),other];
+  let rejected=ok(calculate(&l,1000,Some("DEMO"),&[a.clone(),c.clone()],fixed_now()));
+  assert_eq!(rejected.coupon_error.as_deref(),Some("MINIMUM_NOT_MET"));assert_eq!(rejected.coupon_discount_vnd,0);
+  c.minimum_vnd=150;let q=ok(calculate(&l,1000,Some("DEMO"),&[a,c],fixed_now()));
+  assert_eq!((q.automatic_discount_vnd,q.coupon_discount_vnd,q.total_vnd),(50,15,1635));
+  assert_eq!(q.lines[0].coupon_vnd,15);assert_eq!(q.lines[1].coupon_vnd,0);
+ }
+ #[test]fn remainder_conserves_discount_with_repeated_equal_rows_and_zero_value(){
+  let l=[line("same",100,1),line("same",100,1),line("zero",0,1)];
+  let p=mk("coupon","fixed",1);let q=ok(calculate(&l,0,Some("DEMO"),&[p],fixed_now()));
+  assert_eq!(q.lines.iter().map(|x|x.coupon_vnd).collect::<Vec<_>>(),vec![1,0,0]);
+  assert_eq!(q.coupon_discount_vnd,1);assert_eq!(q.total_vnd,199);
+  // Deterministic mixed basket conservation for every possible fixed amount.
+  let l=[line("a",7,2),line("b",11,1),line("c",3,3)];
+  for requested in 1..=40{
+   let q=ok(calculate(&l,5,Some("DEMO"),&[mk("coupon","fixed",requested)],fixed_now()));
+   let expected=requested.min(34);
+   assert_eq!(q.coupon_discount_vnd,expected);assert_eq!(q.total_vnd,34-expected+5);
+   assert_eq!(q.lines.iter().map(|x|x.coupon_vnd).sum::<i64>(),expected);
+   assert!(q.lines.iter().all(|x|x.coupon_vnd>=0&&x.coupon_vnd<=x.effective_unit_vnd*i64::from(x.quantity)));
+  }
+ }
+ #[test]fn free_shipping_uses_only_service_fee_and_eligible_merchandise(){
+  let mut c=mk("coupon","free_shipping",0);c.minimum_vnd=101;
+  let l=[line("x",100,1)];
+  let rejected=ok(calculate(&l,1000,Some("DEMO"),&[c.clone()],fixed_now()));
+  assert_eq!(rejected.coupon_error.as_deref(),Some("MINIMUM_NOT_MET"));assert_eq!(rejected.shipping_discount_vnd,0);
+  c.minimum_vnd=100;
+  for shipping in [0,25,1000]{
+   let q=ok(calculate(&l,shipping,Some("DEMO"),&[c.clone()],fixed_now()));
+   assert_eq!((q.shipping_discount_vnd,q.coupon_discount_vnd,q.total_vnd),(shipping,0,100));
+  }
+ }
+ #[test]fn commercial_evidence_snapshot_does_not_follow_later_promotion_edit(){
+  let mut c=mk("coupon","fixed",20);c.id=Uuid::from_u128(12);c.name="Before".into();
+  let l=[line("x",100,1)];let old=ok(calculate(&l,5,Some("DEMO"),&[c.clone()],fixed_now()));
+  let original=serde_json::to_value(&old).unwrap();
+  c.name="After".into();c.value=40;c.valid_until=Some(fixed_now()+chrono::Duration::days(1));
+  let current=ok(calculate(&l,5,Some("DEMO"),&[c],fixed_now()));
+  assert_eq!(serde_json::to_value(&old).unwrap(),original);
+  assert_eq!(old.coupon.as_ref().unwrap().name,"Before");assert_eq!(old.total_vnd,85);assert_eq!(current.total_vnd,65);
+  assert_eq!(old.lines[0].coupon_vnd,20);assert_eq!(current.lines[0].coupon_vnd,40);
+ }
+ #[test]fn authoring_normalizes_code_name_and_deduplicates_exact_scope(){
+  let mut i=input("coupon","percent",100);i.apply_to="products".into();i.target_ids=vec!["p-b".into(),"p-a".into(),"p-b".into()];
+  assert!(validate(&mut i).is_ok());assert_eq!(i.name,"Ưu đãi");assert_eq!(i.code.as_deref(),Some("DEMO-1"));assert_eq!(i.target_ids,vec!["p-a","p-b"]);
+  assert!(validate(&mut input("coupon","free_shipping",0)).is_ok());
+  assert!(validate(&mut input("automatic","fixed",1)).is_ok());
+ }
+ #[test]fn authoring_rejects_unsupported_effect_and_invalid_configuration(){
+  for (kind,effect,value) in [("coupon","percent",0),("coupon","percent",101),("coupon","fixed",0),("coupon","free_shipping",1),("automatic","free_shipping",0),("coupon","unknown",1),("unknown","fixed",1)]{
+   assert!(validate(&mut input(kind,effect,value)).is_err(),"{kind}/{effect}/{value}");
+  }
+  let mut i=input("coupon","fixed",1);i.code=Some("  ".into());assert!(validate(&mut i).is_err());
+  let mut i=input("automatic","fixed",1);i.code=Some("CODE".into());assert!(validate(&mut i).is_err());
+  let mut i=input("automatic","fixed",1);i.usage_limit=Some(2);assert!(validate(&mut i).is_err());
+  let mut i=input("coupon","fixed",1);i.usage_limit=Some(0);assert!(validate(&mut i).is_err());
+  let mut i=input("coupon","fixed",1);i.minimum_vnd=-1;assert!(validate(&mut i).is_err());
+  let mut i=input("coupon","fixed",1);i.valid_from=Some(fixed_now());i.valid_until=i.valid_from;assert!(validate(&mut i).is_err());
+  let mut i=input("coupon","fixed",1);i.target_ids=vec!["p".into()];assert!(validate(&mut i).is_err());
+  let mut i=input("coupon","fixed",1);i.apply_to="categories".into();assert!(validate(&mut i).is_err());
+ }
+ #[test]fn calculator_rejects_invalid_basket_and_total_overflow(){
+  for l in [vec![],vec![line("x",-1,1)],vec![line("x",1,0)],vec![line("x",1,1000)],vec![line("x",1,1);201]]{
+   assert!(calculate(&l,0,None,&[],fixed_now()).is_err());
+  }
+  assert!(calculate(&[line("x",1,1)],-1,None,&[],fixed_now()).is_err());
+  assert!(calculate(&[line("x",i64::MAX,1),line("y",1,1)],0,None,&[],fixed_now()).is_err());
+  assert!(calculate(&[line("x",i64::MAX,1)],1,None,&[],fixed_now()).is_err());
+ }
+
 }

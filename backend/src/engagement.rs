@@ -42,12 +42,15 @@ async fn lists(State(a):State<App>,Extension(s):Extension<Session>)->Result<Json
  let mut out=vec![];for l in ls{let it=item_refs(&a,user,&l).await?;let id=if l.is_default{"default".into()}else{l.id.to_string()};
  out.push(json!({"id":id,"name":l.name,"is_default":l.is_default,"share_ref":l.share_ref,"selections":it,
   "items":it.iter().map(|i|i.product_id.as_str()).collect::<std::collections::BTreeSet<_>>()}));}Ok(Json(json!(out)))}
-fn validate_name(n:&str)->Result<()>{if !text_in(n,1,80)||n.trim().eq_ignore_ascii_case("Đã lưu"){Err(bad("Tên danh sách chưa hợp lệ."))}else{Ok(())}}
+fn validate_name(n:&str)->Result<()>{if !text_in(n,1,80)||n.trim().to_lowercase()=="đã lưu"{Err(bad("Tên danh sách chưa hợp lệ."))}else{Ok(())}}
+fn validate_named_list_capacity(count:i64)->Result<()>{if count>=100{Err(bad("Đã đạt giới hạn danh sách."))}else{Ok(())}}
+fn valid_selection_ref(product:&str,variant:&str)->bool{valid_id(product)&&(variant.is_empty()||valid_id(variant))}
+fn model_only_default(is_default:bool,variant:&str)->bool{is_default&&variant.is_empty()}
 async fn create_list(State(a):State<App>,Extension(s):Extension<Session>,Json(input):Json<Name>)->Result<(StatusCode,Json<List>)>{
  let user=require_member(&s)?;validate_name(&input.name)?;
  let mut tx=a.db.begin().await?;sqlx::query("SELECT id FROM accounts WHERE id=$1 FOR UPDATE").bind(user).fetch_one(&mut *tx).await?;
  let count:i64=sqlx::query_scalar("SELECT count(*) FROM engagement_lists WHERE owner_id=$1 AND NOT is_default").bind(user).fetch_one(&mut *tx).await?;
- if count>=100{return Err(bad("Đã đạt giới hạn danh sách."))}
+ validate_named_list_capacity(count)?;
  let list=sqlx::query_as("INSERT INTO engagement_lists(id,owner_id,name) VALUES ($1,$2,$3) RETURNING id,name,is_default,share_ref")
  .bind(Uuid::new_v4()).bind(user).bind(input.name.trim()).fetch_one(&mut *tx).await?;tx.commit().await?;Ok((StatusCode::CREATED,Json(list)))}
 async fn rename_list(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path<String>,Json(input):Json<Name>)->Result<StatusCode>{
@@ -62,18 +65,18 @@ async fn share(State(a):State<App>,Extension(s):Extension<Session>,Path(id):Path
  let t:Option<Uuid>=sqlx::query_scalar("UPDATE engagement_lists SET share_ref=CASE WHEN $3::uuid IS NULL THEN NULL ELSE coalesce(share_ref,$3) END WHERE id=$1 AND owner_id=$2 RETURNING share_ref").bind(l.id).bind(u).bind(token).fetch_one(&a.db).await?;
  Ok(Json(json!({"share_ref":t})))}
 async fn add_item(State(a):State<App>,Extension(s):Extension<Session>,Path((id,p)):Path<(String,String)>,Query(q):Query<Selection>)->Result<StatusCode>{
- let u=require_member(&s)?;let l=get_list(&a,u,&id).await?;let v=q.variant_id.unwrap_or_default();if !valid_id(&p)||(!v.is_empty()&&!valid_id(&v)){return Err(bad("Lựa chọn không hợp lệ."))}
+ let u=require_member(&s)?;let l=get_list(&a,u,&id).await?;let v=q.variant_id.unwrap_or_default();if !valid_selection_ref(&p,&v){return Err(bad("Lựa chọn không hợp lệ."))}
  // Validate the current public-ready configuration, not merely an active legacy variant,
  // a client price or inventory. An empty variant retains model-only intent via its ready default.
  let ok:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM products p JOIN catalog_public_ready_variants v ON v.product_id=p.id AND v.variant_id=coalesce(nullif($2,''),p.default_variant_id) WHERE p.id=$1 AND p.status='published')")
  .bind(&p).bind(&v).fetch_one(&a.db).await?;if !ok{return Err(notfound())}
- if l.is_default&&v.is_empty(){
+ if model_only_default(l.is_default,&v){
  sqlx::query("INSERT INTO saved_products(owner_id,product_id) VALUES($1,$2) ON CONFLICT DO NOTHING").bind(u).bind(p).execute(&a.db).await?;}else{
  sqlx::query("INSERT INTO engagement_list_items(list_id,product_id,variant_id) VALUES($1,$2,$3) ON CONFLICT DO NOTHING").bind(l.id).bind(p).bind(v).execute(&a.db).await?;}
  Ok(StatusCode::NO_CONTENT)}
 async fn remove_item(State(a):State<App>,Extension(s):Extension<Session>,Path((id,p)):Path<(String,String)>,Query(q):Query<Selection>)->Result<StatusCode>{
  let u=require_member(&s)?;let l=get_list(&a,u,&id).await?;
- if l.is_default&&q.variant_id.as_deref().unwrap_or("").is_empty(){sqlx::query("DELETE FROM saved_products WHERE owner_id=$1 AND product_id=$2").bind(u).bind(p).execute(&a.db).await?;}else{
+ if model_only_default(l.is_default,q.variant_id.as_deref().unwrap_or("")){sqlx::query("DELETE FROM saved_products WHERE owner_id=$1 AND product_id=$2").bind(u).bind(p).execute(&a.db).await?;}else{
  sqlx::query("DELETE FROM engagement_list_items WHERE list_id=$1 AND product_id=$2 AND variant_id=coalesce($3,'')").bind(l.id).bind(p).bind(q.variant_id).execute(&a.db).await?;}Ok(StatusCode::NO_CONTENT)}
 async fn shared(State(a):State<App>,Path(t):Path<Uuid>)->Result<Json<Value>>{
  // Read the list and items in one snapshot. Return no owner/contact/internal account identifiers.
@@ -83,7 +86,7 @@ async fn copy_shared(State(a):State<App>,Extension(s):Extension<Session>,Path(t)
  let u=require_member(&s)?;validate_name(&input.name)?;let id=Uuid::new_v4();let mut tx=a.db.begin().await?;
  sqlx::query("SELECT id FROM accounts WHERE id=$1 FOR UPDATE").bind(u).fetch_one(&mut *tx).await?;
  let n:i64=sqlx::query_scalar("SELECT count(*) FROM engagement_lists WHERE owner_id=$1 AND NOT is_default").bind(u).fetch_one(&mut *tx).await?;
- if n>=100{return Err(bad("Đã đạt giới hạn danh sách."))}
+ validate_named_list_capacity(n)?;
  let (src,owner,default):(Uuid,Uuid,bool)=sqlx::query_as("SELECT id,owner_id,is_default FROM engagement_lists WHERE share_ref=$1 FOR SHARE").bind(t).fetch_one(&mut *tx).await?;
  sqlx::query("INSERT INTO engagement_lists(id,owner_id,name) VALUES($1,$2,$3)").bind(id).bind(u).bind(input.name.trim()).execute(&mut *tx).await?;
  if default{sqlx::query("INSERT INTO engagement_list_items(list_id,product_id) SELECT $1,product_id FROM saved_products WHERE owner_id=$2").bind(id).bind(owner).execute(&mut *tx).await?;} {
@@ -92,15 +95,22 @@ async fn copy_shared(State(a):State<App>,Extension(s):Extension<Session>,Path(t)
 async fn eligible(State(a):State<App>,Extension(s):Extension<Session>,Path(p):Path<String>)->Result<Json<Value>>{
  let u=require_member(&s)?;let has:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM product_reviews WHERE owner_id=$1 AND product_id=$2)").bind(u).bind(&p).fetch_one(&a.db).await?;
  let qualifies=!has&&review_purchase(&a,u,&p).await?.is_some();Ok(Json(json!({"eligible":qualifies,"already_submitted":has})))}
+fn validate_review(v:&ReviewIn)->Result<()>{if !(1..=5).contains(&v.rating)||!text_in(&v.body,1,4000)||!text_in(&v.title,0,140){Err(bad("Vui lòng chọn 1–5 sao và nhập nhận xét hợp lệ."))}else{Ok(())}}
 async fn submit(State(a):State<App>,Extension(s):Extension<Session>,Path(p):Path<String>,Json(v):Json<ReviewIn>)->Result<(StatusCode,Json<Value>)>{
- let u=require_member(&s)?;if !(1..=5).contains(&v.rating)||!text_in(&v.body,1,4000)||!text_in(&v.title,0,140){return Err(bad("Vui lòng chọn 1–5 sao và nhập nhận xét hợp lệ."))}
+ let u=require_member(&s)?;validate_review(&v)?;
  let order=review_purchase(&a,u,&p).await?.ok_or_else(||conflict("Chưa có đơn hàng đủ điều kiện đánh giá."))?;
  let id=Uuid::new_v4();sqlx::query("INSERT INTO product_reviews(id,owner_id,product_id,order_id,rating,title,body) VALUES($1,$2,$3,$4,$5,$6,$7)")
  .bind(id).bind(u).bind(p).bind(order).bind(v.rating).bind(v.title.trim()).bind(v.body.trim()).execute(&a.db).await?;Ok((StatusCode::CREATED,Json(json!({"id":id,"state":"pending"}))))}
 #[derive(Deserialize)] struct ReviewPage {offset:Option<i64>,limit:Option<i64>}
-async fn published(State(a):State<App>,Path(p):Path<String>,Query(page):Query<ReviewPage>)->Result<Json<Value>>{
+fn review_window(page:&ReviewPage)->Result<(i64,i64)>{
  let offset=page.offset.unwrap_or(0);let limit=page.limit.unwrap_or(20);
  if !(0..=1_000_000).contains(&offset)||!(1..=100).contains(&limit){return Err(bad("Trang đánh giá không hợp lệ."))}
+ Ok((offset,limit))
+}
+fn next_review_offset(offset:i64,limit:i64,count:i64)->Option<i64>{(offset+limit<count).then_some(offset+limit)}
+fn public_review_row(r:Review)->Value{json!({"id":r.id,"product_id":r.product_id,"rating":r.rating,"title":r.title,"body":r.body,"published_at":r.published_at,"author_display":"Khách hàng GRIP","verified_purchase":true})}
+async fn published(State(a):State<App>,Path(p):Path<String>,Query(page):Query<ReviewPage>)->Result<Json<Value>>{
+ let (offset,limit)=review_window(&page)?;
  // Page rows and rating totals must observe the same published set, even if moderation
  // commits between these reads. Preserve the bounded page and existing JSON projection.
  let mut tx=a.db.begin().await?;
@@ -109,19 +119,27 @@ async fn published(State(a):State<App>,Path(p):Path<String>,Query(page):Query<Re
  // Public-only, constant-memory set change detector; not an authorization token.
  let (count,average,revision):(i64,Option<f64>,String)=sqlx::query_as("SELECT count(*),avg(rating)::float8,to_hex(coalesce(bit_xor(hashtextextended(id::text || ':' || coalesce(extract(epoch from published_at)::text,'null'),0)),0)) || ':' || to_hex(coalesce(bit_xor(hashtextextended(id::text || ':' || coalesce(extract(epoch from published_at)::text,'null'),1)),0)) FROM product_reviews WHERE product_id=$1 AND state='published'").bind(p).fetch_one(&mut *tx).await?;
  tx.commit().await?;
- let public_rows:Vec<Value>=rows.into_iter().map(|r|json!({"id":r.id,"product_id":r.product_id,"rating":r.rating,"title":r.title,"body":r.body,"published_at":r.published_at,"author_display":"Khách hàng GRIP","verified_purchase":true})).collect();
- Ok(Json(json!({"count":count,"average":average,"revision":revision,"reviews":public_rows,"next_offset":(offset+limit<count).then_some(offset+limit)})))}
-async fn queue(State(a):State<App>,Query(q):Query<Queue>)->Result<Json<Vec<Value>>>{
+ let public_rows:Vec<Value>=rows.into_iter().map(public_review_row).collect();
+ Ok(Json(json!({"count":count,"average":average,"revision":revision,"reviews":public_rows,"next_offset":next_review_offset(offset,limit,count)})))}
+fn queue_scope(q:&Queue)->Result<(String,i64,i64)>{
  let s=q.state.as_deref().unwrap_or("pending");let limit=q.limit.unwrap_or(100);let offset=q.offset.unwrap_or(0);
- if !matches!(s,"pending"|"published"|"hidden"|"rejected")||q.rating.is_some_and(|r|!(1..=5).contains(&r))||q.product_id.as_deref().is_some_and(|p|!valid_id(p))||q.q.as_ref().is_some_and(|x|x.chars().count()>200)||!(1..=500).contains(&limit)||!(0..=1_000_000).contains(&offset)||q.submitted_after.zip(q.submitted_before).is_some_and(|(a,b)|a>=b){return Err(bad("Bộ lọc chưa hợp lệ."))}
+ if !matches!(s,"pending"|"published"|"hidden"|"rejected")||q.rating.is_some_and(|r|!(1..=5).contains(&r))||q.product_id.as_deref().is_some_and(|p|!valid_id(p))||q.q.as_ref().is_some_and(|x|x.chars().count()>200)||!(1..=500).contains(&limit)||!(0..=1_000_000).contains(&offset)||q.submitted_after.as_ref().zip(q.submitted_before.as_ref()).is_some_and(|(a,b)|a>=b){return Err(bad("Bộ lọc chưa hợp lệ."))}
+ Ok((s.to_owned(),limit,offset))
+}
+async fn queue(State(a):State<App>,Query(q):Query<Queue>)->Result<Json<Vec<Value>>>{
+ let (s,limit,offset)=queue_scope(&q)?;
  // Staff-only trusted moderation projection. No password, phone, email or order contents.
  let rows=sqlx::query_scalar("SELECT jsonb_build_object('id',r.id,'product_id',r.product_id,'product_name',c.name,'rating',r.rating,'title',r.title,'body',r.body,'state',r.state,'submitted_at',r.submitted_at,'published_at',r.published_at,'verified_purchase',true,'owner_id',r.owner_id,'order_id',r.order_id) FROM product_reviews r LEFT JOIN catalog_projection c ON c.id=r.product_id WHERE r.state=$1 AND ($2::int IS NULL OR r.rating=$2) AND ($3::text IS NULL OR r.product_id=$3) AND ($4::text IS NULL OR position(lower($4) in lower(concat_ws(' ',r.title,r.body,r.product_id,c.name)))>0) AND ($5::timestamptz IS NULL OR r.submitted_at >=$5) AND ($6::timestamptz IS NULL OR r.submitted_at <$6) ORDER BY r.submitted_at,r.id LIMIT $7 OFFSET $8")
  .bind(s).bind(q.rating).bind(q.product_id).bind(q.q).bind(q.submitted_after).bind(q.submitted_before).bind(limit).bind(offset).fetch_all(&a.db).await?;
  Ok(Json(rows))}
 
-async fn moderate(State(a):State<App>,Extension(staff):Extension<Staff>,Path(id):Path<Uuid>,Json(v):Json<Moderate>)->Result<Json<Review>>{
+fn moderation_transition(v:&Moderate)->Result<(&'static str,&'static str,Option<&str>)>{
  let (from,to)=match v.action.as_str(){"approve"=>("pending","published"),"reject"=>("pending","rejected"),"hide"=>("published","hidden"),_=>return Err(bad("Thao tác không hợp lệ."))};
  let reason=if v.action=="approve"{None}else{match v.reason.as_deref(){Some(s @ ("spam"|"off_topic"|"abusive"|"private_information"))=>Some(s),_=>return Err(bad("Cần lý do kiểm duyệt hợp lệ."))}};
+ Ok((from,to,reason))
+}
+async fn moderate(State(a):State<App>,Extension(staff):Extension<Staff>,Path(id):Path<Uuid>,Json(v):Json<Moderate>)->Result<Json<Review>>{
+ let (from,to,reason)=moderation_transition(&v)?;
  let mut tx=a.db.begin().await?;let row:Review=sqlx::query_as("UPDATE product_reviews SET state=$3,published_at=CASE WHEN $3='published' THEN now() ELSE published_at END WHERE id=$1 AND state=$2 RETURNING id,product_id,rating,title,body,state,submitted_at,published_at")
  .bind(id).bind(from).bind(to).fetch_optional(&mut *tx).await?.ok_or_else(||conflict("Trạng thái đã thay đổi hoặc không khả dụng."))?;
  sqlx::query("INSERT INTO review_moderation_events(review_id,actor_id,action,reason,prior_state,new_state) VALUES($1,$2,$3,$4,$5,$6)").bind(id).bind(staff.actor_id).bind(&v.action).bind(reason).bind(from).bind(to).execute(&mut *tx).await?;
@@ -129,3 +147,97 @@ async fn moderate(State(a):State<App>,Extension(staff):Extension<Staff>,Path(id)
 async fn history(State(a):State<App>,Path(id):Path<Uuid>)->Result<Json<Value>>{
  let events:Vec<Value>=sqlx::query_scalar("SELECT jsonb_build_object('actor_id',actor_id,'action',action,'reason',reason,'prior_state',prior_state,'new_state',new_state,'acted_at',acted_at) FROM review_moderation_events WHERE review_id=$1 ORDER BY id")
  .bind(id).fetch_all(&a.db).await?;Ok(Json(json!(events)))}
+
+#[cfg(test)]
+mod tests {
+ use super::*;
+ fn review(rating:i32,title:&str,body:&str)->ReviewIn{ReviewIn{rating,title:title.into(),body:body.into()}}
+ fn command(action:&str,reason:Option<&str>)->Moderate{Moderate{action:action.into(),reason:reason.map(str::to_owned)}}
+ fn query(v:Value)->Queue{serde_json::from_value(v).unwrap()}
+ fn invalid<T>(r:Result<T>){assert!(matches!(r,Err(e) if e.0==StatusCode::UNPROCESSABLE_ENTITY));}
+
+ #[test] fn named_list_name_trimming_and_unicode_reserved_default(){
+  for name in ["Đã lưu","ĐÃ LƯU","đã lưu","  Đã LƯU  ","","  ","A\0B"]{invalid(validate_name(name));}
+  assert!(validate_name(" Bộ sưu tập ").is_ok());
+  assert!(validate_name(&"ế".repeat(80)).is_ok());
+  invalid(validate_name(&"ế".repeat(81)));
+ }
+ #[test] fn list_capacity_is_bounded_for_create_and_shared_copy(){
+  assert!(validate_named_list_capacity(0).is_ok());
+  assert!(validate_named_list_capacity(99).is_ok());
+  invalid(validate_named_list_capacity(100));
+  invalid(validate_named_list_capacity(101));
+ }
+ #[test] fn exact_saved_reference_syntax_and_model_only_storage_route(){
+  assert!(valid_selection_ref("model-1",""));
+  assert!(valid_selection_ref("model-1","sku_2"));
+  for (p,v) in [("",""),("model/1","sku"),("model"," "),("model","sku?"),("mô-hình","v")]{assert!(!valid_selection_ref(p,v));}
+  assert!(valid_selection_ref(&"x".repeat(90),&"y".repeat(90)));
+  assert!(!valid_selection_ref(&"x".repeat(91),""));
+  assert!(!valid_selection_ref("model",&"y".repeat(91)));
+  assert!(model_only_default(true,""));
+  assert!(!model_only_default(true,"sku_2"));
+  assert!(!model_only_default(false,""));
+  assert!(!model_only_default(false,"sku_2"));
+ }
+ #[test] fn review_rating_and_required_trimmed_body_boundary(){
+  for stars in [1,5]{assert!(validate_review(&review(stars,"","  Hữu ích  ")).is_ok());}
+  for stars in [0,6,-1,i32::MAX]{invalid(validate_review(&review(stars,"","Hữu ích")));}
+  for body in ["","  ","\n\t","Nội\0dung"]{invalid(validate_review(&review(3,"",body)));}
+ }
+ #[test] fn review_title_optional_and_unicode_text_length_boundary(){
+  assert!(validate_review(&review(3,&"ế".repeat(140),&"ố".repeat(4000))).is_ok());
+  invalid(validate_review(&review(3,&"ế".repeat(141),"body")));
+  invalid(validate_review(&review(3,"",&"ố".repeat(4001))));
+  invalid(validate_review(&review(3,"A\0B","body")));
+  let omitted:ReviewIn=serde_json::from_value(json!({"rating":4,"body":"Sản phẩm tốt"})).unwrap();
+  assert_eq!(omitted.title,"");
+  assert!(validate_review(&omitted).is_ok());
+  assert!(serde_json::from_value::<ReviewIn>(json!({"rating":4.5,"body":"x"})).is_err());
+  assert!(serde_json::from_value::<ReviewIn>(json!({"rating":4,"body":"x","state":"published"})).is_err());
+ }
+ #[test] fn moderation_transition_table_and_approve_reason_ignored(){
+  assert_eq!(moderation_transition(&command("approve",None)).ok(),Some(("pending","published",None)));
+  assert_eq!(moderation_transition(&command("approve",Some("spam"))).ok(),Some(("pending","published",None)));
+  assert_eq!(moderation_transition(&command("reject",Some("spam"))).ok(),Some(("pending","rejected",Some("spam"))));
+  assert_eq!(moderation_transition(&command("hide",Some("private_information"))).ok(),Some(("published","hidden",Some("private_information"))));
+  for action in ["edit","publish","unhide",""]{invalid(moderation_transition(&command(action,None)));}
+ }
+ #[test] fn moderation_policy_reason_required_and_negative_sentiment_not_policy(){
+  for action in ["reject","hide"]{
+   for reason in ["spam","off_topic","abusive","private_information"]{assert!(moderation_transition(&command(action,Some(reason))).is_ok());}
+   for reason in [None,Some(""),Some("low_rating"),Some("negative_opinion"),Some("product_criticism")]{invalid(moderation_transition(&command(action,reason)));}
+  }
+ }
+ #[test] fn public_review_page_bounds_and_continuation(){
+  assert_eq!(review_window(&ReviewPage{offset:None,limit:None}).ok(),Some((0,20)));
+  assert_eq!(review_window(&ReviewPage{offset:Some(1_000_000),limit:Some(100)}).ok(),Some((1_000_000,100)));
+  for (offset,limit) in [(-1,20),(1_000_001,20),(0,0),(0,101)]{invalid(review_window(&ReviewPage{offset:Some(offset),limit:Some(limit)}));}
+  assert_eq!(next_review_offset(0,20,21),Some(20));
+  assert_eq!(next_review_offset(20,20,40),None);
+  assert_eq!(next_review_offset(20,20,21),None);
+  assert_eq!(next_review_offset(0,20,0),None);
+ }
+ #[test] fn public_review_serialization_is_shopper_safe(){
+  let submitted="2026-01-01T00:00:00Z".parse::<DateTime<Utc>>().unwrap();
+  let published="2026-01-02T00:00:00Z".parse::<DateTime<Utc>>().unwrap();
+  let r=public_review_row(Review{id:Uuid::from_u128(1),product_id:"model".into(),rating:4,title:"Title".into(),body:"Body".into(),state:"published".into(),submitted_at:submitted,published_at:Some(published)});
+  assert_eq!(r["product_id"],"model");assert_eq!(r["rating"],4);
+  assert_eq!(r["body"],"Body");assert_eq!(r["verified_purchase"],true);
+  assert_eq!(r["published_at"],json!(published));
+  assert_eq!(r["author_display"],"Khách hàng GRIP");
+  assert_eq!(r.as_object().unwrap().len(),8);
+  for key in ["owner_id","order_id","submitted_at","state","actor_id","email","phone"]{assert!(r.get(key).is_none());}
+ }
+ #[test] fn staff_queue_default_and_valid_filter_limits(){
+  assert_eq!(queue_scope(&query(json!({}))).ok(),Some(("pending".into(),100,0)));
+  for state in ["pending","published","hidden","rejected"]{
+   assert_eq!(queue_scope(&query(json!({"state":state,"rating":5,"product_id":"model-1","q":"ế".repeat(200),"limit":500,"offset":1_000_000}))).ok(),Some((state.into(),500,1_000_000)));
+  }
+ }
+ #[test] fn staff_queue_rejects_invalid_filters_and_date_interval(){
+  for bad_query in [json!({"state":"draft"}),json!({"rating":0}),json!({"rating":6}),json!({"product_id":"bad/id"}),json!({"q":"ế".repeat(201)}),json!({"limit":0}),json!({"limit":501}),json!({"offset":-1}),json!({"offset":1_000_001}),json!({"submitted_after":"2026-01-02T00:00:00Z","submitted_before":"2026-01-01T00:00:00Z"}),json!({"submitted_after":"2026-01-01T00:00:00Z","submitted_before":"2026-01-01T00:00:00Z"})]{invalid(queue_scope(&query(bad_query)));}
+  assert!(queue_scope(&query(json!({"submitted_after":"2026-01-01T00:00:00Z","submitted_before":"2026-01-02T00:00:00Z"}))).is_ok());
+  assert!(queue_scope(&query(json!({"submitted_before":"2026-01-02T00:00:00Z"}))).is_ok());
+ }
+}

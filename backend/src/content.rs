@@ -187,9 +187,16 @@ async fn save(State(a):State<App>,Path(id):Path<Uuid>,Json(e):Json<Edit>)->Resul
  let r:Row=sqlx::query_as("UPDATE editorial_content SET draft=$2,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(DbJson(e.doc)).fetch_one(&mut *tx).await?;
  tx.commit().await?;Ok(Json(r.into()))}
 #[derive(Deserialize)]struct Revision{revision:i64}
+// Pure state guard reused by the publication command. Content/reference
+// validation and the live snapshot write remain inside the transaction.
+fn publication_action_state(current:&str,op:&str)->Result<&'static str>{
+ if current=="archived"{return Err(conflict("Nội dung đã lưu trữ."));}
+ match op{"publish"=>Ok("published"),"unpublish" if current=="published"=>Ok("unpublished"),"unpublish"=>Err(conflict("Nội dung chưa xuất bản.")),"archive"=>Ok("archived"),_=>Err(notfound())}
+}
 async fn action(State(a):State<App>,Path((id,op)):Path<(Uuid,String)>,Json(rev):Json<Revision>)->Result<Json<Staff>>{
- apply_due(&a.db).await?;let mut tx=a.db.begin().await?;let prev=lock(&mut tx,id,rev.revision).await?;if prev.status=="archived"{return Err(conflict("Nội dung đã lưu trữ."));}
- let state=match op.as_str(){"publish"=>{check_doc(&prev.draft.0,true)?;check_refs(&mut tx,&prev.draft.0).await?;"published"},"unpublish" if prev.status=="published"=>"unpublished","unpublish"=>return Err(conflict("Nội dung chưa xuất bản.")),"archive"=>"archived",_=>return Err(notfound())};
+ apply_due(&a.db).await?;let mut tx=a.db.begin().await?;let prev=lock(&mut tx,id,rev.revision).await?;
+ let state=publication_action_state(&prev.status,&op)?;
+ if state=="published"{check_doc(&prev.draft.0,true)?;check_refs(&mut tx,&prev.draft.0).await?;}
  let r:Row=sqlx::query_as("UPDATE editorial_content SET live=CASE WHEN $2='published' THEN draft ELSE NULL END,live_order_at=CASE WHEN $2='published' THEN now() ELSE NULL END,status=$2,publish_at=NULL,unpublish_at=NULL,schedule_timezone=NULL,queued=NULL,featured_rank=CASE WHEN $2='published' THEN featured_rank ELSE NULL END,schedule_error=NULL,revision=revision+1,updated_at=now() WHERE id=$1 RETURNING *").bind(id).bind(state).fetch_one(&mut *tx).await?;
  tx.commit().await?;Ok(Json(r.into()))
 }
@@ -197,15 +204,23 @@ async fn action(State(a):State<App>,Path((id,op)):Path<(Uuid,String)>,Json(rev):
 // Old clients without a zone remain valid; null is honestly unknown, not a guess.
 fn timezone_name_shape(v:&str)->bool{!v.is_empty()&&v.len()<=100&&v.bytes().all(|b|b.is_ascii_alphanumeric()||b"/_+-".contains(&b))}
 #[derive(Deserialize)]struct Schedule{revision:i64,publish_at:Option<DateTime<Utc>>,unpublish_at:Option<DateTime<Utc>>,schedule_timezone:Option<String>}
+fn validate_schedule_window(status:&str,s:&Schedule,now:DateTime<Utc>)->Result<()>{
+ if status=="archived"{return Err(conflict("Nội dung đã lưu trữ."));}
+ if [s.publish_at,s.unpublish_at].iter().flatten().any(|t|t<=&now)||matches!((s.publish_at,s.unpublish_at),(Some(p),Some(u)) if p>=u){return Err(bad("Thời điểm lên lịch không hợp lệ."));}
+ if s.unpublish_at.is_some()&&s.publish_at.is_none()&&status!="published"{return Err(conflict("Không thể gỡ nội dung chưa xuất bản."));}
+ Ok(())
+}
+fn requested_schedule_zone(s:&Schedule)->Result<Option<&str>>{
+ let zone=if s.publish_at.is_some()||s.unpublish_at.is_some(){s.schedule_timezone.as_deref()}else{None};
+ if zone.is_some_and(|zone|!timezone_name_shape(zone)){return Err(bad("Múi giờ lên lịch không hợp lệ."))}
+ Ok(zone)
+}
 async fn schedule(State(a):State<App>,Path(id):Path<Uuid>,Json(s):Json<Schedule>)->Result<Json<Staff>>{
  apply_due(&a.db).await?;let mut tx=a.db.begin().await?;let prev=lock(&mut tx,id,s.revision).await?;
- if prev.status=="archived"{return Err(conflict("Nội dung đã lưu trữ."));}
- let now=Utc::now();if [s.publish_at,s.unpublish_at].iter().flatten().any(|t|t<=&now)||matches!((s.publish_at,s.unpublish_at),(Some(p),Some(u)) if p>=u){return Err(bad("Thời điểm lên lịch không hợp lệ."));}
- if s.unpublish_at.is_some()&&s.publish_at.is_none()&&prev.status!="published"{return Err(conflict("Không thể gỡ nội dung chưa xuất bản."));}
+ validate_schedule_window(&prev.status,&s,Utc::now())?;
  if s.publish_at.is_some(){check_doc(&prev.draft.0,true)?;check_refs(&mut tx,&prev.draft.0).await?;}
- let zone=if s.publish_at.is_some()||s.unpublish_at.is_some(){s.schedule_timezone.as_deref()}else{None};
+ let zone=requested_schedule_zone(&s)?;
  if let Some(zone)=zone{
-  if !timezone_name_shape(zone){return Err(bad("Múi giờ lên lịch không hợp lệ."))}
   let known:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM pg_timezone_names WHERE name=$1)").bind(zone).fetch_one(&mut *tx).await?;
   if !known{return Err(bad("Múi giờ lên lịch không hợp lệ."))}
  }
@@ -220,6 +235,116 @@ async fn feature(State(a):State<App>,Path(id):Path<Uuid>,Json(p):Json<Placement>
 #[cfg(test)]
 mod tests {use super::*;
  fn doc()->Doc{Doc{kind:"article".into(),title:"Nội dung".into(),slug:"noi-dung".into(),summary:"Tóm tắt".into(),tags:vec![TAGS[0].into()],blocks:vec![Block{kind:"paragraph".into(),value:"Nội dung mẫu".into(),alt:None}],seo_title:String::new(),seo_description:String::new()}}
+ fn instant(v:&str)->DateTime<Utc>{DateTime::parse_from_rfc3339(v).unwrap().with_timezone(&Utc)}
+ fn scheduled(p:Option<&str>,u:Option<&str>,zone:Option<&str>)->Schedule{Schedule{revision:3,publish_at:p.map(instant),unpublish_at:u.map(instant),schedule_timezone:zone.map(str::to_owned)}}
+ // CNT-PUB-001/002/003, CNT-ARC-001: deterministic lifecycle guard only;
+ // publication reference/readiness and actual live write are separate.
+ #[test]fn publication_action_state_distinguishes_publish_update_unpublish_and_archive(){
+  for current in ["draft","unpublished","published"]{
+   assert_eq!(publication_action_state(current,"publish").ok(),Some("published"));
+   assert_eq!(publication_action_state(current,"archive").ok(),Some("archived"));
+  }
+  assert_eq!(publication_action_state("published","unpublish").ok(),Some("unpublished"));
+  for current in ["draft","unpublished"]{assert_eq!(publication_action_state(current,"unpublish").err().map(|e|e.0),Some(axum::http::StatusCode::CONFLICT));}
+  for operation in ["publish","unpublish","archive"]{assert_eq!(publication_action_state("archived",operation).err().map(|e|e.1),Some("Nội dung đã lưu trữ."));}
+  assert_eq!(publication_action_state("draft","delete").err().map(|e|e.0),Some(axum::http::StatusCode::NOT_FOUND));
+ }
+ // CNT-PUB-004/005/007: exact current-time/order/status guard using a
+ // fixed clock; no scheduling, sleeping or DB clock manipulation.
+ #[test]fn schedule_window_enforces_future_order_and_eligible_unpublish_state(){
+  let now=instant("2026-02-01T00:00:00Z");let past="2026-01-31T23:59:59Z";let equal="2026-02-01T00:00:00Z";let first="2026-02-02T00:00:00Z";let second="2026-02-03T00:00:00Z";
+  assert!(validate_schedule_window("draft",&scheduled(Some(first),Some(second),Some("UTC")),now).is_ok());
+  assert!(validate_schedule_window("unpublished",&scheduled(Some(first),None,None),now).is_ok());
+  assert!(validate_schedule_window("published",&scheduled(None,Some(second),None),now).is_ok());
+  assert!(validate_schedule_window("draft",&scheduled(None,None,None),now).is_ok());
+  for (p,u) in [(Some(past),None),(Some(equal),None),(Some(second),Some(first)),(Some(first),Some(first)),(None,Some(past))]{
+   assert_eq!(validate_schedule_window("published",&scheduled(p,u,None),now).err().map(|e|e.0),Some(axum::http::StatusCode::UNPROCESSABLE_ENTITY));
+  }
+  for status in ["draft","unpublished"]{
+   assert_eq!(validate_schedule_window(status,&scheduled(None,Some(first),None),now).err().map(|e|e.1),Some("Không thể gỡ nội dung chưa xuất bản."));
+  }
+  for (p,u) in [(Some(first),None),(None,None)]{
+   assert_eq!(validate_schedule_window("archived",&scheduled(p,u,None),now).err().map(|e|e.1),Some("Nội dung đã lưu trữ."));
+  }
+ }
+ #[test]fn schedule_zone_metadata_is_optional_and_cleared_for_cancellation_without_changing_instant(){
+  let utc="2026-02-02T00:00:00Z";let local="2026-02-02T07:00:00+07:00";
+  let a=scheduled(Some(utc),None,None);let b=scheduled(Some(local),None,Some("Asia/Ho_Chi_Minh"));
+  assert_eq!(a.publish_at,b.publish_at);
+  assert_eq!(requested_schedule_zone(&a).ok(),Some(None));
+  assert_eq!(requested_schedule_zone(&b).ok(),Some(Some("Asia/Ho_Chi_Minh")));
+  assert_eq!(requested_schedule_zone(&scheduled(None,Some(utc),Some("UTC"))).ok(),Some(Some("UTC")));
+  assert_eq!(requested_schedule_zone(&scheduled(None,None,Some("invalid zone"))).ok(),Some(None));
+  assert_eq!(requested_schedule_zone(&scheduled(Some(utc),None,Some("invalid zone"))).err().map(|e|e.0),Some(axum::http::StatusCode::UNPROCESSABLE_ENTITY));
+  // Known-zone membership remains a DB-backed check, not certified here.
+ }
+ // CNT-ADM-EDT-002/006, CNT-SEO-002: field bounds count characters,
+ // and only publication requires complete introductory/body content.
+ #[test]fn content_field_limits_and_draft_publication_requirements_are_distinct(){
+  let mut d=doc();d.title="ấ".repeat(180);d.summary="ừ".repeat(500);d.seo_title="á".repeat(180);d.seo_description="ó".repeat(500);
+  assert!(check_doc(&d,true).is_ok());
+  d.seo_title.push('a');assert!(check_doc(&d,false).is_err());d.seo_title.pop();
+  d.seo_description.push('a');assert!(check_doc(&d,false).is_err());d.seo_description.pop();
+  d.title.push('a');assert!(check_doc(&d,false).is_err());d.title.pop();
+  d.summary.clear();assert!(check_doc(&d,false).is_ok());assert!(check_doc(&d,true).is_err());
+  d.title.clear();assert!(check_doc(&d,false).is_err());
+ }
+ // CNT-BLK-001/004, CNT-CAT/REL: intrinsic validation only, not Catalog
+ // or related public eligibility (those require the actual DB/API).
+ #[test]fn block_validation_preserves_incomplete_draft_but_rejects_invalid_publication_fields(){
+  let mut d=doc();d.blocks=vec![Block{kind:"related".into(),value:"Not valid slug".into(),alt:None}];
+  assert!(check_doc(&d,false).is_ok());assert!(check_doc(&d,true).is_err());
+  d.blocks[0].value="related-story".into();assert!(check_doc(&d,true).is_ok());
+  d.blocks[0]=Block{kind:"category".into(),value:"room\n".into(),alt:None};
+  assert!(check_doc(&d,false).is_ok());assert!(check_doc(&d,true).is_err());
+  d.blocks[0]=Block{kind:"paragraph".into(),value:" ".into(),alt:None};
+  assert!(check_doc(&d,false).is_ok());assert!(check_doc(&d,true).is_err());
+  d.blocks[0].value="é".repeat(5000);assert!(check_doc(&d,true).is_ok());
+  d.blocks[0].value.push('a');assert!(check_doc(&d,false).is_err());
+  d.blocks=vec![Block{kind:"paragraph".into(),value:"body".into(),alt:None};60];assert!(check_doc(&d,true).is_ok());
+  d.blocks.push(d.blocks[0].clone());assert!(check_doc(&d,false).is_err());
+  d.blocks=vec![Block{kind:"script".into(),value:"plain text".into(),alt:None}];assert!(check_doc(&d,false).is_err());
+ }
+ #[test]fn media_reference_shape_and_alt_boundaries_do_not_allow_external_assets(){
+  let id=Uuid::from_u128(200);assert!(valid_media(&format!("media:{id}")));assert!(!valid_media("media:invalid"));
+  assert!(valid_media("/assets/content/photo.avif"));assert!(!valid_media("https://example.invalid/photo.webp"));assert!(!valid_media("/assets/photo.svg"));
+  let mut d=doc();d.blocks=vec![Block{kind:"media".into(),value:String::new(),alt:None}];
+  assert!(check_doc(&d,false).is_ok());assert!(check_doc(&d,true).is_err());
+  d.blocks[0].value="https://example.invalid/photo.webp".into();assert!(check_doc(&d,false).is_err());
+  d.blocks[0].value=format!("media:{id}");d.blocks[0].alt=Some(" ".into());assert!(check_doc(&d,false).is_ok());assert!(check_doc(&d,true).is_err());
+  d.blocks[0].alt=Some("Ả".repeat(500));assert!(check_doc(&d,true).is_ok());
+  d.blocks[0].alt.as_mut().unwrap().push('a');assert!(check_doc(&d,false).is_err());
+ }
+ // CNT-MED-001: exercise the real upload MIME signature/size gate using
+ // only synthetic bytes. These are not decoded or actual uploaded images.
+ #[test]fn upload_signature_gate_accepts_only_supported_magic_and_bounded_payload(){
+  let mut png=vec![0;16];png[..8].copy_from_slice(b"\x89PNG\r\n\x1a\n");png[12..16].copy_from_slice(b"IHDR");
+  assert_eq!(detect_image(&png),Some("image/png"));png[12]=0;assert_eq!(detect_image(&png),None);
+  let mut jpeg=vec![0;16];jpeg[..3].copy_from_slice(b"\xff\xd8\xff");jpeg[14..].copy_from_slice(b"\xff\xd9");
+  assert_eq!(detect_image(&jpeg),Some("image/jpeg"));jpeg[15]=0;assert_eq!(detect_image(&jpeg),None);
+  let mut webp=vec![0;20];webp[..4].copy_from_slice(b"RIFF");webp[8..12].copy_from_slice(b"WEBP");
+  assert_eq!(detect_image(&webp),Some("image/webp"));assert_eq!(detect_image(&webp[..16]),None);
+  assert_eq!(detect_image(b"GIF89a synthetic bytes"),None);assert_eq!(detect_image(&vec![0;4*1024*1024+1]),None);
+ }
+ fn stored_row(draft:Doc,live:Option<Doc>,queued:Option<Doc>,status:&str)->Row{
+  let published=live.is_some();let pending=queued.is_some();
+  Row{id:Uuid::from_u128(201),draft:DbJson(draft),live:live.map(DbJson),queued:queued.map(DbJson),status:status.into(),revision:5,
+   featured_rank:published.then_some(2),publish_at:pending.then(||instant("2026-02-02T00:00:00Z")),unpublish_at:None,schedule_timezone:pending.then(||"UTC".into()),
+   schedule_error:None,updated_at:instant("2026-02-01T12:00:00Z"),live_order_at:published.then(||instant("2026-01-31T00:00:00Z"))}
+ }
+ // CNT-ADM-EDT-003, CUR-003: actual staff/public DTO projection helpers
+ // preserve draft-vs-live identity; SQL query/snapshot commit is separate.
+ #[test]fn content_staff_dirty_state_and_public_dto_keep_live_snapshot_metadata_separate(){
+  let live=doc();let mut draft=live.clone();draft.title="Working title".into();
+  let staff=Staff::from(stored_row(draft.clone(),Some(live.clone()),Some(live.clone()),"published"));
+  assert!(staff.has_draft_changes);assert_eq!(staff.draft.title,"Working title");assert_eq!(staff.revision,5);assert_eq!(staff.schedule_timezone.as_deref(),Some("UTC"));
+  let unchanged=Staff::from(stored_row(live.clone(),Some(live.clone()),Some(draft.clone()),"published"));
+  assert!(!unchanged.has_draft_changes); // queued/working version does not replace the live comparison
+  let private=Staff::from(stored_row(draft,None,None,"draft"));assert!(private.has_draft_changes);
+  let public=serde_json::to_value(Public{id:staff.id,doc:live.clone(),featured_rank:staff.featured_rank}).unwrap();
+  assert_eq!(public["title"],serde_json::json!(live.title));assert_eq!(public["featured_rank"],serde_json::json!(2));
+  for key in ["draft","queued","revision","schedule_timezone","live_order_at","has_draft_changes"]{assert!(public.get(key).is_none());}
+ }
  #[test]fn schedule_timezone_is_additive_and_requires_a_valid_name_shape(){
   for name in ["UTC","Asia/Ho_Chi_Minh","America/Los_Angeles","Etc/GMT+7"]{assert!(timezone_name_shape(name));}
   for name in ["","Asia/Ho Chi Minh"," UTC","Asia/??","Asia/Ho_Chi_Minh\n"]{assert!(!timezone_name_shape(name));}
