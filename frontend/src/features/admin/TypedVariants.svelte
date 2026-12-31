@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {activePackChoices,packChoiceLabel,variantPackSummary,variantPackRetired,packReferenceId,captureVariantPackIntent,variantPackCurrent,variantPackAcknowledgement,variantPackPostAckReadCurrent,type PackDetails,type VariantPackScope,type VariantPackAck} from './variantPackSelection';
  import TechnicalEditor from './TechnicalEditor.svelte';import MediaEditor from './MediaEditor.svelte';
  import {generationPreviewCurrent,generationVisitCurrent,captureNewGenerationRows,captureDimensionSchema,dimensionSchemaAcknowledgement,type GenerationContext,type GenerationPreviewScope} from './variantGenerationScope';
  import {captureManualVariantIntent,manualVariantCurrent,manualVariantAcknowledgement,manualPostAckReadCurrent,manualCreateRejectionCanEdit,type ManualVariantAck} from './manualVariantSelection';
@@ -7,7 +8,7 @@
  type Value=unknown;type Choice={key:string;label:string;active:boolean;value:Value};
  type Dim={definition_id:string;code:string;label:string;role:string;values:Choice[];kind:string;active:boolean};
  type Schema={revision:number;dimensions:Dim[]};
- type Row={variant_id:string;sku:string;label:string;price_vnd:number;active:boolean;sale_ready?:boolean;stock:number;canonical:string;pack?:string;selection:Record<string,Value>};
+ type Row={variant_id:string;sku:string;label:string;price_vnd:number;active:boolean;sale_ready?:boolean;stock:number;canonical:string;pack?:string;pack_details?:PackDetails|null;selection:Record<string,Value>};
  type Preview={revision:number;total:number;warning:string|null;rows:{selection:Record<string,Value>;canonical:string;status:string;excluded_reason?:string|null}[]};
  type Media={id:string;path:string;alt:string;primary_image:boolean};type Gallery={revision:number;media:Media[]};
  type MediaMutation={revision:number;media?:Media[];previous_schema_revision?:number;schema_revision?:number};
@@ -20,6 +21,13 @@
  let sellingEdit=$state<SellingEditSnapshot|null>(null);
  let previewScope=$state<GenerationPreviewScope|null>(null);
  let manualSchemaFresh=$state(false),manualScope=$state<GenerationPreviewScope|null>(null),manualKeys=$state<Record<string,string>>({}),manualSku=$state(''),manualLabel=$state('');
+ let packSchemaFresh=$state(false),packScope=$state<VariantPackScope|null>(null),packChoice=$state('');
+ let packDimension=$derived(schema.dimensions.some(d=>d.role==='pack'));
+ let packRow=$derived(rows.find(row=>row.variant_id===packScope?.variantId));
+ let packOptions=$derived(activePackChoices(all));
+ let packReadReady=$derived(readFresh&&manualSchemaFresh&&packSchemaFresh);
+ let packCurrent=$derived(!!packScope&&variantPackCurrent(packScope,packContext(),packRow,packDimension));
+ let packCanSave=$derived(!!packScope&&!!captureVariantPackIntent(packScope,packContext(),packRow,packDimension,all,packChoice));
  let manualCurrent=$derived(!!manualScope&&manualVariantCurrent(manualScope,manualContext()));
  let manualCanCreate=$derived(!!manualScope&&!editor&&!orderDraft&&!!captureManualVariantIntent(manualScope,manualContext(),schema.dimensions,manualKeys,manualSku,manualLabel));
  let orderCurrent=$derived(!!orderDraft&&orderDraft.productId===id&&orderDraft.revision===schema.revision&&readFresh&&!loading&&!disabled);
@@ -29,6 +37,13 @@
  let seq=0,routeGeneration=0,alive=true;const root=(k:string)=>'products/'+encodeURIComponent(k)+'/';
  function generationContext():GenerationContext{return {productId:id,generation:routeGeneration,sequence:seq,revision:schema.revision,alive,readFresh,loading,disabled};}
  function manualContext():GenerationContext{return {...generationContext(),readFresh:readFresh&&manualSchemaFresh};}
+ function packContext():GenerationContext{return {...generationContext(),readFresh:packReadReady};}
+ function clearPack(){packScope=null;packChoice='';}
+ function rereadPack(){if(busy||loading||!alive||disabled)return;void reload(id);}
+ function openPack(row:Row){
+  if(busy||loading||!packReadReady||disabled||packDimension||schema.revision<=0||packScope||!rows.some(r=>r.variant_id===row.variant_id))return;
+  packScope={productId:id,generation:routeGeneration,sequence:seq,revision:schema.revision,variantId:row.variant_id,currentPackId:packReferenceId(row.pack_details)};packChoice='';
+ }
  function clearPreview(){options=null;previewScope=null;selection=[];}
  function clearManual(){manualScope=null;manualKeys={};manualSku='';manualLabel='';}
  function rereadManual(){if(busy||loading||!alive||disabled)return;void reload(id);}
@@ -37,19 +52,19 @@
  async function reload(key:string){
   const n=++seq,visit={productId:key,generation:routeGeneration,sequence:n,revision:schema.revision};
   const current=()=>n===seq&&generationVisitCurrent(visit,generationContext());
-  loading=true;readFresh=false;manualSchemaFresh=false;err='';clearPreview();clearManual();
+  loading=true;readFresh=false;manualSchemaFresh=false;packSchemaFresh=false;err='';clearPreview();clearManual();clearPack();
   try{
    const [s,r,g]=await Promise.all([staff<Schema>(root(key)+'dimensions'),refs(),staff<Gallery>(root(key)+'gallery')]);
    if(!current())return;
    const v=s.revision>0?await staff<{revision:number;variants:Row[]}>(root(key)+'typed-variants'):null;
    if(!current())return;
    if(v&&v.revision!==s.revision)throw Error('Dữ liệu phiên bản đã thay đổi trong khi tải. Tải lại để xem trạng thái mới nhất.');
-   schema=s;all=r;gallery=g;rows=v?.variants??[];readFresh=true;manualSchemaFresh=true;onSchema(s.revision);
+   schema=s;all=r;gallery=g;rows=v?.variants??[];readFresh=true;manualSchemaFresh=true;packSchemaFresh=true;onSchema(s.revision);
   }catch(e){if(current())err=(e as Error).message;}finally{if(current())loading=false;}
  }
  onDestroy(()=>{alive=false;routeGeneration++;seq++;});
  $effect(()=>{const k=id;untrack(()=>{
-  routeGeneration++;clearPreview();clearManual();results=[];resultKind="generation";editor=false;orderDraft=null;editId='';sellingEdit=null;technicalOpen=false;
+  routeGeneration++;clearPreview();clearManual();clearPack();results=[];resultKind="generation";editor=false;orderDraft=null;editId='';sellingEdit=null;technicalOpen=false;
   // These selections refer to this ProductModel's exact variant/media identities.
   checked=[];bulkMedia=[];bulkPrimary='';mediaOverrides={};msg='';void reload(k);
  });});
@@ -58,7 +73,7 @@
   // The acknowledged gallery mutation is newer than any still-pending snapshot.
   // Supersede that read rather than letting its old schema/gallery overwrite this event.
   if(loading){clearPreview();void reload(id);return;}
-  if(m.media)gallery={revision:m.revision,media:m.media};if(typeof m.previous_schema_revision==='number'&&typeof m.schema_revision==='number'){if(schema.revision===m.previous_schema_revision){schema={...schema,revision:m.schema_revision};onSchema(m.schema_revision);clearPreview();clearManual();}else if(schema.revision!==m.schema_revision){manualSchemaFresh=false;clearPreview();clearManual();err='Dữ liệu có thay đổi đồng thời. Tải lại trước khi lưu phiên bản.';}}});});
+  if(m.media)gallery={revision:m.revision,media:m.media};if(typeof m.previous_schema_revision==='number'&&typeof m.schema_revision==='number'){if(schema.revision===m.previous_schema_revision){schema={...schema,revision:m.schema_revision};onSchema(m.schema_revision);clearPreview();clearManual();clearPack();}else if(schema.revision!==m.schema_revision){manualSchemaFresh=false;packSchemaFresh=false;clearPreview();clearManual();clearPack();err='Dữ liệu có thay đổi đồng thời. Tải lại trước khi lưu phiên bản.';}}});});
  const values=(ds:Dim[])=>ds.map(d=>({definition_id:d.definition_id,role:d.role,values:d.values.map(v=>v.value)}));
  async function setSchema(ds:{definition_id:string;role:string;values:Value[]}[]){
   if(busy||loading||!readFresh||disabled)return;
@@ -75,7 +90,7 @@
    if(decision==='read-required'||!Array.isArray(next?.dimensions)){
     readFresh=false;err='Chưa xác nhận được cấu hình đã lưu. Tải lại trước khi tiếp tục.';return;
    }
-   schema=next;manualSchemaFresh=false;clearPreview();clearManual();msg='Đã lưu nhóm phiên bản.';definition='';raw='';refsSelected=[];editor=false;orderDraft=null;
+   schema=next;manualSchemaFresh=false;packSchemaFresh=false;clearPreview();clearManual();clearPack();msg='Đã lưu nhóm phiên bản.';definition='';raw='';refsSelected=[];editor=false;orderDraft=null;
    onSchema(next.revision);
    if(generationVisitCurrent(scope,generationContext())&&seq===scope.sequence&&schema.revision===next.revision&&readFresh&&!loading&&!disabled)await reload(scope.productId);
   }catch(e){if(current())err=(e as Error).message;}finally{if(alive)busy=false;}
@@ -137,6 +152,24 @@
    err=(e as Error).message;
    if(!(e instanceof ApiError&&manualCreateRejectionCanEdit(e.status,e.message))){manualSchemaFresh=false;err=(err?err+' · ':'')+'Chưa xác nhận được kết quả hoặc cấu hình. Tải lại trước khi tạo tiếp.';}
   }}finally{if(alive)busy=false;}
+ }
+ async function savePack(){
+  if(busy||!packScope)return;
+  const intent=captureVariantPackIntent(packScope,packContext(),packRow,packDimension,all,packChoice);
+  if(!intent)return;
+  busy=true;err='';msg='';
+  try{
+   const reply=await staff<VariantPackAck>(root(intent.scope.productId)+'typed-variants/'+encodeURIComponent(intent.scope.variantId)+'/pack','PUT',intent.payload);
+   const decision=variantPackAcknowledgement(intent,packContext(),packRow,packDimension,reply);
+   if(decision==='ignore')return;
+   if(decision==='read-required'){packSchemaFresh=false;err='Chưa xác nhận được quy cách bán đã lưu. Tải lại trước khi tiếp tục.';return;}
+   msg='Đã lưu quy cách bán cho phiên bản.';clearPack();const reloadSequence=seq+1;await reload(intent.scope.productId);
+   if(variantPackPostAckReadCurrent(intent.scope,packContext(),reloadSequence,reply.revision))onChange();
+  }catch(e){
+   if(variantPackCurrent(intent.scope,packContext(),packRow,packDimension)){
+    packSchemaFresh=false;err=(e as Error).message+' · Tải lại trước khi lưu quy cách bán tiếp.';
+   }
+  }finally{if(alive)busy=false;}
  }
  function edit(r:Row){
   if(busy||loading||!readFresh||disabled)return;
@@ -236,10 +269,16 @@
  <details class="technical-scope" bind:open={technicalOpen}><summary>Định nghĩa kỹ thuật</summary>{#if technicalOpen}<TechnicalEditor {id} {disabled} onChange={()=>{void reload(id);onChange();}}/>{/if}</details>
  <div class="variants-heading"><div><h2>Các phiên bản</h2><p class="muted">{rows.length} phiên bản đã lưu</p></div><div class="default-summary"><small>Phiên bản hiển thị đầu tiên</small><strong>{defaultId?(rows.find(r=>r.variant_id===defaultId)?.label||'Chưa đọc được phiên bản mặc định đã chọn'):'Chưa chọn phiên bản mặc định'}</strong></div></div>
  <p class="muted">Điều kiện bán của phiên bản không đồng nghĩa sản phẩm đã đăng bán hoặc còn hàng.</p>
+ {#if !disabled&&!packDimension&&!packReadReady&&!packScope}<div class="actions"><Button compact variant="secondary" disabled={busy} onclick={rereadPack}>Tải lại quy cách bán</Button></div>{/if}
  <div class="variant-columns" aria-hidden="true"><span>Phiên bản · SKU</span><span>Giá bán / quy cách</span><span>Trạng thái</span><span>Thao tác</span></div>
- {#each rows as r}<article class="variant variant-record"><div class="variant-identity">{#if !disabled}<label class="check"><input type="checkbox" bind:group={checked} value={r.variant_id} disabled={busy}/><span class="grip-sr">Chọn phiên bản</span></label>{/if}<div><b>{r.label}</b><p class="desktop-sku">SKU: {r.sku}</p><details class="mobile-sku"><summary>SKU</summary><small>{r.sku}</small></details></div></div><div class="variant-price"><strong>{money(r.price_vnd)}</strong>{#if r.variant_id===defaultId}<small>Mặc định</small>{/if}{#if r.pack}<small>Quy cách bán: {r.pack}</small>{/if}</div><div class="variant-status"><StatusBadge tone={r.active?'success':'neutral'}>{r.active?'Hoạt động':'Chưa kích hoạt'}</StatusBadge><small class="variant-readiness">{variantSaleReadinessLabel(r.sale_ready)}</small></div>
- <div class="variant-actions">{#if !disabled&&editId!==r.variant_id}<Button compact variant="ghost" aria-label="Chỉnh sửa phiên bản" disabled={busy} onclick={()=>edit(r)}><span class="desktop-text">Chỉnh sửa phiên bản</span><span class="mobile-text" aria-hidden="true">Sửa</span></Button>{/if}<Button compact variant="ghost" aria-label={variantDetails===r.variant_id?'Thu gọn':'Thuộc tính kỹ thuật & ảnh'} onclick={()=>variantDetails=variantDetails===r.variant_id?'':r.variant_id}><span class="desktop-text">{variantDetails===r.variant_id?'Thu gọn':'Thuộc tính kỹ thuật & ảnh'}</span><span class="mobile-text" aria-hidden="true">{variantDetails===r.variant_id?'Thu gọn':'Kỹ thuật & ảnh'}</span></Button></div>
- {#if !disabled&&editId===r.variant_id}<div class="variant-inline"><div class="form-grid"><label>Giá bán (₫)<input type="number" min="0" step="1" bind:value={price} disabled={busy}/></label><label>Tồn kho từ dịch vụ thương mại<input type="number" min="0" step="1" bind:value={stock} disabled={busy}/></label><label class="check"><input type="checkbox" bind:checked={active} disabled={busy}/>Hoạt động</label><label class="check"><input type="checkbox" bind:checked={makeDefault} disabled={busy}/>Phiên bản mặc định</label></div><div class="actions"><Button compact disabled={busy} onclick={update}>Lưu phiên bản</Button><Button compact variant="ghost" disabled={busy} onclick={()=>{editId='';sellingEdit=null;}}>Hủy</Button></div></div>{/if}{#if variantDetails===r.variant_id}<div class="variant-inline"><TechnicalEditor {id} variantId={r.variant_id} {disabled} onChange={()=>{void reload(id);onChange();}}/><MediaEditor {id} variantId={r.variant_id} {disabled} onChange={()=>{void reload(id);onChange();}}/></div>{/if}</article>{:else}<p>Chưa có phiên bản.</p>{/each}{#if !disabled&&checked.length}<div class="bulk compact-bulk"><p><strong>{checked.length} phiên bản đã chọn</strong></p><label>Thao tác<select bind:value={bulkType} disabled={busy}><option value="price">Giá bán</option><option value="active">Kích hoạt</option><option value="inactive">Ngừng dùng</option><option value="media">Gán ảnh từ thư viện</option><option value="pack">Gán quy cách bán</option></select></label>{#if bulkType==='price'}<label>Giá hàng loạt (₫)<input type="number" min="0" step="1" bind:value={bulkPrice} disabled={busy}/></label>{:else if bulkType==='pack'}<label>Quy cách bán<select bind:value={bulkPack} disabled={busy}><option value="">Chọn quy cách</option>{#each all.filter(x=>x.kind==='pack'&&x.active) as x}<option value={x.id}>{x.name} ({x.quantity} {x.base_unit})</option>{/each}</select></label><p>Không thay đổi quy cách nếu đã là nhóm định danh phiên bản.</p>{:else if bulkType==='media'}<div class="bulk-media-editor"><p>Ảnh được gán cho từng phiên bản đã chọn. Không chọn ảnh sẽ dùng ảnh sản phẩm.</p>{#each gallery.media as m}<label class="check"><input type="checkbox" bind:group={bulkMedia} value={m.id}/><span>{m.alt||m.path}</span></label>{/each}<label>Ảnh chính<select bind:value={bulkPrimary}><option value="">Không chọn</option>{#each gallery.media.filter(m=>bulkMedia.includes(m.id)) as m}<option value={m.id}>{m.alt||m.path}</option>{/each}</select></label>{#each checked as vid (vid)}<fieldset class="bulk-media-row"><legend>{rows.find(x=>x.variant_id===vid)?.sku||vid}</legend><label class="check"><input type="checkbox" checked={!!mediaOverrides[vid]} onchange={e=>overrideMedia(vid,e.currentTarget.checked)}/><span>Gán ảnh riêng cho phiên bản</span></label>{#if mediaOverrides[vid]}{#each gallery.media as m}<label class="check"><input type="checkbox" value={m.id} bind:group={mediaOverrides[vid].ids}/><span>{m.alt||m.path}</span></label>{/each}<label>Ảnh chính riêng<select bind:value={mediaOverrides[vid].primary}><option value="">Không chọn</option>{#each gallery.media.filter(m=>mediaOverrides[vid].ids.includes(m.id)) as m}<option value={m.id}>{m.alt||m.path}</option>{/each}</select></label>{#each mediaOverrides[vid].ids as mid,i}<div class="queue-row bulk-media-order"><span>{gallery.media.find(m=>m.id===mid)?.alt||mid}</span><div class="actions"><Button compact variant="ghost" disabled={i===0} onclick={()=>moveMedia(vid,i,-1)}>↑</Button><Button compact variant="ghost" disabled={i===mediaOverrides[vid].ids.length-1} onclick={()=>moveMedia(vid,i,1)}>↓</Button></div></div>{/each}{/if}</fieldset>{/each}</div>{/if}<Button compact disabled={busy||bulkType==='pack'&&!bulkPack} onclick={bulk}>Áp dụng cho {checked.length} phiên bản</Button></div>{/if}
+ {#each rows as r}<article class="variant variant-record"><div class="variant-identity">{#if !disabled}<label class="check"><input type="checkbox" bind:group={checked} value={r.variant_id} disabled={busy}/><span class="grip-sr">Chọn phiên bản</span></label>{/if}<div><b>{r.label}</b><p class="desktop-sku">SKU: {r.sku}</p><details class="mobile-sku"><summary>SKU</summary><small>{r.sku}</small></details></div></div><div class="variant-price"><strong>{money(r.price_vnd)}</strong>{#if r.variant_id===defaultId}<small>Mặc định</small>{/if}{#if r.pack_details||r.pack}<small>Quy cách bán: {variantPackSummary(r.pack_details,r.pack)}{variantPackRetired(r.pack_details,all)?' · ngừng dùng':''}</small>{/if}{#if packDimension}<small>Quy cách thuộc nhóm định danh · chỉ đọc</small>{/if}</div><div class="variant-status"><StatusBadge tone={r.active?'success':'neutral'}>{r.active?'Hoạt động':'Chưa kích hoạt'}</StatusBadge><small class="variant-readiness">{variantSaleReadinessLabel(r.sale_ready)}</small></div>
+ <div class="variant-actions">{#if !disabled&&editId!==r.variant_id}<Button compact variant="ghost" aria-label="Chỉnh sửa phiên bản" disabled={busy} onclick={()=>edit(r)}><span class="desktop-text">Chỉnh sửa phiên bản</span><span class="mobile-text" aria-hidden="true">Sửa</span></Button>{/if}<Button compact variant="ghost" aria-label={variantDetails===r.variant_id?'Thu gọn':'Thuộc tính kỹ thuật & ảnh'} onclick={()=>variantDetails=variantDetails===r.variant_id?'':r.variant_id}><span class="desktop-text">{variantDetails===r.variant_id?'Thu gọn':'Thuộc tính kỹ thuật & ảnh'}</span><span class="mobile-text" aria-hidden="true">{variantDetails===r.variant_id?'Thu gọn':'Kỹ thuật & ảnh'}</span></Button>{#if !disabled&&!packDimension&&packReadReady&&packScope?.variantId!==r.variant_id}<Button compact variant="ghost" disabled={busy||!!packScope} aria-label={'Chọn quy cách bán cho '+r.sku} onclick={()=>openPack(r)}><span class="desktop-text">Chọn quy cách bán</span><span class="mobile-text" aria-hidden="true">Quy cách</span></Button>{/if}</div>
+ {#if !disabled&&editId===r.variant_id}<div class="variant-inline"><div class="form-grid"><label>Giá bán (₫)<input type="number" min="0" step="1" bind:value={price} disabled={busy}/></label><label>Tồn kho từ dịch vụ thương mại<input type="number" min="0" step="1" bind:value={stock} disabled={busy}/></label><label class="check"><input type="checkbox" bind:checked={active} disabled={busy}/>Hoạt động</label><label class="check"><input type="checkbox" bind:checked={makeDefault} disabled={busy}/>Phiên bản mặc định</label></div><div class="actions"><Button compact disabled={busy} onclick={update}>Lưu phiên bản</Button><Button compact variant="ghost" disabled={busy} onclick={()=>{editId='';sellingEdit=null;}}>Hủy</Button></div></div>{/if}{#if variantDetails===r.variant_id}<div class="variant-inline"><TechnicalEditor {id} variantId={r.variant_id} {disabled} onChange={()=>{void reload(id);onChange();}}/><MediaEditor {id} variantId={r.variant_id} {disabled} onChange={()=>{void reload(id);onChange();}}/></div>{/if}{#if packScope?.variantId===r.variant_id}<section class="variant-inline pack-inline" aria-label={'Quy cách bán của '+r.sku}><h3>Chọn quy cách bán</h3><p><b>Hiện tại:</b> {variantPackSummary(r.pack_details,r.pack)||'Chưa gán quy cách bán'}{variantPackRetired(r.pack_details,all)?' · ngừng dùng':''}</p>
+ {#if !packCurrent}<p class="error-msg" role="alert">Cần tải lại quy cách bán trước khi lưu tiếp. Lựa chọn đang nhập chưa được xác nhận.</p><Button compact variant="secondary" disabled={busy||disabled} onclick={rereadPack}>Tải lại và bỏ lựa chọn đang nhập</Button>{/if}
+ <p class="muted">Quy cách bán là tham chiếu đóng gói dùng chung, không phải số lượng tồn kho.</p>
+ <label>Quy cách bán mới<select bind:value={packChoice} disabled={busy||!packCurrent}><option value="">Chọn quy cách</option>{#each packOptions as option (option.id)}<option value={option.id} disabled={option.id===packScope?.currentPackId}>{packChoiceLabel(option)}{option.id===packScope?.currentPackId?' · đang dùng':''}</option>{/each}</select></label>
+ {#if !packOptions.some(option=>option.id!==packScope?.currentPackId)}<p class="muted">Không có quy cách bán hoạt động khác để chọn.</p>{/if}
+ <div class="actions"><Button compact disabled={busy||!packCanSave} onclick={savePack}>Lưu quy cách bán</Button><Button compact variant="ghost" disabled={busy} onclick={clearPack}>Hủy</Button></div></section>{/if}</article>{:else}<p>Chưa có phiên bản.</p>{/each}{#if !disabled&&checked.length}<div class="bulk compact-bulk"><p><strong>{checked.length} phiên bản đã chọn</strong></p><label>Thao tác<select bind:value={bulkType} disabled={busy}><option value="price">Giá bán</option><option value="active">Kích hoạt</option><option value="inactive">Ngừng dùng</option><option value="media">Gán ảnh từ thư viện</option><option value="pack">Gán quy cách bán</option></select></label>{#if bulkType==='price'}<label>Giá hàng loạt (₫)<input type="number" min="0" step="1" bind:value={bulkPrice} disabled={busy}/></label>{:else if bulkType==='pack'}<label>Quy cách bán<select bind:value={bulkPack} disabled={busy}><option value="">Chọn quy cách</option>{#each all.filter(x=>x.kind==='pack'&&x.active) as x}<option value={x.id}>{x.name} ({x.quantity} {x.base_unit})</option>{/each}</select></label><p>Không thay đổi quy cách nếu đã là nhóm định danh phiên bản.</p>{:else if bulkType==='media'}<div class="bulk-media-editor"><p>Ảnh được gán cho từng phiên bản đã chọn. Không chọn ảnh sẽ dùng ảnh sản phẩm.</p>{#each gallery.media as m}<label class="check"><input type="checkbox" bind:group={bulkMedia} value={m.id}/><span>{m.alt||m.path}</span></label>{/each}<label>Ảnh chính<select bind:value={bulkPrimary}><option value="">Không chọn</option>{#each gallery.media.filter(m=>bulkMedia.includes(m.id)) as m}<option value={m.id}>{m.alt||m.path}</option>{/each}</select></label>{#each checked as vid (vid)}<fieldset class="bulk-media-row"><legend>{rows.find(x=>x.variant_id===vid)?.sku||vid}</legend><label class="check"><input type="checkbox" checked={!!mediaOverrides[vid]} onchange={e=>overrideMedia(vid,e.currentTarget.checked)}/><span>Gán ảnh riêng cho phiên bản</span></label>{#if mediaOverrides[vid]}{#each gallery.media as m}<label class="check"><input type="checkbox" value={m.id} bind:group={mediaOverrides[vid].ids}/><span>{m.alt||m.path}</span></label>{/each}<label>Ảnh chính riêng<select bind:value={mediaOverrides[vid].primary}><option value="">Không chọn</option>{#each gallery.media.filter(m=>mediaOverrides[vid].ids.includes(m.id)) as m}<option value={m.id}>{m.alt||m.path}</option>{/each}</select></label>{#each mediaOverrides[vid].ids as mid,i}<div class="queue-row bulk-media-order"><span>{gallery.media.find(m=>m.id===mid)?.alt||mid}</span><div class="actions"><Button compact variant="ghost" disabled={i===0} onclick={()=>moveMedia(vid,i,-1)}>↑</Button><Button compact variant="ghost" disabled={i===mediaOverrides[vid].ids.length-1} onclick={()=>moveMedia(vid,i,1)}>↓</Button></div></div>{/each}{/if}</fieldset>{/each}</div>{/if}<Button compact disabled={busy||bulkType==='pack'&&!bulkPack} onclick={bulk}>Áp dụng cho {checked.length} phiên bản</Button></div>{/if}
 {/if}</section>
 
 <style>.bulk-result-group{min-inline-size:0;overflow-wrap:anywhere}.bulk-result-group h3{margin:12px 0 4px}.bulk-result-group p{margin:4px 0 8px}
@@ -256,4 +295,5 @@
  .variant-record{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;margin:0!important;padding:14px 0!important;overflow-wrap:anywhere}.variant-identity{display:flex;gap:8px;min-width:0;align-items:start}.variant-identity p{font-size:12px;line-height:16px;color:var(--muted);margin:6px 0!important}.mobile-sku,.mobile-text{display:none}.variant-price strong{font-weight:500}.variant-price small{font-size:12px}.variant-status .variant-readiness{display:block;max-width:150px;margin-top:4px;color:var(--muted);font-size:12px;line-height:16px;overflow-wrap:anywhere}.variant-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.variant-actions :global(button){height:auto;min-height:32px;padding:4px;font-size:12px;white-space:normal;text-align:left}.variant-inline{grid-column:1/-1;background:var(--canvas);padding:16px;border-radius:8px;min-width:0}
  .compact-bulk{margin-top:20px}.compact-bulk>p{margin:0 0 10px!important}
  @media(max-width:760px){.dimension-row{grid-template-columns:minmax(0,1fr) auto;gap:6px}.dimension-row>div{grid-column:1/-1}.variants-heading{display:block;margin-top:24px}.default-summary{text-align:left;margin-bottom:8px}.variant-columns{display:none}.variant-record{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0!important}.variant-identity{grid-area:1/1}.variant-status{grid-area:1/2;align-self:start}.variant-price{grid-area:2/1;min-width:0;padding-left:22px}.variant-actions{grid-area:2/2;max-width:126px}.variant-inline{grid-row:3;grid-column:1/-1;padding:10px}.variant-actions :global(button){font-size:12px}.variant-identity b{font-size:14px}.variant-identity p{font-size:11px}.desktop-text,.desktop-sku{display:none}.mobile-text,.mobile-sku{display:block}.mobile-sku summary{color:var(--muted);font:var(--label);cursor:pointer}.mobile-sku small{font-size:11px;overflow-wrap:anywhere;line-height:14px}.variant-actions{gap:4px;max-width:110px}.variant-record .variant-price small{line-height:15px}}
+ @media(max-width:760px){.pack-inline{grid-row:auto}}
 </style>
