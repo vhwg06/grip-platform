@@ -60,14 +60,25 @@ async fn build_choice(db:&mut PgConnection,did:Uuid,kind:&str,target:Option<&str
 fn pack_dimension_role_allowed(role:&str,kind:&str,target:Option<&str>)->bool{
  role!="pack"||(kind=="master_reference"&&target==Some("pack"))
 }
+// Deterministic schema shape/identity guards, with reference ownership and
+// used-option checks still performed by the transactional command.
+fn validate_initial_schema_revision(status:&str,existing:i64,revision:i64)->Result<()>{
+ if revision==0&&(existing!=0||status!="draft"){return Err(conflict("VARIANT_DIMENSION_LOCKED"))}Ok(())
+}
+fn validate_dimension_input(i:&DimIn,ids:&mut BTreeSet<Uuid>,roles:&mut BTreeSet<String>)->Result<()>{
+ if !ids.insert(i.definition_id)||i.role!="other"&&!roles.insert(i.role.clone()){return Err(bad("VARIANT_DIMENSION_DUPLICATED"))}
+ if !matches!(i.role.as_str(),"finish"|"size"|"pack"|"other")||i.values.is_empty()||i.values.len()>1000{return Err(bad("INVALID_DIMENSION_VALUE"))}Ok(())
+}
+fn validate_schema_structure(status:&str,existing:i64,old:&[Dim],built:&[Dim])->Result<()>{
+ if existing>0||status!="draft"{if old.len()!=built.len()||old.iter().any(|o|!built.iter().any(|n|n.definition_id==o.definition_id&&n.role==o.role)){return Err(conflict("VARIANT_DIMENSION_LOCKED"))}}Ok(())
+}
 async fn set_schema(State(a):State<App>,Path(pid):Path<String>,Json(req):Json<SchemaIn>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;let status=guard(&mut tx,&pid,req.revision).await?;let old=schema(&mut tx,&pid).await?;
  if req.dimensions.len()>12{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}
  let existing:i64=sqlx::query_scalar("SELECT count(*) FROM sellable_variants WHERE product_id=$1").bind(&pid).fetch_one(&mut *tx).await?;
- if req.revision==0&&(existing!=0||status!="draft"){return Err(conflict("VARIANT_DIMENSION_LOCKED"))}
+ validate_initial_schema_revision(&status,existing,req.revision)?;
  let mut ids=BTreeSet::new();let mut roles=BTreeSet::new();let mut built=Vec::new();
- for i in &req.dimensions{if !ids.insert(i.definition_id)||i.role!="other"&&!roles.insert(i.role.clone()){return Err(bad("VARIANT_DIMENSION_DUPLICATED"))}
- if !matches!(i.role.as_str(),"finish"|"size"|"pack"|"other")||i.values.is_empty()||i.values.len()>1000{return Err(bad("INVALID_DIMENSION_VALUE"))}
+ for i in &req.dimensions{validate_dimension_input(i,&mut ids,&mut roles)?;
  let (code,label,active,kind,target):(String,String,bool,String,Option<String>)=sqlx::query_as("SELECT code,name,active,value_kind,target_kind FROM catalog_refs WHERE id=$1 AND kind='definition' FOR SHARE").bind(i.definition_id).fetch_optional(&mut *tx).await?.ok_or_else(||bad("ATTRIBUTE_DEFINITION_NOT_FOUND"))?;
  if !active&&!old.iter().any(|x|x.definition_id==i.definition_id){return Err(bad("ATTRIBUTE_DEFINITION_INACTIVE"))}
  let fixed:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_fixed_values WHERE product_id=$1 AND definition_id=$2 UNION ALL SELECT 1 FROM catalog_technical_definitions WHERE product_id=$1 AND definition_id=$2)").bind(&pid).bind(i.definition_id).fetch_one(&mut *tx).await?;if fixed{return Err(bad("ATTRIBUTE_SCOPE_CONFLICT"))}
@@ -75,7 +86,7 @@ async fn set_schema(State(a):State<App>,Path(pid):Path<String>,Json(req):Json<Sc
  let mut values=vec![];let mut keys=BTreeSet::new();for value in &i.values{let o=build_choice(&mut tx,i.definition_id,&kind,target.as_deref(),value,&old).await?;if !keys.insert(o.key.clone()){return Err(bad("INVALID_DIMENSION_VALUE"))}values.push(o)}
  built.push(Dim{definition_id:i.definition_id,code,label,role:i.role.clone(),active,kind,values});
  }
- if existing>0||status!="draft"{if old.len()!=built.len()||old.iter().any(|o|!built.iter().any(|n|n.definition_id==o.definition_id&&n.role==o.role)){return Err(conflict("VARIANT_DIMENSION_LOCKED"))}}
+ validate_schema_structure(&status,existing,&old,&built)?;
  sqlx::query("INSERT INTO catalog_model_schema VALUES($1,0) ON CONFLICT DO NOTHING").bind(&pid).execute(&mut *tx).await?;
  for d in &old{let new=built.iter().find(|b|b.definition_id==d.definition_id);for o in &d.values{if new.is_none_or(|n|!n.values.iter().any(|x|x.key==o.key)){
  let used:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_tuple_values WHERE product_id=$1 AND definition_id=$2 AND option_key=$3)").bind(&pid).bind(d.definition_id).bind(&o.key).fetch_one(&mut *tx).await?;if used{return Err(conflict("VARIANT_DIMENSION_LOCKED"))}
@@ -132,15 +143,27 @@ async fn insert_variant(tx:&mut Tx<'_>,pid:&str,sku:Option<&str>,name:Option<&st
  sqlx::query("INSERT INTO catalog_variant_tuples VALUES($1,$2,$3)").bind(pid).bind(&id).bind(key).execute(&mut **tx).await?;
  for(d,o)in opts{sqlx::query("INSERT INTO catalog_tuple_values VALUES($1,$2,$3,$4)").bind(pid).bind(&id).bind(d.definition_id).bind(&o.key).execute(&mut **tx).await?;}Ok(id)
 }
+// Older generation requests may replay only already-known canonical
+// selections; new persistence still requires the current exact revision.
+fn check_generation_replay(current:i64,requested:i64,dims:&[Dim],selected:&[Selection],existing:&BTreeMap<String,String>)->Result<()>{
+ if current!=requested&&(requested>current||selected.is_empty()||!selected.iter().all(|s|exact(dims,s,true).ok().is_some_and(|(k,_)|existing.contains_key(&k)))){return Err(conflict("STALE_PRODUCT_MODEL"))}
+ Ok(())
+}
+fn check_generation_capacity(dims:&[Dim],selected:&[Selection],existing:&BTreeMap<String,String>)->Result<()>{
+ let n_new=selected.iter().filter_map(|s|exact(dims,s,false).ok().map(|v|v.0)).filter(|k|!existing.contains_key(k)).collect::<BTreeSet<_>>().len();
+ if existing.len()+n_new>500{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}Ok(())
+}
+fn check_manual_variant_identity(existing:&BTreeMap<String,String>,key:&str)->Result<()>{
+ if existing.contains_key(key){return Err(conflict("DUPLICATE_VARIANT_COMBINATION"))}if existing.len()>=500{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}Ok(())
+}
 async fn generate(State(a):State<App>,Path(pid):Path<String>,Json(g):Json<Generate>)->Result<Json<Value>>{
  if g.selected.len()>1000{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}
  let mut tx=a.db.begin().await?;let status=model_lock(&mut tx,&pid).await?;if status=="archived"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE"))}
  let current=rev(&mut tx,&pid).await?;if current==0||g.revision<=0{return Err(bad("VARIANT_DIMENSION_LOCKED"))}
  let dims=schema(&mut tx,&pid).await?;let mut existing=known(&mut tx,&pid).await?;
- if current!=g.revision&&(g.revision>current||g.selected.is_empty()||!g.selected.iter().all(|s|exact(&dims,s,true).ok().is_some_and(|(k,_)|existing.contains_key(&k)))){return Err(conflict("STALE_PRODUCT_MODEL"))}
+ check_generation_replay(current,g.revision,&dims,&g.selected,&existing)?;
  let (cartesian,_)=combos(&dims)?;
- let n_new=g.selected.iter().filter_map(|s|exact(&dims,s,false).ok().map(|v|v.0)).filter(|k|!existing.contains_key(k)).collect::<BTreeSet<_>>().len();
- if existing.len()+n_new>500{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}
+ check_generation_capacity(&dims,&g.selected,&existing)?;
  let mut results=vec![];let mut changed=false;
  for (idx,s) in g.selected.iter().enumerate(){match exact(&dims,s,true){Err(e)=>results.push(json!({"index":idx,"status":"failed","error":e.1})),Ok((key,opts))=>{
  if let Some(id)=existing.get(&key){results.push(json!({"index":idx,"status":"existing","variant_id":id}));continue}
@@ -150,7 +173,7 @@ async fn generate(State(a):State<App>,Path(pid):Path<String>,Json(g):Json<Genera
 }
 async fn create(State(a):State<App>,Path(pid):Path<String>,Json(c):Json<Create>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;guard(&mut tx,&pid,c.revision).await?;if c.revision==0{return Err(bad("VARIANT_DIMENSION_LOCKED"))}let d=schema(&mut tx,&pid).await?;let(k,opts)=exact(&d,&c.selection,false)?;
- let e=known(&mut tx,&pid).await?;if e.contains_key(&k){return Err(conflict("DUPLICATE_VARIANT_COMBINATION"))}if e.len()>=500{return Err(bad("VARIANT_COMBINATION_LIMIT_EXCEEDED"))}
+ let e=known(&mut tx,&pid).await?;check_manual_variant_identity(&e,&k)?;
  let id=insert_variant(&mut tx,&pid,Some(&c.sku),c.label.as_deref(),&k,&opts).await?;let r=bump(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"variant_id":id,"status":"created"})))
 }
 /// Read typed tuple choices as stable source values; no historical ID is inferred from a display label.
@@ -211,6 +234,114 @@ mod tests{
  use super::*;
  fn d(code:&str,n:i32)->Dim{Dim{definition_id:Uuid::new_v4(),code:code.into(),label:code.into(),role:"other".into(),kind:"text".into(),active:true,
  values:(0..n).map(|i|Choice{value:json!(format!("Choice {i}")),label:i.to_string(),key:format!("t:choice {i}"),active:true,reference_id:None}).collect()}}
+ // SC-GREEN-VARIANT-001/004: configuration shape and stable group roles.
+ #[test]fn schema_input_rejects_duplicate_groups_roles_and_invalid_option_shape(){
+  let input=|id:u128,role:&str,values:Vec<Value>|DimIn{definition_id:Uuid::from_u128(id),role:role.into(),values};
+  let mut ids=BTreeSet::new();let mut roles=BTreeSet::new();
+  let finish=input(100,"finish",vec![json!("A")]);
+  assert!(validate_dimension_input(&finish,&mut ids,&mut roles).is_ok());
+  assert_eq!(validate_dimension_input(&input(100,"other",vec![json!("B")]),&mut ids,&mut roles).err().map(|e|e.1),Some("VARIANT_DIMENSION_DUPLICATED"));
+  assert_eq!(validate_dimension_input(&input(101,"finish",vec![json!("B")]),&mut ids,&mut roles).err().map(|e|e.1),Some("VARIANT_DIMENSION_DUPLICATED"));
+  assert!(validate_dimension_input(&input(102,"other",vec![json!("A")]),&mut ids,&mut roles).is_ok());
+  assert!(validate_dimension_input(&input(103,"other",vec![json!("B")]),&mut ids,&mut roles).is_ok());
+  for invalid in [input(104,"unsupported",vec![json!("A")]),input(105,"size",vec![]),input(106,"pack",vec![json!("A");1001])]{
+   assert_eq!(validate_dimension_input(&invalid,&mut BTreeSet::new(),&mut BTreeSet::new()).err().map(|e|e.1),Some("INVALID_DIMENSION_VALUE"));
+  }
+ }
+ #[test]fn schema_lock_allows_order_and_value_changes_but_preserves_existing_dimension_identity(){
+  let mut a=d("A",2);a.definition_id=Uuid::from_u128(110);a.role="finish".into();
+  let mut b=d("B",1);b.definition_id=Uuid::from_u128(111);b.role="size".into();
+  let old=vec![a.clone(),b.clone()];
+  let mut reordered=vec![b.clone(),a.clone()];reordered[1].values.reverse();
+  assert!(validate_schema_structure("published",2,&old,&reordered).is_ok());
+  assert!(validate_schema_structure("draft",2,&old,&reordered).is_ok());
+  let mut role_changed=reordered.clone();role_changed[0].role="other".into();
+  let mut replaced=reordered.clone();replaced[0].definition_id=Uuid::from_u128(112);
+  for changed in [role_changed,replaced,vec![a.clone()],vec![a.clone(),b.clone(),d("C",1)]]{
+   assert_eq!(validate_schema_structure("published",2,&old,&changed).err().map(|e|e.1),Some("VARIANT_DIMENSION_LOCKED"));
+   assert_eq!(validate_schema_structure("draft",1,&old,&changed).err().map(|e|e.1),Some("VARIANT_DIMENSION_LOCKED"));
+   assert!(validate_schema_structure("draft",0,&old,&changed).is_ok());
+  }
+  assert!(validate_initial_schema_revision("draft",0,0).is_ok());
+  assert_eq!(validate_initial_schema_revision("draft",1,0).err().map(|e|e.1),Some("VARIANT_DIMENSION_LOCKED"));
+  assert_eq!(validate_initial_schema_revision("published",0,0).err().map(|e|e.1),Some("VARIANT_DIMENSION_LOCKED"));
+  assert!(validate_initial_schema_revision("published",1,7).is_ok());
+  // A used individual option removal is still checked against the actual
+  // catalog_tuple_values transaction; not certified by the pure shape guard.
+ }
+ fn selection(dim:&Dim,value:Value)->Selection{Selection::from([(dim.definition_id.to_string(),value)])}
+ fn known_first(dim:&Dim,count:usize)->BTreeMap<String,String>{
+  dim.values.iter().take(count).enumerate().map(|(i,choice)|{
+   let selected=selection(dim,choice.value.clone());
+   (exact(std::slice::from_ref(dim),&selected,true).ok().unwrap().0,format!("variant-{i}"))
+  }).collect()
+ }
+ // GENERATION006/007 and MODEL012: older revision can replay equivalent
+ // existing canonical selections only, never add a new combination.
+ #[test]fn stale_generation_replay_accepts_existing_retired_identity_only(){
+  let mut dim=d("Colour",2);dim.definition_id=Uuid::from_u128(120);dim.values[0].active=false;
+  let existing=known_first(&dim,1);
+  let old=selection(&dim,json!(" CHOICE  0 "));let new=selection(&dim,json!("Choice 1"));let invalid=selection(&dim,json!("missing"));
+  let dims=std::slice::from_ref(&dim);
+  assert!(check_generation_replay(8,7,dims,&[old.clone(),old.clone()],&existing).is_ok());
+  for requests in [vec![],vec![new.clone()],vec![old.clone(),new.clone()],vec![invalid.clone()]]{
+   assert_eq!(check_generation_replay(8,7,dims,&requests,&existing).err().map(|e|e.1),Some("STALE_PRODUCT_MODEL"));
+  }
+  assert_eq!(check_generation_replay(8,9,dims,&[old],&existing).err().map(|e|e.1),Some("STALE_PRODUCT_MODEL"));
+  // Current revision may contain invalid rows; the existing per-item
+  // generation loop—not this replay guard—returns their failures.
+  assert!(check_generation_replay(8,8,dims,&[invalid,new],&existing).is_ok());
+ }
+ // GENERATION008: persisted-cap preflight differs from Cartesian count.
+ #[test]fn persisted_variant_cap_counts_distinct_new_valid_combinations_not_selected_rows(){
+  let mut dim=d("Size",501);dim.definition_id=Uuid::from_u128(121);
+  let existing=known_first(&dim,499);
+  let old=selection(&dim,json!("Choice 0"));let first=selection(&dim,json!("Choice 499"));let equivalent=selection(&dim,json!(" CHOICE  499 "));let second=selection(&dim,json!("Choice 500"));
+  let dims=std::slice::from_ref(&dim);
+  assert!(check_generation_capacity(dims,&[old.clone(),first.clone(),equivalent],&existing).is_ok());
+  assert_eq!(check_generation_capacity(dims,&[first.clone(),second.clone()],&existing).err().map(|e|e.1),Some("VARIANT_COMBINATION_LIMIT_EXCEEDED"));
+  dim.values[500].active=false;let dims=std::slice::from_ref(&dim);
+  assert!(check_generation_capacity(dims,&[first.clone(),second.clone(),selection(&dim,json!("invalid"))],&existing).is_ok());
+  let full=known_first(&dim,500);
+  assert!(check_generation_capacity(dims,&[old,first,second],&full).is_ok()); // only existing or retired
+  dim.values[500].active=true;
+  assert_eq!(check_generation_capacity(std::slice::from_ref(&dim),&[selection(&dim,json!("Choice 500"))],&full).err().map(|e|e.1),Some("VARIANT_COMBINATION_LIMIT_EXCEEDED"));
+ }
+ #[test]fn manual_variant_identity_rejects_duplicate_before_persisted_limit(){
+  let dim=d("Size",501);let partial=known_first(&dim,499);let full=known_first(&dim,500);
+  let duplicate=exact(std::slice::from_ref(&dim),&selection(&dim,json!("Choice 0")),true).ok().unwrap().0;
+  let new=exact(std::slice::from_ref(&dim),&selection(&dim,json!("Choice 500")),false).ok().unwrap().0;
+  assert!(check_manual_variant_identity(&partial,&new).is_ok());
+  assert_eq!(check_manual_variant_identity(&full,&duplicate).err().map(|e|e.1),Some("DUPLICATE_VARIANT_COMBINATION"));
+  assert_eq!(check_manual_variant_identity(&full,&new).err().map(|e|e.1),Some("VARIANT_COMBINATION_LIMIT_EXCEEDED"));
+ }
+ // MODEL005/011 and VARIANT012/BULK005: intrinsic media shape/primary
+ // rules, not cross-model ownership or database assignment execution.
+ #[test]fn product_gallery_shape_protects_one_primary_and_local_media_identity(){
+  let photo=|id:&str,path:&str,primary_image:bool|Photo{id:id.into(),path:path.into(),alt:"Alt".into(),primary_image};
+  assert!(validate_product_gallery("draft",&[]).is_ok());
+  assert_eq!(validate_product_gallery("published",&[]).err().map(|e|e.1),Some("MISSING_PRIMARY_MEDIA"));
+  assert_eq!(validate_product_gallery("published",&[photo("one","/assets/one.png",false)]).err().map(|e|e.1),Some("MISSING_PRIMARY_MEDIA"));
+  assert!(validate_product_gallery("published",&[photo("one","/assets/one.png",false),photo("two","/assets/two.png",true)]).is_ok());
+  for invalid in [vec![photo("one","/assets/one.png",true),photo("one","/assets/two.png",false)],vec![photo("one","/assets/one.png",true),photo("two","/assets/two.png",true)],vec![photo("bad id","/assets/one.png",true)]]{
+   assert_eq!(validate_product_gallery("draft",&invalid).err().map(|e|e.1),Some("INVALID_PRODUCT_MEDIA"));
+  }
+  for path in ["https://example.invalid/x.png","//example.invalid/x.png","/assets/../x.png","/assets\\x.png","/assets/\0x.png"]{
+   assert_eq!(validate_product_gallery("draft",&[photo("one",path,true)]).err().map(|e|e.1),Some("INVALID_PRODUCT_MEDIA"));
+  }
+  let mut long=photo("one","/assets/one.png",true);long.alt="a".repeat(351);assert!(validate_product_gallery("draft",&[long]).is_err());
+  let media:Vec<_>=(0..65).map(|i|photo(&format!("image-{i}"),"/assets/photo.png",i==0)).collect();
+  assert!(validate_product_gallery("published",&media[..64]).is_ok());assert!(validate_product_gallery("published",&media).is_err());
+ }
+ #[test]fn variant_gallery_shape_allows_empty_fallback_but_rejects_duplicate_primary_and_unbounded_assignments(){
+  let assignment=|id:&str,primary_image:bool|Assignment{media_id:id.into(),primary_image};
+  assert!(valid_assignment_shape(&[]));
+  assert!(valid_assignment_shape(&[assignment("one",false),assignment("two",true)]));
+  assert!(!valid_assignment_shape(&[assignment("one",false),assignment("one",true)]));
+  assert!(!valid_assignment_shape(&[assignment("one",true),assignment("two",true)]));
+  let media:Vec<_>=(0..65).map(|i|assignment(&format!("image-{i}"),i==0)).collect();
+  assert!(valid_assignment_shape(&media[..64]));assert!(!valid_assignment_shape(&media));
+ }
  // SC-GREEN-VARIANT-002/003: exact semantic errors on the actual
  // canonical selection helper, independent of persistence.
  #[test]fn exact_selection_requires_each_known_dimension_and_valid_typed_value(){
@@ -420,12 +551,21 @@ async fn media_bump(db:&mut PgConnection,pid:&str)->Result<i64>{
 async fn gallery_get(State(a):State<App>,Path(pid):Path<String>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;model_lock(&mut tx,&pid).await?;let media=sqlx::query_scalar::<_,Value>("SELECT jsonb_build_object('id',media_id,'path',path,'alt',alt,'primary_image',primary_image) FROM catalog_product_media WHERE product_id=$1 ORDER BY position").bind(&pid).fetch_all(&mut *tx).await?;let r=media_rev(&mut tx,&pid).await?;tx.commit().await?;Ok(Json(json!({"revision":r,"media":media})))
 }
+// Pure gallery shape guard; stable ownership/position writes are checked
+// by the database separately and are not implied by this result.
+fn validate_product_gallery(status:&str,media:&[Photo])->Result<()>{
+ if media.len()>64||media.iter().map(|g|&g.id).collect::<BTreeSet<_>>().len()!=media.len()||media.iter().filter(|g|g.primary_image).count()>1{return Err(bad("INVALID_PRODUCT_MEDIA"))}
+ if status=="published"&&!media.iter().any(|g|g.primary_image){return Err(conflict("MISSING_PRIMARY_MEDIA"))}
+ for g in media{if !crate::common::valid_id(&g.id)||!g.path.starts_with('/')||g.path.starts_with("//")||g.path.split('/').any(|p|p=="..")||g.path.contains(['\\','\0'])||g.path.len()>512||!text_in(&g.alt,0,350){return Err(bad("INVALID_PRODUCT_MEDIA"))}}
+ Ok(())
+}
+fn valid_assignment_shape(images:&[Assignment])->bool{
+ images.len()<=64&&images.iter().map(|x|&x.media_id).collect::<BTreeSet<_>>().len()==images.len()&&images.iter().filter(|x|x.primary_image).count()<=1
+}
 async fn gallery_set(State(a):State<App>,Path(pid):Path<String>,Json(v):Json<GalleryIn>)->Result<Json<Value>>{
  let mut tx=a.db.begin().await?;let st=model_lock(&mut tx,&pid).await?;if st=="archived"{return Err(conflict("PRODUCT_MODEL_NOT_ACTIVE"))}
  if media_rev(&mut tx,&pid).await?!=v.revision{return Err(conflict("STALE_PRODUCT_MODEL"))}
- if v.media.len()>64||v.media.iter().map(|g|&g.id).collect::<BTreeSet<_>>().len()!=v.media.len()||v.media.iter().filter(|g|g.primary_image).count()>1{return Err(bad("INVALID_PRODUCT_MEDIA"))}
- if st=="published"&&!v.media.iter().any(|g|g.primary_image){return Err(conflict("MISSING_PRIMARY_MEDIA"))}
- for g in &v.media{if !crate::common::valid_id(&g.id)||!g.path.starts_with('/')||g.path.starts_with("//")||g.path.split('/').any(|p|p=="..")||g.path.contains(['\\','\0'])||g.path.len()>512||!text_in(&g.alt,0,350){return Err(bad("INVALID_PRODUCT_MEDIA"))}}
+ validate_product_gallery(&st,&v.media)?;
  // Reserve ProductImage identity transactionally before replacing the gallery.
  // Sort locking order to avoid deadlocks when two models request overlapping IDs.
  for image_id in v.media.iter().map(|g|&g.id).collect::<BTreeSet<_>>(){
@@ -446,7 +586,7 @@ async fn variant_gallery_get(State(a):State<App>,Path((pid,vid)):Path<(String,St
 }
 async fn assignment_valid(tx:&mut Tx<'_>,pid:&str,vid:&str,images:&[Assignment])->Result<bool>{
  let valid:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sellable_variants WHERE product_id=$1 AND variant_id=$2)").bind(pid).bind(vid).fetch_one(&mut **tx).await?;
- if !valid||images.len()>64||images.iter().map(|x|&x.media_id).collect::<BTreeSet<_>>().len()!=images.len()||images.iter().filter(|x|x.primary_image).count()>1{return Ok(false)}
+ if !valid||!valid_assignment_shape(images){return Ok(false)}
  for x in images{let owned:bool=sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM catalog_product_media WHERE product_id=$1 AND media_id=$2)").bind(pid).bind(&x.media_id).fetch_one(&mut **tx).await?;if !owned{return Ok(false)}}Ok(true)
 }
 async fn replace_assignments(tx:&mut Tx<'_>,pid:&str,vid:&str,images:&[Assignment])->Result<()>{
