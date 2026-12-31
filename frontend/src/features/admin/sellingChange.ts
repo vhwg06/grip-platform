@@ -28,3 +28,10 @@ export function bulkSellingChange(operation:string,price:number|undefined):Selli
  if(operation==='inactive')return {active:false};
  throw Error('Thao tác phiên bản không hợp lệ.');
 }
+
+/** A route generation is distinct from refresh/revision: returning to the same
+ * product must not revive a command from an earlier visit. */
+export type SellingScope={productId:string;generation:number};
+export function sellingScopeCurrent(scope:SellingScope,productId:string,generation:number,alive:boolean):boolean{
+ return alive&&scope.productId===productId&&scope.generation===generation;
+}

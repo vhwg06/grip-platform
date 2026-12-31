@@ -1,6 +1,6 @@
 <script lang="ts">
  import TechnicalEditor from './TechnicalEditor.svelte';import MediaEditor from './MediaEditor.svelte';
- import {onDestroy,untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {money} from './catalog';import {labelGenerationResults,type VariantResult} from './variantGenerationResults';import {variantSaleReadinessLabel} from './variantReadinessPresentation';import {canUsePackDimensionRole} from './packDimensionRole';import {beginDimensionOrder,moveOrderedDimension,moveOrderedValue,removeOrderedValue,canSaveDimensionOrder,dimensionOrderPayload,type DimensionOrderDraft} from './dimensionOrder';import {bulkSellingChange,sellingEditChange,sellingEditCurrent,type SellingEditSnapshot} from './sellingChange';
+ import {onDestroy,untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {money} from './catalog';import {labelGenerationResults,type VariantResult} from './variantGenerationResults';import {variantSaleReadinessLabel} from './variantReadinessPresentation';import {canUsePackDimensionRole} from './packDimensionRole';import {beginDimensionOrder,moveOrderedDimension,moveOrderedValue,removeOrderedValue,canSaveDimensionOrder,dimensionOrderPayload,type DimensionOrderDraft} from './dimensionOrder';import {bulkSellingChange,sellingEditChange,sellingEditCurrent,sellingScopeCurrent,type SellingEditSnapshot} from './sellingChange';
  type Value=unknown;type Choice={key:string;label:string;active:boolean;value:Value};
  type Dim={definition_id:string;code:string;label:string;role:string;values:Choice[];kind:string;active:boolean};
  type Schema={revision:number;dimensions:Dim[]};
@@ -19,7 +19,7 @@
  let orderCanSave=$derived(!!orderDraft&&orderCurrent&&canSaveDimensionOrder(orderDraft,id,schema.revision,schema.dimensions));
  let groupedResults=$derived(batchGroups.map(group=>({...group,items:results.filter(r=>r.status===group.status)})));
  let definitionRef=$derived(all.find(x=>x.id===definition)),packRoleAllowed=$derived(canUsePackDimensionRole(role,definitionRef)),refChoices=$derived(all.filter(x=>x.active&&(definitionRef?.value_kind==='enum'?x.kind==='option'&&x.parent_id===definition:definitionRef?.target_kind===x.kind)));
- let seq=0,alive=true;const root=(k:string)=>'products/'+encodeURIComponent(k)+'/';
+ let seq=0,routeGeneration=0,alive=true;const root=(k:string)=>'products/'+encodeURIComponent(k)+'/';
  // Do not expose a schema with stale/unknown variant rows or call onSchema from a superseded read.
  async function reload(key:string){
   const n=++seq;loading=true;readFresh=false;err='';
@@ -32,8 +32,12 @@
    schema=s;all=r;gallery=g;rows=v?.variants??[];readFresh=true;onSchema(s.revision);
   }catch(e){if(n===seq)err=(e as Error).message;}finally{if(n===seq)loading=false;}
  }
- onDestroy(()=>{alive=false;seq++;});
- $effect(()=>{const k=id;untrack(()=>{options=null;results=[];resultKind="generation";editor=false;orderDraft=null;editId='';sellingEdit=null;technicalOpen=false;void reload(k);});});
+ onDestroy(()=>{alive=false;routeGeneration++;seq++;});
+ $effect(()=>{const k=id;untrack(()=>{
+  routeGeneration++;options=null;results=[];resultKind="generation";editor=false;orderDraft=null;editId='';sellingEdit=null;technicalOpen=false;
+  // These selections refer to this ProductModel's exact variant/media identities.
+  checked=[];bulkMedia=[];bulkPrimary='';mediaOverrides={};msg='';void reload(k);
+ });});
  let seenMedia:MediaMutation|null=null;
  $effect(()=>{const m=mediaMutation;if(!m||m===seenMedia)return;seenMedia=m;untrack(()=>{
   // The acknowledged gallery mutation is newer than any still-pending snapshot.
@@ -87,44 +91,48 @@
  }
  async function update(){
   if(busy||!editId||loading||!readFresh||disabled)return;
-  const snapshot=sellingEdit,key=id,vid=editId,n=seq;
+  const snapshot=sellingEdit,key=id,vid=editId,n=seq,scope={productId:id,generation:routeGeneration};
+  const current=()=>sellingScopeCurrent(scope,id,routeGeneration,alive);
   if(!snapshot||!sellingEditCurrent(snapshot,key,vid,schema.revision)){err='Phiên bản đã thay đổi. Tải lại và chỉnh sửa lại.';return;}
   busy=true;err='';msg='';
   try{
    const change=sellingEditChange(snapshot,{price_vnd:price,stock,active,makeDefault});
    if(!Object.keys(change).length){msg='Không có thay đổi cần lưu.';editId='';sellingEdit=null;return;}
    await staff(root(key)+'typed-variants/'+encodeURIComponent(vid),'PUT',{revision:snapshot.revision,...change});
-   if(!alive||id!==key)return;
-   if(n!==seq){editId='';sellingEdit=null;await reload(key);if(alive&&id===key)onChange();return;}
-   msg='Đã cập nhật phiên bản.';editId='';sellingEdit=null;await reload(key);if(alive&&id===key)onChange();
-  }catch(e){if(alive&&id===key&&n===seq)err=(e as Error).message;}finally{if(alive)busy=false;}
+   if(!current())return;
+   if(n!==seq){editId='';sellingEdit=null;await reload(key);if(current())onChange();return;}
+   msg='Đã cập nhật phiên bản.';editId='';sellingEdit=null;await reload(key);if(current())onChange();
+  }catch(e){if(current()&&n===seq)err=(e as Error).message;}finally{if(alive)busy=false;}
  }
  function overrideMedia(vid:string,enabled:boolean){if(enabled)mediaOverrides[vid]={ids:[...bulkMedia],primary:bulkPrimary};else delete mediaOverrides[vid];}
  function moveMedia(vid:string,i:number,delta:number){const o=mediaOverrides[vid];const ordered=[...o.ids];[ordered[i],ordered[i+delta]]=[ordered[i+delta],ordered[i]];o.ids=ordered;}
  async function bulk(){
   if(busy||!checked.length||loading||!readFresh||disabled)return;
-  const key=id,mode=bulkType,targets=[...checked],packId=bulkPack,pickedPrice=bulkPrice;
+  const key=id,mode=bulkType,targets=[...checked],packId=bulkPack,pickedPrice=bulkPrice,scope={productId:id,generation:routeGeneration};
+  const current=()=>sellingScopeCurrent(scope,id,routeGeneration,alive);
   const visibleIds=new Set(rows.map(r=>r.variant_id));let revision=schema.revision;
   busy=true;err='';msg='';const outcome:Result[]=[];
   try{
    if(mode==='media'){
     const reply=await staff<{revision:number;results:Result[]}>(root(key)+'typed-variants/bulk-media','POST',{revision:gallery.revision,items:targets.map(variant_id=>{const o=mediaOverrides[variant_id];const ids=o?.ids??bulkMedia,primary=o?.primary??bulkPrimary;return{variant_id,images:ids.map(media_id=>({media_id,primary_image:media_id===primary}))};})});
+    if(!current())return;
     outcome.push(...reply.results);
    }else{
     const change=mode==='pack'?null:bulkSellingChange(mode,pickedPrice);
     for(const [i,vid] of targets.entries()){
-     if(!alive||id!==key)return;
+     if(!current())return;
      if(!visibleIds.has(vid)){outcome.push({index:i,status:'skipped',variant_id:vid,error:'Phiên bản không còn trong danh sách đã đọc.'});continue;}
      try{
       const route=root(key)+'typed-variants/'+encodeURIComponent(vid);
       const reply=mode==='pack'?await staff<{revision:number}>(route+'/pack','PUT',{revision,pack_id:packId}):await staff<{revision:number}>(route,'PUT',{revision,...(change??{})});
+      if(!current())return;
       revision=reply.revision;outcome.push({index:i,status:'updated',variant_id:vid});
-     }catch(e){outcome.push({index:i,status:'failed',variant_id:vid,error:(e as Error).message});}
+     }catch(e){if(!current())return;outcome.push({index:i,status:'failed',variant_id:vid,error:(e as Error).message});}
     }
    }
-   if(!alive||id!==key)return;
-   results=outcome;resultKind='bulk';checked=[];mediaOverrides={};msg='Đã xử lý từng dòng; xem kết quả.';await reload(key);if(alive&&id===key)onChange();
-  }catch(e){if(alive&&id===key)err=(e as Error).message;}finally{if(alive)busy=false;}
+   if(!current())return;
+   results=outcome;resultKind='bulk';checked=[];mediaOverrides={};msg='Đã xử lý từng dòng; xem kết quả.';await reload(key);if(current())onChange();
+  }catch(e){if(current())err=(e as Error).message;}finally{if(alive)busy=false;}
  }
 </script>
 <section class="panel variant-workspace"><h2>Lựa chọn</h2><p class="muted">Nhóm và tổ hợp phiên bản</p>{#if err}<p class="error-msg" role="alert">{err} <button class="textlink" onclick={()=>{editId='';selection=[];options=null;void reload(id);}}>Tải lại</button></p>{/if}{#if msg}<p role="status">{msg}</p>{/if}

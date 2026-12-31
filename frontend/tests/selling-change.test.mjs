@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bulkSellingChange,sellingEditChange,sellingEditCurrent} from '../src/features/admin/sellingChange.ts';
+import {bulkSellingChange,sellingEditChange,sellingEditCurrent,sellingScopeCurrent} from '../src/features/admin/sellingChange.ts';
 const before={productId:'model',variantId:'variant',revision:9,price_vnd:100000,stock:15,active:true,makeDefault:false};
 const values={price_vnd:before.price_vnd,stock:before.stock,active:before.active,makeDefault:before.makeDefault};
 test('semantic price/status/default edits never carry the untouched inventory snapshot',()=>{
@@ -30,4 +30,15 @@ test('an explicit stock edit validates input and stale form scopes are not reuse
  assert.equal(sellingEditCurrent(before,'another','variant',9),false);
  assert.equal(sellingEditCurrent(before,'model','another',9),false);
  assert.equal(sellingEditCurrent(before,'model','variant',10),false);
+});
+
+test('old semantic batch cannot resume after A to B to A or unmount',()=>{
+ const captured={productId:'A',generation:3};
+ assert.equal(sellingScopeCurrent(captured,'A',3,true),true);
+ assert.equal(sellingScopeCurrent(captured,'B',4,true),false);
+ assert.equal(sellingScopeCurrent(captured,'A',5,true),false);
+ assert.equal(sellingScopeCurrent(captured,'A',3,false),false);
+ assert.equal(sellingScopeCurrent({productId:'A',generation:5},'A',5,true),true);
+ // A same-route data reload does not change the route generation.
+ assert.equal(sellingScopeCurrent(captured,'A',3,true),true);
 });
