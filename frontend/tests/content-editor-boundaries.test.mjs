@@ -31,6 +31,14 @@ test('media alt length has numbered field feedback even on private save, while m
  assert.match(validDocument(missing,true)[0],/Khối 1 .*mô tả thay thế/);
 });
 
+test('live-shape null alt is valid on nonmedia and private draft, but cannot publish informative media',()=>{
+ const paragraph={...draft,blocks:[{kind:'paragraph',value:'Text',alt:null}]};
+ assert.deepEqual(validDocument(paragraph,false),[]);assert.deepEqual(validDocument(paragraph,true),[]);
+ const media={...draft,blocks:[{kind:'media',value:'/assets/content/photo.webp',alt:null}]};
+ assert.deepEqual(validDocument(media,false),[]);
+ assert.deepEqual(validDocument(media,true),['Khối 1 (Hình ảnh): nhập mô tả thay thế cho ảnh.']);
+});
+
 // CNT-ADM-EDT-003/004/006, draft-save failure 882:8452/8468 and
 // published + draft changes 864:6124. Readback is classification, not a
 // claim that a network request committed.

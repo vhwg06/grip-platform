@@ -2,7 +2,7 @@
 import {validScheduleTimezone} from './schedule-time.ts';
 export type Kind = 'article'|'guide'|'landing';
 export type BlockType = 'heading'|'paragraph'|'callout'|'product'|'products'|'media'|'category'|'related'|'business';
-export type Block = {kind:BlockType; value:string; alt?:string};
+export type Block = {kind:BlockType; value:string; alt?:string|null};
 export type MediaUploadTarget={path:string;documentId:string;epoch:number;index:number;block:Block};
 /** Uploaded media belongs to the exact editor/block that requested it, not
  * whatever block happens to occupy that index after an async response. */
@@ -127,7 +127,7 @@ export function validDocument(d:Doc, complete:boolean, productIds?:readonly stri
   for(const [index,b] of d.blocks.entries()){
     if(!Object.hasOwn(blockTypes,b.kind)||complete&&!b.value.trim())errors.push('Khối '+(index+1)+': kiểm tra nội dung.');
     if(codePointLength(b.value)>5000)errors.push('Khối '+(index+1)+': nội dung tối đa 5000 ký tự. Rút ngắn nội dung.');
-    if(b.alt!==undefined&&codePointLength(b.alt)>500)errors.push('Khối '+(index+1)+(b.kind==='media'?' (Hình ảnh)':'')+': mô tả thay thế tối đa 500 ký tự. Rút ngắn mô tả.');
+    if(b.alt!=null&&codePointLength(b.alt)>500)errors.push('Khối '+(index+1)+(b.kind==='media'?' (Hình ảnh)':'')+': mô tả thay thế tối đa 500 ký tự. Rút ngắn mô tả.');
     if(b.kind==='media'){
       const field='Khối '+(index+1)+' (Hình ảnh): ';
       if((b.value || complete) && !uploadedMedia(b.value) && !/^\/assets\/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp|avif)$/.test(b.value))
