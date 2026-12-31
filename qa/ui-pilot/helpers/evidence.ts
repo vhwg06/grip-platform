@@ -18,6 +18,7 @@ type Check = {name:string;passed:boolean;observed:boolean|number|null};
 type Evidence = {
   schema:number; caseId:string; lane:string; candidateSha:string; candidateTree:string;
   referenceTree:string; nodeId:string; srs:string; fixture:string;
+  browser?:{name:'chromium';version:string};
   functional:Status; visual:Visual; accessibility:Status;
   viewport:{width:number;height:number;deviceScaleFactor:number};
   capture:{scope:string;width:number;height:number;box:Box|null;sha256:string}|null;
@@ -40,10 +41,17 @@ const productOrigin='http://127.0.0.1:4173';
 const sha=(buf:Buffer)=>createHash('sha256').update(buf).digest('hex');
 const MAX_REFERENCE_BYTES=40*1024*1024;
 const MAX_PIXELS=16_000_000;
+const MAX_CASE_BYTES=5*1024*1024;
+const artifactBytes=new Map<string,number>();
 const THRESHOLD=0.1;
 const REVIEW_RATIO=0.001;
 const isHex=(s:unknown)=>typeof s==='string'&&/^[0-9a-f]{40}$/.test(s);
 const imageName=(c:PilotCase,kind:string)=>path.join(output,c.id+'.'+kind+'.png');
+async function savePng(c:PilotCase,kind:string,bytes:Buffer):Promise<boolean>{
+  const consumed=artifactBytes.get(c.id)??0;
+  if(consumed+bytes.byteLength>MAX_CASE_BYTES)return false;
+  await writeFile(imageName(c,kind),bytes);artifactBytes.set(c.id,consumed+bytes.byteLength);return true;
+}
 
 function initial(c:PilotCase):Evidence{
   const candidateSha=process.env.PILOT_CANDIDATE_SHA;
@@ -103,8 +111,9 @@ async function renderReference(browser:Browser,c:PilotCase,e:Evidence):Promise<B
       const raster=await p.screenshot({type:'png',scale:'css',animations:'disabled',caret:'hide'});
       const png=PNG.sync.read(raster);
       if(png.width!==size.width||png.height!==size.height)return;
-      e.reference={path:node.outputPath,sha256:sha(bytes),renderSha256:sha(raster),width:png.width,height:png.height,format:'SVG_DERIVED_PNG'};
-      await writeFile(imageName(c,'reference'),raster);return raster;
+      if(!await savePng(c,'reference',raster))return;
+      e.reference={path:'figma/'+node.outputPath,sha256:sha(bytes),renderSha256:sha(raster),width:png.width,height:png.height,format:'SVG_DERIVED_PNG'};
+      return raster;
     }finally{await ref.close();}
   }catch{return;}
 }
@@ -116,15 +125,15 @@ function padded(png:PNG,width:number,height:number){
 async function compare(c:PilotCase,e:Evidence,actual:Buffer,expected:Buffer){
   const a=PNG.sync.read(actual),b=PNG.sync.read(expected);
   const width=Math.max(a.width,b.width),height=Math.max(a.height,b.height);
-  if(width*height>MAX_PIXELS)return;
+  if(width*height>MAX_PIXELS){e.visual='FIXTURE_BLOCKED';e.blockReason='CAPTURE_SIZE_LIMIT';return;}
   const dimensionsMatch=a.width===b.width&&a.height===b.height;
   const lhs=dimensionsMatch?a:padded(a,width,height),rhs=dimensionsMatch?b:padded(b,width,height);
   const diff=new PNG({width,height});
   const changedPixels=pixelmatch(rhs.data,lhs.data,diff.data,width,height,{threshold:THRESHOLD,includeAA:false});
   const totalPixels=width*height,ratio=changedPixels/totalPixels;
+  if(!await savePng(c,'diff',PNG.sync.write(diff))){e.visual='FIXTURE_BLOCKED';e.blockReason='ARTIFACT_BUDGET';return;}
   e.comparison={changedPixels,totalPixels,ratio,threshold:THRESHOLD,dimensionsMatch,
     autoWithinThreshold:dimensionsMatch&&ratio<=REVIEW_RATIO};
-  await writeFile(imageName(c,'diff'),PNG.sync.write(diff));
   // Always requires independent human acceptance of same fixture, visual differences and content.
   e.visual='PARTIAL';
 }
@@ -143,8 +152,9 @@ async function capture(c:PilotCase,e:Evidence,page:Page,panel?:Locator):Promise<
     }
     const png=PNG.sync.read(actual);
     if(png.width*png.height>MAX_PIXELS)return;
+    if(!await savePng(c,'actual',actual))return;
     e.capture={scope,width:png.width,height:png.height,box,sha256:sha(actual)};
-    await writeFile(imageName(c,'actual'),actual);return actual;
+    return actual;
   }catch{return;}
 }
 
@@ -162,7 +172,7 @@ async function enforceReadOnly(page:Page,e:Evidence){
   });
 }
 export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(ctx:PilotContext)=>Promise<CaptureTarget|void>){
-  const e=initial(c);
+  const e=initial(c);e.browser={name:'chromium',version:browser.version()};
   await mkdir(output,{recursive:true});
   await page.setViewportSize(c.viewport);
   await enforceReadOnly(page,e);
@@ -174,10 +184,10 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
     catch{return check(name,false,false);}
   };
   const block=(reason:string):never=>{throw new FixtureBlocked(reason);};
-  let target:CaptureTarget|void=undefined;
+  let target:CaptureTarget|undefined;
   try{
-    target=await exercise({page,check,visible,block});
-    await page.evaluate(()=>document.fonts.ready);
+    target=(await exercise({page,check,visible,block}))||undefined;
+    await page.evaluate(async()=>{await document.fonts.ready;});
     const width=await page.evaluate(()=>document.documentElement.scrollWidth);
     check('document-horizontal-reflow',width<=c.viewport.width+1,width);
     try{
