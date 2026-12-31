@@ -139,17 +139,23 @@ async function compare(c:PilotCase,e:Evidence,actual:Buffer,expected:Buffer){
 }
 async function capture(c:PilotCase,e:Evidence,page:Page,panel?:Locator):Promise<Buffer|undefined>{
   try{
-    let actual:Buffer,box:Box|null=null,scope:string='page';
+    let box:Box|null=null,scope:string='page',take:()=>Promise<Buffer>;
     if(c.scope==='panel'&&panel&&await panel.isVisible()){
       await panel.scrollIntoViewIfNeeded();
       box=await panel.boundingBox();
-      actual=await panel.screenshot({type:'png',scale:'css',animations:'disabled',caret:'hide',timeout:20000});scope='panel';
+      take=()=>panel.screenshot({type:'png',scale:'css',animations:'disabled',caret:'hide',timeout:20000});scope='panel';
     }else{
       const size=await page.evaluate(()=>({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}));
       if(size.width*size.height>MAX_PIXELS)return;
-      actual=await page.screenshot({type:'png',fullPage:true,scale:'css',animations:'disabled',caret:'hide',timeout:20000});
+      take=()=>page.screenshot({type:'png',fullPage:true,scale:'css',animations:'disabled',caret:'hide',timeout:20000});
       if(c.scope==='panel')scope='page-fallback';
     }
+    let actual=await take(),stable=false;
+    // Bound natural capture stabilization; no DOM modification or fixture fabrication.
+    for(let attempt=0;attempt<2;attempt++){
+      const next=await take();stable=sha(next)===sha(actual);actual=next;if(stable)break;
+    }
+    if(!stable)e.blockReason='UNSTABLE_CAPTURE';
     const png=PNG.sync.read(actual);
     if(png.width*png.height>MAX_PIXELS)return;
     if(!await savePng(c,'actual',actual))return;
@@ -187,7 +193,15 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
   let target:CaptureTarget|undefined;
   try{
     target=(await exercise({page,check,visible,block}))||undefined;
-    await page.evaluate(async()=>{await document.fonts.ready;});
+    const imagesReady=await page.evaluate(async()=>{
+      await document.fonts.ready;
+      const images=Array.from(document.images).filter(img=>{
+        const box=img.getBoundingClientRect();return box.width>0&&box.height>0&&box.bottom>0&&box.top<innerHeight;
+      });
+      await Promise.race([Promise.allSettled(images.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,5000))]);
+      return images.every(img=>img.complete&&img.naturalWidth>0);
+    });
+    check('viewport-images-decoded',imagesReady);
     const width=await page.evaluate(()=>document.documentElement.scrollWidth);
     check('document-horizontal-reflow',width<=c.viewport.width+1,width);
     try{
@@ -196,9 +210,9 @@ export async function runPilot(c:PilotCase,page:Page,browser:Browser,exercise:(c
       e.accessibility=e.axe.length?'FAIL':'PASS_SCOPED';
     }catch{e.accessibility='UNTESTED';}
     const actual=await capture(c,e,page,target?.panel);
-    const expected=await renderReference(browser,c,e);
-    if(actual&&expected&&e.capture?.scope===c.scope)await compare(c,e,actual,expected);
-    else {e.visual='FIXTURE_BLOCKED';e.blockReason='REFERENCE_OR_CAPTURE_UNAVAILABLE';}
+    const expected=actual&&e.blockReason!=='UNSTABLE_CAPTURE'&&e.capture?.scope===c.scope?await renderReference(browser,c,e):undefined;
+    if(actual&&expected)await compare(c,e,actual,expected);
+    else {e.visual='FIXTURE_BLOCKED';e.blockReason??='REFERENCE_OR_CAPTURE_UNAVAILABLE';}
     await target?.afterCapture?.();
     e.functional=e.checks.length>0&&e.checks.every(r=>r.passed)?'PASS_SCOPED':'FAIL';
     if(e.network.blockedMutation){e.functional='UNTESTED';e.blockReason='OUT_OF_SCOPE_REQUEST_BLOCKED';}
