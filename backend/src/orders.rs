@@ -297,7 +297,7 @@ mod exact_order_and_return_tests{
  }
  #[test]fn return_reason_and_quantity_validate_trimmed_unicode_not_bytes(){
   assert!(return_input_valid(&returning(Some(Uuid::from_u128(1)),None,99,"  lỗi  ")));
-  for (quantity,reason) in [(0,"valid"),(100,"valid"),(1," é "),(1,"a\\0b"),(1,"  ")]{assert!(!return_input_valid(&returning(None,Some("chair"),quantity,reason)));}
+  for (quantity,reason) in [(0,"valid"),(100,"valid"),(1," é "),(1,"a\0b"),(1,"  ")]{assert!(!return_input_valid(&returning(None,Some("chair"),quantity,reason)));}
   assert!(!return_input_valid(&returning(None,Some("chair"),1,&"é".repeat(1001))));
  }
 }
