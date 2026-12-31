@@ -30,6 +30,75 @@ def toggle(pid,operation):return req(staff,"POST",promo+"/"+pid+"/"+operation)[1
 a=create(automatic);p=create(coupon)
 req(staff,"POST",promo,coupon,(409,));req(staff,"POST",promo,{**automatic,"target_ids":["unlisted"]},(422,))
 assert req(staff,"PUT",promo+"/"+p,{**coupon,"minimum_vnd":1000})[1]["code"]=="HELLO"
+
+# Regular Catalog prices must stay separate from effective promotions.
+# Only bounded public GETs of the existing seed fixture, no additional quote.
+class RegularCatalogNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        return None
+regular_catalog_paths=("/catalog/products?page=1&limit=100","/catalog/products/moc")
+regular_catalog_client=urllib.request.build_opener(urllib.request.ProxyHandler({}),RegularCatalogNoRedirect())
+def regular_catalog_read(path):
+    import urllib.parse
+    assert path in regular_catalog_paths,"unexpected public Catalog fixture path"
+    try:
+        parts=urllib.parse.urlsplit(base)
+        loopback=(parts.scheme=="http" and parts.hostname in ("127.0.0.1","localhost")
+                  and parts.username is None and parts.password is None
+                  and parts.port is not None and 1<=parts.port<=65535
+                  and parts.path=="/api/v1" and not parts.query and not parts.fragment)
+    except ValueError:
+        loopback=False
+    assert loopback,"regular Catalog read requires exact loopback API base"
+    url=base+path
+    try:
+        request=urllib.request.Request(url,method="GET",headers={"Accept":"application/json"})
+        with regular_catalog_client.open(request,timeout=10) as response:
+            status=response.status
+            same_target=response.geturl()==url
+            payload=response.read(131073)
+    except urllib.error.HTTPError as exc:
+        status=exc.code
+        exc.close()
+        raise AssertionError("regular Catalog read HTTP status "+str(status)) from None
+    except (urllib.error.URLError,OSError,ValueError):
+        raise AssertionError("regular Catalog read failed") from None
+    assert status==200 and same_target,"regular Catalog read unexpected response"
+    assert len(payload)<=131072,"regular Catalog read exceeds bounded fixture response"
+    try: result=json.loads(payload)
+    except (ValueError,UnicodeError):
+        raise AssertionError("regular Catalog read invalid JSON") from None
+    assert isinstance(result,dict),"regular Catalog read invalid shape"
+    return result
+
+def regular_catalog_snapshot():
+    expected={"moc":3190000,"noma":2480000,"cella":3190000}
+    listed=regular_catalog_read(regular_catalog_paths[0])
+    assert type(listed.get("total")) is int and listed["total"]==3 and listed.get("has_more") is False,"regular Catalog fixture count or paging mismatch"
+    assert isinstance(listed.get("items"),list) and len(listed["items"])==3 and all(isinstance(x,dict) for x in listed["items"]),"regular Catalog fixture list shape mismatch"
+    models={row.get("id"):row for row in listed["items"]}
+    assert len(models)==3 and set(models)==set(expected),"regular Catalog seed identities missing or duplicated"
+    model_facts={}
+    for pid,price in expected.items():
+        row=models[pid]
+        assert row.get("slug")==pid and row.get("default_variant_id")=="natural" and type(row.get("variant_count")) is int and row["variant_count"]==2,"regular Catalog fixture model identity/default/Variant count mismatch"
+        assert type(row.get("price_vnd")) is int and row["price_vnd"]==price,"Catalog regular list price changed or fixture price differs"
+        model_facts[pid]=(row["slug"],row["default_variant_id"],row["variant_count"],row["price_vnd"])
+    detail=regular_catalog_read(regular_catalog_paths[1])
+    model=detail.get("model")
+    assert isinstance(model,dict) and model.get("id")=="moc","regular Catalog typed model fixture missing"
+    assert (model.get("slug"),model.get("default_variant_id"),model.get("variant_count"),model.get("price_vnd"))==model_facts["moc"],"Catalog regular detail model differs from list"
+    assert isinstance(detail.get("variants"),list) and len(detail["variants"])==2 and all(isinstance(x,dict) for x in detail["variants"]),"regular Catalog fixture detail Variant count mismatch"
+    variants={row.get("id"):row for row in detail["variants"]}
+    assert len(variants)==2 and set(variants)=={"natural","dark"},"regular Catalog detail Variant identities mismatch"
+    selection_facts={}
+    for vid,sku in (("natural","MOC-NATURAL"),("dark","MOC-DARK")):
+        variant=variants[vid]
+        assert variant.get("sku")==sku and type(variant.get("price_vnd")) is int and variant["price_vnd"]==expected["moc"],"regular Catalog detail SKU or regular Variant price mismatch"
+        selection_facts[vid]=(variant["sku"],variant["price_vnd"])
+    return model_facts,selection_facts
+
+regular_catalog_before=regular_catalog_snapshot()
 for pid in (a,p):assert toggle(pid,"activate")["active"]
 req(staff,"PUT",promo+"/"+a,automatic,(409,))
 items=[{"product_id":"moc","variant_id":"natural","quantity":1},{"product_id":"noma","variant_id":"natural","quantity":1}]
@@ -40,6 +109,16 @@ assert q["total_vnd"]==plain["total_vnd"]-100000 and sum(l["coupon_vnd"] for l i
 assert get(staff,promo+"/"+p)["usage_count"]==0
 cards=req(anon,"POST","/promotions/catalog-prices",{"items":items})[1]["lines"]
 assert len(cards)==2 and cards[0]["effective_unit_vnd"]==q["lines"][0]["effective_unit_vnd"] and all("HELLO" not in json.dumps(l) for l in cards)
+assert regular_catalog_snapshot()==regular_catalog_before,"active automatic promotion rewrote regular Catalog price/identity"
+# Reuse the existing observed automatic card quote, not a new POST.
+regular_catalog_cards={(row["product_id"],row["variant_id"]):row for row in cards}
+assert set(regular_catalog_cards)=={("moc","natural"),("noma","natural")},"automatic card fixture selection mismatch"
+regular_catalog_moc=regular_catalog_cards[("moc","natural")]
+regular_catalog_noma=regular_catalog_cards[("noma","natural")]
+regular_catalog_models,regular_catalog_variants=regular_catalog_before
+assert all(type(row.get(key)) is int for row in (regular_catalog_moc,regular_catalog_noma) for key in ("base_unit_vnd","effective_unit_vnd")),"observed card prices must be integral VND"
+assert regular_catalog_moc.get("base_unit_vnd")==regular_catalog_variants["natural"][1] and regular_catalog_moc.get("effective_unit_vnd")==2871000 and isinstance(regular_catalog_moc.get("automatic"),dict),"targeted automatic card projection differs from observed regular price/10 percent offer"
+assert regular_catalog_noma.get("base_unit_vnd")==regular_catalog_models["noma"][3] and regular_catalog_noma.get("effective_unit_vnd")==2480000 and regular_catalog_noma.get("automatic") is None,"unaffected model card projection differs from observed regular price"
 print("PASS staff role, validation, nonmutable active promo, scoped automatic, normalized coupon, per-line allocation, independent catalog projection")
 def draft(c,code):
     service=next(o for o in get(c,"/checkout/options?zone=HCM")["options"] if o["id"]=="hcm-delivery")
@@ -50,6 +129,7 @@ def order(c,quote,key,ok):
 g1,g2=client(),client()
 stale=draft(g1,"hello")
 toggle(a,"deactivate")
+assert regular_catalog_snapshot()==regular_catalog_before,"deactivated automatic promotion rewrote regular Catalog price/identity"
 order(g1,stale,str(uuid.uuid4()),(409,));assert get(staff,promo+"/"+p)["usage_count"]==0
 toggle(a,"activate")
 # The single remaining redemption belongs to exactly one order, even with two quotes.
@@ -64,9 +144,11 @@ assert len(get(g[1-w],"/orders"))==0
 # Mutating today's price configuration cannot mutate a placed order's snapshot.
 historical=get(g[w],"/orders/"+created["id"])
 toggle(a,"deactivate");req(staff,"PUT",promo+"/"+a,{**automatic,"value":25});toggle(a,"activate")
+assert regular_catalog_snapshot()==regular_catalog_before,"edited/reactivated automatic promotion rewrote regular Catalog price/identity"
 after=get(g[w],"/orders/"+created["id"]);assert historical["checkout_snapshot"]==after["checkout_snapshot"] and created["total_vnd"]==after["total_vnd"]
 assert after["checkout_snapshot"]["commercial"]["coupon"]["code"]=="HELLO"
 print("PASS authoritative checkout revalidation and failed rollback, two concurrent buyers/one redemption, idempotent replay, preserved historical line/coupon evidence")
 free=create({"name":"Miễn vận chuyển","kind":"coupon","code":"SHIP","effect":"free_shipping","apply_to":"all"})
 toggle(free,"activate");value=draft(client(),"ship")["snapshot"]["commercial"];assert value["shipping_vnd"]>0 and value["shipping_discount_vnd"]==value["shipping_vnd"] and value["coupon_discount_vnd"]==0
 print("PASS free shipping uses the accepted service fee only")
+print("PASS regular Catalog list/detail price and identity invariant before activation, active 10 percent, deactivation and edited/reactivated 25 percent configuration; distinct observed 10 percent automatic card price with unaffected model control; no 25 percent effective-price claim")
