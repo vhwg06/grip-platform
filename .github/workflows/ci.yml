@@ -90,7 +90,6 @@ jobs:
         if: ${{ !cancelled() }}
         run: bash scripts/ci-upgrade-suites.sh
   browser:
-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
     name: Browser regression (${{ matrix.shard }})
     needs: build-api
     # Playwright 1.58.2 supports Chromium on Ubuntu 24.04.
