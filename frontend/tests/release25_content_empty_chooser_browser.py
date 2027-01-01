@@ -10,7 +10,15 @@ W=os.environ['QA_WEB_URL'];assert urlsplit(W).hostname=='127.0.0.1';rows=[]
 def rect(locator):
  a=locator.bounding_box();assert a;return {k:round(v,2) for k,v in a.items()}
 def relative(child,parent):
- c=rect(child);p=rect(parent);c['x']=round(c['x']-p['x'],2);c['y']=round(c['y']-p['y'],2);return c
+ # Read the two visible boxes in one browser evaluation. Scroll anchoring and
+ # the responsive shell can move both between separate Playwright RPCs.
+ handle=parent.element_handle()
+ try:
+  pair=child.evaluate('(el,parent)=>{const c=el.getBoundingClientRect(),p=parent.getBoundingClientRect();return {child:{x:c.x,y:c.y,width:c.width,height:c.height},parent:{x:p.x,y:p.y,width:p.width,height:p.height}}}',handle)
+ finally:handle.dispose()
+ c={k:round(v,2) for k,v in pair['child'].items()};p={k:round(v,2) for k,v in pair['parent'].items()}
+ assert c['width']>0 and c['height']>0 and p['width']>0 and p['height']>0,(c,p)
+ c['x']=round(c['x']-p['x'],2);c['y']=round(c['y']-p['y'],2);return c
 def fits(p):
  assert p.locator('body').evaluate('(b)=>b.scrollWidth<=innerWidth')
 def shot(p,width,state,data):
@@ -43,7 +51,14 @@ with sync_playwright() as pw:
   chooser=p.locator('.type-chooser');cards=chooser.locator('.type-card');expect(cards).to_have_count(3)
   head=p.locator('.choose-head');main=p.locator('main');crumb=head.get_by_role('link',name='Nội dung',exact=True);cancel=head.get_by_role('link',name='Hủy',exact=True)
   expected_top=112 if w<=480 else 92
-  assert relative(chooser,main)['y']==expected_top,(w,relative(chooser,main))
+  # Wait for the actual chooser route and exact relative geometry, returning
+  # that one atomic sample; never re-read merely to construct the error.
+  p.wait_for_url('**/#/admin/content/new')
+  measured=p.wait_for_function('''expected=>{const el=document.querySelector('.type-chooser'),main=document.querySelector('main');
+   if (!el||!main) return false;
+   const c=el.getBoundingClientRect(),m=main.getBoundingClientRect(),y=c.y-m.y;
+   return c.width>0&&c.height>0&&m.width>0&&m.height>0&&y===expected?{x:c.x-m.x,y,width:c.width,height:c.height}:false;}''',arg=expected_top).json_value()
+  assert measured['y']==expected_top,(w,measured)
   assert rect(head)['height']==(92 if w<=480 else 64)
   assert rect(cancel)['width']==(70 if w<=480 else 86) and rect(cancel)['height']==38
   if w<=480:assert relative(cancel,head)['y']>relative(crumb,head)['y']

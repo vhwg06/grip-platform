@@ -47,15 +47,32 @@ with sync_playwright() as p:
    with page.expect_response(lambda r:r.url.endswith("/reschedule") and r.request.method=="POST") as res:
     page.get_by_role("button",name="Xác nhận đổi lịch").click()
    assert res.value.status==409
-   expect(page.get_by_role("alert")).to_be_visible()
+   expect(page).to_have_url(url+"/#/orders/"+oid)
+   result=page.get_by_role("region",name="Kết quả đổi lịch giao nhận",exact=True)
+   expect(result.get_by_role("alert")).to_be_visible()
    expect(page.get_by_role("link",name="Hủy đơn hàng",exact=True)).to_have_count(0)
    expect(page.get_by_role("button",name="Đổi lịch giao nhận",exact=True)).to_have_count(0)
-   expect(page.get_by_text("Lịch hiện tại: "+original,exact=True)).to_be_visible()
+   # The rejected write must leave the original date and latest group version intact.
+   current=staff.get(f"/api/v1/admin/orders/{oid}/fulfillment");assert current.ok
+   readback=next(x for x in current.json()["groups"] if x["id"]==group["id"])
+   assert (readback["slot"],readback["status"],readback["version"])==(original,"in_transit",group["version"])
    if mode=="refresh-outage":
-    expect(page.get_by_text("Chưa xác nhận được lịch và trạng thái đơn hàng mới nhất.",exact=False)).to_be_visible()
+    expect(result.get_by_role("heading",name="Không thể cập nhật lịch đã chọn",exact=True)).to_be_visible()
+    expect(result.get_by_text("Chưa tải lại được trạng thái mới nhất. Không thể gửi lại lúc này.",exact=True)).to_be_visible()
+    expect(result.get_by_text("Trạng thái đang được xác minh.",exact=True)).to_be_visible()
+    expect(result.get_by_text("Lịch hiện tại:",exact=False)).to_have_count(0)
     page.screenshot(path=screens/f"stale-refresh-outage-{width}.png",full_page=True)
     page.unroute(route)
-    page.get_by_role("button",name="Tải lại thông tin",exact=True).click()
+    result.get_by_role("button",name="Tải lại trạng thái",exact=True).click()
+   expect(result.get_by_role("heading",name="Thao tác không còn khả dụng",exact=True)).to_be_visible()
+   expect(result.get_by_text("Trạng thái mới nhất đã được tải lại.",exact=True)).to_be_visible()
+   expect(result.locator(".current").get_by_text("Đã xác nhận",exact=True)).to_be_visible()
+   formatted="/".join(original.split("-")[::-1])
+   expect(result.locator(".current p").filter(has_text="Lịch hiện tại:")).to_have_text("Giao 1 · Đang vận chuyển · Lịch hiện tại: "+formatted)
+   expect(result.get_by_role("button",name="Chọn lại ngày giao nhận",exact=True)).to_have_count(0)
+   page.screenshot(path=screens/f"stale-result-{width}-{mode}.png",full_page=True)
+   result.get_by_role("button",name="Xem lại đơn hàng",exact=True).click()
+   expect(result).to_have_count(0)
    expect(header(page).get_by_text("Đã xác nhận",exact=True)).to_be_visible()
    expect(page.get_by_text("Đang vận chuyển",exact=True).first).to_be_visible()
    expect(page.get_by_role("link",name="Hủy đơn hàng",exact=True)).to_have_count(0)
@@ -68,6 +85,9 @@ with sync_playwright() as p:
    expect(page.get_by_text("Đã hoàn thành",exact=True).first).to_be_visible()
    expect(page.get_by_role("link",name="Hủy đơn hàng",exact=True)).to_have_count(0)
    expect(page.get_by_text("Lịch hiện tại: "+original,exact=True)).to_be_visible()
+   final=staff.get(f"/api/v1/admin/orders/{oid}/fulfillment");assert final.ok
+   final_group=next(x for x in final.json()["groups"] if x["id"]==group["id"])
+   assert final_group["status"]=="completed" and final_group["slot"]==original
    final_reads=read_count();page.wait_for_timeout(350);assert read_count()==final_reads,"Unexpected recursive detail refresh"
    assert not errors,errors
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

@@ -22,8 +22,12 @@
   {#if !readOnly}
    {#if snapshot.measurements.overallLength}<label class="check"><input type="checkbox" bind:checked={clear} disabled={busy}/> Bỏ chiều dài tổng thể đã lưu khi lưu thay đổi</label>{/if}
    {#if clear}<p class="muted">Chỉ bỏ thông tin kích thước này; không thay đổi phiên bản.</p>
-   {:else}<div class="form-grid"><label>Chiều dài tổng thể<input type="number" min="0" step="any" value={raw} oninput={e=>raw=e.currentTarget.value} disabled={busy}/></label><label>Đơn vị<select bind:value={unit} disabled={busy}><option value="mm">mm</option><option value="cm">cm</option></select></label></div>{/if}
+   {:else}<div class="form-grid measurement-fields"><label>Chiều dài tổng thể<input type="number" min="0" step="any" value={raw} oninput={e=>raw=e.currentTarget.value} disabled={busy}/></label><label>Đơn vị<select bind:value={unit} disabled={busy}><option value="mm">mm</option><option value="cm">cm</option></select></label></div>{/if}
    <Button compact variant="secondary" disabled={busy||(!clear&&!raw.trim())} onclick={save}>Lưu kích thước</Button>
   {/if}
  {/if}
 </section>
+
+<style>
+ section .measurement-fields{grid-template-columns:minmax(0,1fr) minmax(82px,.38fr);align-items:end;gap:12px}.measurement-fields label{min-width:0}
+</style>
