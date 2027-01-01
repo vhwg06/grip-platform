@@ -44,6 +44,7 @@ def capture_default(width,p,panel,cta,source):
  assert p.viewport_size=={'width':width,'height':900} and p.evaluate('devicePixelRatio')==1
  assert p.url==W+'/#/saved?list=default&manage=1'
  expect(cta).not_to_be_focused()
+ assert not cta.evaluate('(e)=>e.matches(":focus-visible")')
  cta_box=rect(cta,panel);assert [cta_box[k] for k in ('x','y','width','height')]==source['source_cta_body']
  box=rect(panel);assert [box['width'],box['height']]==source['source_png']['dimensions']
  def colors(loc):return loc.evaluate('(e)=>{const s=getComputedStyle(e);return {bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius}}')
@@ -78,14 +79,25 @@ with sync_playwright() as pw:
   assert rect(cta)['height']==40;fits(p)
   rows.append({'width':width,'state':'empty_default','source':'1004:10478' if width==1440 else '1004:10486','panel':rect(panel),'heading':rect(panel.locator('h2'),panel),'eyebrow':rect(panel.locator('.state-eyebrow'),panel),'privacy':rect(panel.locator('.state-privacy'),panel),'cta':rect(cta,panel)})
   before_default=default_authority(c.request);default_start=len(writes)
+  # The route may retain navigation focus. Establish the reference's default
+  # unfocused CTA through real keyboard traversal to the preceding owner
+  # management control, which is outside the captured default-empty body.
+  share_control=p.locator('.list-management').get_by_role('button',name='Chia sẻ',exact=True)
+  expect(share_control).to_be_visible();expect(share_control).to_be_enabled()
+  cta.focus();expect(cta).to_be_focused();p.keyboard.press('Shift+Tab')
+  expect(share_control).to_be_focused();expect(cta).not_to_be_focused()
+  assert not cta.evaluate('(e)=>e.matches(":focus-visible")')
   native_row=capture_default(width,p,panel,cta,sources[width])
+  expect(share_control).to_be_focused();expect(cta).not_to_be_focused()
+  assert not cta.evaluate('(e)=>e.matches(":focus-visible")')
+  native_row.update({'capture_focus_target':'Chia sẻ (outside body crop)','capture_cta_focused':False,'capture_cta_focus_visible':False,'capture_keyboard_shift_tab':True})
   with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path=='/api/v1/catalog/products') as opened_catalog:
-   cta.focus();expect(cta).to_be_focused();p.keyboard.press('Enter')
+   p.keyboard.press('Tab');expect(cta).to_be_focused();p.keyboard.press('Enter')
   p.wait_for_url('**/#/catalog')
   catalog_response=opened_catalog.value;assert catalog_response.ok
   total=catalog_response.json()['total'];expect(p.locator('.toolbar p')).to_have_text(str(total)+' sản phẩm')
   assert len(writes)==default_start and default_authority(c.request)==before_default
-  native_row.update({'catalog_keyboard_enter':True,'actual_catalog_get':True,'default_empty_authority_unchanged':True,'no_engagement_writes':True});native_evidence.append(native_row)
+  native_row.update({'catalog_keyboard_enter':True,'cta_keyboard_focus_restored':True,'actual_catalog_get':True,'default_empty_authority_unchanged':True,'no_engagement_writes':True});native_evidence.append(native_row)
   p.goto(W+'/#/saved?list=default&manage=1')
   expect(panel).to_be_visible();expect(panel.get_by_text('Chưa có sản phẩm đã lưu',exact=True)).to_be_visible()
   expect(panel.get_by_text('Danh sách riêng tư theo mặc định.',exact=True)).to_be_visible()
