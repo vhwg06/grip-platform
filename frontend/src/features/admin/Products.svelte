@@ -56,18 +56,24 @@
   }
   $effect(()=>{const id=editId,go=initialised;if(go)untrack(()=>{void load(id);});});
   async function save(nextStatus?:ProductStatus){
-    if(busy||measurementModalActive||measurementParentBlocked)return;busy=true;error='';notice='';
+    if(busy||measurementModalActive||measurementParentBlocked)return;
+    const owner={path,id:editId,creating,loadSequence:loadSeq,keepEditor:!nextStatus&&draft.status==='published'};
+    const current=()=>productAlive&&path===owner.path&&editId===owner.id&&loadSeq===owner.loadSequence;
+    busy=true;error='';notice='';
     try{
       const d=structuredClone($state.snapshot(draft));
       if(nextStatus)d.status=nextStatus;
       if(!d.name.trim()&&(!live||draft.status!=='draft'||!d.slug.trim()))throw new Error('Nhập tên sản phẩm hoặc đường dẫn riêng cho bản nháp.');
       d.slug=slugify(d.slug||d.name); if(!d.slug)throw new Error('Kiểm tra đường dẫn sản phẩm.');
       const missing=missingForPublish(d);if(!live && d.status==='published'&&missing.length)throw new Error('Chưa thể đăng bán: cần '+missing.join(', ')+'.');
-      const id=creating?undefined:editId;
+      const id=owner.creating?undefined:owner.id;
       const saved=live?await api.save(d,id,basePrice,baseStock,savedImage,rev,typedRevision>0):store.save(d,id,rev);
+      // The write belongs to the visit that dispatched it, even if the
+      // editor has since opened another product or revisited the same route.
+      if(!current())return;
       notice='Đã lưu '+saved.name+'.';
-      if(creating)location.hash='/admin/products/'+encodeURIComponent(saved.id);else await load(editId,!nextStatus&&draft.status==='published');
-    }catch(e){if(e instanceof ApiError&&e.readiness){readiness=e.readiness;confirmRemove=false;error='PRODUCT_NOT_PUBLISHABLE · Sản phẩm chưa đủ điều kiện đăng bán.';}else{showError(e);confirmRemove=false;}}finally{busy=false;}
+      if(owner.creating)location.hash='/admin/products/'+encodeURIComponent(saved.id);else await load(owner.id,owner.keepEditor);
+    }catch(e){if(current()){if(e instanceof ApiError&&e.readiness){readiness=e.readiness;confirmRemove=false;error='PRODUCT_NOT_PUBLISHABLE · Sản phẩm chưa đủ điều kiện đăng bán.';}else{showError(e);confirmRemove=false;}}}finally{if(productAlive)busy=false;}
   }
   function refreshTyped():Promise<void>;
   function refreshTyped(request:DefaultReplacementParentRequest):Promise<DefaultReplacementParentReadback|void>;
