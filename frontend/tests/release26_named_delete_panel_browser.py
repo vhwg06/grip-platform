@@ -46,10 +46,11 @@ def source_capture(browser,width):
  return {'node':node,'source_blob':blob,'source_file':name,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':canvas,'source_crop':crop,'source_png':rendered,'source_controls':{'cancel':list(cancel),'confirm':list(confirm)}}
 def exact_rows(ctx):
  return {r['id']:r for r in lists(ctx)}
-def capture_delete(p,dialog,cancel,confirm,source,width,height,ident):
+def capture_delete(p,dialog,trigger,cancel,confirm,source,width,height,ident):
  assert p.viewport_size=={'width':width,'height':height} and p.evaluate('devicePixelRatio')==1
  assert p.url==W+'/#/saved?list='+ident+'&manage=1'
- expect(dialog).to_be_visible();expect(cancel).to_be_enabled();expect(confirm).to_be_enabled();expect(cancel).to_be_focused();expect(confirm).not_to_be_focused()
+ expect(dialog).to_be_visible();expect(trigger).to_be_enabled();expect(trigger).to_have_attribute('aria-expanded','true');expect(trigger).to_be_focused()
+ expect(cancel).to_be_enabled();expect(confirm).to_be_enabled();expect(cancel).not_to_be_focused();expect(confirm).not_to_be_focused()
  assert not cancel.evaluate('(e)=>e.matches(":focus-visible")') and not confirm.evaluate('(e)=>e.matches(":focus-visible")')
  # Exact synthetic visible labels; no contact, saved items or underlying frame in the capture.
  assert ' '.join(dialog.inner_text().split())=='XÓA DANH SÁCH Xóa danh sách “Góc đọc”? Sản phẩm không bị xóa khỏi Catalog. Hủy Xóa danh sách'
@@ -66,8 +67,10 @@ def capture_delete(p,dialog,cancel,confirm,source,width,height,ident):
  p.evaluate('document.fonts.ready');out=pathlib.Path(f'named-delete-{width}-actual.png')
  dialog.screenshot(path=str(out),animations='disabled',omit_background=True);actual=png_evidence(out)
  assert actual['dimensions']==source['source_png']['dimensions']
- expect(cancel).to_be_focused();assert not cancel.evaluate('(e)=>e.matches(":focus-visible")') and not confirm.evaluate('(e)=>e.matches(":focus-visible")')
- return {'node':source['node'],'source_evidence':source,'actual_png':actual,'route_template':'/saved?list=<synthetic-list>&manage=1','fixture':'synthetic signed-in owner, real named Góc đọc list with Mộc/dark membership; same list dialog both viewports','state':'open named-list delete confirmation, pointer-open Cancel focused and not focus-visible','viewport':[width,height],'dpr':1,'actual_panel':box,'actual_controls':controls,'panel_style':panel_style,'control_styles':control_styles,'scope':'native bounded confirmation dialog only; source title shorter, mobile warning wording differs, panel/button corner radius and subtle typography residual; no underlying page or pixel parity','revision':os.environ.get('GITHUB_SHA','local')}
+ expect(trigger).to_be_focused();expect(dialog).to_be_visible();expect(cancel).not_to_be_focused();expect(confirm).not_to_be_focused()
+ assert not cancel.evaluate('(e)=>e.matches(":focus-visible")') and not confirm.evaluate('(e)=>e.matches(":focus-visible")')
+ assert colors(cancel)['outline']=='none' and colors(confirm)['outline']=='none'
+ return {'node':source['node'],'source_evidence':source,'actual_png':actual,'route_template':'/saved?list=<synthetic-list>&manage=1','fixture':'synthetic signed-in owner, real named Góc đọc list with Mộc/dark membership; same list dialog both viewports','state':'open named-list delete confirmation, buttons neutral; actual focus on expanded opener outside dialog crop','viewport':[width,height],'dpr':1,'actual_panel':box,'actual_controls':controls,'panel_style':panel_style,'control_styles':control_styles,'scope':'native bounded confirmation dialog only; source title shorter, mobile warning wording differs, panel/button corner radius and subtle typography residual; no underlying page or pixel parity','revision':os.environ.get('GITHUB_SHA','local')}
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);c=b.new_context(viewport={'width':1440,'height':900},device_scale_factor=1);p=c.new_page();p.set_default_timeout(15000);errors=[];deletes=[];mutations=[]
  sources={width:source_capture(b,width) for width in (1440,390)}
@@ -133,15 +136,22 @@ with sync_playwright() as pw:
    authority=exact_rows(api);assert set(authority)==set(before) and all(refs(r)==before[i] for i,r in authority.items())
    assert authority[ident]['name']=='Góc đọc' and not authority[ident]['is_default'] and refs(authority[ident])=={('moc','dark')}
    mutation_count=len(mutations);captures=[]
+   # Opening intentionally focuses the safe Cancel action. Genuine reverse keyboard
+   # traversal in this inline non-modal dialog moves focus outside the neutral crop.
+   expect(cancel).to_be_focused();expect(dialog).to_have_attribute('aria-modal','false')
+   p.keyboard.press('Shift+Tab');expect(trigger).to_be_focused();expect(trigger).to_be_enabled();expect(trigger).to_have_attribute('aria-expanded','true');expect(dialog).to_be_visible()
+   assert exact_rows(api)==authority and len(deletes)==before_delete_count and len(mutations)==mutation_count
    for capture_width,capture_height in ((1440,900),(390,844)):
     p.set_viewport_size({'width':capture_width,'height':capture_height})
-    native=capture_delete(p,dialog,cancel,confirm,sources[capture_width],capture_width,capture_height,ident)
+    native=capture_delete(p,dialog,trigger,cancel,confirm,sources[capture_width],capture_width,capture_height,ident)
     assert exact_rows(api)==authority and len(deletes)==before_delete_count and len(mutations)==mutation_count
     captures.append(native)
-   p.set_viewport_size({'width':width,'height':height});expect(dialog).to_be_visible();expect(cancel).to_be_focused()
+   p.set_viewport_size({'width':width,'height':height});expect(dialog).to_be_visible();expect(trigger).to_be_focused()
+   p.keyboard.press('Tab');expect(cancel).to_be_focused();assert cancel.evaluate('(e)=>e.matches(":focus-visible")')
+   assert cancel.evaluate('(e)=>{const s=getComputedStyle(e);return [s.outlineStyle,s.outlineWidth,s.outlineColor]}')==['solid','2px','rgb(128, 95, 36)']
    assert exact_rows(api)==authority and len(deletes)==before_delete_count and len(mutations)==mutation_count
    for native in captures:
-    native.update({'same_real_target_both_viewports':True,'cancel_focused_neutral':True,'entire_saved_authority_unchanged':True,'no_engagement_writes_during_capture':True})
+    native.update({'same_real_target_both_viewports':True,'initial_cancel_autofocus':True,'capture_focus_target':'expanded delete opener outside dialog crop','capture_buttons_focus_visible':False,'keyboard_shift_tab_outside':True,'keyboard_tab_cancel_restored_visible_outline':True,'entire_saved_authority_unchanged':True,'no_engagement_writes_during_capture':True})
     native_evidence.append(native)
   cancel.click();expect(dialog).to_have_count(0);expect(trigger).to_be_focused()
   assert len(deletes)==before_delete_count and {r['id']:refs(r) for r in lists(api)}==before
