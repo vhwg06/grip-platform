@@ -71,6 +71,53 @@ with sync_playwright() as pw:
    expect(detail.get_by_text('Chưa có lịch sử.',exact=True)).to_be_visible();fits(p)
    p.get_by_role('button',name='Về danh sách',exact=True).click()
    results.append({'case':'pending queue & detail','width':width,'product':r['product_id'],'original_iso':r['submitted_at'],'localized':label,'verified_purchase':True})
+  # ENG-ADM-004: a moderator follows the selected review's real Catalog
+  # link, not a reconstructed name/search result or a duplicated product view.
+  # Keep both distinct real products and their canonical records intact.
+  snapshots={x['id']:x for x in req(staff,'GET','/admin/products') if x['id'] in {f['product_id'] for f in fixtures}}
+  assert set(snapshots)=={f['product_id'] for f in fixtures}
+  assert len({x['name'] for x in snapshots.values()})==2
+  order_before=next(x for x in req(staff,'GET','/admin/orders') if x['id']==order['id'])
+  initial_queue=query(staff);history_before={f['id']:req(staff,'GET','/admin/engagement/reviews/'+f['id']+'/history') for f in fixtures}
+  assert all(events==[] for events in history_before.values())
+  navigation_writes=[]
+  def navigation_write(request):
+   if request.method not in ('GET','HEAD','OPTIONS') and any(part in urlsplit(request.url).path for part in ('/admin/products','/admin/engagement/reviews','/admin/orders','/admin/customers')):
+    navigation_writes.append((request.method,urlsplit(request.url).path))
+  p.on('request',navigation_write)
+  for r in fixtures:
+   pid=r['product_id'];canonical=snapshots[pid]
+   matched_queue(p,r['title']).get_by_role('button',name='Xem đánh giá',exact=True).click()
+   detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=r['title'],exact=True));expect(detail).to_be_visible()
+   expect(detail.get_by_text('Chưa có lịch sử.',exact=True)).to_be_visible()
+   expect(detail.get_by_text(canonical['name'],exact=False)).to_be_visible()
+   link=detail.get_by_role('link',name='Mở sản phẩm',exact=True)
+   expect(link).to_have_count(1);expect(link).to_have_attribute('href','#/admin/products/'+pid);expect(link).to_be_visible()
+   preview_path='/admin/products/'+pid+'/storefront-preview'
+   canonical_preview=req(staff,'GET',preview_path)
+   assert canonical_preview['model']['name']==canonical['name'] and canonical_preview['model']['status']=='published'
+   assert canonical_preview['default_variant'] and canonical_preview['default_variant']['sku']
+   with p.expect_response(lambda response:urlsplit(response.url).path.endswith(preview_path) and response.request.method=='GET') as live_read:
+    link.focus();expect(link).to_be_focused();p.keyboard.press('Enter')
+    p.wait_for_url('**/#/admin/products/'+pid)
+   response=live_read.value;assert response.ok and response.json()==canonical_preview
+   lifecycle=p.locator('.lifecycle-view');expect(lifecycle).to_be_visible()
+   expect(lifecycle.get_by_role('heading',name=canonical['name'],exact=True)).to_be_visible()
+   expect(lifecycle.get_by_text('SKU: '+canonical_preview['default_variant']['sku'],exact=True)).to_be_visible()
+   expect(lifecycle.get_by_role('button',name='Chỉnh sửa sản phẩm',exact=True)).to_be_enabled()
+   expect(p.get_by_role('heading',name=r['title'],exact=True)).to_have_count(0)
+   fits(p)
+   p.go_back();p.wait_for_url('**/#/admin/reviews')
+   expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá',exact=True)).to_be_visible()
+   matched_queue(p,r['title']);expect(p.locator('article.queue-row')).to_have_count(2)
+   assert not navigation_writes,navigation_writes
+   assert {x['id']:x for x in req(staff,'GET','/admin/products') if x['id'] in snapshots}==snapshots
+   assert req(staff,'GET',preview_path)==canonical_preview
+   assert query(staff)==initial_queue and req(staff,'GET','/admin/engagement/reviews/'+r['id']+'/history')==history_before[r['id']]
+   assert next(x for x in req(staff,'GET','/admin/orders') if x['id']==order['id'])==order_before
+   assert req(public,'GET','/engagement/products/'+pid+'/reviews')['count']==0
+   results.append({'case':'ENG-ADM-004 canonical Catalog product navigation','width':width,'product':pid,'exact_href':True,'keyboard_enter':True,'canonical_lifecycle_and_default_sku':True,'browser_back_pending_queue':True,'read_only':True,'canonical_records_unchanged':True})
+  p.remove_listener('request',navigation_write)
   # Filter same observed local day and verify prior local day excludes. Inspect actual request bounds.
   selected_day=dt(fixtures[0]['submitted_at']).astimezone(VN).date()
   for day,found in [(selected_day-timedelta(days=1),False),(selected_day,True)]:
