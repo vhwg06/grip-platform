@@ -17,6 +17,22 @@ def place(page):
  if(!r.ok)throw Error(await r.text());return r.json()
  }""")
 def header(page):return page.locator(".panel").filter(has=page.get_by_role("heading",name="Trạng thái đơn hàng",exact=True)).first
+def parent_status(page,label,width,complete=False):
+ # Keep the authoritative parent and group states distinct; this header
+ # is a full-width well before the columns, never a synthetic milestone.
+ hero=header(page)
+ expect(hero).to_be_visible()
+ expect(hero.get_by_role("heading",name="Trạng thái đơn hàng",level=2,exact=True)).to_have_css("font-size","12px")
+ value=hero.get_by_text(label,exact=True)
+ expect(value).to_be_visible()
+ expect(value).to_have_css("font-size","20px" if width<=650 else "22px")
+ expect(value).to_have_css("font-weight","600")
+ expect(value).to_have_css("color","rgb(47, 107, 80)" if complete else "rgb(128, 95, 36)")
+ expect(hero).to_have_css("background-color","rgb(230, 239, 231)" if complete else "rgb(241, 236, 228)")
+ box=hero.bounding_box();grid=page.locator(".detail-grid").bounding_box();content=page.locator(".detail-grid>section").bounding_box();summary=page.locator("aside.order-commercial-summary").bounding_box()
+ assert box and grid and content and summary
+ assert abs(box["x"]-grid["x"])<.5 and abs(box["width"]-grid["width"])<.5,(box,grid)
+ assert box["y"]+box["height"]<=min(content["y"],summary["y"])+.5
 def update_staff(staff,oid,g,state):
  r=staff.post(f"/api/v1/admin/orders/{oid}/fulfillments/{g['id']}/transition",data={"status":state,"version":g["version"]})
  assert r.ok,r.status
@@ -31,6 +47,7 @@ with sync_playwright() as p:
    page.goto(url+"/#/orders");order=place(page);oid=order["id"]
    page.goto(url+"/#/orders/"+oid)
    expect(header(page).get_by_text("Chờ xác nhận",exact=True)).to_be_visible()
+   parent_status(page,"Chờ xác nhận",width)
    expect(page.get_by_role("link",name="Hủy đơn hàng",exact=True)).to_be_visible()
    read_count=lambda:sum(x.endswith("/api/v1/orders/"+oid) or x.endswith("/api/v1/orders/"+oid+"/fulfillment") for x in reads)
    initial_reads=read_count();assert initial_reads<=3,initial_reads
@@ -43,6 +60,7 @@ with sync_playwright() as p:
    page.on("request",lambda r:customer_writes.append(r.url) if r.method in ("POST","PUT","PATCH","DELETE") and "/api/v1/" in r.url else None)
    page.get_by_role("button",name="Đổi lịch giao nhận",exact=True).click()
    schedule=page.get_by_role("region",name="Đổi lịch giao nhận",exact=True)
+   expect(header(page)).to_be_hidden()
    radios=schedule.get_by_role("radio");expect(radios).to_have_count(len(offered))
    assert [r.input_value() for r in radios.all()]==offered
    confirm=schedule.get_by_role("button",name="Xác nhận đổi lịch",exact=True);expect(confirm).to_be_disabled()
@@ -89,6 +107,7 @@ with sync_playwright() as p:
    expect(page).to_have_url(url+"/#/orders/"+oid)
    result=page.get_by_role("region",name="Kết quả đổi lịch giao nhận",exact=True)
    expect(result.get_by_role("alert")).to_be_visible()
+   expect(header(page)).to_be_hidden()
    expect(page.get_by_role("link",name="Hủy đơn hàng",exact=True)).to_have_count(0)
    expect(page.get_by_role("button",name="Đổi lịch giao nhận",exact=True)).to_have_count(0)
    # The rejected write must leave the original date and latest group version intact.
@@ -113,6 +132,7 @@ with sync_playwright() as p:
    result.get_by_role("button",name="Xem lại đơn hàng",exact=True).click()
    expect(result).to_have_count(0)
    expect(header(page).get_by_text("Đã xác nhận",exact=True)).to_be_visible()
+   parent_status(page,"Đã xác nhận",width)
    expect(page.get_by_text("Đang vận chuyển",exact=True).first).to_be_visible()
    expect(page.get_by_role("link",name="Hủy đơn hàng",exact=True)).to_have_count(0)
    expect(page.get_by_text("Lịch hiện tại: "+original,exact=True)).to_be_visible()
@@ -121,6 +141,7 @@ with sync_playwright() as p:
    # Explicit in-page reload must update header as well as group; no browser reload.
    page.get_by_role("button",name="Tải lại thông tin",exact=True).click()
    expect(header(page).get_by_text("Đã giao",exact=True)).to_be_visible()
+   parent_status(page,"Đã giao",width,complete=True)
    expect(page.get_by_text("Đã hoàn thành",exact=True).first).to_be_visible()
    expect(page.get_by_role("link",name="Hủy đơn hàng",exact=True)).to_have_count(0)
    expect(page.get_by_text("Lịch hiện tại: "+original,exact=True)).to_be_visible()

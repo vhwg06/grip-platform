@@ -54,6 +54,13 @@
  let replacementOptions=$derived(defaultReplacementOptions(rows,editId));
  let replacementCurrent=$derived(!!replacementScope&&defaultReplacementCurrent(replacementScope,generationContext(),defaultId,sellingEdit,rows));
  let previewScope=$state<GenerationPreviewScope|null>(null);
+ let previewDialog=$state<HTMLDialogElement>(),previewHeading=$state<HTMLElement>(),variantError=$state<HTMLElement>(),previewFailure=$state('');
+ let previewOpener:HTMLElement|null=null;
+ let previewCurrent=$derived(!!options&&!!previewScope&&generationPreviewCurrent(previewScope,generationContext(),options.revision));
+ let previewRows=$derived(options?[...options.rows.filter(row=>row.status==='existing'),...options.rows.filter(row=>row.status!=='existing'&&row.status!=='excluded'),...options.rows.filter(row=>row.status==='excluded')]:[]);
+ let previewExisting=$derived(options?.rows.filter(row=>row.status==='existing').length??0);
+ let previewNew=$derived(options?.rows.filter(row=>row.status==='new').length??0);
+ let previewExcluded=$derived(options?.rows.filter(row=>row.status==='excluded').length??0);
  let manualSchemaFresh=$state(false),manualScope=$state<GenerationPreviewScope|null>(null),manualKeys=$state<Record<string,string>>({}),manualSku=$state(''),manualLabel=$state('');
  let packSchemaFresh=$state(false),packScope=$state<VariantPackScope|null>(null),packChoice=$state(''),deferredPackAck=$state<{scope:VariantPackScope;revision:number}|null>(null);
  let replacementRecoveryBlocked=$derived(!!manualScope||!!orderDraft||editor||!!packScope||technicalOpen||rows.some(row=>row.variant_id===variantDetails)||!!editId&&editId!==replacementUncertainty?.scope.variantId);
@@ -88,7 +95,16 @@
   if(busy||loading||!packReadReady||packBlockedByEditor||disabled||packDimension||schema.revision<=0||packScope||!rows.some(r=>r.variant_id===row.variant_id))return;
   packScope={productId:id,generation:routeGeneration,sequence:seq,revision:schema.revision,variantId:row.variant_id,currentPackId:packReferenceId(row.pack_details)};packChoice='';
  }
- function clearPreview(){options=null;previewScope=null;selection=[];}
+ function clearPreview(){previewDialog?.close();options=null;previewScope=null;selection=[];previewFailure='';}
+ function canRestorePreviewFocus(opener:HTMLElement|null){
+  const active=document.activeElement;
+  return active===document.body||active===opener||active===null;
+ }
+ async function dismissPreview(event?:Event){
+  event?.preventDefault();if(busy)return;
+  const scope=previewScope,opener=previewOpener;clearPreview();await tick();
+  if(scope&&generationVisitCurrent(scope,generationContext())&&opener?.isConnected&&canRestorePreviewFocus(opener))opener.focus({preventScroll:true});
+ }
  function clearManual(){manualScope=null;manualKeys={};manualSku='';manualLabel='';}
  function rereadManual(){if(busy||loading||!alive||disabled)return;void reload(id);}
  function openManual(){if(busy||loading||!readFresh||!manualSchemaFresh||disabled||!schema.revision||editor||orderDraft)return;clearManual();manualScope={productId:id,generation:routeGeneration,sequence:seq,revision:schema.revision};}
@@ -147,17 +163,28 @@
 
  function addDimension(){try{if(!definitionRef)throw Error('Chọn định nghĩa.');if(!canUsePackDimensionRole(role,definitionRef))throw Error('Nhóm quy cách bán cần định nghĩa tham chiếu đến Pack.');const kind=definitionRef.value_kind;let vs:Value[]=kind==='enum'||kind==='master_reference'?refsSelected:kind==='boolean'?[true,false]:kind==='number'?raw.split(',').map(v=>{if(!v.trim()||!Number.isFinite(Number(v))||Number(v)<0)throw Error('Kiểm tra độ dài.');return{amount:Number(v),unit};}):raw.split(',').map(v=>v.trim()).filter(Boolean);
  if(!vs.length)throw Error('Chọn ít nhất một giá trị.');const existing=values(schema.dimensions),i=existing.findIndex(d=>d.definition_id===definition);if(i>=0)existing[i]={definition_id:definition,role,values:[...existing[i].values,...vs.filter(v=>!existing[i].values.some(x=>JSON.stringify(x)===JSON.stringify(v)))]};else existing.push({definition_id:definition,role,values:vs});void setSchema(existing);}catch(e){err=(e as Error).message;}}
- async function preview(){
+ async function preview(event:MouseEvent){
   if(busy||loading||!readFresh||disabled||!schema.revision)return;
   const scope:GenerationPreviewScope={productId:id,generation:routeGeneration,sequence:seq,revision:schema.revision};
+  const opener=event.currentTarget as HTMLElement;previewOpener=opener;
   busy=true;err='';clearPreview();
   try{
    const reply=await staff<Preview>(root(scope.productId)+'combinations/preview','POST',{});
    // A superseding local read/revision silently invalidates both replies and
    // errors. Only a remote revision mismatch on the current scope needs an alert.
    if(!generationPreviewCurrent(scope,generationContext(),scope.revision))return;
-   if(reply.revision!==scope.revision){err='Cấu hình đã thay đổi. Xem trước lại tổ hợp.';return;}
-   options=reply;previewScope=scope;
+   if(reply.revision!==scope.revision){
+    const expected=seq+1;await reload(scope.productId);
+    if(generationVisitCurrent(scope,generationContext())&&seq===expected)err='Cấu hình đã thay đổi. Đã yêu cầu đọc lại; xem trước lại tổ hợp.';
+    return;
+   }
+   // While the read-only preview was in flight the operator may have moved
+   // focus elsewhere in this workspace. Do not open an unsolicited modal.
+   if(!opener.isConnected||!canRestorePreviewFocus(opener))return;
+   options=reply;previewScope=scope;await tick();
+   if(generationPreviewCurrent(scope,generationContext(),reply.revision)&&previewDialog&&canRestorePreviewFocus(opener)){
+    previewDialog.showModal();previewHeading?.focus({preventScroll:true});
+   }else if(previewScope?.productId===scope.productId&&previewScope.generation===scope.generation&&previewScope.sequence===scope.sequence)clearPreview();
   }catch(e){if(generationPreviewCurrent(scope,generationContext(),scope.revision))err=(e as Error).message;}
   finally{if(alive)busy=false;}
  }
@@ -169,15 +196,40 @@
   if(!generationPreviewCurrent(scope,generationContext(),approved.revision)){clearPreview();err='Cấu hình đã thay đổi. Xem trước lại tổ hợp.';return;}
   const selected=[...selection];if(!selected.length)return;
   const key=scope.productId,revision=scope.revision;
-  busy=true;err='';
+  busy=true;err='';previewFailure='';
+  const opener=previewOpener;
+  let focusDestination:'result'|'error'|null=null,readSequence=0;
   try{
    const requested=captureNewGenerationRows(approved.rows,selected);
-   if(!requested)throw Error('Chọn lại tổ hợp mới.');
+   if(!requested){previewFailure='Chọn lại tổ hợp mới.';return;}
    const labels=requested.map(row=>labelFor(row.selection));
    const result=await staff<{revision:number;results:Result[]}>(root(key)+'combinations/generate','POST',{revision,selected:requested.map(row=>row.selection)});
    if(!current())return;
-   results=labelGenerationResults(result.results,labels);resultKind='generation';msg='Đã nhận kết quả tạo phiên bản; xem từng kết quả bên dưới.';clearPreview();await reload(key);if(current())onChange();
-  }catch(e){if(current())err=(e as Error).message;}finally{if(alive)busy=false;}
+   // Preserve indexed results (including existing/failed items). The original
+   // fresh visit owns this response and the ensuing authoritative read.
+   results=labelGenerationResults(result.results,labels);resultKind='generation';msg='Đã nhận kết quả tạo phiên bản; xem từng kết quả bên dưới.';
+   clearPreview();readSequence=seq+1;await reload(key);
+   if(current()&&seq===readSequence){focusDestination=readFresh?'result':'error';if(readFresh)onChange();}
+  }catch(e){
+   if(!current())return;
+   // Known validation errors may be corrected from the still-open selection.
+   // Stale revisions and unknown outcomes cannot be blindly sent a second time.
+   if(e instanceof ApiError&&(e.status===400||e.status===422)&&generationPreviewCurrent(scope,generationContext(),approved.revision)){
+    previewFailure=e.message;return;
+   }
+   const failure=(e as Error).message;
+   clearPreview();readSequence=seq+1;await reload(key);
+   if(current()&&seq===readSequence){
+    err=failure+' · '+(readFresh?'Đã đọc lại cấu hình hiện tại. Xem trước lại trước khi tạo tiếp.':'Chưa xác nhận được kết quả hoặc cấu hình. Tải lại trước khi tạo tiếp.');
+    focusDestination='error';
+   }
+  }finally{
+   if(alive)busy=false;
+   if(focusDestination){await tick();if(current()&&seq===readSequence&&canRestorePreviewFocus(opener)){
+    if(focusDestination==='result')bulkResultSummary?.focus({preventScroll:true});
+    else variantError?.focus({preventScroll:true});
+   }}
+  }
  }
  async function createManual(){
   if(busy||!manualScope||editor||orderDraft)return;
@@ -328,13 +380,13 @@
   }catch(e){if(current()){bulkError=(e as Error).message;await reload(key);}}finally{if(alive)busy=false;}
  }
 </script>
-<section class="panel variant-workspace"><h2>Lựa chọn</h2><p class="muted">Nhóm và tổ hợp phiên bản</p>{#if err}<p class="error-msg" role="alert">{err} <button class="textlink" onclick={()=>{editId='';clearPreview();void reload(id);}}>Tải lại</button></p>{/if}{#if msg}<p role="status">{msg}</p>{/if}
+<section class="panel variant-workspace"><h2>Lựa chọn</h2><p class="muted">Nhóm và tổ hợp phiên bản</p>{#if err}<p class="error-msg" role="alert" bind:this={variantError} tabindex="-1">{err} <button class="textlink" onclick={()=>{editId='';clearPreview();void reload(id);}}>Tải lại</button></p>{/if}{#if msg}<p role="status">{msg}</p>{/if}
 {#if loading}<p role="status">Đang tải cấu hình…</p>{:else if !readFresh}<p role="status" class="muted">Chưa đọc được cấu hình và danh sách phiên bản. Tải lại trước khi tiếp tục.</p>{:else if !schema.revision}
  <p class="muted">Mô hình chưa cấu hình tổ hợp có kiểu dữ liệu.</p>{#if !disabled && !legacyCount}<Button compact variant="secondary" disabled={busy} onclick={()=>setSchema([])}>Bắt đầu cấu hình phiên bản</Button>{:else if legacyCount}<p>Phiên bản có sẵn giữ nguyên SKU. Tạo bản nháp mới để cấu hình nhóm có kiểu dữ liệu.</p>{/if}
 {:else}
  {#each schema.dimensions as d}<div class="dimension-row"><div><b>{d.label}</b><small class="dimension-options">{#each d.values as v,i (v.key)}{#if i>0}<span class="option-separator"> · </span>{/if}<span class="dimension-chip">{v.label}{v.active?'':' (ngừng dùng)'}</span>{/each}</small></div>{#if !disabled}<Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={()=>{definition=d.definition_id;role=d.role;editor=true;raw='';refsSelected=[];}}>Thêm giá trị</Button><Button compact variant="ghost" disabled={rows.length>0||busy||!!orderDraft} onclick={()=>setSchema(values(schema.dimensions.filter(x=>x.definition_id!==d.definition_id)))}>Bỏ nhóm</Button>{/if}</div>{:else}<p>Sản phẩm có thể dùng một phiên bản tiêu chuẩn.</p>{/each}
  {#if !disabled}
- <div class="actions"><Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={()=>{editor=!editor;definition='';raw='';refsSelected=[];}}>Thêm nhóm</Button><Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={preview}>Xem trước tổ hợp</Button>{#if !manualScope}{#if manualSchemaFresh}<Button compact variant="secondary" disabled={busy||!!orderDraft||editor} onclick={openManual}>Tạo thủ công</Button>{:else}<Button compact variant="secondary" disabled={busy} onclick={rereadManual}>Tải lại cấu hình</Button>{/if}{/if}{#if schema.dimensions.length&&!orderDraft}<Button compact variant="ghost" disabled={busy||editor} onclick={beginOrder}>Sắp xếp nhóm và giá trị</Button>{/if}</div>
+ <div class="actions"><Button compact variant="secondary" disabled={busy||!!orderDraft} onclick={()=>{editor=!editor;definition='';raw='';refsSelected=[];}}>Thêm nhóm</Button><Button compact variant="secondary" disabled={busy||!!orderDraft} aria-haspopup="dialog" onclick={preview}>Xem trước tổ hợp</Button>{#if !manualScope}{#if manualSchemaFresh}<Button compact variant="secondary" disabled={busy||!!orderDraft||editor} onclick={openManual}>Tạo thủ công</Button>{:else}<Button compact variant="secondary" disabled={busy} onclick={rereadManual}>Tải lại cấu hình</Button>{/if}{/if}{#if schema.dimensions.length&&!orderDraft}<Button compact variant="ghost" disabled={busy||editor} onclick={beginOrder}>Sắp xếp nhóm và giá trị</Button>{/if}</div>
  {#if orderDraft}
   <section class="inset panel order-editor" aria-label="Sắp xếp nhóm và giá trị">
    <h3>Sắp xếp nhóm và giá trị</h3><p class="muted">Thứ tự chỉ thay đổi cách hiển thị. Chỉ bỏ giá trị chưa được phiên bản sử dụng; hệ thống kiểm tra khi lưu.</p>
@@ -364,9 +416,7 @@
  {#each schema.dimensions as d (d.definition_id)}<label>{d.label}<select bind:value={manualKeys[d.definition_id]} disabled={!manualCurrent||busy||!d.active}><option value="">Chọn giá trị</option>{#each d.values.filter(v=>v.active) as v (v.key)}<option value={v.key}>{v.label}</option>{/each}</select></label>{#if !d.active||!d.values.some(v=>v.active)}<p class="muted">Nhóm này không còn giá trị hoạt động để tạo phiên bản mới.</p>{/if}{:else}<p>Phiên bản tiêu chuẩn (không có nhóm lựa chọn).</p>{/each}
  <label>SKU<input bind:value={manualSku} disabled={!manualCurrent||busy}/></label><label>Tên phiên bản (tùy chọn)<input bind:value={manualLabel} disabled={!manualCurrent||busy}/></label>
  <div class="actions"><Button compact variant="secondary" disabled={busy||!manualCanCreate} onclick={createManual}>Tạo một phiên bản</Button><Button compact variant="ghost" disabled={busy} onclick={clearManual}>Hủy</Button></div></section>{/if}
- {#if options}<div class="inset panel"><h3>{options.total} tổ hợp</h3>{#if options.warning}<p role="status">Hơn 100 tổ hợp. Chỉ chọn các phiên bản cần tạo.</p>{/if}
- <div class="combo-list">{#each options.rows as r}<label class="check"><input type="checkbox" bind:group={selection} value={r.canonical} disabled={r.status!=='new'}/>{labelFor(r.selection)} · {r.status==='existing'?'Đã có':r.status==='excluded'?(r.excluded_reason==='MASTER_INACTIVE'?'Không còn hợp lệ · Pack cố định đã ngừng dùng':'Không còn hợp lệ'):'Mới'}</label>{/each}</div><Button compact disabled={!selection.length||busy} onclick={()=>generate()}>Tạo {selection.length} phiên bản đã chọn</Button>
- </div>{/if}
+
  {/if}
  {#if results.length}<details open><summary bind:this={bulkResultSummary}>Kết quả từng phiên bản ({results.length})</summary>{#if resultKind==='bulk'}
  {#each groupedResults as group (group.status)}
@@ -389,6 +439,30 @@
  <label>Quy cách bán mới<select bind:value={packChoice} disabled={busy||!packCurrent||packBlockedByEditor}><option value="">Chọn quy cách</option>{#each packOptions as option (option.id)}<option value={option.id} disabled={option.id===packScope?.currentPackId}>{packChoiceLabel(option)}{option.id===packScope?.currentPackId?' · đang dùng':''}</option>{/each}</select></label>
  {#if !packOptions.some(option=>option.id!==packScope?.currentPackId)}<p class="muted">Không có quy cách bán hoạt động khác để chọn.</p>{/if}
  <div class="actions"><Button compact disabled={busy||!packCanSave} onclick={savePack}>Lưu quy cách bán</Button><Button compact variant="ghost" disabled={busy} onclick={clearPack}>Hủy</Button></div></section>{/if}</article>{:else}<p>Chưa có phiên bản.</p>{/each}{#if !disabled&&checked.length}<div class="bulk-selection"><strong>{checked.length} phiên bản đã chọn</strong><button type="button" class="bulk-open" disabled={busy} aria-haspopup="dialog" onclick={openBulk}>Chỉnh sửa nhiều phiên bản</button></div>{/if}
+{/if}
+{#if options}
+<dialog bind:this={previewDialog} class="generation-dialog" aria-labelledby="generation-title" data-design-reference="744:1585 801:444" oncancel={dismissPreview}>
+ <header class="generation-header"><span class="generation-product">{productName}</span><h2 id="generation-title" bind:this={previewHeading} tabindex="-1">Tạo từ lựa chọn</h2><button type="button" class="generation-close" aria-label="Đóng" disabled={busy} onclick={()=>dismissPreview()}><span class="wide-close">Đóng</span><span class="narrow-close" aria-hidden="true">×</span></button></header>
+ <div class="generation-body">
+  <h3 class="generation-instruction">Chọn những phiên bản mới bạn muốn tạo.</h3>
+  <p class="generation-no-duplicates">Phiên bản đã có không được tạo lại.</p>
+  <div class="generation-options">
+   <div class="generation-dimensions"><p class="generation-dimensions-label">Các lựa chọn</p>{#each schema.dimensions as dim}<p><span>{dim.label}: </span>{dim.values.map(value=>value.label).join(', ')}</p>{:else}<p>Tiêu chuẩn</p>{/each}</div>
+   <div class="generation-counts"><h3>{options.total} tổ hợp</h3><span> · {previewExisting} đã có · {previewNew} mới{previewExcluded?' · '+previewExcluded+' không còn hợp lệ':''}</span></div>
+  </div>
+  {#if options.warning}<p role="status" class="generation-note generation-warning">Hơn 100 tổ hợp. Chỉ chọn các phiên bản cần tạo.</p>{/if}
+  <div class="combo-list generation-combinations">{#each previewRows as r (r.canonical)}
+   {const selected=$derived(selection.includes(r.canonical))}
+   {const status=$derived(r.status==='existing'?'Đã có':r.status==='excluded'?(r.excluded_reason==='MASTER_INACTIVE'?'Không còn hợp lệ · Pack cố định đã ngừng dùng':'Không còn hợp lệ'):selected?'Sẽ tạo':'Chọn để tạo')}
+   <label class={['generation-combination', {chosen:selected,unavailable:r.status!=='new'}]}><input type="checkbox" aria-label={labelFor(r.selection)+(r.status==='new'?' · Mới':' · '+status)} bind:group={selection} value={r.canonical} onkeydown={event=>{if(event.key==='Enter')event.preventDefault();}} disabled={r.status!=='new'||busy||!previewCurrent}/><span class="generation-combination-label">{labelFor(r.selection)}</span><span class="generation-combination-status">{status}</span></label>
+  {/each}</div>
+  <p class="generation-selection" role="status">{selection.length} phiên bản sẽ được tạo</p>
+  <p class="generation-note">Phiên bản mới bắt đầu ở trạng thái chưa bán.</p>
+  {#if !previewCurrent}<p role="alert" class="generation-error">Cấu hình đã thay đổi. Đóng và xem trước lại tổ hợp.</p>{/if}
+  {#if previewFailure}<p role="alert" class="generation-error">{previewFailure}</p>{/if}
+ </div>
+ <footer class="generation-footer"><button class="generation-secondary" type="button" disabled={busy} onclick={()=>dismissPreview()}>Hủy</button><button class="generation-primary" type="button" aria-label={'Tạo '+selection.length+' phiên bản đã chọn'} disabled={!selection.length||busy||!previewCurrent} onclick={generate}>Tạo {selection.length} phiên bản</button></footer>
+</dialog>
 {/if}
 {#if bulkScope}
 <dialog bind:this={bulkDialog} class="bulk bulk-dialog" aria-labelledby="bulk-title" data-design-reference="801:496 744:1654" oncancel={dismissBulk}>
@@ -440,6 +514,37 @@
  .variant-columns,.variant-record{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(100px,.8fr) minmax(92px,.65fr) minmax(96px,.8fr);gap:14px;align-items:center}.variant-columns{font:var(--label);color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line)}
  .variant-record{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;margin:0!important;padding:14px 0!important;overflow-wrap:anywhere}.variant-identity{display:flex;gap:8px;min-width:0;align-items:start}.variant-identity p{font-size:12px;line-height:16px;color:var(--muted);margin:6px 0!important}.mobile-sku,.mobile-text{display:none}.variant-price strong{font-weight:500}.variant-price small{font-size:12px}.variant-status .variant-readiness{display:block;max-width:150px;margin-top:4px;color:var(--muted);font-size:12px;line-height:16px;overflow-wrap:anywhere}.variant-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.variant-actions :global(button){height:auto;min-height:32px;padding:4px;font-size:12px;white-space:normal;text-align:left}.variant-inline{grid-column:1/-1;background:var(--canvas);padding:16px;border-radius:8px;min-width:0}
 
+ dialog.generation-dialog{box-sizing:border-box;width:min(720px,100%);height:min(820px,100dvh);max-width:100%;max-height:100dvh;margin:auto!important;padding:0!important;border:1px solid var(--line);border-radius:14px;background:var(--surface)!important;color:var(--ink);font:400 14px/20px var(--font);overflow:hidden}
+ dialog.generation-dialog[open]{display:flex;flex-direction:column}dialog.generation-dialog::backdrop{background:rgb(36 33 29 / .45)}
+ .generation-header{min-height:64px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,218px) minmax(0,1fr) 52px;align-items:center;gap:8px;background:var(--canvas);padding:10px 23px;flex:none}
+ .generation-header h2{font:600 16px/22px var(--font);margin:0!important}.generation-product{font:400 12px/18px var(--font);color:var(--muted);overflow-wrap:anywhere}
+ .generation-close{justify-self:end;min-width:44px;min-height:44px;background:none;border:0;color:var(--accent);font:500 12px/18px var(--font)}.narrow-close{display:none}
+ .generation-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:36px 23px 12px;overflow-wrap:anywhere}
+ .generation-body .generation-instruction{margin:0 0 12px!important;font:600 20px/26px var(--font)}
+ .generation-no-duplicates,.generation-note{font:400 13px/18px var(--font);color:var(--muted);margin:0 0 12px!important}
+ .generation-options{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:34px;margin-bottom:18px}
+ .generation-dimensions{display:flex;gap:8px 16px;flex-wrap:wrap;min-width:0}.generation-dimensions p{font:400 12px/18px var(--font);margin:0!important}
+ .generation-dimensions .generation-dimensions-label{flex-basis:100%;color:var(--muted)}
+ .generation-counts{flex:none;color:var(--accent);font:500 14px/20px var(--font);max-width:45%}.generation-counts h3{display:inline;font:inherit;margin:0!important}
+ .generation-dialog .generation-combinations{display:grid;gap:0;max-height:none;overflow:visible;margin:0}
+ .generation-dialog label.generation-combination{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(124px,32%);align-items:center;gap:16px;min-height:56px;margin:0;padding:6px 0;box-sizing:border-box;border-bottom:1px solid var(--line);color:var(--ink);font:500 14px/20px var(--font);cursor:pointer}
+ .generation-dialog .generation-combination input{box-sizing:border-box;width:20px!important;height:20px!important;min-height:0!important;margin:0;accent-color:var(--accent)}
+ .generation-combination .generation-combination-status{color:var(--muted);font:400 14px/20px var(--font)}.generation-combination.chosen .generation-combination-status{color:var(--accent)}
+ .generation-combination.unavailable{cursor:default}.generation-combination.unavailable input{opacity:.65}.generation-combination:last-child{border-bottom:0}
+ .generation-selection{font:500 14px/20px var(--font);margin:20px 0 8px!important}.generation-error{padding:12px;border:1px solid var(--danger);border-radius:8px;color:var(--danger)}
+ .generation-footer{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:20px;padding:16px 23px 53px;background:var(--surface)}
+ .generation-primary,.generation-secondary{font:500 13px/18px var(--font);min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid transparent}
+ .generation-primary{background:var(--ink);color:var(--surface)}.generation-secondary{background:var(--surface);color:var(--accent)}.generation-primary:disabled{background:var(--subtle);border-color:var(--line);color:var(--muted)}
+ .generation-dialog button:focus-visible,.generation-dialog [tabindex="-1"]:focus-visible,.generation-dialog label:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+ @media(max-width:600px){
+  dialog.generation-dialog{height:min(720px,100dvh)}.generation-header{grid-template-columns:minmax(0,1fr) 44px;padding:10px 11px 10px 23px}.generation-header h2{font:600 18px/24px var(--font)}.generation-product,.wide-close{display:none}.narrow-close{display:block;font:600 20px/24px var(--font)}
+  .generation-body{display:flex;flex-direction:column;padding:30px 23px 12px}.generation-body .generation-instruction{font:600 16px/22px var(--font);margin-bottom:4px!important}
+  .generation-body>*{flex:none}.generation-no-duplicates{display:none}.generation-options{display:contents}.generation-counts{order:0;color:var(--muted);font:400 12px/18px var(--font);max-width:none;margin:0 0 25px}.generation-dimensions{order:1;display:grid;gap:4px;padding:12px 16px;border-radius:8px;background:var(--subtle);margin-bottom:20px}.generation-dimensions .generation-dimensions-label{display:none}.generation-dimensions p:first-of-type+ p{color:var(--muted)}
+  .generation-dialog .generation-combinations{order:2;gap:6px}.generation-dialog label.generation-combination{grid-template-columns:16px minmax(0,1fr) minmax(80px,24%);gap:8px;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 15px;font:500 13px/18px var(--font)}
+  .generation-dialog .generation-combination input{width:16px!important;height:16px!important}.generation-combination .generation-combination-status{font:400 12px/18px var(--font)}.generation-combination.unavailable{color:var(--muted)!important}.generation-combination.chosen{background:var(--subtle);border-color:var(--accent)!important}
+  .generation-selection{order:3;margin:30px 0 8px!important}.generation-note,.generation-error{order:4}.generation-warning{order:1}.generation-footer{padding:12px 23px 39px;gap:8px}.generation-primary{flex:1;text-align:left}.generation-footer .generation-secondary{min-width:0;padding-inline:8px}
+ }
+ @media(max-width:359px){.generation-header,.generation-body,.generation-footer{padding-inline:15px}.generation-dialog label.generation-combination{padding-inline:8px;gap:6px}}
  .bulk-selection{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
  .bulk-selection .bulk-open{background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 16px;min-height:44px;font:var(--label)}
  dialog.bulk-dialog{box-sizing:border-box;width:min(640px,100%);height:min(760px,100dvh);max-width:100%;max-height:100dvh;margin:auto!important;padding:0!important;border:1px solid var(--line);border-radius:14px;background:var(--surface)!important;color:var(--ink);font:400 14px/20px var(--font);overflow:hidden}

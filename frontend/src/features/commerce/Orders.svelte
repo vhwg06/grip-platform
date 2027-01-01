@@ -113,9 +113,11 @@
     {#if actionError}<p class="error" role="alert">{actionError}</p>{#if refreshRequired}<p>Chưa xác nhận được trạng thái mới nhất.</p><Button variant="secondary" onclick={()=>nonce++}>Tải lại đơn hàng</Button>{/if}{/if}
   {:else if selected}
     <div class="page-title"><div class="eyebrow">CHI TIẾT ĐƠN HÀNG</div><h1>{selected.code||selected.id}</h1><p class="muted">Ngày đặt: {dateText(selected.created_at)}</p></div>
-    <div class="detail-grid"><section class="stack">
-      <div class="panel"><div class="block-title"><h2>Trạng thái đơn hàng</h2><StatusBadge tone={gotOrder(selected.status)?'success':'neutral'}>{statusLabel[selected.status]||selected.status}</StatusBadge></div>
+    <div class="detail-grid">
+      <div class={["panel order-status-hero",gotOrder(selected.status)&&"completed-hero"]}><h2>Trạng thái đơn hàng</h2>
+      <span class={['parent-status',gotOrder(selected.status)?'completed-status':['cancelled','canceled'].includes(selected.status)?'cancelled-status':['pending','confirmed','processing','shipping','shipped','in_review'].includes(selected.status)?'active-status':'']}>{statusLabel[selected.status]||selected.status}</span>
       {#if !api}<p class="muted">Đơn demo không có hành trình vận chuyển thực tế.</p>{:else if refreshRequired}<p class="muted" role="status">Đang xác nhận trạng thái đơn hàng mới nhất; thao tác tạm khóa.</p>{/if}</div>
+      <section class="stack">
       {#if api}{#key selected.id}<Fulfillment {api} order={selected} orderId={selected.id} {onRefreshStart} {onRefreshComplete}/>{/key}{/if}
       <div class="panel"><h2>Sản phẩm đã mua</h2><ul class="lines">{#each selected.items as l}<li class="historyline"><span><strong>{l.name}</strong>{#if configurationWithoutPack(l.variant_label,l.pack)}<small>{configurationWithoutPack(l.variant_label,l.pack)}</small>{/if}<small>{packName(l.pack)?packQuantityLabel(l.quantity,l.pack,l.pack_details):'Số lượng: '+l.quantity} · {money(l.unit_price_vnd)}/{packName(l.pack)?packUnit(l.pack,l.pack_details):'sp'}</small>{#if packCompositionLabel(l.pack,l.pack_details)}<small>{packCompositionLabel(l.pack,l.pack_details)}</small>{/if}{#if l.sku}<small>SKU: {l.sku}</small>{/if}{#if historical(l)?.automatic?.name}<small>{historical(l)?.automatic?.name}</small>{/if}</span><strong>{money(purchasedAmount(l))}</strong></li>{/each}</ul></div>
       {#if selected.checkout_snapshot?.fulfillment?.method==='pickup'}<div class="panel"><h2>Thông tin nhận tại điểm</h2><p>{selected.customer_name}</p><p>{selected.checkout_snapshot.fulfillment.venue||selected.checkout_snapshot.fulfillment.label}</p>{#if selected.checkout_snapshot.fulfillment.alternate_collector}<p>Người nhận thay: {selected.checkout_snapshot.fulfillment.alternate_collector}</p>{/if}{#if selected.phone}<p>{selected.phone}</p>{/if}{#if selected.note?.trim()}<p class="captured-note"><strong>Ghi chú khi đặt hàng:</strong> {selected.note}</p>{/if}</div>{:else if selected.delivery_address}<div class="panel"><h2>Thông tin giao hàng</h2><p>{selected.customer_name}</p><p>{selected.delivery_address}</p>{#if selected.phone}<p>{selected.phone}</p>{/if}{#if selected.note?.trim()}<p class="captured-note"><strong>Ghi chú khi đặt hàng:</strong> {selected.note}</p>{/if}</div>{/if}
@@ -156,6 +158,24 @@
 
 .gr-commerce.cancel-focus{max-width:720px;padding:24px 64px 80px;background:var(--surface)}@media(max-width:600px){.gr-commerce.cancel-focus{padding:24px 24px 60px}}
 @media(max-width:650px){.gr-commerce :global(.order-list>li>.fulfillment-summary){flex-basis:100%}}
+/* The parent-status well spans the order-detail columns (968:5279/5280,
+   5275/5276). Derive only from the existing authoritative selected order;
+   don't infer transport milestones or actions from the parent status. */
+.panel.order-status-hero{grid-column:1/-1;background:var(--subtle);border:0;border-radius:14px;padding:24px;margin:0;min-width:0;overflow-wrap:anywhere}
+.panel.order-status-hero.completed-hero{background:#e6efe7}
+.order-status-hero h2{font:500 12px/16px var(--font);color:var(--muted);text-transform:uppercase;margin:0 0 12px;letter-spacing:0}
+.order-status-hero .parent-status{display:block;font:600 22px/28px var(--font);color:var(--ink)}
+.order-status-hero .active-status{color:var(--accent)}
+.order-status-hero .completed-status{color:var(--success)}
+.order-status-hero .cancelled-status{color:var(--danger)}
+.order-status-hero p{font:var(--label);margin:8px 0 0}
+/* Preserve the dedicated reschedule / result screen's previous isolation. */
+.detail-grid:has(:global(.editing))>.order-status-hero{display:none}
+@media(max-width:650px){
+ .detail-grid:has(>.order-status-hero){grid-template-columns:minmax(0,1fr)}
+ .panel.order-status-hero{padding:20px}
+ .order-status-hero .parent-status{font-size:20px;line-height:26px}
+}
 /* The Order detail commercial history uses the secondary summary surface
    and separates its actual captured grand total (968:5279/5280). No
    recalculation or current promotion lookup belongs in the presentation. */

@@ -59,8 +59,9 @@ const assert = require('node:assert/strict');
     for(const value of ['200 mm','·','300 mm'])await widthGroup.getByText(value,{exact:true}).waitFor();
     assert.deepEqual(await widthGroup.locator('.dimension-chip').allTextContents(),['200 mm','300 mm']);
     await page.getByRole('button',{name:'Xem trước tổ hợp'}).click();
-    await page.getByLabel('200 mm · Mới').check();
-    await page.getByRole('button',{name:'Tạo 1 phiên bản đã chọn'}).click();
+    const generation=page.getByRole('dialog',{name:'Tạo từ lựa chọn',exact:true});await generation.waitFor();
+    await generation.getByLabel('200 mm · Mới').check();
+    await generation.getByRole('button',{name:'Tạo 1 phiên bản đã chọn'}).click();
     await page.getByRole('button',{name:'Chỉnh sửa phiên bản'}).click();
     // Gallery editing and preview use dedicated protected APIs and fresh revisions.
     await page.getByRole('button',{name:'Thêm ảnh',exact:true}).click();
