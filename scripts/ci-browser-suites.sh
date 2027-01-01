@@ -93,6 +93,19 @@ retain_wave16_evidence() {
                 named-empty-390-source.png named-empty-390-actual.png
                 named-empty-native-evidence.json
             ) ;;
+        tests/review-authoring-browser.py)
+            component=rating-row
+            files=(
+                rating-row-1440-source.png rating-row-1440-actual.png
+                rating-row-390-source.png rating-row-390-actual.png
+                rating-row-native-evidence.json
+            ) ;;
+        tests/account-address-confirm-browser.py)
+            component=address-delete-modal
+            files=(
+                838-1450-source-delete-modal.png 838-1450-actual-delete-modal.png 838-1450-delete-native.json
+                840-2147-source-delete-modal.png 840-2147-actual-delete-modal.png 840-2147-delete-native.json
+            ) ;;
         tests/saved-rename-browser.py)
             component=saved-rename
             files=(

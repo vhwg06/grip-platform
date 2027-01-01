@@ -489,4 +489,176 @@ with sync_playwright() as pw:
  check_related_browser('archived',False)
  print('PASS CNT-REL-003','390/1440 real public eligibility at initial, unpublish, republish and archive; authored related order and surviving control, unavailable direct route, immutable parent/control, no guest writes',flush=True)
  anon.close();ctx.close()
+ # CNT-CAT-004: actual Catalog withdrawal after publication must degrade
+ # only the affected typed references. Use a newly created synthetic model
+ # and a still-eligible control; never archive seeded shared Catalog data.
+ ctx=browser.new_context(timezone_id='Asia/Bangkok')
+ assert ctx.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
+ anon=browser.new_context()
+ target_id='cnt-withdraw-'+key
+ target_name='Synthetic Catalog withdrawal '+key
+ model_path='/admin/products/'+target_id
+ category=next(r['name'] for r in staff_json('GET','/admin/references') if r['kind']=='category' and r['active'])
+ draft_model={'id':target_id,'name':target_name,'category':category,'description':'Synthetic local Catalog withdrawal fixture',
+  'price_vnd':0,'stock':0,'status':'draft','variants':[]}
+ created=ctx.request.post(base+'/api/v1/admin/products',data=draft_model)
+ assert created.status==201
+ model=created.json();assert model['id']==target_id and model['status']=='draft'
+ target_slug=model['slug'];assert target_slug and target_slug!=target_id
+ staff_json('PUT',model_path+'/dimensions',{'revision':0,'dimensions':[]})
+ pre=staff_json('POST',model_path+'/combinations/preview',{})
+ made=staff_json('POST',model_path+'/combinations/generate',{'revision':pre['revision'],'selected':[pre['rows'][0]['selection']]})
+ variant_id=made['results'][0]['variant_id']
+ gallery=staff_json('GET',model_path+'/gallery')
+ media=staff_json('PUT',model_path+'/gallery',{'revision':gallery['revision'],'media':[{'id':str(uuid.uuid4()),
+  'path':'/assets/storefront/21a9cbcb40e42432.webp','alt':'Synthetic local Catalog image','primary_image':True}]})
+ assert media['previous_schema_revision']==made['revision']
+ staff_json('PUT',model_path+'/typed-variants/'+variant_id,{'revision':media['schema_revision'],
+  'price_vnd':1234567,'stock':2,'active':True,'default_variant_id':variant_id})
+ assert staff_json('GET',model_path+'/readiness')['ready'] is True
+ def current_model():
+  return next(r for r in staff_json('GET','/admin/products') if r['id']==target_id)
+ saved=current_model()
+ model_body={**draft_model,'slug':target_slug,'image':saved['image'],'default_variant_id':variant_id,'preserve_variants':True}
+ model=staff_json('PUT',model_path,{**model_body,'revision':saved['revision'],'status':'published'})
+ assert model['status']=='published' and model['id']==target_id and model['slug']==target_slug
+ target_catalog=guest_json('/catalog/products/'+target_slug)
+ control_catalog=guest_json('/catalog/products/noma')
+ assert target_catalog['model']['id']==target_id and target_catalog['model']['default_variant_id']==variant_id
+ assert target_catalog['model']['price_vnd']==1234567 and control_catalog['model']['id']=='noma'
+ def current_quote(doc):
+  m=doc['model'];item={'product_id':m['id'],'variant_id':m['default_variant_id']}
+  r=anon.request.post(base+'/api/v1/promotions/catalog-prices',data={'items':[item]});assert r.status==200
+  lines=r.json()['lines'];assert len(lines)==1
+  line=lines[0];assert all(line[k]==item[k] for k in item)
+  assert line['base_unit_vnd']==m['price_vnd']
+  effective=line['effective_unit_vnd'] if line.get('automatic') and 0<=line['effective_unit_vnd']<m['price_vnd'] else m['price_vnd']
+  return line,price_vnd_text(effective)
+ target_offer,target_price=current_quote(target_catalog)
+ control_offer,control_price=current_quote(control_catalog)
+ assert target_price!=control_price
+ def catalog_members(eligible):
+  hits=guest_json('/catalog/products?q='+key)
+  assert [r['id'] for r in hits['items']]==([target_id] if eligible else [])
+  assert hits['total']==(1 if eligible else 0)
+  if eligible:
+   assert guest_json('/catalog/products/'+target_slug)==target_catalog
+   assert current_quote(target_catalog)==(target_offer,target_price)
+  else:assert anon.request.get(base+'/api/v1/catalog/products/'+target_slug).status==404
+  assert guest_json('/catalog/products/noma')==control_catalog
+  assert current_quote(control_catalog)==(control_offer,control_price)
+ content_body='Synthetic live Catalog withdrawal story '+key
+ separator='Synthetic independent product group '+key
+ blocks=[{'kind':'paragraph','value':content_body},{'kind':'product','value':target_id},
+  {'kind':'paragraph','value':separator},{'kind':'products','value':target_id+',noma'}]
+ content_title='Synthetic typed Catalog withdrawal '+key;content_slug='cnt-catalog-withdraw-'+key
+ content_doc={'title':content_title,'slug':content_slug,'kind':'article','summary':'Synthetic published Catalog reference fixture',
+  'tags':[],'blocks':blocks,'seo_title':'','seo_description':''}
+ row=staff_json('POST','/admin/content',content_doc)
+ admin_path='/admin/content/'+row['id'];public_path='/content/'+content_slug
+ row=staff_json('POST',admin_path+'/publish',{'revision':row['revision']})
+ assert row['status']=='published' and row['has_draft_changes'] is False
+ live_snapshot=guest_json(public_path);assert live_snapshot['blocks']==blocks and live_snapshot['title']==content_title
+ draft_doc={**content_doc,'title':content_title+' saved draft','summary':'Synthetic changed editorial draft'}
+ working_snapshot=staff_json('PUT',admin_path,{**draft_doc,'revision':row['revision']})
+ assert working_snapshot['status']=='published' and working_snapshot['has_draft_changes'] is True
+ assert working_snapshot['revision']==row['revision']+1 and working_snapshot['blocks']==blocks
+ assert working_snapshot['title']==draft_doc['title'] and guest_json(public_path)==live_snapshot
+ readonly_posts={'/api/v1/promotions/catalog-prices','/api/v1/cart/eligibility'}
+ def capture_browser(ctx,page):
+  errors=[];writes=[]
+  page.on('pageerror',lambda e:errors.append(str(e)))
+  def observe(req):
+   path=urlsplit(req.url).path
+   if path.startswith('/api/v1/') and req.method not in ('GET','HEAD','OPTIONS') and not (req.method=='POST' and path in readonly_posts):
+    writes.append((req.method,path))
+  ctx.on('request',observe)
+  return errors,writes
+ def stable_withdrawal():
+  assert staff_json('GET',admin_path)==working_snapshot and guest_json(public_path)==live_snapshot
+ def assert_card(card,doc,price):
+  m=doc['model'];expect(card).to_be_visible()
+  expect(card.locator('h3 a')).to_have_text(m['name'])
+  expect(card.locator('h3 a')).to_have_attribute('href','#/products/'+m['slug'])
+  expect(card.locator('.copy > strong')).to_have_text(price)
+ missing_single='Khối 2 (Sản phẩm): sản phẩm tham chiếu không còn khả dụng; chọn sản phẩm còn khả dụng hoặc bỏ khối này.'
+ missing_group='Khối 4 (Nhóm sản phẩm): sản phẩm tham chiếu không còn khả dụng; thay thế hoặc bỏ sản phẩm không còn khả dụng.'
+ def check_withdrawal(eligible):
+  catalog_members(eligible);stable_withdrawal()
+  for width in (390,1440):
+   guest_ctx=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
+   try:
+    page=guest_ctx.new_page();page.set_default_timeout(12000);errors,writes=capture_browser(guest_ctx,page)
+    page.goto(base+'/#'+public_path)
+    expect(page.get_by_role('heading',name=content_title,exact=True)).to_be_visible()
+    expect(page.get_by_text(content_body,exact=True)).to_be_visible()
+    expect(page.get_by_text(separator,exact=True)).to_be_visible()
+    expect(page.get_by_text(draft_doc['title'],exact=True)).to_have_count(0)
+    sections=page.locator('.commerce-section');expect(sections).to_have_count(2)
+    single=sections.nth(0);group=sections.nth(1)
+    if eligible:
+     expect(single.locator('.catalog-card')).to_have_count(1)
+     assert_card(single.locator('.catalog-card'),target_catalog,target_price)
+     expect(group.locator('.catalog-card')).to_have_count(2)
+     assert_card(group.locator('.catalog-card').nth(0),target_catalog,target_price)
+     assert_card(group.locator('.catalog-card').nth(1),control_catalog,control_price)
+     expect(sections.locator('.degraded')).to_have_count(0)
+    else:
+     expect(single.locator('.degraded')).to_have_text('Gợi ý sản phẩm hiện không khả dụng.')
+     expect(single.locator('.degraded')).to_be_visible()
+     expect(single.locator('.catalog-card, button, a')).to_have_count(0)
+     expect(group.locator('.catalog-card')).to_have_count(1)
+     assert_card(group.locator('.catalog-card'),control_catalog,control_price)
+     expect(page.locator('a[href="#/products/'+target_slug+'"]')).to_have_count(0)
+     for i in (0,1):
+      expect(sections.nth(i)).not_to_contain_text(target_name)
+      expect(sections.nth(i)).not_to_contain_text(target_id)
+      expect(sections.nth(i)).not_to_contain_text(target_price)
+     expect(sections.locator('.warning')).to_have_count(0)
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),width
+    assert not errors and not writes,(width,eligible,errors,writes)
+   finally:guest_ctx.close()
+   # A fresh staff editor, with a real saved dirty draft, distinguishes a
+   # reference-readiness blocker from a disabled unchanged-publication control.
+   editor_ctx=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
+   try:
+    assert editor_ctx.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
+    page=editor_ctx.new_page();page.set_default_timeout(12000);errors,writes=capture_browser(editor_ctx,page)
+    page.goto(base+'/#'+admin_path)
+    expect(page.get_by_label('Tiêu đề',exact=True)).to_have_value(draft_doc['title'])
+    publish=page.get_by_role('button',name='Xuất bản ngay',exact=True)
+    if eligible:
+     expect(publish).to_be_enabled()
+     expect(page.get_by_text(missing_single,exact=True)).to_have_count(0)
+     expect(page.get_by_text(missing_group,exact=True)).to_have_count(0)
+    else:
+     expect(page.get_by_text(missing_single,exact=True)).to_be_visible()
+     expect(page.get_by_text(missing_group,exact=True)).to_be_visible()
+     expect(publish).to_be_disabled()
+     page.get_by_role('link',name='Xem trước bản đã lưu').click()
+     expect(page.get_by_text('Bản xem trước riêng tư',exact=False).first).to_be_visible()
+     expect(page.get_by_role('heading',name=draft_doc['title'],exact=True)).to_be_visible()
+     preview=page.locator('.commerce-section');expect(preview).to_have_count(2)
+     for i in (0,1):
+      expect(preview.nth(i).locator('.warning')).to_have_text('Sản phẩm tham chiếu không khả dụng: '+target_id)
+      expect(preview.nth(i).locator('.warning')).to_be_visible()
+     expect(preview.nth(0).locator('.catalog-card')).to_have_count(0)
+     expect(preview.nth(1).locator('.catalog-card')).to_have_count(1)
+     assert_card(preview.nth(1).locator('.catalog-card'),control_catalog,control_price)
+    assert not errors and not writes,(width,eligible,errors,writes)
+   finally:editor_ctx.close()
+  stable_withdrawal();catalog_members(eligible)
+ check_withdrawal(True)
+ # Normal revision-protected terminal Catalog archive; the reference remains
+ # in editorial snapshots and is suppressed only by current eligibility.
+ prior=current_model();assert prior['status']=='published'
+ archived=staff_json('PUT',model_path,{**model_body,**{k:prior[k] for k in ('name','slug','category','description','price_vnd','stock','image','default_variant_id')},
+  'revision':prior['revision'],'status':'archived'})
+ assert archived['id']==target_id and archived['slug']==target_slug and archived['status']=='archived'
+ assert archived['revision']==prior['revision']+1
+ assert current_model()==archived
+ check_withdrawal(False)
+ assert current_model()==archived
+ print('PASS CNT-CAT-004','390/1440 real Catalog archive; public single degradation and retained mixed control, exact editor blockers and private preview warnings, unchanged editorial live/draft, no browser writes',flush=True)
+ anon.close();ctx.close()
  browser.close()
