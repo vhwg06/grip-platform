@@ -2,6 +2,10 @@
 
 Development implementation of GRIP furniture storefront and staff console: lightweight Svelte 5/TypeScript/Vite frontend, Rust/Axum API, PostgreSQL 17 and Redis 8. The upstream SRS is copied verbatim under [docs/srs](docs/srs). See [acceptance status](docs/ACCEPTANCE.md) for requirement and visual evidence, known gaps and outstanding verification. This is a development candidate, not a certified production release.
 
+## Catalog & product data guide
+
+For product owners, catalog operators, designers and engineers: [GRIP Catalog & Product — Sổ tay mô hình hàng hóa và thiết kế dữ liệu](docs/catalog-product-data-guide.md) explains the implemented schema, property scopes, SKU/Pack semantics, admin workflow, storefront mapping, current API contracts and design-to-catalog examples.
+
 ## Run locally
 
 Requires Docker Engine and Compose. From this repository:
