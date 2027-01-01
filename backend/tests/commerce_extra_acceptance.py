@@ -24,9 +24,28 @@ view=req(guest,"GET",path+"/fulfillment");group=view["groups"][0]
 assert sum(x["quantity"] for x in group["allocations"])==3 and group["slot"]==opt["slots"][0]
 req(other,"GET",path+"/fulfillment",want=404)
 req(other,"GET",path+"/receipt",want=404)
+# ORD-PUB-ACC-003/004: a separate synthetic guest may obtain only the
+# verified public projection, and failure must not disclose order existence.
+private_order_before=req(guest,"GET",path)
+req(other,"GET",path,want=404)
 r=req(other,"POST","/orders/lookup",{"reference":created["code"],"phone":body["phone"]})
 assert r["code"]==created["code"] and "phone" not in r and "delivery_address" not in r and "id" not in r
-req(other,"POST","/orders/lookup",{"reference":created["code"],"phone":"0900009999"},404)
+assert set(r)=={"code","status","created_at","total_vnd","items","fulfillment_groups"}
+assert r["status"]==private_order_before["status"] and r["total_vnd"]==private_order_before["total_vnd"]
+assert r["items"]==[{"name":line["name"],"quantity":line["quantity"],"variant_label":line.get("variant_label")} for line in private_order_before["items"]]
+assert r["fulfillment_groups"]==[{k:g[k] for k in ("label","method","slot","status")} for g in view["groups"]]
+missing_reference="QA-NONEXISTENT-"+uuid.uuid4().hex[:16]
+assert missing_reference!=created["code"] and 5<=len(missing_reference)<=32
+wrong=req(other,"POST","/orders/lookup",{"reference":created["code"],"phone":"0900009999"},404)
+missing=req(other,"POST","/orders/lookup",{"reference":missing_reference,"phone":"0900009999"},404)
+assert wrong==missing=={"error":"Không tìm thấy."}
+assert req(other,"POST","/orders/lookup",{"reference":created["code"],"phone":body["phone"]})==r
+# Public verification never transfers ownership or private receipt access.
+req(other,"GET",path,want=404)
+req(other,"GET",path+"/receipt",want=404)
+req(other,"GET",path+"/fulfillment",want=404)
+assert req(guest,"GET",path)==private_order_before and req(guest,"GET",path+"/fulfillment")==view
+print("PASS ORD-PUB-ACC-003/004: verified public projection, identical mismatch/missing 404, no grant of private access or mutation",flush=True)
 print("PASS private fulfillment + safe lookup + idempotent placement",flush=True)
 receipt=req(guest,"GET",path+"/receipt")
 assert receipt["kind"]=="order_confirmation" and receipt["total_vnd"]==created["total_vnd"] and receipt["items"]==created["items"]

@@ -140,8 +140,57 @@ with sync_playwright() as pw:
   action='Phê duyệt' if r['product_id']=='moc' else 'Từ chối'
   p.get_by_role('button',name=action,exact=True).click()
   if action=='Từ chối':p.get_by_label('Lý do').select_option('off_topic')
-  p.get_by_role('button',name='Xác nhận',exact=True).click()
+  moderation_path='/api/v1/admin/engagement/reviews/'+r['id']+'/moderate'
+  with p.expect_response(lambda response:response.request.method=='POST' and urlsplit(response.url).path==moderation_path) as moderated:
+   p.get_by_role('button',name='Xác nhận',exact=True).click()
+  ack=moderated.value;assert ack.ok
+  assert ack.json()['id']==r['id'] and ack.json()['state']==('published' if action=='Phê duyệt' else 'rejected')
   expect(p.locator('article.queue-row').filter(has_text=r['title'])).to_have_count(0)
+  if action=='Phê duyệt':
+   # ENG-ADM-003: test default queue priority while pending and published
+   # reviews coexist, without adding another order, review or moderation write.
+   pending_fixture=next(x for x in fixtures if x['id']!=r['id'])
+   expect(matched_queue(p,pending_fixture['title'])).to_be_visible()
+   pending_rows=query(staff);published_rows=query(staff,'published')
+   assert pending_rows==[pending_fixture]
+   assert len(published_rows)==1 and published_rows[0]['id']==r['id'] and published_rows[0]['state']=='published'
+   history_at_midpoint={x['id']:req(staff,'GET','/admin/engagement/reviews/'+x['id']+'/history') for x in fixtures}
+   assert history_at_midpoint[pending_fixture['id']]==[] and len(history_at_midpoint[r['id']])==1
+   for width,_,probe,errs in pages:
+    writes=[]
+    def observe_write(request):
+     if request.method not in ('GET','HEAD','OPTIONS') and '/api/v1/admin/engagement/reviews' in urlsplit(request.url).path:
+      writes.append((request.method,urlsplit(request.url).path))
+    probe.on('request',observe_write)
+    try:
+     # Reload directly from the previously used staff route, not a tab click.
+     # The response and rendered queue must both select the same pending row.
+     with probe.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path=='/api/v1/admin/engagement/reviews') as default_read:
+      probe.reload()
+     response=default_read.value;assert response.ok
+     params=parse_qs(urlsplit(response.url).query,keep_blank_values=True)
+     assert params=={'state':['pending'],'limit':['100'],'offset':['0']},params
+     assert response.json()==pending_rows
+     expect(probe.get_by_role('heading',name='Kiểm duyệt đánh giá',exact=True)).to_be_visible()
+     assert probe.url==W+'/#/admin/reviews' and probe.viewport_size=={'width':width,'height':900}
+     assert probe.evaluate('devicePixelRatio')==1
+     expect(probe.get_by_role('searchbox')).to_have_value('')
+     expect(probe.get_by_label('Số sao')).to_have_value('')
+     for label in ('Từ ngày','Đến ngày'):
+      expect(probe.get_by_label(label,exact=True)).to_have_value('')
+     expect(probe.get_by_role('button',name='Chờ duyệt',exact=True)).to_have_attribute('aria-pressed','true')
+     for label in ('Đã đăng','Đã từ chối','Đã ẩn'):
+      expect(probe.get_by_role('button',name=label,exact=True)).to_have_attribute('aria-pressed','false')
+     expect(probe.locator('article.queue-row')).to_have_count(1)
+     pending_row=matched_queue(probe,pending_fixture['title'])
+     expect(pending_row.get_by_text('Chờ duyệt',exact=True)).to_be_visible()
+     expect(probe.locator('article.queue-row').filter(has_text=r['title'])).to_have_count(0)
+     original(pending_row,pending_fixture);fits(probe)
+     assert not writes,writes
+     assert query(staff)==pending_rows and query(staff,'published')==published_rows
+     assert all(req(staff,'GET','/admin/engagement/reviews/'+x['id']+'/history')==history_at_midpoint[x['id']] for x in fixtures)
+     results.append({'case':'ENG-ADM-003 mixed-state default queue','width':width,'height':900,'dpr':1,'route':'/admin/reviews','pending_product':pending_fixture['product_id'],'published_product':r['product_id'],'default_query':params,'exact_pending_only':True,'published_not_in_queue':True,'no_new_moderation_write':True,'authority_unchanged':True})
+    finally:probe.remove_listener('request',observe_write)
  for width,c,p,errs in pages:
   p.reload();expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá')).to_be_visible()
   for r in fixtures:

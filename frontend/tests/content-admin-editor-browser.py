@@ -85,5 +85,37 @@ with sync_playwright() as pw:
    p.evaluate('window.scrollTo(0,0)')
    p.screenshot(path=str(Path(evidence)/f'editor-{width}.png'),full_page=True)
   print('PASS',width,'focused editor, reorder/focus, removal confirmation, publish guards, live versus draft, private preview',flush=True)
+  # CNT-BLK-001/002: add one missing canonical semantic type through the normal editor.
+  # Markup-looking author text is deliberately harmless; it must remain literal.
+  prior=live.json();literal='Synthetic ghi chú <em data-grip-qa-literal>nội dung</em>'
+  add('callout')
+  callout_editor=p.locator('.active-block')
+  expect(callout_editor).to_contain_text('Ghi chú')
+  callout_editor.locator('textarea').fill(literal)
+  p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
+  expect(p.get_by_role('status').filter(has_text='Đã lưu bản nháp.')).to_be_visible()
+  assert anon.request.get(base+'/api/v1/content/'+slug).json()==prior
+  p.get_by_role('link',name='Xem trước bản đã lưu').click()
+  expect(p.get_by_text('Bản xem trước riêng tư',exact=False).first).to_be_visible()
+  expect(p.locator('aside.callout')).to_have_text(literal)
+  expect(p.locator('[data-grip-qa-literal]')).to_have_count(0)
+  assert anon.request.get(base+'/api/v1/content/'+slug).json()==prior
+  p.get_by_role('link',name='Quay lại bản nháp').click()
+  p.get_by_role('button',name='Xuất bản ngay',exact=True).click()
+  expect(p.get_by_role('button',name='Hủy',exact=True)).to_be_focused()
+  p.get_by_role('button',name='Xác nhận',exact=True).click()
+  expect(p.get_by_role('status').filter(has_text='Đã cập nhật trạng thái xuất bản.')).to_be_visible()
+  after=anon.request.get(base+'/api/v1/content/'+slug);assert after.status==200
+  assert after.json()['title']==title+' draft revised'
+  assert after.json()['blocks']==prior['blocks']+[{'kind':'callout','value':literal}]
+  guest=anon.new_page();guest.set_viewport_size({'width':width,'height':900})
+  guest_errors=[];guest.on('pageerror',lambda e:guest_errors.append(str(e)))
+  guest.goto(base+'/#/content/'+slug)
+  expect(guest.get_by_role('heading',name=title+' draft revised',exact=True)).to_be_visible()
+  expect(guest.locator('aside.callout')).to_have_text(literal)
+  expect(guest.locator('[data-grip-qa-literal]')).to_have_count(0)
+  assert not errors and not guest_errors,(errors,guest_errors)
+  guest.close()
+  print('PASS CNT-BLK-001/002',width,'semantic callout authored, saved, private-previewed and published via normal editor; exact ordered public blocks and literal text',flush=True)
   anon.close();ctx.close()
  browser.close()
