@@ -89,6 +89,89 @@ def rows_match(page,expected,foreign):
         expect(page.locator('.gr-commerce')).not_to_contain_text(order['code'])
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
+def assert_no_prior_owner_projection(page,orders):
+    main=page.locator('#grip-main')
+    expect(main).to_be_visible()
+    assert main.evaluate("""(host,prior)=>{
+      const text=host.innerText,links=new Set(prior.map(o=>'#/orders/'+o.id));
+      return !prior.some(o=>text.includes(o.code))&&![...host.querySelectorAll('a[href]')].some(a=>links.has(a.getAttribute('href')));
+    }""",[{'code':o['code'],'id':o['id']} for o in orders]),'Former owner code or detail navigation remained visible'
+
+def switch_same_browser(page,prior,foreign,oldest,reads,writes,errors):
+    # Same browser context throughout. Allow normal authentication operations
+    # but never order, review or other business mutations during the switch.
+    context=page.context
+    start=len(reads);session_writes=[]
+    def observe_session(request):
+        path=urlsplit(request.url).path
+        if path.startswith('/api/v1/') and request.method not in ('GET','HEAD','OPTIONS'):
+            session_writes.append((request.method,path))
+    def auth_response(path,method):
+        return lambda response:urlsplit(response.url).path==path and response.request.method==method
+    page.on('request',observe_session)
+    page.goto(web+'/#/account/security')
+    expect(page.get_by_role('heading',name='Đăng nhập & bảo mật',level=1,exact=True)).to_be_visible()
+    signout=page.locator('.panel').filter(has=page.get_by_role('heading',name='Đăng xuất',level=3,exact=True))
+    with page.expect_response(auth_response('/api/v1/auth/session','DELETE')) as logout:
+        signout.get_by_role('button',name='Đăng xuất',exact=True).click()
+    assert logout.value.status==204
+    expect(page).to_have_url(web+'/#/account/sign-in')
+    expect(page.get_by_role('heading',name='Đăng nhập',exact=True)).to_be_visible()
+    assert_no_prior_owner_projection(page,prior)
+    # Observe actual rendered stale owner projections throughout the guest/B
+    # transitions, without recording any order, credential or cookie values.
+    page.evaluate("""prior=>{
+      const main=document.querySelector('#grip-main');
+      const codes=prior.map(o=>o.code),links=new Set(prior.map(o=>'#/orders/'+o.id));
+      let stale=false;
+      const check=()=>{
+        const text=main.innerText;
+        if(codes.some(code=>text.includes(code))||[...main.querySelectorAll('a[href]')].some(a=>links.has(a.getAttribute('href'))))stale=true;
+      };
+      const observer=new MutationObserver(check);
+      observer.observe(main,{childList:true,subtree:true,characterData:true,attributes:true});
+      check();
+      window.__qaPriorOwnerProjection={finish:()=>{check();observer.disconnect();return stale}};
+    }""",[{'code':o['code'],'id':o['id']} for o in prior])
+    with page.expect_response(response_for()) as guest:
+        page.goto(web+'/#/orders')
+    assert guest.value.status==200
+    assert_page(guest.value,[],None)
+    expect(page.get_by_role('heading',name='Đơn hàng của tôi',level=1,exact=True)).to_be_visible()
+    expect(page.get_by_role('heading',name='Bạn chưa có đơn hàng',exact=True)).to_be_visible()
+    expect(page.locator('.order-list>li')).to_have_count(0)
+    expect(page.get_by_role('button',name='Xem thêm đơn hàng',exact=True)).to_have_count(0)
+    assert_no_prior_owner_projection(page,prior)
+    # The former owner's exact route cannot reopen private detail after logout.
+    denied_path='/api/v1/orders/'+oldest['id']
+    with page.expect_response(lambda r:r.request.method=='GET' and urlsplit(r.url).path==denied_path) as denied:
+        page.goto(web+'/#/orders/'+oldest['id'])
+    assert denied.value.status==404
+    expect(page.get_by_role('heading',name='Chưa tải được đơn hàng',level=1,exact=True)).to_be_visible()
+    expect(page.locator('.order-commercial-summary')).to_have_count(0)
+    assert_no_prior_owner_projection(page,prior)
+    # Actual B login into the same context, not another clean browser. The
+    # exact owner-bound Account overview and canonical list must both be B1.
+    with page.expect_response(auth_response('/api/v1/auth/login','POST')) as switched:
+        recent_list=login_page(page,B_AUTH,foreign,None)
+    assert switched.value.status==200 and switched.value.json()['email'].casefold()==B_AUTH['email'].casefold()
+    assert page.context is context
+    assert_no_prior_owner_projection(page,prior)
+    with page.expect_response(response_for()) as current:
+        recent_list.get_by_role('link',name='Xem đơn hàng của tôi',exact=True).click()
+    assert current.value.status==200
+    assert_page(current.value,foreign,None)
+    rows_match(page,foreign,prior)
+    expect(page.get_by_role('button',name='Xem thêm đơn hàng',exact=True)).to_have_count(0)
+    assert_no_prior_owner_projection(page,prior)
+    assert page.evaluate("""()=>{const guard=window.__qaPriorOwnerProjection;if(!guard)return false;const stale=guard.finish();delete window.__qaPriorOwnerProjection;return !stale}"""),'Prior owner projection appeared after logout or observer lost'
+    assert reads[start:]==[(PAGE_PATH,page_query()),(PAGE_PATH,page_query(limit='2')),(PAGE_PATH,page_query())]
+    assert session_writes==[('DELETE','/api/v1/auth/session'),('POST','/api/v1/auth/login')]
+    assert not writes and not errors
+    page.remove_listener('request',observe_session)
+    print(f'PASS ORD-PUB-ACC-001 {page.viewport_size["width"]}: same browser A sign-out, guest empty and old detail denied, B own recent/list only, no former-owner projection or business mutation',flush=True)
+
+
 def observe(page):
     reads=[];writes=[];errors=[]
     def request(r):
@@ -222,6 +305,7 @@ with sync_playwright() as pw:
         expect(page.get_by_role('button',name='Xem thêm đơn hàng',exact=True)).to_be_enabled()
         assert reads==wanted+[(PAGE_PATH,page_query())],reads
         assert not writes and not errors,(writes,errors)
+        switch_same_browser(page,expected,foreign,oldest,reads,writes,errors)
         page.close()
 
         # A different browser context/account must see only its own order;
