@@ -5,9 +5,9 @@ export class ApiError extends Error {
   constructor(public status: number, message: string, public body?:unknown) { super(message); }
 }
 
-export async function api<T>(path: string, method = 'GET', payload?: unknown, captureConflict=false): Promise<T> {
+export async function api<T>(path: string, method = 'GET', payload?: unknown, captureConflict=false, signal?:AbortSignal): Promise<T> {
   const response = await fetch(apiBase + path, {
-    method, credentials: 'include',
+    method, credentials: 'include', ...(signal?{signal}:{}),
     headers: payload === undefined ? { Accept: 'application/json' } : { Accept: 'application/json', 'Content-Type': 'application/json' },
     body: payload === undefined ? undefined : JSON.stringify(payload),
   });

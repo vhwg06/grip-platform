@@ -58,4 +58,20 @@
 .contextual-save{position:relative;min-width:0}.contextual-save .trigger,.save-state button,.save-state a{font-family:inherit;cursor:pointer}.trigger{border:1px solid var(--line);border-radius:8px;background:var(--surface);min-height:44px;color:var(--ink);padding:0 16px;font-size:14px}.trigger:disabled{opacity:.6;cursor:not-allowed}.listing .trigger{min-height:36px;color:var(--accent)}
 .save-state{z-index:55;position:fixed;width:min(320px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;min-height:220px;padding:15px 15px 15px;margin:0;background:var(--subtle);border:1px solid var(--line);border-radius:8px;color:var(--ink);text-align:left;overflow-wrap:anywhere}.pdp .save-state{min-height:230px}.save-state:focus{outline:0}.save-state small,.save-state footer{font:500 13px/18px var(--font-sans,Geist,sans-serif);color:var(--muted)}.save-state h3{font:600 27px/32px var(--font-sans,Geist,sans-serif);letter-spacing:-.6px;margin:10px 0 0}.save-state p{font:400 16px/22px var(--font-sans,Geist,sans-serif);color:var(--muted);margin:0}.choices{display:flex;gap:20px;align-items:center;margin-top:22px}.choices button,.choices a{border-radius:8px;padding:0 13px;min-height:40px;color:var(--surface);background:var(--accent);border:1px solid transparent;text-align:left;font-size:12px;text-decoration:none;display:inline-flex;align-items:center}.auth .choices button{width:164px}.choices .saved{width:110px;color:var(--ink);background:transparent;border-color:var(--line)}.choices a{width:126px;color:var(--accent);background:var(--surface);border-color:var(--line)}.save-state footer{margin-top:16px} .back small,.back footer,.back-other small,.back-other footer{color:#24694d}.back-other h3{font-size:22px;line-height:28px}.back-other .reason{font-size:13px;line-height:18px}.failed{background:#f7eae6;border-color:#eabdb3}.failed small{color:#ad3428}.failed h3{font-size:22px}.failed .reason{font-size:13px}.failed .choices button{min-width:110px}.save-notice{display:block;color:var(--muted);font-size:12px}.short{display:none}
 @media(max-width:759px){.save-state,.pdp .save-state{width:min(350px,calc(100vw - 16px));min-height:144px;padding:10px 15px 0}.listing .save-state{max-width:342px}.save-state h3{margin-top:3px;font-size:26px;line-height:32px}.save-state p:not(.reason),.long{display:none}.short{display:inline}.choices{margin-top:0;gap:12px}.auth .choices button{width:160px}.choices .saved{width:100px}.save-state footer{margin-top:10px}.save-state.failed,.pdp .save-state.failed{min-height:180px} .save-state.failed h3,.save-state.back-other h3{font-size:22px;line-height:28px}.failed .choices{margin-top:16px}}
+/* Native PDP Save states 1005:10615/10622 and 1005:10629/10635.
+   Keep the real scoped dialog and flow; match the vector panel roles and
+   relative control anchors, using the existing Geist face. The exported glyphs
+   have no font metadata; 28px/600 was calibrated against both title paths. */
+.pdp .save-state:is(.auth,.back){border-radius:10px}
+.pdp .save-state:is(.auth,.back)>small{display:block;font:500 13px/18px var(--font);letter-spacing:.1px;padding-top:2px}
+.pdp .save-state:is(.auth,.back)>h3{font:600 28px/36px var(--font);letter-spacing:-.2px;margin:8px 0 0}
+.pdp .save-state:is(.auth,.back)>.choices{flex-wrap:wrap;margin-top:24px}
+.pdp .save-state:is(.auth,.back)>footer{font:500 13px/18px var(--font);letter-spacing:.2px;margin-top:19px}
+.pdp .save-state.back>small,.pdp .save-state.back>footer{color:var(--success)}
+@media(max-width:759px){
+ .pdp .save-state:is(.auth,.back)>small{padding-top:3px}
+ .pdp .save-state:is(.auth,.back)>h3{margin-top:2px}
+ .pdp .save-state:is(.auth,.back)>.choices{margin-top:2px}
+ .pdp .save-state:is(.auth,.back)>footer{line-height:16px;margin-top:14px}
+}
 </style>

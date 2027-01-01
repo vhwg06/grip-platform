@@ -30,8 +30,35 @@ with sync_playwright() as pw:
  result['exact_auth_return']={'route':'/products/moc','writes':writes.copy()}
  p.goto(base+'/#/products/noma');p.get_by_role('button',name='Lưu sản phẩm',exact=True).click();p.get_by_role('button',name='Đã lưu',exact=True).wait_for()
  p.goto(base+'/#/account/saved')
+ created_ids=set()
+ expected_default=[{'product_id':'moc','variant_id':'natural'},{'product_id':'noma','variant_id':'natural'}]
  for name in ['Phòng khách','Bàn làm việc']:
-  p.get_by_role('button',name='+ Tạo danh sách',exact=True).click();dialog=p.get_by_role('dialog',name='Tạo danh sách mới',exact=True);dialog.get_by_label('Tên danh sách').fill(name);dialog.get_by_role('button',name='Tạo danh sách',exact=True).click();p.wait_for_url('**/#/saved?list=*');p.get_by_role('navigation',name='Danh sách').get_by_role('link',name='Đã lưu').click()
+  p.get_by_role('button',name='+ Tạo danh sách',exact=True).click()
+  dialog=p.get_by_role('dialog',name='Tạo danh sách mới',exact=True);dialog.get_by_label('Tên danh sách').fill(name)
+  # The earlier wildcard also matched #/saved?list=default on the second
+  # iteration. Wait for the real successful create response and its exact
+  # unique named-list route before returning to the default hub.
+  with p.expect_response(lambda r:r.request.method=='POST' and r.url==base+'/api/v1/engagement/lists') as created:
+   dialog.get_by_role('button',name='Tạo danh sách',exact=True).click()
+  response=created.value;assert response.status==201
+  result_list=response.json();list_id=result_list['id']
+  assert result_list['name']==name and not result_list['is_default'] and list_id and list_id!='default' and list_id not in created_ids
+  created_ids.add(list_id)
+  expect(p).to_have_url(base+'/#/saved?list='+list_id)
+  rail=p.get_by_role('navigation',name='Danh sách')
+  named=rail.locator('a[href="#/saved?list='+list_id+'"]')
+  expect(named).to_have_attribute('aria-current','page');expect(named).to_contain_text(name)
+  expect(p.get_by_text('Đang tải danh sách…')).to_have_count(0)
+  r=p.request.get(base+'/api/v1/engagement/lists');assert r.ok
+  lists=r.json();new=next(x for x in lists if x['id']==list_id)
+  assert new['name']==name and new['selections']==[] and new['share_ref'] is None
+  default=rail.get_by_role('link',name='Đã lưu')
+  default.click();expect(p).to_have_url(base+'/#/saved?list=default')
+  expect(default).to_have_attribute('aria-current','page')
+  expect(p.get_by_text('Đang tải danh sách…')).to_have_count(0)
+  r=p.request.get(base+'/api/v1/engagement/lists');assert r.ok
+  assert next(x for x in r.json() if x['id']=='default')['selections']==expected_default
+  expect(p.locator('.hub-cards article h3')).to_have_text(['Ghế băng Mộc','Ghế băng Noma'])
  for w,h in [(1440,980),(390,1120)]:
   p.set_viewport_size({'width':w,'height':h});p.get_by_role('heading',name='Ghế băng Mộc').wait_for()
   expect(p.get_by_text('Đang tải danh sách…')).to_have_count(0);p.evaluate('document.fonts.ready');imgs=p.locator('.hub-cards article:visible img');expect(imgs).to_have_count(2 if w==1440 else 1)

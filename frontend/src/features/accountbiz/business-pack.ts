@@ -2,6 +2,20 @@ import {configurationWithoutPack,packName} from '../commerce/purchase-labels.ts'
 import type {Line,CurrentHandoffLine,PackDetails} from './b2b-api';
 import type {ProductSelection} from '../commerce/domain';
 
+type PublicHandoffProduct={id:string;variants:readonly {id:string;sku?:string;image?:string|null}[]};
+
+// Catalog canonical variant.image already includes the server-owned ProductModel
+// primary fallback. Only a public static asset for the exact current SKU is
+// eligible; never borrow a different variant/model/quote's image.
+function currentHandoffImage(line:CurrentHandoffLine,products:readonly PublicHandoffProduct[]):string|undefined{
+ const exact=products.filter(p=>p.id===line.product_id);
+ if(exact.length!==1)return;
+ const variants=exact[0].variants.filter(v=>v.id===line.variant_id);
+ if(variants.length!==1||variants[0].sku!==line.sku)return;
+ const image=variants[0].image;
+ return typeof image==='string'&&/^\/assets\/[\w./-]+\.(?:png|jpe?g|webp|avif|gif|svg)$/i.test(image)&&!image.includes('//')&&!image.split('/').some(p=>p==='..'||p==='.')?image:undefined;
+}
+
 type PackLine={name:string;label:string;quantity:number;pack?:string|null;pack_details?:PackDetails|null};
 /** Only the server-owned structured reference may establish a selling/base unit. */
 function packDetails(pack?:PackDetails|null):PackDetails|undefined {
@@ -28,7 +42,7 @@ export function businessUnitLabel(pack?:string|null,details?:PackDetails|null):s
  * The cart shows current pack/reference facts; the purchase quantity and
  * historical quote facts remain separate; the cart uses current price and never expands pack quantity.
  */
-export function handoffSelections(quoted:readonly Line[],current:readonly CurrentHandoffLine[]):ProductSelection[]{
+export function handoffSelections(quoted:readonly Line[],current:readonly CurrentHandoffLine[],publicProducts:readonly PublicHandoffProduct[]=[]):ProductSelection[]{
  if(quoted.length!==current.length)throw Error('Dòng sản phẩm trong báo giá hiện không còn khả dụng.');
  const seen=new Set<string>();
  return quoted.map(line=>{
@@ -37,6 +51,7 @@ export function handoffSelections(quoted:readonly Line[],current:readonly Curren
   if(matches.length!==1||seen.has(key)||!v||v.sku!==line.sku||v.quantity!==line.quantity)throw Error('Cấu hình hoặc số lượng trong báo giá không còn khớp.');
   seen.add(key);
   if(typeof v.pack!=='string'||!Number.isSafeInteger(v.current_unit_price_vnd)||v.current_unit_price_vnd<0)throw Error('Chưa xác minh được quy cách hiện tại. Vui lòng thử lại.');
-  return {id:line.product_id,variantId:line.variant_id,name:v.name,price:v.current_unit_price_vnd,quantity:line.quantity,variant:v.label,configuration:v.label,pack:v.pack,packDetails:v.pack_details??null};
+  const image=currentHandoffImage(v,publicProducts);
+  return {id:line.product_id,variantId:line.variant_id,name:v.name,price:v.current_unit_price_vnd,quantity:line.quantity,variant:v.label,configuration:v.label,pack:v.pack,packDetails:v.pack_details??null,...(image?{image}:{})};
  });
 }

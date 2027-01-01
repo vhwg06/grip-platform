@@ -22,6 +22,7 @@ export function matchesScheduleFilter(row:Pick<RecordItem,'publish_at'|'unpublis
   return true;
 }
 export type ScheduleFieldErrors={publish:string;unpublish:string};
+export const SCHEDULE_ORDER_ERROR='Thời điểm gỡ phải sau thời điểm xuất bản.';
 /** A scheduled publication consumes a saved working revision just like
  * Publish now; a scheduled unpublish only affects the current live item. */
 export function schedulePublicationBlockers(publishAt:string|null,readinessIssues:readonly string[]):readonly string[]{
@@ -34,7 +35,7 @@ export function scheduleFieldErrors(publishAt:string,unpublishAt:string,status:S
  const publish=p===null?'':!Number.isFinite(p)?'Chọn thời điểm xuất bản hợp lệ.':p<=now?'Thời điểm xuất bản phải nằm trong tương lai.':'';
  let unpublish=u===null?'':!Number.isFinite(u)?'Chọn thời điểm gỡ hợp lệ.':u<=now?'Thời điểm gỡ phải nằm trong tương lai.':'';
  if(!unpublish&&u!==null){
-  if(p!==null&&!publish&&u<=p)unpublish='Thời điểm gỡ phải sau thời điểm xuất bản.';
+  if(p!==null&&!publish&&u<=p)unpublish=SCHEDULE_ORDER_ERROR;
   else if(p===null&&status!=='published')unpublish='Nội dung chưa xuất bản. Chọn thời điểm xuất bản hoặc bỏ giờ gỡ.';
  }
  return {publish,unpublish};

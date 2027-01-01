@@ -99,7 +99,7 @@
    return {rows:list,detail:d};
   });
  }
- onMount(()=>{loadMembership();return()=>{membershipLoader.cancel();requestLoader.cancel();handoffAttempt.invalidate();decisionAttempt.invalidate();intakeAttempt.invalidate();resetProposalNavigation();};});
+ onMount(()=>{loadMembership();return()=>{membershipLoader.cancel();requestLoader.cancel();handoffAttempt.invalidate();handoffImageRead?.abort();decisionAttempt.invalidate();intakeAttempt.invalidate();resetProposalNavigation();};});
  $effect(()=>{if(mounted){void load(page,id,active?.id??'');return()=>requestLoader.cancel();}});
  function choose(v:string){if(busy)return;active=businesses.find(b=>b.id===v)??null;if($viewer&&active)mem.chooseContext($viewer.id,active.id)}
  async function submit(e:SubmitEvent){
@@ -143,9 +143,10 @@
  }
  let replacementSnapshot=$state<string|null>(null);
  const handoffAttempt=createHandoffAttemptGuard();
+ let handoffImageRead:AbortController|null=null;
  const decisionAttempt=createHandoffAttemptGuard();
  const intakeAttempt=createHandoffAttemptGuard();
- function cancelHandoffConfirmation(){handoffAttempt.invalidate();action='';replacementSnapshot=null;}
+ function cancelHandoffConfirmation(){handoffAttempt.invalidate();handoffImageRead?.abort();action='';replacementSnapshot=null;}
  function checkHandoffCart(confirmation:string|null){
   const lines=get(cartLines);
   const decision=handoffCartGate(lines,get(pendingAdds).length,confirmation);
@@ -159,24 +160,35 @@
   }
   return true;
  }
- async function checkout(confirmed:boolean){if(busy||!detail?.handoff||!quotation||detail.handoff.order_id)return;
+ async function checkout(confirmed:boolean){if(busy||!$viewer||!detail?.handoff||!quotation||detail.handoff.order_id)return;
   const h=detail.handoff;const quote=detail.quotations.find(q=>q.id===h.quotation_id);if(!quote||quote.status!=='accepted')return;
   if(confirmed&&(action!=='replace'||replacementSnapshot===null))return;
   const confirmation=confirmed?replacementSnapshot:null;
   err='';handoffProblem=null;
   if(!checkHandoffCart(confirmation))return;
-  busy=true;const origin=id,requestId=detail.request.id,attempt=handoffAttempt.start();
+  busy=true;const origin=id,requestId=detail.request.id,attempt=handoffAttempt.start(),actor=$viewer?.id,business=active?.id,route=url.pathname+url.search;
   const currentIntent=()=>{
    const d=detail;
-   return handoffAttempt.current(attempt)&&id===origin&&!!d&&d.request.id===requestId&&d.handoff?.id===h.id&&d.handoff.quotation_id===quote.id&&!d.handoff.order_id&&
+   return handoffAttempt.current(attempt)&&id===origin&&url.pathname+url.search===route&&$viewer?.id===actor&&active?.id===business&&!!d&&d.request.id===requestId&&d.handoff?.id===h.id&&d.handoff.quotation_id===quote.id&&!d.handoff.order_id&&
     d.quotations.some(q=>q.id===quote.id&&q.status==='accepted')&&
     (!confirmed||(action==='replace'&&replacementSnapshot===confirmation));
   };
-  try{const current=await svc.currentHandoff(requestId);if(!currentIntent())return;
+  try{
+   // Current public Catalog media is optional presentation, not purchase
+   // authority. Bound and cancel its read; the mandatory handoff read follows
+   // so stock, price and exact SKU are verified after any media lookup delay.
+   const imageRead=new AbortController();handoffImageRead=imageRead;
+   const deadline=setTimeout(()=>imageRead.abort(),5000);
+   let projection:Awaited<ReturnType<typeof savedProjection>>=[];
+   try{projection=await savedProjection(quote.lines.map(l=>l.product_id),true,imageRead.signal);}
+   catch{/* Optional public media unavailable; continue to the mandatory read. */}
+   finally{clearTimeout(deadline);imageRead.abort();if(handoffImageRead===imageRead)handoffImageRead=null;}
+   if(!currentIntent()||!checkHandoffCart(confirmation))return;
+   const current=await svc.currentHandoff(requestId);if(!currentIntent())return;
    // Replacement consent covers the exact observed cart, including changes
-   // while the current availability check ran, and never unresolved Add intents.
+   // while both reads ran, and never unresolved Add intents.
    if(!checkHandoffCart(confirmation))return;
-   purchaseHandoff({businessId:h.business_id,businessName:businesses.find(b=>b.id===h.business_id)?.name,handoffId:h.id,quotationRef:quote.id,returnTo:'/business/request/'+encodeURIComponent(requestId)},handoffSelections(quote.lines,current.lines),confirmation!==null);
+   purchaseHandoff({businessId:h.business_id,businessName:businesses.find(b=>b.id===h.business_id)?.name,handoffId:h.id,quotationRef:quote.id,returnTo:'/business/request/'+encodeURIComponent(requestId)},handoffSelections(quote.lines,current.lines,projection),confirmation!==null);
    cancelHandoffConfirmation();
   }catch(e){if(!currentIntent())return;
    cancelHandoffConfirmation();const shortages=e instanceof ApiError&&e.status===409?parseHandoffShortages(e.body,quote.lines):null;
