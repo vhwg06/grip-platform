@@ -661,4 +661,143 @@ with sync_playwright() as pw:
  assert current_model()==archived
  print('PASS CNT-CAT-004','390/1440 real Catalog archive; public single degradation and retained mixed control, exact editor blockers and private preview warnings, unchanged editorial live/draft, no browser writes',flush=True)
  anon.close();ctx.close()
+ # CNT-SEO-001 / CNT-ADM-EDT-006: an occupied public slug must reject
+ # save without losing unsaved edits, but correction to an unused slug
+ # permits a new explicit save. Publication alone changes the public route.
+ for width in (390,1440):
+  ctx=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
+  anon=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1)
+  assert ctx.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
+  key_slug=f'{key}-{width}'
+  def collision_article(role):
+   doc={'title':f'Synthetic slug owner {role} {key_slug}','slug':f'slug-owner-{role}-{key_slug}',
+    'summary':'Synthetic local slug fixture','kind':'article','tags':[],
+    'blocks':[{'kind':'paragraph','value':f'Synthetic original {role} body {key_slug}'}],
+    'seo_title':'','seo_description':''}
+   created=staff_json('POST','/admin/content',doc)
+   row=staff_json('POST','/admin/content/'+created['id']+'/publish',{'revision':created['revision']})
+   assert row['status']=='published' and row['has_draft_changes'] is False
+   return row,doc
+  a,a_doc=collision_article('a')
+  b,b_doc=collision_article('b')
+  assert a['id']!=b['id'] and a['slug']!=b['slug']
+  a_path='/admin/content/'+a['id'];b_path='/admin/content/'+b['id']
+  a_public='/content/'+a['slug'];b_public='/content/'+b['slug']
+  old_a=guest_json(a_public);old_b=guest_json(b_public)
+  assert old_a['id']==a['id'] and old_b['id']==b['id']
+  assert old_a['blocks']==a_doc['blocks'] and old_b['blocks']==b_doc['blocks']
+  new_slug=f'slug-corrected-{key_slug}'
+  new_public='/content/'+new_slug
+  changed_title=f'Synthetic corrected draft title {key_slug}'
+  changed_summary=f'Synthetic corrected summary {key_slug}'
+  changed_body=f'Synthetic corrected draft body {key_slug}'
+  desired={**a_doc,'slug':new_slug,'title':changed_title,'summary':changed_summary,
+   'blocks':[{'kind':'paragraph','value':changed_body}]}
+  occupied={**desired,'slug':b['slug']}
+  def assert_discovery(a_expected):
+   rows=guest_json('/content')
+   assert [r for r in rows if r['id']==a['id'] or r['slug'] in (a['slug'],new_slug)]==[a_expected]
+   assert [r for r in rows if r['id']==b['id'] or r['slug']==b['slug']]==[old_b]
+  def old_live_unchanged():
+   assert guest_json(a_public)==old_a and guest_json(b_public)==old_b
+   assert anon.request.get(base+'/api/v1'+new_public).status==404
+   assert_discovery(old_a)
+   assert staff_json('GET',b_path)==b
+  old_live_unchanged()
+  p=ctx.new_page();guest=anon.new_page()
+  p.set_default_timeout(12000);guest.set_default_timeout(12000)
+  errors=[];writes=[]
+  for current_page in (p,guest):current_page.on('pageerror',lambda e:errors.append(str(e)))
+  readonly_posts={'/api/v1/promotions/catalog-prices','/api/v1/cart/eligibility'}
+  def observe(req):
+   path=urlsplit(req.url).path
+   if path.startswith('/api/v1/') and req.method not in ('GET','HEAD','OPTIONS') and not (req.method=='POST' and path in readonly_posts):
+    writes.append((req.method,path,req.post_data_json))
+  p.on('request',observe);guest.on('request',observe)
+  def public_page(path,doc=None):
+   def list_get(response):return response.request.method=='GET' and urlsplit(response.url).path=='/api/v1/content'
+   with guest.expect_response(list_get) as list_response:
+    if guest.url==base+'/#'+path:guest.reload()
+    else:guest.goto(base+'/#'+path)
+   assert list_response.value.status==200
+   if doc is None:
+    expect(guest.get_by_role('heading',name='Nội dung không khả dụng',exact=True)).to_be_visible()
+    expect(guest.get_by_role('link',name='Trở lại Ý tưởng',exact=True)).to_be_visible()
+    expect(guest.get_by_text(changed_body,exact=True)).to_have_count(0)
+   else:
+    expect(guest.get_by_role('heading',name=doc['title'],exact=True)).to_be_visible()
+    expect(guest.get_by_text(doc['blocks'][0]['value'],exact=True)).to_be_visible()
+  def matches(method,path):
+   return lambda response:response.request.method==method and urlsplit(response.url).path=='/api/v1'+path
+  p.goto(base+'/#'+a_path)
+  title_field=p.get_by_label('Tiêu đề',exact=True)
+  slug_field=p.get_by_label('Slug (đường dẫn công khai)',exact=True)
+  summary_field=p.get_by_label('Giới thiệu',exact=True)
+  expect(title_field).to_have_value(a['title']);expect(slug_field).to_have_value(a['slug'])
+  p.get_by_role('button',name='Sửa khối 1',exact=True).click()
+  active=p.locator('.active-block textarea')
+  expect(active).to_have_value(a_doc['blocks'][0]['value'])
+  title_field.fill(changed_title);summary_field.fill(changed_summary);active.fill(changed_body)
+  slug_field.fill(b['slug'])
+  save=p.get_by_role('button',name='Lưu bản nháp',exact=True)
+  expect(save).to_be_enabled()
+  with p.expect_response(matches('PUT',a_path)) as rejected:save.click()
+  assert rejected.value.status==409 and rejected.value.json()=={'error':'Slug đã thuộc về nội dung khác.'}
+  alert=p.locator('.operation-error[role=alert]')
+  expect(alert.get_by_text('Slug đã thuộc về nội dung khác.',exact=True)).to_be_visible()
+  def assert_local(slug):
+   expect(title_field).to_have_value(changed_title)
+   expect(summary_field).to_have_value(changed_summary)
+   expect(slug_field).to_have_value(slug)
+   expect(active).to_be_visible();expect(active).to_have_value(changed_body)
+  assert_local(b['slug'])
+  expected=[('PUT','/api/v1'+a_path,{**occupied,'revision':a['revision']})]
+  assert writes==expected and staff_json('GET',a_path)==a
+  old_live_unchanged();public_page(a_public,old_a);public_page(b_public,old_b);public_page(new_public)
+  assert writes==expected and not errors
+  # Correction must not discard/reload the current editor or retry automatically.
+  slug_field.fill(new_slug);assert_local(new_slug)
+  assert writes==expected and staff_json('GET',a_path)==a
+  old_live_unchanged()
+  print('PROBE CNT-SEO-001/CNT-ADM-EDT-006',width,'actual occupied slug409 exact reason, unsaved entered fields retained, both snapshots unchanged; corrected unique slug and explicit save enabled:',save.is_enabled(),flush=True)
+  expect(save).to_be_enabled()
+  with p.expect_response(matches('PUT',a_path)) as saved_response:save.click()
+  assert saved_response.value.status==200
+  expect(p.get_by_role('status').filter(has_text='Đã lưu bản nháp.')).to_be_visible()
+  saved=saved_response.value.json()
+  assert saved['id']==a['id'] and saved['revision']==a['revision']+1 and saved['status']=='published'
+  assert saved['has_draft_changes'] is True and all(saved[k]==v for k,v in desired.items())
+  assert staff_json('GET',a_path)==saved
+  expected.append(('PUT','/api/v1'+a_path,{**desired,'revision':a['revision']}))
+  assert writes==expected
+  old_live_unchanged()
+  p.get_by_role('link',name='Xem trước bản đã lưu').click()
+  expect(p.get_by_text('Bản xem trước riêng tư',exact=False).first).to_be_visible()
+  expect(p.get_by_role('heading',name=changed_title,exact=True)).to_be_visible()
+  expect(p.get_by_text(changed_body,exact=True)).to_be_visible()
+  expect(p.get_by_text(changed_summary,exact=True)).to_be_visible()
+  old_live_unchanged();public_page(a_public,old_a);public_page(new_public)
+  p.get_by_role('link',name='Quay lại bản nháp').click()
+  expect(title_field).to_have_value(changed_title);expect(slug_field).to_have_value(new_slug)
+  assert writes==expected
+  publish=p.get_by_role('button',name='Xuất bản ngay',exact=True)
+  publish.click();expect(p.get_by_role('button',name='Hủy',exact=True)).to_be_focused()
+  assert writes==expected;old_live_unchanged()
+  with p.expect_response(matches('POST',a_path+'/publish')) as published:
+   p.get_by_role('button',name='Xác nhận',exact=True).click()
+  assert published.value.status==200
+  expect(p.get_by_role('status').filter(has_text='Đã cập nhật trạng thái xuất bản.')).to_be_visible()
+  live=published.value.json()
+  assert live['id']==a['id'] and live['revision']==saved['revision']+1 and live['status']=='published'
+  assert live['has_draft_changes'] is False and all(live[k]==v for k,v in desired.items())
+  assert staff_json('GET',a_path)==live and staff_json('GET',b_path)==b
+  expected.append(('POST','/api/v1'+a_path+'/publish',{'revision':saved['revision']}))
+  new_live=guest_json(new_public)
+  assert new_live['id']==a['id'] and all(new_live[k]==v for k,v in desired.items())
+  assert anon.request.get(base+'/api/v1'+a_public).status==404
+  assert guest_json(b_public)==old_b;assert_discovery(new_live)
+  public_page(new_public,new_live);public_page(a_public);public_page(b_public,old_b)
+  assert writes==expected and not errors,(width,errors)
+  print('PASS CNT-SEO-001/CNT-ADM-EDT-006',width,'actual occupied slug409, same editor correction and explicit save, private preview and immutable old public until confirmed publish, new live old unavailable, occupied owner unchanged',flush=True)
+  ctx.close();anon.close()
  browser.close()
