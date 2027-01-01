@@ -363,7 +363,7 @@
        <div class="block-footer"><button type="button" class="remove-block" aria-label={'Xóa khối '+(i+1)} onclick={()=>askRemove(i)}>Xóa</button><button type="button" class="edit-block" aria-label={activeBlock===i?'Thu gọn khối '+(i+1):'Sửa khối '+(i+1)} onclick={()=>activeBlock===i?closeBlock(i):openBlock(i)}>{activeBlock===i?'Thu gọn':'Sửa'}</button></div>
       </section>{/each}
       <div class="inline add-block"><label>Loại khối<select aria-label="Loại khối" bind:value={newBlock}>{#each Object.entries(blockTypes) as [k,v]}<option value={k as BlockType}>{v}</option>{/each}</select></label><Button id="content-add-block" variant="secondary" compact onclick={addBlock} disabled={draft.blocks.length>=60}>Thêm khối</Button></div>
-      <small>Chỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog.</small>
+      <small>Chỉ các loại khối được hỗ trợ mới có thể xuất bản. Giá và tình trạng hàng đến từ Catalog. Tránh sao chép giá, tình trạng hàng hoặc ưu đãi vào văn bản. Dùng khối Sản phẩm hoặc Nhóm sản phẩm để lấy thông tin Catalog hiện tại.</small>
      </fieldset>
     </section>
     <aside class="panel rail editor-settings"><h2>{draft.kind==='guide'?'Thiết lập hướng dẫn':draft.kind==='landing'?'Thiết lập trang biên tập':'Thiết lập nội dung'}</h2>
