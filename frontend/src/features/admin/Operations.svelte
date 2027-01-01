@@ -2,6 +2,7 @@
  import {QUEUE_FIRST,ACTIVE_ONLY,activeOrder,visibleAdminOrders} from './order-queue';
  import type {FulfillmentView} from "../commerce/api";
  import OrderCancellation from "../commerce/OrderCancellation.svelte";
+ import OrderCancelRecovery from "./OrderCancelRecovery.svelte";
  import Fulfillment from './Fulfillment.svelte';import {ApiError} from './adminApi';
  import {onMount,untrack,tick} from 'svelte';import {Input,Button,StatusBadge} from '../../lib/foundation';
  import {isLive} from '../../lib/api-config';import {staff} from './request';import {money} from './catalog';
@@ -12,6 +13,8 @@
  type Entry={id:string;can_cancel?:boolean;code?:string;order_id?:string;order_code?:string;customer_name?:string;customer_email?:string|null;phone?:string;delivery_address?:string;payment_method?:string;note?:string;checkout_snapshot?:Snapshot;reason?:string;description?:string;intent?:string;quantity?:number;next_step?:string;line_id?:string;status:string;total_vnd?:number;items?:OrderLine[];created_at?:string};
  let {area,id=''}:{area:'orders'|'checkout'|'aftersales';id?:string}=$props();
  let nextStep=$state('');let q=$state(''),filter=$state(''),choice=$state(''),remote=$state<Entry[]>([]),relatedOrder=$state<Entry|null>(null),error=$state(''),notice=$state(''),busy=$state(false),ready=$state(false),loading=$state(false),projectionFresh=$state(false);
+ type CancelRecovery={message:string;previousStatus:string;refreshed:boolean};
+ let cancelRecovery=$state<CancelRecovery|null>(null),refreshingRecovery=$state(false);
  let ret=$derived(area==='aftersales'),title=$derived(ret?'Hậu mãi':area==='checkout'?'Đơn hàng · checkout':'Đơn hàng');
  const intents:Record<string,string>={damaged:'Sản phẩm hư hỏng',missing:'Thiếu sản phẩm trong đơn',part:'Thiếu bộ phận sản phẩm',quality:'Vấn đề chất lượng',wrong:'Sai sản phẩm',warranty:'Trợ giúp bảo hành',other:'Yêu cầu khác'};
  const names:Record<string,string>={pending:'Chờ xác nhận',confirmed:'Đã xác nhận',processing:'Đang xử lý',shipping:'Đang giao',delivered:'Đã giao',cancelled:'Đã hủy',submitted:'Đã tiếp nhận',in_review:'Đang xem xét',requested:'Đã tiếp nhận',approved:'Đã duyệt',closed:'Đã đóng',rejected:'Đã từ chối',received:'Đã nhận'};
@@ -31,7 +34,7 @@
  const actionName=(s:string)=>s==='cancelled'?'Hủy đơn hàng':names[s]||s;
  // Restore focus only for the active order visit and while the transition still
  // owns focus. A later user focus/navigation must win over async readback.
- let workspace:HTMLElement|null=$state(null),visit=0,focusRevision=0;
+ let workspace:HTMLElement|null=$state(null),visit=0,focusRevision=0,operation=0;
  const captureFocus=()=>({workspace,visit,focusRevision,area,id,hash:location.hash,owner:document.activeElement});
  type CancelFocus=ReturnType<typeof captureFocus>;
  async function focusAfter(scope:CancelFocus,...selectors:string[]){
@@ -41,9 +44,9 @@
   for(const selector of selectors){const node=workspace.querySelector<HTMLElement>(selector);if(node&&!node.matches(':disabled')&&node.getClientRects().length){node.focus();return;}}
  }
  function chooseAction(action:string){
-  if(action!=='cancelled'){choice=action;return;}
   if(busy||!next.includes(action))return;
-  const scope=captureFocus();choice=action;void focusAfter(scope,'#cancel-title');
+  if(action!=='cancelled'){cancelRecovery=null;choice=action;return;}
+  const scope=captureFocus();cancelRecovery=null;choice=action;void focusAfter(scope,'#cancel-title');
  }
  function keepOrder(){
   if(busy||choice!=='cancelled')return;
@@ -53,20 +56,40 @@
   if(event.key!=='Escape'||event.defaultPrevented||busy||choice!=='cancelled'||!next.includes(choice)||!workspace?.contains(document.activeElement))return;
   event.preventDefault();keepOrder();
  }
- let seq=0;async function load(quiet=false){const n=++seq;choice='';error='';if(!isLive)return true;projectionFresh=false;if(!quiet)loading=true;try{nextStep='';if(ret){const [returns,cases,allOrders]=await Promise.all([staff<Entry[]>('returns'),staff<Entry[]>('support-cases'),staff<Entry[]>('orders')]);if(n!==seq)return false;const byId=new Map(allOrders.map(o=>[o.id,o]));remote=[...returns,...cases].map(c=>({...c,order_code:byId.get(c.order_id||'')?.code}));const current=remote.find(c=>c.id===id);relatedOrder=current?.order_id?byId.get(current.order_id)||null:null;}else{const list=await staff<Entry[]>('orders');if(n===seq){remote=list;relatedOrder=null;}}if(n===seq){projectionFresh=true;return true;}return false;}catch(e){if(n===seq)error=(e as Error).message;return false;}finally{if(n===seq)loading=false;}}
+ let seq=0;async function load(quiet=false,strictCancellationRead=false){const n=++seq;choice='';error='';if(!isLive)return true;projectionFresh=false;if(!quiet)loading=true;try{nextStep='';if(ret){const [returns,cases,allOrders]=await Promise.all([staff<Entry[]>('returns'),staff<Entry[]>('support-cases'),staff<Entry[]>('orders')]);if(n!==seq)return false;const byId=new Map(allOrders.map(o=>[o.id,o]));remote=[...returns,...cases].map(c=>({...c,order_code:byId.get(c.order_id||'')?.code}));const current=remote.find(c=>c.id===id);relatedOrder=current?.order_id?byId.get(current.order_id)||null:null;}else{const list=await staff<Entry[]>('orders');if(n===seq){remote=list;relatedOrder=null;}}if(n===seq){projectionFresh=true;return true;}return false;}catch(e){if(n===seq){error=(e as Error).message;if(strictCancellationRead&&e instanceof ApiError&&(e.status===401||e.status===403)){remote=[];relatedOrder=null;}}return false;}finally{if(n===seq)loading=false;}}
  onMount(()=>{ready=true;const changed=(event:FocusEvent)=>{if(event.target!==document.body)focusRevision++;};document.addEventListener('focusin',changed);return()=>{visit++;document.removeEventListener('focusin',changed);};});
- $effect(()=>{const a=area,k=id;if(ready)untrack(()=>{visit++;q='';filter=a==='orders'?QUEUE_FIRST:'';void load();});});
- async function apply(){if(!row||!next.includes(choice)||busy)return;const target=id,section=area,selected=choice,scope=selected==='cancelled'?captureFocus():null;busy=true;error='';notice='';try{
+ $effect(()=>{const a=area,k=id;if(ready)untrack(()=>{visit++;operation++;busy=false;cancelRecovery=null;refreshingRecovery=false;q='';filter=a==='orders'?QUEUE_FIRST:'';void load();});});
+ async function refreshCancellationRecovery(){
+  if(!cancelRecovery||refreshingRecovery||busy||loading)return;
+  const scope=captureFocus(),activeRecovery=cancelRecovery,key=id,section=area,actionVisit=visit;
+  refreshingRecovery=true;notice='';
+  try{
+   const refreshed=await load(false,true);
+   if(id!==key||area!==section||visit!==actionVisit)return;
+   if(refreshed){cancelRecovery=null;error='';await focusAfter(scope,'#admin-order-heading');}
+   else{cancelRecovery={...activeRecovery,refreshed:false};error='';await focusAfter(scope,'#admin-order-error');}
+  }finally{if(id===key&&area===section&&visit===actionVisit)refreshingRecovery=false;}
+ }
+ async function apply(){if(!row||!next.includes(choice)||busy)return;const target=id,section=area,selected=choice,previousStatus=row.status,actionVisit=visit,token=++operation,scope=selected==='cancelled'?captureFocus():null;const current=()=>id===target&&area===section&&visit===actionVisit&&operation===token;busy=true;error='';notice='';try{
   if(isLive&&row.intent)await staff('support-cases/'+encodeURIComponent(target)+'/transition','POST',{status:selected,next_step:nextStep.trim()||null});
   else if(isLive)await staff((ret?'returns':'orders')+'/'+encodeURIComponent(target),'PATCH',{status:selected});
   else if(ret)updateMockAfterSaleAsAdmin(id,choice as 'approved'|'closed');else updateMockOrderAsAdmin(id,choice as 'shipping'|'delivered'|'cancelled');
-  if(id===target&&area===section){notice='Đã cập nhật trạng thái.';choice='';await load();if(scope)await focusAfter(scope,'#admin-order-error','#admin-order-heading');}
- }catch(e){if(id===target&&area===section){const message=(e as Error).message;choice='';if(isLive&&e instanceof ApiError&&e.status===409){const refreshed=await load();if(id===target&&area===section){error=message+(refreshed?' Dữ liệu đơn hàng đã được tải lại.':' Không thể tải lại trạng thái mới; vui lòng thử lại.');notice='';}}else error=message;if(scope)await focusAfter(scope,'#admin-order-error','#admin-order-heading');}}finally{busy=false;}}
+  if(current()){cancelRecovery=null;notice='Đã cập nhật trạng thái.';choice='';await load();if(scope)await focusAfter(scope,'#admin-order-error','#admin-order-heading');}
+ }catch(e){if(current()){const message=(e as Error).message;choice='';if(isLive&&e instanceof ApiError&&e.status===409){
+   const refreshed=await load(false,section==='orders'&&selected==='cancelled');
+   if(current()){
+    if(section==='orders'&&selected==='cancelled'){
+     cancelRecovery={message,previousStatus,refreshed:refreshed&&!!row};error='';
+    }else error=message+(refreshed?' Dữ liệu đơn hàng đã được tải lại.':' Không thể tải lại trạng thái mới; vui lòng thử lại.');
+    notice='';
+   }
+  }else error=message;if(scope)await focusAfter(scope,'#admin-order-error','#admin-order-heading');}}finally{if(operation===token)busy=false;}}
 </script>
 <svelte:window onkeydown={cancelEscape}/>
-<div bind:this={workspace} class={["admin-page",{"cancel-focused":choice==="cancelled"&&next.includes(choice),"order-queue-empty":emptyQueue}]}><a class="back" href={id?'#/admin/'+area:'#/admin/products'} onclick={(e)=>{if(choice==="cancelled"&&next.includes(choice)){e.preventDefault();keepOrder();}}}>← {choice==="cancelled"&&next.includes(choice)?"Quay lại đơn hàng":id?title:'Sản phẩm'}</a>
+<div bind:this={workspace} class={["admin-page",{"cancel-focused":choice==="cancelled"&&next.includes(choice),"cancel-recovery-focused":!!cancelRecovery,"order-queue-empty":emptyQueue}]}><a class="back" href={cancelRecovery?'#/admin/orders/'+id:id?'#/admin/'+area:'#/admin/products'} onclick={(e)=>{if(cancelRecovery){e.preventDefault();void refreshCancellationRecovery();}else if(choice==="cancelled"&&next.includes(choice)){e.preventDefault();keepOrder();}}}>{cancelRecovery?'Quay lại đơn hàng':'← '+(choice==="cancelled"&&next.includes(choice)?"Quay lại đơn hàng":id?title:'Sản phẩm')}</a>
+ {#if cancelRecovery}<OrderCancelRecovery message={cancelRecovery.message} status={projectionFresh&&row?(names[row.status]||row.status):null} previousStatus={names[cancelRecovery.previousStatus]||cancelRecovery.previousStatus} refreshed={cancelRecovery.refreshed&&projectionFresh} loading={refreshingRecovery||loading} refresh={()=>void refreshCancellationRecovery()}/>{/if}
  <div class="page-head"><div><h1 id="admin-order-heading" tabindex="-1">{id?(ret?'Hồ sơ hậu mãi'+(row?.order_code?' · '+row.order_code:''):(row?.code||row?.id||'Chi tiết')):title}</h1><p class="muted">{ret?'Tìm hồ sơ bằng mã yêu cầu hoặc mã đơn hàng.':area==='checkout'?'Tra cứu đơn hàng; màn này chỉ đọc.':orderQueue?orderQueueDescription:'Theo dõi và xử lý đơn hàng.'}</p></div></div>
- {#if error}<p id="admin-order-error" tabindex="-1" class="error-msg" role="alert">{error} <button class="textlink" onclick={()=>load()}>Thử lại</button></p>{/if}{#if notice}<p class="success-msg" role="status">{notice}</p>{/if}
+ {#if error&&!cancelRecovery}<p id="admin-order-error" tabindex="-1" class="error-msg" role="alert">{error} <button class="textlink" onclick={()=>load()}>Thử lại</button></p>{/if}{#if notice}<p class="success-msg" role="status">{notice}</p>{/if}{#if cancelRecovery&&!projectionFresh&&row}<p class="cached-order-note" role="status">Chi tiết đơn hàng bên dưới là dữ liệu đã tải trước đó, chưa được xác nhận lại. Không thể tiếp tục thao tác cho đến khi tải lại.</p>{/if}
  {#if loading}<p role="status">Đang tải…</p>{:else if !id}
  <div class="filter-bar"><Input label="Tìm kiếm" hideLabel type="search" placeholder={area==='orders'?'Tìm theo mã, tên, email hoặc SĐT…':'Tìm theo mã hoặc tên…'} bind:value={q}/><label><span class="grip-sr">Lọc trạng thái</span><select bind:value={filter}>{#if area==='orders'}<option value={QUEUE_FIRST}>Ưu tiên đơn đang xử lý</option><option value={ACTIVE_ONLY}>Chỉ đơn đang xử lý</option>{/if}<option value="">Tất cả trạng thái</option>{#each [...new Set(rows.map(x=>x.status))] as s}<option value={s}>{names[s]||s}</option>{/each}</select></label><span class="count">{shown.length} kết quả</span></div>
  {#if area==='orders'&&filter===QUEUE_FIRST&&shown.some(row=>activeOrder(row.status))}<p class="muted queue-hint">Đơn cần xử lý hiển thị trước; lịch sử vẫn có trong danh sách.</p>{/if}
@@ -95,7 +118,7 @@
  {#if row.payment_method}<p>Phương thức đã chọn: {row.payment_method==='cod'?'Thanh toán khi nhận':row.payment_method}</p>{/if}
  {#if relatedOrder}<h3>Sản phẩm từ đơn hàng</h3>{#each relatedOrder.items?.filter(l=>!row.line_id||l.line_id===row.line_id)||[] as l}<p>{l.name} · {l.variant_label||l.sku||''}</p>{/each}<p>Trạng thái giao nhận của đơn: {names[relatedOrder.status]||relatedOrder.status}</p>{/if}{#if row.total_vnd!=null}<p><strong>Tổng thanh toán: {money(row.total_vnd)}</strong></p>{/if}</section>
  <aside class="panel"><h2>Thao tác</h2>{#each next as s}<Button id={s==='cancelled'?'admin-cancel-trigger':undefined} compact variant="secondary" onclick={()=>chooseAction(s)}>{actionName(s)}</Button>{:else}<p class="muted">Không có thao tác ở trạng thái này.</p>{/each}
- {#if choice&&next.includes(choice)}{#if row.intent}<label>Hướng dẫn cho khách hàng<textarea rows="3" maxlength="1000" bind:value={nextStep}></textarea></label>{/if}<p>{choice==='cancelled'?'Xác nhận hủy đơn hàng?':'Xác nhận chuyển sang “'+names[choice]+'”?'}</p><div class="actions"><Button compact disabled={busy} onclick={apply}>Xác nhận</Button><Button compact variant="ghost" onclick={()=>choice=''}>Hủy</Button></div>{/if}</aside></div>{#if isLive&&!ret}<Fulfillment {id} reference={row.code||row.id} status={row.status} lines={row.items||[]} readOnly={area==='checkout'||!projectionFresh} refresh={(focused=false)=>{if(!focused)notice='Đã cập nhật nhóm giao nhận.';return load(focused);}}/>{/if}
+ {#if choice&&next.includes(choice)}{#if row.intent}<label>Hướng dẫn cho khách hàng<textarea rows="3" maxlength="1000" bind:value={nextStep}></textarea></label>{/if}<p>{choice==='cancelled'?'Xác nhận hủy đơn hàng?':'Xác nhận chuyển sang “'+names[choice]+'”?'}</p><div class="actions"><Button compact disabled={busy} onclick={apply}>Xác nhận</Button><Button compact variant="ghost" onclick={()=>choice=''}>Hủy</Button></div>{/if}</aside></div>{#if isLive&&!ret}<Fulfillment {id} reference={row.code||row.id} status={row.status} lines={row.items||[]} readOnly={area==='checkout'||!projectionFresh} onInteraction={()=>{if(cancelRecovery){cancelRecovery=null;error='';}}} refresh={(focused=false)=>{if(!focused)notice='Đã cập nhật nhóm giao nhận.';return load(focused);}}/>{/if}
  {:else}<p class="empty">Không tìm thấy hồ sơ này.</p>{/if}</div>
 
 <style>
@@ -109,8 +132,9 @@
  @media(max-width:600px){.order-queue-empty{padding-inline:24px}}
  @media(max-width:760px){.order-queue-empty .page-head{margin-bottom:18px}.order-queue-empty .filter-bar{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;margin:12px 0 24px}.order-queue-empty .filter-bar label{min-width:0}.order-queue-empty .filter-bar select{max-width:100%;min-width:0}.order-queue-empty .empty{padding:20px}.order-queue-empty .empty h2{font-size:19px;line-height:25px}.empty-lead{gap:12px}.order-true-empty .empty-state-note{margin:16px 0!important}}
 
-:global(.admin-page:has(.order-operation-focused)),.cancel-focused{max-width:720px!important;padding:24px 64px 80px!important;background:var(--surface)}
-:global(.admin-mode:has(~.admin-page.cancel-focused)),:global(.admin-navigation:has(~.admin-page.cancel-focused)),:global(.admin-mode:has(~.admin-page .order-operation-focused)),:global(.admin-navigation:has(~.admin-page .order-operation-focused)),.cancel-focused>.page-head{display:none!important}
-@media(max-width:600px){:global(.admin-page:has(.order-operation-focused)),.cancel-focused{padding:24px 24px 60px!important}}
+:global(.admin-page:has(.order-operation-focused)),.cancel-focused,.cancel-recovery-focused{max-width:720px!important;padding:24px 64px 80px!important;background:var(--surface)}
+:global(.admin-mode:has(~.admin-page.cancel-focused)),:global(.admin-navigation:has(~.admin-page.cancel-focused)),:global(.admin-mode:has(~.admin-page.cancel-recovery-focused)),:global(.admin-navigation:has(~.admin-page.cancel-recovery-focused)),:global(.admin-mode:has(~.admin-page .order-operation-focused)),:global(.admin-navigation:has(~.admin-page .order-operation-focused)),.cancel-focused>.page-head{display:none!important}
+@media(max-width:600px){:global(.admin-page:has(.order-operation-focused)),.cancel-focused,.cancel-recovery-focused{padding:24px 24px 60px!important}}
+.cancel-recovery-focused>.page-head{margin:34px 0 24px}.cached-order-note{background:var(--subtle);padding:12px;border-radius:8px;color:var(--muted);font:var(--label)}.cancel-recovery-focused .editor-grid{grid-template-columns:minmax(0,1fr)}.cancel-recovery-focused .editor-grid+:global(.panel){margin-top:16px}
 :global(.admin-page:has(.order-result-focused)>.error-msg){display:none!important}
 </style>
