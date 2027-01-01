@@ -1,5 +1,6 @@
 <script lang="ts">
   import {reviewPresentation} from './review-presentation';
+  import PublishedReviewCard from '../accountbiz/PublishedReviewCard.svelte';import type {ReviewPreviewSnapshot} from '../accountbiz/public-review-preview';
   import {bindCatalogOffer,currentCatalogOffer,pdpPricePresentation,currentPdpUnavailable,watchCatalogOfferExpiry,type CatalogOffer,type PDPAvailabilityEvidence} from './catalog-offer';
   import {purchaseQuantityValidity} from './purchase-quantity';
   import {initialSavedPdpSelection,type SavedPdpHint} from './saved-pdp-selection';
@@ -13,8 +14,9 @@
   let overallLength=$derived(overallLengthText(product.measurements));
   const desktop=new MediaQuery('min-width: 760px');
   let chosen=$state<Record<string,string>>({}),qty=$state(1),status=$state(''),error=$state(false),attempting=$state(false);
-  let loadedPriceOffer=$state<CatalogOffer|undefined>(),offerClock=$state(0),review=$state<{count:number;average:number|null}|undefined>(),reviewError=$state(false);
-  let reviewState=$derived(reviewPresentation(live,review,reviewError));
+  let loadedPriceOffer=$state<CatalogOffer|undefined>(),offerClock=$state(0),review=$state<ReviewPreviewSnapshot|undefined>(),reviewErrorFor=$state<string|undefined>();
+  let activeReview=$derived(review?.productId===product.id?review:undefined);
+  let reviewState=$derived(reviewPresentation(live,activeReview,reviewErrorFor===product.id));
   let reviewEmpty=$derived(reviewState.kind==='empty');
   let restoredVariantId=$state<string|undefined>(),initialIntentReady=$state(false);
   let addPhase=$state<'idle'|'error'|'success'>('idle'),addedQuantity=$state(0),addedUnit=$state('sản phẩm');
@@ -69,7 +71,7 @@
   $effect(()=>{const id=product.id,v=sel;loadedPriceOffer=undefined;if(!live||!v)return;const variantId=v.id,base=v.price_vnd,ctl=new AbortController();
     fetchOffers([{product_id:id,variant_id:variantId}],ctl.signal).then(m=>{if(!ctl.signal.aborted)loadedPriceOffer=currentCatalogOffer(bindCatalogOffer(m.get(id+'|'+variantId),id,variantId),id,variantId,base)}).catch(()=>{});return()=>ctl.abort();});
   $effect(()=>watchCatalogOfferExpiry(loadedPriceOffer,()=>{offerClock=Date.now()}));
-  $effect(()=>{const id=product.id;review=undefined;reviewError=false;if(!live)return;const ctl=new AbortController();reviews(id,ctl.signal).then(r=>{if(!ctl.signal.aborted)review=r}).catch(()=>{if(!ctl.signal.aborted)reviewError=true});return()=>ctl.abort();});
+  $effect(()=>{const id=product.id;review=undefined;reviewErrorFor=undefined;if(!live)return;const ctl=new AbortController();reviews(id,ctl.signal).then(r=>{if(!ctl.signal.aborted)review=r}).catch(()=>{if(!ctl.signal.aborted)reviewErrorFor=id});return()=>ctl.abort();});
   onDestroy(()=>{mounted=false;detachAddOwner(addOwner)});$effect(()=>{if(live)void refreshSavedSelections().catch(()=>{})});
   async function add(){
    if(adding||blocked||!sel||addPhase==='success'||(!retryable&&(checking||checkError||advisory?.eligible===false)))return;
@@ -145,7 +147,8 @@
  {#if reviewEmpty}<p class="review-empty-message">Chưa có đánh giá được hiển thị.</p>
  <div class="review-empty-explainer"><p>Nội dung sẽ xuất hiện sau khi có đánh giá được duyệt.</p><small>Chỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể viết đánh giá.</small></div>
  <div class="review-empty-next"><p>Kiểm tra quyền đánh giá hoặc xem nếu bạn đã gửi đánh giá tại trang đánh giá sản phẩm.</p><a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}>Xem tất cả đánh giá <span aria-hidden="true">›</span></a></div>
- {:else}<p>{#if reviewState.kind==='published'}{#if reviewState.average!==null}<Icon name="star" size={16}/> {reviewState.average.toFixed(1)} / 5 · {reviewState.count} đánh giá{:else}{reviewState.count} đánh giá{/if}{:else if reviewState.kind==='unavailable'}Chưa tải được đánh giá.{:else}Đang tải đánh giá…{/if}</p><a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}>Xem tất cả đánh giá <span aria-hidden="true">›</span></a>{/if}
+ {:else}<p>{#if reviewState.kind==='published'}{#if reviewState.average!==null}<Icon name="star" size={16}/> {reviewState.average.toFixed(1)} / 5 · {reviewState.count} đánh giá{:else}{reviewState.count} đánh giá{/if}{:else if reviewState.kind==='unavailable'}Chưa tải được đánh giá.{:else}Đang tải đánh giá…{/if}</p><a href={'#/engagement/reviews?product='+encodeURIComponent(product.id)}>Xem tất cả đánh giá <span aria-hidden="true">›</span></a>
+ {#if reviewState.kind==='published'&&activeReview}<div class="review-preview-list">{#each activeReview.reviews.slice(0,desktop.current?3:2) as r (r.id)}<PublishedReviewCard {r} preview/>{/each}</div>{/if}{/if}
  </section>
 <Similar items={alternatives}/></div>
 <style>
@@ -157,6 +160,10 @@ nav{font-size:12px;line-height:16px;color:var(--muted);margin-bottom:18px}nav a{
 @media(min-width:760px){.thumbs{margin-top:30px}.thumbs button{width:112px;height:88px}}.choices .unavailable{opacity:.55;text-decoration:line-through;cursor:not-allowed}.spec .warranty-summary{white-space:pre-line;overflow-wrap:anywhere}.spec summary small{display:block;margin-top:12px;font-size:13px;line-height:18px;color:var(--muted);font-weight:400}.review{border-top:1px solid var(--line);padding:14px 0 0;margin:6px 16px 0}.review h2{font-size:15px;line-height:20px;font-weight:600}.review p,.promoprice{color:var(--muted);font-size:13px;line-height:18px}.review a,.summary button{color:var(--accent);font-size:13px;line-height:18px}.review a{text-decoration:none}.review a:hover{text-decoration:underline}.summary button{border:0;background:none;text-decoration:underline}.review p{margin:4px 0}
 @media(max-width:759px){.spec{margin-left:16px;padding-top:24px}.spec details{padding:24px 0}.review{margin-top:14px}}
 @media(min-width:760px){.review{margin:6px 48px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}.review h2{grid-column:1;grid-row:1}.review p{grid-column:1;grid-row:2}.review a{grid-column:2;grid-row:1;margin-right:32px}}.promoprice{margin-top:4px}
+ /* Engagement 1002:9842/9843: bounded published-only cards beneath the
+    existing canonical Catalog summary/action band, not a decorative wrapper. */
+ .review-preview-list{display:grid;gap:16px;min-width:0;width:calc(100% - 16px);margin:16px auto 0}
+ @media(min-width:760px){.review-preview-list{grid-column:1/-1;justify-self:end;width:min(100%,992px);margin:16px 0 0}}
  /* Corroborated PDP no-published-reviews component; do not infer Write eligibility. */
  .review.review-empty{display:block;box-sizing:border-box;max-width:720px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:23px;margin-top:24px;overflow-wrap:anywhere}
  .review.review-empty h2{font:600 20px/28px var(--font);margin:0 0 8px}

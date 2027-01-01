@@ -3,6 +3,7 @@ import { products, type CatalogProduct, type CatalogVariant, type Filters, type 
 import {validatedStartingPrice} from './similar-price';
 import { isLive, apiBase } from '../../lib/api-config';
 import {collectCatalogWindow} from './catalog-page-continuation';
+import {PUBLIC_REVIEW_PREVIEW_LIMIT,publicReviewPreview,type ReviewPreviewSnapshot} from '../accountbiz/public-review-preview';
 interface Model {id:string;slug:string;default_variant_id:string;name:string;category:string;description:string;warranty_summary?:string|null;price_vnd:number;image?:string|null;variant_count:number;merchandising?:CatalogProduct["merchandising"]}
 type DetailDto={measurements?:CatalogProduct["measurements"];fixed_values?:CatalogProduct["fixedValues"];typed_dimensions?:TypedDim[]|null;model:Model;variants:CatalogVariant[];gallery:GalleryImage[];information:Info[];related:{slug:string;name:string;reason:string}[]};
 export interface CatalogPage {items:CatalogProduct[];total:number;page:number;hasMore:boolean;revision?:string}
@@ -52,9 +53,9 @@ export async function getCatalogDetail(slug:string,signal:AbortSignal):Promise<C
 export async function checkConfiguration(slug:string,dimensions:Record<string,unknown>,signal:AbortSignal):Promise<CatalogVariant|null>{
  const d=await request<{variant:CatalogVariant|null}>('/catalog/products/'+encodeURIComponent(slug)+'/resolve',signal,{dimensions});return d.variant?mapVariant(d.variant):null;
 }
-export async function reviews(id:string,signal:AbortSignal):Promise<{count:number;average:number|null}> {
- const d=await request<{count:number;average:number|null}>('/engagement/products/'+encodeURIComponent(id)+'/reviews',signal);
- return {count:Math.max(0,d.count||0),average:typeof d.average==='number'?d.average:null};
+export async function reviews(id:string,signal:AbortSignal):Promise<ReviewPreviewSnapshot> {
+ const d=await request<unknown>('/engagement/products/'+encodeURIComponent(id)+'/reviews?limit='+PUBLIC_REVIEW_PREVIEW_LIMIT,signal);
+ return publicReviewPreview(id,d);
 }
 /** Full catalog snapshot for saved/content pickers. Browse itself paginates on demand. */
 export async function listCatalog(signal:AbortSignal):Promise<CatalogProduct[]> {
