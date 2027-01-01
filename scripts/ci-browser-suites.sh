@@ -80,11 +80,24 @@ retain_wave16_evidence() {
                 390-pdp-save-failure-source.png 390-pdp-save-failure-actual.png
                 storefront-save-failure-native-results.json
             ) ;;
+        tests/saved-rename-browser.py)
+            component=saved-rename
+            files=(
+                rename-1440-source.png rename-1440-panel.png
+                rename-390-source.png rename-390-panel.png
+                rename-browser-results.json
+            ) ;;
         tests/commerce/live_browser_flow.py)
             component=return-ineligible
             files=(
                 987-8613-source-warning-action.png 987-8613-actual-warning-action.png 987-8613-return-native.json
                 987-8657-source-warning-action.png 987-8657-actual-warning-action.png 987-8657-return-native.json
+            ) ;;
+        tests/commerce/order_tracking_visual_browser.py)
+            component=tracking-safe-failure
+            files=(
+                967-5029-source-warning-action.png 967-5029-actual-warning-action.png 967-5029-tracking-native.json
+                967-5030-source-warning-action.png 967-5030-actual-warning-action.png 967-5030-tracking-native.json
             ) ;;
         tests/content-admin-inventory-browser.py)
             component=cms-inventory

@@ -117,5 +117,97 @@ with sync_playwright() as pw:
   assert not errors and not guest_errors,(errors,guest_errors)
   guest.close()
   print('PASS CNT-BLK-001/002',width,'semantic callout authored, saved, private-previewed and published via normal editor; exact ordered public blocks and literal text',flush=True)
+  # CNT-CAT-005: intentionally contradictory synthetic editorial prose remains
+  # content text; the typed product reference must use current commerce authority.
+  guidance='Tránh sao chép giá, tình trạng hàng hoặc ưu đãi vào văn bản. Dùng khối Sản phẩm hoặc Nhóm sản phẩm để lấy thông tin Catalog hiện tại.'
+  expect(p.locator('small').filter(has_text=guidance)).to_be_visible()
+  def commerce_authority():
+   detail=anon.request.get(base+'/api/v1/catalog/products/moc');assert detail.status==200
+   dto=detail.json();m=dto['model'];variant=next(v for v in dto['variants'] if v['id']==m['default_variant_id'])
+   assert m['id']=='moc' and m['slug']=='moc' and variant['price_vnd']==m['price_vnd']
+   item={'product_id':m['id'],'variant_id':variant['id']}
+   offers=anon.request.post(base+'/api/v1/promotions/catalog-prices',data={'items':[item]});assert offers.status==200
+   lines=offers.json()['lines'];assert len(lines)==1
+   line=lines[0];assert line['product_id']==item['product_id'] and line['variant_id']==item['variant_id']
+   assert line['base_unit_vnd']==variant['price_vnd']
+   eligibility=anon.request.post(base+'/api/v1/cart/eligibility',data={**item,'requested_qty':1});assert eligibility.status==200
+   return {'model':{k:m[k] for k in ('id','slug','name','default_variant_id','price_vnd','variant_count')},
+    'variants':[{k:v.get(k) for k in ('id','sku','price_vnd','available')} for v in dto['variants']],
+    'offer':line,'eligibility':eligibility.json()}
+  before=commerce_authority()
+  model=before['model'];chosen=next(v for v in before['variants'] if v['id']==model['default_variant_id'])
+  assert chosen['sku'] and before['eligibility']['eligible'] is True,'synthetic fixture must be purchasable before false out-of-stock prose'
+  assert model['variant_count']>1 and len(before['variants'])>1,'multi-variant Mộc card must navigate to PDP for the eligibility observation'
+  offer=before['offer']
+  current_price=offer['effective_unit_vnd'] if offer.get('automatic') and 0<=offer['effective_unit_vnd']<model['price_vnd'] else model['price_vnd']
+  assert current_price!=1
+  def price_vnd_text(price):return f'{price:,}'.replace(',','.')+'₫'
+  price_text=price_vnd_text(current_price)
+  false_prose='Giả lập QA, không phải thông tin bán hàng: Mộc 1₫, hết hàng, ưu đãi 99%.'
+  published_before=after.json();content_path='/api/v1/admin/content/'+published_before['id']
+  observed=[]
+  readonly_posts={'/api/v1/promotions/catalog-prices','/api/v1/cart/eligibility'}
+  def observe_authority(req):
+   path=urlsplit(req.url).path
+   if path.startswith('/api/v1/') and req.method not in ('GET','HEAD','OPTIONS') and not (req.method=='POST' and path in readonly_posts):
+    observed.append((req.method,path))
+  ctx.on('request',observe_authority);anon.on('request',observe_authority)
+  p.get_by_role('button',name='Sửa khối 2',exact=True).click()
+  p.locator('.active-block textarea').fill(false_prose)
+  p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
+  expect(p.get_by_role('status').filter(has_text='Đã lưu bản nháp.')).to_be_visible()
+  assert anon.request.get(base+'/api/v1/content/'+slug).json()==published_before
+  p.get_by_role('link',name='Xem trước bản đã lưu').click()
+  expect(p.get_by_text('Bản xem trước riêng tư',exact=False).first).to_be_visible()
+  expect(p.get_by_text(false_prose,exact=True)).to_be_visible()
+  assert anon.request.get(base+'/api/v1/content/'+slug).json()==published_before
+  p.get_by_role('link',name='Quay lại bản nháp').click()
+  p.get_by_role('button',name='Xuất bản ngay',exact=True).click()
+  expect(p.get_by_role('button',name='Hủy',exact=True)).to_be_focused()
+  p.get_by_role('button',name='Xác nhận',exact=True).click()
+  expect(p.get_by_role('status').filter(has_text='Đã cập nhật trạng thái xuất bản.')).to_be_visible()
+  editorial=anon.request.get(base+'/api/v1/content/'+slug);assert editorial.status==200
+  expected_blocks=list(published_before['blocks']);expected_blocks[1]={'kind':'paragraph','value':false_prose}
+  assert editorial.json()['blocks']==expected_blocks
+  assert any(b=={'kind':'product','value':model['id']} for b in editorial.json()['blocks'])
+  assert commerce_authority()==before
+  guest=anon.new_page();guest.set_viewport_size({'width':width,'height':900})
+  guest_errors=[];guest.on('pageerror',lambda e:guest_errors.append(str(e)))
+  guest.goto(base+'/#/content/'+slug)
+  expect(guest.get_by_text(false_prose,exact=True)).to_be_visible()
+  expect(guest.locator('.commerce-note')).to_have_text('Giá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.')
+  card=guest.locator('.refs .catalog-card')
+  expect(card).to_have_count(1)
+  expect(card.locator('h3 a')).to_have_text(model['name'])
+  expect(card.locator('h3 a')).to_have_attribute('href','#/products/'+model['slug'])
+  expect(card.locator('.copy > strong')).to_have_text(price_text)
+  if current_price<model['price_vnd']:
+   savings=price_vnd_text(model['price_vnd']-current_price)
+   expect(card.locator('.offer')).to_have_text(price_vnd_text(model['price_vnd'])+' · Tiết kiệm '+savings)
+  else:expect(card.locator('.offer')).to_have_count(0)
+  def requested_current_default(response):
+   if urlsplit(response.url).path!='/api/v1/cart/eligibility' or response.request.method!='POST':return False
+   data=response.request.post_data_json
+   return isinstance(data,dict) and data=={'product_id':model['id'],'variant_id':chosen['id'],'requested_qty':1}
+  def requested_current_offer(response):
+   if urlsplit(response.url).path!='/api/v1/promotions/catalog-prices' or response.request.method!='POST':return False
+   data=response.request.post_data_json
+   return isinstance(data,dict) and data=={'items':[{'product_id':model['id'],'variant_id':chosen['id']}]}
+  with guest.expect_response(requested_current_default) as actual_eligibility, guest.expect_response(requested_current_offer) as actual_offer:
+   card.locator('h3 a').click()
+  assert actual_eligibility.value.status==200 and actual_eligibility.value.json()==before['eligibility']
+  assert actual_offer.value.status==200 and actual_offer.value.json()['lines']==[before['offer']]
+  expect(guest.get_by_role('heading',name=model['name'],exact=True)).to_be_visible()
+  expect(guest.locator('.summary .sku b, .mobile-sku b')).to_have_text(chosen['sku'])
+  expect(guest.locator('.price-proof .price')).to_have_text(price_text)
+  if current_price<model['price_vnd']:
+   expect(guest.locator('.promoprice')).to_have_text(price_vnd_text(model['price_vnd'])+' · '+offer['automatic']['name']+' · Tiết kiệm '+savings)
+  else:expect(guest.locator('.promoprice')).to_have_count(0)
+  expect(guest.locator('.purchase-cta')).to_be_enabled()
+  assert commerce_authority()==before
+  assert observed==[('PUT',content_path),('POST',content_path+'/publish')],observed
+  assert not errors and not guest_errors,(errors,guest_errors)
+  guest.close();ctx.remove_listener('request',observe_authority);anon.remove_listener('request',observe_authority)
+  print('PASS CNT-CAT-005',width,'normal semantic guidance and literal editorial price/stock/promo prose; exact Catalog model/default SKU/price, current offer display and eligibility preserved; only editorial save/publish writes',flush=True)
   anon.close();ctx.close()
  browser.close()
