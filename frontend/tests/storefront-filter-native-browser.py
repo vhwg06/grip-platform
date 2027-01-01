@@ -1,5 +1,5 @@
 """Actual read-only native catalog filter options and disclosure state; no cart writes."""
-import json,os,hashlib,re
+import json,os,hashlib,re,base64
 from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
 from xml.etree import ElementTree as ET
@@ -48,6 +48,10 @@ def open_group(scope,name):
 # instead of hiding the missing live per-option count. The result toolbar total
 # is authoritative for the current query, not a complete facet-count projection.
 REPO=Path(__file__).resolve().parents[2]
+CHECK_PATH=REPO/'frontend/src/lib/foundation/assets/check.png'
+CHECK_DEV_PATH='/src/lib/foundation/assets/check.png'
+CHECK_GIT='229ef4f0d02322dbaedb8bae9ac97f70ceb99f33'
+CHECK_SHA256='c4f970fe086fc04b8b57b8ce1dd516e0e0a48697d872517c57fa2a4204151ddf'
 SOURCE={
  1440:('924:112','State-Public-catalog-Browse-Filter-applied-Group-expanded-Desktop-1440__924-112.svg','b8cc66cd50c7023e16999e0fa5b48e38089147cc',19217558,(1440,2360),(48,904,220,32),'pattern16_924_112','image10_924_112'),
  390:('924:243','State-Public-catalog-Browse-Filter-open-Mobile-390__924-243.svg','3690a17858d523783d72552133ecded5305ea53a',12904278,(390,2220),(40,200,310,36),'pattern11_924_243','image9_924_243'),
@@ -57,6 +61,12 @@ def png_evidence(path):
  data=path.read_bytes()
  assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR' and 0<len(data)<=65536
  return {'file':path.name,'sha256':hashlib.sha256(data).hexdigest(),'dimensions':[int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')],'bytes':len(data)}
+def check_asset_bytes():
+ data=CHECK_PATH.read_bytes()
+ assert len(data)==382 and hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==CHECK_GIT
+ assert hashlib.sha256(data).hexdigest()==CHECK_SHA256
+ assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR' and [int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')]==[24,24]
+ return data
 def source_capture(browser,width):
  node,name,blob,size,canvas,(x,y,w,h),pattern,image=SOURCE[width]
  path=REPO/'figma/04-module-catalog-public/public-browse-productmodel-and-resolve-variant'/name
@@ -71,13 +81,14 @@ def source_capture(browser,width):
  assert any(r.tag.rsplit('}',1)[-1]=='use' and r.get('{http://www.w3.org/1999/xlink}href')=='#'+image for r in pat)
  glyph=next(r for r in root.iter() if r.get('id')==image)
  assert glyph.get('width')==glyph.get('height')=='24' and glyph.get('{http://www.w3.org/1999/xlink}href').startswith('data:image/png;base64,')
+ assert base64.b64decode(glyph.get('{http://www.w3.org/1999/xlink}href').split(',',1)[1],validate=True)==check_asset_bytes()
  ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
  page=ctx.new_page();page.goto(path.as_uri(),timeout=60000);svg=page.locator('svg')
  assert svg.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and page.evaluate('devicePixelRatio')==1
  crop={'x':x,'y':y,'width':w,'height':h};out=Path(f'catalog-facet-{width}-source.png')
  page.screenshot(path=str(out),clip=crop,animations='disabled',omit_background=True);ctx.close()
  rendered=png_evidence(out);assert rendered['dimensions']==[w,h]
- return {'node':node,'source_blob':blob,'source_file':name,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':canvas,'source_crop':crop,'source_png':rendered,'source_label':'Ghế băng','source_illustrative_option_count':6,'source_check_body':[w-36,(h-24)//2,24,24]}
+ return {'node':node,'source_blob':blob,'source_file':name,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':canvas,'source_crop':crop,'source_png':rendered,'source_label':'Ghế băng','source_illustrative_option_count':6,'source_check_body':[w-36,(h-24)//2,24,24],'source_check_sha256':CHECK_SHA256}
 def capture_facet(p,summary,radio,source,initial,width,height):
  assert p.viewport_size=={'width':width,'height':height} and p.evaluate('devicePixelRatio')==1 and p.url==W+'/#/catalog'
  expect(summary).to_be_focused();expect(summary.locator('..')).to_have_attribute('open','');expect(radio).to_be_checked();expect(radio).not_to_be_focused()
@@ -90,15 +101,27 @@ def capture_facet(p,summary,radio,source,initial,width,height):
  # A future truthful displayed selected-category count must agree with the
  # existing observed initial query total; never infer other facet counts from it.
  if actual_count is not None:assert actual_count==initial['total']
- assert row.locator('a,img,textarea,select').count()==0
+ # Exactly one public static check glyph from both pinned original source images;
+ # do not allow arbitrary photos, links, additional fields or embedded content.
+ assert row.locator('a,textarea,select,video,audio,iframe,object,embed,canvas,svg,source').count()==0
+ assert row.locator('input').count()==1 and radio.get_attribute('type')=='radio'
+ glyph=check.locator(':scope > img.grip-icon');assert row.locator('img').count()==glyph.count()==1
+ expect(check).to_have_attribute('aria-hidden','true');expect(glyph).to_be_visible()
+ assert glyph.get_attribute('alt')=='' and glyph.get_attribute('draggable')=='false'
+ assert glyph.get_attribute('width')==glyph.get_attribute('height')=='24'
+ pinned=check_asset_bytes();inline='data:image/png;base64,'+base64.b64encode(pinned).decode('ascii')
+ current=glyph.evaluate('(e)=>e.currentSrc')
+ assert current in (W.rstrip('/')+CHECK_DEV_PATH,inline)
+ assert glyph.evaluate('(e)=>e.complete&&e.naturalWidth===24&&e.naturalHeight===24')
  a,b=selected(radio,*source['source_png']['dimensions'])
  assert all(abs(actual-expected)<0.1 for actual,expected in zip([b['x']-a['x'],b['y']-a['y'],b['width'],b['height']],source['source_check_body']))
+ icon=props(glyph);assert all(abs(icon[k]-b[k])<0.1 for k in ('x','y','width','height'))
  p.evaluate('document.fonts.ready');out=Path(f'catalog-facet-{width}-actual.png')
  row.screenshot(path=str(out),animations='disabled');rendered=png_evidence(out)
  assert rendered['dimensions']==source['source_png']['dimensions']
  expect(summary).to_be_focused();expect(radio).to_be_checked();expect(radio).not_to_be_focused()
  assert not radio.evaluate('(e)=>e.matches(":focus-visible")') and props(row)['outline']=='none'
- return {'node':source['node'],'source_evidence':source,'actual_png':rendered,'route_template':'/catalog','fixture':'synthetic public catalog seed, default Ghế băng category, three actual public products','state':'expanded category group, selected Ghế băng row neutral; focus on category summary outside capture','viewport':[width,height],'dpr':1,'actual_row':a,'actual_check':b,'actual_label':'Ghế băng','actual_displayed_option_count':actual_count,'actual_query_total':initial['total'],'initial_response_fields':sorted(initial),'scope':'full native selected radio row only, including the source illustrative count 6; actual query total is separate from option count; no complete facet-count projection or whole-frame/pixel claim','revision':os.environ.get('GITHUB_SHA','local')}
+ return {'node':source['node'],'source_evidence':source,'actual_png':rendered,'route_template':'/catalog','fixture':'synthetic public catalog seed, default Ghế băng category, three actual public products','state':'expanded category group, selected Ghế băng row neutral; focus on category summary outside capture','viewport':[width,height],'dpr':1,'actual_row':a,'actual_check':b,'actual_check_asset_git':CHECK_GIT,'actual_check_asset_sha256':CHECK_SHA256,'actual_check_asset_native_dimensions':[24,24],'actual_label':'Ghế băng','actual_displayed_option_count':actual_count,'actual_query_total':initial['total'],'initial_response_fields':sorted(initial),'scope':'full native selected radio row only, including the source illustrative count 6; actual query total is separate from option count; no complete facet-count projection or whole-frame/pixel claim','revision':os.environ.get('GITHUB_SHA','local')}
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],headless=True)
  sources={width:source_capture(b,width) for width in (1440,390)}

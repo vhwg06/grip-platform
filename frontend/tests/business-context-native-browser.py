@@ -36,6 +36,25 @@ def safe_context_png(node,kind,data):
     return {'kind':kind,'filename':filename,'sha256':hashlib.sha256(data).hexdigest(),
             'dimensions':[int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')]}
 
+def click_inactive_card(page,card,radio):
+    # Locator.click requires an enabled label. Deliver a real pointer at the
+    # visible disabled card, with geometry/hit-test guards, not a forced click
+    # or DOM-dispatched event.
+    expect(card).to_be_visible()
+    expect(radio).to_be_disabled();expect(radio).not_to_be_checked()
+    box=card.bounding_box();assert box
+    viewport=page.viewport_size
+    assert box['width']>0 and box['height']>0
+    assert box['x']>=0 and box['y']>=0 and box['x']+box['width']<=viewport['width'] and box['y']+box['height']<=viewport['height']
+    point={'x':box['x']+box['width']/2,'y':box['y']+box['height']/2}
+    assert card.evaluate("""(e,p)=>{
+        const hit=document.elementFromPoint(p.x,p.y);
+        return !!hit&&(hit===e||e.contains(hit))&&hit.tagName!=='INPUT';
+    }""",point)
+    assert card.bounding_box()==box
+    page.mouse.click(point['x'],point['y'])
+    expect(radio).to_be_disabled();expect(radio).not_to_be_checked()
+
 def capture_inactive_card(browser,page,card,radio):
     width=page.viewport_size['width'];node,height,filename,sha,x,y,w,h=INACTIVE_NATIVE[width]
     assert page.viewport_size=={'width':width,'height':height} and page.evaluate('devicePixelRatio')==1
@@ -203,14 +222,14 @@ with sync_playwright() as pw:
         radio=card.get_by_role('radio')
         expect(radio).to_be_disabled();expect(radio).not_to_be_checked()
         # Actual pointer click on the disabled label cannot select a context.
-        card.click();expect(radio).not_to_be_checked();expect(go).to_be_disabled()
+        click_inactive_card(p,card,radio);expect(radio).not_to_be_checked();expect(go).to_be_disabled()
         assert chooser.locator('.chosen').count()==0
         first.focus();p.keyboard.press('Space');expect(first).to_be_checked()
         p.keyboard.press('ArrowDown');expect(second).to_be_checked()
         p.keyboard.press('ArrowDown');expect(first).to_be_checked()
         expect(radio).not_to_be_checked();expect(go).to_be_enabled()
         # A disabled click must not replace the already-valid active choice.
-        card.click();expect(first).to_be_checked();expect(radio).not_to_be_checked()
+        click_inactive_card(p,card,radio);expect(first).to_be_checked();expect(radio).not_to_be_checked()
         expect(chooser.locator('.chosen strong')).to_have_text(names[0])
         inactive_detail='/api/v1/membership/businesses/'+inactive['id']
         active_detail='/api/v1/membership/businesses/'+actual[0]['id']
