@@ -179,3 +179,22 @@
  .public-business:has(.business-form-grid) .business-heading h1{font-size:30px;line-height:36px}
  .public-business:has(.business-form-grid) .business-heading .muted{font-size:15px;line-height:20px}
 }
+
+/* Revision-requested mobile reference 1167:974: retain all current request,
+   consultation and proposal evidence while keeping the inline response compact.
+   Actual IDs, prices and history remain in flow; multiline entry can resize. */
+@media(max-width:800px){
+ .public-business:has(.business-revision) .business-heading{gap:8px;margin-bottom:6px}
+ .public-business:has(.business-revision) .business-heading h1{font-size:26px;line-height:32px}
+ .public-business:has(.business-revision) .business-heading .muted{font-size:14px;line-height:20px}
+ .public-business:has(.business-revision) .business-context{padding:16px;gap:8px}
+ .public-business:has(.business-revision) .business-detail-content{gap:10px}
+ .public-business:has(.business-revision) .business-detail-content>.stack.sm{gap:6px}
+ .public-business:has(.business-revision) .history-block{gap:8px;padding-top:10px}
+ .public-business:has(.business-revision) .history-block .line-item{gap:6px;padding-top:4px}
+ .public-business:has(.business-revision) .history-block .proposal-reference-total{margin-top:0}
+ .public-business:has(.business-revision) .business-quote{gap:8px}
+ .public-business .business-quote .business-revision{gap:8px;padding-top:12px}
+ .public-business .business-revision textarea{min-height:84px}
+ .public-business:has(.business-revision) .business-progress li>small{margin-inline-start:.5em}
+}

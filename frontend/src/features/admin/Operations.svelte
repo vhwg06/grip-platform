@@ -3,7 +3,7 @@
  import type {FulfillmentView} from "../commerce/api";
  import OrderCancellation from "../commerce/OrderCancellation.svelte";
  import Fulfillment from './Fulfillment.svelte';import {ApiError} from './adminApi';
- import {onMount,untrack} from 'svelte';import {Input,Button,StatusBadge} from '../../lib/foundation';
+ import {onMount,untrack,tick} from 'svelte';import {Input,Button,StatusBadge} from '../../lib/foundation';
  import {isLive} from '../../lib/api-config';import {staff} from './request';import {money} from './catalog';
  import {orders,afterSaleRequests,updateMockOrderAsAdmin,updateMockAfterSaleAsAdmin,addDeliveredExample} from '../commerce/cart';
  type OrderLine={line_id?:string;product_id?:string;variant_id?:string;sku?:string;variant_label?:string;name:string;quantity:number;unit_price_vnd:number};
@@ -29,18 +29,44 @@
  // from the parent status when individual fulfillment groups have started.
  return isLive?(!projectionFresh?[]:available.filter(action=>action!=='cancelled'||row?.can_cancel===true)):available;});
  const actionName=(s:string)=>s==='cancelled'?'Hủy đơn hàng':names[s]||s;
+ // Restore focus only for the active order visit and while the transition still
+ // owns focus. A later user focus/navigation must win over async readback.
+ let workspace:HTMLElement|null=$state(null),visit=0,focusRevision=0;
+ const captureFocus=()=>({workspace,visit,focusRevision,area,id,hash:location.hash,owner:document.activeElement});
+ type CancelFocus=ReturnType<typeof captureFocus>;
+ async function focusAfter(scope:CancelFocus,...selectors:string[]){
+  await tick();
+  if(!scope.workspace?.isConnected||workspace!==scope.workspace||visit!==scope.visit||area!==scope.area||id!==scope.id||location.hash!==scope.hash||focusRevision!==scope.focusRevision||!document.hasFocus())return;
+  if(document.activeElement!==scope.owner&&document.activeElement!==document.body)return;
+  for(const selector of selectors){const node=workspace.querySelector<HTMLElement>(selector);if(node&&!node.matches(':disabled')&&node.getClientRects().length){node.focus();return;}}
+ }
+ function chooseAction(action:string){
+  if(action!=='cancelled'){choice=action;return;}
+  if(busy||!next.includes(action))return;
+  const scope=captureFocus();choice=action;void focusAfter(scope,'#cancel-title');
+ }
+ function keepOrder(){
+  if(busy||choice!=='cancelled')return;
+  const scope=captureFocus();choice='';void focusAfter(scope,'#admin-cancel-trigger','#admin-order-heading');
+ }
+ function cancelEscape(event:KeyboardEvent){
+  if(event.key!=='Escape'||event.defaultPrevented||busy||choice!=='cancelled'||!next.includes(choice)||!workspace?.contains(document.activeElement))return;
+  event.preventDefault();keepOrder();
+ }
  let seq=0;async function load(quiet=false){const n=++seq;choice='';error='';if(!isLive)return true;projectionFresh=false;if(!quiet)loading=true;try{nextStep='';if(ret){const [returns,cases,allOrders]=await Promise.all([staff<Entry[]>('returns'),staff<Entry[]>('support-cases'),staff<Entry[]>('orders')]);if(n!==seq)return false;const byId=new Map(allOrders.map(o=>[o.id,o]));remote=[...returns,...cases].map(c=>({...c,order_code:byId.get(c.order_id||'')?.code}));const current=remote.find(c=>c.id===id);relatedOrder=current?.order_id?byId.get(current.order_id)||null:null;}else{const list=await staff<Entry[]>('orders');if(n===seq){remote=list;relatedOrder=null;}}if(n===seq){projectionFresh=true;return true;}return false;}catch(e){if(n===seq)error=(e as Error).message;return false;}finally{if(n===seq)loading=false;}}
- onMount(()=>{ready=true;});$effect(()=>{const a=area,k=id;if(ready)untrack(()=>{q='';filter=a==='orders'?QUEUE_FIRST:'';void load();});});
- async function apply(){if(!row||!next.includes(choice)||busy)return;const target=id,section=area,selected=choice;busy=true;error='';notice='';try{
+ onMount(()=>{ready=true;const changed=(event:FocusEvent)=>{if(event.target!==document.body)focusRevision++;};document.addEventListener('focusin',changed);return()=>{visit++;document.removeEventListener('focusin',changed);};});
+ $effect(()=>{const a=area,k=id;if(ready)untrack(()=>{visit++;q='';filter=a==='orders'?QUEUE_FIRST:'';void load();});});
+ async function apply(){if(!row||!next.includes(choice)||busy)return;const target=id,section=area,selected=choice,scope=selected==='cancelled'?captureFocus():null;busy=true;error='';notice='';try{
   if(isLive&&row.intent)await staff('support-cases/'+encodeURIComponent(target)+'/transition','POST',{status:selected,next_step:nextStep.trim()||null});
   else if(isLive)await staff((ret?'returns':'orders')+'/'+encodeURIComponent(target),'PATCH',{status:selected});
   else if(ret)updateMockAfterSaleAsAdmin(id,choice as 'approved'|'closed');else updateMockOrderAsAdmin(id,choice as 'shipping'|'delivered'|'cancelled');
-  if(id===target&&area===section){notice='Đã cập nhật trạng thái.';choice='';await load();}
- }catch(e){if(id===target&&area===section){const message=(e as Error).message;choice='';if(isLive&&e instanceof ApiError&&e.status===409){const refreshed=await load();if(id===target&&area===section){error=message+(refreshed?' Dữ liệu đơn hàng đã được tải lại.':' Không thể tải lại trạng thái mới; vui lòng thử lại.');notice='';}}else error=message;}}finally{busy=false;}}
+  if(id===target&&area===section){notice='Đã cập nhật trạng thái.';choice='';await load();if(scope)await focusAfter(scope,'#admin-order-error','#admin-order-heading');}
+ }catch(e){if(id===target&&area===section){const message=(e as Error).message;choice='';if(isLive&&e instanceof ApiError&&e.status===409){const refreshed=await load();if(id===target&&area===section){error=message+(refreshed?' Dữ liệu đơn hàng đã được tải lại.':' Không thể tải lại trạng thái mới; vui lòng thử lại.');notice='';}}else error=message;if(scope)await focusAfter(scope,'#admin-order-error','#admin-order-heading');}}finally{busy=false;}}
 </script>
-<div class={["admin-page",{"cancel-focused":choice==="cancelled"&&next.includes(choice),"order-queue-empty":emptyQueue}]}><a class="back" href={id?'#/admin/'+area:'#/admin/products'} onclick={(e)=>{if(choice==="cancelled"&&next.includes(choice)){e.preventDefault();choice="";}}}>← {choice==="cancelled"&&next.includes(choice)?"Quay lại đơn hàng":id?title:'Sản phẩm'}</a>
- <div class="page-head"><div><h1>{id?(ret?'Hồ sơ hậu mãi'+(row?.order_code?' · '+row.order_code:''):(row?.code||row?.id||'Chi tiết')):title}</h1><p class="muted">{ret?'Tìm hồ sơ bằng mã yêu cầu hoặc mã đơn hàng.':area==='checkout'?'Tra cứu đơn hàng; màn này chỉ đọc.':orderQueue?orderQueueDescription:'Theo dõi và xử lý đơn hàng.'}</p></div></div>
- {#if error}<p class="error-msg" role="alert">{error} <button class="textlink" onclick={()=>load()}>Thử lại</button></p>{/if}{#if notice}<p class="success-msg" role="status">{notice}</p>{/if}
+<svelte:window onkeydown={cancelEscape}/>
+<div bind:this={workspace} class={["admin-page",{"cancel-focused":choice==="cancelled"&&next.includes(choice),"order-queue-empty":emptyQueue}]}><a class="back" href={id?'#/admin/'+area:'#/admin/products'} onclick={(e)=>{if(choice==="cancelled"&&next.includes(choice)){e.preventDefault();keepOrder();}}}>← {choice==="cancelled"&&next.includes(choice)?"Quay lại đơn hàng":id?title:'Sản phẩm'}</a>
+ <div class="page-head"><div><h1 id="admin-order-heading" tabindex="-1">{id?(ret?'Hồ sơ hậu mãi'+(row?.order_code?' · '+row.order_code:''):(row?.code||row?.id||'Chi tiết')):title}</h1><p class="muted">{ret?'Tìm hồ sơ bằng mã yêu cầu hoặc mã đơn hàng.':area==='checkout'?'Tra cứu đơn hàng; màn này chỉ đọc.':orderQueue?orderQueueDescription:'Theo dõi và xử lý đơn hàng.'}</p></div></div>
+ {#if error}<p id="admin-order-error" tabindex="-1" class="error-msg" role="alert">{error} <button class="textlink" onclick={()=>load()}>Thử lại</button></p>{/if}{#if notice}<p class="success-msg" role="status">{notice}</p>{/if}
  {#if loading}<p role="status">Đang tải…</p>{:else if !id}
  <div class="filter-bar"><Input label="Tìm kiếm" hideLabel type="search" placeholder={area==='orders'?'Tìm theo mã, tên, email hoặc SĐT…':'Tìm theo mã hoặc tên…'} bind:value={q}/><label><span class="grip-sr">Lọc trạng thái</span><select bind:value={filter}>{#if area==='orders'}<option value={QUEUE_FIRST}>Ưu tiên đơn đang xử lý</option><option value={ACTIVE_ONLY}>Chỉ đơn đang xử lý</option>{/if}<option value="">Tất cả trạng thái</option>{#each [...new Set(rows.map(x=>x.status))] as s}<option value={s}>{names[s]||s}</option>{/each}</select></label><span class="count">{shown.length} kết quả</span></div>
  {#if area==='orders'&&filter===QUEUE_FIRST&&shown.some(row=>activeOrder(row.status))}<p class="muted queue-hint">Đơn cần xử lý hiển thị trước; lịch sử vẫn có trong danh sách.</p>{/if}
@@ -61,14 +87,14 @@
   {/if}
  {:else}<div class="empty"><h2>{rows.length?'Không tìm thấy kết quả':'Chưa có dữ liệu'}</h2>{#if !isLive&&!ret&&!rows.length}<Button compact variant="secondary" onclick={addDeliveredExample}>Thêm đơn hàng minh họa đã giao</Button>{/if}</div>{/if}
  {/each}
- {:else if row&&choice==="cancelled"&&next.includes(choice)}<OrderCancellation staff reference={row.code||row.id} status={names[row.status]||row.status} eligible={true} {busy} loadContext={isLive?()=>staff<FulfillmentView>('orders/'+encodeURIComponent(id)+'/fulfillment'):undefined} labelAllocation={a=>{const l=row?.items?.find(x=>x.line_id===a.line_id);return l?[l.name,l.variant_label,l.sku].filter(Boolean).join(' · ')+' × '+a.quantity:'Dòng sản phẩm đã mua × '+a.quantity}} keep={()=>choice=''} confirm={apply}/>{:else if row}<div class="editor-grid"><section class="panel"><h2>{ret?'Thông tin hồ sơ':'Chi tiết đơn hàng'}</h2><StatusBadge>{names[row.status]||row.status}</StatusBadge>{#if row.order_id}<p>Đơn hàng: <a href={'#/admin/orders/'+row.order_id}>{row.order_code||relatedOrder?.code||'Xem đơn hàng'}</a></p>{/if}{#if row.intent}<p>Yêu cầu: {intents[row.intent]||'Hỗ trợ'} · {row.quantity} sản phẩm</p><p>{row.description}</p>{#if row.next_step}<p>Bước tiếp theo: {row.next_step}</p>{/if}{/if}{#if row.reason}<p>Lý do: {row.reason}</p>{/if}
+ {:else if row&&choice==="cancelled"&&next.includes(choice)}<OrderCancellation staff reference={row.code||row.id} status={names[row.status]||row.status} eligible={true} {busy} loadContext={isLive?()=>staff<FulfillmentView>('orders/'+encodeURIComponent(id)+'/fulfillment'):undefined} labelAllocation={a=>{const l=row?.items?.find(x=>x.line_id===a.line_id);return l?[l.name,l.variant_label,l.sku].filter(Boolean).join(' · ')+' × '+a.quantity:'Dòng sản phẩm đã mua × '+a.quantity}} keep={keepOrder} confirm={apply}/>{:else if row}<div class="editor-grid"><section class="panel"><h2>{ret?'Thông tin hồ sơ':'Chi tiết đơn hàng'}</h2><StatusBadge>{names[row.status]||row.status}</StatusBadge>{#if row.order_id}<p>Đơn hàng: <a href={'#/admin/orders/'+row.order_id}>{row.order_code||relatedOrder?.code||'Xem đơn hàng'}</a></p>{/if}{#if row.intent}<p>Yêu cầu: {intents[row.intent]||'Hỗ trợ'} · {row.quantity} sản phẩm</p><p>{row.description}</p>{#if row.next_step}<p>Bước tiếp theo: {row.next_step}</p>{/if}{/if}{#if row.reason}<p>Lý do: {row.reason}</p>{/if}
  {#if !ret&&row.customer_name}<h3>Người mua</h3><p>{row.customer_name}{row.phone?' · '+row.phone:''}</p>{#if row.customer_email}<p>Email đặt hàng: {row.customer_email}</p>{/if}{#if row.delivery_address}<p>{row.delivery_address}</p>{/if}{#if row.note}<p>Ghi chú: {row.note}</p>{/if}{/if}
  {#if row.created_at}<p>Thời gian: {new Date(row.created_at).toLocaleString('vi-VN')}</p>{/if}{#each row.items||[] as line}<p>{line.name} × {line.quantity} · {money(line.unit_price_vnd*line.quantity)}<small>{line.variant_label||''} {line.sku?'· SKU '+line.sku:''} · {money(line.unit_price_vnd)} / sản phẩm</small></p>{/each}
  {#if row.checkout_snapshot?.fulfillment}<h3>Giao nhận đã chọn</h3><p>{row.checkout_snapshot.fulfillment.label||row.checkout_snapshot.fulfillment.method} · {row.checkout_snapshot.fulfillment.slot||'Chưa có lịch'}</p>{#if row.checkout_snapshot.fulfillment.alternate_collector}<p>Người nhận thay: {row.checkout_snapshot.fulfillment.alternate_collector}</p>{/if}{/if}
  {#if row.checkout_snapshot?.commercial}<h3>Tổng hợp tại thời điểm đặt hàng</h3><p>Tiền sản phẩm: {money(row.checkout_snapshot.commercial.regular_merchandise_vnd??0)}</p>{#if row.checkout_snapshot.commercial.automatic_discount_vnd}<p>Ưu đãi sản phẩm: −{money(row.checkout_snapshot.commercial.automatic_discount_vnd)}</p>{/if}{#if row.checkout_snapshot.commercial.coupon_discount_vnd}<p>Mã ưu đãi {row.checkout_snapshot.commercial.coupon?.code||''}: −{money(row.checkout_snapshot.commercial.coupon_discount_vnd)}</p>{/if}<p>Giao nhận: {money(row.checkout_snapshot.commercial.shipping_vnd??0)}</p>{#if row.checkout_snapshot.commercial.shipping_discount_vnd}<p>Giảm phí giao: −{money(row.checkout_snapshot.commercial.shipping_discount_vnd)}</p>{/if}{#if row.checkout_snapshot.assembly_vnd}<p>Lắp đặt: {money(row.checkout_snapshot.assembly_vnd)}</p>{/if}{/if}
  {#if row.payment_method}<p>Phương thức đã chọn: {row.payment_method==='cod'?'Thanh toán khi nhận':row.payment_method}</p>{/if}
  {#if relatedOrder}<h3>Sản phẩm từ đơn hàng</h3>{#each relatedOrder.items?.filter(l=>!row.line_id||l.line_id===row.line_id)||[] as l}<p>{l.name} · {l.variant_label||l.sku||''}</p>{/each}<p>Trạng thái giao nhận của đơn: {names[relatedOrder.status]||relatedOrder.status}</p>{/if}{#if row.total_vnd!=null}<p><strong>Tổng thanh toán: {money(row.total_vnd)}</strong></p>{/if}</section>
- <aside class="panel"><h2>Thao tác</h2>{#each next as s}<Button compact variant="secondary" onclick={()=>choice=s}>{actionName(s)}</Button>{:else}<p class="muted">Không có thao tác ở trạng thái này.</p>{/each}
+ <aside class="panel"><h2>Thao tác</h2>{#each next as s}<Button id={s==='cancelled'?'admin-cancel-trigger':undefined} compact variant="secondary" onclick={()=>chooseAction(s)}>{actionName(s)}</Button>{:else}<p class="muted">Không có thao tác ở trạng thái này.</p>{/each}
  {#if choice&&next.includes(choice)}{#if row.intent}<label>Hướng dẫn cho khách hàng<textarea rows="3" maxlength="1000" bind:value={nextStep}></textarea></label>{/if}<p>{choice==='cancelled'?'Xác nhận hủy đơn hàng?':'Xác nhận chuyển sang “'+names[choice]+'”?'}</p><div class="actions"><Button compact disabled={busy} onclick={apply}>Xác nhận</Button><Button compact variant="ghost" onclick={()=>choice=''}>Hủy</Button></div>{/if}</aside></div>{#if isLive&&!ret}<Fulfillment {id} reference={row.code||row.id} status={row.status} lines={row.items||[]} readOnly={area==='checkout'||!projectionFresh} refresh={(focused=false)=>{if(!focused)notice='Đã cập nhật nhóm giao nhận.';return load(focused);}}/>{/if}
  {:else}<p class="empty">Không tìm thấy hồ sơ này.</p>{/if}</div>
 

@@ -105,10 +105,19 @@ with sync_playwright() as pw:
         btn('Tiếp tục mua từ báo giá').click();check(replace.get_by_role('button',name='Xác nhận',exact=True),1)
         expect(replace).to_have_count(0);assert cart()==old_cart
         stock(2)
+        old_checks=len(checks)
         btn('Kiểm tra lại và tiếp tục mua').click();expect(replace).to_be_visible()
-        assert cart()==old_cart
-        replace.get_by_role('button',name='Hủy',exact=True).click();assert cart()==old_cart
-        btn('Kiểm tra lại và tiếp tục mua').click()
+        assert cart()==old_cart and len(checks)==old_checks and not order_posts
+        replace.get_by_role('button',name='Hủy',exact=True).click();expect(replace).to_have_count(0)
+        # Cancelling replacement returns to the normal accepted view. No
+        # successful revalidation or implicit replacement happened.
+        expect(p.locator('.handoff-availability')).to_have_count(0)
+        expect(btn('Kiểm tra lại và tiếp tục mua')).to_have_count(0)
+        expect(btn('Tiếp tục mua từ báo giá')).to_be_visible()
+        assert cart()==old_cart and len(checks)==old_checks and not order_posts
+        unchanged()
+        btn('Tiếp tục mua từ báo giá').click();expect(replace).to_be_visible()
+        assert cart()==old_cart and len(checks)==old_checks and not order_posts
         with p.expect_response(lambda r:r.url.endswith('/handoff/current') and r.request.method=='GET') as got:
             replace.get_by_role('button',name='Xác nhận',exact=True).click()
         assert got.value.ok
