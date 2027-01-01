@@ -40,11 +40,36 @@ assert publish(missing,422)['error']=='Danh mục tham chiếu không còn khả
 invalid=make('bad-alt','bench',{'kind':'media','value':'/assets/storefront/21a9cbcb40e42432.webp','alt':''})
 assert publish(invalid,422)['error']=='Ảnh cần đường dẫn tài nguyên và mô tả thay thế.';unchanged(invalid)
 category=next(r for r in req(staff,'GET','/admin/references') if r['kind']=='category' and r['name']=='Ghế băng')
+# CNT-PUB-008: separately exercise the due-time failure with a live immutable snapshot.
+# Original public article deliberately has no reference to the category we retire.
+old_doc={'slug':'cms-category-live-schedule-'+key,'title':'Synthetic published original','kind':'article','summary':'Original published summary','tags':[],
+ 'blocks':[{'kind':'heading','value':'Original heading'},{'kind':'paragraph','value':'Original published body'}]}
+live=publish(req(staff,'POST','/admin/content',old_doc))
+assert live['status']=='published' and not live['has_draft_changes']
+live_target='/admin/content/'+live['id'];live_public='/content/'+live['slug']
+old_public=req(guest,'GET',live_public)
+def live_discovery():
+ rows=[r for r in req(guest,'GET','/content') if r['id']==live['id']]
+ assert len(rows)==1
+ return rows[0]
+old_discovery=live_discovery()
+assert old_public['title']==old_doc['title'] and old_public['blocks']==old_doc['blocks']
+working={**old_doc,'title':'Synthetic scheduled replacement','summary':'Replacement should never become live',
+ 'blocks':[{'kind':'heading','value':'Replacement heading'},{'kind':'category','value':'bench'}]}
+changed=req(staff,'PUT',live_target,{**working,'revision':live['revision']})
+assert changed['status']=='published' and changed['has_draft_changes']
+assert changed['title']==working['title'] and changed['blocks']==working['blocks']
+assert req(guest,'GET',live_public)==old_public and live_discovery()==old_discovery
 # Authorized normal scheduler and reference deactivation; no database shortcut.
 queued=make('schedule','bench')
-at=(datetime.now(timezone.utc)+timedelta(seconds=5)).isoformat()
+due=datetime.now(timezone.utc)+timedelta(seconds=6)
+at=due.isoformat()
 queued=req(staff,'PUT','/admin/content/'+queued['id']+'/schedule',{'revision':queued['revision'],'publish_at':at,'unpublish_at':None})
+live_queued=req(staff,'PUT',live_target+'/schedule',{'revision':changed['revision'],'publish_at':at,'unpublish_at':None})
+assert live_queued['status']=='published' and live_queued['has_draft_changes'] and live_queued['publish_at'] and not live_queued['schedule_error']
+assert req(guest,'GET',live_public)==old_public and live_discovery()==old_discovery
 retired=req(staff,'PUT','/admin/references/'+category['id'],{**category,'active':False});assert not retired['active']
+assert datetime.now(timezone.utc)<due,'category must be invalidated before scheduled publication becomes due'
 assert 'Ghế băng' in req(guest,'GET','/catalog/categories') # Catalog existing public model preserved.
 assert {'key':'bench','label':'Ghế băng'} not in req(guest,'GET','/content-categories')
 invalid_after=make('inactive','bench')
@@ -56,8 +81,22 @@ for _ in range(30):
  time.sleep(.3)
 assert queued['status']=='draft' and queued['schedule_error']=='Danh mục tham chiếu không còn khả dụng.'
 req(guest,'GET','/content/'+queued['slug'],want=404)
+# The same due-time execution must fail for the published article; old public state must not change.
+failed=req(staff,'GET',live_target)
+assert failed['status']=='published' and failed['has_draft_changes']
+assert failed['revision']==live_queued['revision']+1 and failed['schedule_error']=='Danh mục tham chiếu không còn khả dụng.'
+assert failed['publish_at'] is None and failed['unpublish_at'] is None and failed['schedule_timezone'] is None
+assert failed['title']==working['title'] and failed['blocks']==working['blocks']
+assert failed['live_order_at']==live['live_order_at'] and failed['featured_rank']==live['featured_rank']
+staff_rows=[r for r in req(staff,'GET','/admin/content') if r['id']==live['id']]
+assert staff_rows==[failed], 'staff inventory must expose the same failed schedule'
+assert req(guest,'GET',live_public)==old_public and live_discovery()==old_discovery
 req(staff,'PUT','/admin/references/'+category['id'],{**retired,'active':True})
 assert {'key':'bench','label':'Ghế băng'} in req(guest,'GET','/content-categories')
+# Restoring eligibility must not silently retry the failed publication.
+assert req(staff,'GET',live_target)==failed
+assert req(guest,'GET',live_public)==old_public and live_discovery()==old_discovery
 assert publish(invalid_after)['status']=='published'
+print('PASS CNT-PUB-008 due-time invalid reference: admin error retained, prior public detail/discovery immutable, no automatic retry after eligibility restored',flush=True)
 print('PASS CMS category canonical key and legacy name, private/public snapshots, missing/inactive guards and scheduled revalidation, other block validation, unchanged Catalog visibility')
 
