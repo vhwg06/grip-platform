@@ -1,5 +1,5 @@
 """Actual read-only native catalog filter options and disclosure state; no cart writes."""
-import json,os,hashlib,re,base64
+import json,os,hashlib,re,base64,math
 from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
 from xml.etree import ElementTree as ET
@@ -113,15 +113,28 @@ def capture_facet(p,summary,radio,source,initial,width,height):
  current=glyph.evaluate('(e)=>e.currentSrc')
  assert current in (W.rstrip('/')+CHECK_DEV_PATH,inline)
  assert glyph.evaluate('(e)=>e.complete&&e.naturalWidth===24&&e.naturalHeight===24')
+ p.evaluate('document.fonts.ready');row.scroll_into_view_if_needed();expect(summary).to_be_focused();expect(radio).not_to_be_focused()
  a,b=selected(radio,*source['source_png']['dimensions'])
  assert all(abs(actual-expected)<0.1 for actual,expected in zip([b['x']-a['x'],b['y']-a['y'],b['width'],b['height']],source['source_check_body']))
  icon=props(glyph);assert all(abs(icon[k]-b[k])<0.1 for k in ('x','y','width','height'))
- p.evaluate('document.fonts.ready');out=Path(f'catalog-facet-{width}-actual.png')
- row.screenshot(path=str(out),animations='disabled');rendered=png_evidence(out)
- assert rendered['dimensions']==source['source_png']['dimensions']
+ # Locator screenshots enclose fractional document rectangles. Derive the
+ # native integer viewport clip explicitly, keeping every actual row pixel
+ # and only its subpixel boundary surface; never rescale to source dimensions.
+ assert all(props(row)[k]==a[k] for k in ('x','y','width','height'))
+ left,top=math.floor(a['x']),math.floor(a['y'])
+ right,bottom=math.ceil(a['x']+a['width']),math.ceil(a['y']+a['height'])
+ clip={'x':left,'y':top,'width':right-left,'height':bottom-top}
+ padding={'left':a['x']-left,'top':a['y']-top,'right':right-a['x']-a['width'],'bottom':bottom-a['y']-a['height']}
+ assert 0<=left<right<=width and 0<=top<bottom<=height,{'viewport':[width,height],'pixel_clip':clip}
+ assert all(0<=v<1 for v in padding.values()),padding
+ scroll=p.evaluate('()=>({x:scrollX,y:scrollY})')
+ out=Path(f'catalog-facet-{width}-actual.png')
+ p.screenshot(path=str(out),clip=clip,animations='disabled');rendered=png_evidence(out)
+ assert rendered['dimensions']==[clip['width'],clip['height']],{'viewport':[width,height],'row_css':a,'pixel_clip':clip,'actual_dimensions':rendered['dimensions']}
+ assert all(props(row)[k]==a[k] for k in ('x','y','width','height')) and p.evaluate('()=>({x:scrollX,y:scrollY})')==scroll
  expect(summary).to_be_focused();expect(radio).to_be_checked();expect(radio).not_to_be_focused()
  assert not radio.evaluate('(e)=>e.matches(":focus-visible")') and props(row)['outline']=='none'
- return {'node':source['node'],'source_evidence':source,'actual_png':rendered,'route_template':'/catalog','fixture':'synthetic public catalog seed, default Ghế băng category, three actual public products','state':'expanded category group, selected Ghế băng row neutral; focus on category summary outside capture','viewport':[width,height],'dpr':1,'actual_row':a,'actual_check':b,'actual_check_asset_git':CHECK_GIT,'actual_check_asset_sha256':CHECK_SHA256,'actual_check_asset_native_dimensions':[24,24],'actual_label':'Ghế băng','actual_displayed_option_count':actual_count,'actual_query_total':initial['total'],'initial_response_fields':sorted(initial),'scope':'full native selected radio row only, including the source illustrative count 6; actual query total is separate from option count; no complete facet-count projection or whole-frame/pixel claim','revision':os.environ.get('GITHUB_SHA','local')}
+ return {'node':source['node'],'source_evidence':source,'actual_png':rendered,'route_template':'/catalog','fixture':'synthetic public catalog seed, default Ghế băng category, three actual public products','state':'expanded category group, selected Ghế băng row neutral; focus on category summary outside capture','viewport':[width,height],'dpr':1,'actual_row':a,'actual_pixel_clip':clip,'actual_enclosing_edge_padding_css_px':padding,'actual_viewport_scroll':scroll,'actual_check':b,'actual_check_asset_git':CHECK_GIT,'actual_check_asset_sha256':CHECK_SHA256,'actual_check_asset_native_dimensions':[24,24],'actual_label':'Ghế băng','actual_displayed_option_count':actual_count,'actual_query_total':initial['total'],'initial_response_fields':sorted(initial),'scope':'full native selected radio row only, including the source illustrative count 6; actual query total is separate from option count; actual raster exact integer enclosure of full CSS row with <1px neutral surface on each edge, no resampling; no complete facet-count projection or whole-frame/pixel claim','revision':os.environ.get('GITHUB_SHA','local')}
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],headless=True)
  sources={width:source_capture(b,width) for width in (1440,390)}
