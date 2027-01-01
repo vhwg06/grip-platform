@@ -42,6 +42,42 @@ def place(page,expected_total):
  expect(page).to_have_url(url+"/#/checkout/success/"+order["id"])
  expect(page.get_by_role("heading",name="Đặt hàng thành công",level=1,exact=True)).to_be_visible()
  return order
+def historical_summary(page,order,width):
+ # Display exactly the captured commercial snapshot; styling cannot replace,
+ # recalculate or omit zero discounts, delivery, assembly or payment rows.
+ expect(page).to_have_url(url+"/#/orders/"+order["id"])
+ aside=page.locator("aside.order-commercial-summary")
+ expect(aside.get_by_role("heading",name="Tóm tắt đơn hàng",exact=True)).to_be_visible()
+ snapshot=order["checkout_snapshot"];commercial=snapshot["commercial"]
+ def cash(value,discount=False):return ("−" if discount else "")+f"{value:,}".replace(",",".")+" ₫"
+ rows=[("Giá sản phẩm",cash(commercial["regular_merchandise_vnd"])),("Ưu đãi sản phẩm",cash(commercial["automatic_discount_vnd"],True))]
+ if commercial.get("coupon",{}):rows.append(("Mã đã áp dụng",commercial["coupon"]["code"]))
+ if commercial["coupon_discount_vnd"]>0:rows.append(("Giảm theo mã",cash(commercial["coupon_discount_vnd"],True)))
+ rows.append(("Giao nhận",cash(commercial["shipping_vnd"])))
+ if commercial["shipping_discount_vnd"]>0:rows.append(("Ưu đãi giao nhận",cash(commercial["shipping_discount_vnd"],True)))
+ if snapshot["assembly_vnd"]:rows.append(("Lắp ráp",cash(snapshot["assembly_vnd"])))
+ if snapshot.get("assembly_service"):rows.append(("Lịch lắp đặt khi đặt",snapshot["assembly_service"]["slot"]))
+ for line in snapshot.get("assembly_lines") or []:rows.append((f"{line['name']} · {line['variant_label']} × {line['quantity']}",cash(line["total_vnd"])))
+ if snapshot.get("business"):rows.append(("Doanh nghiệp khi đặt",snapshot["business"]["business_name"]))
+ if snapshot.get("handoff"):rows.append(("Báo giá nguồn",snapshot["handoff"]["quotation_ref"]))
+ rows.extend([("Tổng đơn hàng",cash(order["total_vnd"])),("Thanh toán","Khi nhận hàng")])
+ actual=aside.locator("dl>div").evaluate_all("es=>es.map(e=>[e.querySelector('dt').innerText,e.querySelector('dd').innerText.replace(/\u00a0/g,' ')])")
+ assert actual==[list(row) for row in rows],(actual,rows)
+ expect(aside).to_have_css("background-color","rgb(241, 236, 228)")
+ total=aside.locator(".summary-total")
+ expect(total).to_have_css("border-top-width","1px")
+ expect(total.locator("dd")).to_have_css("font-size","24px" if width==390 else "28px")
+ expect(total.locator("dd")).to_have_css("font-weight","600")
+ positives=sum(commercial[key]>0 for key in ("automatic_discount_vnd","coupon_discount_vnd","shipping_discount_vnd"))
+ expect(aside.locator(".captured-discount")).to_have_count(positives)
+ for row in aside.locator(".captured-discount dd").all():expect(row).to_have_css("color","rgb(47, 107, 80)")
+ if commercial["automatic_discount_vnd"]==0:
+  zero=aside.locator("dl>div").filter(has=page.get_by_text("Ưu đãi sản phẩm",exact=True))
+  expect(zero).not_to_have_class(re.compile(r"captured-discount"))
+  expect(zero.locator("dd")).to_have_css("color","rgb(36, 33, 29)")
+ expect(aside.get_by_role("link",name="Hỗ trợ sau mua",exact=True)).to_have_attribute("href","#/aftersales/new/"+order["id"])
+ assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+ page.screenshot(path=dir/f"historic-summary-{width}-{order['id']}.png",full_page=True)
 def buyer(page,zone,service):
  page.get_by_label("Họ tên",exact=True).fill("QA Synthetic")
  page.get_by_label("Số điện thoại",exact=True).fill("0900000011")
@@ -100,6 +136,18 @@ with sync_playwright() as p:
   assert sorted((i["variant_id"],i["quantity"]) for i in delivery_order["items"])==[("dark",1),("natural",2)]
   assert delivery_order["checkout_snapshot"]["assembly_lines"][0]["variant_id"]=="natural"
   assert delivery_order["checkout_snapshot"]["assembly_lines"][0]["quantity"]==1
+  detail_writes=[]
+  def read_only(r):
+   if r.method in ("POST","PUT","PATCH","DELETE") and "/api/v1/" in r.url:detail_writes.append(r.url)
+  page.on("request",read_only)
+  with page.expect_response(lambda r:r.request.method=="GET" and r.url.endswith("/api/v1/orders/"+delivery_order["id"])) as delivered_detail:
+   page.get_by_role("link",name="Xem chi tiết đơn hàng",exact=True).click()
+  assert delivered_detail.value.ok
+  actual=delivered_detail.value.json()
+  assert actual["checkout_snapshot"]==delivery_order["checkout_snapshot"] and actual["total_vnd"]==delivery_order["total_vnd"]
+  historical_summary(page,delivery_order,width)
+  assert not detail_writes
+  page.remove_listener("request",read_only)
   page.goto(url+"/#/cart");add(page,"natural")
   page.get_by_role("button",name="Tiếp tục",exact=True).click()
   buyer(page,"HN","hn-pickup")
@@ -119,9 +167,17 @@ with sync_playwright() as p:
   assert pickup_order["id"]!=delivery_order["id"]
   link=page.get_by_role("link",name="Xem chi tiết đơn hàng",exact=True)
   expect(link).to_have_attribute("href","#/orders/"+pickup_order["id"])
-  link.click()
+  detail_writes.clear();page.on("request",read_only)
+  with page.expect_response(lambda r:r.request.method=="GET" and r.url.endswith("/api/v1/orders/"+pickup_order["id"])) as pickup_detail:
+   link.click()
+  assert pickup_detail.value.ok
+  actual=pickup_detail.value.json()
+  assert actual["checkout_snapshot"]==pickup_order["checkout_snapshot"] and actual["total_vnd"]==pickup_order["total_vnd"]
   expect(page.get_by_role("heading",name="Thông tin nhận tại điểm")).to_be_visible()
   expect(page.get_by_text("Người nhận thay: QA Alternate")).to_be_visible()
+  historical_summary(page,pickup_order,width)
+  assert not detail_writes
+  page.remove_listener("request",read_only)
   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
   assert not errors,errors
   page.screenshot(path=dir/f"pickup-order-{width}.png",full_page=True)

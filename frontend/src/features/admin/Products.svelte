@@ -7,7 +7,7 @@
   import CatalogReadiness from './CatalogReadiness.svelte';import CatalogLifecycle from './CatalogLifecycle.svelte';
   import MediaEditor from './MediaEditor.svelte';
   import TypedVariants from './TypedVariants.svelte';
-  import FixedValues from './FixedValues.svelte';import MeasurementsEditor from './MeasurementsEditor.svelte';import {refs,type Ref} from './refs';
+  import FixedValues from './FixedValues.svelte';import MeasurementsEditor from './MeasurementsEditor.svelte';import type {MeasurementParentRequest} from './overallLength';import {refs,type Ref} from './refs';
   import VariantBuilder from './VariantBuilder.svelte';
   import {Button,Input,StatusBadge} from '../../lib/foundation';
   import {blankDraft,filterProducts,makeCatalogRepository,missingForPublish,money,newVariant,slugify,statusLabel} from './catalog';
@@ -21,7 +21,7 @@
   const targets:Record<string,string>={overview:'product-overview',variants:'product-variants','default-variant':'product-default',media:'product-media','fixed-values':'product-fixed-values'};
   async function repair(issue:ReadinessIssue){workspaceMode='editor';await tick();const target=issue.section==='default-variant'&&live&&typedRevision>0?'product-variants':targets[issue.section];const el=document.getElementById(target||'product-overview');if(el){const details=el.querySelector('details');if(details&&issue.section==='fixed-values')details.open=true;el.scrollIntoView({block:'start',behavior:'instant'});(el.querySelector<HTMLElement>('input,select,button,textarea')||el).focus({preventScroll:true});}}
   async function refreshReadiness(id:string){if(!live||!id||id==='new')return;const n=++readinessSeq;readinessBusy=true;readinessError='';try{const v=await api.readiness(id);if(n===readinessSeq&&editId===id)readiness=v;}catch(e){if(n===readinessSeq){readiness=null;readinessError=(e as Error).message;}}finally{if(n===readinessSeq)readinessBusy=false;}}
-  let rows=$state<Product[]>([]),busy=$state(false),loading=$state(true),error=$state(''),notice=$state('');
+  let rows=$state<Product[]>([]),busy=$state(false),loading=$state(true),error=$state(''),notice=$state(''),measurementModalActive=$state(false),measurementParentBlocked=$state(false),measurementBlockOwner=$state('');
   let workspaceMode=$state<'editor'|'readiness'|'lifecycle'>('editor');
   let q=$state(''),status=$state(''),selected=$state<string[]>([]),bulk=$state<number|undefined>(),confirmRemove=$state(false),preview=$state(false);
   let draft=$state<ProductDraft>(blankDraft()),rev=$state(0),basePrice=$state(0),baseStock=$state(0),savedImage=$state<string|undefined>(),typedRevision=$state(0),typedKnown=$state(false);
@@ -35,7 +35,10 @@
   onDestroy(()=>{productAlive=false;typedRefreshSeq++;});
   function showError(e:unknown){if(e instanceof ApiError && e.status===401){unauthorized();return;}error=e instanceof Error?e.message:'Không thể hoàn tất thao tác.';}
   async function load(id:string,keepEditor=false){
-    const seq=++loadSeq; ++readinessSeq;mediaMutation=null;readiness=null;readinessMap={};readinessError='';readinessBusy=false;typedKnown=false;typedRevision=0;loading=true;error='';notFound=false;confirmRemove=false;preview=false;selected=[];bulk=undefined;
+    const seq=++loadSeq,keepMeasurementBlock=measurementParentBlocked&&measurementBlockOwner===id; ++readinessSeq;mediaMutation=null;readiness=null;readinessMap={};readinessError='';readinessBusy=false;typedKnown=false;typedRevision=0;loading=true;error='';notFound=false;confirmRemove=false;preview=false;selected=[];bulk=undefined;measurementModalActive=false;
+    // A failed explicit reload is not reconciliation. Retain the block for
+    // this object until a successful authoritative product load.
+    measurementParentBlocked=keepMeasurementBlock;if(!keepMeasurementBlock)measurementBlockOwner='';
     try{
       const result:Product[]=live?await api.products():store.list();
       if(live&&id){const cat=await refs();if(seq!==loadSeq)return;categories=cat.filter(x=>x.kind==='category');}
@@ -48,11 +51,12 @@
       if(id==='new'){workspaceMode='editor';draft=blankDraft();rev=0;basePrice=0;baseStock=0;savedImage=undefined;}
       else if(id && p){workspaceMode=live&&!keepEditor&&p.status!=='draft'?'lifecycle':'editor';const {id:_id,revision,...v}=p;draft={...structuredClone(v),measurements:v.measurements??'',warranty:v.warranty??'',defaultVariantId:v.defaultVariantId??'',variants:v.variants.map(x=>({...x,finish:x.finish??'',size:x.size??'',pack:x.pack??''}))};rev=revision;const full=p as ApiProduct;basePrice=full.basePrice??p.variants[0]?.price??0;baseStock=full.baseStock??p.variants.reduce((n,it)=>n+it.stock,0);savedImage=full.image;}
       else if(id)notFound=true;
+      measurementParentBlocked=false;measurementBlockOwner='';
     } catch(e){if(seq===loadSeq)showError(e);}finally{if(seq===loadSeq)loading=false;}
   }
   $effect(()=>{const id=editId,go=initialised;if(go)untrack(()=>{void load(id);});});
   async function save(nextStatus?:ProductStatus){
-    if(busy)return;busy=true;error='';notice='';
+    if(busy||measurementModalActive||measurementParentBlocked)return;busy=true;error='';notice='';
     try{
       const d=structuredClone($state.snapshot(draft));
       if(nextStatus)d.status=nextStatus;
@@ -79,17 +83,42 @@
         const fresh=(await api.products()).find(x=>x.id===scope.productId);
         const result=defaultReplacementParentReadback(request,scope,context(),fresh);
         if(!result||!fresh)return;
-        rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;savedImage=fresh.image;await refreshReadiness(scope.productId);
+        if(!measurementParentBlocked)rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;savedImage=fresh.image;await refreshReadiness(scope.productId);
         if(defaultReplacementParentReadCurrent(scope,context()))return result;
       }catch(e){if(defaultReplacementParentReadCurrent(scope,context()))showError(e);}
       return;
     }
-    try{const fresh=(await api.products()).find(x=>x.id===editId);if(fresh){rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;savedImage=fresh.image;await refreshReadiness(editId);}}catch(e){showError(e);}
+    const scope={productId:editId,loadSequence:loadSeq,refreshSequence:read};
+    const context=()=>({productId:editId,loadSequence:loadSeq,refreshSequence:typedRefreshSeq,alive:productAlive,live,loading});
+    try{const fresh=(await api.products()).find(x=>x.id===scope.productId);if(fresh&&defaultReplacementParentReadCurrent(scope,context())){if(!measurementParentBlocked)rev=fresh.revision;draft.defaultVariantId=fresh.defaultVariantId??'';draft.variants=fresh.variants;basePrice=fresh.basePrice;baseStock=fresh.baseStock;savedImage=fresh.image;await refreshReadiness(scope.productId);}}catch(e){if(defaultReplacementParentReadCurrent(scope,context()))showError(e);}
+  }
+  // A separate measurement command must not save or discard staged product
+  // fields. Only advance the parent revision from an exact fresh parent read.
+  // If another actor changed the previous parent revision, never silently
+  // rebase unsaved product fields over changed canonical metadata.
+  async function refreshMeasurementParent(request:MeasurementParentRequest):Promise<boolean>{
+    const scope={productId:editId,loadSequence:loadSeq,refreshSequence:++typedRefreshSeq};
+    const context=()=>({productId:editId,loadSequence:loadSeq,refreshSequence:typedRefreshSeq,alive:productAlive,live,loading});
+    const current=()=>request.productId===scope.productId&&defaultReplacementParentReadCurrent(scope,context());
+    if(!current())return false;measurementParentBlocked=true;measurementBlockOwner=scope.productId;
+    try{
+      const fresh=(await api.products()).find(x=>x.id===scope.productId);
+      if(!current()||!fresh||fresh.revision!==request.revision)return false;
+      const baseline=rows.find(x=>x.id===scope.productId) as ApiProduct|undefined;
+      const metadata=(p:ApiProduct)=>[p.name,p.slug,p.category,p.description,p.warranty,p.status];
+      const saved=(p:ApiProduct)=>[metadata(p),p.defaultVariantId,p.basePrice,p.baseStock,p.image,p.variants];
+      const ownedWrite=request.confirmedWrite&&rev===request.previousRevision&&request.revision===request.previousRevision+1;
+      if(!baseline||JSON.stringify(metadata(baseline))!==JSON.stringify(metadata(fresh)))return false;
+      if(!ownedWrite&&JSON.stringify(saved(baseline))!==JSON.stringify(saved(fresh)))return false;
+      rev=fresh.revision;rows=rows.map(x=>x.id===scope.productId?fresh:x);
+      await refreshReadiness(scope.productId);
+      if(!current()||rev!==request.revision)return false;measurementParentBlocked=false;measurementBlockOwner='';return true;
+    }catch(e){if(current())showError(e);return false;}
   }
   async function togglePreview(){preview=!preview;await tick();if(preview){window.scrollTo({top:0,behavior:'instant'});document.getElementById('preview-heading')?.focus({preventScroll:true});}else{const trigger=workspaceMode==='lifecycle'?'lifecycle-preview-trigger':workspaceMode==='editor'?'product-preview-trigger':'readiness-heading';document.getElementById(trigger)?.focus({preventScroll:true});}}
   async function showReadiness(){workspaceMode='readiness';confirmRemove=false;await tick();window.scrollTo({top:0,behavior:'instant'});document.getElementById('readiness-heading')?.focus({preventScroll:true});await refreshReadiness(editId);}
   async function showEditor(){workspaceMode='editor';confirmRemove=false;await tick();window.scrollTo({top:0,behavior:'instant'});document.getElementById('workspace-heading')?.focus({preventScroll:true});}
-  let canPublish=$derived(!busy&&(!live||typedKnown&&!readinessBusy&&!!readiness?.ready)&&draft.status==='draft');
+  let canPublish=$derived(!busy&&!measurementParentBlocked&&(!live||typedKnown&&!readinessBusy&&!!readiness?.ready)&&draft.status==='draft');
   async function readImage(e:Event){const file=(e.currentTarget as HTMLInputElement).files?.[0];if(!file)return;
     if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>850000){error='Chọn ảnh PNG, JPEG hoặc WebP dưới 850 KB cho bản demo.';return;}
     const data=await new Promise<string>((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(String(reader.result));reader.onerror=()=>no(Error('Không đọc được ảnh.'));reader.readAsDataURL(file);});draft.primaryImage=data;
@@ -99,6 +128,7 @@
 <div class={["admin-page","catalog-admin",editId?"catalog-workspace":"catalog-list"]} data-design-reference={editId?(creating?'748:1897':'743:1257'):'742:1206'}>
   {#if notice&&!editId}<p class="success-msg" role="status">{notice}</p>{/if}
   {#if error}<div class="error-msg" role="alert">{error} <button class="textlink" onclick={()=>load(editId)}>Tải lại</button></div>{/if}
+  {#if measurementParentBlocked&&!loading}<div class="error-msg" role="alert">Chưa xác nhận phiên bản thông tin sản phẩm. Các chỉnh sửa đang nhập chưa được lưu. Tải lại sản phẩm sẽ bỏ chỉnh sửa chưa lưu. <button type="button" class="textlink" onclick={()=>load(editId,true)}>Tải lại sản phẩm và bỏ chỉnh sửa chưa lưu</button></div>{/if}
   {#if loading}<p role="status">Đang tải sản phẩm…</p>
   {:else if notFound}<h1>Không tìm thấy sản phẩm</h1><a href="#/admin/products">Về danh sách sản phẩm</a>
   {:else if !editId}
@@ -121,15 +151,15 @@
     <section class="business-bridge"><div><small>BUSINESS SOLUTIONS</small><h2>Chọn sản phẩm cho phương án doanh nghiệp</h2><p>Catalog giữ sản phẩm và khả năng bán; phương án mở trong Business Solutions.</p></div><a class="business-link" href="#/admin/business">Mở Business Solutions</a></section>
     <details class="related-tools"><summary>Quản trị liên quan</summary><nav class="related" aria-label="Quản trị liên quan"><a href="#/admin/references">Danh mục & thuộc tính</a><a href="#/admin/promotions">Khuyến mãi</a><a href="#/admin/business">Giải pháp doanh nghiệp</a><a href="#/admin/orders">Đơn hàng</a><a href="#/admin/aftersales">Hậu mãi</a><a href="#/admin/reviews">Đánh giá</a><a href="#/admin/customers">Khách hàng</a><a href="#/admin/access">Quyền truy cập</a><a href="#/admin/content">Nội dung</a><a href="#/admin/checkout">Tra cứu checkout</a><a href="#/admin/membership">Hồ sơ doanh nghiệp</a></nav></details>
   {:else}
-    {#snippet confirmPanel()}<section class="confirmation top-confirm" aria-label="Xác nhận vòng đời"><p>{draft.status==='draft'?'Xác nhận đăng bán sản phẩm?':'Ngừng kinh doanh là thao tác kết thúc. Xác nhận chuyển trạng thái sản phẩm?'}</p><div class="actions"><Button compact variant="secondary" onclick={()=>confirmRemove=false}>Hủy</Button><Button compact disabled={busy} onclick={()=>save(draft.status==='draft'?'published':'archived')}>Xác nhận</Button></div></section>{/snippet}
+    {#snippet confirmPanel()}<section class="confirmation top-confirm" aria-label="Xác nhận vòng đời"><p>{draft.status==='draft'?'Xác nhận đăng bán sản phẩm?':'Ngừng kinh doanh là thao tác kết thúc. Xác nhận chuyển trạng thái sản phẩm?'}</p><div class="actions"><Button compact variant="secondary" onclick={()=>confirmRemove=false}>Hủy</Button><Button compact disabled={busy||measurementParentBlocked} onclick={()=>save(draft.status==='draft'?'published':'archived')}>Xác nhận</Button></div></section>{/snippet}
     <form hidden={preview||workspaceMode!=='editor'} onsubmit={(e)=>{e.preventDefault();void save();}}>
       <div class="workspace-top"><a class="back" href="#/admin/products">← Sản phẩm{#if !creating} / {draft.name||'Bản nháp chưa có tên'}{/if}</a><div class="workspace-state"><StatusBadge tone={draft.status==='published'?'success':draft.status==='archived'?'neutral':'accent'}>{statusLabel[draft.status]}</StatusBadge></div></div>
       <div class="page-head workspace-heading"><div><h1 id="workspace-heading" tabindex="-1">{creating?'Thêm sản phẩm':draft.name||'Bản nháp chưa có tên'}</h1><p class="muted">{creating?'Tạo bản nháp, sau đó thêm phiên bản.':'Không gian làm việc sản phẩm'}</p></div>
        <div class="workspace-actions">
         {#if !creating}<Button id="product-preview-trigger" variant="secondary" onclick={togglePreview}>Xem trước</Button>{/if}
-        <Button type="submit" variant={creating?'primary':'secondary'} disabled={busy || draft.status==='archived'||live&&!creating&&!typedKnown}>{busy?'Đang lưu…':creating?'Tạo bản nháp':'Lưu thay đổi'}</Button>
+        <Button type="submit" variant={creating?'primary':'secondary'} disabled={busy || measurementParentBlocked || draft.status==='archived'||live&&!creating&&!typedKnown}>{busy?'Đang lưu…':creating?'Tạo bản nháp':'Lưu thay đổi'}</Button>
         {#if live&&!creating&&draft.status==='draft'}<Button compact variant="ghost" onclick={showReadiness}>Xem điều kiện đăng bán</Button>{/if}
-        {#if !creating && draft.status!=='archived'}<Button class={draft.status==='draft'?'lifecycle-action':'stop-action'} disabled={busy || live&&!typedKnown || (draft.status==='draft' && (live?readinessBusy||!readiness?.ready:missingForPublish(draft).length>0))} onclick={()=>confirmRemove=true}>{draft.status==='draft'?'Đăng bán':'Ngừng kinh doanh'}</Button>{/if}
+        {#if !creating && draft.status!=='archived'}<Button class={draft.status==='draft'?'lifecycle-action':'stop-action'} disabled={busy || measurementParentBlocked || live&&!typedKnown || (draft.status==='draft' && (live?readinessBusy||!readiness?.ready:missingForPublish(draft).length>0))} onclick={()=>confirmRemove=true}>{draft.status==='draft'?'Đăng bán':'Ngừng kinh doanh'}</Button>{/if}
        </div>
       </div>
       {#if notice}<p class="workspace-notice" role="status">{notice}</p>{/if}
@@ -156,7 +186,7 @@
         </section>
         {/if}
 
-        {#if live}<section class="editor-section product-information"><h2>Thông tin sản phẩm</h2>{#if !creating}<div id="product-fixed-values" tabindex="-1"><FixedValues id={editId} readOnly={draft.status==='archived'} revision={rev} onChange={refreshTyped}/></div><MeasurementsEditor id={editId} readOnly={draft.status==='archived'} onChange={refreshTyped}/>{/if}<label>Tóm tắt bảo hành<textarea rows="2" maxlength="2000" bind:value={draft.warranty} disabled={draft.status==='archived'}></textarea><small>Nội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.</small></label></section>{/if}
+        {#if live}<section class="editor-section product-information"><h2>Thông tin sản phẩm</h2>{#if !creating}<div id="product-fixed-values" tabindex="-1"><FixedValues id={editId} readOnly={draft.status==='archived'} revision={rev} onChange={refreshTyped}/></div><MeasurementsEditor id={editId} routeKey={path} productName={draft.name} revision={rev} readOnly={draft.status==='archived'} onChange={refreshMeasurementParent} onModalState={(open,key)=>{if(editId===key)measurementModalActive=open;}} onParentBlocked={(blocked,key)=>{if(editId===key){measurementParentBlocked=blocked;measurementBlockOwner=blocked?key:'';}}}/>{/if}<label>Tóm tắt bảo hành<textarea rows="2" maxlength="2000" bind:value={draft.warranty} disabled={draft.status==='archived'}></textarea><small>Nội dung bảo hành của sản phẩm (không bắt buộc), không phải yêu cầu bảo hành sau mua.</small></label></section>{/if}
         {#if !creating && !live}<section class="panel"><h2>Ảnh & thông tin sản phẩm</h2><label>Ảnh chính<input type="file" accept="image/png,image/jpeg,image/webp" onchange={readImage}/></label>{#if draft.primaryImage}<img class="media-thumb" src={draft.primaryImage} alt={'Ảnh chính '+draft.name}/>{/if}<div class="form-grid"><Input label="Kích thước" bind:value={draft.measurements}/><Input label="Tóm tắt bảo hành" bind:value={draft.warranty}/></div></section>{/if}
         {#if live&&!creating}<details class="advanced-section"><summary>Nhãn trưng bày</summary><Merchandising id={editId} disabled={draft.status==='archived'} onChange={refreshTyped}/></details>{/if}
         {#if live&&typedRevision===0}<details class="advanced-section"><summary>Thông tin từ dịch vụ thương mại</summary><section class="panel"><h2>Thông tin từ dịch vụ thương mại</h2><p class="muted">Giá và tồn kho tổng của API hiện tại, không phải thuộc tính Catalog.</p><div class="form-grid"><label>Giá cơ sở (₫)<input type="number" min="0" step="1" bind:value={basePrice}/></label><label>Tồn kho tổng<input type="number" min="0" step="1" bind:value={baseStock}/></label></div></section></details>{/if}
@@ -181,7 +211,7 @@
     {:else if workspaceMode==='readiness'}
       <CatalogReadiness name={draft.name} {readiness} error={readinessError} loading={readinessBusy} {busy} {canPublish} {issueTitles} {repair} close={showEditor} preview={togglePreview} verify={()=>refreshReadiness(editId)} publish={()=>confirmRemove=true}/>{#if confirmRemove}{@render confirmPanel()}{/if}
     {:else if workspaceMode==='lifecycle'&&draft.status!=='draft'}
-      {#if notice}<p class="workspace-notice" role="status">{notice}</p>{/if}<CatalogLifecycle id={editId} name={draft.name} slug={draft.slug} status={draft.status} {busy} stopDisabled={live&&!typedKnown} edit={showEditor} preview={togglePreview} stop={()=>confirmRemove=true} reload={()=>load(editId)}/>{#if confirmRemove}{@render confirmPanel()}{/if}
+      {#if notice}<p class="workspace-notice" role="status">{notice}</p>{/if}<CatalogLifecycle id={editId} name={draft.name} slug={draft.slug} status={draft.status} {busy} stopDisabled={measurementParentBlocked||live&&!typedKnown} edit={showEditor} preview={togglePreview} stop={()=>confirmRemove=true} reload={()=>load(editId)}/>{#if confirmRemove}{@render confirmPanel()}{/if}
     {/if}
   {/if}
 </div>
