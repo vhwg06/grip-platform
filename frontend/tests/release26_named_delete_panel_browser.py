@@ -31,8 +31,25 @@ with sync_playwright() as pw:
  p.locator('.hub-cards article').filter(has=p.get_by_role('heading',name='Ghế băng Mộc',exact=True)).get_by_role('button',name='Thêm vào giỏ hàng',exact=True).click()
  expect(p.get_by_text('Đã thêm lựa chọn vào giỏ hàng.',exact=True)).to_be_visible()
  def cart_snapshot():
-  p.set_viewport_size({'width':1440,'height':900});p.goto(W+'/#/cart')
+  p.set_viewport_size({'width':1440,'height':900})
+  # Both snapshots must observe the same fully bound authoritative quote, not
+  # the temporary 'Đang xác nhận…' text while the live cart is pricing.
+  with p.expect_response(lambda r:urlsplit(r.url).path=='/api/v1/promotions/quote' and r.request.method=='POST') as pricing:
+   p.goto(W+'/#/cart')
+  response=pricing.value;assert response.ok,response.status
+  assert response.request.post_data_json=={'items':[{'product_id':'moc','variant_id':'dark','quantity':1}],'coupon_code':None}
+  quote=response.json();assert len(quote['lines'])==1
+  line=quote['lines'][0]
+  assert (line['product_id'],line['variant_id'],line['quantity'],line['base_unit_vnd'],line['effective_unit_vnd'],line['coupon_vnd'])==('moc','dark',1,3190000,3190000,0)
+  assert (quote['regular_merchandise_vnd'],quote['automatic_discount_vnd'],quote['coupon_discount_vnd'],quote['total_vnd'])==(3190000,0,0,3190000)
   expect(p.get_by_role('button',name='Xóa Ghế băng Mộc',exact=True)).to_be_visible()
+  # Require the expected rendered amount in every originally compared price
+  # location rather than dropping, masking or normalizing dynamic content.
+  amount='3.190.000 ₫'
+  expect(p.locator('.cartline .line-total strong')).to_have_text(amount)
+  expect(p.locator('.summary .summary-items strong')).to_have_text(amount)
+  expect(p.locator('.summary .rows > div').filter(has=p.get_by_text('Tạm tính',exact=True)).locator('dd')).to_have_text(amount)
+  expect(p.locator('.summary .rows .total dd')).to_have_text(amount)
   return p.locator('body').inner_text()
  cart_before=cart_snapshot()
  for width,height,name,source in [(1440,900,'Góc đọc','1004:10506'),(390,844,'Góc làm việc','1004:10526')]:
