@@ -71,14 +71,24 @@ with sync_playwright() as pw:
   update['title']=title+' external saved'
   p.get_by_label('Tiêu đề',exact=True).fill(title+' local unsaved')
   rr=ctx.request.put(base+'/api/v1/admin/content/'+id,data=update);assert rr.status==200
-  p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
+  external_saved=rr.json()
+  assert external_saved['revision']==external['revision']+1 and external_saved['title']==update['title']
+  with p.expect_response(lambda r:r.request.method=='PUT' and urlsplit(r.url).path==f'/api/v1/admin/content/{id}') as stale:
+   p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
+  assert stale.value.status==409 and stale.value.json()=={'error':'Nội dung đã thay đổi. Tải lại trước khi lưu.'}
+  assert stale.value.request.post_data_json['revision']==external['revision']
   expect(p.get_by_role('heading',name='Không thể lưu bản nháp',exact=True)).to_be_visible()
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' local unsaved')
+  expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  assert current()==external_saved
   p.get_by_role('button',name='Tải lại bản đã lưu',exact=True).click()
   expect(p.get_by_role('button',name='Giữ thay đổi',exact=True)).to_be_visible()
   p.get_by_role('button',name='Giữ thay đổi',exact=True).click()
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' local unsaved')
   expect(p.locator('.operation-error[role=alert]')).to_contain_text('Nội dung đã thay đổi. Tải lại trước khi lưu.')
+  expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  assert current()==external_saved
+  print('PASS true stale revision409',width,'actual external saved snapshot and local edits unchanged, Save locked before/after Keep; explicit reload still required',flush=True)
   p.get_by_role('button',name='Tải lại bản đã lưu',exact=True).click()
   p.get_by_role('button',name='Xác nhận tải lại',exact=True).click()
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' external saved')

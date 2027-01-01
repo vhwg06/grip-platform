@@ -93,6 +93,13 @@ retain_wave16_evidence() {
                 named-empty-390-source.png named-empty-390-actual.png
                 named-empty-native-evidence.json
             ) ;;
+        tests/release17_contextual_save_browser.py)
+            component=pdp-guest-save-auth
+            files=(
+                pdp-auth-1440-source.png pdp-auth-1440-actual.png
+                pdp-auth-390-source.png pdp-auth-390-actual.png
+                pdp-auth-native-evidence.json
+            ) ;;
         tests/storefront-filter-native-browser.py)
             component=catalog-selected-facet
             files=(

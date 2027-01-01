@@ -1,26 +1,115 @@
 """Developer regression against the local running product. No outbound sharing, email or order."""
-import os,json,pathlib
+import os,json,pathlib,hashlib
+from urllib.parse import urlsplit,parse_qs
+from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright,expect
 base=os.environ['QA_WEB_URL'];assert base.startswith('http://127.0.0.1:');rows=[]
+# Original bounded native PDP guest auth prompts only. Captures stop before the
+# actual credential form is opened; the existing login/return regression remains.
+REPO=pathlib.Path(__file__).resolve().parents[2]
+SOURCE={
+ 1440:('1005:10615','State-Product-Detail-Save-Signed-out-Desktop__1005-10615.svg','5c581bf9a4251d4f05b4eb2946a331099f36f1a4',(320,230),(16,126,164,40)),
+ 390:('1005:10629','State-Product-Detail-Save-Signed-out-Mobile__1005-10629.svg','076224e5b8da3c598a5f28ca5a21471d30975bd1',(350,144),(16,72,160,40)),
+}
+native_evidence=[]
+def png_evidence(path):
+ data=path.read_bytes()
+ assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR' and 0<len(data)<=65536
+ return {'file':path.name,'sha256':hashlib.sha256(data).hexdigest(),'dimensions':[int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')],'bytes':len(data)}
+def source_capture(browser,width):
+ node,name,blob,canvas,cta=SOURCE[width]
+ path=REPO/'figma/08-module-engagement'/name
+ # Resolve only the exact pinned repository reference, never a generated lookalike.
+ data=path.read_bytes();assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob,'unexpected PDP guest Save reference'
+ root=ET.fromstring(data);assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ rects=[r.attrib for r in root.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ specs=[('panel',(0,0,*canvas),'#F1ECE4','#D9D0C5',9.5),('cta',cta,'#805F24','#805F24',7.5)]
+ for part,(x,y,w,h),fill,stroke,radius in specs:
+  def matches(r):return (float(r.get('x','0')),float(r.get('y','0')),float(r['width']),float(r['height']),float(r.get('rx','0')))==(x+.5,y+.5,w-1,h-1,radius)
+  assert sum(matches(r) and r.get('fill')==fill for r in rects)==1,part
+  assert sum(matches(r) and r.get('stroke')==stroke for r in rects)==1,part
+ ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ page=ctx.new_page();page.goto(path.as_uri());svg=page.locator('svg')
+ assert svg.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and page.evaluate('devicePixelRatio')==1
+ crop={'x':0,'y':0,'width':canvas[0],'height':canvas[1]};out=pathlib.Path(f'pdp-auth-{width}-source.png')
+ page.screenshot(path=str(out),clip=crop,animations='disabled',omit_background=True);ctx.close()
+ rendered=png_evidence(out);assert rendered['dimensions']==list(canvas)
+ return {'node':node,'source_blob':blob,'source_file':name,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':canvas,'source_crop':crop,'source_png':rendered,'source_cta':list(cta)}
+def cart_snapshot(page):
+ return page.evaluate("()=>JSON.parse(localStorage.getItem('grip.commerce.v1')||'{\"cart\":[]}').cart")
+def capture_auth(p,auth,cta,trigger,source,width):
+ assert p.viewport_size=={'width':width,'height':900} and p.evaluate('devicePixelRatio')==1 and p.url==base+'/#/products/moc'
+ expect(auth).to_be_visible();expect(auth).to_be_focused();expect(cta).to_be_enabled();expect(cta).not_to_be_focused()
+ expect(trigger).to_have_attribute('aria-pressed','false');expect(trigger).to_have_attribute('aria-expanded','true')
+ assert not cta.evaluate('(e)=>e.matches(":focus-visible")')
+ expected='CHƯA ĐĂNG NHẬP Đăng nhập để lưu '+('Lưu sản phẩm sau khi đăng nhập. ' if width==1440 else '')+'Đăng nhập để lưu Quay lại đúng trang sản phẩm.'
+ assert ' '.join(auth.inner_text().split())==expected
+ assert auth.get_by_role('button').all_text_contents()==['Đăng nhập để lưu']
+ assert auth.locator('a,img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas').count()==0
+ p.evaluate('document.fonts.ready')
+ box=auth.bounding_box();control=cta.bounding_box();assert box and control
+ assert [box['width'],box['height']]==source['source_png']['dimensions']
+ relative=[control['x']-box['x'],control['y']-box['y'],control['width'],control['height']]
+ assert relative==source['source_cta'],relative
+ assert box['x']>=0 and box['x']+box['width']<=width and box['y']>=0 and box['y']+box['height']<=900
+ def colors(loc):return loc.evaluate('(e)=>{const s=getComputedStyle(e);return {bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,outline:s.outlineStyle}}')
+ styles={'panel':colors(auth),'cta':colors(cta)}
+ assert styles['panel']['bg']=='rgb(241, 236, 228)' and styles['panel']['border']=='rgb(217, 208, 197)'
+ assert styles['cta']['bg']=='rgb(128, 95, 36)' and styles['cta']['fg']=='rgb(255, 253, 249)' and styles['cta']['outline']=='none'
+ out=pathlib.Path(f'pdp-auth-{width}-actual.png')
+ # Existing actual native panel lands at integer viewport pixels at both widths.
+ assert all(v==int(v) for v in box.values()),box
+ clip={k:int(v) for k,v in box.items()}
+ p.screenshot(path=str(out),clip=clip,animations='disabled');actual=png_evidence(out)
+ assert actual['dimensions']==source['source_png']['dimensions']
+ expect(auth).to_be_focused();expect(cta).not_to_be_focused();assert not cta.evaluate('(e)=>e.matches(":focus-visible")')
+ assert auth.bounding_box()==box
+ return {'node':source['node'],'source_evidence':source,'actual_png':actual,'route_template':'/products/moc','fixture':'synthetic public guest on published Mộc default natural variant PDP; actual authentication requested only after capture','state':'signed-out Save auth prompt open, dialog focused, CTA neutral','viewport':[width,900],'dpr':1,'actual_panel':box,'actual_pixel_clip':clip,'actual_cta':relative,'styles':styles,'scope':'native guest auth prompt only; no underlying page, credential form or post-auth data; relative role/control/geometry comparison, not whole-page or pixel parity','revision':os.environ.get('GITHUB_SHA','local')}
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox'])
+ sources={w:source_capture(b,w) for w in (1440,390)}
  for w in (1440,390):
   for surface,route,product in [('pdp','/products/moc','moc'),('listing','/search?q=Noma','noma')]:
-   c=b.new_context(viewport={'width':w,'height':900});p=c.new_page();p.set_default_timeout(10000);writes=[]
+   c=b.new_context(viewport={'width':w,'height':900},device_scale_factor=1);p=c.new_page();p.set_default_timeout(10000);writes=[];mutations=[]
    p.on('request',lambda r:writes.append(r.url.split('/api/v1')[-1]) if r.method=='PUT' and '/engagement/lists/default/items/' in r.url else None)
+   p.on('request',lambda r:mutations.append((r.method,urlsplit(r.url).path)) if r.method not in ('GET','HEAD','OPTIONS') and any(seg in urlsplit(r.url).path for seg in ('/engagement/lists','/orders','/cart')) and not urlsplit(r.url).path.endswith('/cart/eligibility') else None)
    p.goto(base+'/#'+route)
    scope=p.locator('.contextual-save.'+surface).first
-   trigger=scope.locator('.trigger');trigger.click()
+   trigger=scope.locator('.trigger');before_cart=cart_snapshot(p);trigger.click()
    auth=scope.get_by_role('dialog',name='Đăng nhập để lưu');expect(auth).to_be_visible();assert p.url.endswith('#'+route)
    dims=auth.bounding_box();expected_w=(350 if surface=='pdp' else 342) if w==390 else 320
    expected_h=144 if w==390 else 230 if surface=='pdp' else 220
    assert dims['width']==expected_w and dims['height']==expected_h,dims
    assert dims['x']>=0 and dims['x']+dims['width']<=w and dims['y']>=0 and dims['y']+dims['height']<=900
    auth.screenshot(path=f'{w}-{surface}-auth.png')
-   auth.get_by_role('button',name='Đăng nhập để lưu').click()
-   p.locator('input[type=email]').fill(os.environ['QA_CUSTOMER_EMAIL']);p.locator('input[type=password]').fill(os.environ['QA_CUSTOMER_PASSWORD']);p.get_by_role('button',name='Đăng nhập',exact=True).click();p.wait_for_url('**/#'+route)
+   if surface=='pdp':
+    # The original pointer opening must work; actual Escape returns to Save,
+    # then keyboard Enter opens the same guest state for neutral native evidence.
+    expect(auth).to_be_focused();expect(trigger).to_have_attribute('aria-pressed','false')
+    assert not writes and not mutations and cart_snapshot(p)==before_cart
+    p.keyboard.press('Escape');expect(auth).to_have_count(0);expect(trigger).to_be_focused()
+    assert p.url.endswith('#'+route) and not writes and not mutations and cart_snapshot(p)==before_cart
+    p.keyboard.press('Enter');expect(auth).to_be_visible();expect(auth).to_be_focused()
+    cta=auth.get_by_role('button',name='Đăng nhập để lưu',exact=True)
+    native=capture_auth(p,auth,cta,trigger,sources[w],w)
+    assert not writes and not mutations and cart_snapshot(p)==before_cart
+    p.keyboard.press('Tab');expect(cta).to_be_focused();assert cta.evaluate('(e)=>e.matches(":focus-visible")')
+    p.keyboard.press('Enter')
+    expect(p.locator('input[type=email]')).to_be_visible()
+    assert not writes and not mutations and cart_snapshot(p)==before_cart
+   else:auth.get_by_role('button',name='Đăng nhập để lưu').click()
+   p.locator('input[type=email]').fill(os.environ['QA_CUSTOMER_EMAIL']);p.locator('input[type=password]').fill(os.environ['QA_CUSTOMER_PASSWORD'])
+   if surface=='pdp':
+    with p.expect_response(lambda r:r.request.method=='PUT' and urlsplit(r.url).path=='/api/v1/engagement/lists/default/items/moc' and parse_qs(urlsplit(r.url).query)=={'variant_id':['natural']}) as saved:
+     p.get_by_role('button',name='Đăng nhập',exact=True).click();p.wait_for_url('**/#'+route)
+    assert saved.value.status==204
+   else:p.get_by_role('button',name='Đăng nhập',exact=True).click();p.wait_for_url('**/#'+route)
    back=scope.get_by_role('dialog',name='Quay lại sản phẩm')
    expect(back).to_be_visible();expect(trigger).to_have_attribute('aria-pressed','true');assert len(writes)==1 and '/'+product+'?variant_id=' in writes[0],writes
+   if surface=='pdp':
+    assert p.url==base+'/#/products/moc' and writes==['/engagement/lists/default/items/moc?variant_id=natural']
+    response=c.request.get(base+'/api/v1/engagement/lists');assert response.status==200
+    default=next(r for r in response.json() if r['id']=='default');assert default['selections'].count({'product_id':'moc','variant_id':'natural'})==1
    back.screenshot(path=f'{w}-{surface}-return.png');ret=back.bounding_box();assert ret['width']==expected_w and ret['height']==expected_h,ret
    back.get_by_role('link',name='Đổi danh sách').click();expect(p.get_by_role('button',name='Đóng quản lý')).to_be_visible()
    p.goto(base+'/#'+route);expect(trigger).to_have_attribute('aria-pressed','true')
@@ -30,6 +119,10 @@ with sync_playwright() as pw:
    err.screenshot(path=f'{w}-{surface}-failure.png');err_dims=err.bounding_box();assert err_dims['height']==(180 if w==390 else expected_h),err_dims;c.set_offline(False);err.get_by_role('button',name='Thử lại').click()
    expect(trigger).to_have_attribute('aria-pressed','true');expect(err).to_have_count(0);expect(trigger).to_be_focused();assert writes==initial_puts*2,writes
    trigger.click();expect(trigger).to_have_attribute('aria-pressed','false')
+   if surface=='pdp':
+    native.update({'actual_pointer_open':True,'escape_trigger_focus_restored':True,'keyboard_enter_reopen':True,'capture_cta_focus_visible':False,'keyboard_tab_enter_auth':True,'no_saved_cart_order_mutations_before_auth':True,'exact_return_natural_variant_put_204':True,'default_membership_exact_pair':True,'old_list_manager_and_retry_regression':True});native_evidence.append(native)
    rows.append(dict(width=w,surface=surface,route=route,auth= dims,returned=ret,failure=err_dims,exact_auth_puts=initial_puts,auth_and_retry_puts=writes,asserted='auth → return to actual route → exactly one save → list manager; offline Save leaves unsaved state unchanged, explicit retry saves exactly once'));c.close()
  b.close()
 print(json.dumps(rows,ensure_ascii=False));pathlib.Path('contextual-results.json').write_text(json.dumps(rows,indent=2,ensure_ascii=False))
+assert len(native_evidence)==2 and {n['node'] for n in native_evidence}=={'1005:10615','1005:10629'}
+pathlib.Path('pdp-auth-native-evidence.json').write_text(json.dumps(native_evidence,ensure_ascii=False,indent=2)+'\n')
