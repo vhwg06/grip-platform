@@ -1,5 +1,6 @@
 """R10 actual direct Pack drift (label, composition, both), explicit same-SKU refresh."""
-import os,sys
+import os,sys,json
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -47,6 +48,77 @@ def place(page,variant,sku,label,qty):
  packs=receipt.get_by_role("region",name="Quy cách sản phẩm đã đặt",exact=True)
  expect(packs.get_by_role("listitem").filter(has_text="1 bộ gồm "+str(qty)+" chiếc")).to_be_visible()
  return order
+def receipt_document(page,order):
+ path="/api/v1/orders/"+order["id"]+"/receipt"
+ response=page.request.get(url+path)
+ assert response.status==200,"historical receipt GET HTTP "+str(response.status)
+ doc=response.json()
+ assert set(doc)=={"kind","reference","issued_at","currency","items","total_vnd","snapshot","note"}
+ assert doc["kind"]=="order_confirmation" and doc["reference"]==order["code"] and doc["currency"]=="VND"
+ assert datetime.fromisoformat(doc["issued_at"].replace("Z","+00:00"))==datetime.fromisoformat(order["created_at"].replace("Z","+00:00"))
+ assert doc["items"]==order["items"] and doc["total_vnd"]==order["total_vnd"] and doc["snapshot"]==order["checkout_snapshot"]
+ assert isinstance(doc["note"],str) and "không phải hóa đơn thuế" in doc["note"]
+ return doc
+def change_current_catalog(staff,page,pid,slug,name,variant,sku,label,qty):
+ root="/admin/products/"+pid
+ typed=req(staff,"GET",root+"/typed-variants")
+ before=next(v for v in typed["variants"] if v["variant_id"]==variant)
+ assert before["price_vnd"]==120000 and before["active"] and before["sku"]==sku
+ # A price-only command uses the actual current revision, never rewrites stock.
+ req(staff,"PUT",root+"/typed-variants/"+variant,{"revision":typed["revision"],"price_vnd":150000})
+ fresh=next(x for x in req(staff,"GET","/admin/products") if x["id"]==pid)
+ assert fresh["name"]==name and fresh["slug"]==slug and fresh["default_variant_id"]==variant
+ new_name=name+" QA giá hiện tại"
+ payload={k:fresh[k] for k in ("id","name","slug","category","description","price_vnd","stock","image","revision","default_variant_id")}
+ payload.update(name=new_name,preserve_variants=True,status="published",variants=[])
+ req(staff,"PUT",root,payload)
+ current=next(v for v in req(staff,"GET",root+"/typed-variants")["variants"] if v["variant_id"]==variant)
+ assert (current["sku"],current["active"],current["stock"],current["pack"],current["pack_details"])==(before["sku"],before["active"],before["stock"],before["pack"],before["pack_details"])
+ assert current["price_vnd"]==150000
+ # Public Catalog genuinely differs from the historical purchase now.
+ public=page.request.get(url+"/api/v1/catalog/products/"+slug)
+ assert public.status==200,"current public catalog GET HTTP "+str(public.status)
+ public=public.json()
+ assert public["model"]["id"]==pid and public["model"]["name"]==new_name and public["model"]["price_vnd"]==150000
+ variant_data=next(v for v in public["variants"] if v["id"]==variant)
+ assert variant_data["sku"]==sku and variant_data["price_vnd"]==150000 and variant_data["pack"]==label and variant_data["pack_details"]["quantity"]==qty
+ return new_name
+def assert_historical_download(page,prior,before_doc,new_name):
+ path="/api/v1/orders/"+prior["id"]+"/receipt"
+ page.goto(url+"/#/orders/"+prior["id"])
+ expect(page.get_by_role("heading",name=prior["code"],level=1,exact=True)).to_be_visible()
+ history=page.locator(".historyline")
+ expect(history).to_have_count(1)
+ line=prior["items"][0]
+ expect(history.get_by_text(line["name"],exact=True)).to_be_visible()
+ expect(history).to_contain_text("120.000")
+ expect(history).to_contain_text("2 bộ × Bộ 4 QA")
+ expect(history).to_contain_text("1 bộ gồm 4 chiếc")
+ expect(history).not_to_contain_text(new_name)
+ expect(history).not_to_contain_text("150.000")
+ # Real customer action, not generated test data: observe receipt API and
+ # Chromium download, parse the actual file in memory (no exported artifact).
+ download_button=page.get_by_role("button",name="Tải xác nhận đơn hàng (.json)",exact=True)
+ expect(download_button).to_be_enabled()
+ with page.expect_response(lambda r:urlsplit(r.url).path==path and r.request.method=="GET") as response:
+  with page.expect_download() as downloaded:
+   download_button.click()
+ assert response.value.status==200 and response.value.json()==before_doc
+ d=downloaded.value
+ assert d.failure() is None and d.suggested_filename=="xac-nhan-"+prior["code"]+".json"
+ with Path(d.path()).open("rb") as f:raw=f.read(65537)
+ assert 0<len(raw)<=65536,"historical receipt download exceeds fixture bound"
+ doc=json.loads(raw)
+ assert doc==before_doc
+ assert doc["items"]==prior["items"] and doc["snapshot"]==prior["checkout_snapshot"] and doc["total_vnd"]==320000
+ assert doc["items"][0]["name"]==line["name"] and doc["items"][0]["unit_price_vnd"]==120000
+ assert doc["items"][0]["pack"]=="Bộ 4 QA" and doc["items"][0]["pack_details"]["quantity"]==4
+ assert receipt_document(page,prior)==before_doc
+ persisted=page.request.get(url+"/api/v1/orders/"+prior["id"])
+ assert persisted.status==200
+ persisted=persisted.json()
+ assert persisted["items"]==prior["items"] and persisted["total_vnd"]==prior["total_vnd"] and persisted["checkout_snapshot"]==prior["checkout_snapshot"]
+
 with sync_playwright() as p:
  staff=p.request.new_context(base_url=url)
  assert staff.post("/api/v1/admin/session",data={"token":os.environ["ADMIN_TOKEN"]}).status==204
@@ -56,6 +128,9 @@ with sync_playwright() as p:
    pid,slug,name,variant,sku,refid=seed(staff)
    page=b.new_page(viewport={"width":width,"height":900});page.set_default_timeout(15000);errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
    add(page,slug,name);assert cart(page)[0]["packDetails"]["quantity"]==4;buyer(page);quote(page);prior=place(page,variant,sku,"Bộ 4 QA",4)
+   if mode=="combined":
+    assert prior["items"][0]["name"]==name and prior["items"][0]["unit_price_vnd"]==120000
+    before_doc=receipt_document(page,prior)
    add(page,slug,name);old=cart(page);assert old[0]["packDetails"]["reference_id"]==refid
    label=("Pack đã đổi "+mode) if mode!="quantity" else "Bộ 4 QA";qty=5 if mode!="label" else 4
    ref=next(x for x in req(staff,"GET","/admin/references") if x["id"]==refid)
@@ -73,6 +148,23 @@ with sync_playwright() as p:
    assert historical["items"]==prior["items"]
    assert not errors,errors
    page.screenshot(path=screens/f"receipt-{mode}-{width}.png",full_page=True)
+   if mode=="combined":
+    all_before=page.request.get(url+"/api/v1/orders")
+    assert all_before.status==200
+    all_before=all_before.json()
+    assert len(all_before)==2 and {o["id"] for o in all_before}=={prior["id"],order["id"]}
+    customer_writes=[]
+    def observe_customer(request):
+     if urlsplit(request.url).path.startswith("/api/v1/") and request.method not in ("GET","HEAD","OPTIONS"):
+      customer_writes.append(request.method)
+    page.on("request",observe_customer)
+    new_name=change_current_catalog(staff,page,pid,slug,name,variant,sku,label,qty)
+    assert_historical_download(page,prior,before_doc,new_name)
+    all_after=page.request.get(url+"/api/v1/orders")
+    assert all_after.status==200 and all_after.json()==all_before
+    assert not customer_writes and not errors
+    page.remove_listener("request",observe_customer)
+    print(f"PASS ORD-DOC-002 {width}: actual Catalog title/price and Pack changed; prior order UI and genuine JSON download retain exact purchase document; no customer writes",flush=True)
    print(f"PASS direct Pack {mode} {width}: stale preserved; explicit refresh exact SKU/qty; prior immutable; current order exact",flush=True)
    page.close()
    if label=="Bộ 4 QA":

@@ -2,7 +2,7 @@
 Source tier: corroborated derived components, mobile source includes own illustrative header.
 No share, checkout, order or review action."""
 import os,json,pathlib,hashlib
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit,quote
 from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright,expect
 W=os.environ['QA_WEB_URL'];A=os.environ['QA_API_URL'];assert urlsplit(W).hostname==urlsplit(A).hostname=='127.0.0.1';rows=[]
@@ -103,6 +103,57 @@ def capture_create(width,p,dialog,field,cancel,submit,source):
  dialog.screenshot(path=str(out),animations='disabled');rendered=png_evidence(out)
  assert rendered['dimensions']==source['source_png']['dimensions']
  return {'node':source['node'],'source_evidence':source,'actual_png':rendered,'route_template':'/saved?list=default&manage=1','fixture':'synthetic signed-in owner, actual unused input Góc đọc, Create enabled; no named list created yet; same unsubmitted dialog at both widths','state':'create dialog filled, neutral focus','viewport':[width,900],'dpr':1,'actual_dialog':box,'actual_controls':actual,'panel_style':panel_style,'control_styles':control_styles,'scope':'filled native create dialog body; desktop input y minus 1px versus source; illustrative mobile source header and top border excluded and mobile helper shorter; not pixel/full-page verdict','revision':os.environ.get('GITHUB_SHA','local')}
+# Named-empty source pair both show the real Phòng khách list, not the
+# earlier Góc đọc desktop fixture. Capture that same mobile-created list
+# across widths; never create a second list just to match a screenshot.
+NAMED_SOURCE={
+ 1440:('1013:11188','State-Saved-Lists-Empty-named-list-Desktop-720__1013-11188.svg','e9207b5a60b4fbec2a4b0f6a93c50f873c7af587',(720,520),0,(40,382,184,40)),
+ 390:('1013:11196','State-Saved-Lists-Empty-named-list-Mobile-390__1013-11196.svg','0ee5a706711943e30f1edb3a0337b589718a90d1',(390,620),64,(20,472,174,40)),
+}
+native_named_evidence=[]
+def named_source_capture(browser,width):
+ node,name,blob,canvas,top,cta=NAMED_SOURCE[width]
+ path=REPO/'figma/08-module-engagement/public-saved-lists-preserve-and-organize-purchas'/name
+ data=path.read_bytes();assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob,'unexpected native named-empty reference'
+ root=ET.fromstring(data);assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ rects=[r.attrib for r in root.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ for part,(x,y,w,h),fill,stroke,radius in [('panel',(0,0,*canvas),'#FFFDF9','#D9D0C5',13.5),('cta',cta,'#805F24','#805F24',8.5)]:
+  def matches(r):return (float(r.get('x','0')),float(r.get('y','0')),float(r['width']),float(r['height']),float(r.get('rx','0')))==(x+.5,y+.5,w-1,h-1,radius)
+  assert sum(matches(r) and r.get('fill')==fill for r in rects)==1,part
+  assert sum(matches(r) and r.get('stroke')==stroke for r in rects)==1,part
+ ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ page=ctx.new_page();page.goto(path.as_uri());svg=page.locator('svg')
+ assert svg.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and page.evaluate('devicePixelRatio')==1
+ crop={'x':0,'y':top,'width':canvas[0],'height':canvas[1]-top};out=pathlib.Path(f'named-empty-{width}-source.png')
+ page.screenshot(path=str(out),clip=crop,animations='disabled',omit_background=True);ctx.close()
+ rendered=png_evidence(out);assert rendered['dimensions']==[crop['width'],crop['height']]
+ return {'node':node,'source_blob':blob,'source_file':name,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':canvas,'source_crop':crop,'source_png':rendered,'source_cta_body':[cta[0],cta[1]-top,cta[2],cta[3]],'source_shell_excluded':bool(top)}
+def named_authority(ctx,ident):
+ response=ctx.get(A+'/engagement/lists');assert response.status==200
+ all_lists=response.json();named=next(r for r in all_lists if r['id']==ident)
+ assert named['name']=='Phòng khách' and not named['is_default'] and named['selections']==[] and named['items']==[] and named['share_ref'] is None
+ return all_lists
+def capture_named(width,p,region,cta,source,ident):
+ assert p.viewport_size=={'width':width,'height':900} and p.evaluate('devicePixelRatio')==1
+ assert p.url==W+'/#/saved?list='+quote(ident,safe='')
+ rail=p.get_by_role('navigation',name='Danh sách').locator('a[href="#/saved?list='+quote(ident,safe='')+'"]')
+ expect(rail).to_have_attribute('aria-current','page')
+ expect(region.get_by_role('heading',name='Phòng khách',exact=True)).to_be_visible()
+ expect(region.get_by_text('DANH SÁCH CÓ TÊN',exact=True)).to_be_visible()
+ expect(region.get_by_text('Chưa có sản phẩm trong danh sách này',exact=True)).to_be_visible()
+ expect(region.get_by_text('Thêm sản phẩm từ cửa hàng vào danh sách “Phòng khách”.',exact=True)).to_be_visible()
+ expect(region.get_by_text('Danh sách có tên này riêng tư cho đến khi bạn bật chia sẻ.',exact=True)).to_be_visible()
+ expect(cta).not_to_be_focused();assert not cta.evaluate('(e)=>e.matches(":focus-visible")')
+ cta_box=rect(cta,region);assert [cta_box[k] for k in ('x','y','width','height')]==source['source_cta_body']
+ box=rect(region);assert [box['width'],box['height']]==source['source_png']['dimensions']
+ def colors(loc):return loc.evaluate('(e)=>{const s=getComputedStyle(e);return {bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius}}')
+ panel_style=colors(region);cta_style=colors(cta)
+ assert panel_style['bg']=='rgb(255, 253, 249)' and panel_style['border']=='rgb(217, 208, 197)'
+ assert cta_style['bg']=='rgb(128, 95, 36)' and cta_style['fg']=='rgb(255, 253, 249)'
+ p.evaluate('document.fonts.ready');out=pathlib.Path(f'named-empty-{width}-actual.png')
+ region.screenshot(path=str(out),animations='disabled');actual=png_evidence(out)
+ assert actual['dimensions']==source['source_png']['dimensions']
+ return {'node':source['node'],'source_evidence':source,'actual_png':actual,'route_template':'/saved?list=<synthetic-list>','fixture':'synthetic signed-in owner, real newly created Phòng khách named private empty list; same created list at both widths','state':'named private empty body, CTA not focused','viewport':[width,900],'dpr':1,'actual_panel':box,'actual_cta':cta_box,'panel_style':panel_style,'cta_style':cta_style,'scope':'named empty body only; illustrative mobile source GRIP/Menu header and its top border excluded; mobile source helper/privacy shorter than actual safety copy; not pixel/full-page verdict','revision':os.environ.get('GITHUB_SHA','local')}
 def rect(loc,parent=None):
  r=loc.bounding_box();assert r
  if parent:
@@ -111,7 +162,7 @@ def rect(loc,parent=None):
 def owner_lists(ctx):return ctx.get(A+'/engagement/lists').json()
 def fits(p):assert p.locator('body').evaluate('(b)=>b.scrollWidth<=innerWidth')
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);sources={width:source_capture(b,width) for width in (1440,390)};create_sources={width:create_source_capture(b,width) for width in (1440,390)};c=b.new_context(viewport={'width':1440,'height':900},device_scale_factor=1);p=c.new_page();p.set_default_timeout(15000);writes=[];errors=[]
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);sources={width:source_capture(b,width) for width in (1440,390)};create_sources={width:create_source_capture(b,width) for width in (1440,390)};named_sources={width:named_source_capture(b,width) for width in (1440,390)};c=b.new_context(viewport={'width':1440,'height':900},device_scale_factor=1);p=c.new_page();p.set_default_timeout(15000);writes=[];errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('request',lambda r:writes.append((r.method,r.url.split('/api/v1',1)[-1])) if '/api/v1/engagement/lists' in r.url and r.method not in ('GET','HEAD','OPTIONS') else None)
  p.goto(W+'/#/account/sign-in');p.locator('input[type=email]').fill(os.environ['QA_CUSTOMER_EMAIL']);p.locator('input[type=password]').fill(os.environ['QA_CUSTOMER_PASSWORD']);p.get_by_role('button',name='Đăng nhập',exact=True).click();p.wait_for_url('**/#/account')
@@ -196,9 +247,37 @@ with sync_playwright() as pw:
   row=next(x for x in owner_lists(c.request) if x['name']==name);assert row['selections']==[] and row['share_ref'] is None;created.append(row['id'])
   assert writes[starts:]==[('POST','/engagement/lists')]
   cta=region.get_by_role('link',name='Khám phá sản phẩm',exact=True);assert (rect(region)['width'],rect(region)['height'])==expected_size
-  rows.append({'width':width,'state':'empty_named','source':'1013:11188' if width==1440 else '1013:11196','panel':rect(region),'heading':rect(region.locator('h2'),region),'privacy':rect(region.locator('.state-privacy'),region),'cta':rect(cta,region),'escape_and_cancel_zero_POST':True,'focus_return':True,'explicit_create_exact_one_POST':True,'private_empty':True})
+  rows.append({'width':width,'state':'empty_named','source':'1013:11188' if width==1440 else '1013:11196','source_title_matches':name=='Phòng khách','scope':'legacy geometry only; separate exact named list evidence','panel':rect(region),'heading':rect(region.locator('h2'),region),'privacy':rect(region.locator('.state-privacy'),region),'cta':rect(cta,region),'escape_and_cancel_zero_POST':True,'focus_return':True,'explicit_create_exact_one_POST':True,'private_empty':True})
   p.screenshot(path=f'{width}-empty-named.png',full_page=True)
-  cta.focus();p.keyboard.press('Enter');p.wait_for_url('**/#/catalog')
+  if width==390:
+   # Both source exports depict Phòng khách. Re-use this actual mobile-created
+   # list and preserve the earlier Góc đọc list and all owner authority.
+   ident=row['id'];assert name=='Phòng khách' and len(created)==2 and created[1]==ident
+   named_before=named_authority(c.request,ident);named_start=len(writes)
+   assert len(named_before)==3 and any(r['id']==created[0] and r['name']=='Góc đọc' for r in named_before)
+   manage_control=p.locator('.list-head').get_by_role('button',name='Xem danh sách',exact=True)
+   expect(manage_control).to_be_visible();expect(manage_control).to_be_enabled();expect(manage_control).to_have_attribute('aria-expanded','false')
+   cta.focus();expect(cta).to_be_focused();p.keyboard.press('Shift+Tab');expect(manage_control).to_be_focused()
+   captures=[]
+   for capture_width in (390,1440):
+    p.set_viewport_size({'width':capture_width,'height':900})
+    expect(manage_control).to_be_visible();expect(manage_control).to_be_enabled();expect(manage_control).to_be_focused();expect(manage_control).to_have_attribute('aria-expanded','false')
+    native=capture_named(capture_width,p,region,cta,named_sources[capture_width],ident)
+    expect(manage_control).to_be_focused();expect(cta).not_to_be_focused();assert not cta.evaluate('(e)=>e.matches(":focus-visible")')
+    assert named_authority(c.request,ident)==named_before and len(writes)==named_start
+    native.update({'capture_focus_target':'Xem danh sách (outside body crop)','capture_cta_focused':False,'capture_cta_focus_visible':False,'capture_keyboard_shift_tab':True,'same_created_list_both_widths':True,'no_engagement_writes_during_capture':True})
+    captures.append(native)
+   p.set_viewport_size({'width':width,'height':900})
+   expect(region).to_be_visible();expect(manage_control).to_be_focused();expect(manage_control).to_have_attribute('aria-expanded','false')
+   with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path=='/api/v1/catalog/products') as opened_named_catalog:
+    p.keyboard.press('Tab');expect(cta).to_be_focused();p.keyboard.press('Enter')
+   p.wait_for_url('**/#/catalog');catalog_response=opened_named_catalog.value;assert catalog_response.ok
+   total=catalog_response.json()['total'];expect(p.locator('.toolbar p')).to_have_text(str(total)+' sản phẩm')
+   assert named_authority(c.request,ident)==named_before and len(writes)==named_start
+   for native in captures:
+    native.update({'cta_keyboard_focus_restored':True,'catalog_keyboard_enter':True,'actual_catalog_get':True,'all_saved_authority_unchanged':True,'no_engagement_writes':True});native_named_evidence.append(native)
+  else:
+   cta.focus();p.keyboard.press('Enter');p.wait_for_url('**/#/catalog')
  # Preserve independently tested R26 delete behavior; only a fake named list is removed.
  p.goto(W+'/#/saved?list='+created[0]+'&manage=1')
  trigger=p.locator('.list-management').get_by_role('button',name='Xóa danh sách',exact=True);expect(trigger).to_be_enabled();trigger.click()
@@ -213,3 +292,4 @@ with sync_playwright() as pw:
 print(json.dumps(rows,ensure_ascii=False,indent=2));pathlib.Path('saved-create-r30-results.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
 pathlib.Path('default-empty-native-evidence.json').write_text(json.dumps(native_evidence,ensure_ascii=False,indent=2)+'\n')
 pathlib.Path('saved-create-native-evidence.json').write_text(json.dumps(native_create_evidence,ensure_ascii=False,indent=2)+'\n')
+pathlib.Path('named-empty-native-evidence.json').write_text(json.dumps(native_named_evidence,ensure_ascii=False,indent=2)+'\n')
