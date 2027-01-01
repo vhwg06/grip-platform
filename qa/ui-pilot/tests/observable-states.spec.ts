@@ -102,10 +102,13 @@ for(const [label,width,height,node] of [['desktop',1440,2360,'864:4561'],['mobil
     if(!ctx.checkApi('material-filter-response-shape',Array.isArray(filtered.items)&&Number.isInteger(filtered.total)))throw Error('Public filter response unavailable');
     ctx.checkApi('material-filter-shopper-fields',shopperSafe(filtered));
     if(filtered.total===0||filtered.total>=unfiltered.total||filtered.items.length!==filtered.total||!filtered.items.every(m=>seedModels.includes(m.id)))ctx.block('WOOD_FILTER_VARIATION_NOT_IN_SEED');
-    const group=await required(ctx,'material-group-visible',firstVisible(page.getByText('Chất liệu',{exact:true})));
-    const wood=firstVisible(page.getByText('Gỗ',{exact:true}));
+    const side=page.getByRole('complementary',{name:'Bộ lọc máy tính',exact:true});
+    const group=await required(ctx,'material-group-visible',firstVisible(side.getByText('Chất liệu',{exact:true})));
+    const wood=firstVisible(side.getByRole('radio',{name:'Gỗ',exact:true}));
     if(!await wood.isVisible())await group.click();
-    await required(ctx,'wood-filter-choice-visible',wood);await wood.click();
+    await required(ctx,'wood-filter-choice-visible',firstVisible(side.getByText('Gỗ',{exact:true})));
+    await required(ctx,'wood-filter-radio-visible',wood);
+    await expect(wood).not.toBeChecked();await wood.check();await expect(wood).toBeChecked();
     await required(ctx,'material-filter-count-visible',resultCount(page,filtered.total));
     const grid=await required(ctx,'filtered-result-grid-visible',resultsGrid(page));
     for(const model of filtered.items)await required(ctx,'filtered-product-visible-in-grid',firstVisible(grid.getByText(model.name,{exact:true})));
