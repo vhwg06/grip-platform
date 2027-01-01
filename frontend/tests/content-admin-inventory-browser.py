@@ -1,5 +1,5 @@
 """Actual Content Admin inventory, curation and semantic create chooser in disposable local services."""
-import os,uuid,datetime,json,hashlib
+import os,uuid,datetime,json,hashlib,time
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
@@ -161,6 +161,131 @@ with sync_playwright() as pw:
   assert p.locator('main').count()==1 and not errors,errors
   print('PASS',width,'inventory desktop/mobile, lifecycle/schedule truth, filters, published curation rank, type choices',flush=True)
   ctx.close()
+ # CNT-PUB-008: one real due-time failure fixture, separate from the existing
+ # inventory counts above. Staff setup uses only supported disposable API calls.
+ guest=browser.new_context()
+ def staff_json(method,path,data=None):
+  r=staff.request.fetch(base+'/api/v1'+path,method=method,**({'data':data} if data is not None else {}))
+  assert r.status==200,(method,path,r.status);return r.json()
+ def guest_json(path):
+  r=guest.request.get(base+'/api/v1'+path);assert r.status==200,(path,r.status);return r.json()
+ active_category=next(r for r in staff_json('GET','/admin/references') if r['kind']=='category' and r['name']=='Ghế băng')
+ assert active_category['active'] and {'key':'bench','label':'Ghế băng'} in guest_json('/content-categories')
+ original=action(draft('schedule-original','article'),'publish')
+ assert original['status']=='published' and not original['has_draft_changes']
+ target='/admin/content/'+original['id'];public_path='/content/'+original['slug']
+ old_public=guest_json(public_path)
+ def discovery_row():
+  rows=[r for r in guest_json('/content') if r['id']==original['id']]
+  assert len(rows)==1
+  return rows[0]
+ old_discovery=discovery_row()
+ assert old_public['title']==original['title'] and old_public['blocks']==original['blocks']
+ working={k:original[k] for k in ('slug','title','summary','kind','tags','blocks','seo_title','seo_description')}
+ working.update(title='Synthetic failed scheduled replacement '+key,summary='Synthetic replacement must remain private after scheduling fails',
+  blocks=[{'kind':'heading','value':'Replacement heading'},{'kind':'category','value':'bench'}])
+ edited=staff_json('PUT',target,{**working,'revision':original['revision']})
+ assert edited['status']=='published' and edited['has_draft_changes'] and edited['title']==working['title'] and edited['blocks']==working['blocks']
+ assert guest_json(public_path)==old_public and discovery_row()==old_discovery
+ due=datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(seconds=8)
+ queued=staff_json('PUT',target+'/schedule',{'revision':edited['revision'],'publish_at':due.isoformat(),'unpublish_at':None,'schedule_timezone':'Asia/Bangkok'})
+ assert queued['status']=='published' and queued['has_draft_changes'] and queued['publish_at'] and not queued['schedule_error']
+ error='Danh mục tham chiếu không còn khả dụng.'
+ try:
+  retired=staff_json('PUT','/admin/references/'+active_category['id'],{**active_category,'active':False})
+  assert not retired['active'] and datetime.datetime.now(datetime.timezone.utc)<due,'test must invalidate an active reference before due time'
+  assert {'key':'bench','label':'Ghế băng'} not in guest_json('/content-categories')
+  deadline=time.monotonic()+20
+  failed=staff_json('GET',target)
+  while not failed['schedule_error'] and time.monotonic()<deadline:
+   time.sleep(.25)
+   failed=staff_json('GET',target)
+  assert datetime.datetime.now(datetime.timezone.utc)>=due and failed['schedule_error']==error and failed['revision']==queued['revision']+1
+  assert failed['status']=='published' and failed['has_draft_changes'] and failed['title']==working['title'] and failed['blocks']==working['blocks']
+  assert failed['publish_at'] is None and failed['unpublish_at'] is None and failed['schedule_timezone'] is None
+  assert failed['live_order_at']==original['live_order_at'] and failed['featured_rank']==original['featured_rank']
+  assert guest_json(public_path)==old_public and discovery_row()==old_discovery
+ finally:
+  # Restore only this disposable fixture category even if a test assertion fails.
+  current=next(r for r in staff_json('GET','/admin/references') if r['id']==active_category['id'])
+  if not current['active']:
+   restored=staff_json('PUT','/admin/references/'+current['id'],{**current,'active':True});assert restored['active']
+ assert {'key':'bench','label':'Ghế băng'} in guest_json('/content-categories')
+ assert staff_json('GET',target)==failed and guest_json(public_path)==old_public and discovery_row()==old_discovery
+ inventory_before=sorted(staff_json('GET','/admin/content'),key=lambda r:r['id'])
+ assert [r for r in inventory_before if r['id']==failed['id']]==[failed]
+ # Verify the actual failed schedule state through fresh Admin browser sessions;
+ # observer starts after session creation, not during the explicit fixture mutations.
+ for width in (390,720,1440):
+  ctx=browser.new_context(viewport={'width':width,'height':1000},device_scale_factor=1,timezone_id='Asia/Bangkok')
+  assert ctx.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
+  p=ctx.new_page();p.set_default_timeout(10000);errors=[];writes=[]
+  p.on('pageerror',lambda e:errors.append(str(e)))
+  def observe_failed_state(req):
+   path=urlsplit(req.url).path
+   # Catalog promotion projection is a read-only POST, not a mutation.
+   if path.startswith('/api/v1/') and req.method not in ('GET','HEAD','OPTIONS') and not (req.method=='POST' and path=='/api/v1/promotions/catalog-prices'):
+    writes.append((req.method,path))
+  p.on('request',observe_failed_state)
+  p.goto(base+'/#/admin/content')
+  expect(p.get_by_role('heading',name='Nội dung',exact=True)).to_be_visible()
+  if width<=760:
+   expect(p.locator('.inventory-cards')).to_be_visible()
+   expect(p.locator('.desktop-table')).not_to_be_visible()
+   cards=p.locator('.inventory-cards li')
+   p.locator('.filter-disclosure summary').click()
+  else:
+   expect(p.locator('.desktop-table')).to_be_visible()
+   expect(p.locator('.inventory-cards')).not_to_be_visible()
+   cards=p.locator('.desktop-table tbody tr')
+  expect(p.get_by_role('combobox',name='Trạng thái',exact=True)).to_have_value('active')
+  schedule=p.get_by_role('combobox',name='Trạng thái lịch',exact=True)
+  expect(schedule).to_have_value('')
+  schedule.select_option('failed')
+  expect(p.locator('.inventory-count')).to_have_text('1 nội dung')
+  expect(cards).to_have_count(1)
+  row=cards.filter(has=p.get_by_role('link',name=working['title'],exact=True))
+  expect(row).to_have_count(1)
+  expect(row.get_by_text('Đã xuất bản',exact=True)).to_be_visible()
+  expect(row.get_by_text('Có bản nháp mới',exact=True)).to_be_visible()
+  expect(row.locator('.schedule-failed')).to_have_text('Lỗi lịch · Mở để kiểm tra')
+  expect(row.locator('.schedule-failed')).to_be_visible()
+  schedule.select_option('pending')
+  expect(cards).to_have_count(1)
+  expect(cards.filter(has=p.get_by_role('link',name=drafted['title'],exact=True))).to_be_visible()
+  expect(row).to_have_count(0)
+  schedule.select_option('none')
+  expect(cards).to_have_count(2)
+  expect(cards.filter(has=p.get_by_role('link',name=posted['title'],exact=True))).to_be_visible()
+  expect(cards.filter(has=p.get_by_role('link',name=removed['title'],exact=True))).to_be_visible()
+  expect(row).to_have_count(0)
+  schedule.select_option('failed');expect(row).to_be_visible()
+  row.get_by_role('link',name='Mở '+working['title'],exact=True).click()
+  expect(p).to_have_url(base+'/#/admin/content/'+failed['id'])
+  publication=p.locator('.publication-card')
+  expect(publication.get_by_role('alert').filter(has_text=error)).to_have_text(error)
+  expect(publication.get_by_text('Đã xuất bản',exact=True)).to_be_visible()
+  expect(publication.get_by_text('Bản đã lưu có thay đổi chưa xuất bản.',exact=True)).to_be_visible()
+  expect(p.get_by_role('heading',name='Bản nháp sau khi xuất bản',exact=True)).to_be_visible()
+  expect(p.locator('.version-card').first).to_contain_text(original['title'])
+  expect(p.locator('.version-card').first).to_contain_text(original['summary'])
+  expect(p.locator('.version-card').nth(1)).to_contain_text(working['title'])
+  expect(p.locator('.version-card').nth(1)).to_contain_text(working['summary'])
+  expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(working['title'])
+  expect(publication.locator('.schedule-state')).to_have_count(0)
+  if not publication.locator('#publication-schedule').evaluate('el=>el.open'):publication.locator('#schedule-summary').click()
+  expect(publication.locator('#schedule-publish-time')).to_be_visible()
+  expect(publication.locator('#schedule-publish-time')).to_have_value('')
+  expect(publication.locator('#schedule-unpublish-time')).to_have_value('')
+  expect(publication.get_by_role('button',name='Lưu lịch',exact=True)).to_be_disabled()
+  expect(publication.get_by_role('alert').filter(has_text=error)).to_be_visible()
+  assert staff_json('GET',target)==failed and sorted(staff_json('GET','/admin/content'),key=lambda r:r['id'])==inventory_before
+  assert guest_json(public_path)==old_public and discovery_row()==old_discovery
+  assert not writes and not errors,(writes,errors)
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  print('PASS CNT-PUB-008',width,'real due-time invalid-reference failure retained, exact failed/pending/none inventory filters and editor actionable alert, prior live and saved draft distinguished, no retry or browser mutations',flush=True)
+  ctx.close()
+ guest.close()
  browser.close()
 if evidence:
  (Path(evidence)/'inventory-search-no-result-evidence.json').write_text(json.dumps({'source_node':'864:4368','source_path':source_path,'source_blob':source_blob,'source_viewport':[390,620],'route':'#/admin/content','fixture':'synthetic published/draft/unpublished/archived inventory; fixed no-match query đèn ngoài trời; fresh local services','comparison_scope':'inventory-search-empty component, not whole-page parity','actual_images':{str(width):f'inventory-search-no-result-{width}.png' for width in (390,720,1440)},'observations':observations},ensure_ascii=False,indent=2),encoding='utf-8')

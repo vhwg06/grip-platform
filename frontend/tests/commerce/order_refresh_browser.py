@@ -7,14 +7,38 @@ from playwright.sync_api import sync_playwright,expect
 url=os.environ["GRIP_URL"].rstrip("/")
 assert url.startswith(("http://127.0.0.1:","http://localhost:"))
 screens=Path(os.environ.get("GRIP_SCREENSHOTS","/tmp/grip-qa3-order-refresh"));screens.mkdir(parents=True,exist_ok=True)
+def guest_cookie(page):
+ # APIRequestContext and the page share the browser context cookie jar.
+ # Compare the owner session token without exposing its value in any log.
+ matches=[c for c in page.context.cookies([url+"/api/v1/"]) if c["name"]=="grip_sid"]
+ assert len(matches)==1 and matches[0]["httpOnly"] and matches[0]["path"]=="/api/v1","fixture guest session cookie missing or invalid"
+ token=matches[0]["value"]
+ assert token,"empty fixture guest session"
+ return token
+def establish_guest(page):
+ # A cold route starts a lazy history read. Let exactly one read establish
+ # the guest cookie before navigation or the raw quote/placement fixture,
+ # rather than racing multiple cookieless first requests.
+ assert not any(c["name"]=="grip_sid" for c in page.context.cookies([url+"/api/v1/"])),"fixture browser context not fresh"
+ initial=page.request.get(url+"/api/v1/orders")
+ assert initial.status==200,"fixture guest bootstrap HTTP "+str(initial.status)
+ assert initial.json()==[],"fixture guest history not empty"
+ return guest_cookie(page)
 def place(page):
  return page.evaluate("""async()=>{
- const options=await fetch('/api/v1/checkout/options?zone=HCM').then(r=>r.json());
+ const available=await fetch('/api/v1/checkout/options?zone=HCM');
+ if(available.status!==200)throw Error('fixture GET checkout/options HTTP '+available.status);
+ const options=await available.json();
  const o=options.options.find(o=>o.id==='hcm-delivery');
+ if(!o||!Array.isArray(o.slots)||!o.slots.length)throw Error('fixture delivery option unavailable');
  const items=[{product_id:'moc',variant_id:'natural',quantity:1}];
- const quote=await fetch('/api/v1/checkout/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,zone:'HCM',option_id:o.id,slot:o.slots[0]})}).then(r=>r.json());
+ const quoted=await fetch('/api/v1/checkout/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,zone:'HCM',option_id:o.id,slot:o.slots[0]})});
+ if(quoted.status!==200)throw Error('fixture POST checkout/quote HTTP '+quoted.status);
+ const quote=await quoted.json();
+ if(typeof quote.id!=='string'||!quote.id)throw Error('fixture quote identity missing');
  const r=await fetch('/api/v1/orders',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({items,quote_id:quote.id,customer_name:'QA refresh',phone:'0900004321',delivery_address:'QA local address',payment_method:'cod'})});
- if(!r.ok)throw Error(await r.text());return r.json()
+ if(r.status!==201)throw Error('fixture POST orders HTTP '+r.status);
+ return r.json()
  }""")
 def header(page):return page.locator(".panel").filter(has=page.get_by_role("heading",name="Trạng thái đơn hàng",exact=True)).first
 def parent_status(page,label,width,complete=False):
@@ -44,7 +68,11 @@ with sync_playwright() as p:
  for width in (390,1440):
   for mode in ("normal","refresh-outage"):
    page=b.new_page(viewport={"width":width,"height":900});errors=[];reads=[];page.on("pageerror",lambda e:errors.append(str(e)));page.on("request",lambda r:reads.append(r.url) if r.method=="GET" else None)
-   page.goto(url+"/#/orders");order=place(page);oid=order["id"]
+   session_token=establish_guest(page)
+   page.goto(url+"/#/orders")
+   assert guest_cookie(page)==session_token,"fixture guest session changed during route startup"
+   order=place(page);oid=order["id"]
+   assert guest_cookie(page)==session_token,"fixture guest session changed during quote/placement"
    page.goto(url+"/#/orders/"+oid)
    expect(header(page).get_by_text("Chờ xác nhận",exact=True)).to_be_visible()
    parent_status(page,"Chờ xác nhận",width)

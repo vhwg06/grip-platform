@@ -80,6 +80,13 @@ retain_wave16_evidence() {
                 390-pdp-save-failure-source.png 390-pdp-save-failure-actual.png
                 storefront-save-failure-native-results.json
             ) ;;
+        tests/release30_saved_create_empty_browser.py)
+            component=saved-default-empty
+            files=(
+                default-empty-1440-source.png default-empty-1440-actual.png
+                default-empty-390-source.png default-empty-390-actual.png
+                default-empty-native-evidence.json
+            ) ;;
         tests/saved-rename-browser.py)
             component=saved-rename
             files=(
@@ -98,6 +105,8 @@ retain_wave16_evidence() {
             files=(
                 967-5029-source-warning-action.png 967-5029-actual-warning-action.png 967-5029-tracking-native.json
                 967-5030-source-warning-action.png 967-5030-actual-warning-action.png 967-5030-tracking-native.json
+                967-5027-source-lookup-form.png 967-5027-actual-lookup-form.png 967-5027-lookup-native.json
+                967-5028-source-lookup-form.png 967-5028-actual-lookup-form.png 967-5028-lookup-native.json
             ) ;;
         tests/content-admin-inventory-browser.py)
             component=cms-inventory
