@@ -93,6 +93,19 @@ retain_wave16_evidence() {
                 named-empty-390-source.png named-empty-390-actual.png
                 named-empty-native-evidence.json
             ) ;;
+        tests/storefront-filter-native-browser.py)
+            component=catalog-selected-facet
+            files=(
+                catalog-facet-1440-source.png catalog-facet-1440-actual.png
+                catalog-facet-390-source.png catalog-facet-390-actual.png
+                catalog-facet-native-evidence.json
+            ) ;;
+        tests/business-context-native-browser.py)
+            component=business-inactive-context
+            files=(
+                1079-20978-source-inactive-context.png 1079-20978-actual-inactive-context.png 1079-20978-inactive-native.json
+                1109-1004-source-inactive-context.png 1109-1004-actual-inactive-context.png 1109-1004-inactive-native.json
+            ) ;;
         tests/release26_named_delete_panel_browser.py)
             component=saved-named-delete
             files=(

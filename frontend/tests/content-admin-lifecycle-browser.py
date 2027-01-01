@@ -185,4 +185,175 @@ with sync_playwright() as pw:
   assert p.locator('main').count()==1 and p.evaluate('document.documentElement.scrollWidth<=innerWidth') and not errors,errors
   print('PASS',width,'actual pending, injected failure read-back, optimistic conflict, actual publish/refresh recovery, schedule order/modal/edit/Keep/timezone/cancel/archive',flush=True)
   ctx.close();anon.close()
+ # CNT-CUR-003 / CNT-ADM-EDT-003: featured placement is independent of
+ # saved working content and publication scheduling. A/B are synthetic
+ # published articles; all setup/cleanup writes are explicit staff API.
+ for width in (390,1440):
+  ctx=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
+  anon=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1)
+  assert ctx.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
+  def staff_json(method,path,data=None):
+   r=ctx.request.fetch(base+'/api/v1'+path,method=method,**({'data':data} if data is not None else {}))
+   assert r.status==200,(method,path,r.status);return r.json()
+  def guest_json(path):
+   r=anon.request.get(base+'/api/v1'+path);assert r.status==200,(path,r.status);return r.json()
+  def feature_path(row):return '/admin/content/'+row['id']
+  def live_path(row):return '/content/'+row['slug']
+  def read_staff(row):return staff_json('GET',feature_path(row))
+  def create_curated(role):
+   title=f'Synthetic curated {role} {key}-{width}';slug=f'curated-{role}-{key}-{width}'
+   doc={'title':title,'slug':slug,'summary':'Synthetic local curated group','kind':'article','tags':[],
+    'blocks':[{'kind':'paragraph','value':'Synthetic original '+role+' body '+key},
+     {'kind':'paragraph','value':'Synthetic '+role+' independent second block '+key}],
+    'seo_title':'','seo_description':''}
+   draft=staff_json('POST','/admin/content',doc)
+   live=staff_json('POST',feature_path(draft)+'/publish',{'revision':draft['revision']})
+   assert live['status']=='published' and live['has_draft_changes'] is False and live['blocks']==doc['blocks']
+   return live,doc
+  def time_stamp(value):return datetime.datetime.fromisoformat(value.replace('Z','+00:00'))
+  def assert_rank_change(before,after,rank):
+   assert after['id']==before['id'] and after['revision']==before['revision']+1 and after['featured_rank']==rank
+   changed={'featured_rank','revision','live_order_at','updated_at'}
+   assert {k:v for k,v in after.items() if k not in changed}=={k:v for k,v in before.items() if k not in changed}
+   assert time_stamp(after['live_order_at'])>=time_stamp(before['live_order_at'])
+   assert time_stamp(after['updated_at'])>=time_stamp(before['updated_at'])
+   assert after['status']=='published'
+  def set_rank(before,rank):
+   row=staff_json('PUT',feature_path(before)+'/feature',{'revision':before['revision'],'featured_rank':rank})
+   assert_rank_change(before,row,rank)
+   return row
+  # Do not change unrelated existing Curations to force a lead.
+  assert not any(r['featured_rank'] is not None for r in guest_json('/content'))
+  a,a_doc=create_curated('a')
+  b,b_doc=create_curated('b')
+  a=set_rank(a,1);b=set_rank(b,2)
+  old_a=guest_json(live_path(a));old_b=guest_json(live_path(b))
+  assert old_a['featured_rank']==1 and old_b['featured_rank']==2
+  assert old_a['title']==a_doc['title'] and old_b['title']==b_doc['title']
+  b_path=feature_path(b)
+  working_doc={**b_doc,'title':b_doc['title']+' saved working draft',
+   'blocks':[{'kind':'paragraph','value':'Synthetic revised private B body '+key},b_doc['blocks'][1]]}
+  b=staff_json('PUT',b_path,{**working_doc,'revision':b['revision']})
+  assert b['has_draft_changes'] is True and b['status']=='published' and guest_json(live_path(b))==old_b
+  stored_time=(datetime.datetime.now(ZoneInfo('Asia/Bangkok'))+datetime.timedelta(days=7)).replace(second=0,microsecond=0)
+  stored_local=stored_time.strftime('%Y-%m-%dT%H:%M')
+  staged_local=(stored_time+datetime.timedelta(days=1)).strftime('%Y-%m-%dT%H:%M')
+  b=staff_json('PUT',b_path+'/schedule',{'revision':b['revision'],'publish_at':None,
+   'unpublish_at':stored_time.isoformat(),'schedule_timezone':'Asia/Bangkok'})
+  assert b['publish_at'] is None and time_stamp(b['unpublish_at'])==stored_time and b['schedule_timezone']=='Asia/Bangkok'
+  assert b['has_draft_changes'] is True and read_staff(b)==b
+  p=ctx.new_page();guest=anon.new_page();p.set_default_timeout(12000);guest.set_default_timeout(12000)
+  errors=[];writes=[]
+  for current_page in (p,guest):current_page.on('pageerror',lambda e:errors.append(str(e)))
+  readonly={'/api/v1/promotions/catalog-prices','/api/v1/cart/eligibility'}
+  def observe(req):
+   path=urlsplit(req.url).path
+   if path.startswith('/api/v1/') and req.method not in ('GET','HEAD','OPTIONS') and not (req.method=='POST' and path in readonly):
+    writes.append((req.method,path,req.post_data_json))
+  p.on('request',observe);guest.on('request',observe)
+  def public_order(expected_rank,lead):
+   a_live=guest_json(live_path(a));b_live=guest_json(live_path(b))
+   assert a_live==old_a and b_live=={**old_b,'featured_rank':expected_rank}
+   rows=guest_json('/content')
+   ids=[r['id'] for r in rows]
+   assert [r for r in rows if r['id']==a['id']]==[old_a]
+   assert [r for r in rows if r['id']==b['id']]==[{**old_b,'featured_rank':expected_rank}]
+   assert ids.index(lead['id'])<ids.index(b['id'] if lead['id']==a['id'] else a['id'])
+   assert next(r for r in rows if r['featured_rank'] is not None)['id']==lead['id']
+   def list_get(response):
+    return response.request.method=='GET' and urlsplit(response.url).path=='/api/v1/content'
+   with guest.expect_response(list_get) as response:
+    if guest.url==base+'/#/content':guest.reload()
+    else:guest.goto(base+'/#/content')
+   assert response.value.status==200
+   assert [r['id'] for r in response.value.json()]==ids
+   expected_title=old_a['title'] if lead['id']==a['id'] else old_b['title']
+   expect(guest.locator('.lead').get_by_role('heading',name=expected_title,exact=True)).to_be_visible()
+   expect(guest.locator('.lead a')).to_have_attribute('href','#'+live_path(lead))
+   expect(guest.get_by_text(working_doc['title'],exact=True)).to_have_count(0)
+   assert read_staff(a)==a and read_staff(b)==b
+  public_order(2,a);assert not writes
+  p.goto(base+'/#'+b_path)
+  title_field=p.get_by_label('Tiêu đề',exact=True)
+  expect(title_field).to_have_value(working_doc['title'])
+  expect(p.get_by_role('heading',name='Bản nháp sau khi xuất bản',exact=True)).to_be_visible()
+  p.locator('details summary').filter(has_text='Vị trí nổi bật').click()
+  rank=p.get_by_label('Thứ tự (0–10000)',exact=True)
+  rank_save=p.get_by_role('button',name='Lưu vị trí',exact=True)
+  expect(rank).to_have_value('2');expect(rank_save).to_be_enabled()
+  next_doc={**working_doc,'title':working_doc['title']+' explicitly saved'}
+  title_field.fill(next_doc['title'])
+  expect(rank_save).to_be_disabled()
+  assert not writes and read_staff(b)==b and guest_json(live_path(b))==old_b
+  def matching(method,path):
+   return lambda response:response.request.method==method and urlsplit(response.url).path=='/api/v1'+path
+  with p.expect_response(matching('PUT',b_path)) as saved_response:
+   p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
+  assert saved_response.value.status==200
+  expect(p.get_by_role('status').filter(has_text='Đã lưu bản nháp.')).to_be_visible()
+  saved=saved_response.value.json()
+  assert saved['revision']==b['revision']+1 and saved['title']==next_doc['title'] and saved['has_draft_changes'] is True
+  assert {k:v for k,v in saved.items() if k not in ('title','revision','updated_at')}=={k:v for k,v in b.items() if k not in ('title','revision','updated_at')}
+  assert writes==[('PUT','/api/v1'+b_path,{**next_doc,'revision':b['revision']})]
+  b=saved;assert read_staff(b)==b and guest_json(live_path(b))==old_b
+  # Draft save intentionally resets editor staging; now stage a different
+  # valid time and open block 2, without saving schedule or changing prose.
+  if not rank.is_visible():p.locator('details summary').filter(has_text='Vị trí nổi bật').click()
+  expect(rank_save).to_be_enabled()
+  p.locator('.editor-toolbar').get_by_role('button',name='Lên lịch',exact=True).click()
+  off=p.locator('#schedule-unpublish-time')
+  expect(off).to_have_value(stored_local)
+  off.fill(staged_local)
+  p.get_by_role('button',name='Sửa khối 2',exact=True).click()
+  active=p.locator('#content-block-1.active-block')
+  expect(active.locator('textarea')).to_have_value(next_doc['blocks'][1]['value'])
+  rank.fill('0');expect(rank_save).to_be_enabled()
+  before_rank=b
+  with p.expect_response(matching('PUT',b_path+'/feature')) as rank_response:rank_save.click()
+  assert rank_response.value.status==200
+  b=rank_response.value.json();assert_rank_change(before_rank,b,0)
+  expect(p.get_by_role('status').filter(has_text='Đã cập nhật thứ tự nổi bật. Các thay đổi đang nhập vẫn được giữ.')).to_be_visible()
+  expect(title_field).to_have_value(next_doc['title'])
+  expect(active.locator('textarea')).to_be_visible()
+  expect(active.locator('textarea')).to_have_value(next_doc['blocks'][1]['value'])
+  expect(off).to_be_visible()
+  expect(off).to_have_value(staged_local);expect(rank).to_have_value('0')
+  expect(p.get_by_role('heading',name='Bản nháp sau khi xuất bản',exact=True)).to_be_visible()
+  assert time_stamp(b['unpublish_at'])==stored_time and b['schedule_timezone']=='Asia/Bangkok'
+  expected_writes=[('PUT','/api/v1'+b_path,{**next_doc,'revision':before_rank['revision']-1}),
+   ('PUT','/api/v1'+b_path+'/feature',{'revision':before_rank['revision'],'featured_rank':0})]
+  assert writes==expected_writes
+  public_order(0,b)
+  # Real curation view sorts both rows, and removing featured placement is
+  # deliberately not an unpublish/schedule/draft operation.
+  p.goto(base+'/#/admin/content/featured')
+  expect(p.get_by_role('heading',name='Nội dung nổi bật',exact=True)).to_be_visible()
+  select=p.get_by_label('Vị trí',exact=True);expect(select).to_have_value('featured')
+  rows=p.locator('.curation-cards li' if width==390 else '.placement-table tbody tr')
+  pair=rows.filter(has=p.get_by_role('link',name=a['title'],exact=True)).or_(rows.filter(has=p.get_by_role('link',name=b['title'],exact=True)))
+  expect(pair).to_have_count(2)
+  expect(pair.nth(0).get_by_role('link',name=b['title'],exact=True)).to_be_visible()
+  expect(pair.nth(0).locator('.position-number')).to_have_text('0')
+  expect(pair.nth(1).get_by_role('link',name=a['title'],exact=True)).to_be_visible()
+  expect(pair.nth(1).locator('.position-number')).to_have_text('1')
+  target=pair.nth(0).get_by_role('button',name='Bỏ nổi bật',exact=True)
+  before_remove=b
+  with p.expect_response(matching('PUT',b_path+'/feature')) as removed:target.click()
+  assert removed.value.status==200
+  b=removed.value.json();assert_rank_change(before_remove,b,None)
+  expect(p.get_by_role('status').filter(has_text='Đã cập nhật vị trí nổi bật.')).to_be_visible()
+  expect(rows.get_by_role('link',name=b['title'],exact=True)).to_have_count(0)
+  expect(rows.get_by_role('link',name=a['title'],exact=True)).to_be_visible()
+  select.select_option('available')
+  available=rows.filter(has=p.get_by_role('link',name=b['title'],exact=True))
+  expect(available).to_have_count(1);expect(available.get_by_role('link',name=b['title'],exact=True)).to_be_visible()
+  expect(available.locator('.position-number')).to_have_text('—')
+  expect(available.get_by_text('Đã xuất bản',exact=True)).to_be_visible()
+  expected_writes.append(('PUT','/api/v1'+b_path+'/feature',{'revision':before_remove['revision'],'featured_rank':None}))
+  public_order(None,a)
+  assert writes==expected_writes and not errors,(width,errors)
+  # Explicit fixture cleanup of A's rank, not a browser mutation.
+  set_rank(a,None)
+  print('PASS CNT-CUR-003/CNT-ADM-EDT-003',width,'actual editor draft guard, exact independent rank save with staged time/block and stored schedule preserved, public lead reorder and curation removal; live content unchanged, only explicit draft and rank writes',flush=True)
+  ctx.close();anon.close()
  browser.close()

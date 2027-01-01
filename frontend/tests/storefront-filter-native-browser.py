@@ -1,7 +1,8 @@
 """Actual read-only native catalog filter options and disclosure state; no cart writes."""
-import json,os
+import json,os,hashlib,re
 from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
+from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright,expect
 W=os.environ['QA_WEB_URL'];A=os.environ['QA_API_URL'];assert urlsplit(W).hostname==urlsplit(A).hostname=='127.0.0.1'
 rows=[]
@@ -43,13 +44,74 @@ def open_group(scope,name):
  summary.focus();summary.press('Enter');expect(summary.locator('..')).to_have_attribute('open','')
  assert props(glyph)['transform']=='matrix(-1, 0, 0, -1, 0, 0)',props(glyph)
  return summary
+# Full pinned Figma source selected facet rows: include the illustrative count
+# instead of hiding the missing live per-option count. The result toolbar total
+# is authoritative for the current query, not a complete facet-count projection.
+REPO=Path(__file__).resolve().parents[2]
+SOURCE={
+ 1440:('924:112','State-Public-catalog-Browse-Filter-applied-Group-expanded-Desktop-1440__924-112.svg','b8cc66cd50c7023e16999e0fa5b48e38089147cc',19217558,(1440,2360),(48,904,220,32),'pattern16_924_112','image10_924_112'),
+ 390:('924:243','State-Public-catalog-Browse-Filter-open-Mobile-390__924-243.svg','3690a17858d523783d72552133ecded5305ea53a',12904278,(390,2220),(40,200,310,36),'pattern11_924_243','image9_924_243'),
+}
+native_evidence=[]
+def png_evidence(path):
+ data=path.read_bytes()
+ assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR' and 0<len(data)<=65536
+ return {'file':path.name,'sha256':hashlib.sha256(data).hexdigest(),'dimensions':[int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')],'bytes':len(data)}
+def source_capture(browser,width):
+ node,name,blob,size,canvas,(x,y,w,h),pattern,image=SOURCE[width]
+ path=REPO/'figma/04-module-catalog-public/public-browse-productmodel-and-resolve-variant'/name
+ data=path.read_bytes()
+ assert len(data)==size and hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob,'unexpected native catalog facet reference'
+ root=ET.fromstring(data);assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ rects=[r.attrib for r in root.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ assert sum(r.get('width')==str(w) and r.get('height')==str(h) and r.get('transform')==f'translate({x} {y})' and r.get('fill')=='#F2E5CE' for r in rects)==1
+ check=(x+w-36,y+(h-24)//2)
+ assert sum(r.get('x')==str(check[0]) and r.get('y')==str(check[1]) and r.get('width')=='24' and r.get('height')=='24' and r.get('fill')==f'url(#{pattern})' for r in rects)==1
+ pat=next(r for r in root.iter() if r.get('id')==pattern)
+ assert any(r.tag.rsplit('}',1)[-1]=='use' and r.get('{http://www.w3.org/1999/xlink}href')=='#'+image for r in pat)
+ glyph=next(r for r in root.iter() if r.get('id')==image)
+ assert glyph.get('width')==glyph.get('height')=='24' and glyph.get('{http://www.w3.org/1999/xlink}href').startswith('data:image/png;base64,')
+ ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ page=ctx.new_page();page.goto(path.as_uri(),timeout=60000);svg=page.locator('svg')
+ assert svg.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and page.evaluate('devicePixelRatio')==1
+ crop={'x':x,'y':y,'width':w,'height':h};out=Path(f'catalog-facet-{width}-source.png')
+ page.screenshot(path=str(out),clip=crop,animations='disabled',omit_background=True);ctx.close()
+ rendered=png_evidence(out);assert rendered['dimensions']==[w,h]
+ return {'node':node,'source_blob':blob,'source_file':name,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':canvas,'source_crop':crop,'source_png':rendered,'source_label':'Ghế băng','source_illustrative_option_count':6,'source_check_body':[w-36,(h-24)//2,24,24]}
+def capture_facet(p,summary,radio,source,initial,width,height):
+ assert p.viewport_size=={'width':width,'height':height} and p.evaluate('devicePixelRatio')==1 and p.url==W+'/#/catalog'
+ expect(summary).to_be_focused();expect(summary.locator('..')).to_have_attribute('open','');expect(radio).to_be_checked();expect(radio).not_to_be_focused()
+ row=radio.locator('..');check=row.locator('.option-check')
+ assert not radio.evaluate('(e)=>e.matches(":focus-visible")') and props(row)['outline']=='none'
+ expect(row.locator('.option-label')).to_have_text('Ghế băng')
+ # Only a generic label and optional numeric count can be visible in the bounded row.
+ text=' '.join(row.inner_text().split());match=re.fullmatch(r'Ghế băng(?: ([0-9]+))?',text);assert match
+ actual_count=int(match.group(1)) if match.group(1) is not None else None
+ # A future truthful displayed selected-category count must agree with the
+ # existing observed initial query total; never infer other facet counts from it.
+ if actual_count is not None:assert actual_count==initial['total']
+ assert row.locator('a,img,textarea,select').count()==0
+ a,b=selected(radio,*source['source_png']['dimensions'])
+ assert all(abs(actual-expected)<0.1 for actual,expected in zip([b['x']-a['x'],b['y']-a['y'],b['width'],b['height']],source['source_check_body']))
+ p.evaluate('document.fonts.ready');out=Path(f'catalog-facet-{width}-actual.png')
+ row.screenshot(path=str(out),animations='disabled');rendered=png_evidence(out)
+ assert rendered['dimensions']==source['source_png']['dimensions']
+ expect(summary).to_be_focused();expect(radio).to_be_checked();expect(radio).not_to_be_focused()
+ assert not radio.evaluate('(e)=>e.matches(":focus-visible")') and props(row)['outline']=='none'
+ return {'node':source['node'],'source_evidence':source,'actual_png':rendered,'route_template':'/catalog','fixture':'synthetic public catalog seed, default Ghế băng category, three actual public products','state':'expanded category group, selected Ghế băng row neutral; focus on category summary outside capture','viewport':[width,height],'dpr':1,'actual_row':a,'actual_check':b,'actual_label':'Ghế băng','actual_displayed_option_count':actual_count,'actual_query_total':initial['total'],'initial_response_fields':sorted(initial),'scope':'full native selected radio row only, including the source illustrative count 6; actual query total is separate from option count; no complete facet-count projection or whole-frame/pixel claim','revision':os.environ.get('GITHUB_SHA','local')}
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],headless=True)
+ sources={width:source_capture(b,width) for width in (1440,390)}
  for width,height in ((390,2220),(1440,2360)):
   p=b.new_page(viewport={'width':width,'height':height},device_scale_factor=1);p.set_default_timeout(15000);write=[];errors=[]
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.on('request',lambda r:write.append(r.url) if r.method not in ('GET','HEAD','OPTIONS') and any(seg in urlsplit(r.url).path for seg in ('/cart','/orders','/engagement/lists')) else None)
-  p.goto(W+'/#/catalog');expect(p.locator('.toolbar p')).to_have_text('3 sản phẩm')
+  def initial_query(r):
+   return r.request.method=='GET' and urlsplit(r.url).path=='/api/v1/catalog/products' and parse_qs(urlsplit(r.url).query)=={'page':['1'],'limit':['12'],'sort':['relevant'],'category':['Ghế băng']}
+  with p.expect_response(initial_query) as initial_response:
+   p.goto(W+'/#/catalog')
+  response=initial_response.value;assert response.ok;initial=response.json()
+  assert initial['total']==3;result(p,initial);expect(p.locator('.toolbar p')).to_have_text('3 sản phẩm')
   assert current_cart(p)==[]
   if width==390:
    trigger=p.get_by_role('button',name='Lọc sản phẩm',exact=True);trigger.focus();p.keyboard.press('Enter');scope=p.get_by_role('dialog',name='Lọc sản phẩm',exact=True);expect(scope.get_by_role('button',name='Đóng bộ lọc')).to_be_focused()
@@ -58,6 +120,9 @@ with sync_playwright() as pw:
   bench=scope.get_by_role('radio',name='Ghế băng',exact=True);sofa=scope.get_by_role('radio',name='Ghế sofa',exact=True);allcat=scope.get_by_role('radio',name='Tất cả',exact=True)
   a,check=selected(bench,310 if width==390 else 220,36 if width==390 else 32)
   unselected(sofa);unselected(allcat)
+  assert not write and current_cart(p)==[]
+  native=capture_facet(p,summary,bench,sources[width],initial,width,height)
+  assert not write and current_cart(p)==[]
   p.evaluate('document.fonts.ready');scope.screenshot(path=f'filter-{width}.png',animations='disabled');p.screenshot(path=f'page-{width}.png',full_page=True,animations='disabled')
   bench.locator('..').screenshot(path=f'selected-row-{width}.png',animations='disabled')
   bench.locator('..').locator('.option-check').screenshot(path=f'check-{width}.png',animations='disabled')
@@ -87,6 +152,7 @@ with sync_playwright() as pw:
   changed(p,lambda:scope.get_by_role('button',name='Xóa bộ lọc',exact=True).click(),current_query());selected(bench)
   if width==390:scope.get_by_role('button',name='Đóng bộ lọc').click();expect(trigger).to_be_focused()
   assert not write and not errors and current_cart(p)==[],(write,errors,current_cart(p))
+  native.update({'capture_radio_focus_visible':False,'initial_fixture_total_3':True,'keyboard_sofa_zero_and_return_bench_3':True,'material_price_clear_and_reset':True,'no_cart_order_engagement_writes':True,'mobile_escape_and_trigger_focus':width==390});native_evidence.append(native)
   rows.append({'width':width,'height':height,'dpr':1,'state':'expanded default selected bench','source':'924:243' if width==390 else '924:112','selected_row':a,'check':check,'instant_sofa_zero':True,'native_arrows_space':True,'clear_price_reset':True,'no_cart_writes':True})
   p.close()
  for width,height in ((320,844),(390,844)):
@@ -102,5 +168,7 @@ with sync_playwright() as pw:
   expect(p.locator('.toolbar p')).to_have_text('1 sản phẩm');assert current_cart(p)==[]
   rows.append({'width':width,'height':height,'state':'all groups expanded selected price and scrolled to view','dialog':d,'apply':r,'no_overflow':True,'escape_focus':True})
   p.close()
+ assert len(native_evidence)==2 and {n['node'] for n in native_evidence}=={'924:112','924:243'}
+ Path('catalog-facet-native-evidence.json').write_text(json.dumps(native_evidence,ensure_ascii=False,indent=2)+'\n')
  Path('result.json').write_text(json.dumps(rows,indent=2)+'\n');print('PASS exact native selected rows/chevrons, genuine API zero/instant/material/price/reset, keyboard/focus/short viewport, zero cart writes')
  b.close()
