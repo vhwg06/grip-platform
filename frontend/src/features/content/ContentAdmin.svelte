@@ -68,7 +68,9 @@
  function setError(e:unknown){error=recoveryCopy(e);unauthorized=e instanceof ContentError&&(e.status===401||e.status===403);}
  function begin(op:Operation){working=true;operation=op;failedOperation=null;error='';message='';reloadConfirm=false;}
  function end(){working=false;operation=null;}
- function failed(e:unknown,op:Operation){setError(e);failedOperation=op;uncertain=!(e instanceof ContentError)||e.status>=500;conflict=e instanceof ContentError&&e.status===409;}
+ // A rejected save for an occupied slug is recoverable by correcting input;
+ // every other 409 (including stale revisions) still requires reconciliation.
+ function failed(e:unknown,op:Operation){setError(e);failedOperation=op;uncertain=!(e instanceof ContentError)||e.status>=500;conflict=e instanceof ContentError&&e.status===409&&!(op==='save'&&e.message==='Slug đã thuộc về nội dung khác.');}
  
  function localTime(iso:string|null){if(!iso)return '';const d=new Date(iso);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
  function reset(s?:StaffItem){draft=s?documentOf(s):blank();currentId=s?.id??'new';revision=s?.revision??0;rank=s?.featured_rank??undefined;pubTime=localTime(s?.publish_at??null);offTime=localTime(s?.unpublish_at??null);scheduleIssues={publish:'',unpublish:''};invalidOrder=null;action=null;removing=null;cancelSchedule=false;activeBlock=s?null:0;scheduleOpen=false;}
