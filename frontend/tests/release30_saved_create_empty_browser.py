@@ -55,6 +55,54 @@ def capture_default(width,p,panel,cta,source):
  panel.screenshot(path=str(out),animations='disabled');actual=png_evidence(out)
  assert actual['dimensions']==source['source_png']['dimensions']
  return {'node':source['node'],'source_evidence':source,'actual_png':actual,'route_template':'/saved?list=default&manage=1','fixture':'synthetic signed-in owner default empty private list; named lists not part of this component scope','state':'default empty, CTA not focused','viewport':[width,900],'dpr':1,'actual_panel':box,'actual_cta':cta_box,'panel_style':panel_style,'cta_style':cta_style,'scope':'default empty body only; illustrative mobile source GRIP/Menu header and its top border excluded; source mobile helper/privacy shorter than actual safety copy; not pixel/full-page verdict','revision':os.environ.get('GITHUB_SHA','local')}
+# Native named-list-create source pair: the reference shows the exact valid
+# value Góc đọc with enabled gold Create, not the initial blank disabled state.
+CREATE_SOURCE={
+ 1440:('1004:10560','State-Saved-Lists-Create-named-list-Desktop-720__1004-10560.svg','2b8fdd7041401e859137023d292f22174604a6b5',(720,520),0,(40,194,440,44),(40,382,110,40),(166,382,154,40)),
+ 390:('1004:10572','State-Saved-Lists-Create-named-list-Mobile-390__1004-10572.svg','fa5a3c29e9d54fce496ae563ddec43e429350af6',(390,620),64,(20,238,350,40),(20,454,100,40),(136,454,150,40)),
+}
+native_create_evidence=[]
+def create_source_capture(browser,width):
+ node,name,blob,canvas,top,field,cancel,submit=CREATE_SOURCE[width]
+ path=REPO/'figma/08-module-engagement/public-saved-lists-preserve-and-organize-purchas'/name
+ data=path.read_bytes();assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob,'unexpected native create reference'
+ root=ET.fromstring(data);assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ rects=[r.attrib for r in root.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ specs=[('panel',(0,0,*canvas),'#FFFDF9','#D9D0C5',13.5),('input',field,'#F1ECE4','#D9D0C5',8.5),('cancel',cancel,'#F1ECE4','#D9D0C5',8.5),('submit',submit,'#805F24','#805F24',8.5)]
+ for part,(x,y,w,h),fill,stroke,radius in specs:
+  def matches(r):return (float(r.get('x','0')),float(r.get('y','0')),float(r['width']),float(r['height']),float(r.get('rx','0')))==(x+.5,y+.5,w-1,h-1,radius)
+  assert sum(matches(r) and r.get('fill')==fill for r in rects)==1,part
+  assert sum(matches(r) and r.get('stroke')==stroke for r in rects)==1,part
+ ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ page=ctx.new_page();page.goto(path.as_uri());svg=page.locator('svg')
+ assert svg.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and page.evaluate('devicePixelRatio')==1
+ crop={'x':0,'y':top,'width':canvas[0],'height':canvas[1]-top};out=pathlib.Path(f'saved-create-{width}-source.png')
+ page.screenshot(path=str(out),clip=crop,animations='disabled',omit_background=True);ctx.close()
+ rendered=png_evidence(out);assert rendered['dimensions']==[crop['width'],crop['height']]
+ return {'node':node,'source_blob':blob,'source_file':name,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':canvas,'source_crop':crop,'source_png':rendered,'source_control_body':{part:[box[0],box[1]-top,box[2],box[3]] for part,box,*_ in specs[1:]},'source_shell_excluded':bool(top)}
+def capture_create(width,p,dialog,field,cancel,submit,source):
+ assert p.viewport_size=={'width':width,'height':900} and p.evaluate('devicePixelRatio')==1
+ assert p.url==W+'/#/saved?list=default&manage=1'
+ expect(field).to_have_value('Góc đọc');expect(submit).to_be_enabled()
+ for control in (field,cancel,submit):
+  expect(control).not_to_be_focused();assert not control.evaluate('(e)=>e.matches(":focus-visible")')
+ box=rect(dialog);assert [box['width'],box['height']]==source['source_png']['dimensions']
+ controls={'input':field,'cancel':cancel,'submit':submit}
+ actual={part:[bounds[k] for k in ('x','y','width','height')] for part,bounds in ((part,rect(control,dialog)) for part,control in controls.items())}
+ expected={part:list(bounds) for part,bounds in source['source_control_body'].items()}
+ # Exact prior main #1095 desktop input sits 1px above the outlined SVG.
+ if width==1440:expected['input'][1]-=1
+ assert actual==expected,(actual,expected)
+ def colors(loc):return loc.evaluate('(e)=>{const s=getComputedStyle(e);return {bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius}}')
+ panel_style=colors(dialog);control_styles={part:colors(control) for part,control in controls.items()}
+ assert panel_style['bg']=='rgb(255, 253, 249)' and panel_style['border']=='rgb(217, 208, 197)'
+ for part in ('input','cancel'):
+  assert control_styles[part]['bg']=='rgb(241, 236, 228)' and control_styles[part]['border']=='rgb(217, 208, 197)'
+ assert control_styles['submit']['bg']=='rgb(128, 95, 36)' and control_styles['submit']['fg']=='rgb(255, 253, 249)'
+ p.evaluate('document.fonts.ready');out=pathlib.Path(f'saved-create-{width}-actual.png')
+ dialog.screenshot(path=str(out),animations='disabled');rendered=png_evidence(out)
+ assert rendered['dimensions']==source['source_png']['dimensions']
+ return {'node':source['node'],'source_evidence':source,'actual_png':rendered,'route_template':'/saved?list=default&manage=1','fixture':'synthetic signed-in owner, actual unused input Góc đọc, Create enabled; no named list created yet; same unsubmitted dialog at both widths','state':'create dialog filled, neutral focus','viewport':[width,900],'dpr':1,'actual_dialog':box,'actual_controls':actual,'panel_style':panel_style,'control_styles':control_styles,'scope':'filled native create dialog body; desktop input y minus 1px versus source; illustrative mobile source header and top border excluded and mobile helper shorter; not pixel/full-page verdict','revision':os.environ.get('GITHUB_SHA','local')}
 def rect(loc,parent=None):
  r=loc.bounding_box();assert r
  if parent:
@@ -63,7 +111,7 @@ def rect(loc,parent=None):
 def owner_lists(ctx):return ctx.get(A+'/engagement/lists').json()
 def fits(p):assert p.locator('body').evaluate('(b)=>b.scrollWidth<=innerWidth')
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);sources={width:source_capture(b,width) for width in (1440,390)};c=b.new_context(viewport={'width':1440,'height':900},device_scale_factor=1);p=c.new_page();p.set_default_timeout(15000);writes=[];errors=[]
+ b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox']);sources={width:source_capture(b,width) for width in (1440,390)};create_sources={width:create_source_capture(b,width) for width in (1440,390)};c=b.new_context(viewport={'width':1440,'height':900},device_scale_factor=1);p=c.new_page();p.set_default_timeout(15000);writes=[];errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('request',lambda r:writes.append((r.method,r.url.split('/api/v1',1)[-1])) if '/api/v1/engagement/lists' in r.url and r.method not in ('GET','HEAD','OPTIONS') else None)
  p.goto(W+'/#/account/sign-in');p.locator('input[type=email]').fill(os.environ['QA_CUSTOMER_EMAIL']);p.locator('input[type=password]').fill(os.environ['QA_CUSTOMER_PASSWORD']);p.get_by_role('button',name='Đăng nhập',exact=True).click();p.wait_for_url('**/#/account')
@@ -112,7 +160,33 @@ with sync_playwright() as pw:
   assert rect(cancel)['height']==rect(submit)['height']==40;fits(p)
   rows.append({'width':width,'state':'create','source':'1004:10560' if width==1440 else '1004:10572','panel':rect(dialog),'heading':rect(dialog.get_by_role('heading'),dialog),'eyebrow':rect(dialog.locator('.state-eyebrow'),dialog),'input':rect(field,dialog),'privacy':rect(dialog.locator('.state-privacy'),dialog),'cancel':rect(cancel,dialog),'submit':rect(submit,dialog),'initial_focus':'Tên danh sách'})
   p.screenshot(path=f'{width}-create.png',full_page=True)
-  starts=len(writes);field.fill('QA Hủy');p.keyboard.press('Escape');expect(dialog).to_have_count(0);expect(trigger).to_be_focused();assert len(writes)==starts
+  starts=len(writes);before_create=default_authority(c.request)
+  # Capture both widths before the first named-list creation: the source's
+  # valid name Góc đọc must still be unused for this owner at both widths.
+  create_rows=[]
+  if width==1440:
+   assert len(before_create)==1 and not any(r['name'].casefold()=='Góc đọc'.casefold() for r in before_create)
+   expect(field).to_have_value('');field.fill('Góc đọc');expect(field).to_have_value('Góc đọc');expect(submit).to_be_enabled();expect(field).to_be_focused()
+   expect(share_control).to_be_visible();expect(share_control).to_be_enabled()
+   p.keyboard.press('Shift+Tab');expect(share_control).to_be_focused()
+   for capture_width in (1440,390):
+    p.set_viewport_size({'width':capture_width,'height':900})
+    expect(dialog).to_be_visible();expect(field).to_have_value('Góc đọc');expect(submit).to_be_enabled()
+    expect(share_control).to_be_visible();expect(share_control).to_be_enabled();expect(share_control).to_be_focused()
+    create_native=capture_create(capture_width,p,dialog,field,cancel,submit,create_sources[capture_width])
+    expect(share_control).to_be_focused()
+    for control in (field,cancel,submit):
+     expect(control).not_to_be_focused();assert not control.evaluate('(e)=>e.matches(":focus-visible")')
+    assert len(writes)==starts and default_authority(c.request)==before_create
+    create_native.update({'blank_disabled_before_fill':True,'valid_unused_name_before_any_create':True,'capture_focus_target':'Chia sẻ (outside dialog crop)','capture_controls_focus_visible':False,'capture_keyboard_shift_tab':True,'same_unsubmitted_dialog_both_widths':True,'no_engagement_writes_during_capture':True})
+    create_rows.append(create_native)
+   p.set_viewport_size({'width':width,'height':900})
+   expect(dialog).to_be_visible();expect(field).to_have_value('Góc đọc');expect(submit).to_be_enabled()
+   expect(share_control).to_be_focused();p.keyboard.press('Tab');expect(field).to_be_focused()
+  field.fill('QA Hủy');p.keyboard.press('Escape');expect(dialog).to_have_count(0);expect(trigger).to_be_focused();assert len(writes)==starts
+  assert default_authority(c.request)==before_create
+  for create_native in create_rows:
+   create_native.update({'field_keyboard_focus_restored':True,'escape_cancel_no_write':True,'authority_unchanged_after_escape':True,'opener_focus_restored':True});native_create_evidence.append(create_native)
   trigger.click();expect(field).to_be_focused();field.fill('QA Hủy');cancel.click();expect(dialog).to_have_count(0);expect(trigger).to_be_focused();assert len(writes)==starts
   trigger.click();name='Góc đọc' if width==1440 else 'Phòng khách';field.fill(name);expect(submit).to_be_enabled()
   p.keyboard.press('Tab');expect(cancel).to_be_focused();p.keyboard.press('Tab');expect(submit).to_be_focused();p.keyboard.press('Enter')
@@ -138,3 +212,4 @@ with sync_playwright() as pw:
  c.close();b.close()
 print(json.dumps(rows,ensure_ascii=False,indent=2));pathlib.Path('saved-create-r30-results.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
 pathlib.Path('default-empty-native-evidence.json').write_text(json.dumps(native_evidence,ensure_ascii=False,indent=2)+'\n')
+pathlib.Path('saved-create-native-evidence.json').write_text(json.dumps(native_create_evidence,ensure_ascii=False,indent=2)+'\n')
