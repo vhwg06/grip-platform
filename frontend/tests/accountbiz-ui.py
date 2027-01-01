@@ -104,9 +104,34 @@ with sync_playwright() as pw:
             goto('/cart');p.get_by_role('button',name='Xóa Ghế băng Mộc',exact=True).click()
             stamp('U6 default address prefill, explicit copied alternate, draft isolation')
 
-        goto('/saved');p.get_by_role('button',name='Tạo danh sách',exact=False).click();p.get_by_label('Tên danh sách').fill('Studio picks '+str(width));(p.get_by_role('dialog',name='Tạo danh sách mới').get_by_role('button',name='Tạo danh sách',exact=True) if live else btn('Lưu')).click()
-        expect(heading('Studio picks '+str(width))).to_be_visible()
-        if live:open_saved_detail()
+        name='Studio picks '+str(width)
+        goto('/saved');p.get_by_role('button',name='Tạo danh sách',exact=False).click()
+        if live:
+            create=p.get_by_role('dialog',name='Tạo danh sách mới',exact=True)
+            create.get_by_label('Tên danh sách').fill(name)
+            with p.expect_response(lambda r:r.request.method=='POST' and r.url==url+'/api/v1/engagement/lists') as created:
+                create.get_by_role('button',name='Tạo danh sách',exact=True).click()
+            response=created.value;assert response.status==201
+            selection=response.json();list_id=selection['id']
+            assert selection['name']==name and not selection['is_default'] and list_id and list_id!='default'
+            expect(p).to_have_url(url+'/#/saved?list='+list_id)
+            rail=p.get_by_role('navigation',name='Danh sách').locator('a[href="#/saved?list='+list_id+'"]')
+            expect(rail).to_have_attribute('aria-current','page');expect(rail).to_contain_text(name)
+            expect(p.get_by_text('Đang tải danh sách…')).to_have_count(0)
+            # The desktop list header and named empty region intentionally
+            # use the same list name. Assert the actual private empty state
+            # in its accessible region, rather than global heading uniqueness.
+            empty=p.get_by_role('region',name=name,exact=True)
+            expect(empty.get_by_role('heading',name=name,level=2,exact=True)).to_be_visible()
+            expect(empty.get_by_text('Chưa có sản phẩm trong danh sách này',exact=True)).to_be_visible()
+            expect(empty.get_by_text('Danh sách có tên này riêng tư cho đến khi bạn bật chia sẻ.',exact=True)).to_be_visible()
+            expect(p.locator('.hub-cards article')).to_have_count(0)
+            r=p.request.get(url+'/api/v1/engagement/lists');assert r.ok
+            saved=next(x for x in r.json() if x['id']==list_id)
+            assert saved['name']==name and not saved['is_default'] and saved['selections']==[] and saved['share_ref'] is None
+            open_saved_detail()
+        else:
+            p.get_by_label('Tên danh sách').fill(name);btn('Lưu').click();expect(heading(name)).to_be_visible()
         btn('Chia sẻ').click()
         if live:
             btn('Bật chia sẻ chỉ đọc').click();expect(text('Đã bật chia sẻ. Mở cài đặt chia sẻ để lấy liên kết.')).to_be_visible();btn('Chia sẻ').click()

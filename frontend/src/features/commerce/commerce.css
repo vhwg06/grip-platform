@@ -195,7 +195,10 @@
 .gr-commerce.checkout-view .payment-method.selected{border-color:var(--accent);background:var(--subtle)}
 .gr-commerce.checkout-view .payment-method input{accent-color:var(--accent);flex:none}
 .gr-commerce.checkout-view .payment-method small{margin-top:4px}
-.gr-commerce.checkout-view .payment-form>.check{margin:8px 0 16px}
+/* 1102:307 / 1113:1274: keep the native consent square 20×20 even
+   when the longer actual terms wrap. Label still owns the tap and keyboard. */
+.gr-commerce.checkout-view .payment-form>.check{margin:8px 0 16px;align-items:flex-start}
+.gr-commerce.checkout-view .payment-form>.check>input[type="checkbox"]{flex:0 0 20px;margin:2px 0 0}
 .gr-commerce.checkout-view .payment-form .checkout-cta,.gr-commerce.checkout-view .buyer-form .checkout-cta{min-width:260px}
 .gr-commerce.checkout-view .review-recap{gap:28px}
 .gr-commerce.checkout-view .recap-block{border-bottom:1px solid var(--line);padding:0 0 20px}

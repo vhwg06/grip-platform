@@ -22,7 +22,7 @@ const {randomUUID}=require('node:crypto');
   await call('PUT',p+'/gallery',{revision:0,media:photos});
   await page.goto(base+'#/admin/products/'+pid);await page.getByRole('heading',{name:'Responsive media '+key,exact:true}).waitFor();
   const boxes=page.getByLabel('Chọn phiên bản',{exact:true});await boxes.first().waitFor();await boxes.nth(0).check();await boxes.nth(1).check();
-  const bulk=page.locator('#product-variants .bulk');await bulk.locator('select').first().selectOption('media');
+  await page.getByRole('button',{name:'Chỉnh sửa nhiều phiên bản',exact:true}).click();const bulk=page.getByRole('dialog',{name:'Chỉnh sửa nhiều phiên bản',exact:true});await bulk.getByRole('button',{name:'Ảnh',exact:true}).click();
   const groups=rows.map(row=>bulk.getByRole('group',{name:row.sku,exact:true}));
   for(const group of groups){
    assert.equal(await group.count(),1);await group.getByLabel('Gán ảnh riêng cho phiên bản',{exact:true}).check();
@@ -33,12 +33,12 @@ const {randomUUID}=require('node:crypto');
   const report=[];
   for(const width of [390,320,768,1440]){
    await page.setViewportSize({width,height:900});await page.evaluate(()=>new Promise(requestAnimationFrame));
-   const measure=await bulk.evaluate(root=>({inner:innerWidth,scroll:document.documentElement.scrollWidth,groups:[...root.querySelectorAll('fieldset')].map(f=>({left:f.getBoundingClientRect().left,right:f.getBoundingClientRect().right,width:f.getBoundingClientRect().width,scroll:f.scrollWidth,client:f.clientWidth,controls:[...f.querySelectorAll('input,select,button')].map(c=>({left:c.getBoundingClientRect().left,right:c.getBoundingClientRect().right,width:c.getBoundingClientRect().width}))}))}));
+   const measure=await bulk.evaluate(root=>({inner:innerWidth,scroll:document.documentElement.scrollWidth,groups:[...root.querySelectorAll('fieldset.bulk-media-row')].map(f=>({left:f.getBoundingClientRect().left,right:f.getBoundingClientRect().right,width:f.getBoundingClientRect().width,scroll:f.scrollWidth,client:f.clientWidth,controls:[...f.querySelectorAll('input,select,button')].map(c=>({left:c.getBoundingClientRect().left,right:c.getBoundingClientRect().right,width:c.getBoundingClientRect().width}))}))}));
    report.push({width,scroll:measure.scroll});assert.equal(measure.scroll,width,'document overflow '+JSON.stringify(measure));
    assert.equal(measure.groups.length,2);
    for(const group of measure.groups){assert.ok(group.left>=0&&group.right<=width+1&&group.scroll<=group.client+1,'fieldset overflow '+JSON.stringify(group));for(const c of group.controls)assert.ok(c.left>=group.left-1&&c.right<=group.right+1&&c.width>0,'clipped control '+JSON.stringify(c));}
    // Start at beginning of bulk section, tab through named unique image controls.
-   await bulk.locator('select').first().focus();const seen=new Set();
+   await bulk.getByRole('button',{name:'Ảnh',exact:true}).focus();const seen=new Set();
    for(let k=0;k<40&&seen.size<4;k++){await page.keyboard.press('Tab');const info=await page.evaluate(()=>{const e=document.activeElement,f=e?.closest('fieldset');return f&&e instanceof HTMLInputElement&&e.type==='checkbox'&&e.value!=='on'?f.querySelector('legend')?.textContent+'|'+e.value:null;});if(info)seen.add(info);}
    assert.equal(seen.size,4,'all four per-row named image inputs must be keyboard reachable at '+width);
   }
@@ -46,7 +46,7 @@ const {randomUUID}=require('node:crypto');
   await groups[0].getByRole('button',{name:'↑',exact:true}).last().click();
   await groups[0].locator('select').selectOption(photos[1].id);await groups[1].locator('select').selectOption(photos[0].id);
   const resp=page.waitForResponse(r=>r.url().endsWith('/typed-variants/bulk-media')&&r.request().method()==='POST');
-  await bulk.getByRole('button',{name:'Áp dụng cho 2 phiên bản',exact:true}).click();const result=await resp;assert.equal(result.status(),200);assert.equal((await result.json()).results.filter(r=>r.status==='updated').length,2);
+  await bulk.getByRole('button',{name:'Lưu thay đổi · Áp dụng cho 2 phiên bản',exact:true}).click();const result=await resp;assert.equal(result.status(),200);assert.equal((await result.json()).results.filter(r=>r.status==='updated').length,2);
   const first=(await call('GET',p+'/typed-variants/'+rows[0].variant_id+'/gallery')).images,second=(await call('GET',p+'/typed-variants/'+rows[1].variant_id+'/gallery')).images;
   assert.deepEqual(first,[{media_id:photos[1].id,primary_image:true},{media_id:photos[0].id,primary_image:false}]);
   assert.deepEqual(second,[{media_id:photos[0].id,primary_image:true},{media_id:photos[1].id,primary_image:false}]);
