@@ -120,28 +120,62 @@ with sync_playwright() as pw:
   p.unroute(projection,reject_projection);p.get_by_role('button',name='Đọc lại trạng thái công khai',exact=True).click()
   saved('Đã đọc lại trạng thái công khai.')
   # Invalid local action order cannot mutate the actual stored schedule.
-  p.locator('.editor-toolbar').get_by_role('button',name='Lên lịch',exact=True).click()
+  schedule_writes=[]
+  def schedule_write(request):
+   if request.method!='GET' and urlsplit(request.url).path==f'/api/v1/admin/content/{id}/schedule':schedule_writes.append(request.post_data_json)
+  p.on('request',schedule_write)
+  schedule_button=p.locator('.editor-toolbar').get_by_role('button',name='Lên lịch',exact=True)
+  publish_time=p.get_by_label('Giờ xuất bản',exact=True);unpublish_time=p.locator('#schedule-unpublish-time')
+  save_schedule=p.get_by_role('button',name='Lưu lịch',exact=True)
+  reason='Thời điểm gỡ phải sau thời điểm xuất bản.'
+  dialog=p.get_by_role('dialog',name='Lịch hành động chưa hợp lệ',exact=True)
   future=datetime.datetime.now(ZoneInfo('Asia/Bangkok'))+datetime.timedelta(days=2)
   first=future.strftime('%Y-%m-%dT%H:%M');second=(future+datetime.timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M')
-  p.get_by_label('Giờ xuất bản',exact=True).fill(second);p.get_by_label('Giờ gỡ',exact=True).fill(first)
-  p.get_by_role('button',name='Lưu lịch',exact=True).click()
-  # The alert explains the rejected save; the field describes which time is invalid.
-  expect(p.get_by_role('alert').filter(has_text='Hệ thống chưa lưu lịch này.')).to_be_visible()
-  unpublish_time=p.locator('#schedule-unpublish-time')
-  reason='Thời điểm gỡ phải sau thời điểm xuất bản.'
-  expect(unpublish_time).to_have_attribute('aria-invalid','true')
-  expect(unpublish_time).to_have_accessible_description(reason)
-  expect(p.get_by_text(reason,exact=True)).to_be_visible()
-  assert current()['publish_at'] is None and current()['unpublish_at'] is None
-  p.get_by_label('Giờ xuất bản',exact=True).fill(first);unpublish_time.fill(second)
-  p.get_by_role('button',name='Lưu lịch',exact=True).click();saved('Đã cập nhật lịch.')
-  row=current()
+  def invalid_order(saved_row,write_count):
+   schedule_button.click();publish_time.fill(second);unpublish_time.fill(first)
+   # Inline validation is still field-linked before submission.
+   expect(unpublish_time).to_have_attribute('aria-invalid','true')
+   expect(unpublish_time).to_have_accessible_description(reason)
+   expect(p.locator('#schedule-unpublish-error')).to_have_text(reason)
+   save_schedule.click()
+   expect(dialog).to_be_visible();expect(dialog.get_by_role('heading',name='Lịch hành động chưa hợp lệ',exact=True)).to_be_focused()
+   alert=dialog.get_by_role('alert');expect(alert.get_by_text(reason,exact=True)).to_be_visible();expect(alert.get_by_text('Hệ thống chưa lưu lịch này.',exact=True)).to_be_visible()
+   expect(dialog.get_by_text('Cần chỉnh lịch',exact=True)).to_be_visible()
+   expect(dialog.locator('time').nth(0)).to_have_attribute('datetime',second)
+   expect(dialog.locator('time').nth(1)).to_have_attribute('datetime',first)
+   expect(dialog.locator('time').nth(0)).to_contain_text('Asia/Bangkok');expect(dialog.locator('time').nth(1)).to_contain_text('Asia/Bangkok')
+   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   box=dialog.bounding_box();assert box and box['x']>=0 and box['y']>=0 and box['x']+box['width']<=width+1 and box['y']+box['height']<=901,box
+   assert current()==saved_row and len(schedule_writes)==write_count
+  before_invalid=current();assert before_invalid['publish_at'] is None and before_invalid['unpublish_at'] is None
+  invalid_order(before_invalid,0)
+  # Native keyboard confirmation state has an explicit safe draft discard action.
+  p.keyboard.press('Tab');expect(dialog.get_by_role('button',name='Chỉnh lịch',exact=True)).to_be_focused()
+  p.keyboard.press('Tab');expect(dialog.get_by_role('button',name='Hủy',exact=True)).to_be_focused()
+  p.keyboard.press('Enter');expect(dialog).to_have_count(0);expect(p.locator('#schedule-summary')).to_be_focused()
+  assert current()==before_invalid and len(schedule_writes)==0
+  invalid_order(before_invalid,0);p.keyboard.press('Escape');expect(dialog).to_have_count(0);expect(p.locator('#schedule-summary')).to_be_focused()
+  assert current()==before_invalid and len(schedule_writes)==0
+  invalid_order(before_invalid,0)
+  p.keyboard.press('Tab');expect(dialog.get_by_role('button',name='Chỉnh lịch',exact=True)).to_be_focused();p.keyboard.press('Enter')
+  expect(dialog).to_have_count(0);expect(unpublish_time).to_be_focused()
+  expect(publish_time).to_have_value(second);expect(unpublish_time).to_have_value(first)
+  expect(unpublish_time).to_have_attribute('aria-invalid','true');expect(unpublish_time).to_have_accessible_description(reason)
+  expect(p.locator('#schedule-unpublish-error')).to_be_visible()
+  assert current()==before_invalid and len(schedule_writes)==0
+  publish_time.fill(first);unpublish_time.fill(second)
+  save_schedule.click();saved('Đã cập nhật lịch.')
+  row=current();assert len(schedule_writes)==1
   assert row['publish_at'] and row['unpublish_at'] and row['status']=='published'
   assert datetime.datetime.fromisoformat(row['publish_at'].replace('Z','+00:00')).astimezone(ZoneInfo('Asia/Bangkok')).strftime('%Y-%m-%dT%H:%M')==first
   expect(p.locator('.schedule-state')).to_contain_text('Asia/Bangkok')
+  # A later invalid proposed change must not cancel an existing authoritative schedule.
+  invalid_order(row,1);dialog.get_by_role('button',name='Hủy',exact=True).click();expect(dialog).to_have_count(0);expect(p.locator('#schedule-summary')).to_be_focused()
+  assert current()==row and len(schedule_writes)==1
+  schedule_button.click();expect(publish_time).to_have_value(first);expect(unpublish_time).to_have_value(second)
   p.get_by_role('button',name='Hủy lịch',exact=True).click()
   p.get_by_role('button',name='Xác nhận hủy lịch',exact=True).click();saved('Đã hủy lịch.')
-  row=current();assert row['publish_at'] is None and row['unpublish_at'] is None and public().status==200
+  row=current();assert len(schedule_writes)==2 and row['publish_at'] is None and row['unpublish_at'] is None and public().status==200
   action('Ngừng xuất bản');saved('Đã cập nhật trạng thái xuất bản.')
   assert public().status==404 and current()['status']=='unpublished'
   action('Lưu trữ nội dung');saved('Đã cập nhật trạng thái xuất bản.')
@@ -149,6 +183,6 @@ with sync_playwright() as pw:
   expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
   expect(p.get_by_role('button',name='Xuất bản ngay',exact=True)).to_have_count(0)
   assert p.locator('main').count()==1 and p.evaluate('document.documentElement.scrollWidth<=innerWidth') and not errors,errors
-  print('PASS',width,'actual pending, injected failure read-back, optimistic conflict, actual publish/refresh recovery, schedule order/timezone/cancel/archive',flush=True)
+  print('PASS',width,'actual pending, injected failure read-back, optimistic conflict, actual publish/refresh recovery, schedule order/modal/edit/Keep/timezone/cancel/archive',flush=True)
   ctx.close();anon.close()
  browser.close()

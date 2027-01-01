@@ -3,12 +3,13 @@
  import {captureEditorFeatureIntent,editorFeatureCurrent,editorFeatureAcknowledgement,type EditorFeatureContext} from './editor-feature';
  import {formatScheduledTime} from './schedule-time';
  import {contentApi,ContentError,type StaffItem} from './repository';
- import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,comparePublicOrder,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,schedulePublicationBlockers,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,mediaUploadTargetMatches,type MediaUploadTarget,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
+ import {blank,documentOf,kinds,statuses,taxonomy,blockTypes,validDocument,resolveCategory,referenceMatches,categoryPickerOptions,comparePublicOrder,relatedPickerOptions,relatedReferenceIssues,matchesScheduleFilter,scheduleFieldErrors,SCHEDULE_ORDER_ERROR,schedulePublicationBlockers,seoFieldErrors,canConfirmPublicationAction,classifyDraftSaveReadback,canSaveDraft,mediaUploadTargetMatches,type MediaUploadTarget,type DraftSaveIntent,type PublicationIntent,type ScheduleFieldErrors,type ScheduleFilter,type CategoryOption,type Doc,type Kind,type Block,type BlockType,type Mutation,type PublicItem} from './domain';
  import {isLive} from '../../lib/api-config';
  import {listCatalog} from '../storefront/repository';
  import type {CatalogProduct} from '../storefront/catalog';
  import {Button,Input,StatusBadge} from '../../lib/foundation';
  import Reading from './Reading.svelte';
+ import ScheduleOrderConflict from './ScheduleOrderConflict.svelte';
  let {path}:{path:string}=$props();
  let placementFilter=$state('featured'),placementRanks=$state<Record<string,number|undefined>>({});
  let data=$state<StaffItem[]>([]),published=$state<PublicItem[]>([]),catalog=$state<CatalogProduct[]>([]),categories=$state<CategoryOption[]>([]),waiting=$state(true),working=$state(false),error=$state(''),message=$state(''),unauthorized=$state(false);
@@ -17,6 +18,8 @@
  const operationNames:Record<Operation,string>={save:'lưu bản nháp',publish:'xuất bản',unpublish:'ngừng xuất bản',archive:'lưu trữ nội dung',schedule:'lưu lịch',cancelSchedule:'hủy lịch',feature:'cập nhật vị trí nổi bật',refresh:'đọc lại trạng thái',upload:'tải ảnh',taxonomy:'lưu phân loại'};
  let tagName=$state(''),tags=$state<string[]>([...taxonomy]),pickerQuery=$state(''),query=$state(''),typeFilter=$state(''),statusFilter=$state('active'),scheduleFilter=$state<ScheduleFilter>(''),tagFilter=$state(''),draft=$state<Doc>(blank()),currentId=$state(''),revision=$state(0);
  let activeBlock=$state<number|null>(null),scheduleOpen=$state(false),pendingSave=$state<DraftSaveIntent|null>(null);
+ type InvalidOrder={path:string;id:string;publishAt:string;unpublishAt:string};
+ let invalidOrder=$state<InvalidOrder|null>(null);
  let pubTime=$state(''),offTime=$state(''),scheduleIssues=$state<ScheduleFieldErrors>({publish:'',unpublish:''}),rank=$state<number|undefined>(undefined),action=$state<PublicationIntent|null>(null),newBlock=$state<BlockType>('paragraph'),removing=$state<number|null>(null),cancelSchedule=$state(false);
  const segments=$derived(path.split('?')[0].split('/').filter(Boolean)),id=$derived(segments[2]||''),preview=$derived(segments[3]==='preview'),source=$derived(data.find(x=>x.id===id));
  const creating=$derived(id==='new'),curation=$derived(id==='featured');
@@ -68,10 +71,10 @@
  function failed(e:unknown,op:Operation){setError(e);failedOperation=op;uncertain=!(e instanceof ContentError)||e.status>=500;conflict=e instanceof ContentError&&e.status===409;}
  
  function localTime(iso:string|null){if(!iso)return '';const d=new Date(iso);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
- function reset(s?:StaffItem){draft=s?documentOf(s):blank();currentId=s?.id??'new';revision=s?.revision??0;rank=s?.featured_rank??undefined;pubTime=localTime(s?.publish_at??null);offTime=localTime(s?.unpublish_at??null);scheduleIssues={publish:'',unpublish:''};action=null;removing=null;cancelSchedule=false;activeBlock=s?null:0;scheduleOpen=false;}
+ function reset(s?:StaffItem){draft=s?documentOf(s):blank();currentId=s?.id??'new';revision=s?.revision??0;rank=s?.featured_rank??undefined;pubTime=localTime(s?.publish_at??null);offTime=localTime(s?.unpublish_at??null);scheduleIssues={publish:'',unpublish:''};invalidOrder=null;action=null;removing=null;cancelSchedule=false;activeBlock=s?null:0;scheduleOpen=false;}
  function url(id:string,suffix=''){return '#/admin/content/'+encodeURIComponent(id)+suffix;}
  let epoch=0,featureVisit=0,featureRoute:string|undefined,featureAlive=true;
- $effect(()=>{const here=path;if(here!==featureRoute){featureRoute=here;featureVisit++;}});
+ $effect(()=>{const here=path;if(here!==featureRoute){featureRoute=here;featureVisit++;if(invalidOrder?.path!==here)invalidOrder=null;}});
  function featureContext():EditorFeatureContext{return {path,visit:featureVisit,read:epoch,id,currentId,revision,editing,alive:featureAlive,waiting,blocked:lifecycleLocked,source};}
  async function load(){const ticket=++epoch;waiting=true;error='';unauthorized=false;loadFailed=false;
   try{const [a,b,c,t,opts]=await Promise.all([contentApi.inventory(),contentApi.public(),listCatalog(new AbortController().signal),contentApi.taxonomy(),contentApi.categories()]);if(ticket!==epoch)return false;data=a;published=b;if(!editing&&!pendingSave){uncertain=false;conflict=false;failedOperation=null;}projectionStale=false;projectionWarning='';catalog=c;tags=t;categories=opts;return true;}
@@ -147,11 +150,29 @@
   const d=documentOf(draft),intent:DraftSaveIntent={path,id,revision,creating,document:d};return command(()=>intent.creating?contentApi.create(d):contentApi.save(intent.id,intent.revision,d),'Đã lưu bản nháp.','save',intent);
  }
  function checkSchedule(publishAt=pubTime,unpublishAt=offTime){scheduleIssues=scheduleFieldErrors(publishAt,unpublishAt,source?.status??'draft',Date.now());}
+ async function dismissInvalidOrder(edit:boolean){
+  const issued=invalidOrder,visit=featureVisit;if(!issued||issued.path!==path||issued.id!==id)return;
+  invalidOrder=null;
+  if(!edit){
+   // Discard only the staged schedule, never the saved schedule or the document.
+   pubTime=localTime(source?.publish_at??null);offTime=localTime(source?.unpublish_at??null);
+   scheduleIssues={publish:'',unpublish:''};scheduleOpen=false;
+  }else scheduleOpen=true;
+  await tick();
+  if(!featureAlive||visit!==featureVisit||issued.path!==path||issued.id!==id)return;
+  const target=document.getElementById(edit?'schedule-unpublish-time':'schedule-summary');
+  // The native modal restores the former trigger before this field/summary focus.
+  if(target&&!target.matches(':disabled'))target.focus();
+ }
  function schedule(){
-  if(publicationContext.locked)return;
+  if(publicationContext.locked||invalidOrder)return;
   checkSchedule();
   if(scheduleIssues.publish||scheduleIssues.unpublish){
-   message='';error='Kiểm tra thời điểm xuất bản và gỡ. Hệ thống chưa lưu lịch này.';failedOperation='schedule';return;
+   message='';
+   if(scheduleIssues.unpublish===SCHEDULE_ORDER_ERROR){
+    error='';failedOperation=null;invalidOrder={path,id,publishAt:pubTime,unpublishAt:offTime};return;
+   }
+   error='Kiểm tra thời điểm xuất bản và gỡ. Hệ thống chưa lưu lịch này.';failedOperation='schedule';return;
   }
   if(schedulePublicationBlockers(pubTime,issues).length){
    message='';error='Bản đã lưu chưa đủ điều kiện lên lịch xuất bản. Kiểm tra các mục cần xử lý. Hệ thống chưa lưu lịch này.';failedOperation='schedule';return;
@@ -354,7 +375,7 @@
         {#if issues.length}<div class="validation-panel"><b>Chưa sẵn sàng xuất bản</b><ul class="validation">{#each issues as v}<li>{v}</li>{/each}</ul></div>{:else}<p class="readiness">Đủ điều kiện xuất bản bản đã lưu.</p>{/if}
         {#if source.status==='published'}<Button variant="secondary" disabled={publicationContext.locked} onclick={()=>requestAction('unpublish')}>Ngừng xuất bản</Button>{/if}
         {#if source.publish_at||source.unpublish_at}<div class="schedule-state"><b>Đã lên lịch</b><p class="has-schedule">{scheduleText(source)}</p><small>Bản hiện tại giữ nguyên cho đến thời điểm thực thi.</small><Button compact variant="ghost" onclick={()=>cancelSchedule=true}>Hủy lịch</Button>{#if cancelSchedule}<div class="confirm"><p>Hủy lịch xuất bản và gỡ đang chờ?</p><Button compact onclick={()=>{cancelSchedule=false;void command(()=>contentApi.schedule(id,revision,null,null),'Đã hủy lịch.','cancelSchedule');}}>Xác nhận hủy lịch</Button><Button compact variant="ghost" onclick={()=>cancelSchedule=false}>Giữ lịch</Button></div>{/if}</div>{/if}
-        <details id="publication-schedule" bind:open={scheduleOpen}><summary>Lên lịch</summary><p class="muted">Nhập giờ theo múi giờ trình duyệt: {zone??'Không xác định'}. Khi lưu, lịch ghi lại múi giờ này; lịch đang chờ ở trên hiển thị theo múi giờ đã lưu.</p>
+        <details id="publication-schedule" bind:open={scheduleOpen}><summary id="schedule-summary">Lên lịch</summary><p class="muted">Nhập giờ theo múi giờ trình duyệt: {zone??'Không xác định'}. Khi lưu, lịch ghi lại múi giờ này; lịch đang chờ ở trên hiển thị theo múi giờ đã lưu.</p>
          <label>Giờ xuất bản<input id="schedule-publish-time" type="datetime-local" bind:value={pubTime} oninput={e=>checkSchedule(e.currentTarget.value,offTime)} aria-invalid={scheduleIssues.publish?'true':undefined} aria-describedby={scheduleIssues.publish?'schedule-publish-error':undefined}/>{#if scheduleIssues.publish}<small id="schedule-publish-error" class="alert">{scheduleIssues.publish}</small>{/if}</label>
          <label>Giờ gỡ<input id="schedule-unpublish-time" type="datetime-local" bind:value={offTime} oninput={e=>checkSchedule(pubTime,e.currentTarget.value)} aria-invalid={scheduleIssues.unpublish?'true':undefined} aria-describedby={scheduleIssues.unpublish?'schedule-unpublish-error':undefined}/>{#if scheduleIssues.unpublish}<small id="schedule-unpublish-error" class="alert">{scheduleIssues.unpublish}</small>{/if}</label>
          
@@ -373,6 +394,9 @@
    </div>
   </div>
  {:else}<h1>Không tìm thấy bản ghi</h1><a href="#/admin/content">Về kho nội dung</a>{/if}
+ {/if}
+ {#if invalidOrder&&invalidOrder.path===path&&invalidOrder.id===id&&editing}
+  <ScheduleOrderConflict publishAt={invalidOrder.publishAt} unpublishAt={invalidOrder.unpublishAt} {zone} edit={()=>dismissInvalidOrder(true)} cancel={()=>dismissInvalidOrder(false)}/>
  {/if}
 </div>
 <style>

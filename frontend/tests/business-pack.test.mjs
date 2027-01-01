@@ -38,3 +38,25 @@ test('handoff keeps quote facts immutable, uses current canonical pack and price
   assert.throws(()=>handoffSelections([quoted],bad));
  }
 });
+
+test('handoff attaches only public canonical media for the exact product, variant and SKU',()=>{
+ const image='/assets/storefront/hand-off.webp';
+ const exact={id:current.product_id,image:'/assets/storefront/model.webp',variants:[{id:current.variant_id,sku:current.sku,image}]};
+ const [cart]=handoffSelections([quoted],[current],[exact]);
+ assert.equal(cart.image,image);
+ assert.equal(cart.price,150000);assert.equal(cart.quantity,2);assert.deepEqual(cart.packDetails,details);
+ assert.equal(handoffSelections([{...quoted,image:'/assets/storefront/historic.webp'}],[current],[])[0].image,undefined);
+ const from=(variant)=>[{...exact,variants:[variant]}];
+ for(const products of [
+  [],[{...exact,id:'different-model'}],[exact,exact],
+  from({...exact.variants[0],id:'different-variant'}),
+  from({...exact.variants[0],sku:'different-sku'}),
+  from({...exact.variants[0],sku:undefined}),
+  [{...exact,variants:[...exact.variants,...exact.variants]}],
+  ...[undefined,null,'','//elsewhere.test/p.webp','https://elsewhere.test/p.webp','/assets/../private.webp','/assets/%2e%2e/private.webp','/api/v1/admin/private.webp','/assets/private.webp?secret=x'].map(image=>from({...exact.variants[0],image})),
+ ]) {
+  const row=handoffSelections([quoted],[current],products)[0];
+  assert.equal(row.image,undefined);
+  assert.equal(row.price,150000);assert.equal(row.quantity,2);
+ }
+});
