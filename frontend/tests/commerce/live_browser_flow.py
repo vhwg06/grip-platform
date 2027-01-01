@@ -1,5 +1,5 @@
 """Local real-API browser test. Run under the ephemeral PG/Redis harness only."""
-import os, re, hashlib, json
+import os, re, hashlib, json, uuid
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
@@ -162,9 +162,76 @@ with sync_playwright() as p:
         blocked_return(oid,2,'Theo trạng thái hiện tại, đơn này chưa hỗ trợ trả hàng.')
         assert not case_writes
         page.goto(base+'/#/orders/track')
+        # ORD-PUB-ACC-003/004: the public lookup is a read-only verification
+        # POST, not a grant of private order access. Test the same live guest
+        # fixture for correct context, wrong context, and an absent reference.
+        order_before=page.request.get(base+'/api/v1/orders/'+oid);assert order_before.ok
+        order_before=order_before.json()
+        fulfillment_before=page.request.get(base+'/api/v1/orders/'+oid+'/fulfillment');assert fulfillment_before.ok
+        fulfillment_before=fulfillment_before.json()
+        lookup_calls=[];lookup_writes=[]
+        def observe_lookup(request):
+            path=urlsplit(request.url).path
+            if path=='/api/v1/orders/lookup' and request.method=='POST':
+                lookup_calls.append(path)
+            elif path.startswith('/api/v1/') and request.method not in ('GET','HEAD','OPTIONS'):
+                lookup_writes.append((request.method,path))
+        def lookup_response(response):
+            return urlsplit(response.url).path=='/api/v1/orders/lookup' and response.request.method=='POST'
+        page.on('request',observe_lookup)
         page.get_by_label('Mã đơn hàng').fill(code);page.get_by_label('Số điện thoại đặt hàng').fill('0900001234')
-        page.get_by_role('button',name='Tra cứu').click()
+        with page.expect_response(lookup_response) as successful:
+            page.get_by_role('button',name='Tra cứu').click()
         expect(page.get_by_role('heading',name=code)).to_be_visible()
+        assert successful.value.status==200
+        assert successful.value.request.post_data_json=={'reference':code,'phone':'0900001234'}
+        projection=successful.value.json()
+        assert set(projection)=={'code','status','created_at','total_vnd','items','fulfillment_groups'}
+        assert projection['code']==code and projection['status']==order_before['status'] and projection['total_vnd']==order_before['total_vnd']
+        assert projection['items']==[{'name':line['name'],'quantity':line['quantity'],'variant_label':line.get('variant_label')} for line in order_before['items']]
+        assert projection['fulfillment_groups']==[{k:group[k] for k in ('label','method','slot','status')} for group in fulfillment_before['groups']]
+        reference=page.get_by_label('Mã đơn hàng')
+        phone=page.get_by_label('Số điện thoại đặt hàng')
+        panel=page.locator('.tracking-error[role="status"]')
+        result=page.locator('.tracking-focus .panel')
+        expect(result).to_be_visible()
+        for line in projection['items']:
+            expect(result.get_by_text(line['name']+' · '+(line['variant_label'] or '')+' × '+str(line['quantity']),exact=True)).to_be_visible()
+        assert all(value not in result.inner_text() for value in (oid,'0900001234','QA địa chỉ tổng hợp','QA Synthetic'))
+        missing_ref='QA-NONEXISTENT-'+uuid.uuid4().hex[:16]
+        assert missing_ref!=code and re.fullmatch(r'[A-Z0-9a-z-]{5,32}',missing_ref)
+        failed_bodies=[];failed_views=[]
+        for index,ref in enumerate([code,missing_ref]):
+            reference.fill(ref);phone.fill('0900009999')
+            expect(result).to_have_count(0)
+            with page.expect_response(lookup_response) as failed:
+                page.get_by_role('button',name='Tra cứu' if index==0 else 'Thử lại').click()
+            assert failed.value.status==404
+            assert failed.value.request.post_data_json=={'reference':ref,'phone':'0900009999'}
+            failed_bodies.append(failed.value.json())
+            expect(panel).to_be_visible()
+            expect(panel.locator('strong')).to_have_text('Không thể mở đơn hàng')
+            expect(panel.locator('p')).to_have_text('Kiểm tra lại mã đơn và số điện thoại rồi thử lại.')
+            failed_views.append(panel.inner_text())
+            expect(reference).to_have_value(ref)
+            expect(phone).to_have_value('0900009999')
+            expect(result).to_have_count(0)
+            expect(page.get_by_role('heading',name=code,exact=True)).to_have_count(0)
+            expect(page.get_by_role('button',name='Thử lại',exact=True)).to_be_enabled()
+        assert failed_bodies==[{'error':'Không tìm thấy.'}]*2 and failed_views[0]==failed_views[1]
+        reference.fill(code);phone.fill('0900001234')
+        with page.expect_response(lookup_response) as corrected:
+            page.get_by_role('button',name='Thử lại',exact=True).click()
+        assert corrected.value.status==200 and corrected.value.json()==projection
+        assert corrected.value.request.post_data_json=={'reference':code,'phone':'0900001234'}
+        expect(page.get_by_role('heading',name=code,exact=True)).to_be_visible()
+        expect(panel).to_have_count(0)
+        assert all(value not in result.inner_text() for value in (oid,'0900001234','QA địa chỉ tổng hợp','QA Synthetic'))
+        assert len(lookup_calls)==4 and not lookup_writes and not case_writes
+        assert page.request.get(base+'/api/v1/orders/'+oid).json()==order_before
+        assert page.request.get(base+'/api/v1/orders/'+oid+'/fulfillment').json()==fulfillment_before
+        page.remove_listener('request',observe_lookup)
+        print(f'PASS ORD-PUB-ACC-003/004 {width}x900 real lookup: verified context only, mismatch and missing identical 404/retry, no stale projection or mutation, corrected retry restores safe result',flush=True)
         page.goto(base+'/#/orders/'+oid+'/cancel')
         page.get_by_role('button',name='Xác nhận hủy đơn').wait_for()
         # Real cancellation succeeds; emulate only the subsequent GET outage.
