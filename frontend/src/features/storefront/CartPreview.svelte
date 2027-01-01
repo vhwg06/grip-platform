@@ -19,8 +19,42 @@
  const priced=(l:CartLine)=>currentPricing?.byKey.get(l.key);
  const amount=(l:CartLine)=>{const quoted=priced(l);return quoted?quoted.effective_unit_vnd*l.quantity-(quoted.coupon_vnd??0):l.price*l.quantity};
  const subtotal=$derived(pricing?pricing.regular_merchandise_vnd-pricing.automatic_discount_vnd-pricing.coupon_discount_vnd:$cartSubtotal);
- onMount(()=>{returnFocus=document.activeElement instanceof HTMLElement&&document.activeElement!==document.body?document.activeElement:document.querySelector('.purchase-cta');void tick().then(()=>closeButton?.focus({preventScroll:true}));return()=>{active=false};});
- function close(){onClose();void tick().then(()=>{if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});});}
+ onMount(()=>{
+  // The PDP's Add is disabled while the accepted intent opens this preview.
+  // It may already have lost DOM focus; the actual local purchase control is
+  // still the origin, not an arbitrary element focused during validation.
+  const pdp=/^\/(?:products|catalog\/product)\//.test(preview.route);
+  returnFocus=(pdp?document.querySelector<HTMLElement>('.product-detail .purchase-cta'):null)
+    ??(document.activeElement instanceof HTMLElement&&document.activeElement!==document.body?document.activeElement:null);
+  void tick().then(()=>closeButton?.focus({preventScroll:true}));return()=>{active=false};
+ });
+ function restoreAfterClose(target:HTMLElement,route:string){
+  const stillHere=()=>target.isConnected&&window.location.hash.slice(1)===route;
+  if(!stillHere()||(document.activeElement!==document.body&&document.activeElement!==target))return;
+  if(!target.matches(':disabled')){target.focus({preventScroll:true});return;}
+  if(!target.classList.contains('purchase-cta'))return;
+  // Removing/changing a line causes a real advisory recheck. Keep keyboard
+  // focus in the local purchase controls until Add can actually receive focus.
+  const fallback=target.closest('.product-detail')?.querySelector<HTMLElement>('#purchase-quantity:not(:disabled),.service-link');
+  fallback?.focus({preventScroll:true});
+  const waitingAt=document.activeElement;
+  const observer=new MutationObserver(()=>{
+   if(!stillHere()||document.activeElement!==waitingAt){stop();return;}
+   if(!target.matches(':disabled')){stop();target.focus({preventScroll:true});}
+  });
+  const timer=window.setTimeout(stop,15000);
+  function stop(){
+   observer.disconnect();clearTimeout(timer);
+   window.removeEventListener('hashchange',stop);
+   document.removeEventListener('focusin',stop);document.removeEventListener('keydown',stop,true);document.removeEventListener('pointerdown',stop,true);
+  }
+  // Any new focus/interaction/navigation belongs to the shopper, never to a
+  // delayed completion left behind by this now-closed preview.
+  window.addEventListener('hashchange',stop);
+  document.addEventListener('focusin',stop);document.addEventListener('keydown',stop,true);document.addEventListener('pointerdown',stop,true);
+  observer.observe(target,{attributes:true,attributeFilter:['disabled']});
+ }
+ function close(){const target=returnFocus,route=preview.route;onClose();void tick().then(()=>{if(target)restoreAfterClose(target,route);});}
  function escape(e:KeyboardEvent){if(e.key==='Escape'){e.preventDefault();close();}}
  $effect(()=>{const lines=$cartLines.map(l=>({...l})),code=$couponCode;pricingSnapshot=null;priceError=false;priceBusy=false;if(!live||!lines.length)return;
   let current=true;priceBusy=true;api.price(lines,code).then(result=>{if(current){const bound=bindCartPreviewPricing(lines,code,result);pricingSnapshot=bound??null;priceError=!bound}}).catch(()=>{if(current)priceError=true}).finally(()=>{if(current)priceBusy=false});return()=>{current=false};});

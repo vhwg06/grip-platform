@@ -11,7 +11,7 @@ async function exact(page,n){const c=await data(page);assert.equal(c.length,1);a
 try{for(const [width,height,col] of [[390,2600,342],[1440,1800,512]]){
  const page=await browser.newPage({viewport:{width,height}});page.setDefaultTimeout(15000);const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  try{
- await ready(page);const cta=page.locator('.purchase-cta');await geom(cta,col,'rgb(128, 95, 36)');
+ await ready(page);const cta=page.locator('.purchase-cta');await geom(cta,col,'rgb(36, 33, 29)'); // Idle #24211D in 864:4563/4564; pending/success/retry source colors unchanged.
  const g=gate();await page.route('**/api/v1/catalog/products/moc/resolve',async r=>{g.seen();await g.wait;await r.continue()},{times:1});
  await cta.click();await g.hit;assert.equal(await cta.innerText(),'Đang thêm vào giỏ');assert.ok(await cta.isDisabled());await geom(cta,col,'rgb(111, 103, 94)');assert.equal((await data(page)).length,0);assert.equal(await page.getByRole('dialog',{name:'Giỏ hàng',exact:true}).count(),0);g.open();
  const dialog=page.getByRole('dialog',{name:'Giỏ hàng',exact:true});await dialog.waitFor();await exact(page,2);
@@ -29,10 +29,10 @@ try{for(const [width,height,col] of [[390,2600,342],[1440,1800,512]]){
  await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});await page.waitForFunction(()=>document.activeElement?.classList.contains('purchase-cta'));assert.ok(page.url().endsWith('/products/moc'));assert.equal((await data(page))[0].quantity,2);
  // Another explicitly chosen Add after closing is a separate intent, not a duplicate.
  await page.waitForFunction(()=>!document.querySelector('.purchase-cta').disabled);await cta.click();await dialog.waitFor();await exact(page,4);
- await dialog.getByRole('link',{name:'Xem giỏ hàng',exact:true}).click();await page.getByRole('heading',{name:'Giỏ hàng của bạn',level:1}).waitFor();assert.equal(await dialog.count(),0);await exact(page,4);
+ await dialog.getByRole('link',{name:'Xem giỏ hàng',exact:true}).click();await page.waitForURL(url=>url.hash==='#/cart');await page.getByRole('heading',{name:'Kiểm tra đơn hàng',level:1,exact:true}).waitFor();assert.equal(await dialog.count(),0);await exact(page,4);
  assert.deepEqual(errors,[]);console.log('PASS VIS-CAT-01/02',width,'actual pending/success/error CTA 48px and stable column; exact preview, cart edit/remove/subtotal, offline Retry, Escape/continue/view cart, no duplicate');
  }finally{await page.close()}
  // Detached route during pending Add: manager owns commit; do not open stale dialog.
- const detached=await browser.newPage({viewport:{width,height}});try{await ready(detached);const g=gate();await detached.route('**/api/v1/catalog/products/moc/resolve',async r=>{g.seen();await g.wait;await r.continue()},{times:1});await detached.locator('.purchase-cta').click();await g.hit;await detached.locator('header a.cart').click();await detached.getByRole('heading',{name:'Giỏ hàng của bạn',level:1}).waitFor();g.open();await detached.locator('.cartline').waitFor();await exact(detached,2);assert.equal(await detached.getByRole('dialog',{name:'Giỏ hàng',exact:true}).count(),0);console.log('PASS detached cart navigation',width);}finally{await detached.close()}
+ const detached=await browser.newPage({viewport:{width,height}});try{await ready(detached);const g=gate();await detached.route('**/api/v1/catalog/products/moc/resolve',async r=>{g.seen();await g.wait;await r.continue()},{times:1});await detached.locator('.purchase-cta').click();await g.hit;await detached.locator('header a.cart').click();await detached.waitForURL(url=>url.hash==='#/cart');await detached.getByRole('heading',{name:'Kiểm tra đơn hàng',level:1,exact:true}).waitFor();g.open();await detached.locator('.cartline').waitFor();await exact(detached,2);assert.equal(await detached.getByRole('dialog',{name:'Giỏ hàng',exact:true}).count(),0);console.log('PASS detached cart navigation',width);}finally{await detached.close()}
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
