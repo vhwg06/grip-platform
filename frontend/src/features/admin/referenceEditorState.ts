@@ -31,6 +31,26 @@ export function referenceAcknowledged(intent:ReferenceSaveIntent,reply:unknown):
  return intent.scope.key==='new'?typeof r.id==='string'&&r.id.length===36&&NEW_REFERENCE_ID.test(r.id)&&!intent.knownIds.includes(r.id):r.id===v.id&&r.id===intent.scope.key;
 }
 
+// Category acknowledgement and independent reread must agree on the exact
+// saved metadata, not merely an incremented revision or a returned name.
+function categoryMetadataMatches(expected:Ref,actual:unknown):boolean{
+ if(!actual||typeof actual!=='object')return false;
+ const r=actual as Partial<Ref>;
+ return expected.kind==='category'&&r.kind==='category'&&r.id===expected.id&&
+  typeof r.code==='string'&&r.code===expected.code.trim()&&
+  typeof r.name==='string'&&r.name===expected.name.trim()&&
+  typeof r.description==='string'&&r.description===expected.description.trim()&&
+  r.position===expected.position&&r.parent_id===(expected.parent_id||null)&&r.active===expected.active&&
+  typeof r.ever_used==='boolean'&&r.value_kind===null&&r.unit===null&&r.target_kind===null&&
+  r.swatch===null&&r.selling_unit===null&&r.quantity===null&&r.base_unit===null;
+}
+export function categorySaveAcknowledged(intent:ReferenceSaveIntent,reply:unknown):boolean{
+ return categoryMetadataMatches(intent.record,reply)&&referenceAcknowledged(intent,reply);
+}
+export function categorySaveReadback(intent:ReferenceSaveIntent,reply:unknown,fresh:unknown):boolean{
+ return categorySaveAcknowledged(intent,reply)&&categorySaveAcknowledged(intent,fresh);
+}
+
 // Only actual local pre-request validation proves no command was attempted.
 export class ReferenceInputError extends Error {}
 // These exact Reference route domain errors occur before transaction commit.
