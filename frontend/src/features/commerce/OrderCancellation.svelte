@@ -11,7 +11,7 @@
   });
 </script>
 <section class={["cancel-card",{staff,"order-operation-focused":staff}]} aria-labelledby="cancel-title">
-  <h1 id="cancel-title">{staff?'Xác nhận hủy đơn':'Hủy đơn hàng?'}</h1>
+  {#if staff}<h1 id="cancel-title" tabindex="-1">Xác nhận hủy đơn</h1>{:else}<h1 id="cancel-title">Hủy đơn hàng?</h1>{/if}
   <p class="context">{staff?reference+' · '+status:'Bạn đang hủy đơn '+reference+'.'}</p>
   <div class="notes">
     <p class="muted">{staff?'Trạng thái hiện tại: '+status:'Trước khi xác nhận'}</p>

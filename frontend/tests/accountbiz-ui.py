@@ -18,6 +18,38 @@ with sync_playwright() as pw:
         def heading(s): return p.get_by_role('heading',name=s,exact=True)
         def fits(): assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
         def stamp(s): print('PASS',('live' if live else 'mock'),width,s,flush=True)
+        def open_saved_detail():
+            manage=btn('Xem danh sách');expect(manage).to_have_attribute('aria-expanded','false')
+            route=p.url;manage.click()
+            expect(btn('Đóng quản lý')).to_have_attribute('aria-expanded','true');expect(p).to_have_url(route)
+        def saved_moc_add():
+            goto('/saved');expect(p.get_by_role('heading',name='Đã lưu',level=1,exact=True)).to_be_visible()
+            if live:
+                # The live hub shows a collapsed list preview; open the actual
+                # owner list detail before attempting the exact saved purchase.
+                open_saved_detail()
+                expect(p).to_have_url(url+'/#/saved')
+                before=p.request.get(url+'/api/v1/engagement/lists');assert before.ok
+                before=before.json()
+                default=next(x for x in before if x['id']=='default')
+                assert sum(x['product_id']=='moc' and x['variant_id']=='natural' for x in default['selections'])==1
+                r=p.request.get(url+'/api/v1/catalog/products/moc');assert r.ok
+                detail=r.json();assert detail['model']['id']=='moc'
+                variant=next(x for x in detail['variants'] if x['id']=='natural')
+            card=p.locator('article').filter(has=p.get_by_role('heading',name='Ghế băng Mộc',exact=True))
+            card=card.filter(has=p.get_by_text('Biến thể: Gỗ tự nhiên' if live else 'Sage · 2 chỗ · 2 chiếc',exact=True))
+            expect(card).to_have_count(1)
+            add=card.get_by_role('button',name='Thêm vào giỏ hàng',exact=True)
+            expect(add).to_be_enabled();add.click()
+            expect(text('Đã thêm lựa chọn vào giỏ hàng.')).to_be_visible()
+            lines=p.evaluate("()=>JSON.parse(localStorage.getItem('grip.commerce.v1')).cart")
+            if live:
+                assert len(lines)==1 and lines[0]['id']=='moc' and lines[0]['variantId']=='natural' and lines[0]['quantity']==1 and lines[0]['price']==variant['price_vnd'],lines
+                assert lines[0].get('pack')==variant.get('pack') or (not lines[0].get('pack') and not variant.get('pack')),lines
+                assert lines[0].get('packDetails')==variant.get('pack_details'),lines
+                after=p.request.get(url+'/api/v1/engagement/lists');assert after.ok and after.json()==before
+            else:
+                assert len(lines)==1 and lines[0]['id']=='moc' and lines[0]['variantId']=='moc-0-2-2' and lines[0]['quantity']==1 and lines[0]['price']==3190000 and lines[0]['pack']=='2 chiếc',lines
         # Drive the concrete product selection through the real storefront, then
         # verify save-for-later preserves the cart on auth/HTTP failure.
         goto('/products/moc');expect(btn('Thêm vào giỏ')).to_be_enabled();btn('Thêm vào giỏ').click()
@@ -30,8 +62,7 @@ with sync_playwright() as pw:
             btn('Đăng nhập').click()
         else: btn('Dùng tài khoản demo').click()
         expect(heading('Giỏ hàng đang trống')).to_be_visible();expect(p.get_by_role('status').filter(has_text='Đã lưu lựa chọn để mua sau.')).to_be_visible()
-        goto('/saved');expect(btn('Thêm vào giỏ hàng').first).to_be_enabled();btn('Thêm vào giỏ hàng').first.click()
-        expect(text('Đã thêm lựa chọn vào giỏ hàng.')).to_be_visible()
+        saved_moc_add()
         goto('/cart');expect(p.get_by_role('button',name='Lưu để mua sau Ghế băng Mộc',exact=True)).to_be_visible()
         if live:
             p.route('**/api/v1/engagement/lists/default/items/*',lambda r:r.fulfill(status=503,body='Unavailable'))
@@ -59,8 +90,7 @@ with sync_playwright() as pw:
             p.get_by_label('Người nhận và liên hệ').fill('Alternate recipient')
             p.locator('textarea').fill('789 Alternate Street');btn('Lưu địa chỉ').click()
             expect(heading('Alternate '+str(width))).to_be_visible()
-            goto('/saved');expect(btn('Thêm vào giỏ hàng').first).to_be_enabled();btn('Thêm vào giỏ hàng').first.click()
-            expect(text('Đã thêm lựa chọn vào giỏ hàng.')).to_be_visible()
+            saved_moc_add()
             goto('/checkout')
             address_field=p.get_by_label('Địa chỉ giao hàng',exact=True)
             expect(address_field).to_have_value('123 Synthetic Sample Street')
@@ -75,15 +105,25 @@ with sync_playwright() as pw:
             stamp('U6 default address prefill, explicit copied alternate, draft isolation')
 
         goto('/saved');p.get_by_role('button',name='Tạo danh sách',exact=False).click();p.get_by_label('Tên danh sách').fill('Studio picks '+str(width));(p.get_by_role('dialog',name='Tạo danh sách mới').get_by_role('button',name='Tạo danh sách',exact=True) if live else btn('Lưu')).click()
-        expect(heading('Studio picks '+str(width))).to_be_visible();btn('Chia sẻ').click()
+        expect(heading('Studio picks '+str(width))).to_be_visible()
+        if live:open_saved_detail()
+        btn('Chia sẻ').click()
         if live:
             btn('Bật chia sẻ chỉ đọc').click();expect(text('Đã bật chia sẻ. Mở cài đặt chia sẻ để lấy liên kết.')).to_be_visible();btn('Chia sẻ').click()
             share=p.get_by_role('link',name='Mở liên kết chỉ đọc').get_attribute('href')
         else:
             btn('Bật xem thử').click();share=p.get_by_role('link',name='Mở bản chỉ đọc').get_attribute('href')
         owned=p.url;p.goto(url+'/'+share);expect(heading('Danh sách được chia sẻ')).to_be_visible()
-        expect(heading('Studio picks '+str(width))).to_be_visible();expect(btn('Xóa danh sách')).to_have_count(0);fits()
-        p.goto(owned);btn('Chia sẻ').click();btn('Thu hồi liên kết').click();expect(text('Đã thu hồi liên kết.')).to_be_visible()
+        if live:
+            # The live shared list header adds a visible mobile context prefix;
+            # keep the actual list identity, scoped to the rendered list heading.
+            shared_title=('Sản phẩm trong ' if width==390 else '')+'Studio picks '+str(width)
+            expect(p.locator('.list-head').get_by_role('heading',name=shared_title,level=2,exact=True)).to_be_visible()
+        else:expect(heading('Studio picks '+str(width))).to_be_visible()
+        expect(btn('Xóa danh sách')).to_have_count(0);fits()
+        p.goto(owned)
+        if live:open_saved_detail()
+        btn('Chia sẻ').click();btn('Thu hồi liên kết').click();expect(text('Đã thu hồi liên kết.')).to_be_visible()
         p.goto(url+'/'+share);expect(p.get_by_text('không còn hiệu lực' if not live else 'Không tìm thấy danh sách được chia sẻ.',exact=False)).to_be_visible()
         stamp('U2 private named list, read-only share and revocation')
         goto('/account/membership');expect(heading('Doanh nghiệp của tôi')).to_be_visible()
@@ -123,8 +163,24 @@ with sync_playwright() as pw:
             btn('Chấp nhận báo giá').click();btn('Xác nhận').click()
             expect(btn('Tiếp tục mua từ báo giá')).to_be_visible()
             btn('Tiếp tục mua từ báo giá').click()
-            expect(heading('Giỏ hàng của bạn')).to_be_visible()
-            expect(p.get_by_text('Từ báo giá:',exact=False).first).to_be_visible()
+            # Native cart is now the order-check stage; verify its actual route
+            # and the exact accepted second quote, not an obsolete cart title.
+            expect(p).to_have_url(url+'/#/cart')
+            expect(p.get_by_role('heading',name='Kiểm tra đơn hàng',level=1,exact=True)).to_be_visible()
+            expect(p.locator('.purchase-context-card').get_by_text('Từ báo giá: '+second['id'],exact=True)).to_be_visible()
+            row=p.locator('.cartline').filter(has=p.get_by_text('Ghế băng Mộc',exact=True))
+            expect(row).to_have_count(1);expect(row.locator('output')).to_have_text('2')
+            current=p.request.get(url+'/api/v1/business/requests/'+reqid+'/handoff/current');assert current.ok
+            current=current.json();assert len(current['lines'])==1
+            line=current['lines'][0];assert (line['product_id'],line['variant_id'],line['quantity'])==('moc','natural',2)
+            cart=p.evaluate("()=>JSON.parse(localStorage.getItem('grip.commerce.v1')).cart")
+            assert len(cart)==1 and (cart[0]['id'],cart[0]['variantId'],cart[0]['quantity'],cart[0]['price'])==('moc','natural',2,line['current_unit_price_vnd']),cart
+            assert cart[0].get('packDetails')==line.get('pack_details'),cart
+            history=p.request.get(url+'/api/v1/business/requests/'+reqid);assert history.ok
+            history=history.json();quotes={q['id']:q for q in history['quotations']}
+            assert history['handoff']['order_id'] is None and history['handoff']['quotation_id']==second['id']
+            for original in (first,second):
+                assert quotes[original['id']]['lines']==original['lines'] and quotes[original['id']]['total_vnd']==original['total_vnd']
             expect(p.get_by_role('button',name='Lưu để mua sau Ghế băng Mộc',exact=True)).to_have_count(0)
             staff.dispose()
             stamp('U7 B2B versioned proposal, customer revision, quote acceptance and explicit cart handoff')

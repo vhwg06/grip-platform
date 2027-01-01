@@ -54,7 +54,14 @@ with sync_playwright() as pw:
         expect(p.get_by_text('Mã sản phẩm: MOC-DARK',exact=True)).to_be_visible()
         p.get_by_label('Số lượng',exact=True).fill('2')
         p.get_by_role('button',name='Lưu sản phẩm',exact=True).click()
-        expect(p.get_by_role('heading',name='Đăng nhập',exact=True)).to_be_visible()
+        # Signed-out Save first opens the contextual PDP dialog. The actual
+        # user confirmation must precede navigation; no write before sign-in.
+        prompt=p.get_by_role('dialog',name='Đăng nhập để lưu',exact=True)
+        expect(prompt).to_be_visible();expect(prompt.get_by_role('heading',name='Đăng nhập để lưu',exact=True)).to_be_visible()
+        expect(p).to_have_url(web+'/#/products/moc');assert not puts
+        prompt.get_by_role('button',name='Đăng nhập để lưu',exact=True).click()
+        expect(p).to_have_url(web+'/#/account/sign-in?returnTo=%2Fproducts%2Fmoc')
+        expect(p.get_by_role('heading',name='Đăng nhập',level=1,exact=True)).to_be_visible()
         p.get_by_label('Email',exact=True).fill(credentials['email'])
         p.get_by_label('Mật khẩu',exact=True).fill(credentials['password'])
         p.get_by_role('button',name='Đăng nhập',exact=True).click()
@@ -62,6 +69,11 @@ with sync_playwright() as pw:
         expect(p.get_by_text('Mã sản phẩm: MOC-DARK',exact=True)).to_be_visible()
         expect(p.get_by_label('Gỗ tối',exact=True)).to_be_checked()
         expect(p.get_by_label('Số lượng',exact=True)).to_have_value('2')
+        receipt=p.get_by_role('dialog',name='Quay lại sản phẩm',exact=True)
+        expect(receipt).to_be_visible()
+        expect(receipt.get_by_role('button',name='Đã lưu',exact=True)).to_be_visible()
+        receipt.get_by_role('button',name='Đã lưu',exact=True).click()
+        expect(receipt).to_have_count(0)
         expect(p.get_by_role('button',name='Đã lưu',exact=True)).to_have_attribute('aria-pressed','true')
         records=call(customer,'engagement/lists')
         default=next(x for x in records if x['id']=='default')
