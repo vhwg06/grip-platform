@@ -9,7 +9,8 @@ try{for(const [width,height,columns] of [[390,2600,2],[1440,1800,3]]){
  await p.getByText('Gỗ tối',{exact:true}).click();await p.getByText(/Mã sản phẩm: MOC-DARK/i).waitFor();
  const summary=p.locator('.summary');assert.equal(await summary.getByText('Gỗ tối',{exact:true}).count(),1);
  const geom=await summary.evaluate(e=>({bg:getComputedStyle(e).backgroundColor,columns:getComputedStyle(e).gridTemplateColumns,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}));
- assert.equal(geom.bg,'rgb(220, 229, 219)');assert.equal(geom.columns.split(' ').length,width===390?1:2);assert.ok(Math.abs(geom.w-(width===390?342:512))<1,geom);
+ // Exact selected summary fill #DFE7DE in 864:4565/4566 and 952:1116/1245.
+ assert.equal(geom.bg,'rgb(223, 231, 222)');assert.equal(geom.columns.split(' ').length,width===390?1:2);assert.ok(Math.abs(geom.w-(width===390?342:512))<1,geom);
  const [delivery,pickup]=await p.locator('.destination').all();assert.equal(await delivery.getAttribute('aria-expanded'),'false');assert.equal(await pickup.getAttribute('aria-expanded'),'false');
  await delivery.focus();await p.keyboard.press('Enter');assert.equal(await delivery.getAttribute('aria-expanded'),'true');
  const req=p.waitForResponse(r=>r.url().includes('/api/v1/checkout/options?zone=HCM')&&r.ok());await p.getByLabel('Khu vực').selectOption('HCM');const choices=(await(await req).json()).options.filter(x=>x.method==='delivery'&&x.slots.length);assert.ok(choices.length);

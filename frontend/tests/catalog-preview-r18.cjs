@@ -26,6 +26,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
  const gallery=await call(staff,'PUT',p+'/gallery',{revision:0,media:[{id:'main-'+key,path:main,alt:'Synthetic main',primary_image:true},{id:'alternate-'+key,path:alt,alt:'Synthetic alternate',primary_image:false}]});
  await call(staff,'PUT',p+'/typed-variants/'+other.variant_id+'/gallery',{revision:gallery.revision,images:[{media_id:'alternate-'+key,primary_image:true}]});
  const snapshot=await product(),projection=await call(staff,'GET',p+'/storefront-preview');assert.equal(projection.default_variant.id,def.variant_id);assert.equal(projection.variants.length,3);
+ assert.equal(projection.variants.some(v=>v.typed_selection[color.id]==='Than'&&v.typed_selection[size.id]==='2 chỗ'),false);
+ const sageTwo=rows.find(x=>x.selection[color.id]==='Sage'&&x.selection[size.id]==='2 chỗ');assert.ok(sageTwo);
  const evidence=process.env.GRIP_DEV_EVIDENCE;if(evidence)fs.mkdirSync(evidence,{recursive:true});const measures=[];
  for(const width of [390,1440]){
   await page.setViewportSize({width,height:900});await page.goto(base+'#/admin/products/'+pid);await page.getByRole('heading',{name,exact:true}).waitFor();
@@ -41,11 +43,22 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
   assert.equal(geometry.width,width);assert.ok(geometry.height<(width===390?2600:1800));if(width===390)assert.ok(geometry.b.y>=geometry.a.bottom-1);else assert.ok(geometry.b.x>=geometry.a.right-1);
   measures.push({width,height:geometry.height});if(evidence)await page.screenshot({path:path.join(evidence,width+'-preview-default.png'),fullPage:true});
   await shop.getByRole('button',{name:'Than',exact:true}).click();await shop.getByText('SKU: '+other.sku,{exact:true}).waitFor();assert.match(await shop.locator('.preview-price').innerText(),/120\.000/);assert.equal(await layout.locator('.hero').getAttribute('src'),alt);await rail.getByText('200 mm',{exact:true}).waitFor();if(evidence)await page.screenshot({path:path.join(evidence,width+'-preview-other.png'),fullPage:true});
-  await shop.getByRole('button',{name:'2 chỗ',exact:true}).click();await shop.getByText('Chưa có giá',{exact:true}).waitFor();await rail.getByText('Chưa có SKU',{exact:true}).waitFor();assert.equal(await layout.locator('.hero').getAttribute('src'),main);assert.equal(await shop.getByText('SKU: '+other.sku,{exact:true}).count(),0);if(evidence)await page.screenshot({path:path.join(evidence,width+'-preview-unavailable.png'),fullPage:true});
+  // The absent Than/2 chỗ combination must not be selectable. Change a
+  // valid Sage/2 chỗ prefix to Than so incompatible downstream selection
+  // clears explicitly, without silently selecting Than/3 chỗ or retaining stale price/SKU.
+  const two=shop.getByRole('button',{name:'2 chỗ',exact:true}),three=shop.getByRole('button',{name:'3 chỗ',exact:true});
+  assert.equal(await two.isDisabled(),true);assert.equal(await two.getAttribute('aria-pressed'),'false');
+  await shop.getByRole('button',{name:'Sage',exact:true}).click();assert.equal(await two.isEnabled(),true);
+  await two.click();await shop.getByText('SKU: '+sageTwo.sku,{exact:true}).waitFor();assert.equal(await two.getAttribute('aria-pressed'),'true');
+  await shop.getByRole('button',{name:'Than',exact:true}).click();
+  await shop.getByText('Chọn đầy đủ các tùy chọn để xem phiên bản.',{exact:true}).waitFor();
+  assert.equal(await two.isDisabled(),true);assert.equal(await two.getAttribute('aria-pressed'),'false');assert.equal(await three.isEnabled(),true);assert.equal(await three.getAttribute('aria-pressed'),'false');
+  await shop.getByText('Chưa có giá',{exact:true}).waitFor();await rail.getByText('Chưa có SKU',{exact:true}).waitFor();assert.equal(await layout.locator('.hero').getAttribute('src'),main);assert.equal(await shop.getByText('SKU: '+other.sku,{exact:true}).count(),0);assert.equal(await shop.getByText('SKU: '+sageTwo.sku,{exact:true}).count(),0);if(evidence)await page.screenshot({path:path.join(evidence,width+'-preview-incomplete.png'),fullPage:true});
+  await three.click();await shop.getByText('SKU: '+other.sku,{exact:true}).waitFor();assert.match(await shop.locator('.preview-price').innerText(),/120\.000/);
   await page.getByRole('button',{name:'Đóng xem trước',exact:true}).click();await page.getByLabel('Mô tả',{exact:true}).waitFor();assert.equal(await page.getByLabel('Mô tả',{exact:true}).inputValue(),'Unsaved local editor text');
   assert.deepEqual(await product(),snapshot);assert.equal((await guest.request.get(api+'/catalog/products/'+pid)).status(),404);
  }
- assert.deepEqual(errors,[]);console.log('PASS R18 focused private preview actual default/resolved/unavailable, saved metadata/technical/media and no implicit price/SKU, unsaved editor retained, immutable Draft/private at 390/1440 '+JSON.stringify(measures));
+ assert.deepEqual(errors,[]);console.log('PASS R18 focused private preview actual default/resolved/disabled combination and incomplete prefix recovery, saved metadata/technical/media and no implicit price/SKU, unsaved editor retained, immutable Draft/private at 390/1440 '+JSON.stringify(measures));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack);process.exitCode=1;});
 

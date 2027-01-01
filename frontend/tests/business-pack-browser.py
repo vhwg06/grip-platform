@@ -4,7 +4,7 @@ Synthetic fixture through actual customer/staff HTTP APIs; no SQL.
 import os, shutil
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
-from qa5_pack_fixture import req, seed
+from qa5_pack_fixture import req, seed, expect_checkout_pack_summary, expect_checkout_pack_receipt
 
 web=os.environ.get('GRIP_TEST_WEB',os.environ.get('GRIP_URL','http://127.0.0.1:5197')).rstrip('/')
 assert urlsplit(web).hostname in ('127.0.0.1','localhost')
@@ -84,8 +84,7 @@ with sync_playwright() as pw:
   expect(cart.get_by_text('2 bộ × Bộ 4 QA',exact=True)).to_be_visible()
   expect(cart.get_by_text('300.000',exact=False)).to_be_visible()
   by_button(customer,'Tiếp tục').click()
-  summary=customer.get_by_role('complementary',name='Tóm tắt đơn hàng')
-  expect(summary.get_by_text('2 bộ × Bộ 4 QA',exact=True)).to_be_visible()
+  expect_checkout_pack_summary(customer,width,'buyer','Bộ 4 QA',2,4,'300.000')
   customer.get_by_label('Họ tên',exact=True).fill('QA Pack Buyer')
   customer.get_by_label('Số điện thoại',exact=True).fill('0900004321')
   customer.get_by_label('Địa chỉ giao hàng',exact=True).fill('QA local address')
@@ -98,15 +97,14 @@ with sync_playwright() as pw:
   snapshot=quoted.value.json()['snapshot'];line=snapshot['lines'][0]
   assert line['variant_id']==variant and line['pack']=='Bộ 4 QA' and line['quantity']==2 and line['unit_price_vnd']==150000 and line['pack_details']['reference_id']==pack_id,line
   assert snapshot['commercial']['regular_merchandise_vnd']==300000 and snapshot['handoff']['revalidation_required'] and snapshot['handoff']['quoted_total_vnd']==240000
-  expect(summary.get_by_text('2 bộ × Bộ 4 QA',exact=True)).to_be_visible()
-  expect(summary.get_by_text('380.000',exact=False).first).to_be_visible()
+  expect_checkout_pack_summary(customer,width,'payment','Bộ 4 QA',2,4,'380.000')
   customer.get_by_role('checkbox',name='Tôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.').check()
   by_button(customer,'Xem lại đơn hàng').click()
+  expect_checkout_pack_summary(customer,width,'review','Bộ 4 QA',2,4,'380.000')
   expect(by_button(customer,'Đặt hàng')).to_be_disabled()
   customer.get_by_role('checkbox',name='Tôi đã kiểm tra và chấp nhận các điều kiện hiện tại.',exact=True).check()
   by_button(customer,'Đặt hàng').click()
-  expect(customer.get_by_role('heading',name='Đã đặt hàng thành công')).to_be_visible()
-  expect(customer.get_by_text('2 bộ × Bộ 4 QA',exact=False).first).to_be_visible()
+  expect(customer.get_by_role('heading',name='Đặt hàng thành công',level=1,exact=True)).to_be_visible()
   final=details(customer_api);oid=final['handoff']['order_id'];assert oid and final['quotations'][-1]['lines']==issued['lines'] and final['quotations'][-1]['total_vnd']==240000
   order=req(customer_api,'GET','/orders/'+oid);item=order['items'][0]
   assert (item['product_id'],item['variant_id'],item['sku'],item['pack'],item['quantity'],item['unit_price_vnd'])==(pid,variant,sku,'Bộ 4 QA',2,150000)
@@ -115,7 +113,7 @@ with sync_playwright() as pw:
   assert stock()==6
   if previous_order:assert req(customer_api,'GET','/orders/'+previous_order['id'])['items']==previous_order['items']
   previous_order=order
-  customer.get_by_role('link',name='Xem chi tiết đơn hàng').click()
+  expect_checkout_pack_receipt(customer,'Bộ 4 QA',2,4,oid,True).click()
   expect(customer.get_by_text('2 bộ × Bộ 4 QA',exact=False).first).to_be_visible()
   assert not errors,errors
   assert customer.evaluate('document.documentElement.scrollWidth<=innerWidth')

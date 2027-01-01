@@ -39,10 +39,14 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
    await pdp.locator('.warranty-summary').waitFor({state:'visible'});assert.equal(await pdp.locator('.warranty-summary').textContent(),text);assert.ok(await pdp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
   await view(first,390);await pdp.reload();await pdp.getByText('Tóm tắt bảo hành',{exact:true}).waitFor();await view(first,1440);
-  await page.reload();await field.waitFor();assert.equal(await field.inputValue(),first);
+  async function openPublishedEditor(){
+   await page.reload();await page.getByRole('heading',{name:'Sản phẩm đang hiển thị trên cửa hàng.',exact:true}).waitFor();
+   await page.getByRole('button',{name:'Chỉnh sửa sản phẩm',exact:true}).click();await field.waitFor();
+  }
+  await openPublishedEditor();assert.equal(await field.inputValue(),first);
   // Stock-only command updates commerce count and leaves authored text untouched.
   const row=await call('GET',path+'/typed-variants');await call('PUT',vpath,{revision:row.revision,price_vnd:99000,stock:5,active:true});
-  await view(first,390);await page.reload();await field.waitFor();assert.equal(await field.inputValue(),first);
+  await view(first,390);await openPublishedEditor();assert.equal(await field.inputValue(),first);
   await save(second);await view(second,390);
   await save('');await pdp.reload();await pdp.getByRole('heading',{name,exact:true}).waitFor();assert.equal(await pdp.getByText('Tóm tắt bảo hành',{exact:true}).count(),0);assert.equal(await pdp.getByText('Hỗ trợ sau mua và đổi trả',{exact:true}).count(),1);
   assert.deepEqual(errors,[]);console.log('PASS MODEL004 staff native save/reload/preview/publish/edit/clear, anonymous PDP warranty at 390/1440, stock-only preserves content and support link');

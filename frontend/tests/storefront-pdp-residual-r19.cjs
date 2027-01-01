@@ -24,9 +24,19 @@ try{for(const [width,height] of [[390,2600],[1440,1800]]){
  await p.locator('.spec details summary').first().focus();const opened=await p.locator('.spec details').first().evaluate(e=>e.open);await p.keyboard.press('Enter');assert.equal(await p.locator('.spec details').first().evaluate(e=>e.open),!opened);
  await p.locator('#purchase-quantity').fill('2');const add=p.locator('.purchase-cta');await p.waitForFunction(()=>document.querySelector('.purchase-cta')&&!document.querySelector('.purchase-cta').disabled);await add.click();const dialog=p.getByRole('dialog',{name:'Giỏ hàng',exact:true});await dialog.waitFor();
  const line=dialog.locator('.preview-line');assert.equal(await line.getAttribute('data-variant-id'),'dark');assert.equal(await line.locator('output').innerText(),'2');const rows=await stored(p);assert.equal(rows[0].variantId,'dark');assert.equal(rows[0].quantity,2);
- const remove=line.getByRole('button',{name:/Xóa /});await remove.focus();await p.keyboard.press('Enter');await dialog.getByText('Giỏ hàng của bạn đang trống.',{exact:true}).waitFor();assert.deepEqual(await stored(p),[]);
- const view=dialog.getByRole('link',{name:'Xem giỏ hàng',exact:true});await p.waitForFunction(()=>document.activeElement?.classList.contains('view'));assert.ok(await view.evaluate(e=>e===document.activeElement));
- await p.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});await p.waitForFunction(()=>document.activeElement?.classList.contains('purchase-cta'));assert.ok(p.url().endsWith('/products/moc'));
+ // Hold the actual quantity recheck while closing the empty preview. This
+ // reproduces the disabled Add race without fabricating an API response.
+ let releaseRecheck;const pendingRecheck=new Promise(r=>releaseRecheck=r);
+ const matchesRecheck=r=>r.url().endsWith('/api/v1/cart/eligibility')&&r.postDataJSON()?.product_id==='moc'&&r.postDataJSON()?.variant_id==='dark'&&r.postDataJSON()?.requested_qty===2;
+ const holdRecheck=async r=>{if(matchesRecheck(r.request()))await pendingRecheck;await r.continue()};
+ await p.route('**/api/v1/cart/eligibility',holdRecheck);
+ try{
+  const rechecking=p.waitForRequest(matchesRecheck);
+  const remove=line.getByRole('button',{name:/Xóa /});await remove.focus();await p.keyboard.press('Enter');await dialog.getByText('Giỏ hàng của bạn đang trống.',{exact:true}).waitFor();assert.deepEqual(await stored(p),[]);
+  await rechecking;const view=dialog.getByRole('link',{name:'Xem giỏ hàng',exact:true});await p.waitForFunction(()=>document.activeElement?.classList.contains('view'));assert.ok(await view.evaluate(e=>e===document.activeElement));
+  await p.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});assert.ok(await add.isDisabled());await p.waitForFunction(()=>document.activeElement?.id==='purchase-quantity');
+ }finally{releaseRecheck();await p.unrouteAll({behavior:'wait'});}
+ await p.waitForFunction(()=>document.activeElement?.classList.contains('purchase-cta'));assert.ok(p.url().endsWith('/products/moc'));
  // Real detached Add → logo, no unsolicited preview or stale focus.
  await p.waitForFunction(()=>!document.querySelector('.purchase-cta')?.disabled);
  let release,seen;const hold=new Promise(r=>release=r),hit=new Promise(r=>seen=r);

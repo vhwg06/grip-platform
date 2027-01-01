@@ -19,21 +19,35 @@ with sync_playwright() as p:
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   assert page.request.post(URL+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status==204
   page.goto(URL+'/#/admin/products/'+pid)
-  expect(page.locator('#product-variants').get_by_text('SKU: '+sku,exact=True)).to_be_visible()
+  # The published seed opens lifecycle view; enter its editable workspace first.
+  expect(page.get_by_role('heading',name='Sản phẩm đang hiển thị trên cửa hàng.',exact=True)).to_be_visible()
+  page.get_by_role('button',name='Chỉnh sửa sản phẩm',exact=True).click()
+  variant=page.locator('#product-variants article.variant-record')
+  expect(variant).to_have_count(1)
+  # The compact SKU is deliberately disclosed on mobile, not the desktop row.
+  if width<=760:
+   variant.locator('.mobile-sku summary').get_by_text('SKU',exact=True).click()
+   expect(variant.locator('.mobile-sku').get_by_text(sku,exact=True)).to_be_visible()
+  else:
+   expect(variant.get_by_text('SKU: '+sku,exact=True)).to_be_visible()
   expect(page.get_by_label('Người vận hành hiện tại')).to_be_visible()
+  menu=page.locator('details.business-tools')
+  menu.locator('summary').get_by_text('Menu quản trị',exact=True).click()
+  nav=menu.get_by_role('navigation',name='Nghiệp vụ quản trị',exact=True)
+  expect(nav).to_be_visible()
   for phase in ('before','after'):
    if phase=='after':
-    page.get_by_label('Chọn phiên bản',exact=True).first.check()
+    variant.get_by_label('Chọn phiên bản',exact=True).check()
     expect(page.get_by_role('button',name='Áp dụng cho 1 phiên bản')).to_be_visible()
-   result=page.evaluate("""() => {const rect=e=>{const r=e.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height),Math.round(r.right)]};return {w:innerWidth,scroll:document.documentElement.scrollWidth,header:rect(document.querySelector('.admin-bar')),nav:rect(document.querySelector('.admin-bar nav')),links:[...document.querySelectorAll('.admin-bar nav a')].map(e=>[e.textContent,rect(e)]),overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().right>innerWidth+1).slice(0,20).map(e=>[e.tagName,e.className?.baseVal||e.className,rect(e),e.textContent.trim().slice(0,60)])}}""")
+   result=page.evaluate("""() => {const rect=e=>{const r=e.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height),Math.round(r.right)]};return {w:innerWidth,scroll:document.documentElement.scrollWidth,header:rect(document.querySelector('.admin-bar')),nav:rect(document.querySelector('.business-tools .admin-navigation')),links:[...document.querySelectorAll('.business-tools .admin-navigation a')].map(e=>[e.textContent,rect(e)]),overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().right>innerWidth+1).slice(0,20).map(e=>[e.tagName,e.className?.baseVal||e.className,rect(e),e.textContent.trim().slice(0,60)])}}""")
    print(width,phase,result,flush=True)
    if not BASELINE:
     assert result['scroll']<=width,result
-    if width==320:assert all(0<=rect[0] and rect[-1]<=width for _,rect in result['links']),result
+    if width==320:assert result['links'] and all(rect[2]>0 and rect[3]>0 and 0<=rect[0] and rect[-1]<=width for _,rect in result['links']),result
   if not BASELINE:
-   nav=page.get_by_role('navigation',name='Quản trị',exact=True)
    link=nav.get_by_role('link',name='Business Solutions',exact=True);link.focus();expect(link).to_be_focused();page.keyboard.press('Enter')
-   expect(page.get_by_role('heading',name='Business Solutions',exact=True)).to_be_visible()
+   expect(page).to_have_url(URL+'/#/admin/business')
+   expect(page.get_by_role('heading',name='Yêu cầu doanh nghiệp',exact=True)).to_be_visible()
    assert not errors,errors
   page.close()
  b.close();staff.dispose()

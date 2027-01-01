@@ -13,6 +13,12 @@ try{for(const [width,height] of [[390,2600],[1440,1800]]){
  for(const state of ['default','selected']){
   if(state==='selected'){await p.getByText('Gỗ tối',{exact:true}).click();await p.getByText(/Mã sản phẩm: MOC-DARK/i).waitFor();await p.locator('#purchase-quantity').fill('2');}
   await p.waitForFunction(()=>document.querySelector('.purchase-cta')&&!document.querySelector('.purchase-cta').disabled);
+  // R33 adds a distinct no-published-reviews surface (1002:9844/9845).
+  // Resolve the actual public read before applying its state-specific typography
+  // oracle; the compact published review line retains the R27 18px contract.
+  const realReviews=await(await p.request.get(base+'/api/v1/engagement/products/moc/reviews')).json();
+  if(!realReviews.count)await p.locator('.review.review-empty .review-empty-message').waitFor();
+  else await p.waitForFunction(count=>!document.querySelector('.review')?.classList.contains('review-empty')&&document.querySelector('.review p')?.textContent.includes(count+' đánh giá'),realReviews.count);
   const g=await p.evaluate(()=>{const rect=e=>{if(!e)return null;const r=e.getBoundingClientRect(),c=getComputedStyle(e);return {x:r.x,y:r.y+scrollY,w:r.width,h:r.height,bg:c.backgroundColor,font:c.fontSize,line:c.lineHeight,txt:e.innerText?.slice(0,150)}};const one=s=>rect(document.querySelector(s)),all=s=>[...document.querySelectorAll(s)].map(rect);return {scroll:document.documentElement.scrollWidth,brand:one('.bar .brand'),nav:all('.bar .primary a'),search:one('.bar .search'),hero:one('.hero-photo'),thumb:one('.thumbs button'),title:one('.intro h1'),price:one('.price-proof'),groups:all('.data fieldset'),summary:one('.summary'),delivery:all('.destination'),quantity:one('.quantity'),cta:one('.purchase-cta'),business:one('.business-link'),sku:one('.mobile-sku'),spec:one('.spec'),specTitle:one('.spec h2'),detail:all('.spec-grid details'),detailSummary:all('.spec-grid summary'),detailText:all('.spec-grid details p'),review:one('.review'),reviewTitle:one('.review h2'),reviewText:one('.review p'),reviewLink:one('.review a'),similar:one('.similar'),similarTitle:one('.similar h2'),similarHelp:one('.similar>p'),related:all('.strip a'),relatedImage:all('.strip img'),relatedName:all('.strip strong'),relatedReason:all('.strip small'),relatedPrice:all('.strip b')}})
   if(!baseline){
    assert.equal(g.scroll,width);
@@ -24,10 +30,10 @@ try{for(const [width,height] of [[390,2600],[1440,1800]]){
    assert.equal(g.relatedName[0].line,width===390?'18px':'20px');assert.equal(g.relatedReason[0].line,width===390?'16px':'18px');
    near(g.relatedImage[0].w,width===390?156:432);near(g.relatedImage[0].h,width===390?120:170);
    near(g.related[0].y-g.similarTitle.y,width===390?40:70);
-   assert.equal(g.similarHelp.w,width===390?0:g.similar.w);assert.equal(g.reviewText.line,'18px');
+   assert.equal(g.similarHelp.w,width===390?0:g.similar.w);assert.equal(g.reviewText.line,realReviews.count?'18px':'22px');assert.equal(g.reviewText.font,realReviews.count?'13px':'16px');
    const projection=await(await p.request.get(base+'/api/v1/catalog/products/moc')).json();
    assert.equal(await p.locator('.thumbs button').count(),projection.gallery.length);
-   const realReviews=await(await p.request.get(base+'/api/v1/engagement/products/moc/reviews')).json();if(!realReviews.count)assert.match(g.reviewText.txt,/Chưa có đánh giá được hiển thị/);
+   if(!realReviews.count){assert.match(g.reviewText.txt,/Chưa có đánh giá được hiển thị/);assert.equal(await p.locator('.review.review-empty').count(),1);}else assert.match(g.reviewText.txt,new RegExp(realReviews.count+' đánh giá'));
    const related=await(await p.request.get(base+'/api/v1/catalog/products/moc/recommendations')).json();assert.equal(g.related.length,related.length);for(const item of related)assert.equal(await p.locator('.strip a').filter({hasText:item.model.name}).getAttribute('href'),'#/products/'+item.model.slug);
    assert.ok(await p.getByRole('radio',{name:state==='default'?'Gỗ tự nhiên':'Gỗ tối',exact:true}).isChecked());
    const exactSku=p.getByText(state==='default'?/Mã sản phẩm: MOC-NATURAL/i:/Mã sản phẩm: MOC-DARK/i);assert.equal(await exactSku.count(),1);
