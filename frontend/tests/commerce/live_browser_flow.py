@@ -217,6 +217,10 @@ with sync_playwright() as p:
             link=page.get_by_role('link',name='Bắt đầu trả hàng',exact=True)
             expect(link).to_have_attribute('href','#/aftersales/new/'+fixture_id+'/return');link.click()
             expect(page).to_have_url(base+'/#/aftersales/new/'+fixture_id+'/return')
+        initial_order=page.request.get(base+'/api/v1/orders/'+fixture_id);assert initial_order.ok
+        initial_order=initial_order.json()
+        assert initial_order['id']==fixture_id and initial_order['status']=='delivered' and initial_order['can_return'] is True
+        assert len(initial_order['items'])==1 and initial_order['items'][0]['line_id']==line_id and initial_order['items'][0]['quantity']==2
         return_ids=[]
         for remaining in [2,1]:
             start_return()
@@ -234,6 +238,45 @@ with sync_playwright() as p:
             expect(page.get_by_role('heading',name='Yêu cầu trả hàng',level=1,exact=True)).to_be_visible()
             expect(page.get_by_text('QA partial return',exact=True)).to_be_visible()
             expect(page.get_by_role('link',name='Về đơn hàng',exact=True)).to_have_attribute('href','#/orders/'+fixture_id)
+            assert ret['order_id']==fixture_id and ret['line_id']==line_id and ret['quantity']==1
+            assert ret['status']!='rejected'
+            if remaining==2:
+                # AFS-RET-002/003: one of two purchased units is requested for
+                # return; neither the canonical Order nor its customer view
+                # may present the whole purchase as returned.
+                midpoint=page.request.get(base+'/api/v1/orders/'+fixture_id);assert midpoint.ok
+                midpoint=midpoint.json()
+                assert midpoint['id']==fixture_id and midpoint['status']=='delivered' and midpoint['can_return'] is True
+                assert midpoint['items']==initial_order['items'] and midpoint['total_vnd']==initial_order['total_vnd']
+                midpoint_returns=page.request.get(base+'/api/v1/returns');assert midpoint_returns.ok
+                midpoint_returns=midpoint_returns.json()
+                owned=[r for r in midpoint_returns if r['order_id']==fixture_id]
+                assert len(owned)==1 and owned[0]['id']==ret['id'] and owned[0]['line_id']==line_id and owned[0]['quantity']==1
+                midpoint_writes=[]
+                def observe_midpoint(request):
+                    path=urlsplit(request.url).path
+                    if path.startswith('/api/v1/') and request.method not in ('GET','HEAD','OPTIONS'):
+                        midpoint_writes.append((request.method,path))
+                page.on('request',observe_midpoint)
+                page.get_by_role('link',name='Về đơn hàng',exact=True).click()
+                expect(page).to_have_url(base+'/#/orders/'+fixture_id)
+                expect(page.get_by_role('heading',name=fixture['code'],level=1,exact=True)).to_be_visible()
+                order_status=page.locator('.order-status-hero .parent-status')
+                expect(order_status).to_be_visible()
+                expect(order_status).to_have_text('Đã giao')
+                history=page.locator('.historyline')
+                expect(history).to_have_count(1)
+                purchased=initial_order['items'][0]
+                expect(history.get_by_text(purchased['name'],exact=True)).to_be_visible()
+                pack=(purchased.get('pack') or '').strip()
+                unit=((purchased.get('pack_details') or {}).get('selling_unit') or '').strip() or 'bộ'
+                quantity_label=f'2 {unit} × {pack}' if pack else 'Số lượng: 2'
+                expect(history.locator('small').filter(has_text=re.compile(r'^'+re.escape(quantity_label)+r' · '))).to_be_visible()
+                assert page.request.get(base+'/api/v1/orders/'+fixture_id).json()==midpoint
+                assert page.request.get(base+'/api/v1/returns').json()==midpoint_returns
+                assert len(case_writes)==2 and not midpoint_writes
+                page.remove_listener('request',observe_midpoint)
+                print(f'PASS AFS-RET-002/003 {width}x900 partial midpoint: delivered Order unchanged, historical quantity 2, one unit requested, still eligible; canonical pointer Back read-only',flush=True)
         assert len(set(return_ids))==2
         # Preserve the original 1440/390x900 pointer-click regression first;
         # the native 720/390-size keyboard check below supplements it.
