@@ -51,6 +51,32 @@ with sync_playwright() as p:
         expect(page.get_by_text('Sản phẩm này vẫn thuộc nhóm đang giao nhận.',exact=True)).to_be_visible()
         expect(page.get_by_role('button',name='Gửi yêu cầu hỗ trợ',exact=True)).to_have_count(0)
         assert not case_writes
+        # Real pending parent is also a confirmed unavailable return. The
+        # state-specific presentation must not expose any submission control.
+        def blocked_return(order_id,purchased,reason):
+            expect(page).to_have_url(base+'/#/aftersales/new/'+order_id+'/return')
+            expect(page.get_by_role('heading',name='Không đủ điều kiện trả',level=1,exact=True)).to_be_visible()
+            expect(page.get_by_text('Sản phẩm hiện không thể tạo yêu cầu trả hàng.',exact=True)).to_be_visible()
+            item=page.locator('.item-card');warning=page.locator('.return-ineligible-note')
+            expect(item.get_by_text('Số lượng đã mua',exact=True).locator('xpath=following-sibling::dd')).to_have_text(str(purchased))
+            expect(item.get_by_text('Có thể trả',exact=True).locator('xpath=following-sibling::dd')).to_have_text('0')
+            expect(item).to_have_css('background-color','rgb(241, 236, 228)')
+            expect(warning.get_by_role('heading',name='Chưa đủ điều kiện trả hàng',exact=True)).to_be_visible()
+            expect(warning.get_by_text(reason,exact=True)).to_be_visible()
+            expect(warning).to_have_css('background-color','rgb(251, 244, 233)')
+            expect(page.get_by_role('button',name='Gửi yêu cầu trả hàng',exact=True)).to_have_count(0)
+            expect(page.get_by_role('spinbutton',name='Số lượng trả',exact=True)).to_have_count(0)
+            expect(page.get_by_role('textbox',name='Lý do trả hàng')).to_have_count(0)
+            back=page.locator('.return-ineligible-actions').get_by_role('link',name='Về đơn hàng',exact=True)
+            expect(back).to_have_attribute('href','#/orders/'+order_id)
+            assert warning.get_by_role('link',name='Về đơn hàng',exact=True).count()==0
+            a=back.bounding_box();w=warning.bounding_box()
+            assert a and w and abs(a['x']-w['x'])<.5 and a['y']>w['y']+w['height'] and a['height']==48
+            assert abs(a['width']-(w['width'] if width==390 else 124))<.5,(a,w)
+            back.focus();expect(back).to_be_focused()
+        page.goto(base+'/#/aftersales/new/'+oid+'/return')
+        blocked_return(oid,2,'Theo trạng thái hiện tại, đơn này chưa hỗ trợ trả hàng.')
+        assert not case_writes
         page.goto(base+'/#/orders/track')
         page.get_by_label('Mã đơn hàng').fill(code);page.get_by_label('Số điện thoại đặt hàng').fill('0900001234')
         page.get_by_role('button',name='Tra cứu').click()
@@ -128,6 +154,17 @@ with sync_playwright() as p:
         start_return()
         expect(page.get_by_role('heading',name='Chưa đủ điều kiện trả hàng',exact=True)).to_be_visible()
         expect(page.get_by_role('button',name='Gửi yêu cầu trả hàng',exact=True)).to_have_count(0)
+        blocked_return(fixture_id,2,'Không còn số lượng đủ điều kiện trả cho sản phẩm này.')
+        assert len(case_writes)==3
+        # Following the only available order action must be read-only and
+        # retain the exact canonical historical order and prior return IDs.
+        saved_order=page.request.get(base+'/api/v1/orders/'+fixture_id);assert saved_order.ok
+        saved_returns=page.request.get(base+'/api/v1/returns');assert saved_returns.ok
+        page.locator('.return-ineligible-actions').get_by_role('link',name='Về đơn hàng',exact=True).click()
+        expect(page).to_have_url(base+'/#/orders/'+fixture_id)
+        expect(page.get_by_role('heading',name=fixture['code'],level=1,exact=True)).to_be_visible()
+        assert page.request.get(base+'/api/v1/orders/'+fixture_id).json()==saved_order.json()
+        assert page.request.get(base+'/api/v1/returns').json()==saved_returns.json()
         assert len(case_writes)==3
         assert page.evaluate("!JSON.stringify(localStorage).includes('0900001234')")
         assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth")

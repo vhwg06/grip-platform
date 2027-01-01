@@ -38,6 +38,9 @@
   const limit=$derived(aftersalesQuantityLimit(intent,remaining,item?.quantity||0,!!api));
   const minimumReasonLength=$derived(aftersalesReasonMinimum(intent,!!api));
   const canSend=$derived(permitted&&!busy&&!refreshRequired&&!unconfirmed&&Number.isSafeInteger(quantity)&&quantity>0&&quantity<=limit&&aftersalesReasonValid(reason,intent,!!api));
+  // Only a confirmed return-unavailable read owns this presentation. Stale,
+  // failed, unknown, cancelled and mock flows keep their own existing states.
+  const returnIneligible=$derived(!!api&&intent==='return'&&eligibility.reason==='return-unavailable'&&typeof order?.can_return==='boolean'&&!refreshRequired&&!failure&&!stale&&!unconfirmed);
   const trackingBlocked=$derived(eligibility.reason==='active-fulfillment');
   const blockedHeading=$derived(eligibility.reason==='cancelled'?'Đơn hàng đã hủy':eligibility.reason==='missing-line'?'Chưa xác định được sản phẩm':
     eligibility.reason==='fulfillment-unknown'?'Chưa tải được thông tin giao nhận':intent==='return'?'Chưa đủ điều kiện trả hàng':trackingBlocked?'Theo dõi giao hàng':'Chưa thể gửi yêu cầu này');
@@ -118,8 +121,8 @@
     {#if !order}<div class="empty"><h2>Không tìm thấy đơn hàng</h2><a href="#/orders">Chọn đơn hàng</a></div>
     {:else if !intent}<AftersalesEntry {order}/>
     {:else}
-      <div class="intake">
-       <header><h1>{intent==='missing'&&!activeGroups.length&&order.status==='delivered'?'Hỗ trợ thiếu sản phẩm':copy[intent][0]}</h1><p>{copy[intent][1]}</p></header>
+      <div class={["intake",returnIneligible&&"return-ineligible"]}>
+       <header><h1>{returnIneligible?'Không đủ điều kiện trả':intent==='missing'&&!activeGroups.length&&order.status==='delivered'?'Hỗ trợ thiếu sản phẩm':copy[intent][0]}</h1><p>{returnIneligible?'Sản phẩm hiện không thể tạo yêu cầu trả hàng.':copy[intent][1]}</p></header>
        <form class="intake-grid" onsubmit={send}>
         {#if item}
         <section class="item-card"><h2>{copy[intent][2]}</h2>
@@ -141,10 +144,15 @@
            {#if activeGroups.length}<p>Sản phẩm này vẫn thuộc nhóm đang giao nhận.</p>{/if}
           </section>{/if}
           {#if !permitted}
-           <section class="next-panel"><h2>{blockedHeading}</h2>
-           <p>{blockedText}</p>
-           {#if eligibility.reason==='fulfillment-unknown'}<Button variant="secondary" disabled={busy} onclick={()=>nonce++}>Tải lại thông tin</Button>{/if}
-           <a class="action-link" href={'#/orders/'+encodeURIComponent(order.id)}>{trackingBlocked?'Theo dõi giao hàng':'Về đơn hàng'}</a></section>
+           {#if returnIneligible}
+            <section class="next-panel return-ineligible-note"><h2>{blockedHeading}</h2><p>{blockedText}</p></section>
+            <div class="return-ineligible-actions"><a class="action-link" href={'#/orders/'+encodeURIComponent(order.id)}>Về đơn hàng</a></div>
+           {:else}
+            <section class="next-panel"><h2>{blockedHeading}</h2>
+            <p>{blockedText}</p>
+            {#if eligibility.reason==='fulfillment-unknown'}<Button variant="secondary" disabled={busy} onclick={()=>nonce++}>Tải lại thông tin</Button>{/if}
+            <a class="action-link" href={'#/orders/'+encodeURIComponent(order.id)}>{trackingBlocked?'Theo dõi giao hàng':'Về đơn hàng'}</a></section>
+           {/if}
           {:else}
            {#if intent==='part'}<section class="next-panel"><h2>Đường hỗ trợ hiện tại</h2><p>Gửi mô tả bộ phận còn thiếu. Chưa có đường dẫn tự phục vụ.</p></section>
            {:else if intent==='warranty'}<section class="next-panel"><h2>Phạm vi bảo hành</h2><p>Chưa có quyết định bảo hành. Ngày mua không tự động phê duyệt.</p></section>{/if}
@@ -195,4 +203,23 @@
 .intake-actions{display:grid;gap:8px;justify-items:start}.aftersales-focused .intake-actions small{font-size:12px;line-height:1.3}
 .aftersales-focused .group-line{margin:8px 0 12px}.case-status{gap:5px}.aftersales-focused .case-ref{font-size:21px;margin:2px 0 8px;font-variant-numeric:tabular-nums}.aftersales-focused .case-detail{gap:12px}.aftersales-focused .case-detail .reason-panel dd{margin-bottom:4px}.aftersales-focused .case-detail dt{margin:8px 0 2px}.aftersales-focused .case-detail .reason-panel p{margin:4px 0}.case-detail .action-link{width:auto}
 @media(max-width:600px){.aftersales-focused .intake-actions{position:sticky;bottom:0;z-index:1;background:var(--surface);padding:8px 0;justify-items:stretch}.aftersales-focused .case-detail .action-link{width:100%}}
+/* Confirmed return-ineligible state, source 987:8613 / 987:8657.
+   Keep the historical item, explicit eligibility reason and canonical back;
+   this is not a submission or an inferred cancellation. */
+.aftersales-focused .return-ineligible .intake-grid{gap:20px;margin-top:28px}
+.aftersales-focused .return-ineligible .next-stack{gap:20px}
+.aftersales-focused .return-ineligible .item-card{background:var(--subtle);padding:24px}
+.aftersales-focused .return-ineligible .item-card dl>div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:0;padding:4px 0}
+.aftersales-focused .return-ineligible .item-card dl>div:last-child dd{color:var(--muted)}
+.aftersales-focused .return-ineligible .return-ineligible-note{padding:24px;background:#fbf4e9}
+.aftersales-focused .return-ineligible .return-ineligible-note h2{font:600 16px/22px var(--font)}
+.aftersales-focused .return-ineligible .return-ineligible-note p{padding:12px 16px;margin:10px 0 0;border-radius:8px;background:var(--subtle);color:var(--muted)}
+.return-ineligible-actions{margin-top:20px}
+.return-ineligible-actions .action-link{width:min(124px,100%);min-height:48px;padding:0 16px;justify-content:flex-start;font:var(--label)}
+@media(max-width:600px){
+ .aftersales-focused .return-ineligible .item-card,.aftersales-focused .return-ineligible .return-ineligible-note{padding:20px}
+ .aftersales-focused .return-ineligible .item-card dl>div{grid-template-columns:minmax(0,1fr) 72px}
+ .return-ineligible-actions{margin-top:24px}
+ .return-ineligible-actions .action-link{width:100%}
+}
 </style>

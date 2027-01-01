@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {referenceVisitCurrent,referenceScopeCurrent,referenceCanSave,captureReferenceSave,referenceAcknowledged,referenceFailureNeedsRead,ReferenceInputError,retainUncertainNewReference} from '../src/features/admin/referenceEditorState.ts';
+import {referenceVisitCurrent,referenceScopeCurrent,referenceCanSave,captureReferenceSave,referenceAcknowledged,categorySaveAcknowledged,categorySaveReadback,referenceFailureNeedsRead,ReferenceInputError,retainUncertainNewReference} from '../src/features/admin/referenceEditorState.ts';
 
 import {ApiError} from '../src/features/admin/adminApi.ts';
 const createdId='11111111-1111-4111-8111-111111111111',knownId='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -69,4 +69,20 @@ test('typed local and exact precommit API rejections allow correction; unknown o
  const later={...current,read:9},fresh={...read,scope:later,target:{id:'a',kind:'definition',revision:5}};
  assert.equal(referenceCanSave(fresh,later,record,false,false),false);
  assert.equal(referenceCanSave(fresh,later,{...record,revision:5},false,false),true);
+});
+
+test('category save requires exact metadata acknowledgement and independent authoritative reread',()=>{
+ const category={...record,kind:'category',code:' category ',name:' Nội thất ',description:' Mô tả ',position:1,active:false,parent_id:'parent',value_kind:null,unit:null,unit_family:null};
+ const r={...read,target:{id:'a',kind:'category',revision:4}};
+ const intent=captureReferenceSave(r,current,category,false,false);
+ const ack={...category,code:'category',name:'Nội thất',description:'Mô tả',revision:5};
+ assert.equal(categorySaveAcknowledged(intent,ack),true);
+ assert.equal(categorySaveReadback(intent,ack,{...ack,ever_used:true}),true);
+ for(const change of [{id:'b'},{kind:'definition'},{revision:6},{revision:4},{active:true},{parent_id:null},{code:'new'},{name:'Other'},{description:'Other'},{position:2},{value_kind:'text'},{unit:'mm'},{target_kind:'pack'},{quantity:2},{ever_used:undefined}]){
+  assert.equal(categorySaveAcknowledged(intent,{...ack,...change}),false);
+  assert.equal(categorySaveReadback(intent,ack,{...ack,...change}),false);
+  assert.equal(categorySaveReadback(intent,{...ack,...change},ack),false);
+ }
+ assert.equal(categorySaveReadback(intent,ack,null),false);
+ assert.equal(categorySaveReadback(intent,ack,undefined),false);
 });
