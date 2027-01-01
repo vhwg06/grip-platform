@@ -135,3 +135,17 @@ jobs:
         env:
           TEST_SHARD: ${{ matrix.shard }}
         run: bash scripts/ci-browser-suites.sh "$TEST_SHARD" 6
+      - name: Upload Wave16 synthetic visual evidence
+        id: wave16-evidence-upload
+        if: ${{ !cancelled() }}
+        # Evidence delivery is tracked separately from the functional gate.
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave16-evidence-shard-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wave16-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Report Wave16 evidence upload gap
+        if: ${{ !cancelled() && steps.wave16-evidence-upload.outcome == 'failure' }}
+        run: echo "::warning::Wave16 visual evidence upload failed; visual acceptance remains open."
