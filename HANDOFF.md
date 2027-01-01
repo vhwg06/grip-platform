@@ -1,6 +1,6 @@
 # GRIP Platform — delivery handoff
 
-**Checkpoint:** 2027-01-01, Wave 18. Latest shipped test/coverage tree: [main `fd59e8596bf68aa3892e0ccd852a6ba7c28ca511`](https://github.com/vhwg06/grip-platform/commit/fd59e8596bf68aa3892e0ccd852a6ba7c28ca511). Wave 16 is the last product/UI change. This document records the baseline and remaining delivery work, not a declaration of full product acceptance.
+**Checkpoint:** 2027-01-01, Wave 19. Latest shipped product/test/coverage tree: [main `6559df0287b3dfc4f26790c6f0664deb67adedb5`](https://github.com/vhwg06/grip-platform/commit/6559df0287b3dfc4f26790c6f0664deb67adedb5). This document records the baseline and remaining delivery work, not a declaration of full product acceptance.
 
 ## Sources and definition of done
 
@@ -22,8 +22,9 @@ Canonical 323 unique named requirements = ACC 44 + AFS 34 + CNT 69 + ENG 57 + OR
 | Wave 16 main `3e931485` | 240 | 262 | 183 | 323 |
 | Wave 17 main `14ab25ce` | 241 | 266 | 187 | 323 |
 | Wave 18 main `fd59e859` | 243 | 269 | 190 | 323 |
+| Wave 19 main `6559df02` | 243 | 270 | 190 | 323 |
 
-All 323 are mapped and test-linked. One remains unit-only after Wave 18: `CNT-CAT-005`. Wave 17 had three (also `CNT-BLK-001/002`), and Wave 16 had four (also `CNT-PUB-008`). Browser linkage includes some mock-fixture flows, so these counts are not verified requirement acceptance or live E2E coverage of every named requirement. Actual fully accepted SRS/UX denominator is not yet established; do not report 323/323 as acceptance.
+All 323 are mapped and test-linked; **zero unit-only** after Wave 19. Wave 18 had one (`CNT-CAT-005`), Wave 17 had three (also `CNT-BLK-001/002`), and Wave 16 had four (also `CNT-PUB-008`). Browser linkage includes some mock-fixture flows, so these counts are not verified requirement acceptance or live E2E coverage of every named requirement. Actual fully accepted SRS/UX denominator is not yet established; do not report 323/323 as acceptance.
 
 ## Wave 16 delivery evidence
 
@@ -79,6 +80,27 @@ Main #1083 actual logs: 116/116 browser wrappers, 34/34 nested Playwright, **74 
 
 Wave 18 delta: API-linked **+2** (`ORD-PUB-ACC-003/004`), browser-linked **+3** (`ENG-ADM-003`, `CNT-BLK-001/002`), both **+3** (A and B), any executable unchanged 323, unit-only 3→1. Independent QA verified these scoped real executions on exact main; no new Figma verdict.
 
+## Wave 19 delivery evidence
+
+[PR #22](https://github.com/vhwg06/grip-platform/pull/22) merged normally at `6559df0287b3dfc4f26790c6f0664deb67adedb5`, from independently reviewed head `196141b60f722ff808c2eb335e70e3b74edcce48` (same exact tree `f89486b672c720dcd89517566ad655f5d2c5c207`), on docs-only baseline `a0cd2df821033b98cb4e500757b9c2518f4250e6`. Seven scoped files: minimal editor guidance, three real browser tests, two trace matrices, runner allowlist. No unrelated change or weakened gates.
+
+| Native CI | SHA | Result |
+| --- | --- | --- |
+| [Docs-only baseline #1084](https://github.com/vhwg06/grip-platform/actions/runs/53150643185) | `a0cd2df8` | Pass |
+| [Push #1085](https://github.com/vhwg06/grip-platform/actions/runs/53151441336) | `196141b6` | 9/9 jobs pass |
+| [PR #1086](https://github.com/vhwg06/grip-platform/actions/runs/53151466142) | `196141b6` (merge simulation same tree) | 9/9 jobs pass |
+| [Main #1087](https://github.com/vhwg06/grip-platform/actions/runs/53152755253) | `6559df02` | 9/9 jobs pass |
+
+Main #1087 actual logs: 116/116 browser wrappers, 34/34 nested Playwright, 74 API PASS markers (unchanged), Rust 140/140, FE 517/517, diagnostics 12/12, Svelte check 0 errors/0 warnings. No skipped test jobs or failure/skip test markers. Evidence exports: 31 explicit safe files across shards 0 (11), 2 (14), 3 (6); other shards intentionally had no evidence output.
+
+| Scope / named requirement or source node | Verified evidence and remaining scope |
+| --- | --- |
+| A: Saved rename (ENG-SAV-004), Figma `1004:10499`, `1004:10519` | [#1087 shard 2](https://github.com/vhwg06/grip-platform/actions/runs/53152755253/job/164595871077): owner rename, exact single PATCH; invalid/cancel no writes; keyboard/focus and source-relative Saved rename panel raster/geometry reviewed independently. Both nodes relative component PASS. |
+| B: Order tracking failure, Figma `967:5029`, `967:5030` | [#1087 shard 3](https://github.com/vhwg06/grip-platform/actions/runs/53152755253/job/164595871088): real synthetic 404 safe-failure warning and action components at 720×760 and 390×760 DPR 1, matching route/state/source and actual images reviewed independently. Both nodes relative component PASS; no whole-page claim. |
+| C: `CNT-CAT-005` | [#1087 shard 5](https://github.com/vhwg06/grip-platform/actions/runs/53152755253/job/164595871100): explicit normal-editor guidance discourages volatile price/stock/promo claims and directs to typed Catalog references; contradictory synthetic prose remains editorial. Real card/PDP shows current Catalog model/default SKU/price/promo/eligibility; authoritative live responses and only editorial save/publish writes verified at 390/720/1440. One product/default fixture; wider commerce and visual acceptance remain open (PARTIAL). |
+
+Wave 19 delta: browser-linked **+1** (`CNT-CAT-005`); API/both/any unchanged; unit-only 1→0. Four newly independently reviewed source-relative Figma components PASS on exact main, not whole-frame acceptance.
+
 ## Figma baseline and residuals
 
 Historical handoff reported 58/517 audit entries: 40 relative PASS, 18 PARTIAL, 459 unreviewed. The underlying historical ledger was not independently deduplicated; **do not** add newly reviewed nodes to those counts without reconciling identities and state evidence.
@@ -91,9 +113,18 @@ Independently reviewed Wave 16 on exact `main` artifacts (component/state-level 
 | After-sales `987:8613`, `987:8657` | Two PARTIAL visual; functional PASS; retain visual residuals |
 | CMS search no result `864:4368` | Relative component PASS; search literal, guidance, clear control, distinction from filter-empty state, responsive behavior |
 
-Source-relative screenshots and fixture/state metadata: [main #1075 browser logs and allowlisted synthetic artifacts](https://github.com/vhwg06/grip-platform/actions/runs/53136060475), shards 0 and 2. Artefacts have 7-day retention; record source node, route, fixture, viewport/DPR, evidence run/SHA and verdict while available. Never export private data or credentials. A scoped component PASS is not whole-page pixel parity or a complete frame verdict.
+Independently reviewed Wave 19 on exact main artifacts (component/state-level only):
 
-Wave 16 patch is delivered (no named-ID linkage delta that wave). Waves 17 and 18 added functional evidence/linkage only, with no new visual verdict; the overall SRS/Figma goal remains open.
+| Module / source node(s) | Verdict |
+| --- | --- |
+| Saved rename `1004:10499`, `1004:10519` | Two relative rename-panel component PASS |
+| Order tracking failure `967:5029`, `967:5030` | Two relative warning/action component PASS |
+
+The [QA-FIGMA-COMPONENT-LEDGER.csv](docs/QA-FIGMA-COMPONENT-LEDGER.csv) records **11 independently verified unique source node identities** across Waves 16 and 19: **9 relative component PASS, 2 PARTIAL**. These are independently deduplicated records; historical 58/517 audit entries cannot be added to them until their underlying identities/evidence are reconciled. No whole-frame pixel parity or full-frame acceptance count is implied.
+
+Source-relative screenshots and fixture/state metadata: [main #1075 browser logs and allowlisted synthetic artifacts](https://github.com/vhwg06/grip-platform/actions/runs/53136060475), shards 0 and 2; [main #1087](https://github.com/vhwg06/grip-platform/actions/runs/53152755253), shards 2 and 3 for the four new nodes. Artefacts have 7-day retention; record source node, route, fixture, viewport/DPR, evidence run/SHA and verdict while available. Never export private data or credentials. A scoped component PASS is not whole-page pixel parity or a complete frame verdict.
+
+Wave 16 patch is delivered (no named-ID linkage delta that wave). Waves 17 and 18 added functional evidence/linkage only, with no new visual verdict. Wave 19 closes the last unit-only linkage and records four new relative component PASS; overall SRS/Figma goal remains open.
 
 ## Delivery loop
 
@@ -102,4 +133,4 @@ Wave 16 patch is delivered (no named-ID linkage delta that wave). Waves 17 and 1
 3. Prepare narrow fixes and peer-review exact blobs/diff. Confirm current main lease; verify branch and PR checks, read actual logs and relevant artifacts, merge normally only when scoped gates agree. Recheck actual main commit/tree, exact main CI and evidence; do not call a push or merge successful without verified SHAs. Residual PARTIALs remain explicit.
 4. At each wave checkpoint, update this root handoff and baseline/delta; track scope, exact commits/runs and unresolved blockers. Report aggregate once each wave is done, not fabricated progress.
 
-**Next Wave 19 focus:** C: last unit-only `CNT-CAT-005`; inspect real editorial guidance versus authoritative Catalog commerce data first, link actual matching evidence or add only the missing integration assertion. A: prioritize an independently reviewable Figma component/state improvement with matched source and actual fixture evidence. B: choose a high-value SRS or Figma gap with definite scope and safe fixture. Keep residual block-authoring, browser, system-failure and visual gaps explicit. Verify exact results before updating metrics; do not inflate acceptance or visual counts.
+**Next Wave 20 focus:** now all named IDs have an API or browser executable link; prioritize **remaining actual requirement clauses and UX/Figma components**, not artificial linkage gains. C: consider `CNT-PUB-008` real due-time failure observable in Admin browser, preserving prior live content (existing real API evidence); system-failure injection remains separate. A/B: choose high-value real API/UI or visual state gaps with definite fixtures and matching independent evidence. Keep residual block-authoring, commerce, browser, system-failure and visual gaps explicit; update metrics from exact main outcomes only.
