@@ -11,12 +11,17 @@ async function open(p){
  await p.locator('#purchase-quantity').fill('2');
  await p.waitForFunction(()=>document.querySelector('#purchase-quantity')?.value==='2'&&!document.querySelector('.actions button')?.disabled);
 }
-async function openCart(p){await p.locator('header a.cart').click();await p.getByRole('heading',{name:'Giỏ hàng của bạn',level:1}).waitFor()}
+async function openCart(p){await p.locator('header a.cart').click();await p.waitForURL(url=>url.hash==='#/cart');await p.getByRole('heading',{name:'Kiểm tra đơn hàng',level:1,exact:true}).waitFor()}
 async function exact(p,productId='moc',variantId='dark',quantity=2){
  const expected={productId,variantId,quantity};
  await p.waitForFunction(({key,expected:e})=>{const a=JSON.parse(localStorage.getItem(key)||'{"cart":[]}').cart;return a.length===1&&a[0].id===e.productId&&a[0].variantId===e.variantId&&a[0].quantity===e.quantity},{key,expected});
  await sleep(250);const a=await lines(p);assert.equal(a.length,1);assert.equal(a[0].variantId,variantId);assert.equal(a[0].quantity,quantity);
- assert.match(a[0].configuration,variantId==='dark'?/Gỗ tối/:/Gỗ tự nhiên/);assert.match(await p.locator('header a.cart').getAttribute('aria-label'),new RegExp(quantity+' sản phẩm'));
+ assert.match(a[0].configuration,variantId==='dark'?/Gỗ tối/:/Gỗ tự nhiên/);
+ // Checkout has its own focused header. Check the actual cart row there, then the badge back in the storefront.
+ const qty=p.locator('.cartline .qty output');assert.equal(await qty.count(),1);assert.equal(await qty.innerText(),String(quantity));
+ await p.getByRole('link',{name:'Thoát',exact:true}).click();await p.waitForURL(url=>url.hash==='#/catalog');
+ const badge=p.locator('header a.cart');assert.equal(await badge.getAttribute('aria-label'),'Giỏ hàng, '+quantity+' sản phẩm');
+ assert.equal(await badge.locator('.badge').innerText(),String(quantity));
 }
 function gate(){let release,seen;return {hold:new Promise(r=>release=r),entered:new Promise(r=>seen=r),release,seen}}
 async function createSingle(){

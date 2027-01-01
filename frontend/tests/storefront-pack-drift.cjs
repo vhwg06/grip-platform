@@ -2,6 +2,7 @@
 // Requires disposable grip_test, synthetic admin token and live Vite proxy; never use hosted store.
 const {chromium,request}=require('playwright');
 const assert=require('node:assert/strict');
+const {expect}=require('@playwright/test');
 const base=(process.env.GRIP_BASE_URL||process.env.GRIP_TEST_WEB||'http://127.0.0.1:5173').replace(/\/$/,'');
 assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname));
 assert.ok(process.env.DATABASE_URL&&new URL(process.env.DATABASE_URL).pathname==='/grip_test');
@@ -76,9 +77,11 @@ try{
     await page.getByRole('button',{name:'Thêm vào giỏ',exact:true}).click();await page.getByText('Đã thêm vào giỏ hàng.',{exact:false}).first().waitFor();
     const [line]=await cart(page);assert.equal((await cart(page)).length,1);
     assert.equal(line.variantId,item.variantId);assert.equal(line.quantity,2);assert.equal(line.price,PRICE);assertPack(line,label,count,'packDetails');
-    await page.locator('header a.cart').click();await page.getByRole('heading',{name:'Giỏ hàng của bạn',level:1}).waitFor();
+    await page.locator('header a.cart').click();await page.waitForURL(url=>url.hash==='#/cart');await page.getByRole('heading',{name:'Kiểm tra đơn hàng',level:1,exact:true}).waitFor();
     const row=page.locator('.cartline').filter({hasText:item.name});await row.waitFor();
-    assert.match(await row.innerText(),new RegExp(label));assert.match(await row.locator('.line-total strong').innerText(),/240[. ,]000/);
+    assert.match(await row.innerText(),new RegExp(label));
+    // The real cart initially shows a pending price until its matching promotions quote is bound.
+    await expect(row.locator('.line-total strong')).toHaveText(/240[. ,]000/,{timeout:15000});
     // Real normal direct checkout must accept the canonical line, not a stale label.
     await page.getByRole('button',{name:'Tiếp tục',exact:true}).click();
     await page.getByLabel('Họ tên',{exact:true}).fill('QA Pack buyer');

@@ -43,7 +43,7 @@ try{
    assert.ok(await success.evaluate((current,previous)=>current===previous,pendingNode),'Pending live region must update into success, not be removed and silently replaced');
    assert.match(await p.locator('header a.cart').getAttribute('aria-label'),/2 sản phẩm/);
    await global.waitFor({state:'detached'});await p.waitForFunction(k=>{const a=JSON.parse(localStorage.getItem(k)).cart;return a.length===1&&a[0].variantId==='dark'&&a[0].quantity===2},key);
-   await p.locator('header a.cart').click();await p.getByRole('heading',{name:'Giỏ hàng của bạn',level:1}).waitFor();
+   await p.locator('header a.cart').click();await p.waitForURL(url=>url.hash==='#/cart');await p.getByRole('heading',{name:'Kiểm tra đơn hàng',level:1,exact:true}).waitFor();
    assert.equal(await global.count(),0,'Cart owns its own feedback surface');assert.equal(await completed.count(),0,'No duplicate detached success in Cart');const final=await lines(p);assert.equal(final.length,1);assert.equal(final[0].quantity,2);assert.equal(final[0].variantId,'dark');assert.equal(responses.filter(s=>s===200).length,1);assert.deepEqual(errors,[]);
    await p.getByRole('link',{name:'GRIP, trang chủ',exact:true}).click();await p.getByRole('heading',{name:'Ghế băng',level:1}).waitFor();
    assert.equal(await completed.count(),0,'A previously announced completion must not reappear after Cart');

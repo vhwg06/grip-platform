@@ -40,8 +40,12 @@ def place(page,variant,sku,label,qty):
   button(page,"Đặt hàng").click()
  assert got.value.ok,got.value.text()
  order=got.value.json(); l=order["items"][0];assert (l["variant_id"],l["sku"],l["quantity"],l["pack"],l["pack_details"]["quantity"],order["total_vnd"])==(variant,sku,2,label,qty,320000),order
- expect(page.get_by_role("heading",name="Đã đặt hàng thành công")).to_be_visible()
- expect(page.get_by_text("1 bộ gồm "+str(qty)+" chiếc",exact=False).first).to_be_visible()
+ receipt=page.locator("section.personal-success-panel")
+ expect(page).to_have_url(url+"/#/checkout/success/"+order["id"])
+ expect(receipt.get_by_role("heading",level=1,name="Đặt hàng thành công",exact=True)).to_be_visible()
+ expect(receipt.get_by_role("link",name="Xem chi tiết đơn hàng",exact=True)).to_have_attribute("href","#/orders/"+order["id"])
+ packs=receipt.get_by_role("region",name="Quy cách sản phẩm đã đặt",exact=True)
+ expect(packs.get_by_role("listitem").filter(has_text="1 bộ gồm "+str(qty)+" chiếc")).to_be_visible()
  return order
 with sync_playwright() as p:
  staff=p.request.new_context(base_url=url)
