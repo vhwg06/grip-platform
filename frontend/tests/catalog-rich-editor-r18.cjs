@@ -23,17 +23,77 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
   const row=gallery.locator('.media-card').filter({hasText:'Synthetic image B'});await row.getByRole('button',{name:'Sửa ảnh',exact:true}).click();await row.getByLabel('Chú thích',{exact:true}).fill('Synthetic image B updated');await row.getByRole('button',{name:'Đặt ảnh chính',exact:true}).click();await row.getByRole('button',{name:'Di chuyển ảnh 2 lên',exact:true}).click();await gallery.getByRole('button',{name:'Lưu thư viện ảnh',exact:true}).click();await gallery.getByText('Đã lưu ảnh.',{exact:true}).waitFor();let g=await call(staff,'GET',p+'/gallery');assert.equal(g.media[0].id,photos[1].id);assert.equal(g.media[0].primary_image,true);assert.equal(g.media[0].alt,'Synthetic image B updated');
   const catalog=page.locator('#product-variants'),variantRows=catalog.locator('article.variant-record');await variantRows.first().waitFor();assert.equal(await variantRows.count(),4);
   const skuRows=(await call(staff,'GET',p+'/typed-variants')).variants;const row1=skuRows[0],row2=skuRows[1];const variantBySKU=sku=>variantRows.filter({hasText:sku});
-  const v2=variantBySKU(row2.sku);await v2.getByRole('button',{name:'Chỉnh sửa phiên bản',exact:true}).click();await v2.getByLabel('Giá bán (₫)',{exact:true}).fill('123000');await v2.getByLabel('Tồn kho từ dịch vụ thương mại',{exact:true}).fill('4');await v2.getByRole('button',{name:'Lưu phiên bản',exact:true}).click();await v2.getByText(/123\.000/).waitFor();
-  await variantBySKU(row1.sku).getByLabel('Chọn phiên bản',{exact:true}).check();await v2.getByLabel('Chọn phiên bản',{exact:true}).check();
-  await catalog.getByRole('button',{name:'Chỉnh sửa nhiều phiên bản',exact:true}).click();const bulk=page.getByRole('dialog',{name:'Chỉnh sửa nhiều phiên bản',exact:true});await bulk.getByRole('button',{name:/^(Đổi )?[Đđ]óng gói$/}).click();await bulk.getByLabel('Quy cách bán',{exact:true}).selectOption(pack.id);await bulk.getByRole('button',{name:'Lưu thay đổi · Áp dụng cho 2 phiên bản',exact:true}).click();await catalog.getByText('Kết quả từng phiên bản (2)',{exact:true}).waitFor();
-  const rows=(await call(staff,'GET',p+'/typed-variants')).variants;assert.equal(rows.find(x=>x.variant_id===row2.variant_id).price_vnd,123000);assert.equal(rows.find(x=>x.variant_id===row2.variant_id).stock,4);assert.equal(rows.find(x=>x.variant_id===row1.variant_id).pack,pack.name);assert.equal(rows.find(x=>x.variant_id===row2.variant_id).pack,pack.name);
-  const fixed=page.locator('#product-fixed-values'),definition=fixed.getByRole('combobox',{name:/^Định nghĩa thuộc tính/});
-  // Gallery/variant/Pack writes invalidate the fixed-value revision scope.
-  // A stale form is intentionally disabled until the operator explicitly reads it again.
-  await fixed.getByText('Cần tải lại thuộc tính để tiếp tục.',{exact:true}).waitFor();
-  assert.equal(await definition.isDisabled(),true);
-  await fixed.getByRole('button',{name:'Tải lại thuộc tính',exact:true}).click();
-  await definition.selectOption(material.id);await fixed.getByLabel('Giá trị',{exact:true}).fill('Synthetic woven fabric');await fixed.getByRole('button',{name:'Lưu thuộc tính',exact:true}).click();await fixed.getByText(/Synthetic woven fabric/).waitFor();
+   const v2=variantBySKU(row2.sku),variantPath=api+p+'/typed-variants/'+row2.variant_id,parentURL=api+'/admin/products',readyURL=api+p+'/readiness';
+   // Finish the preceding variant's real parent refresh before arming the
+   // bulk race. The readiness GET is initiated only after the parent revision
+   // is applied; an earlier onSchema readiness GET is not this witness.
+   let variantAcked=false,priorParentResponse;const priorParents=new Set();
+   const priorRequest=r=>{if(variantAcked&&r.method()==='GET'&&r.url()===parentURL)priorParents.add(r);};
+   const priorResponse=r=>{if(r.request().method()==='PUT'&&r.url()===variantPath&&r.status()===200)variantAcked=true;if(priorParents.has(r.request())&&r.ok())priorParentResponse=r;};
+   page.on('request',priorRequest);page.on('response',priorResponse);
+   const [priorReady]=await Promise.all([page.waitForRequest(r=>!!priorParentResponse&&r.method()==='GET'&&r.url()===readyURL),(async()=>{
+    await v2.getByRole('button',{name:'Chỉnh sửa phiên bản',exact:true}).click();await v2.getByLabel('Giá bán (₫)',{exact:true}).fill('123000');await v2.getByLabel('Tồn kho từ dịch vụ thương mại',{exact:true}).fill('4');await v2.getByRole('button',{name:'Lưu phiên bản',exact:true}).click();await v2.getByText(/123\.000/).waitFor();
+   })()]);
+   assert.ok((await priorReady.response()).ok());const beforeBulk=await product();
+   assert.deepEqual((await priorParentResponse.json()).find(x=>x.id===pid),beforeBulk);
+   page.off('request',priorRequest);page.off('response',priorResponse);
+   await variantBySKU(row1.sku).getByLabel('Chọn phiên bản',{exact:true}).check();await v2.getByLabel('Chọn phiên bản',{exact:true}).check();
+   await catalog.getByRole('button',{name:'Chỉnh sửa nhiều phiên bản',exact:true}).click();const bulk=page.getByRole('dialog',{name:'Chỉnh sửa nhiều phiên bản',exact:true});await bulk.getByRole('button',{name:/^(Đổi )?[Đđ]óng gói$/}).click();await bulk.getByLabel('Quy cách bán',{exact:true}).selectOption(pack.id);
+   const fixed=page.locator('#product-fixed-values'),definition=fixed.getByRole('combobox',{name:/^Định nghĩa thuộc tính/}),fixedURL=api+p+'/fixed-values',materialURL=fixedURL+'/'+material.id;
+   // Deterministically exercise the late parent-revision race with real GETs.
+   // Fetch the genuine responses, withhold only their browser delivery, then
+   // release parent before fixed-values. Do not fabricate or modify data.
+   const stale=fixed.getByText('Cần tải lại thuộc tính để tiếp tục.',{exact:true}),loadingFixed=fixed.getByText('Đang tải thuộc tính…',{exact:true});
+   const expectedPackURLs=new Set([row1,row2].map(r=>api+p+'/typed-variants/'+r.variant_id+'/pack')),packAcks=new Map(),fixedWrites=[];
+   const observePack=r=>{if(r.request().method()==='PUT'&&expectedPackURLs.has(r.url()))packAcks.set(r.url(),r.status());};
+   const observeFixed=r=>{if(r.method()==='PUT'&&r.url().startsWith(fixedURL+'/'))fixedWrites.push(r.postDataJSON());};
+   const parents=[],fixedReads=[],tickets=[];let holdParents=true,holdFixed=true,resolveParent,resolveFixed;
+   const parentCaptured=new Promise(resolve=>{resolveParent=resolve;}),fixedCaptured=new Promise(resolve=>{resolveFixed=resolve;});
+   const within=(promise,label)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Timed out waiting for '+label)),20000);})]).finally(()=>clearTimeout(timer));};
+   const hold=route=>{const ticket={route,actual:route.fetch({timeout:20000}).then(response=>({response}),error=>({error})),delivered:false};tickets.push(ticket);return ticket;};
+   const genuine=async ticket=>{const result=await ticket.actual;assert.ifError(result.error);assert.equal(result.response.status(),200);return result.response;};
+   const deliver=async ticket=>{await ticket.route.fulfill({response:await genuine(ticket)});ticket.delivered=true;};
+   const parentHandler=route=>{if(holdParents&&route.request().method()==='GET'&&packAcks.size===2){const t=hold(route);parents.push(t);resolveParent(t);return;}return route.continue();};
+   const fixedHandler=route=>{if(holdFixed&&route.request().method()==='GET'){const t=hold(route);fixedReads.push(t);resolveFixed(t);return;}return route.continue();};
+   page.on('response',observePack);page.on('request',observeFixed);await page.route(parentURL,parentHandler);
+   let afterBulk;try{
+    await bulk.getByRole('button',{name:'Lưu thay đổi · Áp dụng cho 2 phiên bản',exact:true}).click();await catalog.getByText('Kết quả từng phiên bản (2)',{exact:true}).waitFor();
+    const rows=(await call(staff,'GET',p+'/typed-variants')).variants;assert.equal(rows.find(x=>x.variant_id===row2.variant_id).price_vnd,123000);assert.equal(rows.find(x=>x.variant_id===row2.variant_id).stock,4);assert.equal(rows.find(x=>x.variant_id===row1.variant_id).pack,pack.name);assert.equal(rows.find(x=>x.variant_id===row2.variant_id).pack,pack.name);
+    await bulk.waitFor({state:'hidden'});const heldParent=await within(parentCaptured,'bulk parent GET');
+    assert.equal(packAcks.size,2);assert.ok([...packAcks.values()].every(status=>status===200));assert.equal(parents.length,1);
+    afterBulk=await product();assert.ok(afterBulk.revision>beforeBulk.revision);
+    assert.deepEqual((await (await genuine(heldParent)).json()).find(x=>x.id===pid),afterBulk);
+    // Existing stale warning/disabled control still applies. The first
+    // explicit reread captures the old parent revision while the genuine
+    // bulk-owned parent response is held.
+    await stale.waitFor();assert.equal(await definition.isDisabled(),true);
+    await page.route(fixedURL,fixedHandler);await fixed.getByRole('button',{name:'Tải lại thuộc tính',exact:true}).click();await loadingFixed.waitFor();
+    const heldFixed=await within(fixedCaptured,'fixed-values GET');await genuine(heldFixed);
+    // Observe exact parent response delivery, then the newly initiated
+    // readiness GET (not an old response). Products.refreshTyped assigns
+    // the authoritative revision immediately before requesting readiness.
+    let parentDelivered=false;const observeParent=r=>{if(r.request()===heldParent.route.request()&&r.ok())parentDelivered=true;};
+    page.on('response',observeParent);
+    const [ready]=await Promise.all([page.waitForRequest(r=>parentDelivered&&r.method()==='GET'&&r.url()===readyURL),deliver(heldParent)]);
+    assert.ok((await ready.response()).ok());page.off('response',observeParent);assert.equal(parents.length,1);
+    holdFixed=false;await Promise.all(fixedReads.map(deliver));
+    await stale.waitFor();assert.equal(await definition.isDisabled(),true);assert.deepEqual(fixedWrites,[]);assert.deepEqual(await product(),afterBulk);
+    console.log('PASS R18 stale fixed-value reread after held actual parent revision, zero fixed writes');
+   }finally{
+    holdParents=false;holdFixed=false;page.off('response',observePack);
+    // Release any genuinely fetched GET still outstanding even on assertion
+    // failure; browser/context cleanup remains owned by the original wrapper.
+    for(const ticket of tickets.filter(x=>!x.delivered)){try{await deliver(ticket);}catch{await ticket.route.abort().catch(()=>{});}}
+    await page.unroute(parentURL,parentHandler);await page.unroute(fixedURL,fixedHandler);
+   }
+   // Only a deliberate fresh operator reread after the authoritative parent
+   // gate may enable the original Material edit. This is not a blind retry.
+   await fixed.getByRole('button',{name:'Tải lại thuộc tính',exact:true}).click();
+   await definition.selectOption(material.id);await fixed.getByLabel('Giá trị',{exact:true}).fill('Synthetic woven fabric');
+   const fixedAck=page.waitForResponse(r=>r.url()===materialURL&&r.request().method()==='PUT');await fixed.getByRole('button',{name:'Lưu thuộc tính',exact:true}).click();const savedFixed=await fixedAck;assert.equal(savedFixed.status(),200);
+   assert.deepEqual(fixedWrites,[{value:'Synthetic woven fabric',revision:afterBulk.revision}]);const savedValue=await savedFixed.json();assert.equal(savedValue.definition_id,material.id);assert.equal(savedValue.revision,afterBulk.revision+1);
+   await fixed.getByText(/Synthetic woven fabric/).waitFor();assert.equal((await product()).revision,savedValue.revision);assert.equal((await call(staff,'GET',p+'/fixed-values')).find(x=>x.definition_id===material.id).value,'Synthetic woven fabric');page.off('request',observeFixed);
+   console.log('PASS R18 explicit fresh fixed-value reread, exact parent revision PUT and canonical readback');
   const scope=catalog.locator('.technical-scope');await scope.locator('summary').click();await scope.getByLabel(tech.name,{exact:true}).check();const scopeAck=page.waitForResponse(r=>r.url().endsWith(p+'/technical-definitions')&&r.request().method()==='PUT');await scope.getByRole('button',{name:'Lưu thuộc tính kỹ thuật',exact:true}).click();assert.equal((await scopeAck).status(),200);assert.ok((await call(staff,'GET',p+'/technical-definitions')).definitions.some(d=>d.definition_id===tech.id));await scope.getByLabel(tech.name,{exact:true}).waitFor();assert.equal(await scope.getByLabel(tech.name,{exact:true}).isChecked(),true);await scope.locator('summary').click();
   await v2.getByRole('button',{name:'Thuộc tính kỹ thuật & ảnh',exact:true}).click();const inline=v2.locator('.variant-inline');await inline.getByLabel('Độ dài '+tech.name,{exact:true}).fill('200');const techPath=p+'/typed-variants/'+row2.variant_id+'/technical';const techAck=page.waitForResponse(r=>r.url().endsWith(techPath)&&r.request().method()==='PUT');await inline.getByRole('button',{name:'Lưu thuộc tính kỹ thuật',exact:true}).click();assert.equal((await techAck).status(),200);const technical=(await call(staff,'GET',techPath)).values.find(v=>v.definition_id===tech.id);assert.deepEqual(technical?.value,{millimetres_scaled:200000000,scale:1000000});await v2.getByRole('button',{name:'Thu gọn',exact:true}).click();
   await page.reload();await page.getByRole('heading',{name,exact:true}).waitFor();await variantRows.first().waitFor();await page.getByText('Sẵn sàng đăng bán',{exact:true}).waitFor();assert.equal(await page.getByLabel('Tóm tắt bảo hành',{exact:false}).inputValue(),'Synthetic warranty');
