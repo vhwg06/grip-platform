@@ -43,6 +43,148 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
    await page.setViewportSize({width,height:900});await variantBySKU(row1.sku).getByLabel('Chọn phiên bản',{exact:true}).check();await variantBySKU(row2.sku).getByLabel('Chọn phiên bản',{exact:true}).check();const d=await page.evaluate(()=>({w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight,media:document.querySelector('#product-media').getBoundingClientRect().top,variants:document.querySelector('#product-variants').getBoundingClientRect().top}));assert.equal(d.w,width);assert.ok(d.media<d.variants);if(evidence)await page.screenshot({path:path.join(evidence,width+'-rich-editor.png'),fullPage:true});console.log('layout',width,d,await page.locator('.panels > *, .rail > *').evaluateAll(es=>es.map(e=>({title:e.querySelector('h2,h3,summary')?.textContent,height:Math.round(e.getBoundingClientRect().height)}))));assert.ok(d.h<(width===390?4400:3500),'rich editor height '+d.h);measures.push({width,height:d.h});await variantBySKU(row1.sku).getByLabel('Chọn phiên bản',{exact:true}).uncheck();await variantBySKU(row2.sku).getByLabel('Chọn phiên bản',{exact:true}).uncheck();
   }
   const final=await product();assert.equal(final.status,'draft');assert.equal(final.warranty_summary,'Synthetic warranty');assert.deepEqual(errors,[]);console.log('PASS R18 compact rich editor actual gallery order/primary/alt, variant price/stock, selected Pack, fixed/technical values, real readiness, 390/1440 '+JSON.stringify(measures));
+  // The exact canonical V1 measurement is overallLength only. The reference
+  // combined product-info popup includes W/D/H + warranty/fixed values, which
+  // are NOT a single supported write. Only this actual measurement branch is
+  // staged in the modal; existing parent/fixed fields remain independent.
+  const actor=await browser.newContext();await call(actor,'POST','/admin/session',{token:process.env.ADMIN_TOKEN},204);
+  const surface=await def('measurement-surface','Surface');
+  for(const [width,height] of [[390,720],[720,820]]){
+   const modelId='measurement-'+key+'-'+width,root='/admin/products/'+modelId,measurePath=root+'/measurements';
+   const name='KIVIK Sofa',route=base+'#/admin/products/'+modelId;
+   await call(staff,'POST','/admin/products',{id:modelId,slug:modelId,name,category:cat.name,description:'Synthetic measurement fixture',warranty_summary:'',price_vnd:0,stock:0,status:'draft',variants:[]},201);
+   const parent=async()=> (await call(staff,'GET','/admin/products')).find(x=>x.id===modelId);
+   const stored=()=>call(staff,'GET',measurePath);
+   await call(staff,'PUT',root+'/fixed-values/'+material.id,{revision:(await parent()).revision,value:'Vải dệt'});
+   await call(staff,'PUT',root+'/fixed-values/'+surface.id,{revision:(await parent()).revision,value:'Mờ'});
+   const d=await call(staff,'PUT',root+'/dimensions',{revision:0,dimensions:[{definition_id:color.id,role:'finish',values:['Sage','Than']}]});
+   const preview=await call(staff,'POST',root+'/combinations/preview',{}),generated=await call(staff,'POST',root+'/combinations/generate',{revision:d.revision,selected:preview.rows.map(x=>x.selection)});
+   const vid=generated.results[0].variant_id;await call(staff,'PUT',root+'/typed-variants/'+vid,{revision:generated.revision,price_vnd:13990000,stock:3,active:true,default_variant_id:vid});
+   await call(staff,'PUT',root+'/gallery',{revision:0,media:[{id:'measurement-img-'+key+'-'+width,path:'/assets/storefront/21a9cbcb40e42432.webp',alt:'Synthetic KIVIK image',primary_image:true}]});
+   await call(staff,'PUT',measurePath,{revision:(await parent()).revision,overallLength:{value:2000,unit:'mm'}});
+   const initial=await stored(),fixedBefore=await call(staff,'GET',root+'/fixed-values'),variantsBefore=(await call(staff,'GET',root+'/typed-variants')).variants,parentBefore=await parent();
+   assert.deepEqual(initial.measurements,{overallLength:{value:2000,unit:'mm'}});
+   const rejected=await call(actor,'PUT',measurePath,{revision:initial.revision,overallLength:{value:20,unit:'kg'}},422);assert.equal(rejected.error,'INVALID_LENGTH_UNIT');assert.deepEqual(await stored(),initial);
+   await page.setViewportSize({width,height});await page.goto(route);await page.getByRole('heading',{name,exact:true}).waitFor();
+   const summary=page.getByRole('region',{name:'Kích thước sản phẩm',exact:true}),opener=summary.getByRole('button',{name:'Chỉnh sửa kích thước',exact:true}),modal=page.getByRole('dialog',{name:'Chỉnh sửa kích thước',exact:true});
+   await summary.getByText('2000 mm',{exact:false}).waitFor();
+   const requests=[],parentRequests=[],reads=[];
+   const collect=r=>{if(r.url()===api+measurePath){if(r.method()==='PUT')requests.push(r.postDataJSON());if(r.method()==='GET')reads.push(r.url());}if(r.url()===api+root&&r.method()==='PUT')parentRequests.push(r.postDataJSON());};page.on('request',collect);
+   const focused=async node=>assert.equal(await node.evaluate(e=>e===document.activeElement),true);
+   const amount=modal.getByLabel('Chiều dài tổng thể',{exact:true}),unit=modal.getByRole('combobox',{name:/^Đơn vị/}),apply=modal.getByRole('button',{name:'Lưu kích thước',exact:true}),cancel=modal.getByRole('button',{name:'Hủy',exact:true});
+   async function open(){const read=page.waitForResponse(r=>r.url()===api+measurePath&&r.request().method()==='GET');await opener.focus();await page.keyboard.press('Enter');await modal.waitFor();await focused(modal.getByRole('heading',{name:'Chỉnh sửa kích thước',exact:true}));assert.equal(await modal.evaluate(e=>e.matches(':modal')),true);assert.equal((await read).status(),200);await amount.waitFor();}
+   async function closed(){await modal.waitFor({state:'detached'});await focused(opener);}
+   async function saveLength(expected,payload){
+    const n=requests.length,readCount=reads.length;
+    const ack=page.waitForResponse(r=>r.url()===api+measurePath&&r.request().method()==='PUT');
+    await apply.click();assert.equal((await ack).status(),200);
+    await closed();await summary.getByRole('status').filter({hasText:'Đã lưu kích thước sản phẩm.'}).waitFor();
+    assert.equal(requests.length,n+1);assert.deepEqual(requests[n].overallLength,payload);assert.ok(reads.length>readCount);
+    const current=await stored();assert.deepEqual(current.measurements,{overallLength:expected});assert.equal(current.revision,requests[n].revision+1);
+    assert.deepEqual(await call(staff,'GET',root+'/fixed-values'),fixedBefore);assert.deepEqual((await call(staff,'GET',root+'/typed-variants')).variants,variantsBefore);
+   }
+   await open();assert.equal(await amount.inputValue(),'2000');assert.deepEqual(await unit.locator('option').evaluateAll(es=>es.map(e=>e.value)),['mm','cm']);
+   assert.equal(await modal.getByLabel(/Tóm tắt bảo hành|Chiều rộng|Chiều sâu|Chiều cao|Định nghĩa thuộc tính/).count(),0);
+   const bounds=await modal.evaluate(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,dpr:devicePixelRatio,overflow:document.documentElement.scrollWidth};});assert.deepEqual(bounds,{x:0,y:0,w:width,h:height,dpr:1,overflow:width});
+   if(evidence)await page.screenshot({path:path.join(evidence,width===390?'803-612-measurement-actual.png':'761-2233-measurement-actual.png')});
+   await amount.fill('2222');await page.keyboard.press('Enter');assert.equal(parentRequests.length,0);assert.equal(requests.length,0);await cancel.click();await closed();
+   const stagedName='KIVIK Sofa · staged '+width,stagedWarranty='Unsaved warranty '+width;
+   await page.getByLabel('Tên sản phẩm',{exact:true}).fill(stagedName);await page.getByLabel(/Tóm tắt bảo hành/).fill(stagedWarranty);
+   const fixedScope=page.locator('#product-fixed-values'),fixedForm=fixedScope.locator('details'),fixedRaw=fixedScope.getByLabel('Giá trị',{exact:true});
+   await fixedScope.getByText('Vải dệt',{exact:false}).waitFor();if(!(await fixedForm.evaluate(e=>e.open)))await fixedForm.locator('summary').click();await fixedScope.getByRole('combobox',{name:/^Định nghĩa thuộc tính/}).selectOption(material.id);await fixedRaw.fill('Unsaved fixed value');
+   await open();assert.equal(await amount.inputValue(),'2000');await amount.fill('2300');await page.keyboard.press('Escape');await closed();
+   assert.deepEqual(await stored(),initial);assert.deepEqual(await parent(),parentBefore);assert.equal(requests.length,0);assert.equal(parentRequests.length,0);assert.equal(await fixedRaw.inputValue(),'Unsaved fixed value');
+   await open();await amount.fill('');assert.equal(await apply.isDisabled(),true);await amount.fill('-1');await apply.click();const invalid=modal.getByRole('alert');await invalid.waitFor();assert.equal(await amount.getAttribute('aria-invalid'),'true');assert.equal(await amount.getAttribute('aria-describedby'),await invalid.getAttribute('id'));await focused(amount);assert.equal(requests.length,0);
+   await unit.selectOption('cm');await amount.fill('210');await saveLength({value:2100,unit:'mm'},{value:210,unit:'cm'});
+   assert.equal(await page.getByLabel('Tên sản phẩm',{exact:true}).inputValue(),stagedName);assert.equal(await page.getByLabel(/Tóm tắt bảo hành/).inputValue(),stagedWarranty);
+   assert.equal(await fixedRaw.inputValue(),'Unsaved fixed value');assert.equal(await fixedScope.getByRole('button',{name:'Lưu thuộc tính',exact:true}).isDisabled(),true);
+   await open();assert.equal(await amount.inputValue(),'2100');assert.equal(await unit.inputValue(),'mm');await amount.fill('0');await saveLength({value:0,unit:'mm'},{value:0,unit:'mm'});
+   await open();assert.equal(await amount.inputValue(),'0');await modal.getByLabel('Bỏ chiều dài tổng thể đã lưu khi lưu thay đổi',{exact:true}).check();await saveLength(null,null);
+   const beforeExternal=await stored();
+   await open();await amount.fill('2200');
+   const external=await call(actor,'PUT',measurePath,{revision:beforeExternal.revision,overallLength:{value:205,unit:'cm'}});assert.deepEqual(external.measurements,{overallLength:{value:2050,unit:'mm'}});
+   const stale=page.waitForResponse(r=>r.url()===api+measurePath&&r.request().method()==='PUT');await apply.click();assert.equal((await stale).status(),409);
+   await modal.getByRole('alert').filter({hasText:'STALE_PRODUCT_MODEL'}).waitFor();assert.equal(await apply.isDisabled(),true);assert.equal(requests.length,4);assert.deepEqual(await stored(),external);
+   const retry=page.waitForResponse(r=>r.url()===api+measurePath&&r.request().method()==='GET');await modal.getByRole('button',{name:'Tải lại kích thước',exact:true}).click();assert.equal((await retry).status(),200);
+   await amount.waitFor();await page.waitForFunction(()=>[...document.querySelectorAll('dialog button')].some(e=>e.textContent.trim()==='Lưu kích thước'&&!e.disabled));assert.equal(await amount.inputValue(),'2050');assert.equal(await unit.inputValue(),'mm');await cancel.click();await closed();assert.equal(requests.length,4);assert.deepEqual(await stored(),external);
+   // The explicit parent save uses the authoritative refreshed product revision
+   // without losing staged name/warranty or silently saving the fixed field.
+   assert.equal(await fixedRaw.inputValue(),'Unsaved fixed value');assert.equal(await fixedScope.getByRole('button',{name:'Lưu thuộc tính',exact:true}).isDisabled(),true);
+   const parentAck=page.waitForResponse(r=>r.url()===api+root&&r.request().method()==='PUT');
+   await page.getByRole('button',{name:'Lưu thay đổi',exact:true}).click();assert.equal((await parentAck).status(),200);await page.getByRole('heading',{name:stagedName,exact:true}).waitFor();
+   assert.equal(parentRequests.length,1);assert.equal(parentRequests[0].revision,external.revision);assert.equal(parentRequests[0].preserve_variants,true);
+   const saved=await parent();assert.equal(saved.name,stagedName);assert.equal(saved.warranty_summary,stagedWarranty);assert.deepEqual((await stored()).measurements,external.measurements);assert.deepEqual(await call(staff,'GET',root+'/fixed-values'),fixedBefore);assert.deepEqual((await call(staff,'GET',root+'/typed-variants')).variants,variantsBefore);
+   await open();await amount.fill('9999');await page.evaluate(()=>{location.hash='#/admin/products';});await page.getByRole('heading',{name:'Sản phẩm',exact:true}).waitFor();assert.equal(requests.length,4);assert.equal(parentRequests.length,1);assert.deepEqual((await stored()).measurements,external.measurements);
+   // A held real successful response may arrive after navigation. An explicit
+   // PUT was sent once, but the departed editor must not steal newer focus.
+   if(width===720){
+    await page.goto(route);await page.getByRole('heading',{name:stagedName,exact:true}).waitFor();await open();assert.equal(await amount.inputValue(),'2050');await amount.fill('2060');
+    let release,seen;const gate=new Promise(r=>release=r),received=new Promise(r=>seen=r);
+    const held=async r=>{if(r.request().method()!=='PUT'){await r.continue();return;}try{const response=await r.fetch({timeout:15000});seen(response.status());await gate;await r.fulfill({response});}catch(e){seen(String(e));await r.abort().catch(()=>{});}};
+    await page.route(api+measurePath,held);
+    try{
+     await apply.click();assert.equal(await received,200);await page.keyboard.press('Escape');assert.equal(await modal.isVisible(),true);
+     await page.evaluate(()=>{location.hash='#/admin/products';});await page.getByRole('heading',{name:'Sản phẩm',exact:true}).waitFor();
+     const next=page.getByRole('link',{name:'Thêm sản phẩm',exact:true});await next.focus();await focused(next);
+     const response=page.waitForResponse(r=>r.url()===api+measurePath&&r.request().method()==='PUT');release();assert.equal((await response).status(),200);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await focused(next);assert.equal(await modal.count(),0);assert.equal(requests.length,5);assert.deepEqual((await stored()).measurements,{overallLength:{value:2060,unit:'mm'}});
+    }finally{release();await page.unroute(api+measurePath,held);}
+   }
+   // Terminal products retain their canonical measurement but no edit opener.
+   await page.goto(route);await page.getByRole('heading',{name:stagedName,exact:true}).waitFor();
+   await page.getByText('Sẵn sàng đăng bán',{exact:true}).waitFor();await page.getByRole('button',{name:'Đăng bán',exact:true}).click();await page.getByRole('region',{name:'Xác nhận vòng đời'}).getByRole('button',{name:'Xác nhận',exact:true}).click();
+   await page.getByRole('button',{name:'Ngừng kinh doanh',exact:true}).waitFor();await page.getByRole('button',{name:'Ngừng kinh doanh',exact:true}).click();await page.getByRole('region',{name:'Xác nhận vòng đời'}).getByRole('button',{name:'Xác nhận',exact:true}).click();
+   await page.getByRole('button',{name:'Xem dữ liệu sản phẩm',exact:true}).click();await summary.waitFor();assert.equal(await opener.count(),0);
+   const archived=await stored();assert.deepEqual(archived.measurements,{overallLength:{value:width===720?2060:2050,unit:'mm'}});
+   await call(actor,'PUT',measurePath,{revision:archived.revision,overallLength:{value:1,unit:'mm'}},409);assert.deepEqual(await stored(),archived);
+   page.off('request',collect);console.log('PASS MODEL004 measurement modal '+width+'×'+height+' DPR1, zero writes on open/Hủy/Escape/route, cm/mm/zero/clear, stale rollback/readback, parent draft and fixed/variant isolation, archived guard'+(width===720?', late response focus preserved':''));
+  }
+
+  // A stale reread must not silently rebase unsaved parent fields across an
+  // unrelated actor's real metadata write, even if measurement data is intact.
+  const conflictId='measurement-parent-conflict-'+key,conflictRoot='/admin/products/'+conflictId,conflictMeasure=conflictRoot+'/measurements';
+  await call(staff,'POST','/admin/products',{id:conflictId,slug:conflictId,name:'Synthetic original model',category:cat.name,description:'Synthetic preserved draft',warranty_summary:'Original warranty',price_vnd:0,stock:0,status:'draft',variants:[]},201);
+  const conflictParent=async()=> (await call(staff,'GET','/admin/products')).find(x=>x.id===conflictId);
+  await call(staff,'PUT',conflictMeasure,{revision:(await conflictParent()).revision,overallLength:{value:2000,unit:'mm'}});
+  const originalConflict=await conflictParent();
+  await page.setViewportSize({width:390,height:720});await page.goto(base+'#/admin/products/'+conflictId);await page.getByRole('heading',{name:'Synthetic original model',exact:true}).waitFor();
+  const localName=page.getByLabel('Tên sản phẩm',{exact:true}),localWarranty=page.getByLabel(/Tóm tắt bảo hành/);
+  await localName.fill('Unsaved local name');await localWarranty.fill('Unsaved local warranty');
+  await page.getByRole('button',{name:'Chỉnh sửa kích thước',exact:true}).click();
+  const conflictModal=page.getByRole('dialog',{name:'Chỉnh sửa kích thước',exact:true}),conflictAmount=conflictModal.getByLabel('Chiều dài tổng thể',{exact:true});
+  await conflictAmount.fill('2200');
+  await call(actor,'PUT',conflictRoot,{id:conflictId,slug:conflictId,name:'Actor changed name',category:cat.name,description:originalConflict.description,warranty_summary:'Actor changed warranty',price_vnd:0,stock:0,status:'draft',variants:[],revision:originalConflict.revision});
+  const actorCurrent=await conflictParent(),actorMeasure=await call(staff,'GET',conflictMeasure);
+  assert.equal(actorCurrent.name,'Actor changed name');assert.equal(actorCurrent.warranty_summary,'Actor changed warranty');
+  const conflictWrites=[];const trackConflict=r=>{if(r.method()==='PUT'&&(r.url()===api+conflictRoot||r.url()===api+conflictMeasure))conflictWrites.push(r.postDataJSON());};page.on('request',trackConflict);
+  const conflictDenied=page.waitForResponse(r=>r.url()===api+conflictMeasure&&r.request().method()==='PUT');await conflictModal.getByRole('button',{name:'Lưu kích thước',exact:true}).click();assert.equal((await conflictDenied).status(),409);
+  await conflictModal.getByRole('alert').filter({hasText:'STALE_PRODUCT_MODEL'}).waitFor();
+  await conflictModal.getByRole('button',{name:'Tải lại kích thước',exact:true}).click();await conflictModal.getByRole('alert').filter({hasText:'chưa xác nhận được phiên bản thông tin sản phẩm'}).waitFor();
+  assert.equal(await conflictAmount.inputValue(),'2000');assert.equal(await conflictModal.getByRole('button',{name:'Lưu kích thước',exact:true}).isDisabled(),true);assert.equal(conflictWrites.length,1);
+  await conflictModal.getByRole('button',{name:'Hủy',exact:true}).click();await conflictModal.waitFor({state:'detached'});
+  assert.equal(await localName.inputValue(),'Unsaved local name');assert.equal(await localWarranty.inputValue(),'Unsaved local warranty');
+  const blockedSave=page.getByRole('button',{name:'Lưu thay đổi',exact:true});assert.equal(await blockedSave.isDisabled(),true);
+  await page.getByRole('button',{name:'Tải lại sản phẩm và bỏ chỉnh sửa chưa lưu',exact:true}).waitFor();
+  assert.equal(conflictWrites.length,1); // No UI parent PUT when known stale.
+  const staleParent=await call(actor,'PUT',conflictRoot,{id:conflictId,slug:conflictId,name:'Unsaved local name',category:cat.name,description:originalConflict.description,warranty_summary:'Unsaved local warranty',price_vnd:0,stock:0,status:'draft',variants:[],revision:originalConflict.revision},409);assert.equal(staleParent.error,'STALE_PRODUCT_MODEL');
+  assert.deepEqual(await conflictParent(),actorCurrent);assert.deepEqual(await call(staff,'GET',conflictMeasure),actorMeasure);
+  assert.equal(await localName.inputValue(),'Unsaved local name');assert.equal(await localWarranty.inputValue(),'Unsaved local warranty');
+  // A failed explicit reload cannot clear the known parent block or discard
+  // staged fields. Only the subsequent successful user-chosen reload may.
+  const productList=api+'/admin/products';
+  const failRead=async r=>{if(r.request().method()==='GET')await r.abort('failed');else await r.continue();};
+  await page.route(productList,failRead);
+  try{
+   const failed=page.waitForEvent('requestfailed',r=>r.url()===productList&&r.method()==='GET');
+   await page.getByRole('button',{name:'Tải lại sản phẩm và bỏ chỉnh sửa chưa lưu',exact:true}).click();await failed;
+   await localName.waitFor();assert.equal(await localName.inputValue(),'Unsaved local name');assert.equal(await localWarranty.inputValue(),'Unsaved local warranty');assert.equal(await blockedSave.isDisabled(),true);
+  }finally{await page.unroute(productList,failRead);}
+  await page.getByRole('button',{name:'Tải lại sản phẩm và bỏ chỉnh sửa chưa lưu',exact:true}).click();
+  await page.getByRole('heading',{name:'Actor changed name',exact:true}).waitFor();assert.equal(await localName.inputValue(),'Actor changed name');assert.equal(await localWarranty.inputValue(),'Actor changed warranty');
+  await page.waitForFunction(()=>[...document.querySelectorAll('.workspace-actions button')].some(e=>e.textContent.trim()==='Lưu thay đổi'&&!e.disabled));
+  assert.deepEqual(await conflictParent(),actorCurrent);assert.equal(conflictWrites.length,1);page.off('request',trackConflict);
+  console.log('PASS MODEL004 stale measurement reread never rebases unsaved parent fields over real actor metadata change; parent Save blocked with zero UI writes, stale API 409 unchanged');
+  await actor.close();assert.deepEqual(errors,[]);
+
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack);process.exitCode=1;});
 

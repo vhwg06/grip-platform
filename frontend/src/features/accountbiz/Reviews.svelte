@@ -63,7 +63,20 @@
  {#if reviewReloading}<p role="status">Đang tải lại đánh giá công khai…</p>
  {:else if reviewReloadNeeded}<p>Chưa thể tải lại danh sách đánh giá.</p><Button variant="secondary" disabled={busy} onclick={reloadPublishedReviews}>Thử lại</Button>
  {:else if summary.count}<h2>{summary.average?.toFixed(1)} / 5 · {summary.count} đánh giá</h2>
- {#each summary.reviews as r}<article class="panel stack sm"><strong>{r.rating} / 5 · {r.title}</strong><small>{r.author_display} · {new Date(r.published_at).toLocaleDateString('vi-VN')} {r.verified_purchase?'· Đã mua hàng':''}</small><p>{r.body}</p></article>{/each}{#if summary.next_offset!=null}<Button variant="secondary" disabled={busy} onclick={more}>Xem thêm đánh giá</Button>{/if}
+ <div class="published-review-list">
+ {#each summary.reviews as r (r.id)}<article class="panel published-review-card">
+  {#if Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5}
+   <!-- Native full-review star glyphs from 1002:9856/9857. Keep the exact integer available to AT and as a tooltip. -->
+   <span class="published-review-rating" role="img" aria-label={r.rating+' / 5 sao'} title={r.rating+' / 5 sao'}>
+    <svg viewBox="48 322 73 16" aria-hidden="true" focusable="false">{#each [1,2,3,4,5] as n}
+     <path fill="currentColor" data-filled={n<=r.rating} transform={'translate('+((n-1)*14.3994)+' 0)'} d={n<=r.rating?'M51.03 337.255L52.635 332.485L48.765 329.89H53.505L55.2 324.775L56.925 329.89H61.635L57.765 332.485L59.4 337.255L55.2 334.21L51.03 337.255Z':'M51.208 337.72L52.963 332.53L48.763 329.74H53.878L55.753 324.16L57.628 329.74H62.743L58.543 332.53L60.268 337.72L55.753 334.39L51.208 337.72ZM52.858 335.455L55.753 333.265L58.648 335.455L57.463 332.185L60.103 330.475H56.938L55.753 326.86L54.553 330.475H51.373L54.043 332.185L52.858 335.455Z'}/>
+    {/each}</svg>
+   </span>
+  {:else}<span>{r.rating} / 5</span>{/if}
+  <div class="published-review-copy">{#if r.title}<strong>{r.title}</strong>{/if}<p>{r.body}</p>
+   <small class="published-review-meta">{r.verified_purchase?'Đã mua hàng · ':''}{r.author_display} · {new Date(r.published_at).toLocaleDateString('vi-VN')}</small>
+  </div>
+ </article>{/each}</div>{#if summary.next_offset!=null}<Button variant="secondary" disabled={busy} onclick={more}>Xem thêm đánh giá</Button>{/if}
  {:else if !err&&product}<section class="review-list-empty" aria-labelledby="review-list-empty-title"><h2 id="review-list-empty-title">Chưa có đánh giá đã được duyệt cho sản phẩm này.</h2><div class="review-list-empty-explainer"><p>Nội dung sẽ xuất hiện sau khi có đánh giá được duyệt.</p><small>Viết đánh giá chỉ dành cho người mua đủ điều kiện.</small></div></section>{/if}
  {#if reviewNotice}<p role="status">{reviewNotice}</p>{/if}
  {#if publicOnly}<p class="muted" role="status">Bạn vẫn có thể đọc đánh giá công khai. Hãy thử lại tải tài khoản ở trên trước khi kiểm tra quyền đánh giá.</p>
@@ -94,6 +107,17 @@
  {#if err}<p role="alert" class="warning">{err}</p>{/if}</div></section>
 
 <style>
+/* Full published-review cards 1002:9856/9857; short cards meet source
+   rhythm, but arbitrary customer text can wrap and grow without clipping. */
+.published-review-list{display:grid;gap:16px;min-width:0}
+.ab .published-review-card{display:grid;grid-template-columns:73px minmax(0,1fr);gap:7px;align-items:start;min-height:112px;padding:16px 24px;border-radius:8px;overflow-wrap:anywhere}
+.published-review-rating{display:block;width:73px;height:16px;color:var(--accent)}
+.published-review-rating svg{display:block;width:100%;height:100%}
+.published-review-copy{display:grid;gap:4px;min-width:0;align-content:start}
+.published-review-copy strong{font:600 14px/20px var(--font)}
+.ab .published-review-copy p{font:400 13px/20px var(--font);white-space:pre-wrap}
+.ab .published-review-meta{font:400 12px/18px var(--font);margin-top:2px}
+@media(max-width:599px){.ab .published-review-card{min-height:126px}}
 /* Source 1002:9846/9847: 40px outlined star choices, 4px gap; keep real radios
    operable, no default selection, no change to validation/submission guards. */
 .ab .review-rating-options{gap:4px;flex-wrap:wrap}
