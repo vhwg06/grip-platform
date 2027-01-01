@@ -1,14 +1,58 @@
 """Actual Content Admin inventory, curation and semantic create chooser in disposable local services."""
-import os,uuid,datetime
+import os,uuid,datetime,base64,hashlib,struct,json
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
 base=os.environ['GRIP_TEST_WEB'].rstrip('/')
 assert urlsplit(base).hostname=='127.0.0.1'
 key=uuid.uuid4().hex[:8]
+visual_gaps=[]
+def emit_native_png(label,png):
+ """Temporary synthetic component-only native observation; remove logger before final delivery."""
+ dims=struct.unpack('>II',png[16:24]);digest=hashlib.sha256(png).hexdigest()
+ payload=base64.b64encode(png).decode('ascii');chunks=[payload[i:i+8000] for i in range(0,len(payload),8000)]
+ for i,chunk in enumerate(chunks,1):
+  print(f'W16_864_4368_PNG {label} {i}/{len(chunks)} sha256={digest} dimensions={dims[0]}x{dims[1]} base64={chunk}',flush=True)
+ return dims
+def search_visual(panel,query,width,phase):
+ # Actual relative source component, not full-screen pixel parity. Never
+ # hide an absent element or relax a visual assertion to pass.
+ geo=panel.evaluate(r"""root=>{
+  const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
+  const rgb=s=>{const a=s.match(/[\d.]+/g)?.map(Number);return a&&a.length>=3?a:null;};
+  const luminance=a=>a.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
+  function effectiveBackground(e){for(let p=e;p;p=p.parentElement)if(Number(getComputedStyle(p).opacity)!==1)return null;for(let p=e;p;p=p.parentElement){const c=getComputedStyle(p);if(c.backgroundImage!=='none'||Number(c.opacity)!==1)return null;const a=rgb(c.backgroundColor);if(!a)return null;if(a[3]===undefined||a[3]===1)return a;if(a[3]!==0)return null;}return null;}
+  function item(e){if(!e)return null;const c=getComputedStyle(e),fg=rgb(c.color),bg=effectiveBackground(e);let contrast=null;if(fg&&bg&&(fg[3]===undefined||fg[3]===1)){const a=luminance(fg),b=luminance(bg);contrast=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);}
+   return {text:e.textContent.trim(),rect:rect(e),fg:c.color,bg:c.backgroundColor,effectiveBg:bg,contrast,luminance:bg?luminance(bg):null,overflow:e.scrollWidth>e.clientWidth+1,clientWidth:e.clientWidth,scrollWidth:e.scrollWidth};}
+  return {viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,documentWidth:document.documentElement.scrollWidth,panel:item(root),heading:item(root.querySelector('h2')),query:item(root.querySelector('.inventory-search-query')),guidance:item(root.querySelector('.inventory-search-guidance')),clear:item(root.querySelector('button')),note:item(root.querySelector('.inventory-search-note'))};
+ }""")
+ missing=[k for k in ('heading','query','guidance','clear','note') if geo[k] is None]
+ reasons=[]
+ if missing:reasons.append('missing source hierarchy '+','.join(missing))
+ if geo['query'] and geo['query']['text']!=f'Tìm kiếm: “{query}”':reasons.append('query echo not exact literal')
+ if geo['guidance'] and geo['guidance']['text']!='Thử từ khóa khác hoặc xóa bộ lọc.':reasons.append('guidance text mismatch')
+ if geo['note'] and geo['note']['text']!='Không tìm kiếm theo ID nội bộ.':reasons.append('source lookup note absent/mismatch')
+ if geo['documentWidth']>width or geo['dpr']!=1 or geo['viewport'][0]!=width:reasons.append('responsive overflow or viewport/DPR mismatch')
+ for k in ('heading','query','guidance','clear','note'):
+  it=geo[k]
+  if it and (it['contrast'] is None or it['contrast']<4.5):reasons.append(k+' contrast below 4.5 or not measurable')
+  if it and (it['overflow'] or it['rect']['width']<=0 or it['rect']['height']<=0 or it['rect']['x']<geo['panel']['rect']['x']-1 or it['rect']['right']>geo['panel']['rect']['right']+1):reasons.append(k+' clipped or outside source panel')
+ if not missing:
+  ordered=[geo[k]['rect'] for k in ('heading','query','guidance','clear','note')]
+  if any(a['bottom']>b['y']+1 for a,b in zip(ordered,ordered[1:])):reasons.append('source region order/spacing')
+  if geo['guidance']['luminance'] is None or geo['panel']['luminance'] is None or geo['guidance']['luminance']>=geo['panel']['luminance'] or geo['guidance']['rect']['width']<geo['panel']['rect']['width']*.75 or geo['guidance']['rect']['height']<geo['clear']['rect']['height']*2:reasons.append('distinct inset guidance missing/too compressed')
+ if geo['clear'] and (geo['clear']['rect']['height']<40 or geo['clear']['luminance'] is None or geo['panel']['luminance'] is None or geo['clear']['luminance']>=geo['panel']['luminance']):reasons.append('dark primary clear/touch target')
+ if reasons:visual_gaps.append({'width':width,'phase':phase,'reasons':reasons})
+ print('W16 864:4368 ACTUAL '+json.dumps({'width':width,'phase':phase,'geometry':geo,'gaps':reasons},ensure_ascii=False),flush=True)
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ['GRIP_CHROMIUM'],args=['--no-sandbox'])
  staff=browser.new_context()
  assert staff.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
+ # Source 864:4368 raster is independently verified against its original SVG blob.
+ # Initial inventory is a separate real empty state, not search no-result.
+ empty_api=staff.request.get(base+'/api/v1/admin/content');assert empty_api.status==200 and empty_api.json()==[]
+ empty_page=staff.new_page();empty_page.goto(base+'/#/admin/content')
+ expect(empty_page.locator('.inventory-initial').get_by_role('heading',name='Chưa có nội dung nào',exact=True)).to_be_visible()
+ expect(empty_page.locator('.inventory-search-query')).to_have_count(0);empty_page.close()
  def draft(name,kind):
   doc={'slug':'inv-'+name+'-'+key,'title':'Synthetic '+name+' '+key,'summary':'Local inventory verification','kind':kind,'tags':['Không gian nhỏ'],'blocks':[{'kind':'paragraph','value':'Synthetic content'}],'seo_title':'','seo_description':''}
   r=staff.request.post(base+'/api/v1/admin/content',data=doc);assert r.status==200,('draft',r.status)
@@ -47,6 +91,47 @@ with sync_playwright() as pw:
   p.get_by_role('combobox',name='Trạng thái',exact=True).select_option('archived')
   expect(cards.filter(has_text=archived['title'])).to_be_visible()
   assert cards.count()==1
+  # Filter-only no-match stays distinct from a human-readable query.
+  status=p.get_by_role('combobox',name='Trạng thái',exact=True);kind=p.get_by_role('combobox',name='Loại',exact=True)
+  search=p.get_by_role('searchbox',name='Tìm theo tiêu đề hoặc slug',exact=True)
+  def canonical():
+   r=ctx.request.get(base+'/api/v1/admin/content');assert r.status==200
+   return sorted(r.json(),key=lambda x:x['id'])
+  before=canonical();writes=[]
+  def observe_write(req):
+   if req.method not in ('GET','HEAD','OPTIONS') and urlsplit(req.url).path.startswith('/api/v1/'):writes.append((req.method,urlsplit(req.url).path))
+  p.on('request',observe_write)
+  kind.select_option('guide')
+  panel=p.locator('.inventory-empty');expect(panel.get_by_role('heading',name='Không tìm thấy nội dung phù hợp.',exact=True)).to_be_visible()
+  expect(search).to_have_value('');expect(panel.locator('.inventory-search-query')).to_have_count(0)
+  expect(p.locator('.inventory-count')).to_have_text('0 nội dung')
+  panel.get_by_role('button',name='Xóa bộ lọc',exact=True).focus();p.keyboard.press('Enter')
+  expect(status).to_have_value('active');expect(kind).to_have_value('');expect(cards).to_have_count(3)
+  # Exact reference query against a genuinely existing published record.
+  status.select_option('published');expect(cards).to_have_count(1);expect(cards.filter(has_text=posted['title'])).to_be_visible()
+  for term in (posted['title'],posted['slug']):
+   search.fill(term);expect(cards).to_have_count(1);expect(cards.filter(has_text=posted['title'])).to_be_visible();expect(panel).to_have_count(0)
+  if width==390:p.set_viewport_size({'width':390,'height':620})
+  exact_query='đèn ngoài trời';search.fill(exact_query)
+  expect(panel.get_by_role('heading',name='Không tìm thấy nội dung phù hợp.',exact=True)).to_be_visible()
+  expect(p.locator('.inventory-count')).to_have_text('0 nội dung');expect(search).to_have_value(exact_query)
+  p.mouse.move(0,0)
+  if width==390:
+   png=panel.screenshot(animations='disabled');emit_native_png('actual',png)
+  search_visual(panel,exact_query,width,'exact-query')
+  clear=panel.get_by_role('button',name='Xóa bộ lọc',exact=True);expect(clear).to_be_visible();clear.focus();expect(clear).to_be_focused();p.keyboard.press('Enter')
+  expect(search).to_have_value('');expect(status).to_have_value('active');expect(cards).to_have_count(3);expect(cards.filter(has_text=posted['title'])).to_be_visible()
+  assert canonical()==before and not writes
+  # Treat markup-looking search input as literal and wrap a long word.
+  long_query='Đèn <em data-qa-search-injection>an toàn</em> '+('x'*240);search.fill(long_query)
+  expect(panel.get_by_role('heading',name='Không tìm thấy nội dung phù hợp.',exact=True)).to_be_visible()
+  expect(search).to_have_value(long_query);expect(panel.locator('[data-qa-search-injection]')).to_have_count(0);expect(p.locator('.inventory-count')).to_have_text('0 nội dung')
+  search_visual(panel,long_query,width,'long-literal')
+  clear.focus();p.keyboard.press('Enter');expect(search).to_have_value('');expect(status).to_have_value('active');expect(cards).to_have_count(3)
+  search.fill('   ');expect(cards).to_have_count(3);expect(panel).to_have_count(0);search.fill('')
+  assert canonical()==before and not writes;p.remove_listener('request',observe_write)
+  if width==390:p.set_viewport_size({'width':390,'height':1000})
+  print('PASS W16 exact/long search and distinct filter-only reset, canonical inventory unchanged, zero UI writes',width,flush=True)
   p.get_by_role('combobox',name='Trạng thái',exact=True).select_option('active')
   p.get_by_role('searchbox',name='Tìm theo tiêu đề hoặc slug',exact=True).fill('notfound-'+key)
   expect(p.get_by_role('heading',name='Không tìm thấy nội dung phù hợp.',exact=True)).to_be_visible()
@@ -71,3 +156,5 @@ with sync_playwright() as pw:
   print('PASS',width,'inventory desktop/mobile, lifecycle/schedule truth, filters, published curation rank, type choices',flush=True)
   ctx.close()
  browser.close()
+assert not visual_gaps, 'W16 source-relative search-no-result gaps: '+json.dumps(visual_gaps,ensure_ascii=False)
+print('PASS W16 864:4368 relative query hierarchy, dark clear, contrast, safe long literal and responsive controls',flush=True)
