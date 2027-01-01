@@ -5,7 +5,7 @@
  import {credentialChangeErrors} from './credential-change-validation';
  import Button from '../../lib/foundation/Button.svelte'; import Input from '../../lib/foundation/Input.svelte';
  import {savedSelections,refreshSavedSelections} from './selection-saved';import {myBusinesses,type Business} from './membership';import { onMount,tick } from 'svelte'; import * as data from './account-data'; import {viewer} from './session';
- import {api,LIVE, messageOf } from './api'; import { signOut, type Person } from './session'; import { savedIds,refreshSaved } from './saved';import {orders as demoOrders} from '../commerce/cart';import {statusLabel} from '../commerce/order-view';import {orderPagePath,mergeOrderPage,RECENT_ORDER_SIZE,type OrderPage} from '../commerce/order-pagination';import {formatPrice} from '../storefront/catalog';
+ import {api,LIVE, ApiError, messageOf } from './api'; import { signOut, type Person } from './session'; import { savedIds,refreshSaved } from './saved';import {orders as demoOrders} from '../commerce/cart';import {statusLabel} from '../commerce/order-view';import {orderPagePath,mergeOrderPage,RECENT_ORDER_SIZE,type OrderPage} from '../commerce/order-pagination';import {formatPrice} from '../storefront/catalog';
  import { loadValue, saveValue, isRecord } from './storage';
  import Membership from './Membership.svelte';
  let {url,person}:{url:URL;person:Person}=$props();
@@ -39,15 +39,33 @@
  let credentialErrors=$derived(credentialChangeErrors(oldPassword,newPassword));
  function clearCredentialDraft(){oldPassword='';newPassword='';credentialAttempted=false;}
  function toggleCredentialEdit(){if(busy)return;clearCredentialDraft();credentialActionError='';securityNote='';editCredential=!editCredential;}
- $effect(()=>{if(section!=='security'){editCredential=false;clearCredentialDraft();}});
+ const credentialOwner=$derived(person.id);
+ let credentialVisit=0;
+ // A credential acknowledgement belongs only to its original account visit.
+ // Refreshing the same account's viewer object must not reset this editor.
+ $effect(()=>{void section;void credentialOwner;credentialVisit++;editCredential=false;clearCredentialDraft();credentialActionError='';securityNote='';return()=>{credentialVisit++;};});
  async function changePassword(e:SubmitEvent){
   e.preventDefault();if(!LIVE||busy)return;credentialAttempted=true;credentialActionError='';securityNote='';
   if(credentialErrors.current||credentialErrors.next){
    const form=e.currentTarget as HTMLFormElement;await tick();form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();return;
   }
+  const owner=credentialOwner,visit=credentialVisit;
+  const current=()=>section==='security'&&credentialOwner===owner&&credentialVisit===visit;
   busy=true;
-  try{await api('/me/password','POST',{current_password:oldPassword,new_password:newPassword});editCredential=false;securityNote='Đã đổi mật khẩu và cập nhật phiên đăng nhập.'}
-  catch(e){credentialActionError=messageOf(e)}finally{busy=false;clearCredentialDraft();}
+  try{await api('/me/password','POST',{current_password:oldPassword,new_password:newPassword});if(current()){editCredential=false;securityNote='Đã đổi mật khẩu và cập nhật phiên đăng nhập.';}}
+  catch(e){
+   if(!current())return;
+   clearCredentialDraft();
+   let message=messageOf(e);
+   // This endpoint uses 401 for both wrong current credentials and expired
+   // sessions. Only a fresh read of the same owner proves the former.
+   if(e instanceof ApiError&&e.status===401){
+    try{const verified=await api<Pick<Person,'id'>>('/me');
+     message=verified?.id===owner?'Mật khẩu hiện tại chưa đúng. Vui lòng thử lại.':'Phiên đăng nhập đã thay đổi. Vui lòng đăng nhập lại.';
+    }catch(check){if(!(check instanceof ApiError&&check.status===401))message='Chưa xác nhận được phiên đăng nhập. Vui lòng thử lại.';}
+   }
+   if(current())credentialActionError=message;
+  }finally{busy=false;if(current())clearCredentialDraft();}
  }
  let businesses=$state<Business[]>([]),activeBusinesses=$derived(businesses.filter(b=>b.status==='active'));
  let currentAddress=$derived(addresses.find(x=>x.primary));
