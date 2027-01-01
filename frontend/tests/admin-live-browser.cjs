@@ -18,14 +18,16 @@ const assert = require('node:assert/strict');
     await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();
     await page.getByRole('heading',{name:'Sản phẩm',exact:true}).waitFor();
     await page.goto(base+'#/admin/references/new');
-    await page.getByLabel('Loại bản ghi').selectOption('definition');
+    // The group navigation landmark and the form field share this label.
+    const recordType=page.getByRole('combobox',{name:/^Loại bản ghi/});
+    await recordType.selectOption('definition');
     await page.getByLabel('Mã ổn định').fill('test-width-ui');
     await page.getByLabel('Tên hiển thị').fill('Chiều rộng kiểm thử');
     await page.getByLabel('Kiểu giá trị').selectOption('number');
     await page.getByRole('button',{name:'Lưu thay đổi'}).click();
     await page.getByRole('heading',{name:'Chiều rộng kiểm thử'}).waitFor();
     await page.goto(base+'#/admin/references/new');
-    await page.getByLabel('Loại bản ghi').selectOption('pack');
+    await recordType.selectOption('pack');
     await page.getByLabel('Mã ổn định').fill('test-pack-ui');
     await page.getByLabel('Tên hiển thị').fill('Bộ kiểm thử');
     await page.getByLabel('Đơn vị bán',{exact:true}).fill('Bộ');
@@ -53,7 +55,9 @@ const assert = require('node:assert/strict');
     await page.getByLabel('Vai trò').selectOption('size');
     await page.getByLabel('Giá trị độ dài (phân cách dấu phẩy)').fill('200,300');
     await page.getByRole('button',{name:'Lưu nhóm'}).click();
-    await page.getByText('200 mm · 300 mm',{exact:true}).waitFor();
+    const widthGroup=page.locator('.dimension-row').filter({has:page.getByText('Chiều rộng kiểm thử',{exact:true})});
+    for(const value of ['200 mm','·','300 mm'])await widthGroup.getByText(value,{exact:true}).waitFor();
+    assert.deepEqual(await widthGroup.locator('.dimension-chip').allTextContents(),['200 mm','300 mm']);
     await page.getByRole('button',{name:'Xem trước tổ hợp'}).click();
     await page.getByLabel('200 mm · Mới').check();
     await page.getByRole('button',{name:'Tạo 1 phiên bản đã chọn'}).click();
@@ -65,17 +69,25 @@ const assert = require('node:assert/strict');
     await page.getByRole('button',{name:'Lưu thư viện ảnh',exact:true}).click();
     await page.getByText('Đã lưu ảnh.',{exact:true}).waitFor();
 
-    await page.getByLabel('Giá bán (₫)',{exact:true}).fill('500000');
-    await page.getByLabel('Tồn kho từ dịch vụ thương mại').fill('2');
-    await page.getByLabel('Hoạt động',{exact:true}).check();
-    await page.getByLabel('Phiên bản mặc định',{exact:true}).check();
-    await page.getByRole('button',{name:'Lưu phiên bản'}).click();
+    const saveSelling=async()=>{
+      await page.getByLabel('Giá bán (₫)',{exact:true}).fill('500000');
+      await page.getByLabel('Tồn kho từ dịch vụ thương mại').fill('2');
+      await page.getByLabel('Hoạt động',{exact:true}).check();
+      await page.getByLabel('Phiên bản mặc định',{exact:true}).check();
+      await page.getByRole('button',{name:'Lưu phiên bản'}).click();
+    };
+    // The product gallery write changes the schema revision captured when the selling editor opened.
+    await saveSelling();
+    const stale=page.getByRole('alert').filter({hasText:'Phiên bản đã thay đổi. Tải lại và chỉnh sửa lại.'});
+    await stale.getByRole('button',{name:'Tải lại',exact:true}).click();
+    await page.getByRole('button',{name:'Chỉnh sửa phiên bản',exact:true}).click();
+    await saveSelling();
     await page.getByText('500.000',{exact:false}).first().waitFor();
     await page.getByLabel('Chọn phiên bản',{exact:true}).check();
     await page.locator('.bulk select').first().selectOption('pack');
     await page.locator('.bulk select').nth(1).selectOption({label:'Bộ kiểm thử (2 Chiếc)'});
     await page.getByRole('button',{name:'Áp dụng cho 1 phiên bản'}).click();
-    await page.getByText('Quy cách bán: Bộ kiểm thử',{exact:true}).waitFor();
+    await page.locator('.variant-record').filter({has:page.getByText('200 mm',{exact:true})}).getByText('Quy cách bán: Bộ kiểm thử · 2 Chiếc/Bộ',{exact:true}).waitFor();
     await page.getByRole('button',{name:'Xem trước',exact:true}).click();
     await page.getByRole('heading',{name:'Xem trước cửa hàng'}).waitFor();
     await page.locator('.preview').getByText('500.000',{exact:false}).first().waitFor();
@@ -101,11 +113,53 @@ const assert = require('node:assert/strict');
     await operatorPage.getByRole('button',{name:'Đăng nhập',exact:true}).click();
     await operatorPage.locator('.operator').getByText('Operator QA',{exact:true}).waitFor();
     await operatorPage.locator('.operator').getByText('Quản trị',{exact:true}).waitFor();
-    await operatorPage.getByRole('button',{name:'Đăng xuất',exact:true}).click();await operatorPage.locator('.operator').waitFor({state:'detached'});await operatorContext.close();
-    await page.getByLabel('Vai trò').selectOption('support');
-    await page.getByRole('button',{name:'Lưu thay đổi',exact:true}).click();
-    await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
-    await page.getByText(/LAST_ACTIVE_ADMIN/).waitFor();
+    // Products expose the session controls inside the administrative disclosure.
+    const menu=operatorPage.locator('details').filter({has:operatorPage.locator('summary').getByText('Menu quản trị',{exact:true})});
+    await menu.locator('summary').getByText('Menu quản trị',{exact:true}).click();
+    assert.equal(await menu.evaluate(el=>el.open),true);
+    await menu.getByRole('button',{name:'Đăng xuất',exact:true}).click();
+    await operatorPage.locator('.operator').waitFor({state:'detached'});
+    await operatorPage.getByRole('heading',{name:'Đăng nhập quản trị'}).waitFor();
+    await operatorContext.close();
+    // CI provisions a named synthetic administrator before each isolated scenario.
+    // Establish the actual last-admin precondition through authorized API writes,
+    // never touching unknown principals, and restore the seed in finally.
+    const principalsUrl=base+'api/v1/admin/staff-principals';
+    const principals=async()=>{
+      const r=await page.request.get(principalsUrl);assert.equal(r.status(),200);return r.json();
+    };
+    const setActive=async(principal,active)=>{
+      const r=await page.request.patch(principalsUrl+'/'+principal.id,{data:{revision:principal.revision,active}});
+      assert.equal(r.status(),200);const updated=await r.json();
+      assert.equal(updated.active,active);assert.equal(updated.role,principal.role);return updated;
+    };
+    const activeAdmins=rows=>rows.filter(r=>r.role==='admin'&&r.active);
+    const before=await principals();
+    const operator=before.find(r=>r.email==='operator-ui@example.test');
+    assert.ok(operator?.active&&operator.role==='admin');
+    const otherAdmins=activeAdmins(before).filter(r=>r.id!==operator.id);
+    assert.ok(otherAdmins.length<=1,'Only the disposable CI seed may be temporarily changed');
+    const seed=otherAdmins[0];
+    if(seed){assert.equal(seed.email,'ci-admin@example.test');assert.equal(seed.email,process.env.QA_STAFF_EMAIL);assert.equal(seed.display_name,'QA admin');}
+    try {
+      if(seed)await setActive(seed,false);
+      assert.deepEqual(activeAdmins(await principals()).map(r=>r.id),[operator.id]);
+      await page.getByRole('button',{name:'Thay đổi quyền truy cập',exact:true}).click();
+      await page.getByLabel('Vai trò').selectOption('support');
+      await page.getByRole('button',{name:'Lưu thay đổi',exact:true}).click();
+      const blocked=page.waitForResponse(r=>r.url()===principalsUrl+'/'+operator.id&&r.request().method()==='PATCH');
+      await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
+      assert.equal((await blocked).status(),409);
+      await page.getByRole('alert').getByText(/LAST_ACTIVE_ADMIN/).waitFor();
+      assert.deepEqual((await principals()).find(r=>r.id===operator.id),operator);
+    } finally {
+      if(seed){
+        const current=(await principals()).find(r=>r.id===seed.id);
+        assert.equal(current.role,seed.role);
+        if(!current.active)await setActive(current,true);
+        assert.ok(activeAdmins(await principals()).some(r=>r.id===seed.id));
+      }
+    }
     await page.goto(base+'#/admin/access/new');
     await page.getByLabel('Tên hiển thị').fill('Support QA');
     await page.getByLabel('Email',{exact:true}).fill('support-ui@example.test');
@@ -122,6 +176,7 @@ const assert = require('node:assert/strict');
     await support.getByRole('button',{name:'Đăng nhập',exact:true}).click();
     await support.getByRole('heading',{name:'Khách hàng',exact:true}).waitFor();
     await support.locator('.operator').getByText('Support QA',{exact:true}).waitFor();await support.locator('.operator').getByText('Hỗ trợ',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Thay đổi quyền truy cập',exact:true}).click();
     await page.getByLabel('Vai trò').selectOption('admin');
     await page.getByRole('button',{name:'Lưu thay đổi',exact:true}).click();
     await page.getByRole('button',{name:'Xác nhận',exact:true}).click();

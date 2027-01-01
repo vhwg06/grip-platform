@@ -97,13 +97,13 @@
   .sign-in-primary{display:grid;grid-template-columns:112px 130px auto;align-items:center;font:var(--label);color:var(--muted)}
   .sign-in-primary a,.sign-in-account{white-space:nowrap}
   .sign-in-primary a:hover,.sign-in-account:hover{color:var(--accent)}
-  .sign-in-account{margin-left:auto;font:var(--label);padding:12px 0;color:var(--muted)}
+  .sign-in-account{margin-left:auto;font:var(--label);padding:12px 0;color:var(--accent)}
   .sign-in-back{display:none}
   @media(max-width:800px){
     .sign-in-bar{padding:0 20px;justify-content:space-between}
     .sign-in-bar .brand{flex:0 1 auto}
     .sign-in-primary,.sign-in-account{display:none}
-    .sign-in-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:82px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--subtle);color:var(--muted);font:var(--label);text-decoration:none}
+    .sign-in-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:82px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--subtle);color:var(--accent);font:var(--label);text-decoration:none}
   }
   .checkout-bar{display:flex;align-items:center;height:63px;max-width:1440px;margin:auto;padding:0 32px;gap:54px;font:var(--label)}
   .checkout-label{color:var(--accent)}

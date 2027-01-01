@@ -129,3 +129,21 @@
  /* The same catalog exit is already in the focused header at these widths. */
  .ab.auth-grid.focused-sign-in .auth-card .auth-back{display:none}
 }
+
+
+/* Native default sign-in 838:1442 / 840:2057: align local text/colour roles
+   to the original frames without changing control bounds or contextual Auth. */
+.ab.auth-grid.focused-sign-in .auth-context{background:var(--subtle)}
+.ab.auth-grid.focused-sign-in .auth-context h2{margin-bottom:28px}
+.ab.auth-grid.focused-sign-in .auth-context p{margin-bottom:11px}
+.ab.auth-grid.focused-sign-in .auth-context small{font-size:14px;line-height:20px;font-weight:400}
+.ab.auth-grid.focused-sign-in .auth-context ul{margin-top:64px;font-size:14px;line-height:22px}
+.ab.auth-grid.focused-sign-in .auth-card .auth-back{font:500 13px/24px var(--font)}
+.ab.auth-grid.focused-sign-in .auth-card h1{font-size:28px;position:relative;top:-2px}
+.ab.auth-grid.focused-sign-in .auth-card input{padding-left:14px;padding-bottom:4px}
+.ab.auth-grid.focused-sign-in .auth-card input::placeholder{color:var(--muted);opacity:1}
+.ab.auth-grid.focused-sign-in .auth-card .auth-reveal{right:30px}
+.ab.auth-grid.focused-sign-in .auth-card .auth-pass input{padding-right:76px}
+@media(max-width:800px){
+ .ab.auth-grid.focused-sign-in .auth-card h1{font-size:26px}
+}
