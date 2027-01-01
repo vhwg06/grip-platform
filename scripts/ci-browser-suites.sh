@@ -89,6 +89,9 @@ retain_wave16_evidence() {
                 saved-create-1440-source.png saved-create-1440-actual.png
                 saved-create-390-source.png saved-create-390-actual.png
                 saved-create-native-evidence.json
+                named-empty-1440-source.png named-empty-1440-actual.png
+                named-empty-390-source.png named-empty-390-actual.png
+                named-empty-native-evidence.json
             ) ;;
         tests/saved-rename-browser.py)
             component=saved-rename

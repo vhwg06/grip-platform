@@ -359,4 +359,134 @@ with sync_playwright() as pw:
  assert not errors,errors
  print('PASS CNT-BLK-001/CAT-002/REL-001/REL-002','390 semantic product set and published-only related picker, exact ordered DTO and private preview; 390/1440 public canonical cards and independent child; no unintended writes',flush=True)
  anon.close();ctx.close()
+ # CNT-REL-003: public read-time eligibility follows the referenced
+ # content's publication lifecycle without rewriting the parent snapshot.
+ # A separate parent and two published children avoid disturbing the
+ # normal authoring journey above. All fixture mutations are staff API.
+ ctx=browser.new_context(timezone_id='Asia/Bangkok')
+ assert ctx.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
+ anon=browser.new_context()
+ def lifecycle_article(role,blocks):
+  row=staff_json('POST','/admin/content',{'title':'Synthetic related lifecycle '+role+' '+key,
+   'slug':'rel-lifecycle-'+role+'-'+key,'kind':'article','summary':'Synthetic isolated related lifecycle fixture',
+   'tags':[],'blocks':blocks,'seo_title':'','seo_description':''})
+  assert row['status']=='draft' and row['blocks']==blocks
+  live=staff_json('POST','/admin/content/'+row['id']+'/publish',{'revision':row['revision']})
+  assert live['id']==row['id'] and live['status']=='published' and live['revision']==row['revision']+1
+  assert live['blocks']==blocks and live['has_draft_changes'] is False
+  return live
+ target_body='Synthetic withdrawal target body '+key
+ control_body='Synthetic surviving related body '+key
+ life_parent_body='Synthetic related lifecycle parent body '+key
+ target=lifecycle_article('target',[{'kind':'paragraph','value':target_body}])
+ control=lifecycle_article('control',[{'kind':'paragraph','value':control_body}])
+ life_blocks=[{'kind':'paragraph','value':life_parent_body},{'kind':'related','value':target['id']},
+  {'kind':'related','value':control['id']}]
+ life_parent=lifecycle_article('parent',life_blocks)
+ assert len({target['id'],control['id'],life_parent['id']})==3
+ def content_path(row):return '/content/'+row['slug']
+ def staff_path(row):return '/admin/content/'+row['id']
+ target_public=guest_json(content_path(target))
+ control_public=guest_json(content_path(control))
+ life_parent_public=guest_json(content_path(life_parent))
+ assert life_parent_public['blocks']==life_blocks
+ assert target_public['blocks']==target['blocks'] and control_public['blocks']==control['blocks']
+ def public_members(rows,eligible):
+  for dto in (life_parent_public,control_public):
+   assert [r for r in rows if r['id']==dto['id'] or r['slug']==dto['slug']]==[dto]
+  assert [r for r in rows if r['id']==target_public['id'] or r['slug']==target_public['slug']]==([target_public] if eligible else [])
+ def stable_related_state(eligible):
+  assert staff_json('GET',staff_path(life_parent))==life_parent
+  assert staff_json('GET',staff_path(control))==control
+  assert staff_json('GET',staff_path(target))==target
+  assert guest_json(content_path(life_parent))==life_parent_public
+  assert guest_json(content_path(control))==control_public
+  if eligible:
+   assert guest_json(content_path(target))==target_public
+  else:
+   assert anon.request.get(base+'/api/v1'+content_path(target)).status==404
+  public_members(guest_json('/content'),eligible)
+ def transition_related(previous,operation,status):
+  current=staff_json('POST',staff_path(previous)+'/'+operation,{'revision':previous['revision']})
+  assert current['id']==previous['id'] and current['status']==status and current['revision']==previous['revision']+1
+  assert all(current[k]==previous[k] for k in ('slug','title','kind','summary','tags','blocks','seo_title','seo_description'))
+  assert current['has_draft_changes'] is (status!='published')
+  return current
+ def check_related_browser(phase,eligible):
+  stable_related_state(eligible)
+  for width in (390,1440):
+   guest_ctx=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
+   try:
+    page=guest_ctx.new_page();page.set_default_timeout(12000)
+    guest_errors=[];guest_writes=[]
+    page.on('pageerror',lambda error:guest_errors.append(str(error)))
+    def observe_guest(req):
+     path=urlsplit(req.url).path
+     if path.startswith('/api/v1/') and req.method not in ('GET','HEAD','OPTIONS'):
+      guest_writes.append((req.method,path))
+    guest_ctx.on('request',observe_guest)
+    def expect_current_list(response):
+     return response.request.method=='GET' and urlsplit(response.url).path=='/api/v1/content'
+    def navigate_current(action):
+     with page.expect_response(expect_current_list) as response:action()
+     assert response.value.status==200
+     public_members(response.value.json(),eligible)
+    def check_width():
+     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),(phase,width)
+    def check_parent():
+     expect(page.get_by_role('heading',name=life_parent['title'],exact=True)).to_be_visible()
+     expect(page.get_by_text(life_parent_body,exact=True)).to_be_visible()
+     cards=page.locator('.related-grid .editorial-card')
+     expected=[target,control] if eligible else [control]
+     expect(cards).to_have_count(len(expected))
+     for i,row in enumerate(expected):
+      expect(cards.nth(i)).to_be_visible()
+      link=cards.nth(i).get_by_role('link',name=row['title'],exact=True)
+      expect(link).to_be_visible()
+      expect(link).to_have_attribute('href','#'+content_path(row))
+     expect(page.get_by_text(target_body,exact=True)).to_have_count(0)
+     expect(page.get_by_text(control_body,exact=True)).to_have_count(0)
+     if not eligible:
+      expect(page.get_by_role('link',name=target['title'],exact=True)).to_have_count(0)
+      expect(page.locator('a[href="#'+content_path(target)+'"]')).to_have_count(0)
+     check_width()
+    parent_url=base+'/#'+content_path(life_parent)
+    navigate_current(lambda:page.goto(parent_url));check_parent()
+    control_link=page.locator('.related-grid').get_by_role('link',name=control['title'],exact=True)
+    navigate_current(control_link.click)
+    expect(page).to_have_url(base+'/#'+content_path(control))
+    expect(page.get_by_role('heading',name=control['title'],exact=True)).to_be_visible()
+    expect(page.get_by_text(control_body,exact=True)).to_be_visible()
+    expect(page.get_by_text(life_parent_body,exact=True)).to_have_count(0)
+    expect(page.get_by_text(target_body,exact=True)).to_have_count(0)
+    check_width()
+    if eligible:
+     navigate_current(lambda:page.goto(parent_url));check_parent()
+     target_link=page.locator('.related-grid').get_by_role('link',name=target['title'],exact=True)
+     navigate_current(target_link.click)
+     expect(page).to_have_url(base+'/#'+content_path(target))
+     expect(page.get_by_role('heading',name=target['title'],exact=True)).to_be_visible()
+     expect(page.get_by_text(target_body,exact=True)).to_be_visible()
+     expect(page.get_by_text(life_parent_body,exact=True)).to_have_count(0)
+     expect(page.get_by_text(control_body,exact=True)).to_have_count(0)
+    else:
+     navigate_current(lambda:page.goto(base+'/#'+content_path(target)))
+     expect(page.get_by_role('heading',name='Nội dung không khả dụng',exact=True)).to_be_visible()
+     back=page.get_by_role('link',name='Trở lại Ý tưởng',exact=True)
+     expect(back).to_be_visible();expect(back).to_have_attribute('href','#/content')
+     expect(page.get_by_text(target_body,exact=True)).to_have_count(0)
+     expect(page.get_by_text(target['title'],exact=True)).to_have_count(0)
+    check_width()
+    assert not guest_errors and not guest_writes,(phase,width,guest_errors,guest_writes)
+   finally:guest_ctx.close()
+  stable_related_state(eligible)
+ check_related_browser('initial published',True)
+ target=transition_related(target,'unpublish','unpublished')
+ check_related_browser('withdrawn',False)
+ target=transition_related(target,'publish','published')
+ check_related_browser('republished',True)
+ target=transition_related(target,'archive','archived')
+ check_related_browser('archived',False)
+ print('PASS CNT-REL-003','390/1440 real public eligibility at initial, unpublish, republish and archive; authored related order and surviving control, unavailable direct route, immutable parent/control, no guest writes',flush=True)
+ anon.close();ctx.close()
  browser.close()
