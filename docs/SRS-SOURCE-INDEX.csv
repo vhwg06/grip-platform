@@ -670,9 +670,9 @@ docs/srs/Content/02-grip-content-srs.md,633,CNT-SEO-001,CNT-SEO-001 — Unique p
 docs/srs/Content/02-grip-content-srs.md,639,CNT-SEO-002,CNT-SEO-002 — SEO metadata,spec / reconciliation / governance,coverage-content-srs.csv#CNT-SEO-002,worker evidence linked; review actual status
 docs/srs/Content/02-grip-content-srs.md,653,CNT-SEO-003,CNT-SEO-003 — Unpublished content,spec / reconciliation / governance,coverage-content-srs.csv#CNT-SEO-003,worker evidence linked; review actual status
 docs/srs/Content/02-grip-content-srs.md,661,02-grip-content-srs:L661,16. Accessibility requirements,spec / reconciliation / governance,coverage-content-srs.csv#02-grip-content-srs §16,worker evidence linked; review actual status
-docs/srs/Content/02-grip-content-srs.md,663,CNT-A11Y-001,CNT-A11Y-001 — Informative media,spec / reconciliation / governance,,open: no direct obligation mapping
-docs/srs/Content/02-grip-content-srs.md,671,CNT-A11Y-002,CNT-A11Y-002 — Heading semantics,spec / reconciliation / governance,,open: no direct obligation mapping
-docs/srs/Content/02-grip-content-srs.md,679,CNT-A11Y-003,CNT-A11Y-003 — Link meaning,spec / reconciliation / governance,,open: no direct obligation mapping
+docs/srs/Content/02-grip-content-srs.md,663,CNT-A11Y-001,CNT-A11Y-001 — Informative media,spec / reconciliation / governance,coverage-content-srs.csv#CNT-A11Y-001,worker evidence linked; review actual status
+docs/srs/Content/02-grip-content-srs.md,671,CNT-A11Y-002,CNT-A11Y-002 — Heading semantics,spec / reconciliation / governance,coverage-content-srs.csv#CNT-A11Y-002,worker evidence linked; review actual status
+docs/srs/Content/02-grip-content-srs.md,679,CNT-A11Y-003,CNT-A11Y-003 — Link meaning,spec / reconciliation / governance,coverage-content-srs.csv#CNT-A11Y-003,worker evidence linked; review actual status
 docs/srs/Content/02-grip-content-srs.md,687,02-grip-content-srs:L687,17. Admin — Content inventory,spec / reconciliation / governance,coverage-content-srs.csv#02-grip-content-srs §17,worker evidence linked; review actual status
 docs/srs/Content/02-grip-content-srs.md,689,CNT-ADM-LST-001,CNT-ADM-LST-001 — Content list,spec / reconciliation / governance,coverage-content-srs.csv#CNT-ADM-LST-001,worker evidence linked; review actual status
 docs/srs/Content/02-grip-content-srs.md,707,CNT-ADM-LST-002,CNT-ADM-LST-002 — Search,spec / reconciliation / governance,coverage-content-srs.csv#CNT-ADM-LST-002,worker evidence linked; review actual status

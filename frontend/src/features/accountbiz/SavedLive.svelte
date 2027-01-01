@@ -25,6 +25,18 @@
  let nameError=$state('');
  async function openCreate(){if(busy||loading||share||!beginNameAction('create'))return;mode='create';title='';nameError='';const opened=nameFormIntent;await tick();if(opened&&nameFormIntent===opened&&isSavedActorCurrent(opened.actor)&&writeVisit.current(opened.visit,location.hash)&&rawMatchesRendered(location.hash))createPanel?.querySelector('input')?.focus();}
  async function closeCreate(){if(busy)return;nameFormIntent=undefined;mode='';title='';nameError='';await tick();createTrigger?.focus();}
+ let renameTrigger=$state<HTMLButtonElement>(),renamePanel=$state<HTMLDivElement>();
+ function currentRenameVisit(intent:NonNullable<typeof nameFormIntent>){return active&&isSavedActorCurrent(intent.actor)&&writeVisit.current(intent.visit,location.hash)&&rawMatchesRendered(location.hash)}
+ async function openRename(){
+  if(busy||loading||!beginNameAction('rename'))return;
+  mode='rename';nameError='';title=linked?.name??'';const opened=nameFormIntent;
+  await tick();if(opened&&nameFormIntent===opened&&currentRenameVisit(opened))renamePanel?.querySelector('input')?.focus();
+ }
+ async function closeRename(){
+  if(busy||mode!=='rename')return;const opened=nameFormIntent,trigger=renameTrigger;
+  nameFormIntent=undefined;mode='';title='';nameError='';
+  await tick();if(opened&&currentRenameVisit(opened)&&trigger?.isConnected&&!trigger.disabled&&document.activeElement===document.body)trigger.focus();
+ }
  let shareTrigger=$state<HTMLButtonElement>(),copyNotice=$state(''),copyBusy=$state(false);
  function openShare(){if(busy||loading||!linked||share)return;copyNotice='';mode='share';}
  async function closeShare(){if(busy)return;mode='';copyNotice='';await tick();shareTrigger?.focus();}
@@ -107,10 +119,19 @@
   if(busy||!intent||!action||uiActorGeneration!==ticket.generation||!isSavedActorCurrent(intent.actor)||!writeVisit.current(intent.visit,location.hash)||!rawMatchesRendered(location.hash)||!sameSavedNameAction(intent.action,action))return;
   const input=savedListNameInput(title);
   if(!input.ok){nameError=input.message;const form=e.currentTarget as HTMLFormElement;await tick();if(active&&form.isConnected&&isSavedActorCurrent(ticket)&&writeVisit.current(intent.visit,location.hash)&&rawMatchesRendered(location.hash))form.querySelector<HTMLInputElement>('input[name="saved-list-name"]')?.focus();return;}
-  nameError='';const name=input.name;await mutate(async redirect=>{
-  if(action.kind==='create'){const created=await api<{id:string}>(base,'POST',{name});redirect('/saved?list='+created.id)}
-  else if(action.kind==='copy'){const created=await api<{id:string}>('/engagement/shared/'+encodeURIComponent(action.share)+'/copy','POST',{name});redirect('/saved?list='+created.id)}
-  else{await api(base+'/'+encodeURIComponent(action.id),'PATCH',{name})}})}
+  nameError='';const name=input.name,openedPanel=action.kind==='rename'?renamePanel:undefined,trigger=renameTrigger;
+  let restoreFocus=!!openedPanel?.contains(document.activeElement);
+  const focusMoved=(event:FocusEvent)=>{if(event.target instanceof Node&&event.target!==document.body&&!openedPanel?.contains(event.target))restoreFocus=false};
+  if(restoreFocus)document.addEventListener('focusin',focusMoved);
+  try{
+   await mutate(async redirect=>{
+    if(action.kind==='create'){const created=await api<{id:string}>(base,'POST',{name});redirect('/saved?list='+created.id)}
+    else if(action.kind==='copy'){const created=await api<{id:string}>('/engagement/shared/'+encodeURIComponent(action.share)+'/copy','POST',{name});redirect('/saved?list='+created.id)}
+    else{await api(base+'/'+encodeURIComponent(action.id),'PATCH',{name})}
+   });
+   if(action.kind==='rename'&&mode===''){await tick();if(restoreFocus&&currentRenameVisit(intent)&&trigger?.isConnected&&!trigger.disabled&&document.activeElement===document.body)trigger.focus()}
+  }finally{if(openedPanel)document.removeEventListener('focusin',focusMoved)}
+ }
 </script>
 <section class="ab saved-hub">
  <header class="hub-head"><h1>{share?'Danh sách được chia sẻ':'Đã lưu'}</h1>
@@ -124,7 +145,7 @@
  {#if (share?remote:linked)}<header class="list-head"><div><h2><span class="mobile-copy">Sản phẩm trong&nbsp;</span>{share?remote?.name:linked?.is_default?'Đã lưu':linked?.name}</h2><small>{selections.length} sản phẩm</small></div>
  {#if linked&&!share}<button class="action" aria-expanded={manage} onclick={()=>manage=!manage}>{manage?'Đóng quản lý':'Xem danh sách'}</button>
  {:else if remote&&$viewer}<Button variant="secondary" onclick={()=>{if(beginNameAction('copy')){mode='copy';nameError='';title=(remote?.name??'Danh sách')+' (bản sao)'}}}>Sao chép danh sách</Button>{:else if remote}<a href={'#/account/sign-in?returnTo='+encodeURIComponent('/saved?share='+share)} class="cta secondary">Đăng nhập để sao chép danh sách</a>{/if}</header>{/if}
- {#if manage&&linked&&!share}<div class="row list-management"><button bind:this={shareTrigger} class="link" aria-expanded={mode==='share'} disabled={busy||loading} onclick={openShare}>Chia sẻ</button>{#if !linked.is_default}<button class="link" disabled={busy||loading} onclick={()=>{if(beginNameAction('rename')){mode='rename';nameError='';title=linked?.name??''}}}>Đổi tên</button><button bind:this={deleteTrigger} class="link" aria-expanded={mode==='delete'} disabled={busy||loading} onclick={openDelete}>Xóa danh sách</button>{/if}</div>{/if}
+ {#if manage&&linked&&!share}<div class="row list-management"><button bind:this={shareTrigger} class="link" aria-expanded={mode==='share'} disabled={busy||loading} onclick={openShare}>Chia sẻ</button>{#if !linked.is_default}<button bind:this={renameTrigger} class="link" aria-expanded={mode==='rename'} disabled={busy||loading} onclick={openRename}>Đổi tên</button><button bind:this={deleteTrigger} class="link" aria-expanded={mode==='delete'} disabled={busy||loading} onclick={openDelete}>Xóa danh sách</button>{/if}</div>{/if}
  {#if mode==='create'&&!share}<div bind:this={createPanel} role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="create-list-heading" aria-describedby="create-list-privacy" class="saved-create-panel saved-state-panel" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeCreate();}}}>
  <small class="state-eyebrow">TẠO DANH SÁCH</small><h2 id="create-list-heading">Tạo danh sách mới</h2>
  <p class="state-helper">Tên danh sách giúp bạn gom sản phẩm theo ý định.</p>
@@ -134,7 +155,15 @@
   <small id="create-list-privacy" class="state-privacy">Riêng tư theo mặc định</small>
   <div class="create-list-actions"><button type="button" disabled={busy} onclick={closeCreate}>Hủy</button><button type="submit" disabled={busy||!savedListNameText(title)}>Tạo danh sách</button></div>
  </form></div>
- {:else if ['copy','rename'].includes(mode)}<form class="panel subtle stack" novalidate onsubmit={submitName}><Input label="Tên danh sách" name="saved-list-name" required bind:value={title} error={nameError} oninput={()=>nameError=''}/>{#if nameError}<p class="grip-sr" role="alert">{nameError}</p>{/if}<div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>{nameFormIntent=undefined;mode='';nameError=''}}>Hủy</Button></div></form>
+ {:else if mode==='rename'&&linked&&!share&&!linked.is_default}<div bind:this={renamePanel} role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="rename-list-heading" class="saved-rename-dialog" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeRename();}}}>
+ <h3 id="rename-list-heading" aria-label="Đổi tên danh sách">ĐỔI TÊN</h3>
+ <form class="rename-list-form" novalidate onsubmit={submitName}>
+  <div class="rename-name-field"><Input label="Tên danh sách" name="saved-list-name" required bind:value={title} error={nameError} oninput={()=>nameError=''} disabled={busy}/></div>
+  {#if nameError}<p class="grip-sr" role="alert">{nameError}</p>{/if}
+  <button class="rename-submit" type="submit" disabled={busy}><span class="desktop-copy">Lưu thay đổi</span><span class="mobile-copy">Lưu</span></button>
+  <button class="rename-cancel" type="button" disabled={busy} onclick={closeRename}>Hủy</button>
+ </form></div>
+ {:else if mode==='copy'}<form class="panel subtle stack" novalidate onsubmit={submitName}><Input label="Tên danh sách" name="saved-list-name" required bind:value={title} error={nameError} oninput={()=>nameError=''}/>{#if nameError}<p class="grip-sr" role="alert">{nameError}</p>{/if}<div class="row"><Button type="submit" disabled={busy}>Lưu</Button><Button variant="secondary" onclick={()=>{nameFormIntent=undefined;mode='';nameError=''}}>Hủy</Button></div></form>
  {:else if mode==='delete'&&linked&&!linked.is_default}<div role="dialog" tabindex="-1" aria-modal="false" aria-labelledby="delete-list-heading" aria-describedby="delete-list-description" class="saved-delete-dialog" onkeydown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();void closeDelete();}}}>
  <small class="delete-eyebrow">XÓA DANH SÁCH</small><h3 id="delete-list-heading">Xóa danh sách “{linked.name}”?</h3>
  <p id="delete-list-description">Sản phẩm không bị xóa khỏi Catalog.</p>

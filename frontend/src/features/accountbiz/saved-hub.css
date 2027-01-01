@@ -92,3 +92,29 @@
  .saved-hub .share-primary-actions{display:grid;justify-items:start;gap:16px;margin-top:14px}
  .saved-hub .share-primary-actions .revoke-share{border-color:var(--line);min-width:128px}
 }
+
+/* Native rename components 1004:10499 and 1004:10519. The explicit Cancel
+   stays visible in the source's open space; errors may expand the panel. */
+.saved-hub .saved-rename-dialog{box-sizing:border-box;width:min(100%,640px);min-height:200px;margin:16px 0;padding:14px 15px 20px;background:var(--subtle);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+.ab.saved-hub .saved-rename-dialog h3{font:400 11px/16px var(--font);color:var(--accent);margin:0}
+.saved-hub .rename-list-form{display:grid;grid-template-columns:minmax(0,420px) minmax(0,140px);column-gap:32px;row-gap:10px;align-items:start;margin-top:11px}
+.saved-hub .rename-name-field{min-width:0}
+.saved-hub .rename-name-field label{font:400 13px/20px var(--font);color:var(--muted)}
+.saved-hub .rename-name-field input{box-sizing:border-box;height:42px;border-radius:8px;background:var(--surface);border:1px solid var(--line);padding:0 13px;font:400 13px/20px var(--font)}
+.saved-hub .rename-list-form button{box-sizing:border-box;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:8px 13px;font:500 13px/20px var(--font);text-align:left;color:var(--ink);background:transparent;cursor:pointer}
+.saved-hub .rename-list-form .rename-submit{grid-column:2;grid-row:1;margin-top:27px;background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.saved-hub .rename-list-form .rename-cancel{grid-column:2;justify-self:start;min-width:88px}
+.saved-hub .rename-list-form button:disabled{opacity:.65;cursor:not-allowed}
+.saved-hub .rename-list-form button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.saved-hub .rename-list-form .rename-submit .mobile-copy{display:none}
+.saved-hub .rename-list-form .rename-submit .desktop-copy{display:inline}
+@media(max-width:480px){
+ .saved-hub .saved-rename-dialog{width:min(calc(100% + 8px),350px);min-height:184px;margin-inline:-4px;padding:10px 13px 20px}
+ .saved-hub .rename-list-form{grid-template-columns:88px minmax(0,1fr);column-gap:12px;row-gap:22px;margin-top:9px}
+ .saved-hub .rename-name-field{grid-column:1/-1}
+ .saved-hub .rename-name-field input{height:38px;padding:0 11px}
+ .saved-hub .rename-list-form .rename-submit{grid-column:1;grid-row:2;margin-top:0}
+ .saved-hub .rename-list-form .rename-cancel{grid-column:2;grid-row:2}
+ .saved-hub .rename-list-form .rename-submit .desktop-copy{display:none}
+ .saved-hub .rename-list-form .rename-submit .mobile-copy{display:inline}
+}

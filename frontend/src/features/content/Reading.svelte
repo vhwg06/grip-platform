@@ -8,13 +8,19 @@
  import {readingGroups,readingHero,readingProductReferences,readingRelatedReferences,readingCategoryDestination} from './reading-presentation';
  import {requiresCategoryProjection,type ReadingProjectionStatus} from './reading-catalog-state';
  let {doc,items,products,categories,preview=false,productStatus='ready',categoryStatus='ready',retryProducts,retryCategories}:{doc:Doc;items:PublicItem[];products:CatalogProduct[];categories:CategoryOption[];preview?:boolean;productStatus?:ReadingProjectionStatus;categoryStatus?:ReadingProjectionStatus;retryProducts?:()=>void;retryCategories?:()=>void}=$props();
+ const readingId=$props.id();
  let hero=$derived(readingHero(doc.blocks,preview)),groups=$derived(readingGroups(hero.rest,doc.kind,preview));
  let outline=$derived(groups.flatMap(g=>g.kind==='steps'?g.steps:[]));
  let isGuide=$derived(doc.kind==='guide'),isLanding=$derived(doc.kind==='landing');
  const productRefs=(blocks:Block[])=>readingProductReferences(blocks,preview||productStatus==='ready'?products:[]);
  const relatedRefs=(blocks:Block[])=>readingRelatedReferences(blocks,items,doc.slug);
- function target(block:Block){
-  if(block.kind==='business')return {label:block.value,href:!preview&&doc.kind==='guide'?'#/business/new?source=guide&slug='+encodeURIComponent(doc.slug):'#/business',business:true};
+ type ActionTarget={label:string;href:string;business:boolean;description?:string};
+ function target(block:Block):ActionTarget|undefined{
+  if(block.kind==='business'){
+   const intake=!preview&&doc.kind==='guide';
+   return {label:block.value,href:intake?'#/business/new?source=guide&slug='+encodeURIComponent(doc.slug):'#/business',business:true,
+    description:intake?'Mở yêu cầu tư vấn Giải pháp doanh nghiệp':'Tìm hiểu Giải pháp doanh nghiệp'};
+  }
   if(!preview&&requiresCategoryProjection(block)&&categoryStatus!=='ready')return;
   return readingCategoryDestination(block.value,categories);
  }
@@ -30,20 +36,25 @@
  {const image=$derived(editorialImage(b,preview))}
  {#if image}<figure><EditorialMedia {image} {preview}/></figure>{/if}
 {/snippet}
-{#snippet actionLinks(blocks:Block[])}
- <div class="action-links">{#each blocks as b}
+{#snippet actionLinks(blocks:Block[],groupIndex:number)}
+ <div class="action-links">{#each blocks as b,blockIndex}
   {const link=$derived(target(b))}
-  {#if link}<a class={['cta',link.business&&'business-cta']} href={link.href}>{link.label} →</a>
+  {#if link?.business}
+   {const descriptionId=$derived(readingId+'-business-'+groupIndex+'-'+blockIndex)}
+   <!-- Author text remains intact; every Business link communicates its
+        actual route/action even when the author supplies a generic label. -->
+   <div class="business-action"><a class="cta business-cta" href={link.href} aria-describedby={descriptionId}>{link.label} →</a><span class="business-destination" id={descriptionId}>{link.description}</span></div>
+  {:else if link}<a class="cta" href={link.href}>{link.label} →</a>
   {:else if preview}<span class="warning">Danh mục không khả dụng.</span>{/if}
  {/each}</div>
 {/snippet}
-{#snippet actionBand(blocks:Block[])}
+{#snippet actionBand(blocks:Block[],groupIndex:number)}
  {#if actionBandVisible(blocks)}
  <aside class={['action-band',categoryUnresolved(blocks)&&'catalog-unresolved']}><h2>{categoryUnresolved(blocks)||blocks.some(b=>b.kind==='category'&&target(b))?'Tiếp tục chọn sản phẩm':'Tiếp tục với GRIP'}</h2>
   {#if categoryUnresolved(blocks)}
    {#if categoryStatus==='pending'}<p class="degraded" role="status">Đang tải danh mục…</p>{:else}<p class="degraded" role="alert">Chưa tải được danh mục.</p>{#if retryCategories}<button type="button" class="catalog-retry" onclick={retryCategories}>Thử lại danh mục</button>{/if}{/if}
   {/if}
-  {@render actionLinks(blocks)}
+  {@render actionLinks(blocks,groupIndex)}
  </aside>
  {/if}
 {/snippet}
@@ -72,7 +83,7 @@
   {/if}
  </div>
  <div class="story">
- {#each groups as group}
+ {#each groups as group,groupIndex}
   {#if group.kind==='prose'}
    <section class="narrative">{#each group.blocks as b}{@render textBlock(b)}{/each}</section>
   {:else if group.kind==='paired'}
@@ -99,11 +110,11 @@
        {:else}<p class="degraded">Gợi ý sản phẩm hiện không khả dụng.</p>{/if}
       {/if}
       {#if preview}{#each refs.filter(r=>!r.product) as r}<p class="warning">Sản phẩm tham chiếu không khả dụng: {r.id}</p>{/each}{/if}
-      {#if actionVisible}{@render actionBand(group.actions)}{/if}
+      {#if actionVisible}{@render actionBand(group.actions,groupIndex)}{/if}
      </div>
     </section>
-   {:else if actionVisible}{@render actionBand(group.actions)}{/if}
-  {:else if group.kind==='actions'}{@render actionBand(group.blocks)}
+   {:else if actionVisible}{@render actionBand(group.actions,groupIndex)}{/if}
+  {:else if group.kind==='actions'}{@render actionBand(group.blocks,groupIndex)}
   {:else if group.kind==='related'}
    {const entries=$derived(relatedRefs(group.blocks))}
    {#if entries.length}<section class="related"><h2>{isLanding?'Câu chuyện liên quan':'Ý tưởng liên quan'}</h2><div class="related-grid">{#each entries as item (item.id)}<EditorialCard {item} summary={false}/>{/each}</div></section>{/if}
@@ -121,7 +132,7 @@
  .paired{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:48px;align-items:start}.paired.image-first{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr)}.paired figure{height:220px}.paired-copy{min-width:0}.landing~.story .paired-copy{background:var(--subtle);border-radius:12px;padding:32px}.standalone figure{max-width:760px;min-height:180px}.standalone figure :global(img){height:auto;max-height:480px}
  .callout,.mode,.degraded{background:var(--subtle);padding:20px;border-radius:12px;margin:0 0 16px;color:var(--muted);font:400 14px/21px var(--font)}.mode{color:var(--ink);margin:0 0 24px}.warning{color:var(--danger)}
  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;list-style:none;margin:28px 0 0;padding:0}.steps li{border:1px solid var(--line);border-radius:12px;min-height:226px;padding:20px;background:var(--surface);display:grid;align-content:start;gap:14px}.steps li:nth-child(2n){background:var(--subtle)}.step-number{display:block;font:600 22px/26px var(--font);color:var(--accent)}.steps h3{font:600 16px/22px var(--font);margin:0 0 16px}
- .action-band{min-width:0;background:#e5d9c8;border-radius:12px;padding:28px;min-height:164px;display:flex;align-items:center;justify-content:space-between;gap:24px}.action-band h2{margin:0}.action-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--surface);text-decoration:none;font:var(--label);overflow-wrap:anywhere;text-align:center}.cta.business-cta{background:var(--surface);color:var(--accent);border:1px solid var(--line)}.cta:hover{text-decoration:underline}
+ .action-band{min-width:0;background:#e5d9c8;border-radius:12px;padding:28px;min-height:164px;display:flex;align-items:center;justify-content:space-between;gap:24px}.action-band h2{margin:0}.action-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--surface);text-decoration:none;font:var(--label);overflow-wrap:anywhere;text-align:center}.cta.business-cta{background:var(--surface);color:var(--accent);border:1px solid var(--line)}.business-action{display:grid;justify-items:start;gap:6px;min-width:0;max-width:100%}.business-action .cta{box-sizing:border-box;max-width:100%;min-width:0}.business-destination{font:400 12px/16px var(--font);color:var(--ink);overflow-wrap:anywhere}.cta:hover{text-decoration:underline}
  .action-band.catalog-unresolved{display:grid;grid-template-columns:minmax(0,1fr);align-content:center}.catalog-retry{min-height:44px;max-width:100%;width:fit-content;justify-self:start;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent);font:var(--label);cursor:pointer;overflow-wrap:anywhere}.catalog-retry:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
  .commerce-note{color:var(--muted);font:400 13px/18px var(--font);margin:0 0 24px}.commerce-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.commerce-layout.has-side{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start}.commerce-layout.has-side .action-band{display:grid;align-content:center;min-height:250px;background:var(--subtle)}.refs{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));min-width:0;max-width:100%}.ref-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:15px}.ref-card:nth-child(2n){background:var(--subtle)}.ref-card :global(.catalog-card .photo img){aspect-ratio:298/110}.ref-card :global(.catalog-card .copy){padding:12px 0 4px}
  .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),300px));gap:24px}.related-grid :global(.editorial-card:nth-child(2n)){background:var(--subtle)}

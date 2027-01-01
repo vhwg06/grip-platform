@@ -47,13 +47,18 @@ spec('CNT-DIS-004 CNT-DIS-005','public','partial','Public projection includes fe
 spec('CNT-TYPE-001 CNT-TYPE-002 CNT-TYPE-003 CNT-TYPE-004 CNT-DIS-001 CNT-PUB-ART-001 CNT-PUB-ART-002 CNT-PUB-GDE-001 CNT-PUB-GDE-002 CNT-PUB-LND-001 CNT-PUB-LND-003','public','partial','Public discovery, article/guide/landing shared semantic hierarchy. Original editorial asset/copy absent; detail and edge-state QA needed.',ui_test)
 spec('CNT-PUB-GDE-003 AS-19','public','partial','Canonical Catalog/Business CTA present; downstream service integration must be verified.',ui_test)
 spec('CNT-A11Y-002 CNT-A11Y-003','public','partial','H1/H2/H3 hierarchy, meaningful links; full WCAG browser audit pending.',ui_test)
+# Explicit scoped browser/API evidence for the three digit-bearing A11Y IDs.
+a11y_test='frontend/tests/content-reading-layout-browser.py'
+spec('CNT-A11Y-001','edit','verified representative','Actual uploaded informative image: missing and whitespace alt publish422, saved/public/media state untouched; editor blocked, private preview warning, explicit meaningful alt save/publish and live image/readback. Other media variants and full visual acceptance remain open.',api_test+'; '+unit_test+'; '+a11y_test)
+spec('CNT-A11Y-002','public','partial','Actual Article/Guide authored single h1 and ordered semantic h2/ol h3 outline at 390/1440. Structured authored blocks retained; broader heading edge cases and full WCAG audit remain open.',ui_test+'; '+a11y_test)
+spec('CNT-A11Y-003','public','partial','Actual meaningful category/related/Business links and repeated generic Business CTA: authored name retained, visible associated destination/action description, distinct associations and actual normal-text contrast >=4.5, exact public intake/hub and private preview routes, keyboard navigation without request submission. Broader link contexts and full WCAG audit remain open.',ui_test+'; '+a11y_test+'; frontend/tests/content-business-origin-browser.py')
 spec('CNT-SEC-001 CNT-SEC-002 CNT-SEC-003 AS-22','act','verified behavior','Backend staff guard protects create/edit/lifecycle; unauthorized public client rejected; production role provisioning separated.',api_test)
 spec('CNT-MED-001','edit','verified representative','Bounded staff image upload, private preview, public-only eligibility and alt tested on live API/browser. Reusable generic library is optional; full image decode validation remains a hardening item.',api_test+'; frontend/tests/live-content.py')
 srs=[]
 for f in sorted((docs/'srs/Content').glob('*.md')):
  if not f.name.startswith(('02-','04-','05-')):continue
  for i,line in enumerate(f.read_text().splitlines(),1):
-  match=re.match(r'^#{1,6}\s+((?:CNT-[A-Z-]+-\d+|AS-\d+))\s*[—–-]\s*(.*)',line)
+  match=re.match(r'^#{1,6}\s+((?:CNT-[A-Z0-9-]+-\d+|AS-\d+))\s*[—–-]\s*(.*)',line)
   if match:
    id,name=match.groups();group,status,gap,test=specific.get(id,('public','open','Individual obligation not yet mapped or tested.',''))
   elif re.match(r'^#{1,6}\s+\d+\b',line):
