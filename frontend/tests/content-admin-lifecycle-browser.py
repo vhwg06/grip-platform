@@ -57,8 +57,12 @@ with sync_playwright() as pw:
   expect(p.get_by_role('heading',name='Không thể lưu bản nháp',exact=True)).to_be_visible()
   expect_transport_copy()
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' retained')
-  assert current()['title']==title+' pending'
-  p.unroute(endpoint,offline);p.get_by_role('button',name='Đọc lại trạng thái',exact=True).click();saved('Đã đọc lại trạng thái hiện tại')
+  before_readback=current();assert before_readback['title']==title+' pending'
+  p.unroute(endpoint,offline)
+  # A failed draft PUT has its own read-only recovery, not publication recovery.
+  p.get_by_role('status').get_by_role('button',name='Đọc lại kết quả lưu',exact=True).click()
+  saved('Đã đọc lại bản đã lưu; chưa thấy revision mới. Yêu cầu chưa được gửi lại.')
+  after_readback=current();assert after_readback['revision']==before_readback['revision'] and after_readback['title']==before_readback['title']
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' retained')
   p.get_by_role('button',name='Lưu bản nháp',exact=True).click();saved('Đã lưu bản nháp.')
   assert current()['title']==title+' retained'
@@ -121,9 +125,15 @@ with sync_playwright() as pw:
   first=future.strftime('%Y-%m-%dT%H:%M');second=(future+datetime.timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M')
   p.get_by_label('Giờ xuất bản',exact=True).fill(second);p.get_by_label('Giờ gỡ',exact=True).fill(first)
   p.get_by_role('button',name='Lưu lịch',exact=True).click()
-  expect(p.get_by_role('alert').filter(has_text='Thời điểm gỡ phải sau thời điểm xuất bản')).to_be_visible()
+  # The alert explains the rejected save; the field describes which time is invalid.
+  expect(p.get_by_role('alert').filter(has_text='Hệ thống chưa lưu lịch này.')).to_be_visible()
+  unpublish_time=p.locator('#schedule-unpublish-time')
+  reason='Thời điểm gỡ phải sau thời điểm xuất bản.'
+  expect(unpublish_time).to_have_attribute('aria-invalid','true')
+  expect(unpublish_time).to_have_accessible_description(reason)
+  expect(p.get_by_text(reason,exact=True)).to_be_visible()
   assert current()['publish_at'] is None and current()['unpublish_at'] is None
-  p.get_by_label('Giờ xuất bản',exact=True).fill(first);p.get_by_label('Giờ gỡ',exact=True).fill(second)
+  p.get_by_label('Giờ xuất bản',exact=True).fill(first);unpublish_time.fill(second)
   p.get_by_role('button',name='Lưu lịch',exact=True).click();saved('Đã cập nhật lịch.')
   row=current()
   assert row['publish_at'] and row['unpublish_at'] and row['status']=='published'

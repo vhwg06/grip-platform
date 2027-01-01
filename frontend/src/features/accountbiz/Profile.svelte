@@ -22,8 +22,10 @@
 
  type RecentOrder={id:string;code:string;status:string;total_vnd:number;created_at:string};
  let liveOrders=$state<RecentOrder[]>([]),orderErr=$state(''),orderPending=$state(LIVE),orderNonce=$state(0);
+ // Revalidating the same viewer must not restart the bounded overview request.
+ const orderOwner=$derived(person.id);
  $effect(()=>{
-   const route=section,account=person.id;void orderNonce;
+   const route=section,account=orderOwner;void orderNonce;
    liveOrders=[];orderErr='';
    if(!LIVE||route!=='overview'){orderPending=false;return}
    let current=true;orderPending=true;
