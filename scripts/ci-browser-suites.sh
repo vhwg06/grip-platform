@@ -93,6 +93,13 @@ retain_wave16_evidence() {
                 named-empty-390-source.png named-empty-390-actual.png
                 named-empty-native-evidence.json
             ) ;;
+        tests/release26_named_delete_panel_browser.py)
+            component=saved-named-delete
+            files=(
+                named-delete-1440-source.png named-delete-1440-actual.png
+                named-delete-390-source.png named-delete-390-actual.png
+                named-delete-native-evidence.json
+            ) ;;
         tests/review-authoring-browser.py)
             component=rating-row
             files=(
