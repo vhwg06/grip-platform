@@ -58,9 +58,41 @@ const {randomUUID}=require('node:crypto');
   }
   await page.goto(target);await page.getByRole('heading',{name:order.code,exact:true}).waitFor();
   await assertLabels(1440);await assertLabels(390);
+  // Focused confirmation is a real accessible region, not the old inline prompt.
+  // Opening it or choosing Keep must not send a cancellation or alter the order.
+  const cancellation=page.getByRole('region',{name:'Xác nhận hủy đơn',exact:true});
+  const cancelButton=page.getByRole('button',{name:'Hủy đơn hàng',exact:true});
+  const confirm=cancellation.getByRole('button',{name:'Xác nhận hủy đơn',exact:true});
+  const keep=cancellation.getByRole('button',{name:'Giữ đơn hàng',exact:true});
+  const cancelRequests=[];page.on('request',r=>{if(r.method()==='PATCH'&&r.url()===api+staffPath)cancelRequests.push(r.postDataJSON());});
+  const beforeGroups=await call(staff,'GET',staffPath+'/fulfillment');
+  async function keyboardActivate(button){
+   await button.waitFor({state:'visible'});await button.focus();assert.equal(await button.evaluate(e=>document.activeElement===e),true);await page.keyboard.press('Enter');
+  }
+  async function openConfirmation(){
+   await keyboardActivate(cancelButton);
+   await cancellation.getByRole('heading',{name:'Xác nhận hủy đơn',exact:true}).waitFor();
+   await cancellation.getByText(order.code+' · Đã xác nhận',{exact:true}).waitFor();
+   await cancellation.getByText('Đơn hàng sẽ dừng xử lý. Thao tác này không thể hoàn tác.',{exact:true}).waitFor();
+   await cancellation.getByText('Hủy đơn không phải là xác nhận hoàn tiền.',{exact:true}).waitFor();
+   await cancellation.getByText('Hệ thống kiểm tra lại quyền và trạng thái đơn khi gửi.',{exact:true}).waitFor();
+   const groupContext=cancellation.getByRole('region',{name:'Nhóm giao nhận của đơn hàng',exact:true});
+   const naturalContext=groupContext.locator('.cancel-group').filter({hasText:natural.sku}),darkContext=groupContext.locator('.cancel-group').filter({hasText:dark.sku});
+   await naturalContext.getByText(/Đang chuẩn bị/).waitFor();await darkContext.getByText(/Đang chuẩn bị/).waitFor();
+   assert.equal(await groupContext.locator('.cancel-group').count(),2);
+   assert.ok((await naturalContext.innerText()).includes(natural.variant_label+' · '+natural.sku+' × 1'));
+   assert.ok((await darkContext.innerText()).includes(dark.variant_label+' · '+dark.sku+' × 1'));
+   assert.ok((await darkContext.innerText()).includes(newSlot.split('-').reverse().join('/')));
+   assert.equal(await confirm.isEnabled(),true);
+   assert.equal(cancelRequests.length,0);assert.deepEqual(await staffOrder(),canonicalBefore);
+   assert.deepEqual(await call(staff,'GET',staffPath+'/fulfillment'),beforeGroups);
+  }
+  await openConfirmation();await keyboardActivate(keep);
+  await cancellation.waitFor({state:'detached'});await page.getByRole('heading',{name:order.code,exact:true}).waitFor();
+  assert.equal(cancelRequests.length,0);assert.deepEqual(await staffOrder(),canonicalBefore);
+  assert.deepEqual(await call(staff,'GET',staffPath+'/fulfillment'),beforeGroups);
   // Stale tab starts cancellation while all groups are preparing.
-  await page.getByRole('button',{name:'Hủy đơn hàng',exact:true}).click();
-  await page.getByText('Xác nhận hủy đơn hàng?',{exact:true}).waitFor();
+  await openConfirmation();
   // A separate authenticated session performs only Natural group.
   let canon=await call(other,'GET',staffPath+'/fulfillment');
   const first=canon.groups.find(g=>g.id===nGroup.id);
@@ -72,10 +104,15 @@ const {randomUUID}=require('node:crypto');
   // Existing backend denies stale cancellation; frontend reconciles, closes
   // the dialog, removes invalid action and retains the factual denial.
   const denied=page.waitForResponse(r=>r.request().method()==='PATCH'&&r.url().endsWith(staffPath));
-  await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
+  assert.equal(cancelRequests.length,0);
+  await keyboardActivate(confirm);
   const rejected=await denied;assert.equal(rejected.status(),409);
-  await page.getByText(/Đã bắt đầu thực hiện đơn; không thể huỷ/).waitFor();
-  assert.equal(await page.getByText('Xác nhận hủy đơn hàng?',{exact:true}).count(),0);
+  assert.deepEqual(cancelRequests,[{status:'cancelled'}]);
+  const denial=page.getByRole('alert').filter({hasText:/Đã bắt đầu thực hiện đơn; không thể huỷ/});
+  await denial.waitFor();await denial.getByText(/Dữ liệu đơn hàng đã được tải lại/).waitFor();
+  await cancellation.waitFor({state:'detached'});
+  await page.getByRole('heading',{name:order.code,exact:true}).waitFor();assert.equal(page.url(),target);
+  assert.equal(await page.getByText('Đã cập nhật trạng thái.',{exact:true}).count(),0);
   assert.equal(await page.getByRole('button',{name:'Hủy đơn hàng',exact:true}).count(),0);
   assert.equal(await page.getByRole('button',{name:'Đã hủy',exact:true}).count(),0);
   const after=await staffOrder();assert.equal(after.status,mixed.status);assert.deepEqual(after.items,canonicalBefore.items);assert.deepEqual(after.checkout_snapshot,canonicalBefore.checkout_snapshot);

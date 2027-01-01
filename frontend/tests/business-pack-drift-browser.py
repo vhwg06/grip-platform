@@ -5,7 +5,7 @@ No direct DB writes; no production environment. Historical snapshots stay untouc
 import os, shutil
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
-from qa5_pack_fixture import req, seed
+from qa5_pack_fixture import req, seed, expect_checkout_pack_summary, expect_checkout_pack_receipt
 
 web=os.environ.get('GRIP_TEST_WEB',os.environ.get('GRIP_URL','http://127.0.0.1:5197')).rstrip('/')
 assert urlsplit(web).hostname in ('127.0.0.1','localhost')
@@ -97,7 +97,14 @@ with sync_playwright() as pw:
   # stable reference (saved intent an ID, never a frozen pack/price snapshot).
   req(customer,'PUT','/engagement/lists/default/items/'+pid+'?variant_id='+vid)
   at(page,'/account/saved')
-  saved_card=page.locator('article').filter(has_text=name)
+  # Open the owner list detail through the real hub control before buying.
+  expect(page.get_by_role('heading',name='Đã lưu',level=1,exact=True)).to_be_visible()
+  manage=page.get_by_role('button',name='Xem danh sách',exact=True)
+  expect(manage).to_have_attribute('aria-expanded','false');manage.click()
+  expect(page.get_by_role('button',name='Đóng quản lý',exact=True)).to_have_attribute('aria-expanded','true')
+  expect(page).to_have_url(web+'/#/account/saved')
+  saved_card=page.locator('article').filter(has=page.get_by_role('heading',name=name,exact=True))
+  expect(saved_card).to_have_count(1)
   expect(saved_card.get_by_role('button',name='Thêm vào giỏ hàng',exact=True)).to_be_enabled()
   saved_card.get_by_role('button',name='Thêm vào giỏ hàng',exact=True).click()
   expect(page.get_by_text('Đã thêm lựa chọn vào giỏ hàng.',exact=True)).to_be_visible()
@@ -125,8 +132,7 @@ with sync_playwright() as pw:
   stored=page.evaluate("() => JSON.parse(localStorage.getItem('grip.commerce.v1')).cart[0]")
   assert stored['variantId']==vid and stored['quantity']==2 and stored['pack']==NEW and stored['packDetails']['quantity']==5 and stored['packDetails']['reference_id']==pack_id,stored
   btn(page,'Tiếp tục').click()
-  summary=page.get_by_role('complementary',name='Tóm tắt đơn hàng')
-  expect(summary.get_by_text('2 bộ × '+NEW,exact=True)).to_be_visible()
+  expect_checkout_pack_summary(page,width,'buyer',NEW,2,5)
   page.get_by_label('Họ tên',exact=True).fill('QA Pack buyer')
   page.get_by_label('Số điện thoại',exact=True).fill('0900004321')
   page.get_by_label('Địa chỉ giao hàng',exact=True).fill('QA local address')
@@ -161,9 +167,7 @@ with sync_playwright() as pw:
   assert unchanged()['handoff']['order_id']==order['id'] and stock()==6
   if previous:assert req(customer,'GET','/orders/'+previous['id'])['items']==previous['items']
   previous=order
-  expect(page.get_by_role('heading',name='Đã đặt hàng thành công')).to_be_visible()
-  expect(page.get_by_text('2 bộ × '+NEW,exact=False).first).to_be_visible()
-  page.get_by_role('link',name='Xem chi tiết đơn hàng').click()
+  expect_checkout_pack_receipt(page,NEW,2,5,order['id'],True).click()
   expect(page.get_by_text('2 bộ × '+NEW,exact=False).first).to_be_visible()
   assert not errors,errors
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
