@@ -30,7 +30,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
    await btn('Đăng bán').click();await page.getByRole('region',{name:'Xác nhận vòng đời'}).waitFor();await btn('Xác nhận').click();await btn('Ngừng kinh doanh').waitFor();assert.equal((await guest.request.get(api+'/catalog/products/'+pid)).status(),200);await screenshot('catalog-active-actions');
    await btn('Ngừng kinh doanh').click();await btn('Xác nhận').click();await page.locator('.workspace-state').getByText('Ngừng kinh doanh',{exact:true}).filter({visible:true}).first().waitFor();assert.equal((await call(staff,'GET','/admin/products')).find(x=>x.id===pid).status,'archived');
    assert.equal((await guest.request.get(api+'/catalog/products/'+pid)).status(),404);assert.equal(await btn('Ngừng kinh doanh').count(),0);await screenshot('catalog-terminal-actions');
-   await page.locator('.workspace-top').getByRole('link',{name:/Sản phẩm/}).click();await head('Sản phẩm').waitFor();await page.getByLabel('Tìm sản phẩm').fill(name);await page.locator('.product-row').filter({hasText:name}).waitFor();assert.equal(await page.locator('.product-row').count(),1);assert.equal(await page.locator('.filter-bar .count').textContent(),'1 sản phẩm');
+   // Archived products land in the dedicated terminal workspace, not the hidden editor.
+   const lifecycle=page.locator('.lifecycle-view');await lifecycle.getByRole('heading',{name:'Sản phẩm không còn hiển thị trên cửa hàng.',exact:true}).waitFor();
+   const back=lifecycle.locator('header').getByRole('link',{name:'← Quay lại danh sách',exact:true});await back.waitFor();await back.focus();assert.equal(await back.evaluate(e=>document.activeElement===e),true);await page.keyboard.press('Enter');
+   await page.waitForURL(base+'#/admin/products');await head('Sản phẩm').waitFor();await page.getByLabel('Tìm sản phẩm').fill(name);await page.locator('.product-row').filter({hasText:name}).waitFor();assert.equal(await page.locator('.product-row').count(),1);assert.equal(await page.locator('.filter-bar .count').textContent(),'1 sản phẩm');
    await staff.close();
   }
   assert.deepEqual(errors,[]);console.log('PASS R17 Catalog list and contextual top actions at 390/1440; actual create/edit/readiness/preview/publish/archive, guest gating and retained identity, authorized menu, no overflow or duplicate save');

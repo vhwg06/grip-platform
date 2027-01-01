@@ -41,6 +41,12 @@ with sync_playwright() as p:
   old=req(staff,'GET','/admin/references');ref=next(x for x in old if x['id']==packid);label='Bộ QA đổi '+str(count)
   req(staff,'PUT','/admin/references/'+packid,{**{k:ref[k] for k in ('kind','code','name','description','position','active','selling_unit','base_unit','revision')},'name':label,'quantity':count})
   page.goto(URL+'/#/saved');expect(page.get_by_role('heading',name='Đã lưu',exact=True,level=1)).to_be_visible()
+  # The hub is a collapsed preview; its actual list-detail control reveals
+  # every exact contextual card and the purchase actions (including on mobile).
+  manage=page.get_by_role('button',name='Xem danh sách',exact=True)
+  expect(manage).to_have_attribute('aria-expanded','false');manage.click()
+  expect(page.get_by_role('button',name='Đóng quản lý',exact=True)).to_have_attribute('aria-expanded','true')
+  expect(page).to_have_url(URL+'/#/saved')
   before=page.request.get(URL+'/api/v1/engagement/lists').json()
   for i,s,n,v in items:
    card=page.locator('article').filter(has=page.get_by_role('heading',name=n,exact=True));expect(card).to_have_count(1)
@@ -48,7 +54,7 @@ with sync_playwright() as p:
    expect(card.get_by_text('Quy cách: '+label+' · 1 bộ gồm '+str(count)+' chiếc',exact=True)).to_be_visible()
    assert card.inner_text().count(label)==1,card.inner_text()
    assert 'Bộ 4 QA' not in card.inner_text()
-   card.get_by_role('button',name='Thêm vào giỏ hàng',exact=True).click()
+   add=card.get_by_role('button',name='Thêm vào giỏ hàng',exact=True);expect(add).to_be_enabled();add.click()
    expect(page.get_by_text('Đã thêm lựa chọn vào giỏ hàng.',exact=True)).to_be_visible()
   lines=page.evaluate("()=>JSON.parse(localStorage.getItem('grip.commerce.v1')).cart")
   assert len(lines)==2
