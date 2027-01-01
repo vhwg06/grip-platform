@@ -1,12 +1,95 @@
 """Local real-API browser test. Run under the ephemeral PG/Redis harness only."""
-import os, re
+import os, re, hashlib, json
+from pathlib import Path
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright,expect
 base=os.environ['GRIP_URL'].rstrip('/')
 assert base.startswith(('http://127.0.0.1:','http://localhost:'))
+
+# Native Return-ineligible reference, relative component evidence only.
+# The historical item contains a synthetic order reference: never capture it.
+# Set RETURN_NATIVE_CAPTURE_DIR to an existing disposable directory to retain
+# the source and actual warning/action PNGs for manual visual comparison.
+# Default CI emits only non-sensitive metadata, never base64 image chunks.
+NATIVE={
+    720:('987:8613',1060,'Screen-Return-item-Ineligible-Desktop-720__987-8613.svg','8baa0c4e2d6cb02daf85f9704a40d7d80a4c1a36',64,592,476,232,124),
+    390:('987:8657',1160,'Screen-Return-item-Ineligible-Mobile-390__987-8657.svg','cc4795d6eaab08c7f0eb8a1f5369d5757aa3d0c9',24,342,516,252,342),
+}
+def native_png(node,kind,data):
+    assert len(data)<=65536 and data.startswith(b'\x89PNG\r\n\x1a\n')
+    dimensions=[int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')]
+    capture_dir=os.environ.get('RETURN_NATIVE_CAPTURE_DIR')
+    if capture_dir:
+        target=Path(capture_dir)
+        assert target.is_dir(), 'RETURN_NATIVE_CAPTURE_DIR must be an existing directory'
+        (target/(node.replace(':','-')+'-'+kind+'.png')).write_bytes(data)
+    metadata={'node':node,'kind':kind,'sha256':hashlib.sha256(data).hexdigest(),'dimensions':dimensions}
+    print('RETURN_NATIVE_PNG '+json.dumps(metadata,separators=(',',':')),flush=True)
+    return metadata
+
+def native_return_component(browser,page,item,warning,back,reason):
+    viewport=page.viewport_size
+    width=viewport['width'];node,height,filename,sha,x,card_w,warning_y,crop_h,cta_w=NATIVE[width]
+    assert viewport=={'width':width,'height':height} and page.evaluate('devicePixelRatio')==1
+    source=Path(__file__).resolve().parents[3]/'figma/07-module-aftersales'/filename
+    data=source.read_bytes()
+    assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==sha
+    svg=ET.fromstring(data)
+    assert (int(svg.attrib['width']),int(svg.attrib['height']))==(width,height)
+    rects=[r.attrib for r in svg.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+    assert any(r.get('fill')=='#F1ECE4' and r.get('x')==str(x) and r.get('width')==str(card_w) for r in rects)
+    assert any(r.get('fill')=='#FBF4E9' and float(r.get('x',0))==x+.5 and float(r.get('y',0))==warning_y+.5 for r in rects)
+    assert any(r.get('fill')=='#805F24' and float(r.get('x',0))==x+.5 and float(r.get('width',0))==cta_w-1 and r.get('height')=='47' for r in rects)
+    panel=page.locator('.return-ineligible');stack=panel.locator('.next-stack')
+    expect(panel).to_be_visible()
+    expect(item).to_have_count(1)
+    expect(warning).to_have_count(1)
+    expect(back).to_have_count(1)
+    expect(warning.locator('p')).to_have_css('background-color','rgb(241, 236, 228)')
+    expect(back).to_have_css('background-color','rgb(128, 95, 36)')
+    expect(back).to_have_css('color','rgb(255, 255, 255)')
+    expect(back).to_have_css('border-radius','8px')
+    expect(back).to_have_css('justify-content','flex-start')
+    # Only known synthetic state copy may enter this raster, never the
+    # order metadata or any field values from the historical item.
+    assert [line.strip() for line in stack.inner_text().splitlines() if line.strip()]==['Chưa đủ điều kiện trả hàng',reason,'Về đơn hàng']
+    assert stack.locator('input,textarea,select,button,[role=button]').count()==0
+    metrics={k:loc.bounding_box() for k,loc in [('item',item),('warning',warning),('reason',warning.locator('p')),('action',back),('stack',stack)]}
+    assert all(metrics.values())
+    i,w,r,a,z=(metrics[k] for k in ('item','warning','reason','action','stack'))
+    assert abs(i['x']-x)<1 and abs(w['x']-x)<1 and abs(a['x']-x)<1
+    assert abs(i['width']-card_w)<1 and abs(w['width']-card_w)<1
+    assert abs(a['width']-cta_w)<1 and a['height']==48
+    assert i['y']+i['height']<w['y'] and w['y']+w['height']<a['y']
+    assert r['x']>w['x'] and r['y']>w['y'] and r['x']+r['width']<w['x']+w['width'] and r['y']+r['height']<=w['y']+w['height']
+    assert z['x']>=0 and z['x']+z['width']<=width and z['y']>=0 and z['y']+z['height']<=height
+    assert page.evaluate('window.scrollY')==0
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    # Native SVG opened directly in a separate offline context. Crop only
+    # warning and action; preceding item metadata is intentionally excluded.
+    source_context=browser.new_context(viewport=viewport,device_scale_factor=1,offline=True)
+    try:
+        source_page=source_context.new_page();source_page.goto(source.as_uri())
+        assert source_page.locator('svg').bounding_box()=={'x':0,'y':0,'width':width,'height':height}
+        source_png=source_page.screenshot(clip={'x':x,'y':warning_y,'width':card_w,'height':crop_h},animations='disabled')
+    finally:
+        source_context.close()
+    actual_png=stack.screenshot(animations='disabled')
+    screenshots=[native_png(node,'source-warning-action',source_png),native_png(node,'actual-warning-action',actual_png)]
+    evidence={'node':node,'source_blob':sha,'viewport':viewport,'dpr':1,'state':'delivered-exhausted',
+              'route':'/#/aftersales/new/:synthetic-order-id/return','fixture':'synthetic delivered moc/natural: purchased 2, returned 2',
+              'commit':os.environ.get('GITHUB_SHA'),'metrics':metrics,'screenshots':screenshots,
+              'scope':'warning/action relative component; item geometry only; raster review required'}
+    capture_dir=os.environ.get('RETURN_NATIVE_CAPTURE_DIR')
+    if capture_dir:
+        (Path(capture_dir)/(node.replace(':','-')+'-return-native.json')).write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('RETURN_NATIVE_OBJECTIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
+
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,headless=True,args=['--no-sandbox'])
     for width in [1440,390]:
-        page=browser.new_page(viewport={'width':width,'height':900})
+        page=browser.new_page(viewport={'width':width,'height':900},device_scale_factor=1)
         errors=[];case_writes=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('request',lambda r:case_writes.append(r.url) if r.method=='POST' and (r.url.endswith('/support') or r.url.endswith('/returns')) else None)
         page.goto(base+'/#/cart')
@@ -53,7 +136,7 @@ with sync_playwright() as p:
         assert not case_writes
         # Real pending parent is also a confirmed unavailable return. The
         # state-specific presentation must not expose any submission control.
-        def blocked_return(order_id,purchased,reason):
+        def blocked_return(order_id,purchased,reason,native=False):
             expect(page).to_have_url(base+'/#/aftersales/new/'+order_id+'/return')
             expect(page.get_by_role('heading',name='Không đủ điều kiện trả',level=1,exact=True)).to_be_visible()
             expect(page.get_by_text('Sản phẩm hiện không thể tạo yêu cầu trả hàng.',exact=True)).to_be_visible()
@@ -73,6 +156,7 @@ with sync_playwright() as p:
             a=back.bounding_box();w=warning.bounding_box()
             assert a and w and abs(a['x']-w['x'])<.5 and a['y']>w['y']+w['height'] and a['height']==48
             assert abs(a['width']-(w['width'] if width==390 else 124))<.5,(a,w)
+            if native:native_return_component(browser,page,item,warning,back,reason)
             back.focus();expect(back).to_be_focused()
         page.goto(base+'/#/aftersales/new/'+oid+'/return')
         blocked_return(oid,2,'Theo trạng thái hiện tại, đơn này chưa hỗ trợ trả hàng.')
@@ -151,6 +235,8 @@ with sync_playwright() as p:
             expect(page.get_by_text('QA partial return',exact=True)).to_be_visible()
             expect(page.get_by_role('link',name='Về đơn hàng',exact=True)).to_have_attribute('href','#/orders/'+fixture_id)
         assert len(set(return_ids))==2
+        # Preserve the original 1440/390x900 pointer-click regression first;
+        # the native 720/390-size keyboard check below supplements it.
         start_return()
         expect(page.get_by_role('heading',name='Chưa đủ điều kiện trả hàng',exact=True)).to_be_visible()
         expect(page.get_by_role('button',name='Gửi yêu cầu trả hàng',exact=True)).to_have_count(0)
@@ -166,6 +252,51 @@ with sync_playwright() as p:
         assert page.request.get(base+'/api/v1/orders/'+fixture_id).json()==saved_order.json()
         assert page.request.get(base+'/api/v1/returns').json()==saved_returns.json()
         assert len(case_writes)==3
+        assert page.evaluate("!JSON.stringify(localStorage).includes('0900001234')")
+        assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
+        assert not errors,errors
+        print(f'PASS {width}x900 exhausted return: pointer canonical Back, prior returns intact',flush=True)
+        # Use the same real fulfilled order and the two existing successful
+        # returns; no extra placement/return solely for visual evidence.
+        authoritative=saved_order.json()
+        assert authoritative['id']==fixture_id and authoritative['status']=='delivered' and authoritative['can_return'] is False
+        assert len(authoritative['items'])==1 and authoritative['items'][0]['line_id']==line_id and authoritative['items'][0]['quantity']==2
+        consumed=[r for r in saved_returns.json() if r['order_id']==fixture_id and r['line_id']==line_id and r['status']!='rejected']
+        assert {r['id'] for r in consumed}==set(return_ids) and sum(r['quantity'] for r in consumed)==2
+        native_w=390 if width==390 else 720
+        page.set_viewport_size({'width':native_w,'height':NATIVE[native_w][1]})
+        view_writes=[]
+        def observe_native(request):
+            path=urlsplit(request.url).path
+            if path.startswith('/api/v1/') and request.method not in ('GET','HEAD','OPTIONS'):
+                view_writes.append((request.method,path))
+        page.on('request',observe_native)
+        start_return()
+        expect(page.get_by_role('heading',name='Chưa đủ điều kiện trả hàng',exact=True)).to_be_visible()
+        expect(page.get_by_role('button',name='Gửi yêu cầu trả hàng',exact=True)).to_have_count(0)
+        blocked_return(fixture_id,2,'Không còn số lượng đủ điều kiện trả cho sản phẩm này.',native=True)
+        form=page.locator('.return-ineligible .intake-grid')
+        expect(form).to_be_visible()
+        historical=form.locator('.item-card')
+        expect(historical.get_by_text(authoritative['items'][0]['name'],exact=True)).to_be_visible()
+        variant_name=authoritative['items'][0].get('variant_label')
+        if variant_name:expect(historical.get_by_text(variant_name,exact=True)).to_be_visible()
+        expect(form.locator('input,select,textarea,button,[role=button]')).to_have_count(0)
+        expect(form.get_by_role('link')).to_have_count(1)
+        back=form.get_by_role('link',name='Về đơn hàng',exact=True)
+        expect(back).to_be_focused()
+        assert len(case_writes)==3 and not view_writes
+        # Following the only available order action must be keyboard-usable,
+        # read-only and retain the exact historical order and prior return IDs.
+        page.keyboard.press('Enter')
+        expect(page).to_have_url(base+'/#/orders/'+fixture_id)
+        expect(page.get_by_role('heading',name=fixture['code'],level=1,exact=True)).to_be_visible()
+        assert page.request.get(base+'/api/v1/orders/'+fixture_id).json()==saved_order.json()
+        assert page.request.get(base+'/api/v1/returns').json()==saved_returns.json()
+        assert len(case_writes)==3 and not view_writes
+        page.remove_listener('request',observe_native)
+        page.set_viewport_size({'width':width,'height':900})
+        print(f'PASS native exhausted return {NATIVE[native_w][0]}: actual delivered quantity2→0, prior returns intact, no selection/submit/API writes, keyboard canonical Back',flush=True)
         assert page.evaluate("!JSON.stringify(localStorage).includes('0900001234')")
         assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
         assert not errors,errors

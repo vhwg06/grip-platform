@@ -65,6 +65,56 @@ browser_fixture() {
     python3 "$repo_root/scripts/ci-browser-data.py" staff
 }
 
+# Retain only named, synthetic component evidence from successful scenarios.
+# These files are deliberately separate from the functional PASS/FAIL gate.
+retain_wave16_evidence() {
+    local scenario=$1 fixture=$2 component= file dest
+    local -a files=()
+    case "$scenario" in
+        tests/storefront-save-failure-native-browser.py)
+            component=save-failure
+            files=(
+                1440-listing-save-failure-source.png 1440-listing-save-failure-actual.png
+                390-listing-save-failure-source.png 390-listing-save-failure-actual.png
+                1440-pdp-save-failure-source.png 1440-pdp-save-failure-actual.png
+                390-pdp-save-failure-source.png 390-pdp-save-failure-actual.png
+                storefront-save-failure-native-results.json
+            ) ;;
+        tests/commerce/live_browser_flow.py)
+            component=return-ineligible
+            files=(
+                987-8613-source-warning-action.png 987-8613-actual-warning-action.png 987-8613-return-native.json
+                987-8657-source-warning-action.png 987-8657-actual-warning-action.png 987-8657-return-native.json
+            ) ;;
+        tests/content-admin-inventory-browser.py)
+            component=cms-inventory
+            files=(
+                inventory-search-no-result-390.png inventory-search-no-result-720.png inventory-search-no-result-1440.png
+                inventory-search-no-result-source-864-4368.svg inventory-search-no-result-evidence.json
+            ) ;;
+        *) return 0 ;;
+    esac
+    # Local functional runs do not need an Actions artifact destination.
+    [[ -n "${RUNNER_TEMP:-}" ]] || return 0
+    dest="$RUNNER_TEMP/wave16-evidence/$component"
+    if ! mkdir -p -- "$dest"; then
+        echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory"
+        return 0
+    fi
+    local copied=0
+    for file in "${files[@]}"; do
+        # Never copy logs, fixture bundles, or links to other files.
+        if [[ -f "$fixture/$file" && ! -L "$fixture/$file" && -s "$fixture/$file" ]] &&
+           cp -- "$fixture/$file" "$dest/$file"; then
+            copied=$((copied + 1))
+        else
+            echo "::warning::Wave16 visual evidence gap ($scenario): missing or unreadable $file"
+        fi
+    done
+    echo "Wave16 visual evidence retained ($scenario): $copied/${#files[@]} files (not a visual acceptance verdict)"
+    return 0
+}
+
 run_scenario() (
     trap fixture_stop_api EXIT
     local scenario=$1 web=$live
@@ -90,6 +140,10 @@ run_scenario() (
     fi
 
     case "$scenario" in
+        tests/commerce/live_browser_flow.py)
+            export RETURN_NATIVE_CAPTURE_DIR="$fixture_dir" ;;
+        tests/content-admin-inventory-browser.py)
+            export GRIP_CONTENT_EVIDENCE_DIR="$fixture_dir" ;;
         tests/storefront-live.cjs)
             python3 "$repo_root/backend/tests/catalog_browser_seed.py" || exit 1 ;;
         tests/storefront-typed.cjs)
@@ -125,11 +179,16 @@ run_scenario() (
     esac
 
     cd "$fixture_dir" || exit 1
+    local scenario_status=0
     case "$scenario" in
         *.cjs) timeout --kill-after=10s 180s node "$repo_root/frontend/$scenario" "${args[@]}" ;;
         *.py) timeout --kill-after=10s 180s python3 "$repo_root/frontend/$scenario" "${args[@]}" ;;
         *.sh) timeout --kill-after=10s 180s bash "$repo_root/frontend/$scenario" "${args[@]}" ;;
-    esac
+    esac || scenario_status=$?
+    if (( scenario_status == 0 )); then
+        retain_wave16_evidence "$scenario" "$fixture_dir"
+    fi
+    exit "$scenario_status"
 )
 
 scenarios=()
