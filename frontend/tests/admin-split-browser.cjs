@@ -189,6 +189,131 @@ const {randomUUID}=require('node:crypto');
    assert.deepEqual((await call(staff,'GET',movedStaff+'/fulfillment')).history,movedCanon.history);assert.deepEqual(await call(buyer2,'GET',movedPath+'/receipt'),movedReceipt);
   }finally{release();await page.unroute(api+movedStaff,heldRoute);await buyer2.close();}
   }
+  // Native stale-cancellation recovery states use actual single-group orders.
+  // A separate staff actor advances the genuine group AND parent to shipping.
+  // This is the reference's semantic state, not the split fixture's confirmed
+  // parent; no synthetic replacement status or response is rendered.
+  const evidence=process.env.GRIP_DEV_EVIDENCE;
+  if(evidence)require('node:fs').mkdirSync(evidence,{recursive:true});
+  async function singleOrder(customer){
+   const options=await call(customer,'GET','/checkout/options?zone=HCM'),delivery=options.options.find(o=>o.id==='hcm-delivery');assert.ok(delivery?.slots?.length);
+   const items=[{product_id:'moc',variant_id:'natural',quantity:1}];
+   const quote=await call(customer,'POST','/checkout/quote',{items,zone:'HCM',option_id:delivery.id,slot:delivery.slots[0]});
+   const placed=await call(customer,'POST','/orders',{items,quote_id:quote.id,customer_name:'Synthetic stale cancellation visual',phone:'0900001111',delivery_address:'Local synthetic order',payment_method:'cod'},201,{'Idempotency-Key':randomUUID()});
+   const path='/orders/'+placed.id,staffPath='/admin'+path;
+   await call(other,'PATCH',staffPath,{status:'confirmed'});
+   const read=async()=> (await call(other,'GET','/admin/orders')).find(o=>o.id===placed.id);
+   const before=await read(),receipt=await call(customer,'GET',path+'/receipt'),groups=await call(other,'GET',staffPath+'/fulfillment');
+   assert.equal(before.can_cancel,true);assert.equal(before.status,'confirmed');assert.equal(groups.groups.length,1);
+   return {placed,path,staffPath,read,before,receipt,groups};
+  }
+  async function advanceSingle(f){
+   const group=f.groups.groups[0];
+   await call(other,'POST',f.staffPath+'/fulfillments/'+group.id+'/transition',{version:group.version,status:'in_transit'});
+   await call(other,'PATCH',f.staffPath,{status:'shipping'});
+   const row=await f.read(),groups=await call(other,'GET',f.staffPath+'/fulfillment');
+   assert.equal(row.status,'shipping');assert.equal(row.can_cancel,false);assert.equal(groups.groups[0].status,'in_transit');
+   return {row,groups};
+  }
+  for(const [width,height,action] of [[390,780,'back'],[720,760,'refresh'],[720,760,'list'],[390,780,'failed-read']]){
+   const customer=await browser.newContext();const f=await singleOrder(customer);
+   const route=base+'#/admin/orders/'+f.placed.id;
+   await page.setViewportSize({width,height});await page.goto(route);await page.getByRole('heading',{name:f.placed.code,exact:true}).waitFor();
+   const requests=[];const requestListener=r=>{if(r.method()==='PATCH'&&r.url()===api+f.staffPath)requests.push(r.postDataJSON());};page.on('request',requestListener);
+   await keyboardActivate(cancelButton);await focused('#cancel-title');await cancellation.getByRole('region',{name:'Nhóm giao nhận của đơn hàng',exact:true}).getByText(/Đang chuẩn bị/).waitFor();assert.equal(await confirm.isEnabled(),true);
+   assert.deepEqual(requests,[]);assert.deepEqual(await f.read(),f.before);
+   const advanced=await advanceSingle(f);
+   const readFailure=action==='failed-read';
+   let failedReads=0;
+   const blockRead=async r=>{if(r.request().method()==='GET'&&failedReads===0){failedReads++;await r.abort('failed');}else await r.continue();};
+   if(readFailure)await page.route(api+'/admin/orders',blockRead);
+   try{
+    const denied=page.waitForResponse(r=>r.request().method()==='PATCH'&&r.url()===api+f.staffPath);
+    await page.keyboard.press('Tab');assert.equal(await keep.evaluate(e=>document.activeElement===e),true);
+    await page.keyboard.press('Tab');assert.equal(await confirm.evaluate(e=>document.activeElement===e),true);await page.keyboard.press('Enter');assert.equal((await denied).status(),409);
+    const recovery=page.getByRole('region',{name:'Không thể hủy đơn',exact:true});
+    await recovery.waitFor();await focused('#admin-order-error');
+    assert.deepEqual(requests,[{status:'cancelled'}]);assert.equal(page.url(),route);
+    assert.equal(await page.getByText('Đã cập nhật trạng thái.',{exact:true}).count(),0);
+    assert.equal(await cancelButton.count(),0);
+    if(readFailure){
+     assert.equal(failedReads,1);await recovery.getByText('Không thể tải lại trạng thái mới; vui lòng thử lại.',{exact:true}).waitFor();
+     assert.equal(await recovery.getByText('Đang giao',{exact:true}).count(),0);
+     await page.getByText(/Chi tiết đơn hàng bên dưới là dữ liệu đã tải trước đó/).waitFor();
+     assert.equal(await page.getByRole('button',{name:'Đã giao',exact:true}).count(),0);
+     await page.unroute(api+'/admin/orders',blockRead);
+    }else{
+     await recovery.getByText('Đang giao',{exact:true}).waitFor();
+     await recovery.getByText('Dữ liệu đơn hàng đã được tải lại.',{exact:true}).waitFor();
+     await page.getByRole('heading',{name:f.placed.code,exact:true}).waitFor();
+     const group=page.locator('article.variant').filter({hasText:'SKU '+f.placed.items[0].sku});
+     await group.getByText('Đang vận chuyển',{exact:true}).waitFor();
+     assert.equal(await group.count(),1);
+     const d=await recovery.evaluate(el=>{const r=el.getBoundingClientRect();return {width:r.width,height:r.height,x:r.x,y:r.y,dpr:devicePixelRatio,overflow:document.documentElement.scrollWidth};});
+     assert.equal(d.dpr,1);assert.ok(d.x>=0&&d.x+d.width<=width+1&&d.overflow<=width);
+     if(evidence&&action!=='list')await page.screenshot({path:require('node:path').join(evidence,width===390?'968-5935-actual.png':'968-5934-actual.png')});
+     console.log('Native stale cancellation viewport '+width+'×'+height,JSON.stringify(d));
+    }
+    assert.deepEqual(await f.read(),advanced.row);assert.deepEqual(await call(other,'GET',f.staffPath+'/fulfillment'),advanced.groups);assert.deepEqual(await call(customer,'GET',f.path+'/receipt'),f.receipt);
+    if(action==='list'){
+     await keyboardActivate(recovery.getByRole('link',{name:'Quay lại danh sách',exact:true}));await page.waitForURL(base+'#/admin/orders');
+     const link=page.getByRole('link',{name:f.placed.code,exact:true});await link.waitFor();await link.click();await page.waitForURL(route);
+    }else{
+     const read=page.waitForResponse(r=>r.request().method()==='GET'&&r.url()===api+'/admin/orders');
+     await keyboardActivate(action==='back'?page.getByRole('link',{name:'Quay lại đơn hàng',exact:true}):recovery.getByRole('button',{name:'Làm mới đơn hàng',exact:true}));
+     assert.equal((await read).status(),200);
+     await focused('#admin-order-heading');
+    }
+    await recovery.waitFor({state:'detached'});
+    await page.getByRole('heading',{name:f.placed.code,exact:true}).waitFor();
+    await page.locator('article.variant').filter({hasText:'SKU '+f.placed.items[0].sku}).getByText('Đang vận chuyển',{exact:true}).waitFor();
+    assert.equal(await cancelButton.count(),0);assert.deepEqual(requests,[{status:'cancelled'}]);
+    assert.deepEqual(await f.read(),advanced.row);assert.deepEqual(await call(other,'GET',f.staffPath+'/fulfillment'),advanced.groups);assert.deepEqual(await call(customer,'GET',f.path+'/receipt'),f.receipt);
+    console.log('PASS native staff stale cancellation '+width+'×'+height+' '+action+' exact shipping, one 409, canonical detail/receipt/history unchanged, zero retry mutation');
+   }finally{
+    if(readFailure)await page.unroute(api+'/admin/orders',blockRead);
+    page.off('request',requestListener);await customer.close();
+   }
+  }
+  // Actual session invalidation while a genuine denied PATCH is in flight:
+  // readback may no longer be authorized. Never render cached protected order
+  // details as if they were still accessible to the logged-out context.
+  const authCustomer=await browser.newContext(),revoked=await browser.newContext();
+  const authFixture=await singleOrder(authCustomer);
+  await call(revoked,'POST','/admin/session',{token:process.env.ADMIN_TOKEN},204);
+  const authPage=await revoked.newPage();authPage.setDefaultTimeout(15000);
+  const authTarget=base+'#/admin/orders/'+authFixture.placed.id;
+  await authPage.goto(authTarget);await authPage.getByRole('heading',{name:authFixture.placed.code,exact:true}).waitFor();
+  await authPage.getByRole('button',{name:'Hủy đơn hàng',exact:true}).click();
+  const authConfirm=authPage.getByRole('region',{name:'Xác nhận hủy đơn',exact:true});
+  await authConfirm.getByRole('region',{name:'Nhóm giao nhận của đơn hàng',exact:true}).getByText(/Đang chuẩn bị/).waitFor();
+  const authAdvanced=await advanceSingle(authFixture);
+  let releaseAuth,seenAuth;const authGate=new Promise(resolve=>releaseAuth=resolve),authSeen=new Promise(resolve=>seenAuth=resolve);
+  const withheld=async route=>{
+   if(route.request().method()!=='PATCH'){await route.continue();return;}
+   try{const response=await route.fetch({timeout:15000});seenAuth(response.status());await authGate;await route.fulfill({response});}
+   catch(error){seenAuth(String(error));await route.abort().catch(()=>{});}
+  };
+  await authPage.route(api+authFixture.staffPath,withheld);
+  const authRequests=[];authPage.on('request',r=>{if(r.method()==='PATCH'&&r.url()===api+authFixture.staffPath)authRequests.push(r.postDataJSON());});
+  try{
+   await authConfirm.getByRole('button',{name:'Xác nhận hủy đơn',exact:true}).click();assert.equal(await authSeen,409);
+   assert.deepEqual(authRequests,[{status:'cancelled'}]);
+   await call(revoked,'DELETE','/admin/session',undefined,204);
+   const unauthorized=await revoked.request.get(api+'/admin/orders');assert.ok([401,403].includes(unauthorized.status()));
+   const staleResponse=authPage.waitForResponse(r=>r.request().method()==='PATCH'&&r.url()===api+authFixture.staffPath);
+   releaseAuth();assert.equal((await staleResponse).status(),409);
+   const recovery=authPage.getByRole('region',{name:'Không thể hủy đơn',exact:true});await recovery.waitFor();
+   await recovery.getByText('Không thể tải lại trạng thái mới; vui lòng thử lại.',{exact:true}).waitFor();
+   assert.equal(await recovery.getByText('Đang giao',{exact:true}).count(),0);
+   assert.equal(await authPage.getByText(authFixture.placed.code,{exact:false}).count(),0);
+   assert.equal(await authPage.getByText(authFixture.placed.items[0].sku,{exact:false}).count(),0);
+   assert.equal(await authPage.getByRole('button',{name:'Hủy đơn hàng',exact:true}).count(),0);
+   assert.deepEqual(await authFixture.read(),authAdvanced.row);
+   assert.deepEqual(await call(other,'GET',authFixture.staffPath+'/fulfillment'),authAdvanced.groups);
+   assert.deepEqual(await call(authCustomer,'GET',authFixture.path+'/receipt'),authFixture.receipt);
+   console.log('PASS stale staff cancellation actual session invalidation: denied authoritative GET, no cached protected detail or optimistic success, canonical receipt/groups unchanged');
+  }finally{releaseAuth();await authPage.unroute(api+authFixture.staffPath,withheld);await revoked.close();await authCustomer.close();}
   assert.deepEqual(errors,[]);
   console.log('PASS staff split group immutable SKU/variant/quantity, independently rescheduled group, keyboard focus and safe Keep/Escape, stale 409 reconciliation, no later-focus/navigation steal, authoritative cancellation eligibility after reload, unchanged purchase history and receipt, 1440/390');
  } finally {await browser.close();}

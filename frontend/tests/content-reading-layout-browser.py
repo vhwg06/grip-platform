@@ -11,6 +11,17 @@ key=uuid.uuid4().hex[:8]
 def block(kind,value,alt=None):
  return {'kind':kind,'value':value,**({'alt':alt} if alt is not None else {})}
 def img(name):return block('media','/assets/storefront/21a9cbcb40e42432.webp',name)
+def expect_authored_product_refs(page):
+ # The editorial route and media can be ready while the independent current
+ # Catalog projection still loads. Wait for the exact authored pair, not just
+ # the reading title; assert both visible cards and their canonical identity/order.
+ cards=page.locator('.refs .catalog-card')
+ expect(cards).to_have_count(2)
+ for i,slug in enumerate(('moc','noma')):
+  card=cards.nth(i)
+  expect(card).to_be_visible()
+  expect(card.locator('h3 a')).to_have_attribute('href','#/products/'+slug)
+ assert cards.count()==2
 cta='Synthetic planning guidance '+key
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ['GRIP_CHROMIUM'],args=['--no-sandbox'])
@@ -57,7 +68,7 @@ with sync_playwright() as pw:
   image_loaded('Authored paired editorial image');image_loaded('Authored second paired image')
   expect(page.get_by_role('heading',name='Authored article opening',exact=True)).to_be_visible()
   expect(page.get_by_role('heading',name='Second authored section',exact=True)).to_be_visible()
-  assert page.locator('.refs .catalog-card').count()==2
+  expect_authored_product_refs(page)
   expect(page.get_by_role('link',name='Khám phá ghế băng →',exact=True)).to_have_attribute('href','#/catalog?category=bench')
   expect(page.locator('.related-grid').get_by_role('link',name=guide['title'],exact=True)).to_have_attribute('href','#/content/'+guide['slug'])
   if evidence:page.screenshot(path=str(Path(evidence)/f'article-{width}.png'),full_page=True)
@@ -76,7 +87,7 @@ with sync_playwright() as pw:
   assert (hero['x']<copy['x'] if width==1440 else hero['y']<copy['y']), (hero,copy)
   image_loaded('Authored landing section image')
   expect(page.get_by_role('heading',name='Authored seasonal section',exact=True)).to_be_visible()
-  assert page.locator('.refs .catalog-card').count()==2
+  expect_authored_product_refs(page)
   expect(page.get_by_role('link',name='Khám phá danh mục sản phẩm →',exact=True)).to_have_attribute('href','#/catalog?category=all')
   expect(page.locator('.related-grid').get_by_role('link',name=article['title'],exact=True)).to_have_attribute('href','#/content/'+article['slug'])
   if evidence:page.screenshot(path=str(Path(evidence)/f'landing-{width}.png'),full_page=True)

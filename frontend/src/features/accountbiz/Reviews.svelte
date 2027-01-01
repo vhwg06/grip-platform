@@ -75,8 +75,13 @@
  {:else if currentEligibility==='ineligible'}<p class="muted">Chỉ khách hàng có đơn mua sản phẩm đủ điều kiện mới có thể đánh giá.</p>
  {:else if submissionRecovery==='checking'}<p class="warning" role="alert">Chưa xác nhận được kết quả gửi đánh giá. Bản nháp vẫn được giữ.</p><Button variant="secondary" disabled={busy||!product} onclick={checkEligibility}>Kiểm tra lại kết quả</Button>
  {:else if !composing}<Button onclick={()=>{submitError='';fieldErrors={};composing=true}}>Viết đánh giá</Button>
- {:else}<form class="panel stack" novalidate onsubmit={submit}><h2>Viết đánh giá</h2>
- <fieldset aria-describedby={fieldErrors.rating?formId+'-rating-error':undefined}><legend>Trải nghiệm của bạn</legend><div class="row">{#each [1,2,3,4,5] as n}<label><input type="radio" name="rating" value={n} required bind:group={rating} aria-describedby={fieldErrors.rating?formId+'-rating-error':undefined} onchange={()=>clearFieldError('rating')}/> {n} sao</label>{/each}</div>
+ {:else}<form class="panel stack review-authoring" novalidate onsubmit={submit}><h2>Viết đánh giá</h2>
+ <fieldset class={{'rating-invalid':!!fieldErrors.rating}} aria-describedby={fieldErrors.rating?formId+'-rating-error':undefined}><legend>Trải nghiệm của bạn</legend><div class="row review-rating-options">
+ {#each [1,2,3,4,5] as n}<label class="review-rating-option">
+  <input type="radio" name="rating" value={n} required bind:group={rating} aria-label={n+' sao'} aria-describedby={fieldErrors.rating?formId+'-rating-error':undefined} onchange={()=>clearFieldError('rating')}/>
+  <!-- Native radio provides the value, focus and keyboard behavior. Outline star from Figma 1002:9846/9847. -->
+  <span class="review-rating-star" aria-hidden="true"><svg viewBox="24 220 40 40" focusable="false"><path fill="currentColor" d="M40.136 249.152L42.944 240.848L36.224 236.384H44.408L47.408 227.456L50.408 236.384H58.592L51.872 240.848L54.632 249.152L47.408 243.824L40.136 249.152ZM42.776 245.528L47.408 242.024L52.04 245.528L50.144 240.296L54.368 237.56H49.304L47.408 231.776L45.488 237.56H40.4L44.672 240.296L42.776 245.528Z"/></svg></span>
+ </label>{/each}</div>
  {#if fieldErrors.rating}<small class="warning" id={formId+'-rating-error'}>{fieldErrors.rating}</small>{/if}</fieldset>
  <Input label="Tiêu đề (không bắt buộc)" id={formId+'-title'} name="title" bind:value={title} error={fieldErrors.title} aria-describedby={formId+'-title-help'} oninput={()=>clearFieldError('title')}/>
  <small id={formId+'-title-help'}>Tối đa 140 ký tự.</small>
@@ -89,6 +94,29 @@
  {#if err}<p role="alert" class="warning">{err}</p>{/if}</div></section>
 
 <style>
+/* Source 1002:9846/9847: 40px outlined star choices, 4px gap; keep real radios
+   operable, no default selection, no change to validation/submission guards. */
+.ab .review-rating-options{gap:4px;flex-wrap:wrap}
+.ab .review-rating-option{position:relative;display:block;width:40px;height:40px;flex:0 0 40px;cursor:pointer}
+.review-rating-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.review-rating-star{display:block;width:100%;height:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent)}
+.review-rating-star svg{position:absolute;inset:0;width:100%;height:100%}
+.review-rating-option input:checked+.review-rating-star{border:2px solid var(--accent);background:var(--subtle)}
+.review-rating-option input:focus-visible+.review-rating-star{outline:2px solid var(--ink);outline-offset:2px}
+.rating-invalid .review-rating-star{border-color:var(--danger)}
+.ab .review-authoring :global(input[name="title"]){height:48px}
+.ab .review-authoring textarea{min-height:112px}
+.ab .review-authoring :global(button[type="submit"]){min-height:44px;min-width:176px}
+@media(max-width:599px){
+ .ab .review-authoring{padding-inline:0}
+ .ab .review-authoring textarea{min-height:132px}
+ .ab .review-authoring :global(button[type="submit"]){min-width:160px}
+}
+@media(forced-colors:active){
+ .review-rating-star{border-color:ButtonText;color:ButtonText}
+ .review-rating-option input:checked+.review-rating-star{border-color:Highlight;color:Highlight}
+ .review-rating-option input:focus-visible+.review-rating-star{outline-color:Highlight}
+}
 .review-list-empty{box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;overflow-wrap:anywhere}
 .ab .review-list-empty h2{font:600 20px/28px var(--font);margin:0}
 .review-list-empty-explainer{margin-top:16px;padding:20px;background:var(--subtle);border-radius:8px;min-height:92px}

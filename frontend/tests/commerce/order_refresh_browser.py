@@ -35,9 +35,47 @@ with sync_playwright() as p:
    read_count=lambda:sum(x.endswith("/api/v1/orders/"+oid) or x.endswith("/api/v1/orders/"+oid+"/fulfillment") for x in reads)
    initial_reads=read_count();assert initial_reads<=3,initial_reads
    page.wait_for_timeout(350);assert read_count()==initial_reads,"Unexpected recursive initial refresh"
-   page.get_by_role("button",name="Đổi lịch giao nhận",exact=True).click()
-   page.get_by_role("region",name="Đổi lịch giao nhận").get_by_role("radio").first.check()
+   # Exact offered dates come from the current native group, not reference
+   # sample times/count. Before any explicit confirmation the view is read-only.
    group=staff.get(f"/api/v1/admin/orders/{oid}/fulfillment").json()["groups"][0];original=group["slot"]
+   offered=group["reschedule_slots"];assert offered
+   customer_writes=[]
+   page.on("request",lambda r:customer_writes.append(r.url) if r.method in ("POST","PUT","PATCH","DELETE") and "/api/v1/" in r.url else None)
+   page.get_by_role("button",name="Đổi lịch giao nhận",exact=True).click()
+   schedule=page.get_by_role("region",name="Đổi lịch giao nhận",exact=True)
+   radios=schedule.get_by_role("radio");expect(radios).to_have_count(len(offered))
+   assert [r.input_value() for r in radios.all()]==offered
+   confirm=schedule.get_by_role("button",name="Xác nhận đổi lịch",exact=True);expect(confirm).to_be_disabled()
+   def assert_rows():
+    grid=schedule.locator(".dates").bounding_box();labels=schedule.locator(".dates label").all()
+    rows=[r.bounding_box() for r in labels];assert grid and all(rows)
+    for i,box in enumerate(rows):
+     assert abs(box["x"]-grid["x"])<.5 and abs(box["width"]-grid["width"])<.5 and box["height"]>=47.5,(grid,box)
+     if i:assert abs(box["y"]-rows[i-1]["y"]-rows[i-1]["height"]-16)<.5,rows
+    c=confirm.bounding_box();assert c and abs(c["width"]-172)<.5
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+   assert_rows()
+   if width==390 and mode=="normal":
+    # Real offered dates are taller than a small viewport. Native keyboard
+    # traversal must reveal every focused row above the sticky action without
+    # a programmatic test scroll or a write.
+    page.set_viewport_size({"width":320,"height":568});assert_rows()
+    radios.first.focus();radios.first.press("Space")
+    for i,radio in enumerate(radios.all()):
+     if i:page.keyboard.press("ArrowDown")
+     expect(radio).to_be_checked();expect(radio).to_be_focused()
+     row=schedule.locator(".dates label").nth(i)
+     expect(row).to_have_css("outline-width","2px")
+     page.wait_for_function("e=>{const r=e.getBoundingClientRect(),a=e.closest('.schedule').querySelector('.action-strip').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+.5&&(r.bottom<=a.top+.5||r.top>=a.bottom-.5)}",arg=row.element_handle())
+    expect(confirm).to_be_enabled()
+    page.keyboard.press("Tab");expect(confirm).to_be_focused()
+    page.keyboard.press("Shift+Tab");expect(radios.last).to_be_focused();expect(radios.last).to_be_checked()
+    page.set_viewport_size({"width":width,"height":900})
+   assert not customer_writes
+   still=staff.get(f"/api/v1/admin/orders/{oid}/fulfillment").json()["groups"][0]
+   assert (still["slot"],still["status"],still["version"])==(original,group["status"],group["version"])
+   radios.first.check()
+   assert not customer_writes
    assert staff.patch(f"/api/v1/admin/orders/{oid}",data={"status":"confirmed"}).ok
    # Parent status and group have both changed since the customer loaded detail.
    group=next(x for x in staff.get(f"/api/v1/admin/orders/{oid}/fulfillment").json()["groups"] if x["id"]==group["id"])
@@ -47,6 +85,7 @@ with sync_playwright() as p:
    with page.expect_response(lambda r:r.url.endswith("/reschedule") and r.request.method=="POST") as res:
     page.get_by_role("button",name="Xác nhận đổi lịch").click()
    assert res.value.status==409
+   assert len(customer_writes)==1 and customer_writes[0].endswith("/reschedule"),customer_writes
    expect(page).to_have_url(url+"/#/orders/"+oid)
    result=page.get_by_role("region",name="Kết quả đổi lịch giao nhận",exact=True)
    expect(result.get_by_role("alert")).to_be_visible()

@@ -5,7 +5,7 @@
  import {untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {ApiError} from './adminApi';import {staff} from './request';
  type Line={line_id?:string;name:string;variant_label?:string;sku?:string};type Group={id:string;label:string;method:string;slot:string;status:string;version:number;reschedule_slots?:string[];reschedule_blocked_reason?:string|null;allocations:{line_id:string;quantity:number}[];events:{event:string;slot:string;created_at:string}[]};
  type Data={groups:Group[];history:{status:string;created_at:string}[]};
- let {id,reference,status,lines=[],readOnly=false,refresh}:{id:string;reference?:string;status:string;lines?:Line[];readOnly?:boolean;refresh?:(focused?:boolean)=>Promise<boolean>}=$props();
+ let {id,reference,status,lines=[],readOnly=false,refresh,onInteraction}:{id:string;reference?:string;status:string;lines?:Line[];readOnly?:boolean;refresh?:(focused?:boolean)=>Promise<boolean>;onInteraction?:()=>void}=$props();
  let d=$state<Data>({groups:[],history:[]}),loading=$state(false),busy=$state(false),err=$state(''),msg=$state(''),gid=$state(''),act=$state(''),slot=$state(''),qty=$state<Record<string,number>>({});
  const labels:Record<string,string>={preparing:'Đang chuẩn bị',in_transit:'Đang vận chuyển',ready:'Sẵn sàng nhận',completed:'Hoàn thành',cancelled:'Đã hủy',created:'Đã tạo',split:'Đã tách nhóm',rescheduled:'Đã đổi lịch',pending:'Chờ xác nhận',confirmed:'Đã xác nhận',shipping:'Đang giao',delivered:'Đã giao'};
  let outcome=$state<{orderId:string;groupId:string;ordinal:string;oldDate:string;acceptedDate:string}|null>(null),verified=$state(false),verifying=$state(false),opening=$state(false),readbackError=$state('');
@@ -44,7 +44,7 @@
  // current Catalog labels or a ProductModel-only fallback.
  const lineName=(key:string)=>{const line=lines.find(x=>x.line_id===key);return line?[line.name,line.variant_label,line.sku?'SKU '+line.sku:''].filter(Boolean).join(' · '):'Không tìm thấy dòng sản phẩm đã đặt';};
  function next(g:Group){if(!['pending','confirmed','shipping'].includes(status))return '';return g.status==='preparing'?(g.method==='pickup'?'ready':'in_transit'):['in_transit','ready'].includes(g.status)?'completed':'';}
- function choose(g:Group,a:string){gid=g.id;act=a;slot='';qty={};err='';msg='';}
+ function choose(g:Group,a:string){onInteraction?.();gid=g.id;act=a;slot='';qty={};err='';msg='';}
  async function apply(g:Group){if(busy||readOnly||!fresh||gid!==g.id)return;const split=act==='split',reschedule=act==='reschedule';if(reschedule&&!g.reschedule_slots?.includes(slot)){err='Chọn lịch khả dụng.';return;}const items=g.allocations.filter(a=>qty[a.line_id]>0).map(a=>({line_id:a.line_id,quantity:qty[a.line_id]}));
  if(split&&(!items.length||items.some(x=>!Number.isSafeInteger(x.quantity)||x.quantity>g.allocations.find(y=>y.line_id===x.line_id)!.quantity)||items.reduce((n,a)=>n+a.quantity,0)>=g.allocations.reduce((n,a)=>n+a.quantity,0))){err='Chọn số lượng hợp lệ và giữ ít nhất một sản phẩm trong nhóm gốc.';return;}
  const key=id,ordinal=groupReference(g,d.groups.findIndex(x=>x.id===g.id)),oldDate=g.slot;busy=true;err='';try{const updated=await staff<Data>('orders/'+encodeURIComponent(id)+'/fulfillments/'+encodeURIComponent(g.id)+'/'+(split?'split':reschedule?'reschedule':'transition'),'POST',{version:g.version,...(split?{items}:reschedule?{slot}:{status:act})});if(id!==key)return;d=updated;gid='';
