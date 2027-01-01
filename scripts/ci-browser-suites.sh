@@ -86,6 +86,9 @@ retain_wave16_evidence() {
                 default-empty-1440-source.png default-empty-1440-actual.png
                 default-empty-390-source.png default-empty-390-actual.png
                 default-empty-native-evidence.json
+                saved-create-1440-source.png saved-create-1440-actual.png
+                saved-create-390-source.png saved-create-390-actual.png
+                saved-create-native-evidence.json
             ) ;;
         tests/saved-rename-browser.py)
             component=saved-rename
@@ -99,6 +102,12 @@ retain_wave16_evidence() {
             files=(
                 987-8613-source-warning-action.png 987-8613-actual-warning-action.png 987-8613-return-native.json
                 987-8657-source-warning-action.png 987-8657-actual-warning-action.png 987-8657-return-native.json
+            ) ;;
+        tests/commerce/coupon_native_visual_browser.py)
+            component=applied-coupon
+            files=(
+                1031-445-source-applied-coupon.png 1031-445-actual-applied-coupon.png 1031-445-coupon-native.json
+                1031-516-source-applied-coupon.png 1031-516-actual-applied-coupon.png 1031-516-coupon-native.json
             ) ;;
         tests/commerce/order_tracking_visual_browser.py)
             component=tracking-safe-failure

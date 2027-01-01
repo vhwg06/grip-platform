@@ -1,5 +1,6 @@
 """Real native source coupon visual baseline/candidate, only isolated synthetic cart."""
-import os,sys,json
+import os,sys,json,hashlib
+from xml.etree import ElementTree as ET
 from pathlib import Path
 from datetime import datetime,timedelta
 from urllib.parse import urlsplit
@@ -8,6 +9,104 @@ url=os.environ["QA_WEB_URL"].rstrip("/")
 assert urlsplit(url).hostname in ("127.0.0.1","localhost")
 candidate="--candidate" in sys.argv
 screens=Path.cwd()
+# Applied coupon source strips are same state, not the same sample amount.
+# Keep actual live server pricing; never substitute the reference discount.
+APPLIED_NATIVE={
+ 1440:('1031:445',1080,'State-Checkout-Manage-Shopping-Bag-Coupon-applied-Desktop-1440__1031-445.svg','fcc2044fe87e0d16188adabd3a34113b5e7bbbf3',64,704,820,64),
+ 390:('1031:516',980,'State-Checkout-Manage-Shopping-Bag-Coupon-applied-Mobile-390__1031-516.svg','a20b253aa29747ae03574627a868fe8018f06a42',24,688,342,80),
+}
+def quote_response(code,moc_qty):
+ def matches(response):
+  if urlsplit(response.url).path!='/api/v1/promotions/quote' or response.request.method!='POST':return False
+  body=response.request.post_data_json
+  return body.get('coupon_code')==code and sorted((i['product_id'],i['quantity']) for i in body['items'])==[('moc',moc_qty),('noma',2)]
+ return matches
+
+def check_cart_quote(response,code,moc_qty,gross,discount,total,error=None):
+ assert response.status==200,'cart promotion quote HTTP '+str(response.status)
+ body=response.request.post_data_json
+ assert body['coupon_code']==code
+ assert sorted((i['product_id'],i['quantity']) for i in body['items'])==[('moc',moc_qty),('noma',2)]
+ # The backend must price the exact chosen variants/quantities, not a
+ # stale Cart snapshot or product-only aggregate.
+ identity=lambda rows:sorted((i['product_id'],i['variant_id'],i['quantity']) for i in rows)
+ assert len(body['items'])==2 and all(i.get('variant_id') for i in body['items'])
+ q=response.json()
+ assert len(q['lines'])==2 and identity(q['lines'])==identity(body['items'])
+ assert sum(i['base_unit_vnd']*i['quantity'] for i in q['lines'])==gross
+ assert sum(i['coupon_vnd'] for i in q['lines'])==discount and all(i['automatic_vnd']==0 for i in q['lines'])
+ assert (q['regular_merchandise_vnd'],q['automatic_discount_vnd'],q['coupon_discount_vnd'],q['total_vnd'])==(gross,0,discount,total)
+ assert q['shipping_pending'] is True and q['shipping_vnd']==0 and q['shipping_discount_vnd']==0
+ assert q['coupon_error']==error
+ if code=='GRIP10':
+  assert q['coupon']['code']=='GRIP10' and q['coupon']['effect']=='percent' and q['coupon']['value']==5
+ else:assert q['coupon'] is None
+ return q
+
+def safe_coupon_png(node,kind,data):
+ assert len(data)<=65536 and data.startswith(b'\x89PNG\r\n\x1a\n')
+ name=node.replace(':','-')+'-'+kind+'.png'
+ (screens/name).write_bytes(data)
+ return {'kind':kind,'filename':name,'sha256':hashlib.sha256(data).hexdigest(),
+         'dimensions':[int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')]}
+
+def capture_coupon_native(browser,p,strip,q):
+ viewport=p.viewport_size;w=viewport['width']
+ node,h,filename,sha,x,y,strip_w,strip_h=APPLIED_NATIVE[w]
+ assert viewport=={'width':w,'height':h} and p.evaluate('devicePixelRatio')==1
+ assert urlsplit(p.url).fragment=='/cart'
+ src=Path(__file__).resolve().parents[3]/'figma/05-module-checkout/checkout-purchase-journey'/filename
+ data=src.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==sha
+ svg=ET.fromstring(data)
+ assert (int(svg.attrib['width']),int(svg.attrib['height']))==(w,h)
+ rects=[r.attrib for r in svg.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ same=lambda r:float(r.get('x',0))==x+.5 and float(r.get('y',0))==y+.5 and r.get('width')==str(strip_w-1) and r.get('height')==str(strip_h-1) and r.get('rx')=='7.5'
+ assert any(same(r) and r.get('fill')=='#E5EFE8' for r in rects)
+ assert any(same(r) and r.get('stroke')=='#C8DCCF' for r in rects)
+ assert q['coupon']['code']=='GRIP10' and q['coupon_discount_vnd']==407500 and q['total_vnd']==7742500
+ expect(strip).to_be_visible()
+ label=strip.get_by_text('Mã khuyến mãi',exact=True)
+ status=strip.get_by_role('status')
+ remove=strip.get_by_role('button',name='Xóa mã',exact=True)
+ expect(label).to_be_visible()
+ expect(status).to_contain_text('GRIP10')
+ expect(status).to_contain_text('Giảm 407.500')
+ expect(remove).to_be_visible();expect(remove).to_be_enabled()
+ assert strip.locator('input,textarea,select,a').count()==0 and strip.locator('button').count()==1
+ expect(strip).to_have_css('background-color','rgb(229, 239, 232)')
+ expect(strip).to_have_css('border-top-color','rgb(200, 220, 207)')
+ expect(strip).to_have_css('border-radius','8px')
+ expect(status).to_have_css('color','rgb(47, 107, 80)')
+ expect(remove).to_have_css('color','rgb(128, 95, 36)')
+ box=strip.bounding_box()
+ parts={'label':label.bounding_box(),'status':status.bounding_box(),'remove':remove.bounding_box()}
+ assert box and all(parts.values())
+ assert abs(box['width']-strip_w)<1 and abs(box['height']-strip_h)<1
+ assert box['x']>=0 and box['y']>=0 and box['x']+box['width']<=w+.5 and box['y']+box['height']<=h+.5
+ assert p.evaluate('window.scrollY')==0 and p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ for part in parts.values():
+  assert part['x']>=box['x'] and part['y']>=box['y'] and part['x']+part['width']<=box['x']+box['width']+.5 and part['y']+part['height']<=box['y']+box['height']+.5
+ assert parts['status']['x']+parts['status']['width']<=parts['remove']['x']+.5
+ focus={'focused':remove.evaluate('(e)=>e===document.activeElement'),'focus_visible':remove.evaluate("(e)=>e.matches(':focus-visible')")}
+ source_context=browser.new_context(viewport=viewport,device_scale_factor=1,offline=True)
+ try:
+  source_page=source_context.new_page();source_page.goto(src.as_uri())
+  assert source_page.locator('svg').bounding_box()=={'x':0,'y':0,'width':w,'height':h}
+  source_png=source_page.screenshot(clip={'x':x,'y':y,'width':strip_w,'height':strip_h},animations='disabled')
+ finally:source_context.close()
+ actual_png=strip.screenshot(animations='disabled')
+ assert p.evaluate('window.scrollY')==0
+ screenshots=[safe_coupon_png(node,'source-applied-coupon',source_png),safe_coupon_png(node,'actual-applied-coupon',actual_png)]
+ evidence={'node':node,'source_blob':sha,'viewport':viewport,'dpr':1,'state':'coupon-applied',
+           'route':'/#/cart','fixture':'isolated synthetic Moc x1 / Noma x2, real staff-activated GRIP10 5 percent',
+           'commit':os.environ.get('GITHUB_SHA'),'screenshots':screenshots,
+           'source_crop':{'x':x,'y':y,'width':strip_w,'height':strip_h},'actual_crop':box,'actual_parts':parts,'remove_focus':focus,
+           'source_illustrative_discount_vnd':320500,'actual_quote':{'coupon_code':'GRIP10','percent':5,'gross_vnd':q['regular_merchandise_vnd'],'discount_vnd':q['coupon_discount_vnd'],'total_vnd':q['total_vnd']},
+           'scope':'relative applied-state strip, code/status and Remove only; illustrative saving and currency copy differ from correct current server quote; no whole-frame parity claim'}
+ (screens/(node.replace(':','-')+'-coupon-native.json')).write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print('COUPON_NATIVE_OBJECTIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
+
 def button(p,name):return p.get_by_role("button",name=name,exact=True)
 def go(p,route):p.goto(url+"/#/"+route)
 def capture(p,w,stage):
@@ -38,7 +137,7 @@ with sync_playwright() as pw:
  expect(button(staff,"Tắt khuyến mãi")).to_be_visible()
  staff.close()
  for w in (1440,390):
-  p=b.new_page(viewport={"width":w,"height":1080 if w==1440 else 980},locale="vi-VN")
+  p=b.new_page(viewport={"width":w,"height":1080 if w==1440 else 980},locale="vi-VN",device_scale_factor=1)
   p.set_default_timeout(15000);errors=[];forbidden=[]
   p.on("pageerror",lambda e:errors.append(str(e)))
   p.on("request",lambda r:forbidden.append(r.url) if r.method=="POST" and any(r.url.endswith(x) for x in ("/api/v1/orders","/api/v1/checkout/quote","/api/v1/checkout/payment-attempts","/api/v1/reviews")) else None)
@@ -51,17 +150,26 @@ with sync_playwright() as pw:
   expect(p.get_by_role("heading",name="Kiểm tra đơn hàng",level=1)).to_be_visible()
   p.get_by_text("Thêm mã",exact=True).click()
   coupon=p.get_by_role("textbox",name="Mã khuyến mãi")
-  coupon.fill("WRONG-QA");button(p,"Áp dụng").click()
+  with p.expect_response(quote_response("WRONG-QA",1)) as invalid_quote:
+   coupon.fill("WRONG-QA");button(p,"Áp dụng").click()
+  invalid_pricing=check_cart_quote(invalid_quote.value,"WRONG-QA",1,8150000,0,8150000,"INVALID_CODE")
   expect(p.get_by_role("status").filter(has_text="Mã không hợp lệ")).to_have_text("Mã không hợp lệ. Kiểm tra lại mã rồi thử lại.")
   expect(coupon).to_have_value("WRONG-QA");expect(button(p,"Tiếp tục")).to_be_disabled()
+  expect(p.get_by_role("complementary").locator(".total dd" if w==1440 else ".compact-total")).to_contain_text("8.150.000")
+  expect(p.locator(".coupon-resolved")).to_have_count(0)
   invalid=capture(p,w,"invalid")
-  coupon.fill("GRIP10");button(p,"Áp dụng").click()
+  with p.expect_response(quote_response("GRIP10",1)) as applied_quote:
+   coupon.fill("GRIP10");button(p,"Áp dụng").click()
+  applied_pricing=check_cart_quote(applied_quote.value,"GRIP10",1,8150000,407500,7742500)
+  variants=lambda q:{i['product_id']:i['variant_id'] for i in q['lines']}
+  assert variants(invalid_pricing)==variants(applied_pricing)
   strip=p.locator(".coupon-resolved")
   expect(strip.get_by_role("status")).to_contain_text("407.500")
   expect(button(p,"Tiếp tục")).to_be_enabled()
   total=p.get_by_role("complementary").locator(".total dd" if w==1440 else ".compact-total")
   expect(total).to_contain_text("7.742.500")
   applied=capture(p,w,"applied")
+  if candidate:capture_coupon_native(b,p,strip,applied_pricing)
   if w==390:
    button(p,"Xem chi tiết").click();expect(button(p,"Thu gọn")).to_be_visible()
    expanded=capture(p,w,"applied-expanded")
@@ -74,9 +182,18 @@ with sync_playwright() as pw:
    assert applied["panel"]["bg"]=="rgb(229, 239, 232)" and applied["panel"]["border"]=="rgb(200, 220, 207)",applied
    assert any(row["label"]=="Mã khuyến mãi" and "GRIP10" in row["amount"] and "407.500" in row["amount"] for row in expanded["rows"]),expanded
    assert not any("Ưu đãi sản phẩm" in (row["label"] or "") for row in expanded["rows"]),expanded
-  p.locator(".cartline").filter(has_text="Ghế băng Mộc").get_by_role("button",name="Tăng số lượng").click()
+  with p.expect_response(quote_response("GRIP10",2)) as changed_quote:
+   p.locator(".cartline").filter(has_text="Ghế băng Mộc").get_by_role("button",name="Tăng số lượng").click()
+  changed_pricing=check_cart_quote(changed_quote.value,"GRIP10",2,11340000,567000,10773000)
+  assert variants(changed_pricing)==variants(applied_pricing) and changed_pricing['coupon']==applied_pricing['coupon']
   expect(strip.get_by_role("status")).to_contain_text("567.000");expect(total).to_contain_text("10.773.000")
-  button(p,"Xóa mã").focus();p.keyboard.press("Enter");expect(strip).to_have_count(0);expect(coupon).to_be_focused();expect(total).to_contain_text("11.340.000")
+  with p.expect_response(quote_response(None,2)) as removed_quote:
+   button(p,"Xóa mã").focus();p.keyboard.press("Enter");expect(strip).to_have_count(0);expect(coupon).to_be_focused();expect(total).to_contain_text("11.340.000")
+  removed_pricing=check_cart_quote(removed_quote.value,None,2,11340000,0,11340000)
+  assert variants(removed_pricing)==variants(applied_pricing)
+  expect(coupon).to_have_value('')
+  expect(button(p,"Tiếp tục")).to_be_enabled()
+  print(f"PASS PRO-I02 native actual {w}: invalid zero discount, validated live coupon, same-variant reprice and keyboard removal; exact current quote allocations",flush=True)
   assert not errors and not forbidden,(errors,forbidden)
   print(f"PASS baseline={not candidate} native coupon {w}: invalid {invalid['panel']['w']}x{invalid['panel']['h']}, applied {applied['panel']['w']}x{applied['panel']['h']}, truthful totals and removal",flush=True)
   p.close()

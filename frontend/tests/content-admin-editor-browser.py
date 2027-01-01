@@ -210,4 +210,153 @@ with sync_playwright() as pw:
   guest.close();ctx.remove_listener('request',observe_authority);anon.remove_listener('request',observe_authority)
   print('PASS CNT-CAT-005',width,'normal semantic guidance and literal editorial price/stock/promo prose; exact Catalog model/default SKU/price, current offer display and eligibility preserved; only editorial save/publish writes',flush=True)
   anon.close();ctx.close()
+ # CNT-BLK-001 / CNT-CAT-002 / CNT-REL-001/002: one separate real parent
+ # authored through the human-readable product-set and related pickers.
+ # Setup mutations are explicit isolated fixture API calls, before observation.
+ ctx=browser.new_context(viewport={'width':390,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
+ assert ctx.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
+ anon=browser.new_context()
+ def staff_json(method,path,data=None):
+  r=ctx.request.fetch(base+'/api/v1'+path,method=method,**({'data':data} if data is not None else {}))
+  assert r.status==200,(method,path,r.status);return r.json()
+ def guest_json(path):
+  r=anon.request.get(base+'/api/v1'+path);assert r.status==200,(path,r.status);return r.json()
+ def catalog_projection():
+  rows=[]
+  for slug in ('moc','noma'):
+   dto=guest_json('/catalog/products/'+slug)
+   assert dto['model']['id']==slug and dto['model']['slug']==slug and dto['model']['name']
+   rows.append({'model':dto['model'],'variants':dto['variants']})
+  return rows
+ catalog_before=catalog_projection()
+ moc,noma=[r['model'] for r in catalog_before]
+ common='Synthetic related picker '+key
+ child_title=common+' published child';decoy_title=common+' private decoy'
+ child_slug='related-child-'+key;decoy_slug='related-private-'+key
+ child_body='Synthetic separate child body '+key;parent_body='Synthetic independent parent body '+key
+ def fixture_article(title,slug,body):
+  return staff_json('POST','/admin/content',{'title':title,'slug':slug,'kind':'article','summary':'Synthetic local reference fixture','tags':[],
+   'blocks':[{'kind':'paragraph','value':body}],'seo_title':'','seo_description':''})
+ child=fixture_article(child_title,child_slug,child_body)
+ child=staff_json('POST','/admin/content/'+child['id']+'/publish',{'revision':child['revision']})
+ decoy=fixture_article(decoy_title,decoy_slug,'Synthetic hidden decoy body '+key)
+ assert child['status']=='published' and decoy['status']=='draft'
+ child_path='/admin/content/'+child['id'];decoy_path='/admin/content/'+decoy['id']
+ child_before=staff_json('GET',child_path);decoy_before=staff_json('GET',decoy_path)
+ public_child=guest_json('/content/'+child_slug)
+ assert public_child['blocks']==[{'kind':'paragraph','value':child_body}]
+ assert anon.request.get(base+'/api/v1/content/'+decoy_slug).status==404
+ assert all(r['id']!=decoy['id'] for r in guest_json('/content'))
+ # Actual authoring is through the UI; observer permits only read-only projection
+ # POSTs and verifies the exact parent create/publish sequence afterwards.
+ writes=[];errors=[]
+ def observe_picker(req):
+  path=urlsplit(req.url).path
+  if path.startswith('/api/v1/') and req.method not in ('GET','HEAD','OPTIONS') and not (req.method=='POST' and path in ('/api/v1/promotions/catalog-prices','/api/v1/cart/eligibility')):
+   writes.append((req.method,path))
+ ctx.on('request',observe_picker);anon.on('request',observe_picker)
+ p=ctx.new_page();p.set_default_timeout(12000);p.on('pageerror',lambda e:errors.append(str(e)))
+ parent_title='Synthetic parent picker '+key;parent_slug='related-parent-'+key
+ p.goto(base+'/#/admin/content/new?kind=article')
+ expect(p.get_by_role('heading',name='Biên tập bài viết ý tưởng',exact=True)).to_be_visible()
+ p.get_by_label('Tiêu đề',exact=True).fill(parent_title)
+ p.get_by_label('Slug (đường dẫn công khai)').fill(parent_slug)
+ p.get_by_label('Giới thiệu',exact=True).fill('Synthetic parent summary')
+ p.locator('.block textarea').fill(parent_body)
+ def add_picker(kind):
+  p.get_by_role('combobox',name='Loại khối',exact=True).select_option(kind)
+  p.get_by_role('button',name='Thêm khối',exact=True).click()
+ add_picker('products')
+ active=p.locator('.active-block')
+ expect(active).to_contain_text('Nhóm sản phẩm')
+ product_search=active.get_by_role('searchbox',name='Lọc sản phẩm theo tên',exact=True)
+ moc_box=active.get_by_role('checkbox',name=moc['name'],exact=True);noma_box=active.get_by_role('checkbox',name=noma['name'],exact=True)
+ product_search.fill(moc['name']);expect(moc_box).to_be_visible();expect(noma_box).to_have_count(0)
+ moc_box.check();expect(moc_box).to_be_checked()
+ product_search.fill(noma['name'])
+ expect(moc_box).to_be_visible();expect(moc_box).to_be_checked();expect(noma_box).to_be_visible()
+ noma_box.check();expect(noma_box).to_be_checked()
+ product_search.fill('');expect(moc_box).to_be_checked();expect(noma_box).to_be_checked()
+ add_picker('related')
+ expect(active).to_contain_text('Nội dung liên quan')
+ related_search=active.get_by_role('searchbox',name='Lọc nội dung theo tiêu đề hoặc đường dẫn',exact=True)
+ related=active.get_by_role('combobox',name='Nội dung liên quan',exact=True)
+ related_search.fill(decoy_title)
+ expect(active.get_by_role('status').filter(has_text='Không tìm thấy nội dung phù hợp. Thử từ khóa khác.')).to_be_visible()
+ expect(related.locator('option')).to_have_text(['Chọn nội dung'])
+ related_search.fill(common)
+ expect(related.locator('option')).to_have_text(['Chọn nội dung',child_title])
+ # Pick visible title, not internal identifiers; the canonical ID is read back.
+ related.select_option(label=child_title);expect(related).to_have_value(child['id'])
+ related_search.fill(decoy_title)
+ expect(related).to_have_value(child['id'])
+ expect(related.locator('option')).to_have_text(['Chọn nội dung',child_title])
+ expected=[{'kind':'paragraph','value':parent_body},{'kind':'products','value':'moc,noma'},{'kind':'related','value':child['id']}]
+ p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
+ expect(p.get_by_role('status').filter(has_text='Đã lưu bản nháp.')).to_be_visible()
+ parents=[r for r in staff_json('GET','/admin/content') if r['slug']==parent_slug]
+ assert len(parents)==1
+ parent=staff_json('GET','/admin/content/'+parents[0]['id'])
+ parent_path='/api/v1/admin/content/'+parent['id'];assert parent['status']=='draft' and parent['title']==parent_title and parent['blocks']==expected
+ assert anon.request.get(base+'/api/v1/content/'+parent_slug).status==404
+ def assert_parent_projection(page):
+  cards=page.locator('.refs .catalog-card')
+  expect(cards).to_have_count(2)
+  for i,model in enumerate((moc,noma)):
+   expect(cards.nth(i)).to_be_visible()
+   expect(cards.nth(i).locator('h3 a')).to_have_text(model['name'])
+   expect(cards.nth(i).locator('h3 a')).to_have_attribute('href','#/products/'+model['slug'])
+  section=page.locator('.related-grid')
+  expect(section.locator('.editorial-card')).to_have_count(1)
+  link=section.get_by_role('link',name=child_title,exact=True)
+  expect(link).to_be_visible()
+  expect(link).to_have_attribute('href','#/content/'+child_slug)
+  expect(page.get_by_text(child_body,exact=True)).to_have_count(0)
+  expect(page.get_by_text(decoy_title,exact=True)).to_have_count(0)
+  expect(page.get_by_text(parent_body,exact=True)).to_be_visible()
+  return link
+ p.get_by_role('link',name='Xem trước bản đã lưu').click()
+ expect(p.get_by_text('Bản xem trước riêng tư',exact=False).first).to_be_visible()
+ expect(p.get_by_role('heading',name=parent_title,exact=True)).to_be_visible()
+ assert_parent_projection(p)
+ assert anon.request.get(base+'/api/v1/content/'+parent_slug).status==404
+ p.get_by_role('link',name='Quay lại bản nháp').click()
+ p.get_by_role('button',name='Xuất bản ngay',exact=True).click()
+ expect(p.get_by_role('button',name='Hủy',exact=True)).to_be_focused()
+ p.get_by_role('button',name='Xác nhận',exact=True).click()
+ expect(p.get_by_role('status').filter(has_text='Đã cập nhật trạng thái xuất bản.')).to_be_visible()
+ public_parent=guest_json('/content/'+parent_slug)
+ assert public_parent['id']==parent['id'] and public_parent['title']==parent_title and public_parent['blocks']==expected
+ # Once public, reload the real editor so the published options are fresh;
+ # the now-public parent itself must still be excluded from its related picker.
+ assert [r['id'] for r in guest_json('/content') if r['slug']==parent_slug]==[parent['id']]
+ p.reload()
+ expect(p.get_by_role('heading',name='Đã xuất bản · Không có thay đổi',exact=True)).to_be_visible()
+ p.get_by_role('button',name='Sửa khối 3',exact=True).click()
+ expect(related).to_have_value(child['id'])
+ expect(related.locator('option').filter(has_text=child_title)).to_be_attached()
+ related_search.fill(parent_title)
+ expect(related).to_have_value(child['id'])
+ expect(related.locator('option')).to_have_text(['Chọn nội dung',child_title])
+ for width in (390,1440):
+  guest=anon.new_page();guest.set_viewport_size({'width':width,'height':900})
+  guest.on('pageerror',lambda e:errors.append(str(e)))
+  guest.goto(base+'/#/content/'+parent_slug)
+  expect(guest.get_by_role('heading',name=parent_title,exact=True)).to_be_visible()
+  link=assert_parent_projection(guest)
+  link.click()
+  expect(guest).to_have_url(base+'/#/content/'+child_slug)
+  expect(guest.get_by_role('heading',name=child_title,exact=True)).to_be_visible()
+  expect(guest.get_by_text(child_body,exact=True)).to_be_visible()
+  expect(guest.get_by_text(parent_body,exact=True)).to_have_count(0)
+  guest.close()
+ assert guest_json('/content/'+parent_slug)==public_parent
+ assert guest_json('/content/'+child_slug)==public_child
+ assert staff_json('GET',child_path)==child_before and staff_json('GET',decoy_path)==decoy_before
+ assert anon.request.get(base+'/api/v1/content/'+decoy_slug).status==404 and all(r['id']!=decoy['id'] for r in guest_json('/content'))
+ assert catalog_projection()==catalog_before
+ assert writes==[('POST','/api/v1/admin/content'),('POST',parent_path+'/publish')],writes
+ assert not errors,errors
+ print('PASS CNT-BLK-001/CAT-002/REL-001/REL-002','390 semantic product set and published-only related picker, exact ordered DTO and private preview; 390/1440 public canonical cards and independent child; no unintended writes',flush=True)
+ anon.close();ctx.close()
  browser.close()
