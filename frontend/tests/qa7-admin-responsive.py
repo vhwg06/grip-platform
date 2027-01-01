@@ -38,7 +38,13 @@ with sync_playwright() as p:
   for phase in ('before','after'):
    if phase=='after':
     variant.get_by_label('Chọn phiên bản',exact=True).check()
-    expect(page.get_by_role('button',name='Áp dụng cho 1 phiên bản')).to_be_visible()
+    opener=page.get_by_role('button',name='Chỉnh sửa nhiều phiên bản',exact=True)
+    expect(opener).to_be_visible();opener.click()
+    dialog=page.get_by_role('dialog',name='Chỉnh sửa nhiều phiên bản',exact=True)
+    expect(dialog).to_be_visible()
+    if width<=600:dialog.get_by_role('button',name='Đổi giá',exact=True).click()
+    expect(dialog.get_by_role('button',name='Lưu thay đổi · Áp dụng cho 1 phiên bản',exact=True)).to_be_visible()
+    page.keyboard.press('Escape');expect(dialog).not_to_be_visible();expect(opener).to_be_focused()
    result=page.evaluate("""() => {const rect=e=>{const r=e.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height),Math.round(r.right)]};return {w:innerWidth,scroll:document.documentElement.scrollWidth,header:rect(document.querySelector('.admin-bar')),nav:rect(document.querySelector('.business-tools .admin-navigation')),links:[...document.querySelectorAll('.business-tools .admin-navigation a')].map(e=>[e.textContent,rect(e)]),overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().right>innerWidth+1).slice(0,20).map(e=>[e.tagName,e.className?.baseVal||e.className,rect(e),e.textContent.trim().slice(0,60)])}}""")
    print(width,phase,result,flush=True)
    if not BASELINE:

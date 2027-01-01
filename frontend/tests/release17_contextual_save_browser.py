@@ -28,7 +28,7 @@ with sync_playwright() as pw:
    # Local browser disconnection only. The user's real network and backend are unchanged.
    c.set_offline(True);trigger.click();err=scope.get_by_role('dialog',name='Chưa thể lưu sản phẩm');expect(err).to_be_visible();expect(trigger).to_have_attribute('aria-pressed','false');assert p.url.endswith('#'+route)
    err.screenshot(path=f'{w}-{surface}-failure.png');err_dims=err.bounding_box();assert err_dims['height']==(180 if w==390 else expected_h),err_dims;c.set_offline(False);err.get_by_role('button',name='Thử lại').click()
-   expect(trigger).to_have_attribute('aria-pressed','true');expect(err).to_have_count(0);assert writes==initial_puts*2,writes
+   expect(trigger).to_have_attribute('aria-pressed','true');expect(err).to_have_count(0);expect(trigger).to_be_focused();assert writes==initial_puts*2,writes
    trigger.click();expect(trigger).to_have_attribute('aria-pressed','false')
    rows.append(dict(width=w,surface=surface,route=route,auth= dims,returned=ret,failure=err_dims,exact_auth_puts=initial_puts,auth_and_retry_puts=writes,asserted='auth → return to actual route → exactly one save → list manager; offline Save leaves unsaved state unchanged, explicit retry saves exactly once'));c.close()
  b.close()

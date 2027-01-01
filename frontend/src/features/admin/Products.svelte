@@ -142,7 +142,7 @@
 
         </div></section>
                 {#if live}<section id="product-media" class="editor-section" tabindex="-1"><h2>Hình ảnh</h2>{#if !creating}<MediaEditor id={editId} disabled={draft.status==='archived'} onChange={galleryChanged}/>{/if}<details class="advanced-section" open={creating}><summary>Đường dẫn ảnh chính</summary><label>Đường dẫn ảnh nội bộ<input type="text" value={savedImage||''} oninput={(e)=>savedImage=e.currentTarget.value||undefined}/></label>{#if savedImage&&savedImage.startsWith('/')&&!savedImage.startsWith('//')}<img class="media-thumb" src={savedImage} alt="Ảnh sản phẩm"/>{/if}</details></section>{/if}
-        {#if !creating&&live}<div id="product-variants" tabindex="-1"><TypedVariants id={editId} {mediaMutation} defaultId={draft.defaultVariantId} disabled={draft.status==='archived'} legacyCount={draft.variants.length} onSchema={(n)=>{typedRevision=n;typedKnown=true;void refreshReadiness(editId);}} onChange={refreshTyped}/></div>{/if}
+        {#if !creating&&live}<div id="product-variants" tabindex="-1"><TypedVariants id={editId} productName={draft.name} {mediaMutation} defaultId={draft.defaultVariantId} disabled={draft.status==='archived'} legacyCount={draft.variants.length} onSchema={(n)=>{typedRevision=n;typedKnown=true;void refreshReadiness(editId);}} onChange={refreshTyped}/></div>{/if}
         {#if !creating&&(!live||(typedKnown&&typedRevision===0))}
         <section class="panel"><div class="panel-head"><div><h2>Phiên bản</h2><p class="muted">{draft.variants.length} phiên bản</p></div>{#if live}<Button compact variant="secondary" onclick={()=>draft.variants=[...draft.variants,newVariant()]}>Thêm phiên bản</Button>{/if}</div>
           {#if !live}<VariantBuilder bind:draft/>{/if}

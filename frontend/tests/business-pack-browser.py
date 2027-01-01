@@ -214,7 +214,24 @@ with sync_playwright() as pw:
   assert line['variant_id']==variant and line['pack']=='Bộ 4 QA' and line['quantity']==2 and line['unit_price_vnd']==150000 and line['pack_details']['reference_id']==pack_id,line
   assert snapshot['commercial']['regular_merchandise_vnd']==300000 and snapshot['handoff']['revalidation_required'] and snapshot['handoff']['quoted_total_vnd']==240000
   expect_checkout_pack_summary(customer,width,'payment','Bộ 4 QA',2,4,'380.000')
-  customer.get_by_role('checkbox',name='Tôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.').check()
+  terms=customer.get_by_role('checkbox',name='Tôi đồng ý với phương thức thanh toán và điều kiện đặt hàng đã hiển thị.',exact=True)
+  review=by_button(customer,'Xem lại đơn hàng')
+  expect(terms).not_to_be_checked();expect(review).to_be_disabled()
+  # Source 1102:307 / 1113:1274 uses a full 20×20 control aligned to
+  # the content edge. The native input must not shrink beside wrapped text.
+  box=terms.bounding_box();label=terms.locator('..').bounding_box()
+  assert box and label and abs(box['width']-20)<.5 and abs(box['height']-20)<.5 and abs(box['x']-label['x'])<.5,(box,label)
+  expect(terms).to_have_css('appearance','auto')
+  toggle_writes=[]
+  def capture_toggle_write(r):
+   if r.method=='POST' and (r.url.endswith('/api/v1/checkout/quote') or r.url.endswith('/api/v1/orders')):toggle_writes.append(r.url)
+  customer.on('request',capture_toggle_write)
+  terms.focus();expect(terms).to_be_focused();terms.press('Space')
+  expect(terms).to_be_checked();expect(review).to_be_enabled()
+  terms.press('Space');expect(terms).not_to_be_checked();expect(review).to_be_disabled()
+  terms.press('Space');expect(terms).to_be_checked();expect(review).to_be_enabled()
+  assert not toggle_writes and customer.url.endswith('/#/checkout/payment')
+  customer.remove_listener('request',capture_toggle_write)
   by_button(customer,'Xem lại đơn hàng').click()
   expect_checkout_pack_summary(customer,width,'review','Bộ 4 QA',2,4,'380.000')
   expect(by_button(customer,'Đặt hàng')).to_be_disabled()

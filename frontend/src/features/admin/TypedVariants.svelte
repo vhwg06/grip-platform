@@ -5,7 +5,7 @@
  import {generationPreviewCurrent,generationVisitCurrent,captureNewGenerationRows,captureDimensionSchema,dimensionSchemaAcknowledgement,type GenerationContext,type GenerationPreviewScope} from './variantGenerationScope';
  import {captureManualVariantIntent,manualVariantCurrent,manualVariantAcknowledgement,manualPostAckReadCurrent,manualCreateRejectionCanEdit,type ManualVariantAck} from './manualVariantSelection';
  import {ApiError} from './adminApi';
- import {onDestroy,untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {money} from './catalog';import {labelGenerationResults,type VariantResult} from './variantGenerationResults';import {variantSaleReadinessLabel} from './variantReadinessPresentation';import {canUsePackDimensionRole} from './packDimensionRole';import {beginDimensionOrder,moveOrderedDimension,moveOrderedValue,removeOrderedValue,canSaveDimensionOrder,dimensionOrderPayload,type DimensionOrderDraft} from './dimensionOrder';import {bulkSellingChange,sellingEditChange,sellingEditCurrent,sellingScopeCurrent,type SellingEditSnapshot} from './sellingChange';
+ import {onDestroy,tick,untrack} from 'svelte';import {Button,StatusBadge} from '../../lib/foundation';import {staff} from './request';import {refs,type Ref} from './refs';import {money} from './catalog';import {labelGenerationResults,type VariantResult} from './variantGenerationResults';import {variantSaleReadinessLabel} from './variantReadinessPresentation';import {canUsePackDimensionRole} from './packDimensionRole';import {beginDimensionOrder,moveOrderedDimension,moveOrderedValue,removeOrderedValue,canSaveDimensionOrder,dimensionOrderPayload,type DimensionOrderDraft} from './dimensionOrder';import {bulkSellingChange,sellingEditChange,sellingEditCurrent,sellingScopeCurrent,type SellingEditSnapshot} from './sellingChange';
  type Value=unknown;type Choice={key:string;label:string;active:boolean;value:Value};
  type Dim={definition_id:string;code:string;label:string;role:string;values:Choice[];kind:string;active:boolean};
  type Schema={revision:number;dimensions:Dim[]};
@@ -16,8 +16,36 @@
  type Result=VariantResult;
  const batchGroups=[{status:"updated",label:"Đã cập nhật"},{status:"skipped",label:"Bỏ qua"},{status:"failed",label:"Thất bại"}] as const;
  let resultKind=$state<"generation"|"bulk">("generation");
- let {id,defaultId='',disabled=false,legacyCount=0,onChange,onSchema,mediaMutation=null}:{id:string;defaultId?:string;disabled?:boolean;legacyCount?:number;mediaMutation?:MediaMutation|null;onChange:{():void|Promise<void>;(request:DefaultReplacementParentRequest):void|Promise<DefaultReplacementParentReadback|void>};onSchema:(r:number)=>void}=$props();
+ let {id,productName='',defaultId='',disabled=false,legacyCount=0,onChange,onSchema,mediaMutation=null}:{id:string;productName?:string;defaultId?:string;disabled?:boolean;legacyCount?:number;mediaMutation?:MediaMutation|null;onChange:{():void|Promise<void>;(request:DefaultReplacementParentRequest):void|Promise<DefaultReplacementParentReadback|void>};onSchema:(r:number)=>void}=$props();
  let gallery=$state<Gallery>({revision:0,media:[]}),bulkMedia=$state<string[]>([]),bulkPrimary=$state(''),mediaOverrides=$state<Record<string,{ids:string[];primary:string}>>({}),bulkPack=$state('');let variantDetails=$state(''),technicalOpen=$state(false);let schema=$state<Schema>({revision:0,dimensions:[]}),rows=$state<Row[]>([]),all=$state<Ref[]>([]),options=$state<Preview|null>(null),selection=$state<string[]>([]),results=$state<Result[]>([]),err=$state(''),msg=$state(''),busy=$state(false),loading=$state(true),readFresh=$state(false),editor=$state(false),definition=$state(''),role=$state('other'),raw=$state(''),unit=$state('mm'),refsSelected=$state<string[]>([]),editId=$state(''),price=$state(0),stock=$state(0),active=$state(false),makeDefault=$state(false),bulkPrice=$state(0),bulkType=$state('price'),checked=$state<string[]>([]);
+ let seq=0,routeGeneration=0,alive=true;const root=(k:string)=>'products/'+encodeURIComponent(k)+'/';
+ type BulkScope={productId:string;generation:number;sequence:number;revision:number;galleryRevision:number;targets:{id:string;label:string}[]};
+ let bulkScope=$state<BulkScope|null>(null),bulkMenu=$state(false),bulkNarrow=$state(false),bulkError=$state(''),bulkInputError=$state(false);
+ let bulkDialog=$state<HTMLDialogElement>(),bulkHeading=$state<HTMLElement>(),bulkResultSummary=$state<HTMLElement>(),bulkCommandHeading=$state<HTMLElement>();
+ let bulkCurrent=$derived(!!bulkScope&&bulkScope.productId===id&&bulkScope.generation===routeGeneration&&bulkScope.sequence===seq&&bulkScope.revision===schema.revision&&bulkScope.galleryRevision===gallery.revision&&readFresh&&!loading&&!disabled);
+ let bulkCanApply=$derived(bulkCurrent&&(!bulkMenu)&&(bulkType!=='pack'||!!bulkPack)&&!busy);
+ const bulkCommands=[{key:'price',wide:'Giá bán',narrow:'Đổi giá'},{key:'active',wide:'Trạng thái',narrow:'Đổi trạng thái'},{key:'pack',wide:'Đóng gói',narrow:'Đổi đóng gói'},{key:'media',wide:'Ảnh',narrow:'Ảnh'}];
+ function commandSelected(key:string){return key==='active'?(bulkType==='active'||bulkType==='inactive'):bulkType===key;}
+ function resetBulkDraft(){bulkType='price';bulkPrice=0;bulkPack='';bulkMedia=[];bulkPrimary='';mediaOverrides={};bulkError='';bulkInputError=false;}
+ async function openBulk(){
+  if(busy||loading||!readFresh||disabled||!checked.length||bulkScope)return;
+  resetBulkDraft();
+  bulkNarrow=window.matchMedia('(max-width:600px)').matches;bulkMenu=bulkNarrow;
+  const scope:BulkScope={productId:id,generation:routeGeneration,sequence:seq,revision:schema.revision,galleryRevision:gallery.revision,targets:checked.map(vid=>({id:vid,label:rows.find(row=>row.variant_id===vid)?.label||vid}))};
+  bulkScope=scope;
+  await tick();
+  if(alive&&bulkScope?.productId===scope.productId&&bulkScope.generation===scope.generation&&bulkDialog){
+   bulkDialog.showModal();bulkHeading?.focus({preventScroll:true});
+  }
+ }
+ async function chooseBulkCommand(key:string){
+  if(busy)return;
+  bulkType=key;bulkMenu=false;bulkError='';bulkInputError=false;
+  await tick();if(bulkNarrow)bulkCommandHeading?.focus({preventScroll:true});
+ }
+ async function backBulkMenu(){if(busy)return;bulkMenu=true;bulkError='';bulkInputError=false;await tick();bulkHeading?.focus({preventScroll:true});}
+ function dismissBulk(event?:Event){event?.preventDefault();if(busy)return;closeBulk();}
+ function closeBulk(){bulkDialog?.close();bulkScope=null;resetBulkDraft();}
  let orderDraft=$state<DimensionOrderDraft|null>(null);
  let sellingEdit=$state<SellingEditSnapshot|null>(null);
  let replacementScope=$state<DefaultReplacementScope|null>(null),replacementId=$state(''),replacementUncertainty=$state<DefaultReplacementUncertainty|null>(null);
@@ -42,7 +70,6 @@
  let orderCanSave=$derived(!!orderDraft&&orderCurrent&&canSaveDimensionOrder(orderDraft,id,schema.revision,schema.dimensions));
  let groupedResults=$derived(batchGroups.map(group=>({...group,items:results.filter(r=>r.status===group.status)})));
  let definitionRef=$derived(all.find(x=>x.id===definition)),packRoleAllowed=$derived(canUsePackDimensionRole(role,definitionRef)),refChoices=$derived(all.filter(x=>x.active&&(definitionRef?.value_kind==='enum'?x.kind==='option'&&x.parent_id===definition:definitionRef?.target_kind===x.kind)));
- let seq=0,routeGeneration=0,alive=true;const root=(k:string)=>'products/'+encodeURIComponent(k)+'/';
  function generationContext():GenerationContext{return {productId:id,generation:routeGeneration,sequence:seq,revision:schema.revision,alive,readFresh,loading,disabled};}
  function manualContext():GenerationContext{return {...generationContext(),readFresh:readFresh&&manualSchemaFresh};}
  function packContext():GenerationContext{return {...generationContext(),readFresh:packReadReady};}
@@ -83,7 +110,7 @@
  $effect(()=>{const k=id;untrack(()=>{
   routeGeneration++;clearPreview();clearManual();clearPack();clearDefaultReplacement();replacementUncertainty=null;deferredPackAck=null;results=[];resultKind="generation";editor=false;orderDraft=null;editId='';sellingEdit=null;technicalOpen=false;
   // These selections refer to this ProductModel's exact variant/media identities.
-  checked=[];bulkMedia=[];bulkPrimary='';mediaOverrides={};msg='';void reload(k);
+  closeBulk();checked=[];msg='';void reload(k);
  });});
  let seenMedia:MediaMutation|null=null;
  $effect(()=>{const m=mediaMutation;if(!m||m===seenMedia)return;seenMedia=m;untrack(()=>{
@@ -263,9 +290,15 @@
  function overrideMedia(vid:string,enabled:boolean){if(enabled)mediaOverrides[vid]={ids:[...bulkMedia],primary:bulkPrimary};else delete mediaOverrides[vid];}
  function moveMedia(vid:string,i:number,delta:number){const o=mediaOverrides[vid];const ordered=[...o.ids];[ordered[i],ordered[i+delta]]=[ordered[i+delta],ordered[i]];o.ids=ordered;}
  async function bulk(){
-  if(busy||!checked.length||loading||!readFresh||disabled)return;
-  const key=id,mode=bulkType,targets=[...checked],packId=bulkPack,pickedPrice=bulkPrice,scope={productId:id,generation:routeGeneration};
+  if(!bulkScope||!bulkCanApply)return;
+  const key=id,mode=bulkType,targets=bulkScope.targets.map(row=>row.id),packId=bulkPack,pickedPrice=bulkPrice,scope={productId:id,generation:routeGeneration};
   const current=()=>sellingScopeCurrent(scope,id,routeGeneration,alive);
+  // Keep invalid local input editable. No read or write is necessary until
+  // a semantic command exists; transport/ack failures instead require reread.
+  let change:ReturnType<typeof bulkSellingChange>|null=null;
+  bulkError='';bulkInputError=false;
+  try{if(mode!=='media'&&mode!=='pack')change=bulkSellingChange(mode,pickedPrice);}
+  catch(e){bulkError=(e as Error).message;bulkInputError=mode==='price';await tick();if(current()&&bulkInputError)bulkDialog?.querySelector<HTMLInputElement>('.bulk-price-input')?.focus();return;}
   const visibleIds=new Set(rows.map(r=>r.variant_id));let revision=schema.revision;
   busy=true;err='';msg='';const outcome:Result[]=[];
   try{
@@ -274,7 +307,6 @@
     if(!current())return;
     outcome.push(...reply.results);
    }else{
-    const change=mode==='pack'?null:bulkSellingChange(mode,pickedPrice);
     for(const [i,vid] of targets.entries()){
      if(!current())return;
      if(!visibleIds.has(vid)){outcome.push({index:i,status:'skipped',variant_id:vid,error:'Phiên bản không còn trong danh sách đã đọc.'});continue;}
@@ -287,8 +319,13 @@
     }
    }
    if(!current())return;
-   results=outcome;resultKind='bulk';checked=[];mediaOverrides={};msg='Đã xử lý từng dòng; xem kết quả.';await reload(key);if(current())onChange();
-  }catch(e){if(current())err=(e as Error).message;}finally{if(alive)busy=false;}
+   results=outcome;resultKind='bulk';msg='Đã xử lý từng dòng; xem kết quả.';
+   await reload(key);
+   if(current()){
+    closeBulk();checked=[];await tick();if(current())bulkResultSummary?.focus();
+    if(current())onChange();
+   }
+  }catch(e){if(current()){bulkError=(e as Error).message;await reload(key);}}finally{if(alive)busy=false;}
  }
 </script>
 <section class="panel variant-workspace"><h2>Lựa chọn</h2><p class="muted">Nhóm và tổ hợp phiên bản</p>{#if err}<p class="error-msg" role="alert">{err} <button class="textlink" onclick={()=>{editId='';clearPreview();void reload(id);}}>Tải lại</button></p>{/if}{#if msg}<p role="status">{msg}</p>{/if}
@@ -331,7 +368,7 @@
  <div class="combo-list">{#each options.rows as r}<label class="check"><input type="checkbox" bind:group={selection} value={r.canonical} disabled={r.status!=='new'}/>{labelFor(r.selection)} · {r.status==='existing'?'Đã có':r.status==='excluded'?(r.excluded_reason==='MASTER_INACTIVE'?'Không còn hợp lệ · Pack cố định đã ngừng dùng':'Không còn hợp lệ'):'Mới'}</label>{/each}</div><Button compact disabled={!selection.length||busy} onclick={()=>generate()}>Tạo {selection.length} phiên bản đã chọn</Button>
  </div>{/if}
  {/if}
- {#if results.length}<details open><summary>Kết quả từng phiên bản ({results.length})</summary>{#if resultKind==='bulk'}
+ {#if results.length}<details open><summary bind:this={bulkResultSummary}>Kết quả từng phiên bản ({results.length})</summary>{#if resultKind==='bulk'}
  {#each groupedResults as group (group.status)}
  <section class="bulk-result-group" aria-label={group.label}><h3>{group.label} ({group.items.length})</h3>{#each group.items as r}<p>{r.index+1}. {group.label} {r.variant_id?rows.find(x=>x.variant_id===r.variant_id)?.sku||r.variant_id:''} {r.error||''}</p>{:else}<p class="muted">Không có mục.</p>{/each}</section>{/each}
  {:else}{#each results as r}<p class="generation-result">{r.index+1}. {#if r.combinationLabel}<strong>{r.combinationLabel}</strong> · {/if}{r.status==='created'?'Đã tạo':r.status==='existing'?'Đã tồn tại':r.status==='updated'?'Đã cập nhật':'Thất bại'} {r.variant_id?rows.find(x=>x.variant_id===r.variant_id)?.sku||r.variant_id:''} {r.error||''}</p>{/each}{/if}</details>{/if}
@@ -351,7 +388,43 @@
  <p class="muted">Quy cách bán là tham chiếu đóng gói dùng chung, không phải số lượng tồn kho.</p>
  <label>Quy cách bán mới<select bind:value={packChoice} disabled={busy||!packCurrent||packBlockedByEditor}><option value="">Chọn quy cách</option>{#each packOptions as option (option.id)}<option value={option.id} disabled={option.id===packScope?.currentPackId}>{packChoiceLabel(option)}{option.id===packScope?.currentPackId?' · đang dùng':''}</option>{/each}</select></label>
  {#if !packOptions.some(option=>option.id!==packScope?.currentPackId)}<p class="muted">Không có quy cách bán hoạt động khác để chọn.</p>{/if}
- <div class="actions"><Button compact disabled={busy||!packCanSave} onclick={savePack}>Lưu quy cách bán</Button><Button compact variant="ghost" disabled={busy} onclick={clearPack}>Hủy</Button></div></section>{/if}</article>{:else}<p>Chưa có phiên bản.</p>{/each}{#if !disabled&&checked.length}<div class={["bulk compact-bulk",{"paired-bulk":bulkType==='price'||bulkType==='pack',"price-bulk":bulkType==='price'}]}><p><strong>{checked.length} phiên bản đã chọn</strong></p><label>Thao tác<select bind:value={bulkType} disabled={busy}><option value="price">Giá bán</option><option value="active">Kích hoạt</option><option value="inactive">Ngừng dùng</option><option value="media">Gán ảnh từ thư viện</option><option value="pack">Gán quy cách bán</option></select></label>{#if bulkType==='price'}<label>Giá hàng loạt (₫)<input type="number" min="0" step="1" bind:value={bulkPrice} disabled={busy}/></label>{:else if bulkType==='pack'}<label>Quy cách bán<select bind:value={bulkPack} disabled={busy}><option value="">Chọn quy cách</option>{#each all.filter(x=>x.kind==='pack'&&x.active) as x}<option value={x.id}>{x.name} ({x.quantity} {x.base_unit})</option>{/each}</select></label><p>Không thay đổi quy cách nếu đã là nhóm định danh phiên bản.</p>{:else if bulkType==='media'}<div class="bulk-media-editor"><p>Ảnh được gán cho từng phiên bản đã chọn. Không chọn ảnh sẽ dùng ảnh sản phẩm.</p>{#each gallery.media as m}<label class="check"><input type="checkbox" bind:group={bulkMedia} value={m.id}/><span>{m.alt||m.path}</span></label>{/each}<label>Ảnh chính<select bind:value={bulkPrimary}><option value="">Không chọn</option>{#each gallery.media.filter(m=>bulkMedia.includes(m.id)) as m}<option value={m.id}>{m.alt||m.path}</option>{/each}</select></label>{#each checked as vid (vid)}<fieldset class="bulk-media-row"><legend>{rows.find(x=>x.variant_id===vid)?.sku||vid}</legend><label class="check"><input type="checkbox" checked={!!mediaOverrides[vid]} onchange={e=>overrideMedia(vid,e.currentTarget.checked)}/><span>Gán ảnh riêng cho phiên bản</span></label>{#if mediaOverrides[vid]}{#each gallery.media as m}<label class="check"><input type="checkbox" value={m.id} bind:group={mediaOverrides[vid].ids}/><span>{m.alt||m.path}</span></label>{/each}<label>Ảnh chính riêng<select bind:value={mediaOverrides[vid].primary}><option value="">Không chọn</option>{#each gallery.media.filter(m=>mediaOverrides[vid].ids.includes(m.id)) as m}<option value={m.id}>{m.alt||m.path}</option>{/each}</select></label>{#each mediaOverrides[vid].ids as mid,i}<div class="queue-row bulk-media-order"><span>{gallery.media.find(m=>m.id===mid)?.alt||mid}</span><div class="actions"><Button compact variant="ghost" disabled={i===0} onclick={()=>moveMedia(vid,i,-1)}>↑</Button><Button compact variant="ghost" disabled={i===mediaOverrides[vid].ids.length-1} onclick={()=>moveMedia(vid,i,1)}>↓</Button></div></div>{/each}{/if}</fieldset>{/each}</div>{/if}<Button compact disabled={busy||bulkType==='pack'&&!bulkPack} onclick={bulk}>Áp dụng cho {checked.length} phiên bản</Button></div>{/if}
+ <div class="actions"><Button compact disabled={busy||!packCanSave} onclick={savePack}>Lưu quy cách bán</Button><Button compact variant="ghost" disabled={busy} onclick={clearPack}>Hủy</Button></div></section>{/if}</article>{:else}<p>Chưa có phiên bản.</p>{/each}{#if !disabled&&checked.length}<div class="bulk-selection"><strong>{checked.length} phiên bản đã chọn</strong><button type="button" class="bulk-open" disabled={busy} aria-haspopup="dialog" onclick={openBulk}>Chỉnh sửa nhiều phiên bản</button></div>{/if}
+{/if}
+{#if bulkScope}
+<dialog bind:this={bulkDialog} class="bulk bulk-dialog" aria-labelledby="bulk-title" data-design-reference="801:496 744:1654" oncancel={dismissBulk}>
+ <header class="bulk-header"><span class="bulk-context">{productName} / Các phiên bản</span><h2 id="bulk-title" bind:this={bulkHeading} tabindex="-1">Chỉnh sửa nhiều phiên bản</h2><button type="button" class="bulk-close" aria-label="Đóng" disabled={busy} onclick={()=>dismissBulk()}><span class="bulk-wide-close">Đóng</span><span class="bulk-narrow-close" aria-hidden="true">×</span></button></header>
+ <div class="bulk-body">
+ {#if bulkMenu}
+  <h3 class="bulk-selected">Đang chọn: {bulkScope.targets.length} phiên bản</h3>
+  <p class="bulk-labels">{bulkScope.targets.map(target=>target.label).join(' · ')}</p>
+  <div class="bulk-commands chooser" aria-label="Chọn thao tác">{#each bulkCommands as command (command.key)}<button type="button" disabled={busy} onclick={()=>chooseBulkCommand(command.key)}>{command.narrow}</button>{/each}</div>
+  <p class="bulk-note">Áp dụng cho {bulkScope.targets.length} phiên bản đã chọn.</p>
+ {:else}
+  <h3 class="bulk-selected">{bulkScope.targets.length} phiên bản đã chọn</h3>
+  <p class="bulk-note">Chọn một thay đổi được áp dụng cho {bulkScope.targets.length===2?'cả hai':bulkScope.targets.length} phiên bản.</p>
+  <div class="bulk-commands" aria-label="Chọn thao tác">{#each bulkCommands as command (command.key)}<button type="button" aria-pressed={commandSelected(command.key)} disabled={busy} onclick={()=>chooseBulkCommand(command.key)}>{bulkNarrow?command.narrow:command.wide}</button>{/each}</div>
+  {#if bulkType==='price'}
+   <label class="bulk-field" bind:this={bulkCommandHeading} tabindex="-1">Đang chỉnh giá bán (₫)<input class="bulk-price-input" type="number" min="0" step="1" aria-label="Đang chỉnh giá bán (₫)" aria-invalid={bulkInputError||undefined} aria-describedby={bulkInputError?'bulk-validation-error':undefined} oninput={()=>{if(bulkInputError){bulkInputError=false;bulkError='';}}} bind:value={bulkPrice} disabled={busy||!bulkCurrent}/></label>
+  {:else if bulkType==='active'||bulkType==='inactive'}
+   <label class="bulk-field" bind:this={bulkCommandHeading} tabindex="-1">Đang chỉnh trạng thái<select aria-label="Trạng thái mới" bind:value={bulkType} disabled={busy||!bulkCurrent}><option value="active">Kích hoạt</option><option value="inactive">Ngừng dùng</option></select></label>
+  {:else if bulkType==='pack'}
+   <label class="bulk-field" bind:this={bulkCommandHeading} tabindex="-1">Quy cách bán<select aria-label="Quy cách bán" bind:value={bulkPack} disabled={busy||!bulkCurrent}><option value="">Chọn quy cách</option>{#each all.filter(x=>x.kind==='pack'&&x.active) as x}<option value={x.id}>{x.name} ({x.quantity} {x.base_unit})</option>{/each}</select></label><p class="bulk-note">Không thay đổi quy cách nếu đã là nhóm định danh phiên bản.</p>
+  {:else if bulkType==='media'}
+   <h3 class="bulk-command-title" bind:this={bulkCommandHeading} tabindex="-1">Gán ảnh từ thư viện</h3>
+   <fieldset class="bulk-media-controls" disabled={busy||!bulkCurrent}>
+   <div class="bulk-media-editor"><p>Ảnh được gán cho từng phiên bản đã chọn. Không chọn ảnh sẽ dùng ảnh sản phẩm.</p>{#each gallery.media as m}<label class="check"><input type="checkbox" bind:group={bulkMedia} value={m.id}/><span>{m.alt||m.path}</span></label>{/each}<label>Ảnh chính<select bind:value={bulkPrimary}><option value="">Không chọn</option>{#each gallery.media.filter(m=>bulkMedia.includes(m.id)) as m}<option value={m.id}>{m.alt||m.path}</option>{/each}</select></label>{#each bulkScope.targets.map(target=>target.id) as vid (vid)}<fieldset class="bulk-media-row"><legend>{rows.find(x=>x.variant_id===vid)?.sku||vid}</legend><label class="check"><input type="checkbox" checked={!!mediaOverrides[vid]} onchange={e=>overrideMedia(vid,e.currentTarget.checked)}/><span>Gán ảnh riêng cho phiên bản</span></label>{#if mediaOverrides[vid]}{#each gallery.media as m}<label class="check"><input type="checkbox" value={m.id} bind:group={mediaOverrides[vid].ids}/><span>{m.alt||m.path}</span></label>{/each}<label>Ảnh chính riêng<select bind:value={mediaOverrides[vid].primary}><option value="">Không chọn</option>{#each gallery.media.filter(m=>mediaOverrides[vid].ids.includes(m.id)) as m}<option value={m.id}>{m.alt||m.path}</option>{/each}</select></label>{#each mediaOverrides[vid].ids as mid,i}<div class="queue-row bulk-media-order"><span>{gallery.media.find(m=>m.id===mid)?.alt||mid}</span><div class="actions"><Button compact variant="ghost" disabled={i===0} onclick={()=>moveMedia(vid,i,-1)}>↑</Button><Button compact variant="ghost" disabled={i===mediaOverrides[vid].ids.length-1} onclick={()=>moveMedia(vid,i,1)}>↓</Button></div></div>{/each}{/if}</fieldset>{/each}</div>
+   </fieldset>
+  {/if}
+  <div class="bulk-targets"><div><p class="bulk-note">Áp dụng cho:</p><ul>{#each bulkScope.targets as target (target.id)}<li>{target.label}</li>{/each}</ul></div>{#if bulkType==='price'}<p class="bulk-note">Giá bán thuộc về từng phiên bản.</p>{/if}</div>
+ {/if}
+ {#if !bulkCurrent}<p role="alert" class="bulk-error">Dữ liệu phiên bản đã thay đổi. Đóng và mở lại thao tác để dùng dữ liệu hiện tại.</p>{/if}
+ {#if bulkError}<p id="bulk-validation-error" role="alert" class="bulk-error">{bulkError}</p>{/if}
+ </div>
+ <footer class="bulk-footer">
+ {#if bulkMenu}<button type="button" class="bulk-primary" disabled={busy} onclick={()=>dismissBulk()}>Xong</button>
+ {:else}{#if bulkNarrow}<button type="button" class="bulk-secondary bulk-back" disabled={busy} onclick={backBulkMenu}>Quay lại</button>{/if}<button type="button" class="bulk-secondary" disabled={busy} onclick={()=>dismissBulk()}>Hủy</button><button type="button" class="bulk-primary" aria-label={'Lưu thay đổi · Áp dụng cho '+bulkScope.targets.length+' phiên bản'} disabled={!bulkCanApply} onclick={bulk}>Lưu thay đổi</button>{/if}
+ </footer>
+</dialog>
 {/if}</section>
 
 <style>.bulk-result-group{min-inline-size:0;overflow-wrap:anywhere}.bulk-result-group h3{margin:12px 0 4px}.bulk-result-group p{margin:4px 0 8px}
@@ -366,10 +439,27 @@
  .variants-heading{display:flex;justify-content:space-between;gap:16px;align-items:start;margin:28px 0 14px}.variants-heading h2{margin-bottom:6px!important}.default-summary{font:var(--label);color:var(--accent);text-align:right}.default-summary small{color:var(--muted)}
  .variant-columns,.variant-record{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(100px,.8fr) minmax(92px,.65fr) minmax(96px,.8fr);gap:14px;align-items:center}.variant-columns{font:var(--label);color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line)}
  .variant-record{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;margin:0!important;padding:14px 0!important;overflow-wrap:anywhere}.variant-identity{display:flex;gap:8px;min-width:0;align-items:start}.variant-identity p{font-size:12px;line-height:16px;color:var(--muted);margin:6px 0!important}.mobile-sku,.mobile-text{display:none}.variant-price strong{font-weight:500}.variant-price small{font-size:12px}.variant-status .variant-readiness{display:block;max-width:150px;margin-top:4px;color:var(--muted);font-size:12px;line-height:16px;overflow-wrap:anywhere}.variant-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.variant-actions :global(button){height:auto;min-height:32px;padding:4px;font-size:12px;white-space:normal;text-align:left}.variant-inline{grid-column:1/-1;background:var(--canvas);padding:16px;border-radius:8px;min-width:0}
- .compact-bulk{margin-top:20px}.compact-bulk>p{margin:0 0 10px!important}
- /* The operation and its value belong to one command, not two full-width rows. */
- .compact-bulk.paired-bulk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:end}.compact-bulk.paired-bulk>p,.compact-bulk.paired-bulk>.bulk-media-editor,.compact-bulk.paired-bulk>:global(button){grid-column:1/-1}.compact-bulk.paired-bulk>label{min-width:0}.compact-bulk.paired-bulk>:global(button){justify-self:start}
- @media(max-width:760px){.compact-bulk.paired-bulk:not(.price-bulk){grid-template-columns:minmax(0,1fr)}}
+
+ .bulk-selection{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+ .bulk-selection .bulk-open{background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 16px;min-height:44px;font:var(--label)}
+ dialog.bulk-dialog{box-sizing:border-box;width:min(640px,100%);height:min(760px,100dvh);max-width:100%;max-height:100dvh;margin:auto!important;padding:0!important;border:1px solid var(--line);border-radius:14px;background:var(--surface)!important;color:var(--ink);font:400 14px/20px var(--font);overflow:hidden}
+ dialog.bulk-dialog[open]{display:flex;flex-direction:column}dialog.bulk-dialog::backdrop{background:rgb(36 33 29 / .45)}
+ .bulk-header{flex:none;display:grid;grid-template-columns:minmax(0,238px) minmax(0,1fr) 44px;align-items:center;gap:8px;background:var(--canvas);min-height:64px;padding:10px 23px;border-radius:13px 13px 0 0;box-sizing:border-box}
+ .bulk-header h2{font:600 16px/22px var(--font);margin:0!important}.bulk-context{color:var(--muted);font:400 12px/18px var(--font);overflow-wrap:anywhere}.bulk-close{background:none;color:var(--accent);border:0;justify-self:end;min-height:44px;min-width:44px;font:500 12px/18px var(--font)}.bulk-narrow-close{display:none}
+ .bulk-body{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;padding:34px 23px 16px;overflow-wrap:anywhere}.bulk-body .bulk-selected{font:600 20px/26px var(--font);margin:0 0 8px!important}
+ .bulk-body .bulk-note,.bulk-labels{color:var(--muted);font:400 13px/18px var(--font);margin:0 0 16px!important}
+ .bulk-commands{display:grid;grid-template-columns:repeat(4,minmax(0,126px));gap:20px;margin:32px 0 28px}.bulk-commands button{min-width:0;min-height:36px;padding:6px 16px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:6px;color:var(--ink);font:500 12px/18px var(--font);overflow-wrap:anywhere}
+ .bulk-commands button[aria-pressed=true],.bulk-primary{background:var(--ink);border-color:var(--ink);color:var(--surface)}.bulk-body .bulk-field{font:500 14px/20px var(--font);color:var(--muted);margin-bottom:12px}
+ .bulk-field input,.bulk-field select{min-height:46px;box-sizing:border-box}.bulk-targets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;margin-top:12px}.bulk-targets ul{list-style:none;margin:0;padding:0}.bulk-targets .bulk-note{margin-bottom:10px!important}.bulk-targets>p{align-self:end}
+ .bulk-command-title{font:600 15px/20px var(--font)!important;margin:0 0 8px!important}.bulk-media-controls{margin:0;padding:0;min-inline-size:0;border:0}.bulk-error{color:var(--danger);padding:12px;border:1px solid var(--danger);border-radius:8px}
+ .bulk-footer{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:20px;padding:16px 23px 27px;background:var(--surface)}.bulk-primary,.bulk-secondary{min-height:44px;min-width:68px;padding:8px 16px;border:1px solid transparent;border-radius:8px;font:500 13px/18px var(--font)}.bulk-secondary{background:var(--surface);color:var(--accent)}.bulk-primary:disabled,.bulk-selection .bulk-open:disabled{background:var(--subtle);border-color:var(--line);color:var(--muted)}
+ .bulk-dialog button:focus-visible,.bulk-open:focus-visible,.bulk-dialog [tabindex="-1"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ @media(max-width:600px){
+  dialog.bulk-dialog{height:min(560px,100dvh)}.bulk-header{grid-template-columns:minmax(0,1fr) 44px;padding:10px 11px 10px 23px;gap:4px}.bulk-header h2{font:600 18px/24px var(--font)}.bulk-context,.bulk-wide-close{display:none}.bulk-narrow-close{display:block;font:600 20px/24px var(--font)}
+  .bulk-body{padding:26px 23px 16px}.bulk-body .bulk-selected{font:600 15px/21px var(--font);margin-bottom:8px!important}.bulk-labels{font-size:12px}.bulk-commands{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 20px}.bulk-commands button{min-height:44px}.bulk-commands.chooser{grid-template-columns:minmax(0,1fr);margin:26px 0 26px}.bulk-commands.chooser button{font-size:13px;border-radius:8px}
+  .bulk-targets{grid-template-columns:minmax(0,1fr)}.bulk-targets>p{align-self:start}.bulk-footer{gap:4px;padding:12px 23px 23px}.bulk-footer .bulk-primary{flex:1;text-align:left}.bulk-footer:has(>button:only-child){padding-bottom:55px}
+ }
+ @media(max-width:359px){.bulk-header,.bulk-body,.bulk-footer{padding-inline:15px}.bulk-footer{flex-wrap:wrap}}
  @media(max-width:760px){.dimension-row{grid-template-columns:minmax(0,1fr) auto;gap:6px}.dimension-row>div{grid-column:1/-1}.variants-heading{display:block;margin-top:24px}.default-summary{text-align:left;margin-bottom:8px}.variant-columns{display:none}.variant-record{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0!important}.variant-identity{grid-area:1/1}.variant-status{grid-area:1/2;align-self:start}.variant-price{grid-row:2;grid-column:1/-1;min-width:0;padding-left:22px}.variant-actions{grid-row:3;grid-column:1/-1;justify-content:flex-start;max-width:none}.variant-inline{grid-row:4;grid-column:1/-1;padding:10px}.variant-actions :global(button){font-size:12px}.variant-identity b{font-size:14px}.variant-identity p{font-size:11px}.desktop-text,.desktop-sku{display:none}.mobile-text,.mobile-sku{display:block}.mobile-sku summary{color:var(--muted);font:var(--label);cursor:pointer}.mobile-sku small{font-size:11px;overflow-wrap:anywhere;line-height:14px}.variant-actions{gap:4px 12px;max-width:none;padding-left:22px}.variant-actions :global(button){min-height:36px}.variant-record .variant-price small{line-height:15px}}
  @media(max-width:760px){.pack-inline{grid-row:auto}}
 </style>
