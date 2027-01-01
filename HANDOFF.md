@@ -1,6 +1,6 @@
 # GRIP Platform — delivery handoff
 
-**Checkpoint:** 2027-01-01, Wave 16. Shipped product/test/CI tree: [main `3e931485d90242439707bfd6a83294352487717a`](https://github.com/vhwg06/grip-platform/commit/3e931485d90242439707bfd6a83294352487717a). This document records the baseline and remaining delivery work, not a declaration of full product acceptance.
+**Checkpoint:** 2027-01-01, Wave 17. Latest shipped test/coverage tree: [main `14ab25ce195d20a5f8c709467ebba4095b526312`](https://github.com/vhwg06/grip-platform/commit/14ab25ce195d20a5f8c709467ebba4095b526312). Wave 16 is the last product/UI change. This document records the baseline and remaining delivery work, not a declaration of full product acceptance.
 
 ## Sources and definition of done
 
@@ -20,8 +20,9 @@ Canonical 323 unique named requirements = ACC 44 + AFS 34 + CNT 69 + ENG 57 + OR
 | Wave 14 `f28aea0` | 240 | 258 | 182 | 320 |
 | Wave 15 `bca0f96` | 240 | 262 | 183 | 323 |
 | Wave 16 main `3e931485` | 240 | 262 | 183 | 323 |
+| Wave 17 main `14ab25ce` | 241 | 266 | 187 | 323 |
 
-All 323 are mapped and test-linked. Four remain unit-only: `CNT-BLK-001`, `CNT-BLK-002`, `CNT-CAT-005`, `CNT-PUB-008`. Browser linkage includes some mock-fixture flows, so these counts are not verified requirement acceptance or live E2E coverage of every named requirement. Actual fully accepted SRS/UX denominator is not yet established; do not report 323/323 as acceptance.
+All 323 are mapped and test-linked. Three remain unit-only after Wave 17: `CNT-BLK-001`, `CNT-BLK-002`, `CNT-CAT-005`. At Wave 16 there were four, including `CNT-PUB-008`. Browser linkage includes some mock-fixture flows, so these counts are not verified requirement acceptance or live E2E coverage of every named requirement. Actual fully accepted SRS/UX denominator is not yet established; do not report 323/323 as acceptance.
 
 ## Wave 16 delivery evidence
 
@@ -34,6 +35,27 @@ All 323 are mapped and test-linked. Four remain unit-only: `CNT-BLK-001`, `CNT-B
 | [Main #1075](https://github.com/vhwg06/grip-platform/actions/runs/53136060475) | `3e931485` | 9/9 jobs pass |
 
 Main #1075 actual logs: 116/116 distinct browser wrappers, 34/34 nested Playwright, 72 API PASS markers, Rust 140/140, FE 517/517, diagnostics 12/12, Svelte check 0 errors/0 warnings. All test jobs executed; conditional evidence-gap report was not needed. These are execution counts, not named-SRS acceptance counts.
+
+## Wave 17 delivery evidence
+
+[PR #20](https://github.com/vhwg06/grip-platform/pull/20) merged normally at `14ab25ce195d20a5f8c709467ebba4095b526312`, from independently reviewed head `5dcbba2523e5fd295e21514ad91976672094f3c8` (same exact tree `a6e69c6012d117904687780f0631e9d9db09256b`), on docs-only baseline `63bed2fb589f7196b8003567ddd12584e89fb02f`. Seven scoped files: two tests and five trace matrices; no product/source UI or test-gate changes.
+
+| Native CI | SHA | Result |
+| --- | --- | --- |
+| [Docs-only baseline #1076](https://github.com/vhwg06/grip-platform/actions/runs/53144940650) | `63bed2fb` | Pass |
+| [Push #1077](https://github.com/vhwg06/grip-platform/actions/runs/53145536273) | `5dcbba25` | 9/9 jobs pass |
+| [PR #1078](https://github.com/vhwg06/grip-platform/actions/runs/53145561015) | `5dcbba25` (merge simulation same tree) | 9/9 jobs pass |
+| [Main #1079](https://github.com/vhwg06/grip-platform/actions/runs/53146655199) | `14ab25ce` | 9/9 jobs pass |
+
+Main #1079 actual logs: 116/116 browser wrappers, 34/34 nested Playwright, **73 API PASS markers (+1)**, Rust 140/140, FE 517/517, diagnostics 12/12, Svelte check 0 errors/0 warnings. No test jobs skipped or failure/skip test markers; conditional evidence-gap report not needed.
+
+| Scope / named requirement | Verified evidence and remaining scope |
+| --- | --- |
+| A: `ENG-MOD-001`, `ENG-MOD-003` | Linked existing real R22 executable (prior #1075 and re-executed [#1079 shard 0](https://github.com/vhwg06/grip-platform/actions/runs/53146655199/job/164576723533)): pending queue with two delivered-purchase fixtures at 390/1440, desktop approval and public aggregate readback. Functional representative coverage; visuals open. |
+| B: `AFS-RET-002`, `AFS-RET-003` | New actual partial-return midpoint assertions at 390×900 and 1440×900 ([#1079 shard 0](https://github.com/vhwg06/grip-platform/actions/runs/53146655199/job/164576723533)): delivered Order unchanged, historical quantity 2, one unit requested, still eligible, canonical Back read-only. Single-line fixture only; multi-line/multi-quantity and exact visual residuals remain. |
+| C: `CNT-PUB-008` | New actual due-time invalid-reference API scenario ([#1079 API job](https://github.com/vhwg06/grip-platform/actions/runs/53146655199/job/164576723563)): existing private-draft failure retained; published original detail/discovery immutable, staff detail/inventory error observable, scheduled state cleared, no retry after eligibility restored. Browser error-state E2E and system/DB fault injection remain open; overall PARTIAL. |
+
+Wave 17 delta: API-linked **+1** (`CNT-PUB-008`), browser-linked **+4** and both **+4** (`ENG-MOD-001/003`, `AFS-RET-002/003`), any executable unchanged 323, unit-only 4→3. Independent QA verified the stated scopes on exact main; no full SRS acceptance claim and no new Figma verdict.
 
 ## Figma baseline and residuals
 
@@ -49,7 +71,7 @@ Independently reviewed Wave 16 on exact `main` artifacts (component/state-level 
 
 Source-relative screenshots and fixture/state metadata: [main #1075 browser logs and allowlisted synthetic artifacts](https://github.com/vhwg06/grip-platform/actions/runs/53136060475), shards 0 and 2. Artefacts have 7-day retention; record source node, route, fixture, viewport/DPR, evidence run/SHA and verdict while available. Never export private data or credentials. A scoped component PASS is not whole-page pixel parity or a complete frame verdict.
 
-Wave 16 patch is delivered; the overall SRS/Figma goal remains open. No change to named-ID coverage totals this wave.
+Wave 16 patch is delivered (no named-ID linkage delta that wave). Wave 17 added functional evidence/linkage only, with no new visual verdict; the overall SRS/Figma goal remains open.
 
 ## Delivery loop
 
@@ -58,4 +80,4 @@ Wave 16 patch is delivered; the overall SRS/Figma goal remains open. No change t
 3. Prepare narrow fixes and peer-review exact blobs/diff. Confirm current main lease; verify branch and PR checks, read actual logs and relevant artifacts, merge normally only when scoped gates agree. Recheck actual main commit/tree, exact main CI and evidence; do not call a push or merge successful without verified SHAs. Residual PARTIALs remain explicit.
 4. At each wave checkpoint, update this root handoff and baseline/delta; track scope, exact commits/runs and unresolved blockers. Report aggregate once each wave is done, not fabricated progress.
 
-**Next focused gap:** `CNT-PUB-008` scheduled publication failure at due time. Inspect existing unlinked evidence against that exact requirement; use linkage only if the actual assertions genuinely cover due-time failure. Otherwise add a narrow real integration assertion (not merely a unit or successful schedule test). Independently verify result and update scoped coverage without inflating acceptance or visual counts.
+**Next focused gaps:** `CNT-BLK-001` and `CNT-BLK-002` (supported content blocks and prohibition of arbitrary presentation code). Audit existing real editor wrappers against the exact SRS first. Link only genuinely covered assertions; add narrow integration assertions only where the scope is missing. Keep `CNT-CAT-005` and residual browser/system-failure checks open. Independently verify the exact result and update scoped coverage without inflating acceptance or visual counts.
