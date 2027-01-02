@@ -234,6 +234,48 @@ with sync_playwright() as pw:
    assert req(public,'GET','/engagement/products/'+pid+'/reviews')['count']==0
    results.append({'case':'ENG-ADM-004 canonical Catalog product navigation','width':width,'product':pid,'exact_href':True,'keyboard_enter':True,'canonical_lifecycle_and_default_sku':True,'browser_back_pending_queue':True,'read_only':True,'canonical_records_unchanged':True})
   p.remove_listener('request',navigation_write)
+  # ENG-ADM-002: actual pending queue search by visible Catalog product name
+  # (no internal ID) and exact operational rating, with real positive and
+  # conflicting filters. Keep the original date and later state tests below.
+  filter_before=moderation_authority(staff,public,fixtures)
+  assert filter_before['pending']==fixtures
+  search=p.get_by_role('searchbox');rating_filter=p.get_by_label('Số sao')
+  expect(search).to_have_value('');expect(rating_filter).to_have_value('')
+  expect(p.get_by_label('Từ ngày',exact=True)).to_have_value('');expect(p.get_by_label('Đến ngày',exact=True)).to_have_value('')
+  assert len({r['product_name'] for r in fixtures})==2 and all(isinstance(r['product_name'],str) and r['product_name'].strip() for r in fixtures)
+  filter_writes=[]
+  def observe_filter_write(request):
+   if request.method not in ('GET','HEAD','OPTIONS') and urlsplit(request.url).path.startswith('/api/v1/admin/'):filter_writes.append(True)
+  p.on('request',observe_filter_write)
+  def apply_filter(name,rating,expected):
+   search.fill(name);rating_filter.select_option(rating)
+   with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path=='/api/v1/admin/engagement/reviews') as filtered:
+    p.get_by_role('button',name='Lọc đánh giá',exact=True).click()
+   response=filtered.value;assert response.status==200 and response.url.startswith(W+'/api/v1/admin/engagement/reviews?')
+   params={'state':['pending'],'limit':['100'],'offset':['0']}
+   if name:params['q']=[name]
+   if rating:params['rating']=[rating]
+   assert parse_qs(urlsplit(response.url).query)==params,'review filter exact query mismatch'
+   assert response.json()==expected,'review filter canonical rows mismatch'
+   expect(p.locator('article.queue-row')).to_have_count(len(expected))
+   for record in expected:
+    row=matched_queue(p,record['title'])
+    expect(row.get_by_text(record['product_name']+' · '+str(record['rating'])+'/5',exact=True)).to_be_visible()
+   if not expected:expect(p.get_by_role('heading',name='Không có đánh giá phù hợp.',exact=True)).to_be_visible()
+   assert filter_writes==[] and moderation_authority(staff,public,fixtures)==filter_before
+  try:
+   for record in fixtures:
+    product_name=record['product_name'];other_rating=next(str(r['rating']) for r in fixtures if r['id']!=record['id'])
+    assert str(record['rating'])!=other_rating
+    apply_filter(product_name,'',[record])
+    apply_filter(product_name,str(record['rating']),[record])
+    apply_filter(product_name,other_rating,[])
+   apply_filter('','',filter_before['pending'])
+   expect(search).to_have_value('');expect(rating_filter).to_have_value('')
+   expect(p.get_by_role('button',name='Chờ duyệt',exact=True)).to_have_attribute('aria-pressed','true')
+   assert filter_writes==[] and moderation_authority(staff,public,fixtures)==filter_before
+   results.append({'case':'ENG-ADM-002 visible product and rating filters','width':width,'actual_product_name_search_positive_both':True,'actual_matching_rating_both':True,'actual_conflicting_rating_empty_both':True,'exact_pending_get_params_and_authority':True,'cleared_filters_restore_actual_pending':True,'no_modification_or_internal_id_search':True})
+  finally:p.remove_listener('request',observe_filter_write)
   # Filter same observed local day and verify prior local day excludes. Inspect actual request bounds.
   selected_day=dt(fixtures[0]['submitted_at']).astimezone(VN).date()
   for day,found in [(selected_day-timedelta(days=1),False),(selected_day,True)]:

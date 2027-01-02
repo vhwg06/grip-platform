@@ -265,6 +265,27 @@ retain_wave16_evidence() {
                 968-5291-source-stale-warning.png 968-5291-actual-stale-warning.png 968-5291-stale-native.json
                 968-5292-source-stale-warning.png 968-5292-actual-stale-warning.png 968-5292-stale-native.json
             ) ;;
+        tests/release30_saved_share_panel_browser.py)
+            component=saved-private-share
+            files=(
+                saved-private-share-1440-source.png saved-private-share-1440-actual.png
+                saved-private-share-390-source.png saved-private-share-390-actual.png
+                saved-private-share-native-evidence.json
+            ) ;;
+        tests/commerce/direct_pack_drift_browser.py)
+            component=historical-order-total
+            if [[ "${GRIP_TEST_WIDTH:-390}" == "1440" ]]; then
+                files=(968-5275-source-historical-total.png 968-5275-actual-historical-total.png 968-5275-total-native.json)
+            else
+                files=(968-5276-source-historical-total.png 968-5276-actual-historical-total.png 968-5276-total-native.json)
+            fi ;;
+        tests/release25_content_empty_chooser_browser.py)
+            component=ideas-filtered-empty
+            files=(
+                ideas-filtered-empty-720-source.png ideas-filtered-empty-720-actual.png
+                ideas-filtered-empty-390-source.png ideas-filtered-empty-390-actual.png
+                ideas-filtered-empty-native-evidence.json
+            ) ;;
         *) return 0 ;;
     esac
     # Local functional runs do not need an Actions artifact destination.
