@@ -1,5 +1,6 @@
 """Actual Content Admin inventory, curation and semantic create chooser in disposable local services."""
-import os,uuid,datetime,json,hashlib,time
+import os,uuid,datetime,json,hashlib,time,math,struct
+from xml.etree import ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
@@ -9,6 +10,82 @@ key=uuid.uuid4().hex[:8]
 visual_gaps=[]
 evidence=os.environ.get('GRIP_CONTENT_EVIDENCE_DIR')
 observations=[]
+
+# Native semantic chooser body only. The source panel contains only the
+# three generic type actions and curation note, never the surrounding UI.
+CHOOSER_SOURCES={
+ 720:('876:7502','Screen-Content-Admin-Create-content-Type-selection-Desktop-720__876-7502.svg','493cf226bf2b8a64fa3521ec0319c57473751ddf',(720,620),(24,92,672,496)),
+ 390:('876:7526','Screen-Content-Admin-Create-content-Type-selection-Mobile-390__876-7526.svg','3d1a6fc1c8002bf899bb75cc03ce8cc2163f2d33',(390,760),(16,112,358,624)),
+}
+CHOICES=[
+ ('Bài viết ý tưởng','article','Câu chuyện, ngữ cảnh và sản phẩm liên quan.','Biên tập bài viết ý tưởng'),
+ ('Hướng dẫn','guide','Giúp người đọc đưa ra một quyết định cụ thể.','Biên tập hướng dẫn'),
+ ('Trang biên tập','landing','Tuyển chọn nội dung đã xuất bản và điểm đến phù hợp.','Biên tập trang biên tập'),
+]
+chooser_records=[]
+def chooser_png(name):
+ data=(Path(evidence or '.')/name).read_bytes()
+ assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR' and 0<len(data)<=262144
+ return {'file':name,'sha256':hashlib.sha256(data).hexdigest(),'dimensions':list(struct.unpack('>II',data[16:24])),'bytes':len(data)}
+def chooser_source_capture(browser,width):
+ node,name,blob,canvas,coords=CHOOSER_SOURCES[width]
+ relative=Path('figma/03-module-content/admin-structured-authoring')/name
+ file=Path(__file__).resolve().parents[2]/relative;data=file.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ root=ET.fromstring(data)
+ assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ x,y,w,h=coords
+ rects=[r.attrib for r in root.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ def matches(r):
+  return (float(r.get('x','0')),float(r.get('y','0')),float(r['width']),float(r['height']),float(r.get('rx','0')))==(x+.5,y+.5,w-1,h-1,11.5)
+ assert sum(matches(r) and r.get('fill')=='#F7F3ED' for r in rects)==1
+ assert sum(matches(r) and r.get('stroke')=='#D9D0C5' for r in rects)==1
+ ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ try:
+  pg=ctx.new_page();pg.goto(file.as_uri())
+  assert pg.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and pg.evaluate('devicePixelRatio')==1
+  crop={'x':x,'y':y,'width':w,'height':h};out=f'cms-type-chooser-{width}-source.png'
+  pg.screenshot(path=str(Path(evidence or '.')/out),clip=crop,animations='disabled',omit_background=True)
+  png=chooser_png(out);assert png['dimensions']==[w,h]
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':crop,'source_png':png}
+ finally:ctx.close()
+def chooser_actual_capture(browser,p,width):
+ source=chooser_source_capture(browser,width);canvas=source['source_canvas'];original=p.viewport_size
+ try:
+  p.set_viewport_size({'width':canvas[0],'height':canvas[1]})
+  assert p.url==base+'/#/admin/content/new' and p.evaluate('devicePixelRatio')==1
+  chooser=p.locator('.type-chooser');expect(chooser).to_be_visible()
+  assert chooser.evaluate('e=>Array.from(e.children,c=>c.tagName)')==['H1','P','DIV','P']
+  expect(chooser.get_by_role('heading',name='Chọn loại nội dung',exact=True)).to_be_visible()
+  expect(chooser.locator(':scope > .muted')).to_have_text('Chọn một kiểu để mở trình biên tập phù hợp.')
+  expect(chooser.locator(':scope > .inventory-note')).to_have_text('Nổi bật là curation riêng, không phải loại nội dung.')
+  cards=chooser.locator('.type-card');assert cards.count()==3 and chooser.get_by_role('link').count()==3
+  allowed=['Chọn loại nội dung','Chọn một kiểu để mở trình biên tập phù hợp.']
+  for i,(label,kind,desc,_) in enumerate(CHOICES):
+   card=cards.nth(i);expect(card).to_be_visible()
+   assert card.get_attribute('href')=='#/admin/content/new?kind='+kind and card.get_attribute('aria-label')=='Chọn '+label
+   expect(card.locator('h2')).to_have_text(label);expect(card.locator('p')).to_have_text(desc);expect(card.locator('span')).to_have_text('Chọn')
+   expect(card).not_to_be_focused();assert not card.evaluate("e=>e.matches(':focus-visible')")
+   allowed.extend([label,desc,'Chọn'])
+  allowed.append('Nổi bật là curation riêng, không phải loại nội dung.')
+  assert ' '.join(chooser.inner_text().split())==' '.join(allowed)
+  assert chooser.locator('img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas,button').count()==0
+  p.mouse.move(0,0);chooser.scroll_into_view_if_needed();p.evaluate('document.fonts.ready')
+  box=chooser.bounding_box();assert box
+  clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}
+  assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=canvas[0] and clip['y']+clip['height']<=canvas[1],(box,clip)
+  # Prove the genuine scrolled panel is not covered by a sticky shell or
+  # another overlay; only its generic body is within the captured rectangle.
+  assert chooser.evaluate("""e=>{const r=e.getBoundingClientRect();return [[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,r.bottom-12],[r.right-12,r.bottom-12],[r.x+r.width/2,r.y+r.height/2]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)))}""")
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  metrics=chooser.evaluate("""e=>{const box=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,focusVisible:n.matches(':focus-visible')}};return {panel:box(e),heading:box(e.querySelector('h1')),cards:[...e.querySelectorAll('.type-card')].map(c=>({card:box(c),action:box(c.querySelector('span')),label:box(c.querySelector('h2'))})),note:box(e.querySelector('.inventory-note'))}}""")
+  out=f'cms-type-chooser-{width}-actual.png';p.screenshot(path=str(Path(evidence or '.')/out),clip=clip,animations='disabled')
+  png=chooser_png(out);assert png['dimensions']==[clip['width'],clip['height']] and chooser.bounding_box()==box
+  return {'node':source['node'],'source_evidence':source,'actual_png':png,'viewport':canvas,'dpr':1,'route_template':'/admin/content/new','fixture':'isolated local synthetic staff inventory; actual normal create-type chooser before selecting any type','state':'three generic type choices, neutral controls, no draft saved','actual_panel':box,'actual_pixel_clip':clip,'scroll':p.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,'scope':'generic chooser body only, no inventory rows, editor or surrounding shell; actual whole card is semantic link, reference illustrative action and copy may differ; relative component scope, no pixel/frame claim','revision':os.environ.get('GITHUB_SHA','local')}
+ finally:
+  p.set_viewport_size(original)
+  expect(p.get_by_role('heading',name='Chọn loại nội dung',exact=True)).to_be_visible()
+
 source_path='figma/03-module-content/admin-content-inventory-and-curation/State-Content-Admin-Content-inventory-Search-no-result-Mobile-390__864-4368.svg'
 source_blob='dac83e9dfff5a92f557c0c9a514aa92d8ac6028a'
 if evidence:
@@ -102,6 +179,67 @@ with sync_playwright() as pw:
    r=ctx.request.get(base+'/api/v1/admin/content');assert r.status==200
    return sorted(r.json(),key=lambda x:x['id'])
   before=canonical();writes=[]
+  # CNT-SEO-003: normal public routes and discovery must exclude every
+  # non-live lifecycle state, not only a fabricated unknown slug.
+  before_guest=canonical();staff_by_id={row['id']:row for row in before_guest}
+  assert len(staff_by_id)==4
+  fixture_rows=[staff_by_id[obj['id']] for obj in (posted,drafted,removed,archived)]
+  assert [row['status'] for row in fixture_rows]==['published','draft','unpublished','archived']
+  assert datetime.datetime.fromisoformat(fixture_rows[1]['publish_at'].replace('Z','+00:00'))>datetime.datetime.now(datetime.timezone.utc)
+  for item in fixture_rows:
+   check=ctx.request.get(base+'/api/v1/admin/content/'+item['id']);assert check.status==200 and check.json()==item
+  public_guest=browser.new_context(viewport={'width':width,'height':1000},device_scale_factor=1)
+  g=public_guest.new_page();g.set_default_timeout(10000);guest_errors=[];guest_writes=[]
+  g.on('pageerror',lambda exc:guest_errors.append(str(exc)))
+  g.on('request',lambda req:guest_writes.append(req.method) if req.method not in ('GET','HEAD','OPTIONS') and urlsplit(req.url).path.startswith('/api/v1/') else None)
+  try:
+   positive=fixture_rows[0];positive_path='/api/v1/content/'+positive['slug']
+   response=public_guest.request.get(base+positive_path);assert response.status==200
+   public_positive=response.json();assert public_positive['id']==positive['id'] and all(public_positive[k]==positive[k] for k in ('slug','kind','title','summary','tags','blocks','seo_title','seo_description','featured_rank'))
+   for item in fixture_rows[1:]:
+    denied=public_guest.request.get(base+'/api/v1/content/'+item['slug']);assert denied.status==404
+   def listing(response):
+    return response.request.method=='GET' and urlsplit(response.url).path=='/api/v1/content'
+   def assert_public_list(response):
+    assert response.status==200
+    rows=response.json();assert isinstance(rows,list)
+    assert len({r['id'] for r in rows})==len(rows) and len({r['slug'] for r in rows})==len(rows)
+    assert [r for r in rows if r['id']==positive['id'] or r['slug']==positive['slug']]==[public_positive]
+    for item in fixture_rows[1:]:assert not any(r['id']==item['id'] or r['slug']==item['slug'] for r in rows)
+   def public_hub():
+    expect(g.get_by_role('heading',name='Ý tưởng & cảm hứng',exact=True)).to_be_visible()
+    region=g.get_by_role('region',name='Danh sách nội dung')
+    link=region.get_by_role('link',name=positive['title'],exact=True);expect(link).to_be_visible();expect(link).to_have_attribute('href','#/content/'+positive['slug'])
+    for item in fixture_rows[1:]:
+     expect(g.get_by_text(item['title'],exact=True)).to_have_count(0)
+     expect(g.locator('a[href="#/content/'+item['slug']+'"]')).to_have_count(0)
+    return link
+   with g.expect_response(listing) as initial_list:g.goto(base+'/#/content')
+   assert_public_list(initial_list.value);public_hub()
+   for item in fixture_rows[1:]:
+    with g.expect_response(listing) as unavailable_list:g.goto(base+'/#/content/'+item['slug'])
+    assert_public_list(unavailable_list.value)
+    expect(g.get_by_role('heading',name='Nội dung không khả dụng',exact=True)).to_be_visible()
+    expect(g.locator('.content-reading')).to_have_count(0)
+    expect(g.get_by_text(item['title'],exact=True)).to_have_count(0)
+    expect(g.get_by_text(item['blocks'][0]['value'],exact=True)).to_have_count(0)
+    back=g.get_by_role('link',name='Trở lại Ý tưởng',exact=True);expect(back).to_have_attribute('href','#/content');expect(back).to_be_visible()
+    back.focus();expect(back).to_be_focused()
+    with g.expect_response(listing) as return_list:g.keyboard.press('Enter')
+    assert_public_list(return_list.value);public_hub()
+   positive_link=public_hub();positive_link.focus();expect(positive_link).to_be_focused()
+   with g.expect_response(listing) as detail_list:g.keyboard.press('Enter')
+   assert_public_list(detail_list.value);expect(g).to_have_url(base+'/#/content/'+positive['slug'])
+   expect(g.get_by_role('heading',name=positive['title'],exact=True)).to_be_visible()
+   expect(g.get_by_text(positive['blocks'][0]['value'],exact=True)).to_be_visible()
+   assert public_guest.request.get(base+positive_path).json()==public_positive
+   assert_public_list(public_guest.request.get(base+'/api/v1/content'))
+   assert not guest_writes and not guest_errors
+   assert canonical()==before_guest
+   for item in fixture_rows:
+    check=ctx.request.get(base+'/api/v1/admin/content/'+item['id']);assert check.status==200 and check.json()==item
+   print('PASS CNT-SEO-003',width,'actual normal guest routes for draft/future, unpublished, archived unavailable and detail404/discovery excluded; real Ideas positive article link/body, exact staff/public state unchanged, no guest writes',flush=True)
+  finally:public_guest.close()
   def observe_write(req):
    if req.method not in ('GET','HEAD','OPTIONS') and urlsplit(req.url).path.startswith('/api/v1/'):writes.append((req.method,urlsplit(req.url).path))
   p.on('request',observe_write)
@@ -153,10 +291,32 @@ with sync_playwright() as pw:
   expect(p.get_by_role('status').filter(has_text='Đã cập nhật vị trí nổi bật')).to_be_visible()
   live=ctx.request.get(base+'/api/v1/content/'+posted['slug']);assert live.status==200 and live.json()['featured_rank']==width//10
   goto_inventory();p.get_by_role('link',name='Tạo nội dung',exact=True).click();expect(p.get_by_role('heading',name='Chọn loại nội dung',exact=True)).to_be_visible()
+  # Compare the real normal chooser before choosing a type. Preserve the old
+  # pointer loop below; also prove genuine keyboard choice for every kind,
+  # no draft saved or created and no staff inventory changes.
+  chooser_before=canonical();chooser_writes=[]
+  def observe_chooser(request):
+   if request.method not in ('GET','HEAD','OPTIONS') and urlsplit(request.url).path.startswith('/api/v1/'):chooser_writes.append(request.method)
+  p.on('request',observe_chooser)
+  native=chooser_actual_capture(browser,p,width) if width in CHOOSER_SOURCES else None
+  for label,kind,_,heading in CHOICES:
+   link=p.get_by_role('link',name='Chọn '+label,exact=True);expect(link).to_be_visible();link.focus();expect(link).to_be_focused();p.keyboard.press('Enter')
+   expect(p).to_have_url(base+'/#/admin/content/new?kind='+kind)
+   expect(p.get_by_role('heading',name=heading,exact=True)).to_be_visible()
+   expect(p.get_by_role('combobox',name='Loại nội dung',exact=True)).to_have_value(kind)
+   expect(p.get_by_role('button',name='Lưu bản nháp',exact=True).first).to_be_visible()
+   assert canonical()==chooser_before and not chooser_writes
+   p.get_by_role('link',name='Kho nội dung').click();p.get_by_role('link',name='Tạo nội dung',exact=True).click()
+   expect(p.get_by_role('heading',name='Chọn loại nội dung',exact=True)).to_be_visible()
   for label,kind in [('Bài viết ý tưởng','article'),('Hướng dẫn','guide'),('Trang biên tập','landing')]:
    p.get_by_role('link',name='Chọn '+label,exact=True).click()
    expect(p.get_by_role('combobox',name='Loại nội dung',exact=True)).to_have_value(kind)
    p.get_by_role('link',name='Kho nội dung').click();p.get_by_role('link',name='Tạo nội dung',exact=True).click()
+  assert canonical()==chooser_before and not chooser_writes
+  p.remove_listener('request',observe_chooser)
+  if native is not None:
+   native['functional']='PASS_SCOPED';native['assertions']={'three_semantic_choices_exact':True,'genuine_keyboard_each_kind_and_back':True,'original_pointer_paths_preserved':True,'staff_inventory_unchanged':True,'no_save_or_other_browser_mutation':True};chooser_records.append(native)
+  print('PASS W31 CMS type chooser',width,'three real semantic links, keyboard Enter each correct editor and Back, original pointer route, no draft saved or mutation',flush=True)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert p.locator('main').count()==1 and not errors,errors
   print('PASS',width,'inventory desktop/mobile, lifecycle/schedule truth, filters, published curation rank, type choices',flush=True)
@@ -291,3 +451,6 @@ if evidence:
  (Path(evidence)/'inventory-search-no-result-evidence.json').write_text(json.dumps({'source_node':'864:4368','source_path':source_path,'source_blob':source_blob,'source_viewport':[390,620],'route':'#/admin/content','fixture':'synthetic published/draft/unpublished/archived inventory; fixed no-match query đèn ngoài trời; fresh local services','comparison_scope':'inventory-search-empty component, not whole-page parity','actual_images':{str(width):f'inventory-search-no-result-{width}.png' for width in (390,720,1440)},'observations':observations},ensure_ascii=False,indent=2),encoding='utf-8')
 assert not visual_gaps, 'W16 source-relative search-no-result gaps: '+json.dumps(visual_gaps,ensure_ascii=False)
 print('PASS W16 864:4368 relative query hierarchy, dark clear, contrast, safe long literal and responsive controls',flush=True)
+
+assert len(chooser_records)==2 and {row['node'] for row in chooser_records}=={'876:7502','876:7526'}
+(Path(evidence or '.')/'cms-type-chooser-native-evidence.json').write_text(json.dumps(chooser_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

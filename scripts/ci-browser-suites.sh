@@ -202,11 +202,27 @@ retain_wave16_evidence() {
                 cms-schedule-conflict-720-source.png cms-schedule-conflict-720-actual.png
                 cms-schedule-conflict-native-evidence.json
             ) ;;
+        tests/storefront-pdp-geometry-r27.cjs)
+            component=pdp-quantity
+            files=(
+                pdp-quantity-1440-source.png pdp-quantity-1440-actual.png
+                pdp-quantity-390-source.png pdp-quantity-390-actual.png
+                pdp-quantity-native-evidence.json
+            ) ;;
+        tests/order-pagination-readonly-browser.py)
+            component=orders-empty
+            files=(
+                967-5025-source-empty-orders.png 967-5025-actual-empty-orders.png 967-5025-empty-native.json
+                967-5026-source-empty-orders.png 967-5026-actual-empty-orders.png 967-5026-empty-native.json
+            ) ;;
         tests/content-admin-inventory-browser.py)
             component=cms-inventory
             files=(
                 inventory-search-no-result-390.png inventory-search-no-result-720.png inventory-search-no-result-1440.png
                 inventory-search-no-result-source-864-4368.svg inventory-search-no-result-evidence.json
+                cms-type-chooser-720-source.png cms-type-chooser-720-actual.png
+                cms-type-chooser-390-source.png cms-type-chooser-390-actual.png
+                cms-type-chooser-native-evidence.json
             ) ;;
         *) return 0 ;;
     esac
@@ -225,6 +241,12 @@ retain_wave16_evidence() {
         case "$scenario:$file" in
             tests/commerce/live_browser_flow.py:968-5287-source-selected-date.png|tests/commerce/live_browser_flow.py:968-5287-actual-selected-date.png|tests/commerce/live_browser_flow.py:968-5287-reschedule-native.json|tests/commerce/live_browser_flow.py:968-5288-source-selected-date.png|tests/commerce/live_browser_flow.py:968-5288-actual-selected-date.png|tests/commerce/live_browser_flow.py:968-5288-reschedule-native.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/reschedule-selected-date"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/content-admin-inventory-browser.py:cms-type-chooser-720-source.png|tests/content-admin-inventory-browser.py:cms-type-chooser-720-actual.png|tests/content-admin-inventory-browser.py:cms-type-chooser-390-source.png|tests/content-admin-inventory-browser.py:cms-type-chooser-390-actual.png|tests/content-admin-inventory-browser.py:cms-type-chooser-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/cms-type-chooser"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue

@@ -30,6 +30,10 @@ def original(container,record):
  return expected
 def fits(page):
  assert page.locator('body').evaluate('(b)=>b.scrollWidth<=innerWidth')
+def moderation_authority(staff,public,fixtures):
+ return {'pending':query(staff),'published':query(staff,'published'),'rejected':query(staff,'rejected'),'hidden':query(staff,'hidden'),
+  'history':{r['id']:req(staff,'GET','/admin/engagement/reviews/'+r['id']+'/history') for r in fixtures},
+  'public':{r['product_id']:req(public,'GET','/engagement/products/'+r['product_id']+'/reviews') for r in fixtures}}
 with sync_playwright() as pw:
  customer=pw.request.new_context();staff=pw.request.new_context();public=pw.request.new_context();support=pw.request.new_context()
  req(customer,'POST','/auth/login',creds('CUSTOMER'));req(staff,'POST','/admin/session',creds('STAFF'),204);req(support,'POST','/admin/session',creds('SUPPORT'),204)
@@ -139,13 +143,55 @@ with sync_playwright() as pw:
   matched_queue(p,r['title']).get_by_role('button',name='Xem đánh giá',exact=True).click()
   action='Phê duyệt' if r['product_id']=='moc' else 'Từ chối'
   p.get_by_role('button',name=action,exact=True).click()
-  if action=='Từ chối':p.get_by_label('Lý do').select_option('off_topic')
   moderation_path='/api/v1/admin/engagement/reviews/'+r['id']+'/moderate'
-  with p.expect_response(lambda response:response.request.method=='POST' and urlsplit(response.url).path==moderation_path) as moderated:
-   p.get_by_role('button',name='Xác nhận',exact=True).click()
-  ack=moderated.value;assert ack.ok
-  assert ack.json()['id']==r['id'] and ack.json()['state']==('published' if action=='Phê duyệt' else 'rejected')
-  expect(p.locator('article.queue-row').filter(has_text=r['title'])).to_have_count(0)
+  # ENG-MOD-004: actual blank reason must not permit a moderation write.
+  # Use the real existing pending Noma record and genuine native pointer input,
+  # then retain the supported-reason rejection and complete backend authority.
+  rejecting=action=='Từ chối';reject_writes=[]
+  def observe_reject_write(request):
+   path=urlsplit(request.url).path
+   if request.method not in ('GET','HEAD','OPTIONS') and '/api/v1/admin/engagement/reviews' in path:
+    reject_writes.append((request.method,path))
+  if rejecting:p.on('request',observe_reject_write)
+  try:
+   if rejecting:
+    before_reject=moderation_authority(staff,public,fixtures)
+    assert before_reject['pending']==[r] and before_reject['rejected']==[] and before_reject['hidden']==[] and before_reject['history'][r['id']]==[]
+    other=next(x for x in fixtures if x['id']!=r['id'])
+    assert len(before_reject['published'])==1 and before_reject['published'][0]['id']==other['id'] and len(before_reject['history'][other['id']])==1
+    empty_public=before_reject['public'][r['product_id']]
+    assert empty_public['count']==0 and empty_public['average'] is None and empty_public['reviews']==[] and empty_public['next_offset'] is None
+    reason=p.get_by_label('Lý do');confirm=p.get_by_role('button',name='Xác nhận',exact=True)
+    expect(reason).to_have_value('');expect(confirm).to_be_disabled()
+    assert confirm.evaluate('e=>e.tagName==="BUTTON"&&e.disabled===true')
+    assert reason.locator('option').evaluate_all('(options)=>options.filter(o=>o.value==="off_topic").length')==1
+    confirm.scroll_into_view_if_needed();box=confirm.bounding_box();assert box
+    point={'x':box['x']+box['width']/2,'y':box['y']+box['height']/2}
+    assert confirm.evaluate('(e,pt)=>e.contains(document.elementFromPoint(pt.x,pt.y))',point)
+    p.mouse.click(point['x'],point['y']);expect(confirm).to_be_disabled();expect(reason).to_have_value('')
+    assert reject_writes==[] and moderation_authority(staff,public,fixtures)==before_reject
+    expect(p.get_by_role('heading',name=r['title'],exact=True)).to_be_visible()
+    p.get_by_label('Lý do').select_option('off_topic')
+    expect(reason).to_have_value('off_topic');expect(confirm).to_be_enabled()
+    assert reject_writes==[] and moderation_authority(staff,public,fixtures)==before_reject
+   with p.expect_response(lambda response:response.request.method=='POST' and urlsplit(response.url).path==moderation_path) as moderated:
+    p.get_by_role('button',name='Xác nhận',exact=True).click()
+   ack=moderated.value;assert ack.ok
+   assert ack.json()['id']==r['id'] and ack.json()['state']==('published' if action=='Phê duyệt' else 'rejected')
+   expect(p.locator('article.queue-row').filter(has_text=r['title'])).to_have_count(0)
+   if rejecting:
+    assert ack.status==200 and ack.request.post_data_json=={'action':'reject','reason':'off_topic'}
+    assert reject_writes==[('POST',moderation_path)]
+    after_reject=moderation_authority(staff,public,fixtures)
+    assert after_reject['pending']==[] and after_reject['hidden']==before_reject['hidden'] and after_reject['published']==before_reject['published']
+    assert len(after_reject['rejected'])==1 and after_reject['rejected'][0]=={**r,'state':'rejected'}
+    assert after_reject['public']==before_reject['public']
+    assert after_reject['history'][other['id']]==before_reject['history'][other['id']]
+    events=after_reject['history'][r['id']];assert len(events)==1
+    event=events[0];assert event['action']=='reject' and event['reason']=='off_topic' and event['prior_state']=='pending' and event['new_state']=='rejected' and event['actor_id'] and dt(event['acted_at'])>dt(r['submitted_at'])
+    results.append({'case':'ENG-MOD-004 exact supported reason rejection','viewport':p.viewport_size,'dpr':p.evaluate('devicePixelRatio'),'blank_reason_confirm_disabled':True,'trusted_pointer_no_write':True,'reason_selected':'off_topic','exact_single_reject_post_200':True,'pending_to_rejected_once':True,'rejected_public_empty_unchanged':True,'other_published_and_history_unchanged':True})
+  finally:
+   if rejecting:p.remove_listener('request',observe_reject_write)
   if action=='Phê duyệt':
    # ENG-ADM-003: test default queue priority while pending and published
    # reviews coexist, without adding another order, review or moderation write.
