@@ -234,6 +234,9 @@ retain_wave16_evidence() {
                 cms-type-chooser-native-evidence.json
                 cms-empty-inventory-720-source.png cms-empty-inventory-720-actual.png
                 cms-empty-inventory-native-evidence.json
+                cms-archived-row-720-source.png cms-archived-row-720-actual.png
+                cms-archived-row-390-source.png cms-archived-row-390-actual.png
+                cms-archived-row-native-evidence.json
             ) ;;
         tests/storefront-live.cjs)
             component=pdp-add-error
@@ -248,6 +251,19 @@ retain_wave16_evidence() {
                 cms-version-synced-720-source.png cms-version-synced-720-actual.png
                 cms-version-dirty-720-source.png cms-version-dirty-720-actual.png
                 cms-version-native-evidence.json
+            ) ;;
+        tests/release22_review_submission_browser.py)
+            component=reviews-pending-empty
+            files=(
+                reviews-pending-empty-720-source.png reviews-pending-empty-720-actual.png
+                reviews-pending-empty-390-source.png reviews-pending-empty-390-actual.png
+                reviews-pending-empty-native-evidence.json
+            ) ;;
+        tests/commerce/order_refresh_browser.py)
+            component=reschedule-stale-warning
+            files=(
+                968-5291-source-stale-warning.png 968-5291-actual-stale-warning.png 968-5291-stale-native.json
+                968-5292-source-stale-warning.png 968-5292-actual-stale-warning.png 968-5292-stale-native.json
             ) ;;
         *) return 0 ;;
     esac
@@ -302,6 +318,12 @@ retain_wave16_evidence() {
                 fi ;;
             tests/commerce/live_browser_flow.py:968-5285-source-cancel-actions.png|tests/commerce/live_browser_flow.py:968-5285-actual-cancel-actions.png|tests/commerce/live_browser_flow.py:968-5285-cancel-native.json|tests/commerce/live_browser_flow.py:968-5286-source-cancel-actions.png|tests/commerce/live_browser_flow.py:968-5286-actual-cancel-actions.png|tests/commerce/live_browser_flow.py:968-5286-cancel-native.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/order-cancel-actions"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/content-admin-inventory-browser.py:cms-archived-row-720-source.png|tests/content-admin-inventory-browser.py:cms-archived-row-720-actual.png|tests/content-admin-inventory-browser.py:cms-archived-row-390-source.png|tests/content-admin-inventory-browser.py:cms-archived-row-390-actual.png|tests/content-admin-inventory-browser.py:cms-archived-row-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/cms-archived-row"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue

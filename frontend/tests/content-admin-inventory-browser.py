@@ -87,6 +87,85 @@ def chooser_actual_capture(browser,p,width):
   expect(p.get_by_role('heading',name='Chọn loại nội dung',exact=True)).to_be_visible()
 
 
+
+# Bounded archived inventory row in the real filtered list. The reference
+# dedicated archive summary/actions differ from the current inline row; do
+# not synthesize restore controls, a landing type, or absolute frame parity.
+ARCHIVE_SOURCES={
+ 720:('876:7571','State-Content-Admin-Content-inventory-Archived-Desktop-720__876-7571.svg','e3c21940fac39ed399ded654ea17c5d39ab6fd7d',(720,560),(48,196,624,132)),
+ 390:('876:7611','State-Content-Admin-Content-inventory-Archived-Mobile-390__876-7611.svg','7c4517a6e8f7936a7e9bc2980b01d37b9ab52c73',(390,620),(24,210,342,108)),
+}
+archive_records=[]
+def archive_capture(browser,p,width,archived):
+ node,name,blob,canvas,coords=ARCHIVE_SOURCES[width]
+ relative=Path('figma/03-module-content/admin-content-inventory-and-curation')/name
+ file=Path(__file__).resolve().parents[2]/relative;data=file.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ root=ET.fromstring(data)
+ assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ rects=[r.attrib for r in root.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ def match(r,coords,fill):
+  return (float(r.get('x','0')),float(r.get('y','0')),float(r['width']),float(r['height']),r.get('fill'))==(*coords,fill)
+ if width==720:
+  assert sum(match(r,(48.5,196.5,623,131),'#FFFDF9') for r in rects)==1
+  assert sum(match(r,(66,276,86,28),'#F1ECE4') for r in rects)==1
+ else:
+  assert sum(match(r,(16.5,112.5,357,455),'#F7F3ED') for r in rects)==1
+  assert sum(match(r,(32,284,86,28),'#F1ECE4') for r in rects)==1
+ ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ try:
+  q=ctx.new_page();q.goto(file.as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and q.evaluate('devicePixelRatio')==1
+  x,y,w,h=coords;source_crop={'x':x,'y':y,'width':w,'height':h};out=f'cms-archived-row-{width}-source.png'
+  q.screenshot(path=str(Path(evidence or '.')/out),clip=source_crop,animations='disabled',omit_background=True)
+  src_png=chooser_png(out);assert src_png['dimensions']==[w,h]
+ finally:ctx.close()
+ original=p.viewport_size;before_scroll=p.evaluate('()=>({x:scrollX,y:scrollY})')
+ try:
+  p.set_viewport_size({'width':canvas[0],'height':canvas[1]})
+  assert p.url==base+'/#/admin/content' and p.evaluate('devicePixelRatio')==1
+  expect(p.get_by_role('combobox',name='Trạng thái',exact=True)).to_have_value('archived')
+  expect(p.locator('.inventory-count')).to_have_text('1 nội dung')
+  row=p.locator('.inventory-cards li');expect(row).to_have_count(1);expect(row).to_be_visible()
+  assert archived['kind']=='article' and archived['status']=='archived'
+  assert row.evaluate('e=>Array.from(e.children,c=>c.tagName)')==['DIV','A']
+  main=row.locator('.mobile-card-main')
+  assert main.evaluate('e=>Array.from(e.children,c=>c.tagName)')==['A','SMALL','DIV','SMALL']
+  title=main.get_by_role('link',name=archived['title'],exact=True);expect(title).to_be_visible()
+  expect(title).to_have_attribute('href','#/admin/content/'+archived['id'])
+  expect(main.locator(':scope > small').first).to_have_text('Bài viết')
+  expect(main.locator(':scope > div')).to_have_text('Đã lưu trữ')
+  stamp=main.locator('time')
+  expect(stamp).to_have_attribute('datetime',archived['updated_at'])
+  expected_time=p.evaluate("""value=>new Date(value).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})""",archived['updated_at'])
+  expect(stamp).to_have_text(expected_time);expect(main.locator(':scope > small').last).to_have_text('Cập nhật: '+expected_time)
+  open_link=row.get_by_role('link',name='Mở '+archived['title'],exact=True)
+  expect(open_link).to_have_text('Mở');expect(open_link).to_have_attribute('href','#/admin/content/'+archived['id']);expect(open_link).to_be_visible()
+  assert row.get_by_role('link').count()==2 and row.locator('img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas,button').count()==0
+  # Strict complete grammar and leaf values; any unexpected/hidden text or
+  # descendant prevents capture. No actual identity is printed or exported in metadata.
+  exact=row.evaluate("""(e,v)=>{
+   const a=[...e.children],m=a[0]?[...a[0].children]:[],badge=m[2]?[...m[2].children]:[],time=m[3]?[...m[3].children]:[];
+   const shapes=a.map(n=>n.tagName).join(',')==='DIV,A'&&m.map(n=>n.tagName).join(',')==='A,SMALL,DIV,SMALL'&&badge.map(n=>n.tagName).join(',')==='SPAN'&&time.map(n=>n.tagName).join(',')==='TIME';
+   const noRaw=n=>[...n.childNodes].every(c=>c.nodeType!==Node.TEXT_NODE||!c.textContent.trim());
+   const norm=s=>s.replace(/\\s+/g,' ').trim();
+   const leaves=[m[0],m[1],badge[0],time[0],a[1]],expected=[v.title,'Bài viết','Đã lưu trữ',v.time,'Mở'];
+   return {shapes,containers:shapes&&noRaw(e)&&noRaw(a[0])&&noRaw(m[2]),count:leaves.length,leafExact:shapes&&leaves.every((n,i)=>n.childElementCount===0&&norm(n.innerText)===norm(expected[i])&&norm(n.textContent)===norm(expected[i])),timestampPrefix:shapes&&norm(m[3].textContent)===norm('Cập nhật: '+v.time)&&norm(m[3].innerText)===norm('Cập nhật: '+v.time)};
+  }""",{'title':archived['title'],'time':expected_time})
+  assert exact['shapes'] and exact['containers'] and exact['count']==5 and exact['leafExact'] and exact['timestampPrefix'],exact
+  p.mouse.move(0,0);row.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+  p.evaluate('document.fonts.ready');box=row.bounding_box();assert box
+  clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}
+  assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=canvas[0] and clip['y']+clip['height']<=canvas[1],(box,clip)
+  assert row.evaluate("""e=>{const r=e.getBoundingClientRect();return [[r.x+8,r.y+8],[r.right-8,r.y+8],[r.x+8,r.bottom-8],[r.right-8,r.bottom-8],[r.x+r.width/2,r.y+r.height/2]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)))}""")
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  metrics=row.evaluate("""e=>{const info=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,focusVisible:n.matches(':focus-visible')}};return {row:info(e),title:info(e.querySelector('.item-title')),type:info(e.querySelector('.mobile-card-main>small')),badge:info(e.querySelector('.badge')),updated:info(e.querySelector('time')),action:info(e.querySelector('.open-link'))}}""")
+  out=f'cms-archived-row-{width}-actual.png';p.screenshot(path=str(Path(evidence or '.')/out),clip=clip,animations='disabled')
+  png=chooser_png(out);assert png['dimensions']==[clip['width'],clip['height']] and row.bounding_box()==box
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':src_png,'actual_png':png,'viewport':canvas,'dpr':1,'route_template':'/admin/content','fixture':'isolated local synthetic archived article, actual status filter archived sole row','state':'actual archived inventory row summary, visible Mở canonical editor link','actual_row':box,'actual_pixel_clip':clip,'scroll':p.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,'scope':'bounded actual archived row only; source dedicated illustrative landing summary and separate restore actions excluded; actual article type/update/Mở and no restore, relative component only, no shell/full-frame claim','revision':os.environ.get('GITHUB_SHA','local')}
+ finally:
+  p.set_viewport_size(original);p.evaluate('s=>window.scrollTo(s.x,s.y)',before_scroll)
+
 # Actual initial empty staff inventory. Only the generic panel through its
 # note is retained, omitting the artificial minimum-height trailing blank.
 EMPTY_SOURCE=('864:4359','State-Content-Admin-Content-inventory-Empty-Desktop-720__864-4359.svg','4285d313b711e51b64c3c1ab133825491980e2ab',(720,560),(0,0,720,448))
@@ -254,8 +333,40 @@ with sync_playwright() as pw:
  posted=r.json();drafted=draft('draft','guide')
  future=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(days=1)).isoformat()
  r=staff.request.put(base+'/api/v1/admin/content/'+drafted['id']+'/schedule',data={'revision':drafted['revision'],'publish_at':future,'unpublish_at':None,'schedule_timezone':'Asia/Bangkok'});assert r.status==200;drafted=r.json()
- removed=action(action(draft('unpublished','landing'),'publish'),'unpublish')
+ # CNT-CUR-002: the formerly featured second item must lose public
+ # eligibility on the genuine unpublish transition, while the first remains.
+ removed_live=action(draft('unpublished','landing'),'publish')
+ r=staff.request.put(base+'/api/v1/admin/content/'+removed_live['id']+'/feature',data={'revision':removed_live['revision'],'featured_rank':2});assert r.status==200
+ removed_featured=r.json()
+ public_setup=browser.new_context()
+ def setup_public(path,want=200):
+  r=public_setup.request.get(base+'/api/v1'+path);assert r.status==want
+  return r.json() if want==200 else None
+ def setup_staff():
+  r=staff.request.get(base+'/api/v1/admin/content');assert r.status==200
+  return sorted(r.json(),key=lambda x:x['id'])
+ posted_public=setup_public('/content/'+posted['slug']);removed_public=setup_public('/content/'+removed_featured['slug'])
+ assert removed_featured['status']=='published' and removed_featured['featured_rank']==2 and removed_featured['revision']==removed_live['revision']+1
+ assert posted_public['id']==posted['id'] and posted_public['featured_rank']==1
+ assert removed_public['id']==removed_featured['id'] and removed_public['featured_rank']==2
+ assert setup_public('/content')==[posted_public,removed_public]
+ removed=action(removed_featured,'unpublish')
+ assert removed['id']==removed_featured['id'] and removed['status']=='unpublished' and removed['revision']==removed_featured['revision']+1
+ assert removed['featured_rank'] is None and removed['live_order_at'] is None
+ setup_public('/content/'+removed['slug'],404)
+ assert setup_public('/content')==[posted_public] and setup_public('/content/'+posted['slug'])==posted_public
  archived=action(draft('archived','article'),'archive')
+ # Valid rank and current revision, wrong lifecycle only: the real backend
+ # rejects every nonlive fixture and both canonical lists remain unchanged.
+ denied_before=setup_staff();assert len(denied_before)==4
+ for item in (drafted,removed,archived):
+  assert item['status'] in ('draft','unpublished','archived') and item['featured_rank'] is None
+  res=staff.request.put(base+'/api/v1/admin/content/'+item['id']+'/feature',data={'revision':item['revision'],'featured_rank':2})
+  assert res.status==422 and res.json()=={'error':'Chỉ xếp thứ tự nội dung đang xuất bản.'}
+  assert setup_staff()==denied_before and setup_public('/content')==[posted_public]
+  setup_public('/content/'+item['slug'],404)
+ assert setup_public('/content/'+posted['slug'])==posted_public
+ public_setup.close()
  for width in (390,720,1440):
   ctx=browser.new_context(viewport={'width':width,'height':1000},device_scale_factor=1,timezone_id='Asia/Bangkok')
   assert ctx.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
@@ -281,6 +392,44 @@ with sync_playwright() as pw:
   p.get_by_role('combobox',name='Trạng thái',exact=True).select_option('archived')
   expect(cards.filter(has_text=archived['title'])).to_be_visible()
   assert cards.count()==1
+  # Native archived row and canonical real Mở→terminal editor→Back.
+  # Read-only before the old filter/search/curation assertions; restore the
+  # archived filter so every original no-match check runs on the same state.
+  def archive_staff_snapshot():
+   r=ctx.request.get(base+'/api/v1/admin/content');assert r.status==200
+   detail=ctx.request.get(base+'/api/v1/admin/content/'+archived['id']);assert detail.status==200
+   return sorted(r.json(),key=lambda x:x['id']),detail.json()
+  archive_before=archive_staff_snapshot();assert archive_before[1]==archived
+  archive_writes=[]
+  def observe_archive(r):
+   if urlsplit(r.url).path.startswith('/api/v1/') and r.method not in ('GET','HEAD','OPTIONS'):archive_writes.append(r.method)
+  p.on('request',observe_archive)
+  archive_native=archive_capture(browser,p,width,archived) if width in ARCHIVE_SOURCES else None
+  assert archive_staff_snapshot()==archive_before and not archive_writes
+  archived_row=cards.filter(has=p.get_by_role('link',name=archived['title'],exact=True))
+  expect(archived_row).to_have_count(1)
+  open_archived=archived_row.get_by_role('link',name='Mở '+archived['title'],exact=True)
+  expect(open_archived).to_have_attribute('href','#/admin/content/'+archived['id'])
+  open_archived.focus();expect(open_archived).to_be_focused();p.keyboard.press('Enter')
+  expect(p).to_have_url(base+'/#/admin/content/'+archived['id'])
+  expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(archived['title'])
+  expect(p.locator('.editor-toolbar').get_by_text('Đã lưu trữ',exact=True)).to_be_visible()
+  expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  expect(p.get_by_role('button',name='Xuất bản ngay',exact=True)).to_have_count(0)
+  back=p.get_by_role('link',name='← Kho nội dung',exact=True)
+  expect(back).to_have_attribute('href','#/admin/content');back.focus();expect(back).to_be_focused();p.keyboard.press('Enter')
+  expect(p).to_have_url(base+'/#/admin/content');expect(p.get_by_role('heading',name='Nội dung',exact=True)).to_be_visible()
+  archive_filter=p.get_by_role('combobox',name='Trạng thái',exact=True)
+  if width<=760 and not archive_filter.is_visible():p.locator('.filter-disclosure summary').click()
+  archive_filter.select_option('archived');expect(cards).to_have_count(1)
+  expect(cards.filter(has_text=archived['title'])).to_be_visible()
+  assert archive_staff_snapshot()==archive_before and not archive_writes and not errors
+  p.remove_listener('request',observe_archive)
+  if archive_native is not None:
+   archive_native['functional']='PASS_SCOPED'
+   archive_native['assertions']={'actual_archived_filter_one_row':True,'real_keyboard_open_terminal_editor_back':True,'staff_exact_unchanged':True,'no_browser_write_or_error':True}
+   archive_records.append(archive_native)
+  print('PASS W34 CMS archived row',width,'actual archived filter one row, canonical keyboard Open terminal editor and Back, exact staff unchanged, no writes',flush=True)
   # Filter-only no-match stays distinct from a human-readable query.
   status=p.get_by_role('combobox',name='Trạng thái',exact=True);kind=p.get_by_role('combobox',name='Loại',exact=True)
   search=p.get_by_role('searchbox',name='Tìm theo tiêu đề hoặc slug',exact=True)
@@ -312,11 +461,14 @@ with sync_playwright() as pw:
    def assert_public_list(response):
     assert response.status==200
     rows=response.json();assert isinstance(rows,list)
+    assert rows==[public_positive]
     assert len({r['id'] for r in rows})==len(rows) and len({r['slug'] for r in rows})==len(rows)
     assert [r for r in rows if r['id']==positive['id'] or r['slug']==positive['slug']]==[public_positive]
     for item in fixture_rows[1:]:assert not any(r['id']==item['id'] or r['slug']==item['slug'] for r in rows)
    def public_hub():
     expect(g.get_by_role('heading',name='Ý tưởng & cảm hứng',exact=True)).to_be_visible()
+    lead=g.locator('.lead-copy');expect(lead.get_by_role('heading',name=positive['title'],exact=True)).to_be_visible()
+    expect(lead.get_by_role('link')).to_have_count(1);expect(lead.get_by_role('link')).to_have_attribute('href','#/content/'+positive['slug'])
     region=g.get_by_role('region',name='Danh sách nội dung')
     link=region.get_by_role('link',name=positive['title'],exact=True);expect(link).to_be_visible();expect(link).to_have_attribute('href','#/content/'+positive['slug'])
     for item in fixture_rows[1:]:
@@ -395,6 +547,31 @@ with sync_playwright() as pw:
   curation=p.locator('.curation-cards' if width<=760 else '.placement-table')
   expect(curation.get_by_role('link',name=posted['title'],exact=True)).to_be_visible()
   expect(curation.get_by_role('link',name=drafted['title'],exact=True)).to_have_count(0)
+  # Actual filters offer only published rows; no stale curation or rank
+  # control may expose the three genuine nonlive items.
+  cur_before=canonical();cur_public=ctx.request.get(base+'/api/v1/content');assert cur_public.status==200 and len(cur_public.json())==1 and cur_public.json()[0]['id']==posted['id']
+  cur_public_before=cur_public.json();cur_writes=[]
+  def observe_cur(r):
+   if urlsplit(r.url).path.startswith('/api/v1/') and r.method not in ('GET','HEAD','OPTIONS'):cur_writes.append(r.method)
+  p.on('request',observe_cur)
+  placement=p.get_by_role('combobox',name='Vị trí',exact=True)
+  def only_posted():
+   expect(curation.get_by_role('link',name=posted['title'],exact=True)).to_have_count(1)
+   expect(curation.get_by_role('link')).to_have_count(1)
+   for item in (drafted,removed,archived):
+    expect(curation.get_by_role('link',name=item['title'],exact=True)).to_have_count(0)
+    expect(p.get_by_role('spinbutton',name='Thứ tự '+item['title'],exact=True)).to_have_count(0)
+  expect(placement).to_have_value('featured');only_posted()
+  placement.select_option('all');only_posted()
+  placement.select_option('available')
+  expect(p.get_by_role('heading',name='Chưa có nội dung phù hợp.',exact=True)).to_be_visible()
+  expect(p.get_by_role('button',name='Tất cả đã xuất bản',exact=True)).to_be_visible()
+  expect(curation).to_have_count(0);expect(p.get_by_role('spinbutton')).to_have_count(0)
+  placement.select_option('featured');only_posted()
+  cur_after=ctx.request.get(base+'/api/v1/content')
+  assert cur_after.status==200 and cur_after.json()==cur_public_before and canonical()==cur_before and not cur_writes and not errors
+  p.remove_listener('request',observe_cur)
+  print('PASS CNT-CUR-002',width,'real formerly rank2 unpublished and nonlive rank attempts rejected, Admin curation featured/all only published and available empty, guest featured lead only published, exact canonical lists unchanged/no extra writes',flush=True)
   rank=curation.get_by_role('spinbutton',name='Thứ tự '+posted['title'],exact=True)
   rank.fill(str(width//10));curation.get_by_role('button',name='Lưu vị trí',exact=True).click()
   expect(p.get_by_role('status').filter(has_text='Đã cập nhật vị trí nổi bật')).to_be_visible()
@@ -555,6 +732,8 @@ with sync_playwright() as pw:
   print('PASS CNT-PUB-008',width,'real due-time invalid-reference failure retained, exact failed/pending/none inventory filters and editor actionable alert, prior live and saved draft distinguished, no retry or browser mutations',flush=True)
   ctx.close()
  guest.close()
+ assert len(archive_records)==2 and {r['node'] for r in archive_records}=={'876:7571','876:7611'}
+ (Path(evidence or '.')/'cms-archived-row-native-evidence.json').write_text(json.dumps(archive_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  browser.close()
 if evidence:
  (Path(evidence)/'inventory-search-no-result-evidence.json').write_text(json.dumps({'source_node':'864:4368','source_path':source_path,'source_blob':source_blob,'source_viewport':[390,620],'route':'#/admin/content','fixture':'synthetic published/draft/unpublished/archived inventory; fixed no-match query đèn ngoài trời; fresh local services','comparison_scope':'inventory-search-empty component, not whole-page parity','actual_images':{str(width):f'inventory-search-no-result-{width}.png' for width in (390,720,1440)},'observations':observations},ensure_ascii=False,indent=2),encoding='utf-8')
