@@ -452,3 +452,73 @@ assert landing_unfeatured['status']=='published' and landing_unfeatured['feature
 assert req(public,'GET',landing_detail)==landing_public_initial
 assert req(staff,'GET','/admin/content/taxonomy')==tax_before and req(public,'GET','/content-taxonomy')==tax_before
 print('PASS CNT-PUB-LND-003 actual published historical landing explicitly featured then removed from curation by exact revision; remains published with exact original public detail/discovery body/kind/tag/SEO, other records unchanged; no automatic withdrawal.',flush=True)
+
+# CNT-BLK-001: actual constrained semantic block repertoire, not arbitrary
+# layout or executable code. One isolated independent document, references
+# current existing Catalog and separately published Content identities.
+block_set_key=uuid.uuid4().hex[:12]
+block_moc=req(public,'GET','/catalog/products/moc')
+block_noma=req(public,'GET','/catalog/products/noma')
+assert block_moc['model']['id']=='moc' and block_noma['model']['id']=='noma'
+assert block_moc['model']['default_variant_id'] and block_noma['model']['default_variant_id']
+block_category=block_moc['model']['category'];assert isinstance(block_category,str) and block_category.strip()
+assert req(public,'GET','/content/'+sibling_public['slug'])==sibling_public
+semantic_blocks=[
+ {'kind':'heading','value':'Synthetic semantic heading '+block_set_key},
+ {'kind':'paragraph','value':'Synthetic non-authoritative composition prose '+block_set_key},
+ {'kind':'media','value':'/assets/storefront/21a9cbcb40e42432.webp','alt':'Synthetic authored illustrative media'},
+ {'kind':'product','value':block_moc['model']['id']},
+ {'kind':'products','value':block_moc['model']['id']+','+block_noma['model']['id']},
+ {'kind':'category','value':block_category},
+ {'kind':'related','value':sibling_public['id']},
+ {'kind':'callout','value':'Synthetic semantic callout '+block_set_key},
+ {'kind':'business','value':'Xem giải pháp doanh nghiệp'},
+]
+assert [b['kind'] for b in semantic_blocks]==['heading','paragraph','media','product','products','category','related','callout','business']
+assert len({b['kind'] for b in semantic_blocks})==9
+block_set_doc={'slug':'semantic-blocks-'+block_set_key,'kind':'article','title':'Synthetic constrained block repertoire',
+ 'summary':'Independent supported semantic block composition fixture.','tags':[tag],'seo_title':'','seo_description':'','blocks':semantic_blocks[:2]}
+block_set_previous_staff=req(staff,'GET','/admin/content');block_set_previous_public=discovery_list()
+block_set_created=req(staff,'POST','/admin/content',block_set_doc)
+block_set_id=block_set_created['id'];block_set_path='/admin/content/'+block_set_id;block_set_detail='/content/'+block_set_doc['slug']
+assert block_set_created['status']=='draft' and block_set_created['has_draft_changes'] is True and all(block_set_created[k]==v for k,v in block_set_doc.items())
+def block_set_authority(ack,live=None):
+ assert req(staff,'GET',block_set_path)==ack
+ staff_rows=req(staff,'GET','/admin/content');public_rows=discovery_list()
+ assert [r for r in staff_rows if r['id']==block_set_id or r['slug']==block_set_doc['slug']]==[ack]
+ assert [r for r in staff_rows if r['id']!=block_set_id]==block_set_previous_staff
+ assert [r for r in public_rows if r['id']!=block_set_id]==block_set_previous_public
+ matches=[r for r in public_rows if r['id']==block_set_id or r['slug']==block_set_doc['slug']]
+ if live is None:
+  assert not matches
+  req(public,'GET',block_set_detail,expected=404)
+ else:
+  assert matches==[live] and req(public,'GET',block_set_detail)==live
+ assert req(public,'GET','/catalog/products/moc')==block_moc and req(public,'GET','/catalog/products/noma')==block_noma
+ assert req(public,'GET','/content/'+sibling_public['slug'])==sibling_public
+ assert req(staff,'GET','/admin/content/taxonomy')==tax_before and req(public,'GET','/content-taxonomy')==tax_before
+block_set_authority(block_set_created)
+# Exact ordered semantic payload through a separate actual draft save.
+block_set_all={**block_set_doc,'blocks':semantic_blocks}
+block_set_saved=req(staff,'PUT',block_set_path,{**block_set_all,'revision':block_set_created['revision']})
+assert block_set_saved['id']==block_set_id and block_set_saved['revision']==block_set_created['revision']+1
+assert block_set_saved['status']=='draft' and block_set_saved['has_draft_changes'] is True
+assert all(block_set_saved[k]==v for k,v in block_set_all.items())
+block_save_mutable={'revision','blocks','updated_at'}
+assert {k:v for k,v in block_set_saved.items() if k not in block_save_mutable}=={k:v for k,v in block_set_created.items() if k not in block_save_mutable}
+block_set_authority(block_set_saved)
+# Invalid unknown semantic kind is not an extra presentation block. Use
+# inert text, not executable markup, and the same valid current revision.
+unsupported_blocks=[*semantic_blocks,{'kind':'html','value':'Synthetic unsupported kind only'}]
+rejected_block=req(staff,'PUT',block_set_path,{**block_set_all,'blocks':unsupported_blocks,'revision':block_set_saved['revision']},422)
+assert rejected_block=={'error':'Khối không hợp lệ.'}
+block_set_authority(block_set_saved)
+block_set_published=req(staff,'POST',block_set_path+'/publish',{'revision':block_set_saved['revision']})
+assert block_set_published['id']==block_set_id and block_set_published['revision']==block_set_saved['revision']+1
+assert block_set_published['status']=='published' and block_set_published['has_draft_changes'] is False
+assert all(block_set_published[k]==v for k,v in block_set_all.items())
+block_publish_mutable={'revision','status','has_draft_changes','updated_at','live_order_at'}
+assert {k:v for k,v in block_set_published.items() if k not in block_publish_mutable}=={k:v for k,v in block_set_saved.items() if k not in block_publish_mutable}
+block_set_live={'id':block_set_id,**block_set_all,'featured_rank':None}
+block_set_authority(block_set_published,block_set_live)
+print('PASS CNT-BLK-001 actual nine supported semantic block kinds exact ordered staff draft/save and public detail/discovery, canonical existing references, unsupported kind422 immutable authority; no arbitrary presentation execution or distinct combined block assertion.',flush=True)

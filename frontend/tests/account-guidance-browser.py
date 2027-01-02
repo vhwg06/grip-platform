@@ -100,6 +100,93 @@ def capture_empty_delivery(browser,page,width,add):
     (Path.cwd()/(node.replace(':','-')+"-delivery-native.json")).write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("EMPTY_DELIVERY_NATIVE "+json.dumps(data,separators=(",",":")),flush=True)
 
+ADD_SAVE_NATIVE={
+    720:("838:1448","Screen-Saved-Delivery-Information-Add-Desktop-720__838-1448.svg","57e782f9a944a5c1e704c31901754155f7d6b6af",40,500,220,48),
+    390:("840:2111","Screen-Saved-Delivery-Information-Add-Mobile-390__840-2111.svg","c92a4fe5c23ab6f4d96d36803349abc6d89cfb2a",24,540,342,48),
+}
+def capture_add_save(browser,page,width):
+    node,name,sha,x,y,w,h=ADD_SAVE_NATIVE[width]
+    native={"width":width,"height":780}
+    old=page.viewport_size
+    old_scroll=page.evaluate("()=>({x:scrollX,y:scrollY})")
+    assert old=={"width":width,"height":620}
+    assert urlsplit(page.url).fragment=="/account/delivery"
+    source=Path(__file__).resolve().parents[2]/"figma/02-module-account/public-account-continuity"/name
+    raw=source.read_bytes()
+    assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==sha
+    svg=ET.fromstring(raw)
+    assert (int(svg.attrib["width"]),int(svg.attrib["height"]))==(width,780)
+    assert any(r.attrib.get("x")==str(x) and r.attrib.get("y")==str(y) and
+               r.attrib.get("width")==str(w) and r.attrib.get("height")==str(h) and
+               r.attrib.get("rx")=="8" and r.attrib.get("fill")=="#24211D"
+               for r in svg.iter() if r.tag.rsplit("}",1)[-1]=="rect")
+    try:
+        page.set_viewport_size(native)
+        assert page.viewport_size==native and page.evaluate("devicePixelRatio")==1
+        form=page.locator(".account-page form").filter(has=page.get_by_role("heading",name="Thêm địa chỉ",exact=True))
+        expect(form).to_have_count(1)
+        save=form.get_by_role("button",name="Lưu địa chỉ",exact=True)
+        expect(save).to_have_count(1);expect(save).to_be_visible();expect(save).to_be_enabled()
+        for field_name in ("Tên địa chỉ","Người nhận và liên hệ","Địa chỉ"):
+            field=form.get_by_label(field_name,exact=True)
+            expect(field).to_have_value("");expect(field).to_have_attribute("required","")
+        expect(form.get_by_role("checkbox",name="Đặt làm mặc định")).to_be_checked()
+        # Exact single generic button text: no form values, labels, contact,
+        # default checkbox, Cancel or footer pixels are included in the crop.
+        assert save.evaluate("""e=>e.tagName==='BUTTON'&&e.type==='submit'&&
+            e.childElementCount===0&&e.textContent.trim()==='Lưu địa chỉ'""")
+        save.scroll_into_view_if_needed()
+        box=save.bounding_box();assert box
+        assert box["x"]>=0 and box["y"]>=0 and box["x"]+box["width"]<=width and box["y"]+box["height"]<=780
+        assert box["width"]>0 and box["height"]>=44
+        assert save.evaluate("""e=>{
+            const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+            const inset=Math.max(5,parseFloat(s.borderTopLeftRadius)+1);
+            const inside=[[r.x+inset,r.y+inset],[r.x+r.width/2,r.y+r.height/2],[r.right-inset,r.bottom-inset]];
+            return inset*2<Math.min(r.width,r.height)&&inside.every(([x,y])=>document.elementFromPoint(x,y)===e);
+        }""")
+        assert save.evaluate("""e=>{const bounds=e.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(e);
+            const boxes=[...range.getClientRects()];return boxes.length>0&&boxes.every(r=>r.left>=bounds.left&&r.right<=bounds.right&&r.top>=bounds.top&&r.bottom<=bounds.bottom)}""")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        scroll=page.evaluate("window.scrollY")
+        context=browser.new_context(viewport=native,device_scale_factor=1,offline=True)
+        try:
+            sp=context.new_page();sp.goto(source.as_uri())
+            assert sp.locator("svg").bounding_box()=={"x":0,"y":0,"width":width,"height":780}
+            source_png=sp.screenshot(clip={"x":x,"y":y,"width":w,"height":h},animations="disabled")
+        finally:context.close()
+        assert save.bounding_box()==box and page.evaluate("window.scrollY")==scroll
+        expect(save).to_have_text("Lưu địa chỉ")
+        actual_png=save.screenshot(animations="disabled")
+        assert save.bounding_box()==box and page.evaluate("window.scrollY")==scroll
+        captures=[empty_delivery_png(node,"source-save-address",source_png),empty_delivery_png(node,"actual-save-address",actual_png)]
+        data={"node":node,"source_blob":sha,"viewport":native,"dpr":1,"route":"/#/account/delivery",
+              "fixture":"existing authenticated synthetic owner with no saved delivery addresses",
+              "state":"fresh actual blank Add form, enabled Save before native required validation",
+              "commit":os.environ.get("GITHUB_SHA"),"source_crop":{"x":x,"y":y,"width":w,"height":h},
+              "actual_crop":box,"actual_scroll_y":scroll,"metrics":{"button_background":save.evaluate("e=>getComputedStyle(e).backgroundColor"),
+              "button_color":save.evaluate("e=>getComputedStyle(e).color"),"radius":save.evaluate("e=>getComputedStyle(e).borderRadius"),
+              "focus_visible":save.evaluate("e=>e.matches(':focus-visible')"),"enabled":True},
+              "screenshots":captures,"copy":{"source_cta":"Lưu thông tin","actual_cta":"Lưu địa chỉ"},
+              "scope":"generic Save CTA only in same blank Add state; source form fields differ and source lacks actual default checkbox/Cancel; no form/checkbox/identity/neighbor/whole-frame parity"}
+        (Path.cwd()/(node.replace(':','-')+"-address-add-native.json")).write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        print("ADD_SAVE_NATIVE "+json.dumps(data,separators=(",",":")),flush=True)
+        # Real blank submit must use native required validation, not a write.
+        first=form.get_by_label("Tên địa chỉ",exact=True)
+        assert first.evaluate("e=>e.validity.valueMissing")
+        save.click()
+        expect(first).to_be_focused()
+        expect(first).to_have_value("")
+        assert first.evaluate("e=>e.validity.valueMissing")
+        expect(form).to_be_visible()
+        default=form.get_by_role("checkbox",name="Đặt làm mặc định")
+        default.click();expect(default).not_to_be_checked()
+        default.click();expect(default).to_be_checked()
+        expect(form.get_by_role("button",name="Hủy",exact=True)).to_be_enabled()
+    finally:
+        page.set_viewport_size(old)
+        page.evaluate("s=>window.scrollTo(s.x,s.y)",old_scroll)
+
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path=os.environ.get('BROWSER_PATH') or os.environ.get('GRIP_CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox'])
     p=br.new_page(viewport={'width':1440,'height':1000},device_scale_factor=1);p.set_default_timeout(15000)
@@ -143,6 +230,13 @@ with sync_playwright() as pw:
             expect(p.get_by_label(field,exact=True)).to_be_visible()
             expect(p.get_by_label(field,exact=True)).to_have_attribute('required','')
         expect(p.get_by_role('checkbox',name='Đặt làm mặc định')).to_be_checked()
+        if w in ADD_SAVE_NATIVE:
+            assert get('/me/addresses')==[] and not writes and not errors
+            capture_add_save(br,p,w)
+            assert p.viewport_size=={'width':w,'height':h}
+            assert get('/me/addresses')==[] and not writes and not errors
+            expect(p.get_by_role('checkbox',name='Đặt làm mặc định')).to_be_checked()
+            print(f'PASS {w}px native Add blank Save focus, no write, default checkbox toggle and restore',flush=True)
         footer=p.locator('.delivery-add-future-note')
         expect(footer).to_have_count(1)
         expect(p.get_by_role('button',name='Lưu địa chỉ',exact=True)).to_be_visible()

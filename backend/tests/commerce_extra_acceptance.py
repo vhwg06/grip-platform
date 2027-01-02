@@ -138,6 +138,46 @@ new_group=next(g for g in split_owner["groups"] if g["id"]!=updated["id"])
 assert original_group["events"][:-1]==updated["events"] and len(original_group["events"])==len(updated["events"])+1
 assert original_group["events"][-1]["event"]=="split" and original_group["events"][-1]["slot"]==staff_slot
 assert len(new_group["events"])==1 and new_group["events"][0]["event"]=="created" and new_group["events"][0]["slot"]==staff_slot
+# ORD-FUL-002 and ORD-HIS-002: the actual concise parent projection is
+# derived without erasing independent split group detail. Parent history
+# is supplemental: no premature delivered status while any group remains.
+first_id,second_id=[g["id"] for g in split_owner["groups"]]
+assert first_id!=second_id
+expected_allocations={g["id"]:g["allocations"] for g in split_owner["groups"]}
+expected_purchase_quantities={item["line_id"]:item["quantity"] for item in created["items"]}
+assert len(expected_purchase_quantities)==2 and sum(expected_purchase_quantities.values())==3
+def current_summary_read(route):
+    assert route in (path,"/orders","/orders/page?limit=1",path+"/receipt"),"unexpected fixture summary read"
+    try:return req(guest,"GET",route)
+    except Exception:raise AssertionError("owned fixture summary read failed") from None
+
+def assert_split_summary(projection,states,parent,can_cancel,can_return):
+    assert_public_timeline(projection)
+    assert set(states)=={first_id,second_id}
+    groups={g["id"]:g for g in projection["groups"]}
+    assert len(projection["groups"])==len(groups)==2 and set(groups)=={first_id,second_id}
+    assert {gid:g["status"] for gid,g in groups.items()}==states
+    assert {gid:g["allocations"] for gid,g in groups.items()}==expected_allocations
+    conserved={}
+    for g in groups.values():
+        for allocation in g["allocations"]:
+            assert allocation["line_id"] in expected_purchase_quantities and type(allocation["quantity"]) is int and allocation["quantity"]>0
+            conserved[allocation["line_id"]]=conserved.get(allocation["line_id"],0)+allocation["quantity"]
+    assert conserved==expected_purchase_quantities
+    assert (parent=="delivered")==all(state=="completed" for state in states.values())
+    detail=current_summary_read(path)
+    expected={**private_order_before,"status":parent,"can_cancel":can_cancel,"can_return":can_return}
+    assert detail==expected
+    assert current_summary_read("/orders")==[detail]
+    assert current_summary_read("/orders/page?limit=1")=={"orders":[detail],"next_cursor":None}
+    if parent=="pending":
+        assert projection["history"]==base_history
+    else:
+        assert projection["history"][:-1]==base_history and len(projection["history"])==len(base_history)+1
+        assert projection["history"][-1]["status"]=="delivered"
+    assert current_summary_read(path+"/receipt")==receipt
+
+assert_split_summary(split_owner,{first_id:"preparing",second_id:"preparing"},"pending",True,False)
 for g in view["groups"]:
     # ORD-RSC-004: use the first existing split group to distinguish current
     # ineligibility from the already-tested stale-version conflict. The date
@@ -160,6 +200,8 @@ for g in view["groups"]:
     assert transit_owner["history"]==base_history
     assert x["events"][:-1]==g["events"] and len(x["events"])==len(g["events"])+1
     assert x["events"][-1]["event"]=="in_transit" and x["events"][-1]["slot"]==g["slot"]
+    transit_states={first_id:"in_transit",second_id:"preparing"} if first_group else {first_id:"completed",second_id:"in_transit"}
+    assert_split_summary(transit_owner,transit_states,"pending",False,False)
     if first_group:
         blocked_order=req(guest,"GET",path)
         blocked_fulfillment=req(guest,"GET",path+"/fulfillment")
@@ -184,6 +226,12 @@ for g in view["groups"]:
     assert completed["events"][:-1]==x["events"] and len(completed["events"])==len(x["events"])+1
     assert completed["events"][-1]["event"]=="completed" and completed["events"][-1]["slot"]==g["slot"]
     if first_group: assert completed_owner["history"]==base_history
+    if first_group:
+        # Nonvacuous partial fulfillment: one completed group, the other
+        # still preparing; current concise parent view must not say delivered.
+        assert_split_summary(completed_owner,{first_id:"completed",second_id:"preparing"},"pending",False,False)
+    else:
+        assert_split_summary(completed_owner,{first_id:"completed",second_id:"completed"},"delivered",False,True)
 assert req(guest,"GET",path)["status"]=="delivered"
 delivered_owner=owner_fulfillment_read()
 assert_public_timeline(delivered_owner)
@@ -195,6 +243,7 @@ delivered_order=req(guest,"GET",path)
 assert delivered_order["can_cancel"] is False and delivered_order["can_return"] is True
 assert req(guest,"GET","/orders")==[delivered_order] and req(guest,"GET",path+"/receipt")==receipt
 print("PASS ORD-HIS-003 exact owner timeline allowlists and nonempty actual staff reschedule/split/transit/completion events, prior parent history preserved, no operator/audit metadata",flush=True)
+print("PASS ORD-FUL-002/ORD-HIS-002 actual five split stages, exact parent summary in full/paged/detail, nonvacuous partial fulfillment remains pending, conserved group allocations and supplemental history, final delivered only after both groups, immutable receipt",flush=True)
 r=req(guest,"POST",path+"/support",{**case,"intent":"damaged"},(200,201))
 # Observe only the established order owner's ordinary case collection.
 # Submitted and in-review are already exercised by the existing fixture.
