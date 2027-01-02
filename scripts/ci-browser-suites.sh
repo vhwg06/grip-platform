@@ -68,7 +68,7 @@ browser_fixture() {
 # Retain only named, synthetic component evidence from successful scenarios.
 # These files are deliberately separate from the functional PASS/FAIL gate.
 retain_wave16_evidence() {
-    local scenario=$1 fixture=$2 component= file dest
+    local scenario=$1 fixture=$2 component= file dest file_dest
     local -a files=()
     case "$scenario" in
         tests/storefront-save-failure-native-browser.py)
@@ -171,6 +171,8 @@ retain_wave16_evidence() {
             files=(
                 987-8613-source-warning-action.png 987-8613-actual-warning-action.png 987-8613-return-native.json
                 987-8657-source-warning-action.png 987-8657-actual-warning-action.png 987-8657-return-native.json
+                968-5287-source-selected-date.png 968-5287-actual-selected-date.png 968-5287-reschedule-native.json
+                968-5288-source-selected-date.png 968-5288-actual-selected-date.png 968-5288-reschedule-native.json
             ) ;;
         tests/commerce/coupon_native_visual_browser.py)
             component=applied-coupon
@@ -185,6 +187,20 @@ retain_wave16_evidence() {
                 967-5030-source-warning-action.png 967-5030-actual-warning-action.png 967-5030-tracking-native.json
                 967-5027-source-lookup-form.png 967-5027-actual-lookup-form.png 967-5027-lookup-native.json
                 967-5028-source-lookup-form.png 967-5028-actual-lookup-form.png 967-5028-lookup-native.json
+            ) ;;
+        tests/storefront-pdp-residual-r19.cjs)
+            component=pdp-add-pending
+            files=(
+                pdp-add-pending-1440-source.png pdp-add-pending-1440-actual.png
+                pdp-add-pending-390-source.png pdp-add-pending-390-actual.png
+                pdp-add-pending-native-evidence.json
+            ) ;;
+        tests/content-admin-lifecycle-browser.py)
+            component=cms-schedule-conflict
+            files=(
+                cms-schedule-conflict-390-source.png cms-schedule-conflict-390-actual.png
+                cms-schedule-conflict-720-source.png cms-schedule-conflict-720-actual.png
+                cms-schedule-conflict-native-evidence.json
             ) ;;
         tests/content-admin-inventory-browser.py)
             component=cms-inventory
@@ -203,9 +219,20 @@ retain_wave16_evidence() {
     fi
     local copied=0
     for file in "${files[@]}"; do
+        file_dest="$dest"
+        # Keep the existing return evidence in its original folder; only exact
+        # same-scenario selected-date files use the new bounded component folder.
+        case "$scenario:$file" in
+            tests/commerce/live_browser_flow.py:968-5287-source-selected-date.png|tests/commerce/live_browser_flow.py:968-5287-actual-selected-date.png|tests/commerce/live_browser_flow.py:968-5287-reschedule-native.json|tests/commerce/live_browser_flow.py:968-5288-source-selected-date.png|tests/commerce/live_browser_flow.py:968-5288-actual-selected-date.png|tests/commerce/live_browser_flow.py:968-5288-reschedule-native.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/reschedule-selected-date"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+        esac
         # Never copy logs, fixture bundles, or links to other files.
         if [[ -f "$fixture/$file" && ! -L "$fixture/$file" && -s "$fixture/$file" ]] &&
-           cp -- "$fixture/$file" "$dest/$file"; then
+           cp -- "$fixture/$file" "$file_dest/$file"; then
             copied=$((copied + 1))
         else
             echo "::warning::Wave16 visual evidence gap ($scenario): missing or unreadable $file"
