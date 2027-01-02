@@ -127,10 +127,90 @@ async function successCapture(p,cta,notice,preview,source,width,height,before,ca
  return {node:source.node,source_evidence:source,actual_png:actual,route_template:'/products/noma',fixture:'isolated synthetic Noma natural default selection quantity2, genuine one failed resolve then one successful retry, prior unrelated Mộc cart line unchanged',state:'native successful Add disabled neutral CTA with truthful quantity and selection helper, genuine cart preview remains open outside crop',viewport:[width,height],dpr:1,actual_cta:ctaGeo,actual_notice:msg,actual_helper:expectedHelper,actual_pixel_clip:clip,actual_edge_padding_css_px:padding,actual_viewport_scroll:scroll,actual_preview_box:previewBox,scope:'bounded native success CTA and complete visible success helper; source illustrative pack details differ from real synthetic selection/unit; live cart preview and adjacent SKU/Save/product excluded, no whole-frame or pixel parity',revision:process.env.GITHUB_SHA||'local'};
 }
 
+const DIRECT_FOCUS_SOURCE={
+ 1440:{node:'957:4463',file:'State-Public-catalog-Browse-Product-tile-Direct-add-Focus-Desktop-1440__957-4463.svg',blob:'b3943d7f851214e4ec2a1148ff1cb997adb1caaf',size:19199899,canvas:[1440,2360],crop:{x:304,y:1210,width:128,height:40}},
+ 390:{node:'957:4621',file:'State-Public-catalog-Browse-Product-tile-Direct-add-Focus-Mobile-390__957-4621.svg',blob:'df2a0b9479283896d4b1c7e6e44181d77f736a20',size:12848105,canvas:[390,2220],crop:{x:222,y:1022,width:128,height:40}},
+};
+async function directFocusSourceCapture(browser,width){
+ const s=DIRECT_FOCUS_SOURCE[width],filename=path.join(repo,'figma/04-module-catalog-public/public-browse-productmodel-and-resolve-variant',s.file),data=fs.readFileSync(filename);
+ assert.equal(data.length,s.size);assert.equal(crypto.createHash('sha1').update(Buffer.from('blob '+data.length+'\0')).update(data).digest('hex'),s.blob);
+ const ctx=await browser.newContext({viewport:{width:s.canvas[0],height:s.canvas[1]},deviceScaleFactor:1,offline:true});
+ try{
+  const p=await ctx.newPage();await p.goto(pathToFileURL(filename).href,{timeout:60000});
+  const svg=p.locator('svg');assert.deepEqual(await svg.boundingBox(),{x:0,y:0,width:s.canvas[0],height:s.canvas[1]});assert.equal(await p.evaluate(()=>devicePixelRatio),1);
+  const native=await svg.evaluate((e,{canvas,crop})=>({canvas:[Number(e.getAttribute('width')),Number(e.getAttribute('height'))],viewBox:e.getAttribute('viewBox'),count:[...e.querySelectorAll('rect')].filter(r=>Number(r.getAttribute('x'))===crop.x+1&&Number(r.getAttribute('y'))===crop.y+1&&Number(r.getAttribute('width'))===126&&Number(r.getAttribute('height'))===38&&r.getAttribute('rx')==='5'&&r.getAttribute('stroke')==='#C9A75B'&&r.getAttribute('stroke-width')==='2').length,fill:[...e.querySelectorAll('rect')].filter(r=>Number(r.getAttribute('x'))===crop.x+1&&Number(r.getAttribute('y'))===crop.y+1&&Number(r.getAttribute('width'))===126&&Number(r.getAttribute('height'))===38&&r.getAttribute('rx')==='5'&&r.getAttribute('fill')==='#FFFDF9').length}),{canvas:s.canvas,crop:s.crop});
+  assert.deepEqual(native,{canvas:s.canvas,viewBox:'0 0 '+s.canvas.join(' '),count:1,fill:1});
+  const file='catalog-direct-focus-'+width+'-source.png';await p.screenshot({path:file,clip:s.crop,animations:'disabled',omitBackground:true});
+  const png=pngEvidence(file);assert.deepEqual(png.dimensions,[128,40]);
+  return {node:s.node,source_file:s.file,source_blob:s.blob,source_svg_sha256:sha256(data),source_canvas:s.canvas,source_crop:s.crop,source_png:png,source_label:'Thêm vào giỏ',source_control_css:{width:126,height:38,radius:5,fill:'#FFFDF9',stroke:'#C9A75B',stroke_width:2}};
+ }finally{await ctx.close()}
+}
+const focusBadge=async p=>{const badge=p.locator('header a.cart .badge');return await badge.count()===0?null:await badge.innerText()};
+async function assertDirectFocusAuthority(p,card,direct,before){
+ assert.equal(p.url(),before.route);assert.equal(await card.count(),1);
+ assert.equal(await direct.count(),1);assert.equal(await direct.evaluate(e=>e.tagName==='BUTTON'&&e.classList.contains('direct')&&!e.disabled&&e.getAttribute('aria-busy')==='false'),true);
+ assert.equal(await direct.innerText(),'Thêm vào giỏ');assert.equal(await direct.locator(':scope > span').count(),1);
+ assert.equal(await direct.locator('a,img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas').count(),0);
+ assert.equal(await card.locator('.tile-notice').count(),0);
+ assert.equal(await card.getByRole('link',{name:'Xem giỏ hàng',exact:true}).count(),0);
+ assert.deepEqual(await stored(p),before.cart);assert.equal(await focusBadge(p),before.badge);
+}
+const directFocusGeo=loc=>loc.evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {box:{x:r.x,y:r.y,width:r.width,height:r.height},style:{bg:s.backgroundColor,fg:s.color,border:s.borderColor,borderWidth:s.borderWidth,radius:s.borderRadius,font:s.fontSize,outline:s.outlineStyle,outlineWidth:s.outlineWidth,outlineOffset:s.outlineOffset,outlineColor:s.outlineColor},focused:e===document.activeElement,focusVisible:e.matches(':focus-visible'),hover:e.matches(':hover')}});
+async function directFocusCapture(p,card,direct,source,width,height,before){
+ await p.setViewportSize({width,height});assert.deepEqual(p.viewportSize(),{width,height});assert.equal(await p.evaluate(()=>devicePixelRatio),1);
+ await assertDirectFocusAuthority(p,card,direct,before);
+ // Actual keyboard traversal from the immediately preceding visible product title,
+ // not a fake class or CSS mutation. Capture both button and actual outline.
+ const title=card.locator('.copy h3 a');assert.equal(await title.count(),1);assert.equal(await title.innerText(),'Ghế băng Mộc');
+ await title.focus();assert.equal(await title.evaluate(e=>e===document.activeElement),true);await p.keyboard.press('Tab');
+ assert.equal(await direct.evaluate(e=>e===document.activeElement&&e.matches(':focus-visible')),true);
+ await p.evaluate(()=>document.fonts.ready);await direct.scrollIntoViewIfNeeded();
+ const geo=await directFocusGeo(direct),r=geo.box;
+ assert.ok(geo.focused&&geo.focusVisible&&!geo.hover);
+ assert.deepEqual(geo.style,{bg:'rgb(255, 253, 249)',fg:'rgb(128, 95, 36)',border:'rgb(128, 95, 36)',borderWidth:'1px',radius:'6px',font:'12px',outline:'solid',outlineWidth:'2px',outlineOffset:'2px',outlineColor:'rgb(128, 95, 36)'});
+ assert.equal(r.height,width===390?44:32);assert.ok(r.width>0);
+ const outlineExtent=Number.parseFloat(geo.style.outlineWidth)+Number.parseFloat(geo.style.outlineOffset);assert.equal(outlineExtent,4);
+ const l=r.x-outlineExtent,t=r.y-outlineExtent,rr=r.x+r.width+outlineExtent,bb=r.y+r.height+outlineExtent;
+ const x=Math.floor(l),y=Math.floor(t),right=Math.ceil(rr),bottom=Math.ceil(bb),clip={x,y,width:right-x,height:bottom-y};
+ const padding={left:l-x,top:t-y,right:right-rr,bottom:bottom-bb};
+ assert.ok(x>=0&&y>=0&&right<=width&&bottom<=height&&Object.values(padding).every(v=>v>=0&&v<1),clip);
+ for(const neighbor of [card.locator('.bottom small'),card.locator('.bottom .contextual-save')]){
+  assert.equal(await neighbor.count(),1);const b=await neighbor.boundingBox();assert.ok(b);
+  assert.ok(right<=b.x||x>=b.x+b.width||bottom<=b.y||y>=b.y+b.height,'Neighboring catalog option or Save overlaps native focus crop');
+ }
+ // The ring itself is CSS hit-test transparent. Check CTA interior and the
+ // ring exterior are unobstructed and remain inside the same public card.
+ assert.equal(await direct.evaluate(e=>{const b=e.getBoundingClientRect();return [[b.x+b.width/2,b.y+b.height/2],[b.x+3,b.y+3],[b.x+b.width-3,b.y+b.height-3]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)))}),true);
+ assert.equal(await card.evaluate((e,{x,y,right,bottom})=>[[x+1,(y+bottom)/2],[right-1,(y+bottom)/2],[(x+right)/2,y+1],[(x+right)/2,bottom-1]].every(([px,py])=>{const t=document.elementFromPoint(px,py);return !!t&&e.contains(t)&&!t.closest('.contextual-save,.bottom small, a, img')}),{x,y,right,bottom}),true,'Native focus outline is obstructed');
+ const scroll=await p.evaluate(()=>({x:scrollX,y:scrollY})),file='catalog-direct-focus-'+width+'-actual.png';
+ await p.screenshot({path:file,clip,animations:'disabled'});const actual=pngEvidence(file);assert.deepEqual(actual.dimensions,[clip.width,clip.height]);
+ assert.deepEqual(await directFocusGeo(direct),geo);assert.deepEqual(await p.evaluate(()=>({x:scrollX,y:scrollY})),scroll);
+ await assertDirectFocusAuthority(p,card,direct,before);
+ return {node:source.node,source_evidence:source,actual_png:actual,route_template:'/catalog',fixture:'isolated synthetic Mộc card single sale-ready natural variant, actual quantity1 eligibility200, guest empty cart',state:'actual enabled direct Add button genuine keyboard focus-visible, no pointer hover; complete native outline and offset',viewport:[width,height],dpr:1,actual_control:geo,actual_outline_extent:4,actual_pixel_clip:clip,actual_edge_padding_css_px:padding,actual_viewport_scroll:scroll,scope:'bounded direct Add native control and full real focus outline only; adjacent product/options/Save excluded, source integrated gold stroke versus actual separate accent outline/offset and label/geometry residual, no whole-frame or pixel parity',revision:process.env.GITHUB_SHA||'local'};
+}
+
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
-try {const sources={390:await sourceCapture(browser,390),1440:await sourceCapture(browser,1440)},nativeEvidence=[],successSources={390:await successSourceCapture(browser,390),1440:await successSourceCapture(browser,1440)},successEvidence=[];const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
+try {const sources={390:await sourceCapture(browser,390),1440:await sourceCapture(browser,1440)},nativeEvidence=[],successSources={390:await successSourceCapture(browser,390),1440:await successSourceCapture(browser,1440)},successEvidence=[],focusSources={390:await directFocusSourceCapture(browser,390),1440:await directFocusSourceCapture(browser,1440)},focusEvidence=[];const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
+const focusResolves=[],focusEligibility=[],focusMutations=[];
+const observeFocus=request=>{const pathname=new URL(request.url()).pathname;if(pathname==='/api/v1/catalog/products/moc/resolve')focusResolves.push(true);else if(pathname==='/api/v1/cart/eligibility'&&request.method()==='POST'){const q=request.postDataJSON();if(q?.product_id==='moc'&&q?.variant_id==='natural'&&q?.requested_qty===1)focusEligibility.push(true);}else if(!['GET','HEAD','OPTIONS'].includes(request.method())&&['/cart','/orders','/engagement/lists'].some(seg=>pathname.includes(seg)))focusMutations.push(true);};
+p.on('request',observeFocus);
+const initialListing=p.waitForResponse(response=>new URL(response.url()).pathname==='/api/v1/catalog/products'&&response.request().method()==='GET');
+const initialEligibility=p.waitForResponse(response=>{const r=response.request();if(new URL(response.url()).pathname!=='/api/v1/cart/eligibility'||r.method()!=='POST')return false;const q=r.postDataJSON();return q?.product_id==='moc'&&q?.variant_id==='natural'&&q?.requested_qty===1;});
 await p.goto(base+'/#/catalog');await p.locator('.catalog-card').first().waitFor();
+const listingResponse=await initialListing;assert.equal(listingResponse.status(),200);const modelRows=(await listingResponse.json()).items.filter(row=>row.id==='moc');assert.equal(modelRows.length,1);assert.equal(modelRows[0].default_variant_id,'natural');assert.equal(modelRows[0].variant_count,1);
+const directEligibility=await initialEligibility;assert.equal(directEligibility.status(),200);assert.deepEqual(directEligibility.request().postDataJSON(),{product_id:'moc',variant_id:'natural',requested_qty:1});assert.deepEqual(await directEligibility.json(),{eligible:true,reason:null});
 const a=p.locator('.catalog-card').filter({hasText:'Ghế băng Mộc'});assert.equal(await a.getByText('Mới',{exact:true}).count(),1);const direct=a.getByRole('button',{name:'Thêm vào giỏ'});await direct.focus();await evidence(p,'.catalog-card','tile-direct-focus');
+const focusBefore={route:p.url(),cart:await stored(p),badge:await focusBadge(p)};
+assert.equal(focusBefore.route,base+'/#/catalog');assert.deepEqual(focusBefore.cart,[]);const initialFocusEligibilityCount=focusEligibility.length;assert.ok(initialFocusEligibilityCount>=1);
+try{
+ for(const [width,height] of [[1440,2360],[390,2220]]){
+  focusEvidence.push(await directFocusCapture(p,a,direct,focusSources[width],width,height,focusBefore));
+  assert.deepEqual(focusResolves,[]);assert.equal(focusEligibility.length,initialFocusEligibilityCount);assert.deepEqual(focusMutations,[]);
+ }
+ await p.setViewportSize({width:390,height:844});assert.deepEqual(p.viewportSize(),{width:390,height:844});await assertDirectFocusAuthority(p,a,direct,focusBefore);
+ assert.deepEqual(focusResolves,[]);assert.equal(focusEligibility.length,initialFocusEligibilityCount);assert.deepEqual(focusMutations,[]);
+ for(const row of focusEvidence)Object.assign(row,{functional:'PASS_SCOPED',assertions:{actual_moc_model_single_natural_default:true,actual_moc_natural_qty1_eligible_200:true,real_title_tab_focus_visible:true,complete_actual_outline_and_offset_unobstructed:true,no_add_resolve_or_engagement_cart_order_mutations:true,actual_cart_unchanged_and_original_viewport_restored:true}});
+}finally{p.off('request',observeFocus);}
 await p.route('**/catalog/products/moc/resolve',r=>r.abort(),{times:1});await direct.click();await a.locator('.tile-notice').waitFor();assert.equal(await a.getByRole('link',{name:'Xem giỏ hàng'}).count(),0);await evidence(p,'.catalog-card','tile-direct-error');
 const g=gate();await p.route('**/catalog/products/moc/resolve',async r=>{await g.wait;await r.continue()},{times:1});await direct.click();
 await a.getByRole('button',{name:'Đang thêm…'}).waitFor();assert.ok(await a.getByRole('button',{name:'Đang thêm…'}).isDisabled());await evidence(p,'.catalog-card','tile-direct-pending');g.ok();
@@ -216,5 +296,6 @@ await p.goto(base+'/#/search?q=cella');await p.locator('.catalog-card').first().
 await p.getByRole('heading',{name:'Chưa có sản phẩm phù hợp'}).waitFor();assert.deepEqual(errors,[]);
 assert.equal(nativeEvidence.length,2);fs.writeFileSync('pdp-add-error-native-evidence.json',JSON.stringify(nativeEvidence,null,2)+'\n');
 assert.equal(successEvidence.length,2);fs.writeFileSync('pdp-add-success-native-evidence.json',JSON.stringify(successEvidence,null,2)+'\n');
+assert.equal(focusEvidence.length,2);fs.writeFileSync('catalog-direct-focus-native-evidence.json',JSON.stringify(focusEvidence,null,2)+'\n');
 console.log('PASS live browser: real automatic projection; single-SKU direct add; real no-stock disabled; delivery/pickup lookup; semantic selection+quantity; saved cart; live search.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

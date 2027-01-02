@@ -252,6 +252,87 @@ with sync_playwright() as pw:
    assert req(public,'GET','/engagement/products/'+pid+'/reviews')['count']==0
    results.append({'case':'ENG-ADM-004 canonical Catalog product navigation','width':width,'product':pid,'exact_href':True,'keyboard_enter':True,'canonical_lifecycle_and_default_sku':True,'browser_back_pending_queue':True,'read_only':True,'canonical_records_unchanged':True})
   p.remove_listener('request',navigation_write)
+  # ENG-ADM-005: use the actual pending review's linked canonical evidence,
+  # with the existing authorized staff session and one existing synthetic order.
+  # Compare identities privately as booleans; never emit contacts, raw IDs,
+  # account/Order response bodies, or screenshots of those destination pages.
+  reference=next(v for v in fixtures if v['product_id']=='moc')
+  assert reference['order_id']==order['id'] and all(v['owner_id']==reference['owner_id'] and v['order_id']==reference['order_id'] for v in fixtures)
+  evidence_before=moderation_authority(staff,public,fixtures)
+  profile_path='/admin/accounts/'+reference['owner_id'];order_path='/admin/orders';fulfillment_path=order_path+'/'+reference['order_id']+'/fulfillment'
+  profile_before=req(staff,'GET',profile_path);assert profile_before['id']==reference['owner_id'] and profile_before['status']=='active' and profile_before['display_name']
+  order_evidence_before=next(v for v in req(staff,'GET',order_path) if v['id']==reference['order_id'])
+  assert order_evidence_before['id']==reference['order_id'] and order_evidence_before['status']=='delivered'
+  fulfillment_before=req(staff,'GET',fulfillment_path);assert isinstance(fulfillment_before['groups'],list) and fulfillment_before['groups'] and isinstance(fulfillment_before['history'],list)
+  evidence_writes=[]
+  def observe_evidence_write(request):
+   if request.method not in ('GET','HEAD','OPTIONS') and urlsplit(request.url).path.startswith('/api/v1/admin/'):evidence_writes.append(True)
+  def canonical_evidence_unchanged():
+   assert evidence_writes==[] and moderation_authority(staff,public,fixtures)==evidence_before
+   assert req(staff,'GET',profile_path)==profile_before
+   assert next(v for v in req(staff,'GET',order_path) if v['id']==reference['order_id'])==order_evidence_before
+   assert req(staff,'GET',fulfillment_path)==fulfillment_before
+  def open_linked_review():
+   pending_row=matched_queue(p,reference['title'])
+   with p.expect_response(lambda response:response.request.method=='GET' and response.url==W+'/api/v1/admin/engagement/reviews/'+reference['id']+'/history') as linked_history:
+    pending_row.get_by_role('button',name='Xem đánh giá',exact=True).click()
+   assert linked_history.value.status==200 and linked_history.value.json()==evidence_before['history'][reference['id']]
+   detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=reference['title'],exact=True))
+   expect(detail).to_be_visible();expect(detail.get_by_text('Chưa có lịch sử.',exact=True)).to_be_visible()
+   immutable_review_detail(detail,reference,'pending')
+   return detail
+  def back_to_pending():
+   with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path=='/api/v1/admin/engagement/reviews') as pending_read:
+    p.go_back()
+   response=pending_read.value;assert response.status==200 and response.url.startswith(W+'/api/v1/admin/engagement/reviews?')
+   assert parse_qs(urlsplit(response.url).query)=={'state':['pending'],'limit':['100'],'offset':['0']} and response.json()==evidence_before['pending']
+   assert p.url==W+'/#/admin/reviews'
+   expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá',exact=True)).to_be_visible()
+   expect(p.get_by_role('button',name='Chờ duyệt',exact=True)).to_have_attribute('aria-pressed','true')
+   expect(p.locator('article.queue-row')).to_have_count(2);matched_queue(p,reference['title']);canonical_evidence_unchanged()
+  p.on('request',observe_evidence_write)
+  try:
+   detail=open_linked_review()
+   account_link=detail.get_by_role('link',name='Mở hồ sơ khách hàng',exact=True)
+   account_route='/admin/customers/'+reference['owner_id']
+   assert account_link.evaluate('(e,target)=>e.getAttribute("href")==="#"+target',account_route)
+   account_link.focus();expect(account_link).to_be_focused()
+   with p.expect_response(lambda response:response.request.method=='GET' and response.url==W+'/api/v1'+profile_path) as account_read:
+    p.keyboard.press('Enter')
+   response=account_read.value;assert response.status==200 and response.json()==profile_before
+   p.wait_for_url(W+'/#'+account_route);assert p.url==W+'/#'+account_route
+   account_panel=p.locator('section.panel').filter(has=p.get_by_role('heading',name='Thông tin tài khoản',exact=True));expect(account_panel).to_be_visible()
+   assert p.locator('h1').evaluate('(e,name)=>e.textContent.trim()===name',profile_before['display_name'])
+   assert account_panel.locator(':scope > p').first.evaluate('e=>e.textContent.trim().endsWith(" · Hoạt động")')
+   expect(p.get_by_role('heading',name=reference['title'],exact=True)).to_have_count(0)
+   canonical_evidence_unchanged();back_to_pending()
+   detail=open_linked_review()
+   order_link=detail.get_by_role('link',name='Mở đơn hàng',exact=True)
+   order_route=order_path+'/'+reference['order_id']
+   assert order_link.evaluate('(e,target)=>e.getAttribute("href")==="#"+target',order_route)
+   order_link.focus();expect(order_link).to_be_focused()
+   with p.expect_response(lambda response:response.request.method=='GET' and response.url==W+'/api/v1'+order_path) as order_read:
+    with p.expect_response(lambda response:response.request.method=='GET' and response.url==W+'/api/v1'+fulfillment_path) as fulfillment_read:
+     p.keyboard.press('Enter')
+   response=order_read.value;assert response.status==200
+   assert [v for v in response.json() if v['id']==reference['order_id']]==[order_evidence_before]
+   response=fulfillment_read.value;assert response.status==200 and response.json()==fulfillment_before
+   p.wait_for_url(W+'/#'+order_route);assert p.url==W+'/#'+order_route
+   order_panel=p.locator('section.panel').filter(has=p.get_by_role('heading',name='Chi tiết đơn hàng',exact=True));expect(order_panel).to_be_visible()
+   assert p.locator('#admin-order-heading').evaluate('(e,code)=>e.textContent.trim()===code',order_evidence_before.get('code') or order_evidence_before['id'])
+   expect(order_panel.get_by_text('Đã giao',exact=True)).to_be_visible()
+   actions=p.locator('aside.panel').filter(has=p.get_by_role('heading',name='Thao tác',exact=True));expect(actions.get_by_text('Không có thao tác ở trạng thái này.',exact=True)).to_be_visible();expect(actions.get_by_role('button')).to_have_count(0)
+   fulfillment_panel=p.locator('section.panel').filter(has=p.get_by_role('heading',name='Nhóm giao nhận',exact=True));expect(fulfillment_panel).to_be_visible()
+   groups=fulfillment_panel.locator('article.variant');expect(groups).to_have_count(len(fulfillment_before['groups']))
+   labels={'preparing':'Đang chuẩn bị','in_transit':'Đang vận chuyển','ready':'Sẵn sàng nhận','completed':'Hoàn thành','cancelled':'Đã hủy'}
+   for i,g in enumerate(fulfillment_before['groups']):
+    assert groups.nth(i).locator('h3').evaluate('(e,t)=>e.textContent.trim()===t',f'Nhóm {i+1} · {g["label"]}')
+    expect(groups.nth(i).get_by_text(labels.get(g['status'],g['status']),exact=True)).to_be_visible()
+   for action in ('Tách nhóm','Đổi lịch giao nhận','Xác nhận'):expect(fulfillment_panel.get_by_role('button',name=action,exact=True)).to_have_count(0)
+   expect(p.get_by_role('heading',name=reference['title'],exact=True)).to_have_count(0)
+   canonical_evidence_unchanged();back_to_pending()
+   results.append({'case':'ENG-ADM-005 canonical Account and Order evidence navigation','width':width,'exact_actual_account_link_keyboard_and_get200':True,'exact_canonical_account_heading_and_status':True,'exact_actual_order_link_keyboard_and_get200':True,'canonical_delivered_order_and_fulfillment_get200':True,'terminal_no_transition_controls':True,'actual_back_pending_queue_both':True,'all_canonical_evidence_unchanged_no_write':True})
+  finally:p.remove_listener('request',observe_evidence_write)
   # ENG-ADM-002: actual pending queue search by visible Catalog product name
   # (no internal ID) and exact operational rating, with real positive and
   # conflicting filters. Keep the original date and later state tests below.

@@ -249,6 +249,9 @@ retain_wave16_evidence() {
                 pdp-add-success-1440-source.png pdp-add-success-1440-actual.png
                 pdp-add-success-390-source.png pdp-add-success-390-actual.png
                 pdp-add-success-native-evidence.json
+                catalog-direct-focus-1440-source.png catalog-direct-focus-1440-actual.png
+                catalog-direct-focus-390-source.png catalog-direct-focus-390-actual.png
+                catalog-direct-focus-native-evidence.json
             ) ;;
         tests/content-admin-editor-browser.py)
             component=cms-version-state
@@ -259,6 +262,9 @@ retain_wave16_evidence() {
                 cms-degraded-product-1440-source.png cms-degraded-product-1440-actual.png
                 cms-degraded-product-390-source.png cms-degraded-product-390-actual.png
                 cms-degraded-product-native-evidence.json
+                cms-article-commerce-guidance-1440-source.png cms-article-commerce-guidance-1440-actual.png
+                cms-article-commerce-guidance-390-source.png cms-article-commerce-guidance-390-actual.png
+                cms-article-commerce-guidance-native-evidence.json
             ) ;;
         tests/release22_review_submission_browser.py)
             component=reviews-pending-empty
@@ -293,6 +299,12 @@ retain_wave16_evidence() {
                 ideas-filtered-empty-720-source.png ideas-filtered-empty-720-actual.png
                 ideas-filtered-empty-390-source.png ideas-filtered-empty-390-actual.png
                 ideas-filtered-empty-native-evidence.json
+            ) ;;
+        tests/account-member-confirm-browser.py)
+            component=member-role-options
+            files=(
+                1080-21184-source-role-options.png 1080-21184-actual-role-options.png 1080-21184-role-native.json
+                1080-21183-source-role-options.png 1080-21183-actual-role-options.png 1080-21183-role-native.json
             ) ;;
         *) return 0 ;;
     esac
@@ -371,6 +383,18 @@ retain_wave16_evidence() {
                 fi ;;
             tests/content-admin-editor-browser.py:cms-degraded-product-1440-source.png|tests/content-admin-editor-browser.py:cms-degraded-product-1440-actual.png|tests/content-admin-editor-browser.py:cms-degraded-product-390-source.png|tests/content-admin-editor-browser.py:cms-degraded-product-390-actual.png|tests/content-admin-editor-browser.py:cms-degraded-product-native-evidence.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/cms-degraded-product"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/storefront-live.cjs:catalog-direct-focus-1440-source.png|tests/storefront-live.cjs:catalog-direct-focus-1440-actual.png|tests/storefront-live.cjs:catalog-direct-focus-390-source.png|tests/storefront-live.cjs:catalog-direct-focus-390-actual.png|tests/storefront-live.cjs:catalog-direct-focus-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/catalog-direct-focus"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/content-admin-editor-browser.py:cms-article-commerce-guidance-1440-source.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-1440-actual.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-390-source.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-390-actual.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/cms-article-commerce-guidance"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue
