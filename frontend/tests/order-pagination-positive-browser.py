@@ -68,6 +68,64 @@ def login_page(page,auth,expected,cursor):
         expect(row.get_by_role('link',name='Xem chi tiết',exact=True)).to_have_attribute('href','#/orders/'+order['id'])
     return recent
 
+def minimal_recent_projection(page,expected):
+    recent=page.locator('.recent-orders')
+    rows=recent.locator('.line-item');expect(rows).to_have_count(len(expected))
+    for i,order in enumerate(expected):
+        row=rows.nth(i)
+        formatted=page.evaluate("o=>new Date(o.created_at).toLocaleDateString('vi-VN')+' · '+new Intl.NumberFormat('vi-VN',{maximumFractionDigits:0}).format(o.total_vnd)+'₫'",order)
+        summary=formatted+' · '+LABEL[order['status']]
+        expect(row.locator('strong')).to_have_text(order['code'])
+        expect(row.locator('small')).to_have_text(summary)
+        detail=row.get_by_role('link',name='Xem chi tiết',exact=True)
+        expect(detail).to_have_attribute('href','#/orders/'+order['id'])
+        assert ' '.join(row.inner_text().split())==' '.join((order['code']+' '+summary+' Xem chi tiết').split())
+        assert row.locator('strong').count()==1 and row.locator('small').count()==1 and row.locator('a').count()==1
+        assert row.locator('button,input,textarea,select,img,svg,iframe,canvas,dl,table,[role=alert]').count()==0
+        assert row.locator('a[href^="#/orders/"]').count()==1
+    assert recent.locator('.line-item a').count()==len(expected)
+    return recent
+
+def recent_projection_keyboard(page,expected,cursor,reads,writes,errors):
+    # Preserve the original canonical list and pagination lane. This is a
+    # separate genuine Account revisit and direct owned detail/Back check.
+    before=list(reads);extra_writes=[]
+    def observe_recent(request):
+        path=urlsplit(request.url).path
+        if path.startswith('/api/v1/') and request.method not in ('GET','HEAD','OPTIONS'):
+            extra_writes.append((request.method,path))
+    page.on('request',observe_recent)
+    try:
+        with page.expect_response(response_for(limit='2')) as recent_response:
+            page.goto(web+'/#/account')
+        assert recent_response.value.status==200
+        assert_page(recent_response.value,expected,cursor)
+        panel=minimal_recent_projection(page,expected)
+        selected=expected[0]
+        route=web+'/#/orders/'+selected['id']
+        detail_path='/api/v1/orders/'+selected['id']
+        detail=panel.locator('.line-item').first.get_by_role('link',name='Xem chi tiết',exact=True)
+        detail.focus();expect(detail).to_be_focused()
+        with page.expect_response(lambda r:r.request.method=='GET' and urlsplit(r.url).path==detail_path) as actual_detail:
+            page.keyboard.press('Enter')
+        assert actual_detail.value.status==200 and actual_detail.value.json()==selected
+        expect(page).to_have_url(route)
+        expect(page.get_by_role('heading',name=selected['code'],level=1,exact=True)).to_be_visible()
+        expect(page.locator('.order-status-hero .parent-status')).to_have_text(LABEL[selected['status']])
+        total=page.evaluate("o=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(o.total_vnd)",selected)
+        expect(page.locator('.order-commercial-summary .summary-total dd')).to_have_text(total)
+        with page.expect_response(response_for(limit='2')) as returned:
+            page.go_back()
+        assert returned.value.status==200
+        assert_page(returned.value,expected,cursor)
+        expect(page).to_have_url(web+'/#/account')
+        minimal_recent_projection(page,expected)
+        assert reads==before+[(PAGE_PATH,page_query(limit='2')),(PAGE_PATH,page_query(limit='2'))]
+        assert not extra_writes and not writes and not errors
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        print(f'PASS ACC-ORD-002 {page.viewport_size["width"]}: actual newest two minimal Account rows, exact keyboard owned detail, browser Back canonical limit2 same projection, no write',flush=True)
+    finally:page.remove_listener('request',observe_recent)
+
 def rows_match(page,expected,foreign):
     rows=page.locator('.order-list>li')
     expect(rows).to_have_count(len(expected))
@@ -305,6 +363,7 @@ with sync_playwright() as pw:
         expect(page.get_by_role('button',name='Xem thêm đơn hàng',exact=True)).to_be_enabled()
         assert reads==wanted+[(PAGE_PATH,page_query())],reads
         assert not writes and not errors,(writes,errors)
+        recent_projection_keyboard(page,expected[:2],recent['next_cursor'],reads,writes,errors)
         switch_same_browser(page,expected,foreign,oldest,reads,writes,errors)
         page.close()
 

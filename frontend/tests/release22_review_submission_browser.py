@@ -237,22 +237,53 @@ with sync_playwright() as pw:
      assert all(req(staff,'GET','/admin/engagement/reviews/'+x['id']+'/history')==history_at_midpoint[x['id']] for x in fixtures)
      results.append({'case':'ENG-ADM-003 mixed-state default queue','width':width,'height':900,'dpr':1,'route':'/admin/reviews','pending_product':pending_fixture['product_id'],'published_product':r['product_id'],'default_query':params,'exact_pending_only':True,'published_not_in_queue':True,'no_new_moderation_write':True,'authority_unchanged':True})
     finally:probe.remove_listener('request',observe_write)
+ audit_before=moderation_authority(staff,public,fixtures)
  for width,c,p,errs in pages:
-  p.reload();expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá')).to_be_visible()
-  for r in fixtures:
-   state='published' if r['product_id']=='moc' else 'rejected'
-   label='Đã đăng' if state=='published' else 'Đã từ chối'
-   p.get_by_role('button',name=label,exact=True).click()
-   current=next(v for v in query(staff,state,q=r['title']) if v['title']==r['title'])
-   assert current['submitted_at']==r['submitted_at']
-   row=matched_queue(p,r['title']);original(row,r);row.get_by_role('button',name='Xem đánh giá',exact=True).click()
-   detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=r['title'],exact=True));original(detail,r)
-   events=req(staff,'GET','/admin/engagement/reviews/'+r['id']+'/history')
-   assert len(events)==1 and dt(events[0]['acted_at'])>dt(r['submitted_at'])
-   actiontime=detail.locator('.moderation-event time');expect(actiontime).to_have_attribute('datetime',events[0]['acted_at'])
-   assert actiontime.get_attribute('datetime')!=detail.locator('.submitted-time time').get_attribute('datetime')
-   fits(p);p.get_by_role('button',name='Về danh sách',exact=True).click()
-   results.append({'case':'moderated original vs action time','width':width,'product':r['product_id'],'state':state,'submitted_iso':r['submitted_at'],'moderated_iso':events[0]['acted_at'],'distinct':True})
+  audit_writes=[]
+  def observe_audit_write(request):
+   if request.method not in ('GET','HEAD','OPTIONS') and urlsplit(request.url).path.startswith('/api/v1/admin/'):
+    audit_writes.append(request.method)
+  p.on('request',observe_audit_write)
+  try:
+   p.reload();expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá')).to_be_visible()
+   for r in fixtures:
+    state='published' if r['product_id']=='moc' else 'rejected'
+    label='Đã đăng' if state=='published' else 'Đã từ chối'
+    p.get_by_role('button',name=label,exact=True).click()
+    current=next(v for v in query(staff,state,q=r['title']) if v['title']==r['title'])
+    assert current['submitted_at']==r['submitted_at']
+    row=matched_queue(p,r['title']);original(row,r)
+    history_path='/api/v1/admin/engagement/reviews/'+r['id']+'/history'
+    # ENG-MOD-008: observe the real browser history GET and compare to the
+    # canonical staff read; check the complete rendered event on both widths.
+    with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path==history_path) as audit_read:
+     row.get_by_role('button',name='Xem đánh giá',exact=True).click()
+    detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=r['title'],exact=True));original(detail,r)
+    events=req(staff,'GET','/admin/engagement/reviews/'+r['id']+'/history')
+    response=audit_read.value;assert response.status==200 and response.url==W+history_path and not urlsplit(response.url).query and response.json()==events
+    assert len(events)==1 and dt(events[0]['acted_at'])>dt(r['submitted_at'])
+    event=events[0];approved=state=='published'
+    assert event['action']==('approve' if approved else 'reject') and event['reason']==(None if approved else 'off_topic')
+    assert event['prior_state']=='pending' and event['new_state']==state and isinstance(event['actor_id'],str) and bool(event['actor_id'].strip())
+    event_panel=detail.locator('.moderation-event');expect(event_panel).to_have_count(1)
+    event_header=event_panel.locator('p').first
+    # The compiled Svelte conditional text adjoins the strong element
+    # without a leading space; verify action and reason exactly.
+    expect(event_header.locator('strong')).to_have_text('Phê duyệt' if approved else 'Từ chối')
+    expect(event_header).to_have_text('Phê duyệt' if approved else 'Từ chối· Không liên quan')
+    assert event_header.evaluate("e=>Array.from(e.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()")==('' if approved else '· Không liên quan')
+    # The actor ID is a canonical synthetic staff value. Evaluate equality
+    # in-browser as a boolean; never append the value to result data/logs.
+    assert event_panel.locator('p').nth(1).evaluate('(e,actor)=>e.textContent.trim()==="Mã người kiểm duyệt: "+actor',event['actor_id'])
+    expect(event_panel.locator('small')).to_have_text('Chờ duyệt → '+label)
+    actiontime=detail.locator('.moderation-event time');expect(actiontime).to_have_attribute('datetime',events[0]['acted_at'])
+    assert actiontime.get_attribute('datetime')!=detail.locator('.submitted-time time').get_attribute('datetime')
+    assert actiontime.evaluate("""(e,t)=>e.textContent.trim()===new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(t))+' (giờ Việt Nam)'""",event['acted_at'])
+    fits(p);p.get_by_role('button',name='Về danh sách',exact=True).click()
+    results.append({'case':'moderated original vs action time','width':width,'product':r['product_id'],'state':state,'submitted_iso':r['submitted_at'],'moderated_iso':events[0]['acted_at'],'distinct':True})
+    results.append({'case':'ENG-MOD-008 exact rendered audit','width':width,'state':state,'actual_history_get_200':True,'canonical_event_equal':True,'actual_action_and_reason_equal':True,'actual_moderator_equal':True,'actual_time_and_transition_equal':True})
+   assert audit_writes==[] and moderation_authority(staff,public,fixtures)==audit_before
+  finally:p.remove_listener('request',observe_audit_write)
   assert not errs,errs;c.close()
  b.close()
  pub=req(public,'GET','/engagement/products/moc/reviews');assert pub['count']==1 and pub['average']==4 and len(pub['reviews'])==1

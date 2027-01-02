@@ -88,6 +88,78 @@ def actual_capture(browser,p,dialog,width,first,second):
   p.set_viewport_size(original)
   expect(heading).to_be_focused()
 
+
+# Native cancel-confirmation card, distinct from invalid-order modal above.
+CANCEL_SOURCE=('864:6722','State-Content-Admin-Cancel-schedule-Confirmation-Desktop-720__864-6722.svg','b3ff9dc7f79327c8db20781d20750d1e5bb7a74a',(720,600),(24,92,672,474))
+cancel_native=[]
+def cancel_capture(browser,p,first,second):
+ node,name,blob,canvas,coords=CANCEL_SOURCE
+ relative=pathlib.Path('figma/03-module-content/admin-preview-and-publication-lifecycle')/name
+ file=REPO/relative;data=file.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ root=ET.fromstring(data)
+ assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']=='0 0 720 600'
+ x,y,w,h=coords
+ rects=[r.attrib for r in root.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ def matches(r):
+  return (float(r.get('x','0')),float(r.get('y','0')),float(r['width']),float(r['height']),float(r.get('rx','0')))==(x+.5,y+.5,w-1,h-1,11.5)
+ assert sum(matches(r) and r.get('fill')=='#F7F3ED' for r in rects)==1
+ assert sum(matches(r) and r.get('stroke')=='#D9D0C5' for r in rects)==1
+ ctx=browser.new_context(viewport={'width':720,'height':600},device_scale_factor=1,offline=True)
+ try:
+  q=ctx.new_page();q.goto(file.as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':720,'height':600} and q.evaluate('devicePixelRatio')==1
+  crop={'x':x,'y':y,'width':w,'height':h};out='cms-cancel-schedule-720-source.png'
+  q.screenshot(path=out,clip=crop,animations='disabled',omit_background=True)
+  src_png=png_evidence(out);assert src_png['dimensions']==[w,h]
+ finally:ctx.close()
+ original=p.viewport_size
+ try:
+  p.set_viewport_size({'width':720,'height':600})
+  assert p.evaluate('devicePixelRatio')==1
+  card=p.locator('.publication-card .schedule-state');expect(card).to_be_visible()
+  assert card.evaluate('e=>Array.from(e.children,c=>c.tagName)')==['B','P','SMALL','BUTTON','DIV']
+  expect(card.locator(':scope > b')).to_have_text('Đã lên lịch')
+  def display_time(local):
+   return datetime.datetime.fromisoformat(local).strftime('%d/%m/%Y %H:%M')+' GMT+7 · Asia/Bangkok'
+  schedule_text='Xuất bản '+display_time(first)+' · Gỡ '+display_time(second)
+  expect(card.locator('.has-schedule')).to_have_text(schedule_text)
+  expect(card.locator(':scope > small')).to_have_text('Bản hiện tại giữ nguyên cho đến thời điểm thực thi.')
+  confirm=card.locator('.confirm')
+  expect(confirm.locator('p')).to_have_text('Hủy lịch xuất bản và gỡ đang chờ?')
+  labels=['Hủy lịch','Xác nhận hủy lịch','Giữ lịch']
+  assert card.get_by_role('button').all_inner_texts()==labels
+  for label in labels:
+   btn=card.get_by_role('button',name=label,exact=True)
+   expect(btn).to_be_visible();expect(btn).to_be_enabled()
+  assert card.locator('a,img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas').count()==0
+  # Inline browser innerText may concatenate adjacent children without a
+  # separator. Verify the complete ordered DOM leaves independently of that
+  # layout-dependent separator; reject any extra text/element, even hidden.
+  expected_leaves=['Đã lên lịch',schedule_text,'Bản hiện tại giữ nguyên cho đến thời điểm thực thi.','Hủy lịch','Hủy lịch xuất bản và gỡ đang chờ?','Xác nhận hủy lịch','Giữ lịch']
+  exact=card.evaluate("""(e,expected)=>{
+   const top=[...e.children],sub=top[4]?[...top[4].children]:[];
+   const topOK=top.map(n=>n.tagName).join(',')==='B,P,SMALL,BUTTON,DIV';
+   const subOK=sub.map(n=>n.tagName).join(',')==='P,BUTTON,BUTTON';
+   const noRaw=n=>[...n.childNodes].every(c=>c.nodeType!==Node.TEXT_NODE||!c.textContent.trim());
+   const containersOK=topOK&&subOK&&noRaw(e)&&noRaw(top[4]);
+   const norm=s=>s.replace(/\\s+/g,' ').trim();
+   const leaves=top.slice(0,4).concat(sub);
+   return {topOK,subOK,containersOK,leafCount:leaves.length,leafExact:leaves.map((n,i)=>n.childElementCount===0&&norm(n.innerText)===expected[i]&&norm(n.textContent)===expected[i])};
+  }""",expected_leaves)
+  assert exact['topOK'] and exact['subOK'] and exact['containersOK'] and exact['leafCount']==7 and exact['leafExact']==[True]*7,exact
+  p.mouse.move(0,0);card.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+  p.evaluate('document.fonts.ready');box=card.bounding_box();assert box
+  clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}
+  assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=720 and clip['y']+clip['height']<=600,(box,clip)
+  assert card.evaluate("""e=>{const r=e.getBoundingClientRect();return [[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,r.bottom-12],[r.right-12,r.bottom-12],[r.x+r.width/2,r.y+r.height/2]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)))}""")
+  metrics=card.evaluate("""e=>{const info=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,focusVisible:n.matches(':focus-visible')}};return {panel:info(e),heading:info(e.querySelector('b')),schedule:info(e.querySelector('.has-schedule')),warning:info(e.querySelector('.confirm p')),actions:[...e.querySelectorAll('button')].map(info)}}""")
+  out='cms-cancel-schedule-720-actual.png';p.screenshot(path=out,clip=clip,animations='disabled')
+  png=png_evidence(out);assert png['dimensions']==[clip['width'],clip['height']] and card.bounding_box()==box
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':crop,'source_png':src_png,'actual_png':png,'viewport':list(canvas),'dpr':1,'route_template':'/admin/content/:id','fixture':'isolated synthetic published article, real stored future publish and unpublish in Asia/Bangkok','state':'actual inline cancel-confirmation open before any cancellation write','actual_panel':box,'actual_pixel_clip':clip,'scroll':p.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,'scope':'bounded generic scheduled state/confirmation only; source dedicated single-publish cancel panel versus actual inline dual-action schedule and control arrangement; no surrounding editor or whole-frame claim','revision':os.environ.get('GITHUB_SHA','local')}
+ finally:
+  p.set_viewport_size(original)
+
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ['GRIP_CHROMIUM'],args=['--no-sandbox'])
  for width in (390,720,1440):
@@ -311,6 +383,18 @@ with sync_playwright() as pw:
   expect(p.locator('.schedule-state').get_by_text('Hủy lịch xuất bản và gỡ đang chờ?',exact=True)).to_be_visible()
   expect(p.get_by_role('button',name='Giữ lịch',exact=True)).to_be_visible()
   assert staff_schedule_snapshot()==scheduled_row and public_schedule_snapshot()==expected_live and schedule_writes==[expected_put] and schedule_mutations==[('PUT',schedule_path)]
+  # Keep is a genuine decision, followed by re-opening the same pending schedule.
+  cancel_record=None
+  if width==720:cancel_record=cancel_capture(browser,p,first,second)
+  assert staff_schedule_snapshot()==scheduled_row and public_schedule_snapshot()==expected_live and schedule_writes==[expected_put] and schedule_mutations==[('PUT',schedule_path)]
+  schedule_state=p.locator('.schedule-state')
+  schedule_state.get_by_role('button',name='Giữ lịch',exact=True).click()
+  expect(schedule_state.locator('.confirm')).to_have_count(0)
+  assert staff_schedule_snapshot()==scheduled_row and public_schedule_snapshot()==expected_live and schedule_writes==[expected_put] and schedule_mutations==[('PUT',schedule_path)]
+  schedule_state.get_by_role('button',name='Hủy lịch',exact=True).click()
+  expect(schedule_state.get_by_text('Hủy lịch xuất bản và gỡ đang chờ?',exact=True)).to_be_visible()
+  expect(schedule_state.get_by_role('button',name='Giữ lịch',exact=True)).to_be_visible()
+  assert staff_schedule_snapshot()==scheduled_row and public_schedule_snapshot()==expected_live and schedule_writes==[expected_put] and schedule_mutations==[('PUT',schedule_path)]
   with p.expect_response(lambda r:r.request.method=='PUT' and urlsplit(r.url).path==schedule_path) as cancel_ack:
    p.get_by_role('button',name='Xác nhận hủy lịch',exact=True).click();saved('Đã hủy lịch.')
   row=current();assert len(schedule_writes)==2 and row['publish_at'] is None and row['unpublish_at'] is None and public().status==200
@@ -320,6 +404,11 @@ with sync_playwright() as pw:
   assert row==cancel_ack.value.json()==staff_schedule_snapshot();assert row['schedule_timezone'] is None and row['status']=='published'
   unchanged_schedule_fields(scheduled_row,row);assert public_schedule_snapshot()==expected_live
   assert schedule_mutations==[('PUT',schedule_path),('PUT',schedule_path)]
+  if cancel_record is not None:
+   cancel_record['functional']='PASS_SCOPED'
+   cancel_record['assertions']={'real_cancel_prompt':True,'keep_and_reopen_no_write':True,'stored_schedule_and_public_unchanged_before_confirmation':True,'one_exact_cancel_put':True,'public_remains_published_and_unchanged':True}
+   cancel_native.append(cancel_record)
+  print('PASS W32 CMS cancel schedule',width,'real pending confirmation, Keep and reopen unchanged authority/no write, one exact confirmed cancel, public remains published',flush=True)
   p.remove_listener('request',observe_schedule_period)
   if native is not None:
    native['functional']='PASS_SCOPED';native['assertions']={'original_invalid_order_no_write':True,'stored_schedule_and_live_unchanged_before_confirmation':True,'real_keyboard_modal_guard_and_correction':True,'exact_utc_zone_schedule_and_cancel':True,'public_detail_and_discovery_unchanged':True,'exact_two_schedule_puts_only':True};native_evidence.append(native)
@@ -507,3 +596,5 @@ with sync_playwright() as pw:
  browser.close()
  assert len(native_evidence)==2 and {r['node'] for r in native_evidence}=={'882:8568','882:8589'}
  pathlib.Path('cms-schedule-conflict-native-evidence.json').write_text(json.dumps(native_evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ assert len(cancel_native)==1 and cancel_native[0]['node']=='864:6722'
+ pathlib.Path('cms-cancel-schedule-native-evidence.json').write_text(json.dumps(cancel_native,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

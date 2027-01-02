@@ -2,7 +2,7 @@
 import os,uuid,datetime,json,hashlib,time,math,struct
 from xml.etree import ElementTree as ET
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit,parse_qs
 from playwright.sync_api import sync_playwright,expect
 base=os.environ['GRIP_TEST_WEB'].rstrip('/')
 assert urlsplit(base).hostname=='127.0.0.1'
@@ -86,6 +86,64 @@ def chooser_actual_capture(browser,p,width):
   p.set_viewport_size(original)
   expect(p.get_by_role('heading',name='Chọn loại nội dung',exact=True)).to_be_visible()
 
+
+# Actual initial empty staff inventory. Only the generic panel through its
+# note is retained, omitting the artificial minimum-height trailing blank.
+EMPTY_SOURCE=('864:4359','State-Content-Admin-Content-inventory-Empty-Desktop-720__864-4359.svg','4285d313b711e51b64c3c1ab133825491980e2ab',(720,560),(0,0,720,448))
+def empty_capture(browser,p):
+ node,name,blob,canvas,coords=EMPTY_SOURCE
+ relative=Path('figma/03-module-content/admin-content-inventory-and-curation')/name
+ file=Path(__file__).resolve().parents[2]/relative;data=file.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ root=ET.fromstring(data)
+ assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']=='0 0 720 560'
+ rects=[r.attrib for r in root.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ def match(r,x,y,w,h,radius,fill):
+  return (float(r.get('x','0')),float(r.get('y','0')),float(r['width']),float(r['height']),float(r.get('rx','0')),r.get('fill'))==(x,y,w,h,radius,fill)
+ assert sum(match(r,32,146,656,148,12,'#F2EAE0') for r in rects)==1
+ assert sum(match(r,32,344,160,40,8,'#24211D') for r in rects)==1
+ ctx=browser.new_context(viewport={'width':720,'height':560},device_scale_factor=1,offline=True)
+ try:
+  q=ctx.new_page();q.goto(file.as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':720,'height':560} and q.evaluate('devicePixelRatio')==1
+  x,y,w,h=coords;source_crop={'x':x,'y':y,'width':w,'height':h}
+  out='cms-empty-inventory-720-source.png'
+  q.screenshot(path=str(Path(evidence or '.')/out),clip=source_crop,animations='disabled',omit_background=True)
+  src_png=chooser_png(out);assert src_png['dimensions']==[w,h]
+ finally:ctx.close()
+ assert p.url==base+'/#/admin/content' and p.viewport_size=={'width':720,'height':560} and p.evaluate('devicePixelRatio')==1
+ panel=p.locator('.inventory-empty.inventory-initial');expect(panel).to_be_visible()
+ assert panel.evaluate('e=>Array.from(e.children,c=>c.tagName)')==['H2','P','DIV','A','SMALL']
+ expect(panel.locator('h2')).to_have_text('Chưa có nội dung nào')
+ expect(panel.locator(':scope > p')).to_have_text('Bài viết ý tưởng · Hướng dẫn · Trang biên tập')
+ expect(panel.locator('.inventory-empty-message strong')).to_have_text('Bắt đầu từ một nhu cầu của khách hàng')
+ expect(panel.locator('.inventory-empty-message p')).to_have_text('Sau đó thêm cấu trúc, media và tham chiếu Catalog khi cần.')
+ cta=panel.get_by_role('link',name='Tạo nội dung từ kho trống',exact=True)
+ expect(cta).to_have_text('Tạo nội dung');expect(cta).to_have_attribute('href','#/admin/content/new')
+ expect(cta).to_be_visible();expect(cta).not_to_be_focused()
+ note=panel.locator(':scope > small');expect(note).to_have_text('Không tạo nội dung bằng template kỹ thuật.')
+ assert panel.get_by_role('link').count()==1 and panel.locator('img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas,button').count()==0
+ allowed=' '.join(['Chưa có nội dung nào','Bài viết ý tưởng · Hướng dẫn · Trang biên tập','Bắt đầu từ một nhu cầu của khách hàng','Sau đó thêm cấu trúc, media và tham chiếu Catalog khi cần.','Tạo nội dung','Không tạo nội dung bằng template kỹ thuật.'])
+ assert ' '.join(panel.inner_text().split())==allowed
+ p.mouse.move(0,0)
+ panel.evaluate("e=>e.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'})")
+ panel.evaluate("e=>window.scrollBy({top:e.getBoundingClientRect().top-72,behavior:'instant'})")
+ p.evaluate('document.fonts.ready')
+ box=panel.bounding_box();nb=note.bounding_box();assert box and nb
+ clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(nb['y']+nb['height']+16)-math.floor(box['y'])}
+ assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=720 and clip['y']+clip['height']<=560 and clip['y']+clip['height']<=math.ceil(box['y']+box['height']),(box,clip)
+ assert panel.evaluate("""(e,c)=>{const r=e.getBoundingClientRect();const bottom=c.y+c.height;return [[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,bottom-12],[r.right-12,bottom-12],[r.x+r.width/2,r.y+(bottom-r.y)/2]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)))}""",clip)
+ assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ metrics=panel.evaluate("""e=>{const info=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,focusVisible:n.matches(':focus-visible')}};return {panel:info(e),heading:info(e.querySelector('h2')),intro:info(e.querySelector(':scope > p')),guidance:info(e.querySelector('.inventory-empty-message')),action:info(e.querySelector('a')),note:info(e.querySelector('small'))}}""")
+ out='cms-empty-inventory-720-actual.png';p.screenshot(path=str(Path(evidence or '.')/out),clip=clip,animations='disabled')
+ png=chooser_png(out);assert png['dimensions']==[clip['width'],clip['height']] and panel.bounding_box()==box and note.bounding_box()==nb
+ return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':src_png,'actual_png':png,'viewport':list(canvas),'dpr':1,'route_template':'/admin/content','fixture':'isolated local staff session with actual empty inventory before fixture creation','state':'initial empty inventory, no filter/search, generic CTA and note','actual_panel':box,'actual_pixel_clip':clip,'scroll':p.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,'scope':'generic initial empty panel from top through note plus 16px, trailing minimum-height blank deliberately excluded; no staff shell, inventory data or whole-frame claim','revision':os.environ.get('GITHUB_SHA','local')}
+def tab_to(page,locator):
+ for _ in range(60):
+  if locator.evaluate('e=>document.activeElement===e'):break
+  page.keyboard.press('Tab')
+ expect(locator).to_be_focused()
+
 source_path='figma/03-module-content/admin-content-inventory-and-curation/State-Content-Admin-Content-inventory-Search-no-result-Mobile-390__864-4368.svg'
 source_blob='dac83e9dfff5a92f557c0c9a514aa92d8ac6028a'
 if evidence:
@@ -131,9 +189,60 @@ with sync_playwright() as pw:
  assert staff.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
  # Initial inventory is a separate real empty state, not search no-result.
  empty_api=staff.request.get(base+'/api/v1/admin/content');assert empty_api.status==200 and empty_api.json()==[]
- empty_page=staff.new_page();empty_page.goto(base+'/#/admin/content')
+ empty_page=staff.new_page();empty_page.set_viewport_size({'width':720,'height':560})
+ empty_writes=[];empty_errors=[];catalog_reads=[];price_responses=[]
+ PRICE='/api/v1/promotions/catalog-prices';CATALOG='/api/v1/catalog/products'
+ QUERY={'page':['1'],'limit':['12'],'sort':['relevant']}
+ def observe_empty_request(r):
+  u=urlsplit(r.url)
+  if r.method=='GET' and u.path==CATALOG:catalog_reads.append(parse_qs(u.query))
+  if u.path.startswith('/api/v1/') and r.method not in ('GET','HEAD','OPTIONS'):empty_writes.append(r)
+ def observe_empty_response(r):
+  if r.request.method=='POST' and urlsplit(r.url).path==PRICE:price_responses.append(r)
+ empty_page.on('request',observe_empty_request)
+ empty_page.on('response',observe_empty_response)
+ empty_page.on('pageerror',lambda e:empty_errors.append(str(e)))
+ # ContentAdmin.load reads the real Catalog picker and quote projection once
+ # on mount. Catalog prices is a POST with a READ ONLY backend transaction,
+ # not a business mutation. Bind the sole allowed call to this exact GET DTO.
+ with empty_page.expect_response(lambda r:r.request.method=='POST' and urlsplit(r.url).path==PRICE) as price:
+  with empty_page.expect_response(lambda r:r.request.method=='GET' and urlsplit(r.url).path==CATALOG and parse_qs(urlsplit(r.url).query)==QUERY) as catalog_page:
+   empty_page.goto(base+'/#/admin/content')
+ assert catalog_page.value.status==200
+ dto=catalog_page.value.json();models=dto['items']
+ assert dto['page']==1 and dto['has_more'] is False and 0<len(models)<=12 and dto['total']==len(models)
+ assert all(isinstance(m['id'],str) and m['id'] and isinstance(m['default_variant_id'],str) and m['default_variant_id'] and type(m['price_vnd']) is int and m['price_vnd']>0 for m in models)
+ expected_pairs=[{'product_id':m['id'],'variant_id':m['default_variant_id']} for m in models]
+ assert len({(m['id'],m['default_variant_id']) for m in models})==len(models)
+ assert price.value.status==200 and price.value.request.post_data_json=={'items':expected_pairs}
+ price_lines=price.value.json()['lines']
+ assert len(price_lines)==len(models)
+ assert all(line['product_id']==m['id'] and line['variant_id']==m['default_variant_id'] and line['quantity']==1 and line['base_unit_vnd']==m['price_vnd'] and type(line['effective_unit_vnd']) is int and 0<=line['effective_unit_vnd']<=m['price_vnd'] for line,m in zip(price_lines,models))
  expect(empty_page.locator('.inventory-initial').get_by_role('heading',name='Chưa có nội dung nào',exact=True)).to_be_visible()
- expect(empty_page.locator('.inventory-search-query')).to_have_count(0);empty_page.close()
+ expect(empty_page.locator('.inventory-search-query')).to_have_count(0)
+ empty_record=empty_capture(browser,empty_page)
+ empty_cta=empty_page.locator('.inventory-initial').get_by_role('link',name='Tạo nội dung từ kho trống',exact=True)
+ tab_to(empty_page,empty_cta);empty_page.keyboard.press('Enter')
+ expect(empty_page).to_have_url(base+'/#/admin/content/new')
+ expect(empty_page.get_by_role('heading',name='Chọn loại nội dung',exact=True)).to_be_visible()
+ assert empty_page.locator('.type-card').count()==3
+ back=empty_page.get_by_role('link',name='Hủy',exact=True)
+ tab_to(empty_page,back);empty_page.keyboard.press('Enter')
+ expect(empty_page).to_have_url(base+'/#/admin/content')
+ expect(empty_page.locator('.inventory-initial').get_by_role('heading',name='Chưa có nội dung nào',exact=True)).to_be_visible()
+ expect(empty_page.locator('.inventory-search-query')).to_have_count(0)
+ empty_again=staff.request.get(base+'/api/v1/admin/content');assert empty_again.status==200 and empty_again.json()==[]
+ def exact_price_request(r):
+  return r.method=='POST' and urlsplit(r.url).path==PRICE and r.post_data_json=={'items':expected_pairs}
+ exact_count=len(empty_writes)==1 and exact_price_request(empty_writes[0])
+ exact_response=len(price_responses)==1 and price_responses[0].status==200 and exact_price_request(price_responses[0].request)
+ diagnostics={'nonget_count':len(empty_writes),'exact_readonly_price_request':exact_count,'price_response_count':len(price_responses),'exact_readonly_price_response':exact_response,'catalog_read_count':len(catalog_reads),'exact_catalog_query':catalog_reads==[QUERY],'page_error_count':len(empty_errors)}
+ assert exact_count and exact_response and catalog_reads==[QUERY] and not empty_errors,diagnostics
+ empty_record['functional']='PASS_SCOPED'
+ empty_record['assertions']={'real_staff_inventory_empty_before_and_after':True,'real_keyboard_create_chooser_and_back':True,'no_draft_creation_or_business_write':True,'sole_exact_readonly_catalog_price_projection':True,'no_page_errors':True}
+ (Path(evidence or '.')/'cms-empty-inventory-native-evidence.json').write_text(json.dumps([empty_record],ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print('PASS W32 CMS initial empty inventory 720 actual real staff empty before and after keyboard CTA to chooser and Back, sole exact read-only Catalog prices projection, no draft or business writes',flush=True)
+ empty_page.close()
  def draft(name,kind):
   doc={'slug':'inv-'+name+'-'+key,'title':'Synthetic '+name+' '+key,'summary':'Local inventory verification','kind':kind,'tags':['Không gian nhỏ'],'blocks':[{'kind':'paragraph','value':'Synthetic content'}],'seo_title':'','seo_description':''}
   r=staff.request.post(base+'/api/v1/admin/content',data=doc);assert r.status==200,('draft',r.status)
