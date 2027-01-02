@@ -112,7 +112,7 @@
        {:else if productStatus==='failed'}<p class="degraded" role="alert">Chưa tải được gợi ý sản phẩm.</p>{#if retryProducts}<button type="button" class="catalog-retry" onclick={retryProducts}>Thử lại sản phẩm</button>{/if}
        {:else if doc.kind==='article'&&desktopArticleWarning.current}
         {const continues=$derived(hasLaterNarrative(groupIndex))}
-        <div class="degraded article-product-unavailable" class:continues>
+        <div class={'degraded article-product-unavailable'+(continues?' continues':'')}>
          <p class="article-product-unavailable-title">Gợi ý sản phẩm hiện không khả dụng.</p>
          {#if continues}<p class="article-product-unavailable-note">Nội dung chính vẫn tiếp tục bên dưới.</p>{/if}
         </div>

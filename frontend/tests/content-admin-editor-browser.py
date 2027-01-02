@@ -1255,10 +1255,20 @@ with sync_playwright() as pw:
  guest_ctx=browser.new_context(viewport={'width':1440,'height':964},device_scale_factor=1,timezone_id='Asia/Bangkok')
  try:
   page=guest_ctx.new_page();page.set_default_timeout(12000);errors,writes=capture_browser(guest_ctx,page)
-  hold=[];catalog_pattern='**/api/v1/catalog/products?*'
+  hold=[];aborted=[];failed_catalog=[];release=[False];catalog_pattern='**/api/v1/catalog/products?*'
+  def is_catalog_read(request):
+   return request.method=='GET' and urlsplit(request.url).path=='/api/v1/catalog/products'
+  page.on('requestfailed',lambda request:failed_catalog.append(request) if is_catalog_read(request) else None)
+  def abort_catalog(route):
+   request=route.request
+   assert is_catalog_read(request) and request not in aborted
+   aborted.append(request)
+   with page.expect_event('requestfailed',predicate=lambda failed:failed==request):
+    route.abort()
   def hold_catalog(route):
-   assert route.request.method=='GET'
-   hold.append(route)
+   assert is_catalog_read(route.request)
+   if release[0]:abort_catalog(route)
+   else:hold.append(route)
   page.route(catalog_pattern,hold_catalog)
   with page.expect_response(is_discovery_response) as read:
    page.goto(base+'/#'+public_path,wait_until='domcontentloaded')
@@ -1269,23 +1279,33 @@ with sync_playwright() as pw:
   expect(pending).to_have_text('Đang tải gợi ý sản phẩm…')
   expect(pending).to_be_visible();assert hold
   expect(first_section.locator('.article-product-unavailable, .article-product-unavailable-note, .catalog-card')).to_have_count(0)
-  # Abort only the deliberately held local Catalog GETs, including any
-  # simultaneous root listing; subsequent retry uses the unmodified service.
-  page.unroute(catalog_pattern,hold_catalog)
-  for route in hold:route.abort()
+  # Resolve each actual held route exactly once while interception is still
+  # installed. A matching GET arriving during release is also aborted once.
+  # Removing the handler first can auto-resolve outstanding browser routes.
+  assert len({route.request for route in hold})==len(hold) and not failed_catalog and not aborted
+  release[0]=True
+  for route in hold:abort_catalog(route)
   failure=first_section.locator('.degraded[role=alert]')
   expect(failure).to_have_text('Chưa tải được gợi ý sản phẩm.')
   expect(failure).to_be_visible()
   expect(first_section.locator('.article-product-unavailable, .article-product-unavailable-note, .catalog-card')).to_have_count(0)
   retry=first_section.get_by_role('button',name='Thử lại sản phẩm',exact=True)
-  expect(retry).to_be_visible();expect(retry).to_be_enabled();retry.click()
+  expect(retry).to_be_visible();expect(retry).to_be_enabled()
+  assert aborted and len(failed_catalog)==len(aborted) and set(failed_catalog)==set(aborted)
+  page.unroute(catalog_pattern,hold_catalog)
+  assert len(failed_catalog)==len(aborted) and set(failed_catalog)==set(aborted)
+  failure_count=len(failed_catalog)
+  with page.expect_response(lambda response:is_catalog_read(response.request) and parse_qs(urlsplit(response.url).query)=={'page':['1'],'limit':['12'],'sort':['relevant']}) as retry_read:
+   retry.click()
+  assert retry_read.value.status==200 and retry_read.value.request not in aborted
+  assert all(item['id']!=target_id for item in retry_read.value.json()['items'])
   expect(first_section.locator('.article-product-unavailable-title')).to_have_text('Gợi ý sản phẩm hiện không khả dụng.')
   expect(first_section.locator('.article-product-unavailable-note')).to_have_text('Nội dung chính vẫn tiếp tục bên dưới.')
   expect(first_section.locator('.article-product-unavailable-note')).to_be_visible()
   expect(first_section.locator('[role=status],[role=alert],button,a,.catalog-card')).to_have_count(0)
   expect(page.get_by_text(separator,exact=True)).to_be_visible()
   assert_card(page.locator('.commerce-section').nth(1).locator('.catalog-card'),control_catalog,control_price)
-  assert not errors and not writes
+  assert len(failed_catalog)==failure_count and len(aborted)==failure_count and not errors and not writes
  finally:guest_ctx.close()
  stable_landing();catalog_members(False)
  print('PASS W38 CMS true desktop unavailable correction','desktop 580x96 truthful later narrative only; terminal Article and Landing controls, mobile unchanged; actual pending/failure/retry distinguish ready archived warning and surviving body/control; immutable authority/no browser mutations',flush=True)
