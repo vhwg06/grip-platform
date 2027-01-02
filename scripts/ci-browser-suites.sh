@@ -186,6 +186,8 @@ retain_wave16_evidence() {
             files=(
                 1031-445-source-applied-coupon.png 1031-445-actual-applied-coupon.png 1031-445-coupon-native.json
                 1031-516-source-applied-coupon.png 1031-516-actual-applied-coupon.png 1031-516-coupon-native.json
+                1031-571-source-invalid-coupon.png 1031-571-actual-invalid-coupon.png 1031-571-invalid-native.json
+                1031-642-source-invalid-coupon.png 1031-642-actual-invalid-coupon.png 1031-642-invalid-native.json
             ) ;;
         tests/commerce/order_tracking_visual_browser.py)
             component=tracking-safe-failure
@@ -244,6 +246,9 @@ retain_wave16_evidence() {
                 pdp-add-error-1440-source.png pdp-add-error-1440-actual.png
                 pdp-add-error-390-source.png pdp-add-error-390-actual.png
                 pdp-add-error-native-evidence.json
+                pdp-add-success-1440-source.png pdp-add-success-1440-actual.png
+                pdp-add-success-390-source.png pdp-add-success-390-actual.png
+                pdp-add-success-native-evidence.json
             ) ;;
         tests/content-admin-editor-browser.py)
             component=cms-version-state
@@ -251,6 +256,9 @@ retain_wave16_evidence() {
                 cms-version-synced-720-source.png cms-version-synced-720-actual.png
                 cms-version-dirty-720-source.png cms-version-dirty-720-actual.png
                 cms-version-native-evidence.json
+                cms-degraded-product-1440-source.png cms-degraded-product-1440-actual.png
+                cms-degraded-product-390-source.png cms-degraded-product-390-actual.png
+                cms-degraded-product-native-evidence.json
             ) ;;
         tests/release22_review_submission_browser.py)
             component=reviews-pending-empty
@@ -345,6 +353,24 @@ retain_wave16_evidence() {
                 fi ;;
             tests/content-admin-inventory-browser.py:cms-archived-row-720-source.png|tests/content-admin-inventory-browser.py:cms-archived-row-720-actual.png|tests/content-admin-inventory-browser.py:cms-archived-row-390-source.png|tests/content-admin-inventory-browser.py:cms-archived-row-390-actual.png|tests/content-admin-inventory-browser.py:cms-archived-row-native-evidence.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/cms-archived-row"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/storefront-live.cjs:pdp-add-success-1440-source.png|tests/storefront-live.cjs:pdp-add-success-1440-actual.png|tests/storefront-live.cjs:pdp-add-success-390-source.png|tests/storefront-live.cjs:pdp-add-success-390-actual.png|tests/storefront-live.cjs:pdp-add-success-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/pdp-add-success"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/commerce/coupon_native_visual_browser.py:1031-571-source-invalid-coupon.png|tests/commerce/coupon_native_visual_browser.py:1031-571-actual-invalid-coupon.png|tests/commerce/coupon_native_visual_browser.py:1031-571-invalid-native.json|tests/commerce/coupon_native_visual_browser.py:1031-642-source-invalid-coupon.png|tests/commerce/coupon_native_visual_browser.py:1031-642-actual-invalid-coupon.png|tests/commerce/coupon_native_visual_browser.py:1031-642-invalid-native.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/invalid-coupon-warning"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/content-admin-editor-browser.py:cms-degraded-product-1440-source.png|tests/content-admin-editor-browser.py:cms-degraded-product-1440-actual.png|tests/content-admin-editor-browser.py:cms-degraded-product-390-source.png|tests/content-admin-editor-browser.py:cms-degraded-product-390-actual.png|tests/content-admin-editor-browser.py:cms-degraded-product-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/cms-degraded-product"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue

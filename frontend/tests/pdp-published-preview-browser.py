@@ -39,6 +39,78 @@ def submit(p,ctx,role,pid,rating,title,body):
  return sent.json()['id']
 def moderate(staff,id,action='approve',reason=None):
  r=req(staff,'POST','/admin/engagement/reviews/'+id+'/moderate',{'action':action,'reason':reason});assert r['id']==id and r['state']==('published' if action=='approve' else 'hidden')
+def review_moderation_snapshot(staff,public,ids):
+ return {'queues':{state:req(staff,'GET','/admin/engagement/reviews?state='+state+'&limit=100&offset=0') for state in ('pending','published','rejected','hidden')},
+  'history':{ident:req(staff,'GET','/admin/engagement/reviews/'+ident+'/history') for ident in ids},
+  'moc':pub(public,'moc'),'noma':pub(public,'noma')}
+def approve_compliant_criticism(browser,staff,public,records):
+ ident=records[('FOURTH','moc')];ids=list(records.values());before=review_moderation_snapshot(staff,public,ids)
+ assert len(before['queues']['pending'])==1 and before['history'][ident]==[]
+ canonical=before['queues']['pending'][0]
+ assert canonical['id']==ident and canonical['product_id']=='moc' and canonical['rating']==3 and canonical['title']=='Đánh giá chờ' and canonical['body']=='Ghế hơi cứng.' and canonical['verified_purchase'] is True and canonical['state']=='pending' and canonical['published_at'] is None
+ assert before['moc']['count']==3 and all(row['id']!=ident for row in before['moc']['reviews'])
+ ctx=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1)
+ try:
+  p=ctx.new_page();p.set_default_timeout(15000);errors=[];writes=[]
+  p.on('pageerror',lambda error:errors.append(True))
+  def observe(request):
+   path=urlsplit(request.url).path
+   if request.method not in ('GET','HEAD','OPTIONS') and path.startswith('/api/v1/admin/engagement/reviews'):writes.append((request.method,path))
+  p.on('request',observe)
+  p.goto(W+'/#/admin/reviews');expect(p.get_by_role('heading',name='Đăng nhập quản trị',exact=True)).to_be_visible()
+  p.get_by_label('Email quản trị',exact=True).fill(CREDS['STAFF']['email']);p.get_by_label('Mật khẩu quản trị',exact=True).fill(CREDS['STAFF']['password'])
+  queue_path='/api/v1/admin/engagement/reviews'
+  with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path==queue_path) as queue_read:
+   p.get_by_role('button',name='Đăng nhập',exact=True).click()
+  response=queue_read.value;assert response.status==200 and response.url.startswith(W+queue_path+'?')
+  assert parse_qs(urlsplit(response.url).query)=={'state':['pending'],'limit':['100'],'offset':['0']} and response.json()==before['queues']['pending']
+  expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá',exact=True)).to_be_visible()
+  assert p.url==W+'/#/admin/reviews'
+  row=p.locator('article.queue-row');expect(row).to_have_count(1);expect(row.get_by_text(canonical['title'],exact=True)).to_be_visible()
+  history_path=queue_path+'/'+ident+'/history'
+  with p.expect_response(lambda response:response.request.method=='GET' and response.url==W+history_path) as history_read:
+   row.get_by_role('button',name='Xem đánh giá',exact=True).click()
+  assert history_read.value.status==200 and history_read.value.json()==[]
+  detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=canonical['title'],exact=True))
+  expect(detail).to_be_visible();expect(detail.locator(':scope > p').first).to_have_text(canonical['product_name']+' · 3/5 · Chờ duyệt')
+  expect(detail.get_by_text(canonical['body'],exact=True)).to_be_visible()
+  expect(detail.get_by_text('Đã xác minh đơn mua hàng.',exact=True)).to_be_visible()
+  expect(detail.get_by_text('Chưa có lịch sử.',exact=True)).to_be_visible()
+  assert detail.locator('input,textarea,select,[contenteditable=true]').count()==0
+  detail.get_by_role('button',name='Từ chối',exact=True).click()
+  reason=detail.get_by_label('Lý do');confirm=detail.get_by_role('button',name='Xác nhận',exact=True)
+  expect(reason).to_have_value('');expect(confirm).to_be_disabled()
+  assert reason.locator('option').evaluate_all("options=>options.map(o=>[o.value,o.textContent.trim()])")==[['','Chọn lý do'],['spam','Nội dung rác'],['off_topic','Không liên quan'],['abusive','Nội dung xúc phạm'],['private_information','Thông tin riêng tư']]
+  assert confirm.evaluate('e=>e.tagName==="BUTTON"&&e.disabled===true')
+  confirm.scroll_into_view_if_needed();box=confirm.bounding_box();assert box
+  point={'x':box['x']+box['width']/2,'y':box['y']+box['height']/2}
+  assert confirm.evaluate('(e,pt)=>e.contains(document.elementFromPoint(pt.x,pt.y))',point)
+  p.mouse.click(point['x'],point['y']);expect(confirm).to_be_disabled();expect(reason).to_have_value('')
+  assert writes==[] and review_moderation_snapshot(staff,public,ids)==before
+  detail.get_by_role('button',name='Hủy',exact=True).click();expect(reason).to_have_count(0);expect(confirm).to_have_count(0)
+  assert writes==[] and review_moderation_snapshot(staff,public,ids)==before
+  detail.get_by_role('button',name='Phê duyệt',exact=True).click()
+  confirm=detail.get_by_role('button',name='Xác nhận',exact=True);expect(confirm).to_be_enabled();expect(detail.get_by_label('Lý do')).to_have_count(0)
+  moderate_path=queue_path+'/'+ident+'/moderate'
+  with p.expect_response(lambda response:response.request.method=='POST' and response.url==W+moderate_path) as approval:
+   confirm.click()
+  ack=approval.value;assert ack.status==200 and ack.request.post_data_json=={'action':'approve','reason':None}
+  reply=ack.json();assert reply['id']==ident and reply['state']=='published' and reply['published_at']
+  assert all(reply[k]==canonical[k] for k in ('product_id','rating','title','body'))
+  expect(p.get_by_text('Đã cập nhật trạng thái kiểm duyệt.',exact=True)).to_be_visible();expect(p.locator('article.queue-row')).to_have_count(0)
+  after=review_moderation_snapshot(staff,public,ids)
+  assert after['queues']['pending']==[] and after['queues']['rejected']==before['queues']['rejected'] and after['queues']['hidden']==before['queues']['hidden']
+  current=[r for r in after['queues']['published'] if r['id']==ident];assert len(current)==1 and current[0]['published_at']
+  assert current[0]=={**canonical,'state':'published','published_at':current[0]['published_at']}
+  assert [r for r in after['queues']['published'] if r['id']!=ident]==before['queues']['published']
+  events=after['history'][ident];assert len(events)==1
+  assert events[0]['action']=='approve' and events[0]['reason'] is None and events[0]['prior_state']=='pending' and events[0]['new_state']=='published' and events[0]['actor_id'] and events[0]['acted_at']
+  assert all(after['history'][key]==before['history'][key] for key in ids if key!=ident)
+  assert after['noma']==before['noma'] and after['moc']['count']==4 and after['moc']['average']==4.25 and after['moc']['revision']!=before['moc']['revision']
+  published=[r for r in after['moc']['reviews'] if r['id']==ident];assert len(published)==1 and all(published[0][k]==canonical[k] for k in ('product_id','rating','title','body'))
+  assert [r for r in after['moc']['reviews'] if r['id']!=ident]==before['moc']['reviews'] and writes==[('POST',moderate_path)] and not errors
+  ROWS.append({'tag':'ENG-MOD-006 actual compliant critical review approved','rating':3,'civil_product_criticism_visible':True,'exact_supported_reasons_no_sentiment_or_rating':True,'blank_rejection_disabled_no_write':True,'real_cancel_no_write':True,'actual_single_approve_200':True,'authored_content_and_other_reviews_unchanged':True,'public_count':4,'average':4.25,'public_exact_criticism_visible':True})
+ finally:ctx.close()
 def actual_reads(p):
  observed=[]
  p.on('request',lambda r:observed.append(r.url) if r.method=='GET' and '/engagement/products/' in r.url and urlsplit(r.url).path.endswith('/reviews') else None)
@@ -91,7 +163,7 @@ with sync_playwright() as pw:
  req(public,'GET','/admin/engagement/reviews?state=pending',want=401)
  b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],headless=True)
  new_owner('THIRD');new_owner('FOURTH')
- records={};spec=[('CUSTOMER',5,'Ghế chắc','Ngồi êm.'),('OTHER',4,'Gọn','Lắp ráp dễ.'),('THIRD',5,'Tốt','Phù hợp.'),('FOURTH',3,'Đánh giá chờ','Nội dung chờ duyệt.')]
+ records={};spec=[('CUSTOMER',5,'Ghế chắc','Ngồi êm.'),('OTHER',4,'Gọn','Lắp ráp dễ.'),('THIRD',5,'Tốt','Phù hợp.'),('FOURTH',3,'Đánh giá chờ','Ghế hơi cứng.')]
  for i,(role,r,t,body) in enumerate(spec):
   owner=pw.request.new_context();req(owner,'POST','/auth/login',CREDS[role]);pids=['moc','noma'] if i<2 else ['moc'];deliver(owner,staff,role,pids)
   ctx=b.new_context(viewport={'width':390,'height':920},device_scale_factor=1);p=ctx.new_page();p.set_default_timeout(15000);signin(p,role,'moc')
@@ -114,7 +186,7 @@ with sync_playwright() as pw:
   assert_review_url(p,'moc').click();expect(p).to_have_url(W+'/#/engagement/reviews?product=moc');expect(p.locator('main article.published-review-card')).to_have_count(3)
   p.goto(W+'/#/products/moc');assert_review_url(p,'moc');p.locator('.price-proof a').click();expect(p).to_have_url(W+'/#/engagement/reviews?product=moc')
   ctx.close()
- moderate(staff,records[('FOURTH','moc')]);assert pub(public)['count']==4
+ approve_compliant_criticism(b,staff,public,records);assert pub(public)['count']==4
  ctx=b.new_context(viewport={'width':1440,'height':900},device_scale_factor=1);p=ctx.new_page()
  # ENG-CAT-001: genuine bounded PDP preview of four independently
  # delivered/approved reviews, not the arithmetic of three visible cards.
