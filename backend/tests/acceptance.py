@@ -191,7 +191,17 @@ assert len(accepted["lines"])==len(order["items"])==len(commercial["lines"])==2
 line_ids=set();regular=auto_sum=coupon_sum=payable_lines=0
 for key in keys:
     quoted=quoted_lines[key];line=stored_lines[key];priced=commercial_lines[key]
-    assert set(quoted)==set(projection_fields) and exact_snapshot_json({k:line[k] for k in projection_fields},quoted)
+    # The accepted quote JSON emits nullable pack_details explicitly. The
+    # persisted Line DTO omits it only when the underlying Option is None.
+    assert set(quoted)==set(projection_fields)
+    projected={k:line[k] for k in projection_fields if k!="pack_details"}
+    if quoted["pack_details"] is None:
+        assert "pack_details" not in line
+        projected["pack_details"]=None
+    else:
+        assert "pack_details" in line
+        projected["pack_details"]=line["pack_details"]
+    assert exact_snapshot_json(projected,quoted)
     assert line["name"] and line["variant_label"] and line["sku"] and line["quantity"]==1 and line["unit_price_vnd"]>0
     assert isinstance(line["line_id"],str) and str(uuid.UUID(line["line_id"]))==line["line_id"]
     line_ids.add(line["line_id"])

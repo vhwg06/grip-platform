@@ -155,6 +155,44 @@ async function assertDirectFocusAuthority(p,card,direct,before){
  assert.equal(await card.getByRole('link',{name:'Xem giỏ hàng',exact:true}).count(),0);
  assert.deepEqual(await stored(p),before.cart);assert.equal(await focusBadge(p),before.badge);
 }
+// Decode only this small, genuine native PNG in memory. Chromium emits
+// noninterlaced 8-bit RGB/RGBA; preserve every native pixel, no resampling.
+function nativeOpaquePixelReader(filename,expected){
+ const png=fs.readFileSync(filename);assert.ok(png.length<=65536&&png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
+ let pos=8,width,height,bpp,idat=[],ended=false;
+ while(pos+12<=png.length){
+  const length=png.readUInt32BE(pos),kind=png.subarray(pos+4,pos+8).toString('ascii'),end=pos+12+length;
+  assert.ok(end<=png.length,'Invalid native PNG chunk bounds');
+  const d=png.subarray(pos+8,pos+8+length);
+  if(kind==='IHDR'){
+   assert.equal(pos,8);assert.equal(length,13);
+   width=d.readUInt32BE(0);height=d.readUInt32BE(4);
+   assert.deepEqual([width,height],expected);assert.ok(width>0&&height>0&&width*height<=65536);
+   assert.equal(d[8],8);assert.ok(d[9]===2||d[9]===6,'Unexpected native PNG color type');
+   bpp=d[9]===2?3:4;assert.deepEqual([...d.subarray(10,13)],[0,0,0]);
+  }else if(kind==='IDAT')idat.push(d);
+  else if(kind==='IEND'){assert.equal(length,0);ended=true;pos=end;break;}
+  pos=end;
+ }
+ assert.ok(ended&&pos===png.length&&idat.length&&bpp);
+ const stride=width*bpp,rawLength=(stride+1)*height;
+ const raw=require('node:zlib').inflateSync(Buffer.concat(idat),{maxOutputLength:rawLength});assert.equal(raw.length,rawLength);
+ const pixels=Buffer.alloc(stride*height);
+ const paeth=(a,b,c)=>{const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);return pa<=pb&&pa<=pc?a:pb<=pc?b:c;};
+ for(let row=0;row<height;row++){
+  const input=row*(stride+1),output=row*stride,filter=raw[input];assert.ok(filter<=4);
+  for(let i=0;i<stride;i++){
+   const l=i>=bpp?pixels[output+i-bpp]:0,u=row?pixels[output+i-stride]:0,ul=row&&i>=bpp?pixels[output+i-stride-bpp]:0;
+   const add=filter===0?0:filter===1?l:filter===2?u:filter===3?Math.floor((l+u)/2):paeth(l,u,ul);
+   pixels[output+i]=(raw[input+1+i]+add)&255;
+  }
+ }
+ return (x,y)=>{
+  assert.ok(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<width&&y<height);
+  const i=y*stride+x*bpp;if(bpp===4)assert.equal(pixels[i+3],255,'Native focus outline pixel is not opaque');
+  return [...pixels.subarray(i,i+3)];
+ };
+}
 const directFocusGeo=loc=>loc.evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {box:{x:r.x,y:r.y,width:r.width,height:r.height},style:{bg:s.backgroundColor,fg:s.color,border:s.borderColor,borderWidth:s.borderWidth,radius:s.borderRadius,font:s.fontSize,outline:s.outlineStyle,outlineWidth:s.outlineWidth,outlineOffset:s.outlineOffset,outlineColor:s.outlineColor},focused:e===document.activeElement,focusVisible:e.matches(':focus-visible'),hover:e.matches(':hover')}});
 async function directFocusCapture(p,card,direct,source,width,height,before){
  await p.setViewportSize({width,height});assert.deepEqual(p.viewportSize(),{width,height});assert.equal(await p.evaluate(()=>devicePixelRatio),1);
@@ -181,12 +219,54 @@ async function directFocusCapture(p,card,direct,source,width,height,before){
  // The ring itself is CSS hit-test transparent. Check CTA interior and the
  // ring exterior are unobstructed and remain inside the same public card.
  assert.equal(await direct.evaluate(e=>{const b=e.getBoundingClientRect();return [[b.x+b.width/2,b.y+b.height/2],[b.x+3,b.y+3],[b.x+b.width-3,b.y+b.height-3]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)))}),true);
- assert.equal(await card.evaluate((e,{x,y,right,bottom})=>[[x+1,(y+bottom)/2],[right-1,(y+bottom)/2],[(x+right)/2,y+1],[(x+right)/2,bottom-1]].every(([px,py])=>{const t=document.elementFromPoint(px,py);return !!t&&e.contains(t)&&!t.closest('.contextual-save,.bottom small, a, img')}),{x,y,right,bottom}),true,'Native focus outline is obstructed');
+ // Outside the actual button, a CSS outline is painted but is not a
+ // hit-test box. A neutral ancestor surface can legitimately own its pixels
+ // (notably the zero-bottom-padding mobile card's surrounding grid).
+ const ringSafety=await card.evaluate((e,{x,y,right,bottom})=>{
+  const direct=e.querySelector('button.direct');if(!direct)return {missing:true};
+  const interactive='a,button,input,textarea,select,[role=button],[role=link],[contenteditable=true],img,.contextual-save,.bottom small';
+  const hitPoints=[['left',x+1,(y+bottom)/2],['right',right-1,(y+bottom)/2],['top',(x+right)/2,y+1],['bottom',(x+right)/2,bottom-1]];
+  const hits=hitPoints.map(([side,px,py])=>{
+   const t=document.elementFromPoint(px,py);
+   const blocked=!t||!!t.closest(interactive)&&!direct.contains(t);
+   const sameCard=!!t&&e.contains(t);
+   const neutralAncestor=!!t&&t!==e&&t.contains(e)&&['DIV','ARTICLE','SECTION','MAIN','BODY','HTML'].includes(t.tagName)&&!t.closest(interactive);
+   return {side,px,py,kind:blocked?'blocked':sameCard?'same-card':neutralAncestor?'neutral-ancestor':'unrelated',ok:!blocked&&(sameCard||neutralAncestor)};
+  });
+  const clipping=[],clips=v=>['hidden','clip','auto','scroll','overlay'].includes(v);
+  for(let a=direct.parentElement;a;a=a.parentElement){
+   const s=getComputedStyle(a),clipX=clips(s.overflowX),clipY=clips(s.overflowY);if(!clipX&&!clipY)continue;
+   const rec=a.getBoundingClientRect(),root=a===document.scrollingElement||a===document.documentElement;
+   const left=root?0:rec.left+a.clientLeft,top=root?0:rec.top+a.clientTop;
+   const r=root?innerWidth:left+a.clientWidth,b=root?innerHeight:top+a.clientHeight;
+   const okX=!clipX||x>=left&&right<=r,okY=!clipY||y>=top&&bottom<=b;
+   if(!okX||!okY)clipping.push({clipX,clipY,okX,okY,left,top,right:r,bottom:b});
+  }
+  const intersects=b=>b.width>0&&b.height>0&&x<b.right&&right>b.left&&y<b.bottom&&bottom>b.top;
+  let otherInteractive=0,otherCards=0;
+  for(const t of document.querySelectorAll(interactive)){
+   if(direct.contains(t)||t.contains(direct))continue;
+   const s=getComputedStyle(t);if(s.display==='none'||s.visibility==='hidden')continue;
+   if(intersects(t.getBoundingClientRect()))otherInteractive++;
+  }
+  for(const t of document.querySelectorAll('.catalog-card'))if(t!==e&&intersects(t.getBoundingClientRect()))otherCards++;
+  return {missing:false,hits,clipping,otherInteractive,otherCards};
+ },{x,y,right,bottom});
+ assert.ok(!ringSafety.missing&&ringSafety.hits.every(hit=>hit.ok)&&ringSafety.clipping.length===0&&ringSafety.otherInteractive===0&&ringSafety.otherCards===0,'Native focus outline is obstructed: '+JSON.stringify({viewport:[width,height],clip,...ringSafety}));
  const scroll=await p.evaluate(()=>({x:scrollX,y:scrollY})),file='catalog-direct-focus-'+width+'-actual.png';
  await p.screenshot({path:file,clip,animations:'disabled'});const actual=pngEvidence(file);assert.deepEqual(actual.dimensions,[clip.width,clip.height]);
+ // Test the *painted* ring, not merely computed CSS or the transparent
+ // hit-test region. Each sample is centered strictly within a 2px side.
+ const pixel=nativeOpaquePixelReader(file,actual.dimensions);
+ const expectedRGB=geo.style.outlineColor.match(/\d+/g).map(Number);assert.deepEqual(expectedRGB,[128,95,36]);
+ const sidePixels=[['left',r.x-3,r.y+r.height/2],['right',r.x+r.width+3,r.y+r.height/2],['top',r.x+r.width/2,r.y-3],['bottom',r.x+r.width/2,r.y+r.height+3]].map(([side,px,py])=>{
+  const sampleX=Math.floor(px-x),sampleY=Math.floor(py-y),rgb=pixel(sampleX,sampleY);
+  assert.deepEqual(rgb,expectedRGB,'Native painted focus ring missing at '+side+' '+JSON.stringify({viewport:[width,height],clip,sampleX,sampleY}));
+  return {side,x:sampleX,y:sampleY,rgb};
+ });
  assert.deepEqual(await directFocusGeo(direct),geo);assert.deepEqual(await p.evaluate(()=>({x:scrollX,y:scrollY})),scroll);
  await assertDirectFocusAuthority(p,card,direct,before);
- return {node:source.node,source_evidence:source,actual_png:actual,route_template:'/catalog',fixture:'isolated synthetic Mộc card single sale-ready natural variant, actual quantity1 eligibility200, guest empty cart',state:'actual enabled direct Add button genuine keyboard focus-visible, no pointer hover; complete native outline and offset',viewport:[width,height],dpr:1,actual_control:geo,actual_outline_extent:4,actual_pixel_clip:clip,actual_edge_padding_css_px:padding,actual_viewport_scroll:scroll,scope:'bounded direct Add native control and full real focus outline only; adjacent product/options/Save excluded, source integrated gold stroke versus actual separate accent outline/offset and label/geometry residual, no whole-frame or pixel parity',revision:process.env.GITHUB_SHA||'local'};
+ return {node:source.node,source_evidence:source,actual_png:actual,route_template:'/catalog',fixture:'isolated synthetic Mộc card single sale-ready natural variant, actual quantity1 eligibility200, guest empty cart',state:'actual enabled direct Add button genuine keyboard focus-visible, no pointer hover; complete native outline and offset',viewport:[width,height],dpr:1,actual_control:geo,actual_outline_extent:4,actual_painted_ring_pixels:sidePixels,actual_outline_hit_enums:ringSafety.hits.map(({side,kind})=>({side,kind})),actual_pixel_clip:clip,actual_edge_padding_css_px:padding,actual_viewport_scroll:scroll,scope:'bounded direct Add native control and full real focus outline only; adjacent product/options/Save excluded, source integrated gold stroke versus actual separate accent outline/offset and label/geometry residual, no whole-frame or pixel parity',revision:process.env.GITHUB_SHA||'local'};
 }
 
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
