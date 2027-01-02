@@ -34,9 +34,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
  const actualCapture=async (page,card,cta,source,width)=>{
   const expected=[['H2','Tham chiếu'],['P','Bản ghi vẫn có thể đọc.'],['P','Sản phẩm không xuất hiện trong danh sách công khai.'],['A','Quay lại danh sách']];
   const children=await card.evaluate(e=>Array.from(e.children,c=>[c.tagName,c.innerText.trim()]));
-  assert.deepEqual(children,expected);for(const child of await card.locator(':scope > *').all())assert.equal(await child.isVisible(),true);
+  assert.deepEqual(children,expected);
+  const visible=await card.locator(':scope > *').filter({visible:true}).all();assert.equal(visible.length,width===390?4:3);
+  for(let i=0;i<visible.length;i++){assert.equal(await visible[i].isVisible(),true);assert.equal((await visible[i].innerText()).trim(),expected[i][1]);}
   assert.equal(await card.locator('img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas,button').count(),0);
-  assert.equal(await card.locator('a').count(),1);assert.equal(await cta.getAttribute('href'),'#/admin/products');assert.equal(await cta.isVisible(),true);
+  assert.equal(await card.locator('a').count(),1);assert.equal(await cta.getAttribute('href'),'#/admin/products');
+  assert.equal(await cta.isVisible(),width===390);
+  assert.equal(await card.getByRole('link',{name:'Quay lại danh sách',exact:true}).count(),width===390?1:0);
+  if(width===1440){
+   assert.equal(await cta.evaluate(e=>getComputedStyle(e).display),'none');
+   assert.equal(await cta.evaluate(e=>{e.focus();return document.activeElement===e;}),false);
+  }
   assert.equal(await cta.evaluate(e=>e.matches(':focus-visible')),false);
   await card.scrollIntoViewIfNeeded();await page.evaluate(()=>document.fonts.ready);
   const box=await card.boundingBox();assert.ok(box);
@@ -45,14 +53,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
   assert.ok(clip.x>=0&&clip.y>=0&&clip.x+clip.width<=viewport.width&&clip.y+clip.height<=viewport.height,JSON.stringify({box,clip,viewport}));
   const metrics=await card.evaluate(e=>{
    const obj=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,radius:s.borderRadius,padding:s.padding};};
-   return {panel:obj(e),children:Array.from(e.children,obj)};
+   return {panel:obj(e),children:Array.from(e.children).filter(n=>getComputedStyle(n).display!=='none').map(obj)};
   });
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const output='catalog-archived-reference-'+width+'-actual.png';
   await page.screenshot({path:output,clip,animations:'disabled'});const png=pngEvidence(output);
   assert.deepEqual(png.dimensions,[clip.width,clip.height]);assert.deepEqual(await card.boundingBox(),box);
   const scroll=await page.evaluate(()=>({x:scrollX,y:scrollY}));
-  return {node:source.node,source_evidence:source,actual_png:png,viewport:[viewport.width,viewport.height],dpr:1,route_template:'/admin/products/:id',fixture:'synthetic staff-owned disposable product, actual typed SKU and media, published then terminally archived',state:'archived terminal workspace; neutral native reference card, before keyboard Back',actual_panel:box,actual_pixel_clip:clip,scroll,metrics,scope:'generic reference aside only, no product identity or surrounding workspace; actual desktop includes Back link absent from source card; relative component comparison, no whole-frame or pixel claim',revision:process.env.GITHUB_SHA||'local'};
+  return {node:source.node,source_evidence:source,actual_png:png,viewport:[viewport.width,viewport.height],dpr:1,route_template:'/admin/products/:id',fixture:'synthetic staff-owned disposable product, actual typed SKU and media, published then terminally archived',state:'archived terminal workspace; neutral native reference card, '+(width===390?'mobile aside Back visible':'desktop duplicate aside Back hidden; header Back retained')+', before keyboard Back',actual_panel:box,actual_pixel_clip:clip,scroll,metrics,scope:'generic reference aside only, no product identity or surrounding workspace; desktop source card has no Back link, actual visible header navigation retained outside crop; relative component comparison, no whole-frame or pixel claim',revision:process.env.GITHUB_SHA||'local'};
  };
   for(const width of [390,1440]){
    const key=randomUUID().slice(0,8),name='Catalog visual '+width+' '+key,staff=await browser.newContext({viewport:{width,height:900}}),page=await staff.newPage();page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message));
@@ -102,11 +110,21 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
    const writes=[],observe=r=>{if(new URL(r.url()).pathname.startsWith('/api/v1/')&&!['GET','HEAD','OPTIONS'].includes(r.method()))writes.push(r.method());};
    page.on('request',observe);
    const original=page.viewportSize();await page.setViewportSize({width,height:specs[width].canvas[1]});
-   const card=lifecycle.locator('.lifecycle-grid > aside'),cardBack=card.getByRole('link',{name:'Quay lại danh sách',exact:true});
+   const card=lifecycle.locator('.lifecycle-grid > aside'),cardBack=card.locator('.terminal-reference-back');
+   const headerBack=lifecycle.locator('header').getByRole('link',{name:'← Quay lại danh sách',exact:true});
+   await headerBack.waitFor({state:'visible'});assert.equal(await headerBack.getAttribute('href'),'#/admin/products');
    await card.waitFor();assert.equal(await card.count(),1);
    const previewTrigger=lifecycle.locator('#lifecycle-preview-trigger');await previewTrigger.focus();assert.equal(await previewTrigger.evaluate(e=>e===document.activeElement),true);
    const source=await sourceCapture(width),native=await actualCapture(page,card,cardBack,source,width);
-   await page.keyboard.press('Tab');assert.equal(await cardBack.evaluate(e=>document.activeElement===e&&e.matches(':focus-visible')),true);
+   if(width===390){
+    await page.keyboard.press('Tab');assert.equal(await cardBack.evaluate(e=>document.activeElement===e&&e.matches(':focus-visible')),true);
+   }else{
+    // The desktop card has no action in the reference. The real persistent header
+    // Back stays keyboard reachable; Shift+Tab from its following heading.
+    const title=lifecycle.locator('header h1');assert.equal(await title.getAttribute('tabindex'),'-1');
+    await title.focus();assert.equal(await title.evaluate(e=>document.activeElement===e),true);
+    await page.keyboard.press('Shift+Tab');assert.equal(await headerBack.evaluate(e=>document.activeElement===e&&e.matches(':focus-visible')),true);
+   }
    await page.keyboard.press('Enter');await page.waitForURL(base+'#/admin/products');await head('Sản phẩm').waitFor();
    await page.getByLabel('Tìm sản phẩm').fill(name);
    const retained=page.locator('.product-row').filter({hasText:name});await retained.waitFor();assert.equal(await page.locator('.product-row').count(),1);
@@ -116,8 +134,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
    assert.deepEqual(await call(staff,'GET',p+'/storefront-preview'),archived);assert.deepEqual(writes,[]);
    assert.equal((await guest.request.get(api+'/catalog/products/'+encodeURIComponent(slug))).status(),404);
    const finalList=await call(guest,'GET',discovery);assert.equal(finalList.total,0);assert.deepEqual(finalList.items,[]);
-   native.functional='PASS_SCOPED';native.assertions={terminal_archived:true,canonical_slug_and_last_default_preserved:true,guest_detail_404:true,public_discovery_excluded:true,keyboard_back_and_retained_archived_row:true,no_browser_mutation:true};nativeEvidence.push(native);
-   console.log('PASS W27 Catalog archived reference card '+width+' native source '+source.node+' '+source.source_png.dimensions.join('x')+' actual '+native.actual_png.dimensions.join('x')+'; preserved last default/slug, guest 404/discovery excluded, keyboard Back retained archived row, no browser mutation');
+   native.functional='PASS_SCOPED';native.assertions={terminal_archived:true,visible_reference_children:width===390?4:3,mobile_aside_back_visible:width===390,desktop_duplicate_back_hidden:width===1440,header_back_visible:true,keyboard_back_surface:width===390?'mobile aside':'desktop header',canonical_slug_and_last_default_preserved:true,guest_detail_404:true,public_discovery_excluded:true,keyboard_back_and_retained_archived_row:true,no_browser_mutation:true};nativeEvidence.push(native);
+   console.log('PASS W27 Catalog archived reference card '+width+' native source '+source.node+' '+source.source_png.dimensions.join('x')+' actual '+native.actual_png.dimensions.join('x')+'; preserved last default/slug, guest 404/discovery excluded, keyboard Back '+(width===390?'mobile aside':'desktop header; duplicate aside hidden')+' retained archived row, no browser mutation');
    page.off('request',observe);
    const back=lifecycle.locator('header').getByRole('link',{name:'← Quay lại danh sách',exact:true});await back.waitFor();await back.focus();assert.equal(await back.evaluate(e=>document.activeElement===e),true);await page.keyboard.press('Enter');
    await page.waitForURL(base+'#/admin/products');await head('Sản phẩm').waitFor();await page.getByLabel('Tìm sản phẩm').fill(name);await page.locator('.product-row').filter({hasText:name}).waitFor();assert.equal(await page.locator('.product-row').count(),1);assert.equal(await page.locator('.filter-bar .count').textContent(),'1 sản phẩm');

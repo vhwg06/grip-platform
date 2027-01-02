@@ -37,6 +37,26 @@ async function sourceCapture(browser,width){
 }
 const stored=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('grip.commerce.v1')||'{"cart":[]}').cart);
 const geometry=async cta=>cta.evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {box:{x:r.x,y:r.y,width:r.width,height:r.height},style:{bg:s.backgroundColor,fg:s.color,radius:s.borderRadius,outline:s.outlineStyle}}});
+// Stock-only source background with deliberately readable foreground. Keep
+// contrast at least as strong as the prior subtle/ink-muted treatment.
+function luminance(rgb){
+ const m=/^rgb\((\d+), (\d+), (\d+)\)$/.exec(rgb);assert.ok(m,'Expected opaque computed RGB');
+ const linear=m.slice(1).map(n=>Number(n)/255).map(n=>n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4);
+ return linear[0]*0.2126+linear[1]*0.7152+linear[2]*0.0722;
+}
+function contrast(style){const a=luminance(style.bg),b=luminance(style.fg);return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);}
+async function assertStockCta(cta){
+ assert.ok(await cta.isDisabled());assert.equal(await cta.innerText(),'Hết hàng');
+ assert.equal(await cta.evaluate(e=>e.classList.contains('out-of-stock')&&!['pending','success','retry'].some(c=>e.classList.contains(c))),true);
+ const style=(await geometry(cta)).style;
+ assert.equal(style.bg,'rgb(217, 208, 197)');assert.equal(style.fg,'rgb(94, 86, 77)');
+ assert.ok(contrast(style)>=4.7,'Readable stock-only CTA contrast');
+}
+async function assertAvailableCta(page){
+ const cta=page.getByRole('button',{name:'Thêm vào giỏ',exact:true});assert.ok(await cta.isEnabled());
+ assert.equal(await cta.evaluate(e=>e.classList.contains('out-of-stock')),false);
+ const style=(await geometry(cta)).style;assert.equal(style.bg,'rgb(36, 33, 29)');assert.equal(style.fg,'rgb(255, 253, 249)');
+}
 async function disabledCapture(page,cta,source,width){
  assert.deepEqual(page.viewportSize(),{width,height:900});assert.equal(await page.evaluate(()=>devicePixelRatio),1);
  assert.equal(await cta.count(),1);assert.ok(await cta.isDisabled());assert.equal(await cta.getAttribute('aria-busy'),'false');
@@ -46,9 +66,10 @@ async function disabledCapture(page,cta,source,width){
  await page.evaluate(()=>document.fonts.ready);await cta.scrollIntoViewIfNeeded();
  const current=await geometry(cta),r=current.box;
  assert.ok(Math.abs(r.width-source.source_crop.width)<.1&&r.height===source.source_crop.height,current);
- assert.equal(current.style.fg,'rgb(111, 103, 94)');assert.equal(current.style.radius,'6px');assert.equal(current.style.outline,'none');
- // Record exact current disabled token (including any relative design difference)
- // instead of claiming the source shade matches or forcing product CSS.
+ await assertStockCta(cta);assert.equal(current.style.bg,'rgb(217, 208, 197)');assert.equal(current.style.fg,'rgb(94, 86, 77)');assert.equal(current.style.radius,'6px');assert.equal(current.style.outline,'none');
+ const readableContrast=contrast(current.style);assert.ok(readableContrast>=4.7);
+ // Source exact background; use the slightly darker foreground for preserved
+ // readability, never disguise the intentional relative foreground difference.
  const x=Math.floor(r.x),y=Math.floor(r.y),right=Math.ceil(r.x+r.width),bottom=Math.ceil(r.y+r.height);
  const clip={x,y,width:right-x,height:bottom-y};
  const padding={left:r.x-x,top:r.y-y,right:right-r.x-r.width,bottom:bottom-r.y-r.height};
@@ -58,7 +79,7 @@ async function disabledCapture(page,cta,source,width){
  const actual=pngEvidence(file);assert.deepEqual(actual.dimensions,[clip.width,clip.height]);
  assert.deepEqual(await geometry(cta),current);assert.deepEqual(await page.evaluate(()=>({x:scrollX,y:scrollY})),scroll);assert.ok(await cta.isDisabled());
  assert.equal(await cta.evaluate(e=>e===document.activeElement||e.matches(':focus-visible')),false);
- return {node:source.node,source_evidence:source,actual_png:actual,route_template:'/products/<synthetic-published-product>',fixture:'isolated synthetic published product, default natural variant, real stock depleted to zero after initially available, quantity2',state:'out-of-stock native disabled purchase CTA, neutral focus',viewport:[width,900],dpr:1,actual_css_box:r,actual_style:current.style,actual_pixel_clip:clip,actual_edge_padding_css_px:padding,actual_viewport_scroll:scroll,scope:'bounded generic disabled Hết hàng CTA only, exact native integer pixel enclosure; illustrative source product and underlying page excluded, source disabled fill recorded separately, no whole-frame or pixel parity',revision:process.env.GITHUB_SHA||'local'};
+ return {node:source.node,source_evidence:source,actual_png:actual,route_template:'/products/<synthetic-published-product>',fixture:'isolated synthetic published product, default natural variant, real stock depleted to zero after initially available, quantity2',state:'out-of-stock native disabled purchase CTA, neutral focus',viewport:[width,900],dpr:1,actual_css_box:r,actual_style:current.style,actual_disabled_contrast:readableContrast,source_background_exact:true,foreground_readability_residual:'actual #5E564D maintains 4.7:1 contrast; source muted foreground #6F675E yields 3.65:1 on identical background',actual_pixel_clip:clip,actual_edge_padding_css_px:padding,actual_viewport_scroll:scroll,scope:'bounded generic disabled Hết hàng CTA only, exact native integer pixel enclosure; illustrative source product and underlying page excluded, source disabled background exact; intentional darker foreground preserves readable contrast, no whole-frame or pixel parity',revision:process.env.GITHUB_SHA||'local'};
 }
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
@@ -93,8 +114,10 @@ async function disabledCapture(page,cta,source,width){
       const persisted=await product();const published=await staff.put('/api/v1/admin/products/'+id,{data:{...persisted,status:'published',preserve_variants:false}});assert.ok(published.ok(),await published.text());created=true;
     }
     await page.goto(url+'/#/products/'+id);await page.locator('.product-detail h1').waitFor();await waitEnabled(page,'.actions button');
+    await assertAvailableCta(page);
     const summary=await page.locator('.summary').innerText();
     await page.getByRole('button',{name:'Tăng số lượng'}).click();await page.waitForFunction(()=>document.querySelector('#purchase-quantity').value==='2');await waitEnabled(page,'.actions button');
+    await assertAvailableCta(page);
     // Stock changes after the PDP's successful availability read; no route reload.
     await changeStock(0);
     const depleted=await product();assert.equal(depleted.default_variant_id,'natural');assert.equal(depleted.variants.find(v=>v.id==='natural').stock,0);
@@ -126,11 +149,13 @@ async function disabledCapture(page,cta,source,width){
     assert.equal((await product()).variants.find(v=>v.id==='natural').stock,0);
     nativeEvidence.push({...native,actual_authoritative_stock_zero:true,actual_advisory_out_of_stock:true,quantity2_preserved:true,trusted_disabled_pointer_no_effect:true,keyboard_tab_skipped_disabled:true,no_extra_eligibility_or_mutation:true,cart_and_summary_unchanged:true});
     await changeStock(5);await page.getByRole('button',{name:'Kiểm tra lại',exact:true}).click();await waitEnabled(page,'#purchase-quantity');await waitEnabled(page,'.actions button');assert.equal(await page.locator('#purchase-quantity').inputValue(),'2');
+    await assertAvailableCta(page);
     // A page first opened with stock zero must also disable every quantity control.
     await changeStock(0);await page.reload();await page.getByRole('button',{name:'Hết hàng',exact:true}).waitFor();await waitDisabled(page,'#purchase-quantity');
     assert.ok(await page.getByRole('button',{name:'Giảm số lượng'}).isDisabled());assert.ok(await page.getByRole('button',{name:'Tăng số lượng'}).isDisabled());
-    await changeStock(5);await page.getByRole('button',{name:'Kiểm tra lại',exact:true}).click();await waitEnabled(page,'.actions button');await page.getByRole('button',{name:'Thêm vào giỏ',exact:true}).click();await page.getByText('Đã thêm vào giỏ hàng.',{exact:false}).waitFor();
-    assert.deepEqual(errors,[]);nativeEvidence[nativeEvidence.length-1].original_retry_fresh_zero_and_actual_add_pass=true;await page.close();console.log('SF-01/02/03 PASS viewport',width);
+    await assertStockCta(page.getByRole('button',{name:'Hết hàng',exact:true}));
+    await changeStock(5);await page.getByRole('button',{name:'Kiểm tra lại',exact:true}).click();await waitEnabled(page,'.actions button');await assertAvailableCta(page);await page.getByRole('button',{name:'Thêm vào giỏ',exact:true}).click();await page.getByText('Đã thêm vào giỏ hàng.',{exact:false}).waitFor();
+    assert.deepEqual(errors,[]);nativeEvidence[nativeEvidence.length-1].original_retry_fresh_zero_and_actual_add_pass=true;nativeEvidence[nativeEvidence.length-1].fresh_zero_same_stock_only_color=true;nativeEvidence[nativeEvidence.length-1].available_recovery_original_ink_color=true;await page.close();console.log('SF-01/02/03 PASS viewport',width);
   }
   assert.deepEqual(new Set(nativeEvidence.map(n=>n.node)),new Set(['954:3168','954:3311']));assert.equal(nativeEvidence.length,2);
   fs.writeFileSync('pdp-out-of-stock-native-evidence.json',JSON.stringify(nativeEvidence,null,2)+'\n');
