@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {diagnoseReportedError,diagnoseTestResult,mergeDiagnostics,validDiagnostic} from './pilot-diagnostics.mjs';
+import {diagnoseReportedError,diagnoseTestResult,mergeDiagnostics,validDiagnostic,projectIdeasImageReadinessReview,isIdeasLoadedCase} from './pilot-diagnostics.mjs';
 
 const first=message=>diagnoseReportedError({message})[0];
 const result=(status,errors=[],steps=[])=>({status,errors,steps,duration:0});
@@ -103,12 +103,13 @@ const summary=()=>({
   results:[{title:'browse-loaded-desktop',status:'failed',expectedStatus:'passed',durationMs:0,reportedErrorCount:1,diagnostics:[safeObserved]}],
   limitation:'Synthetic summary fixture; no product observation.',
 });
-function runValidator(value){
+function runValidator(value,entry){
   const fixture=mkdtempSync(join(tmpdir(),'grip-pilot-diag-test-'));
   try{
     const directory=join(fixture,'test-results','pilot');
     mkdirSync(directory,{recursive:true});
     writeFileSync(join(directory,'runner-summary.json'),JSON.stringify(value));
+    if(entry)writeFileSync(join(directory,entry.caseId+'.evidence.json'),JSON.stringify(entry));
     return spawnSync(process.execPath,[validator],{cwd:fixture,encoding:'utf8',timeout:10000,maxBuffer:128*1024,
       env:{PILOT_CANDIDATE_SHA:candidate,PILOT_CANDIDATE_TREE:tree,PILOT_REF_TREE:figma}});
   }finally{rmSync(fixture,{recursive:true,force:true});}
@@ -163,5 +164,112 @@ test('actual artifact validator rejects same-total wrong disposition buckets and
     const received=runValidator(value);
     assert.equal(received.status,1);
     assert.match(received.stderr,/Passing runner outcome contradicts observed failures/);
+  }
+});
+
+const syntheticImageReview=()=>{
+  const snapshot={completeDecoded:1,completeZero:0,incomplete:1,connected:2,detached:0,lazy:1,eager:1,other:0};
+  const cohort={started:2,status2xx:1,status3xx:0,status4xx:0,status5xx:0,statusOther:0,finished:1,failed:0};
+  return {schema:1,caseId:'public-ideas-loaded-desktop',functional:'FAIL',network:{blockedExternal:0,blockedMutation:0},
+    checks:[{name:'viewport-images-decoded',passed:false,observed:null,scope:'ui',blockedExternal:0,blockedMutation:0}],
+    imageReadinessReview:{targetCount:2,initial:{...snapshot},final:{...snapshot},decode:{fulfilled:1,rejected:0,pending:1},
+      currentViewportCount:2,newViewportCount:1,retainedViewportCount:1,visibleFallbackCount:1,
+      network:{all:{...cohort},fixtureAsset:{started:1,status2xx:0,status3xx:0,status4xx:0,status5xx:0,statusOther:0,finished:0,failed:0}}}};
+};
+test('Ideas image readiness projector returns only reconciled, copied numeric cohorts for the two failed cases',()=>{
+  for(const caseId of ['public-ideas-loaded-desktop','public-ideas-loaded-mobile']){
+    const e=syntheticImageReview();e.caseId=caseId;e.privatePayload='local synthetic private marker';
+    const projected=projectIdeasImageReadinessReview(e);
+    assert.equal(isIdeasLoadedCase(caseId),true);
+    assert.deepEqual(projected,e.imageReadinessReview);assert.notEqual(projected,e.imageReadinessReview);
+    assert.notEqual(projected.network.all,e.imageReadinessReview.network.all);
+    assert.equal(JSON.stringify(projected).includes('private marker'),false);
+  }
+});
+test('Ideas image readiness review is rejected on unrelated, passed, repeated or guard-altered observations',()=>{
+  const bad=[
+    e=>e.caseId='public-ideas-empty-desktop',
+    e=>e.schema=2,
+    e=>e.functional='PASS_SCOPED',
+    e=>e.checks[0].passed=true,
+    e=>e.checks[0].observed=true,
+    e=>e.checks[0].scope='direct-api',
+    e=>e.checks.push({...e.checks[0]}),
+    e=>e.checks=[],
+    e=>delete e.checks,
+    e=>e.checks[0].blockedExternal=1,
+    e=>e.checks[0].blockedMutation=1,
+    e=>e.network.blockedExternal=1,
+    e=>e.network.blockedMutation=1,
+    e=>delete e.imageReadinessReview,
+    e=>e.imageReadinessReview=null,
+  ];
+  for(const mutate of bad){const e=syntheticImageReview();mutate(e);assert.equal(projectIdeasImageReadinessReview(e),undefined);}
+  assert.equal(isIdeasLoadedCase('public-ideas-loaded-desktop-extra'),false);
+});
+test('Ideas image readiness review fails closed on unknown keys, private strings, nonintegers, bounds and cohort mismatches',()=>{
+  const bad=[
+    r=>r.url='https://example.invalid/synthetic',
+    r=>r.initial.alt='synthetic private marker',
+    r=>r.network.all.rawError='synthetic request failure',
+    r=>r.network.fixtureAsset.identifier='synthetic-id',
+    r=>delete r.final.detached,
+    r=>r.targetCount=0,
+    r=>r.targetCount=10000,
+    r=>r.initial.lazy='1',
+    r=>r.currentViewportCount=1.25,
+    r=>r.visibleFallbackCount=-1,
+    r=>r.decode.pending=10000,
+    r=>r.decode.pending=Infinity,
+    r=>r.initial.incomplete=0,
+    r=>r.final.detached=1,
+    r=>r.final.lazy=2,
+    r=>{r.final.completeDecoded=2;r.final.incomplete=0;},
+    r=>r.decode.rejected=1,
+    r=>r.currentViewportCount=1,
+    r=>{r.currentViewportCount=3;r.retainedViewportCount=3;r.newViewportCount=0;},
+    r=>r.network.all.status4xx=2,
+    r=>r.network.all.failed=2,
+    r=>r.network.fixtureAsset.status2xx=2,
+    r=>r.network.fixtureAsset.started=3,
+  ];
+  for(const mutate of bad){const e=syntheticImageReview();mutate(e.imageReadinessReview);assert.equal(projectIdeasImageReadinessReview(e),undefined);}
+});
+
+function scopedImageEvidence(caseId='public-ideas-loaded-desktop'){
+  const planned=JSON.parse(readFileSync(new URL('./approved-cases.json',import.meta.url),'utf8')).cases.find(item=>item.id===caseId);
+  return {...syntheticImageReview(),caseId,candidateSha:candidate,candidateTree:tree,referenceTree:figma,
+    lane:planned.lane,nodeId:planned.node,srs:planned.srs,fixture:planned.fixture,
+    visual:'FIXTURE_BLOCKED',accessibility:'UNTESTED',viewport:planned.viewport,
+    capture:null,reference:null,comparison:null,axe:[],blockReason:'REFERENCE_OR_CAPTURE_UNAVAILABLE',
+    browser:{name:'chromium',version:'synthetic'}};
+}
+function scopedImageRunner(caseId){
+  const diagnosis={category:'HARNESS_EVIDENCE_REVIEW',phase:'harness',signal:'error-message'};
+  return {...summary(),runnerErrors:0,runnerDiagnostics:[],
+    results:[{title:caseId,status:'failed',expectedStatus:'passed',durationMs:0,reportedErrorCount:1,diagnostics:[diagnosis]}]};
+}
+test('actual artifact validator accepts bounded Ideas failure cohorts without changing the scoped failed check',()=>{
+  for(const caseId of ['public-ideas-loaded-desktop','public-ideas-loaded-mobile']){
+    const entry=scopedImageEvidence(caseId),received=runValidator(scopedImageRunner(caseId),entry);
+    assert.equal(received.status,0,received.stderr);
+    assert.match(received.stdout,/Validated bounded synthetic UI evidence/);
+  }
+});
+test('actual artifact validator rejects unknown or unsafe Ideas cohorts without printing private marker',()=>{
+  const marker='DUMMY_IMAGE_READINESS_PRIVATE_MARKER';
+  const invalid=[
+    e=>e.imageReadinessReview.network.all.url=marker,
+    e=>e.imageReadinessReview.initial.completeDecoded=marker,
+    e=>e.imageReadinessReview.decode.pending=2,
+    e=>e.imageReadinessReview.targetCount=10000,
+    e=>e.checks.push({...e.checks[0]}),
+    e=>e.network.blockedExternal=1,
+    e=>{e.checks[0].passed=true;e.functional='PASS_SCOPED';},
+  ];
+  for(const mutate of invalid){
+    const entry=scopedImageEvidence();mutate(entry);const received=runValidator(scopedImageRunner(entry.caseId),entry);
+    assert.equal(received.error,undefined);assert.equal(received.status,1);
+    assert.ok(!received.stdout.includes(marker)&&!received.stderr.includes(marker));
   }
 });

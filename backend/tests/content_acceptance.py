@@ -184,3 +184,67 @@ assert_discovery(row['id'],slug,control=control)
 print('PASS own CMS staff detail: working revision and ordered blocks through existing lifecycle; unchanged owned synthetic media bytes and MIME.',flush=True)
 print('PASS public Content discovery lifecycle: unique published identity, curated placement, unchanged live snapshot during invalid working edit, queued publication snapshot, draft/unpublished/archived exclusion with published control.')
 print('PASS: guarded Content CMS; private draft; controlled taxonomy; bounded media upload and live-only media access; revision, unique slug; published snapshot; valid/invalid product and related references; curation; scheduled revisions + cancellation; expired visibility; non-destructive archive')
+
+# CNT-BLK-003: pure block reordering on an isolated real Content item.
+# Distinct values in repeated paragraph kinds catch order loss, kind-keyed
+# collapsing, or duplicate synthesis. No other editorial fields are changed.
+order_slug='block-order-'+uuid.uuid4().hex[:12]
+original_blocks=[
+ {'kind':'heading','value':'Reorder heading'},
+ {'kind':'paragraph','value':'Distinct paragraph one'},
+ {'kind':'callout','value':'Distinct callout'},
+ {'kind':'paragraph','value':'Distinct paragraph two'},
+ {'kind':'paragraph','value':'Distinct paragraph three'},
+]
+order_doc={'slug':order_slug,'kind':'article','title':'Synthetic block ordering',
+ 'summary':'Independent ordered composition fixture.','tags':[tag],
+ 'seo_title':'Synthetic ordering SEO','seo_description':'Synthetic ordering SEO summary.',
+ 'blocks':original_blocks}
+order_created=req(staff,'POST','/admin/content',order_doc)
+order_id=order_created['id'];order_target='/admin/content/'+order_id;order_detail='/content/'+order_slug
+def order_staff_readback(ack):
+ actual=req(staff,'GET',order_target)
+ assert actual==ack
+ rows=[r for r in req(staff,'GET','/admin/content') if r['id']==order_id or r['slug']==order_slug]
+ assert rows==[ack]
+def order_public_readback(expected):
+ assert req(public,'GET',order_detail)==expected
+ rows=[r for r in discovery_list() if r['id']==order_id or r['slug']==order_slug]
+ assert rows==[expected]
+assert order_created['status']=='draft' and order_created['has_draft_changes'] is True
+assert all(order_created[k]==v for k,v in order_doc.items())
+order_staff_readback(order_created)
+req(public,'GET',order_detail,expected=404);assert_discovery(order_id,order_slug)
+order_initial=req(staff,'POST',order_target+'/publish',{'revision':order_created['revision']})
+assert order_initial['revision']==order_created['revision']+1 and order_initial['status']=='published' and order_initial['has_draft_changes'] is False
+assert all(order_initial[k]==v for k,v in order_doc.items())
+order_staff_readback(order_initial)
+old_public={'id':order_id,**order_doc,'featured_rank':None}
+order_public_readback(old_public)
+
+permutation=[3,4,1,0,2]
+assert sorted(permutation)==list(range(len(original_blocks))) and all(i!=j for i,j in enumerate(permutation))
+reordered_blocks=[original_blocks[i] for i in permutation]
+block_keys=lambda items:sorted(json.dumps(b,sort_keys=True,ensure_ascii=False) for b in items)
+assert reordered_blocks!=original_blocks and block_keys(reordered_blocks)==block_keys(original_blocks)
+changed_order_doc={**order_doc,'blocks':reordered_blocks}
+order_saved=req(staff,'PUT',order_target,{**changed_order_doc,'revision':order_initial['revision']})
+assert order_saved['revision']==order_initial['revision']+1 and order_saved['has_draft_changes'] is True
+assert all(order_saved[k]==v for k,v in changed_order_doc.items())
+# A draft-only reorder may change update metadata and dirty/revision, but not
+# the live order timestamp, schedule, identity or any non-block staff field.
+save_mutable={'revision','has_draft_changes','blocks','updated_at'}
+assert {k:v for k,v in order_saved.items() if k not in save_mutable}=={k:v for k,v in order_initial.items() if k not in save_mutable}
+order_staff_readback(order_saved)
+order_public_readback(old_public)
+
+order_published=req(staff,'POST',order_target+'/publish',{'revision':order_saved['revision']})
+assert order_published['revision']==order_saved['revision']+1 and order_published['status']=='published' and order_published['has_draft_changes'] is False
+assert all(order_published[k]==v for k,v in changed_order_doc.items())
+publish_mutable={'revision','has_draft_changes','updated_at','live_order_at'}
+assert {k:v for k,v in order_published.items() if k not in publish_mutable}=={k:v for k,v in order_saved.items() if k not in publish_mutable}
+order_staff_readback(order_published)
+new_public={**old_public,'blocks':reordered_blocks}
+order_public_readback(new_public)
+assert block_keys(order_published['blocks'])==block_keys(old_public['blocks'])
+print('PASS CNT-BLK-003 actual pure block reorder: repeated kinds/distinct values, exact revision save, staff detail/inventory, prior live detail/discovery unchanged until explicit publish, new exact order with same blocks and no other editorial changes.',flush=True)
