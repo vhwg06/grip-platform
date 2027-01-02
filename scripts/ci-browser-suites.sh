@@ -93,6 +93,12 @@ retain_wave16_evidence() {
                 named-empty-390-source.png named-empty-390-actual.png
                 named-empty-native-evidence.json
             ) ;;
+        tests/commerce/checkout_stages_visual_browser.py)
+            component=checkout-accepted-terms
+            files=(
+                1113-1239-source-accepted-terms.png 1113-1239-actual-accepted-terms.png 1113-1239-terms-native.json
+                1113-1274-source-accepted-terms.png 1113-1274-actual-accepted-terms.png 1113-1274-terms-native.json
+            ) ;;
         tests/storefront-qa-repair.cjs)
             component=pdp-out-of-stock
             files=(
