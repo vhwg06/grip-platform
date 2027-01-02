@@ -17,6 +17,26 @@ def no_moderate(p):
   expect(p.get_by_role('button',name=t,exact=True)).to_have_count(0)
 def login(p,role):
  p.locator('input[type=email]:visible').fill(os.environ['QA_'+role+'_EMAIL']);p.locator('input[type=password]:visible').fill(os.environ['QA_'+role+'_PASSWORD']);p.get_by_role('button',name='Đăng nhập',exact=True).click()
+def denied_ui(p):
+ expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá',exact=True)).to_have_count(0)
+ expect(p.locator('.review-queue-empty, article.queue-row, .moderation-event')).to_have_count(0)
+ expect(p.get_by_role('button',name='Xem đánh giá',exact=True)).to_have_count(0);no_moderate(p)
+def observe_review_request(r,observed):
+ path=urlsplit(r.url).path
+ if path=='/api/v1/admin/engagement/reviews' or path.startswith('/api/v1/admin/engagement/reviews/'):observed.append(True)
+def denied_login_shell(p):
+ observed=[]
+ def listener(r):observe_review_request(r,observed)
+ p.on('request',listener)
+ try:
+  with p.expect_response(lambda r:r.request.method=='GET' and urlsplit(r.url).path=='/api/v1/admin/session') as session:
+   p.goto(W+'/#/admin/reviews')
+  assert session.value.status==401
+  expect(p.get_by_role('heading',name='Đăng nhập quản trị',exact=True)).to_be_visible()
+  assert p.url==W+'/#/admin/reviews'
+  expect(p.get_by_role('navigation',name='Nghiệp vụ quản trị',exact=True)).to_have_count(0)
+  denied_ui(p);assert observed==[]
+ finally:p.remove_listener('request',listener)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox'])
  all_writes=[]
@@ -25,6 +45,8 @@ with sync_playwright() as pw:
  for w,h in ((390,600),(720,620),(1440,900)):
   c=b.new_context(viewport={'width':w,'height':h});p=c.new_page();p.set_default_timeout(15000);guard(p)
   assert c.request.get(A+'/admin/engagement/reviews?state=pending').status==401
+  denied_login_shell(p)
+  rows.append({'case':'ENG-ADM-001 guest moderation boundary','width':w,'actual_admin_session_401':True,'actual_admin_sign_in_shell':True,'no_moderation_mount_or_request':True})
   p.goto(W+'/#/products/moc');section=p.locator('.review.review-empty');expect(section).to_be_visible()
   expect(section.get_by_text('Chưa có đánh giá được hiển thị.',exact=True)).to_be_visible()
   expect(section.get_by_text('Nội dung sẽ xuất hiện sau khi có đánh giá được duyệt.',exact=True)).to_be_visible()
@@ -45,7 +67,36 @@ with sync_playwright() as pw:
   expect(empty).to_be_visible();no_write(p);no_score(p);fit(p)
   assert c.request.get(A+'/admin/engagement/reviews?state=pending').status==401
   rows.append({'width':w,'state':'guest_to_ordinary_reviews','empty_card':rect(empty),'exact_sign_in_return':True,'eligible':False,'already_submitted':False,'write_cta':False,'admin_boundary':401})
-  p.get_by_role('link',name='← Sản phẩm',exact=True).click();p.wait_for_url('**/#/products/moc');c.close()
+  p.get_by_role('link',name='← Sản phẩm',exact=True).click();p.wait_for_url('**/#/products/moc')
+  denied_login_shell(p)
+  # The customer remains authenticated to the public account, but is not a moderator.
+  assert c.request.get(A+'/engagement/products/moc/eligibility').json()==elig
+  assert c.request.get(A+'/admin/engagement/reviews?state=pending').status==401
+  rows.append({'case':'ENG-ADM-001 ordinary customer moderation boundary','width':w,'actual_admin_session_401':True,'actual_admin_sign_in_shell':True,'customer_session_unchanged':True,'no_moderation_mount_or_request':True})
+  c.close()
+ for w,h in ((390,620),(1440,900)):
+  c=b.new_context(viewport={'width':w,'height':h});p=c.new_page();p.set_default_timeout(15000);guard(p)
+  denied_login_shell(p)
+  observed=[]
+  def listener(r):observe_review_request(r,observed)
+  p.on('request',listener)
+  try:
+   login(p,'SUPPORT');p.wait_for_url('**/#/admin/customers')
+   expect(p.get_by_role('heading',name='Khách hàng',exact=True)).to_be_visible()
+   nav=p.get_by_role('navigation',name='Nghiệp vụ quản trị',exact=True)
+   expect(nav.get_by_role('link')).to_have_count(1);expect(nav.get_by_role('link',name='Khách hàng',exact=True)).to_have_attribute('href','#/admin/customers')
+   session=c.request.get(A+'/admin/session');assert session.status==200 and session.json()['role']=='support'
+   assert c.request.get(A+'/admin/engagement/reviews?state=pending').status==403
+   # Actual same-document protected deep link, not a fabricated permission state.
+   p.goto(W+'/#/admin/reviews');p.wait_for_url('**/#/admin/reviews')
+   expect(p.get_by_role('heading',name='Không có quyền truy cập',exact=True)).to_be_visible()
+   expect(p.get_by_text('Nhân viên hỗ trợ chỉ được xem hồ sơ khách hàng.',exact=True)).to_be_visible()
+   expect(nav.get_by_role('link')).to_have_count(1);expect(nav.get_by_role('link',name='Đánh giá',exact=True)).to_have_count(0)
+   denied_ui(p);assert observed==[]
+   assert c.request.get(A+'/admin/engagement/reviews?state=pending').status==403
+   rows.append({'case':'ENG-ADM-001 support moderation boundary','width':w,'actual_support_session':True,'customers_only_navigation':True,'actual_deep_link_denied':True,'actual_queue_api_403':True,'no_moderation_mount_or_request':True})
+  finally:p.remove_listener('request',listener)
+  c.close()
  for w,h in ((390,620),(720,520),(1440,900)):
   c=b.new_context(viewport={'width':w,'height':h});p=c.new_page();p.set_default_timeout(15000);guard(p)
   p.goto(W+'/#/admin');login(p,'STAFF');p.get_by_text('QA admin',exact=True).wait_for()

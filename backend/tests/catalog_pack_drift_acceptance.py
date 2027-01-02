@@ -1,5 +1,5 @@
 """R10 actual stable Master Pack projection through fixed, dimensional and explicit assignment paths."""
-import os,sys,uuid,json,urllib.request,urllib.error,http.cookiejar
+import os,sys,uuid,json,urllib.request,urllib.error,urllib.parse,http.cookiejar
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'frontend/tests'))
 from qa5_pack_fixture import seed
@@ -106,3 +106,50 @@ assert order['items'][0]['quantity']==2 and order['total_vnd']==240000
 assert call(customer,'GET',path)['quotations'][0]['lines']==historic
 receipt=call(customer,'GET','/orders/'+old_order['id']+'/receipt');line_check(receipt['items'][0],'Bộ 4 QA',4)
 print('PASS stable current Pack ID fixed/dimensional/assigned precedence, warm cache/public/resolve/preview/staff, isolated label and quantity mutations, direct order, stale quote conflict, B2B ack and immutable history',flush=True)
+
+# ORD-SNP-002: mutate only the existing historical dimensional model after
+# all old Pack, direct order and B2B assertions. Current Catalog is not
+# purchase-time authority, including when it is explicitly discontinued.
+historical_path='/orders/'+old_order['id']
+historical_order=call(customer,'GET',historical_path)
+historical_list=call(customer,'GET','/orders')
+historical_fulfillment=call(customer,'GET',historical_path+'/fulfillment')
+assert historical_order==old_order and any(o==historical_order for o in historical_list)
+assert receipt['items']==old_order['items'] and receipt['snapshot']==old_order['checkout_snapshot'] and receipt['total_vnd']==old_order['total_vnd']
+historic_pid,historic_slug,historic_vid,_=dim
+root='/admin/products/'+historic_pid
+typed=call(staff,'GET',root+'/typed-variants')
+before_variant=next(v for v in typed['variants'] if v['variant_id']==historic_vid)
+assert before_variant['price_vnd']==120000 and before_variant['active']
+call(staff,'PUT',root+'/typed-variants/'+historic_vid,{'revision':typed['revision'],'price_vnd':150000})
+fresh=next(p for p in call(staff,'GET','/admin/products') if p['id']==historic_pid)
+assert fresh['status']=='published' and fresh['name']==old_order['items'][0]['name'] and fresh['slug']==historic_slug
+new_title=fresh['name']+' QA giá hiện tại'
+body={k:fresh[k] for k in ('id','name','slug','category','description','price_vnd','stock','image','revision','default_variant_id')}
+call(staff,'PUT',root,{**body,'name':new_title,'preserve_variants':True,'status':'published','variants':[]})
+public=call(guest,'GET','/catalog/products/'+historic_slug)
+assert public['model']['id']==historic_pid and public['model']['name']==new_title and public['model']['price_vnd']==150000
+current_variant=next(v for v in public['variants'] if v['id']==historic_vid)
+assert current_variant['price_vnd']==150000 and current_variant['sku']==old_order['items'][0]['sku']
+line_check(current_variant,'Bộ tên mới QA',6)
+assert call(customer,'GET',historical_path)==historical_order
+assert call(customer,'GET',historical_path+'/receipt')==receipt
+# Published -> archived is the ordinary terminal lifecycle transition;
+# preserve variants and use a fresh revision of this exact synthetic model.
+fresh=next(p for p in call(staff,'GET','/admin/products') if p['id']==historic_pid)
+assert fresh['status']=='published' and fresh['name']==new_title
+catalog_query=urllib.parse.urlencode({'q':new_title,'page':1,'limit':12})
+assert any(p['id']==historic_pid for p in call(guest,'GET','/catalog/products?'+catalog_query)['items'])
+body={k:fresh[k] for k in ('id','name','slug','category','description','price_vnd','stock','image','revision','default_variant_id')}
+call(staff,'PUT',root,{**body,'preserve_variants':True,'status':'archived','variants':[]})
+archived=next(p for p in call(staff,'GET','/admin/products') if p['id']==historic_pid)
+assert archived['status']=='archived' and archived['name']==new_title and archived['slug']==historic_slug
+assert call(guest,'GET','/catalog/products/'+historic_slug,want=404)=={'error':'Không tìm thấy.'}
+assert all(p['id']!=historic_pid for p in call(guest,'GET','/catalog/products?'+catalog_query)['items'])
+assert call(customer,'GET',historical_path)==historical_order
+assert call(customer,'GET','/orders')==historical_list
+assert call(customer,'GET',historical_path+'/fulfillment')==historical_fulfillment
+assert call(customer,'GET',historical_path+'/receipt')==receipt
+assert historical_order['items'][0]['unit_price_vnd']==120000 and historical_order['items'][0]['name']!=new_title
+line_check(historical_order['items'][0],'Bộ 4 QA',4)
+print('PASS ORD-SNP-002: real Catalog renamed/repriced and terminal archived/public unavailable; own historical Order/list/fulfillment/receipt exactly unchanged, no additional Order',flush=True)
