@@ -133,8 +133,21 @@ def cancel_capture(browser,p,first,second):
    btn=card.get_by_role('button',name=label,exact=True)
    expect(btn).to_be_visible();expect(btn).to_be_enabled()
   assert card.locator('a,img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas').count()==0
-  allowed=' '.join(['Đã lên lịch',schedule_text,'Bản hiện tại giữ nguyên cho đến thời điểm thực thi.','Hủy lịch','Hủy lịch xuất bản và gỡ đang chờ?','Xác nhận hủy lịch','Giữ lịch'])
-  assert ' '.join(card.inner_text().split())==allowed
+  # Inline browser innerText may concatenate adjacent children without a
+  # separator. Verify the complete ordered DOM leaves independently of that
+  # layout-dependent separator; reject any extra text/element, even hidden.
+  expected_leaves=['Đã lên lịch',schedule_text,'Bản hiện tại giữ nguyên cho đến thời điểm thực thi.','Hủy lịch','Hủy lịch xuất bản và gỡ đang chờ?','Xác nhận hủy lịch','Giữ lịch']
+  exact=card.evaluate("""(e,expected)=>{
+   const top=[...e.children],sub=top[4]?[...top[4].children]:[];
+   const topOK=top.map(n=>n.tagName).join(',')==='B,P,SMALL,BUTTON,DIV';
+   const subOK=sub.map(n=>n.tagName).join(',')==='P,BUTTON,BUTTON';
+   const noRaw=n=>[...n.childNodes].every(c=>c.nodeType!==Node.TEXT_NODE||!c.textContent.trim());
+   const containersOK=topOK&&subOK&&noRaw(e)&&noRaw(top[4]);
+   const norm=s=>s.replace(/\\s+/g,' ').trim();
+   const leaves=top.slice(0,4).concat(sub);
+   return {topOK,subOK,containersOK,leafCount:leaves.length,leafExact:leaves.map((n,i)=>n.childElementCount===0&&norm(n.innerText)===expected[i]&&norm(n.textContent)===expected[i])};
+  }""",expected_leaves)
+  assert exact['topOK'] and exact['subOK'] and exact['containersOK'] and exact['leafCount']==7 and exact['leafExact']==[True]*7,exact
   p.mouse.move(0,0);card.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
   p.evaluate('document.fonts.ready');box=card.bounding_box();assert box
   clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}

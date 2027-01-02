@@ -266,7 +266,12 @@ with sync_playwright() as pw:
     assert event['action']==('approve' if approved else 'reject') and event['reason']==(None if approved else 'off_topic')
     assert event['prior_state']=='pending' and event['new_state']==state and isinstance(event['actor_id'],str) and bool(event['actor_id'].strip())
     event_panel=detail.locator('.moderation-event');expect(event_panel).to_have_count(1)
-    expect(event_panel.locator('p').first).to_have_text('Phê duyệt' if approved else 'Từ chối · Không liên quan')
+    event_header=event_panel.locator('p').first
+    # The compiled Svelte conditional text adjoins the strong element
+    # without a leading space; verify action and reason exactly.
+    expect(event_header.locator('strong')).to_have_text('Phê duyệt' if approved else 'Từ chối')
+    expect(event_header).to_have_text('Phê duyệt' if approved else 'Từ chối· Không liên quan')
+    assert event_header.evaluate("e=>Array.from(e.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()")==('' if approved else '· Không liên quan')
     # The actor ID is a canonical synthetic staff value. Evaluate equality
     # in-browser as a boolean; never append the value to result data/logs.
     assert event_panel.locator('p').nth(1).evaluate('(e,actor)=>e.textContent.trim()==="Mã người kiểm duyệt: "+actor',event['actor_id'])
