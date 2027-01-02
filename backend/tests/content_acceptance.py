@@ -248,3 +248,62 @@ new_public={**old_public,'blocks':reordered_blocks}
 order_public_readback(new_public)
 assert block_keys(order_published['blocks'])==block_keys(old_public['blocks'])
 print('PASS CNT-BLK-003 actual pure block reorder: repeated kinds/distinct values, exact revision save, staff detail/inventory, prior live detail/discovery unchanged until explicit publish, new exact order with same blocks and no other editorial changes.',flush=True)
+
+# CNT-TAX-003: semantic kind and discovery taxonomy are independent fields.
+# Reuse the earlier staff-approved synthetic tag, not a new taxonomy mutation.
+semantic_kinds=('article','guide','landing')
+tax_before=req(staff,'GET','/admin/content/taxonomy')
+assert req(public,'GET','/content-taxonomy')==tax_before
+assert tag in tax_before and set(semantic_kinds).isdisjoint(tax_before)
+tax_key=uuid.uuid4().hex[:12]
+tax_staff_before=req(staff,'GET','/admin/content')
+tax_public_before=discovery_list()
+def tax_document(kind,slug_suffix,tags):
+ return {'slug':'kind-tax-'+tax_key+'-'+slug_suffix,'kind':kind,'title':'Synthetic semantic taxonomy '+slug_suffix,
+  'summary':'Isolated current kind and approved discovery tag fixture.','tags':tags,
+  'blocks':[{'kind':'paragraph','value':'Synthetic semantic body '+slug_suffix}],'seo_title':'','seo_description':''}
+def tax_rejected(d,error):
+ req(public,'GET','/content/'+d['slug'],expected=404)
+ reject=req(staff,'POST','/admin/content',d,422)
+ assert reject=={'error':error}
+ assert req(staff,'GET','/admin/content')==tax_staff_before
+ assert discovery_list()==tax_public_before
+ assert req(staff,'GET','/admin/content/taxonomy')==tax_before and req(public,'GET','/content-taxonomy')==tax_before
+ req(public,'GET','/content/'+d['slug'],expected=404)
+# In both directions valid other fields cannot silently coerce a taxonomy
+# label into a type or an unapproved type code into a discovery tag.
+tax_rejected(tax_document(tag,'kind-is-tag',[tag]),'Loại, tiêu đề, slug hoặc giới thiệu không hợp lệ.')
+for semantic in semantic_kinds:
+ tax_rejected(tax_document(semantic,'tag-'+semantic,[semantic]),'Phân loại chưa được quản trị phê duyệt hoặc trùng lặp.')
+published_tax=[]
+for semantic in semantic_kinds:
+ d=tax_document(semantic,semantic,[tag])
+ row=req(staff,'POST','/admin/content',d)
+ path='/admin/content/'+row['id'];public_path='/content/'+d['slug']
+ assert row['status']=='draft' and row['has_draft_changes'] is True and all(row[k]==v for k,v in d.items())
+ assert req(staff,'GET',path)==row
+ assert [r for r in req(staff,'GET','/admin/content') if r['id']==row['id'] or r['slug']==d['slug']]==[row]
+ req(public,'GET',public_path,expected=404)
+ assert_discovery(row['id'],d['slug'])
+ live=req(staff,'POST',path+'/publish',{'revision':row['revision']})
+ assert live['id']==row['id'] and live['revision']==row['revision']+1 and live['status']=='published' and live['has_draft_changes'] is False
+ assert all(live[k]==v for k,v in d.items())
+ assert req(staff,'GET',path)==live
+ assert [r for r in req(staff,'GET','/admin/content') if r['id']==live['id'] or r['slug']==d['slug']]==[live]
+ expected={'id':live['id'],**d,'featured_rank':None}
+ assert req(public,'GET',public_path)==expected
+ assert [r for r in discovery_list() if r['id']==live['id'] or r['slug']==d['slug']]==[expected]
+ published_tax.append((live,expected))
+assert len({r['id'] for r,_ in published_tax})==len({r['slug'] for r,_ in published_tax})==3
+assert [r['kind'] for r,_ in published_tax]==list(semantic_kinds) and all(r['tags']==[tag] for r,_ in published_tax)
+staff_after=req(staff,'GET','/admin/content');public_after=discovery_list()
+new_ids={r['id'] for r,_ in published_tax}
+assert [r for r in staff_after if r['id'] not in new_ids]==tax_staff_before
+assert [r for r in public_after if r['id'] not in new_ids]==tax_public_before
+assert len(staff_after)==len(tax_staff_before)+3 and len(public_after)==len(tax_public_before)+3
+for row,expected in published_tax:
+ assert [r for r in staff_after if r['id']==row['id'] or r['slug']==row['slug']]==[row]
+ assert [r for r in public_after if r['id']==row['id'] or r['slug']==row['slug']]==[expected]
+ assert req(public,'GET','/content/'+row['slug'])==expected
+assert req(staff,'GET','/admin/content/taxonomy')==tax_before and req(public,'GET','/content-taxonomy')==tax_before
+print('PASS CNT-TAX-003 actual article/guide/landing each retain same approved discovery tag and distinct semantic kind through exact staff/public detail/discovery; reciprocal invalid kind/tag422 immutable authority; no taxonomy mutation.',flush=True)

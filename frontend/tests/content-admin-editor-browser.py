@@ -102,19 +102,37 @@ def degraded_capture(browser,page,width):
   assert page.evaluate('devicePixelRatio')==1 and '/#/content/' in page.url
   single=page.locator('.commerce-section').nth(0)
   warning=single.locator('.degraded')
-  expect(warning).to_be_visible();expect(warning).to_have_text('Gợi ý sản phẩm hiện không khả dụng.')
-  assert warning.evaluate("""e=>e.tagName==='P'&&e.childElementCount===0&&!e.hasAttribute('role')&&e.innerText.trim()==='Gợi ý sản phẩm hiện không khả dụng.'&&e.textContent.trim()==='Gợi ý sản phẩm hiện không khả dụng.'""")
+  expect(warning).to_be_visible()
+  primary='Gợi ý sản phẩm hiện không khả dụng.'
+  if width==1440:
+   # The actual archive fixture has a genuine later narrative paragraph.
+   # Validate both known leaves, no hidden/unexpected content, same generic box.
+   expect(warning.locator(':scope > .article-product-unavailable-title')).to_have_text(primary)
+   expect(warning.locator(':scope > .article-product-unavailable-note')).to_have_text('Nội dung chính vẫn tiếp tục bên dưới.')
+   expect(warning.locator(':scope > .article-product-unavailable-note')).to_be_visible()
+   assert warning.evaluate("""e=>{const leaves=[...e.children],expected=['Gợi ý sản phẩm hiện không khả dụng.','Nội dung chính vẫn tiếp tục bên dưới.'];
+    return e.tagName==='DIV'&&e.classList.contains('article-product-unavailable')&&e.classList.contains('continues')&&!e.hasAttribute('role')&&
+    leaves.length===2&&leaves.every((n,i)=>n.tagName==='P'&&n.childElementCount===0&&n.innerText.trim()===expected[i]&&n.textContent.trim()===expected[i])&&
+    [...e.childNodes].every(n=>n.nodeType!==Node.TEXT_NODE||!n.textContent.trim())}""")
+  else:
+   # Preserve the original mobile grammar and exact primary text.
+   expect(warning).to_have_text(primary)
+   assert warning.evaluate("""e=>e.tagName==='P'&&e.childElementCount===0&&!e.hasAttribute('role')&&e.innerText.trim()==='Gợi ý sản phẩm hiện không khả dụng.'&&e.textContent.trim()==='Gợi ý sản phẩm hiện không khả dụng.'""")
   expect(single.locator('.catalog-card, button, a')).to_have_count(0)
   page.mouse.move(0,0);warning.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
   page.evaluate('document.fonts.ready')
   box=warning.bounding_box();assert box
   clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}
   assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=canvas[0] and clip['y']+clip['height']<=canvas[1],(box,clip)
-  assert warning.evaluate("""e=>{const r=e.getBoundingClientRect();return [[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,r.bottom-12],[r.right-12,r.bottom-12],[r.x+r.width/2,r.y+r.height/2]].every(([x,y])=>e===document.elementFromPoint(x,y))}""")
+  if width==1440:
+   assert box['width']==580 and box['height']==96,(box,clip)
+   assert warning.evaluate("""e=>{const r=e.getBoundingClientRect(),parent=e.parentElement.getBoundingClientRect(),css=getComputedStyle(e);return r.x===parent.x&&css.backgroundColor==='rgb(241, 236, 228)'&&css.borderRadius==='10px'&&[[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,r.bottom-12],[r.right-12,r.bottom-12],[r.x+r.width/2,r.y+r.height/2]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)))}""")
+  else:
+   assert warning.evaluate("""e=>{const r=e.getBoundingClientRect();return [[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,r.bottom-12],[r.right-12,r.bottom-12],[r.x+r.width/2,r.y+r.height/2]].every(([x,y])=>e===document.elementFromPoint(x,y))}""")
   m=warning.evaluate("""e=>{const s=getComputedStyle(e);return {bg:s.backgroundColor,fg:s.color,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,padding:s.padding}}""")
   out=f'cms-degraded-product-{width}-actual.png';page.screenshot(path=out,clip=clip,animations='disabled');ap=version_png(out)
   assert ap['dimensions']==[clip['width'],clip['height']]
-  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':sp,'actual_png':ap,'viewport':list(canvas),'dpr':1,'route_template':'/content/<synthetic-article>','fixture':'isolated published synthetic article referencing own genuinely terminal archived Catalog product','state':'actual public unavailable single product reference, body and separate eligible mixed control retained','actual_css_box':box,'actual_pixel_clip':clip,'scroll':page.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':m,'scope':'generic warning leaf only, no hero/product cards/item/related content or surrounding frame; source illustrative copy/reassurance and dimensions/radius may differ','revision':os.environ.get('GITHUB_SHA','local')}
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':sp,'actual_png':ap,'viewport':list(canvas),'dpr':1,'route_template':'/content/<synthetic-article>','fixture':'isolated published synthetic article referencing own genuinely terminal archived Catalog product','state':'actual public unavailable single product reference, body and separate eligible mixed control retained','actual_css_box':box,'actual_pixel_clip':clip,'scroll':page.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':m,'scope':'generic warning card only; desktop true later narrative reassurance and bounded start-aligned component, mobile original primary leaf; source paired right-column composition differs; no hero/product cards/item/related or surrounding frame','revision':os.environ.get('GITHUB_SHA','local')}
  finally:
   page.set_viewport_size(original);page.evaluate('s=>window.scrollTo(s.x,s.y)',initial_scroll)
 
@@ -798,6 +816,16 @@ with sync_playwright() as pw:
  assert landing_staff['has_draft_changes'] is False and landing_staff['blocks']==landing_doc['blocks']
  landing_live=guest_json(landing_public_path)
  assert landing_live['id']==landing_staff['id'] and landing_live['kind']=='landing' and landing_live['blocks']==landing_doc['blocks']
+ # Negative control for the desktop reassurance: an actual Article whose
+ # unavailable reference is terminal, with no later narrative to promise.
+ terminal_doc={**landing_doc,'kind':'article','title':'Synthetic final Catalog reference '+key,'slug':'cnt-final-reference-'+key,
+  'blocks':[{'kind':'paragraph','value':'Synthetic preceding article body '+key},{'kind':'product','value':target_id}]}
+ terminal_row=staff_json('POST','/admin/content',terminal_doc);terminal_staff_path='/admin/content/'+terminal_row['id']
+ terminal_public_path='/content/'+terminal_row['slug']
+ terminal_staff=staff_json('POST',terminal_staff_path+'/publish',{'revision':terminal_row['revision']})
+ assert terminal_staff['status']=='published' and terminal_staff['revision']==terminal_row['revision']+1 and terminal_staff['has_draft_changes'] is False
+ terminal_live=guest_json(terminal_public_path)
+ assert terminal_live['id']==terminal_staff['id'] and terminal_live['kind']=='article' and terminal_live['blocks']==terminal_doc['blocks']
  # The real public detail uses this same current discovery collection. Keep
  # the entire editorial projection and unique parent identity stable through
  # the independent Catalog archive, not just the direct detail JSON.
@@ -855,7 +883,12 @@ with sync_playwright() as pw:
      assert_card(group.locator('.catalog-card').nth(1),control_catalog,control_price)
      expect(sections.locator('.degraded')).to_have_count(0)
     else:
-     expect(single.locator('.degraded')).to_have_text('Gợi ý sản phẩm hiện không khả dụng.')
+     if width==1440:
+      expect(single.locator('.degraded .article-product-unavailable-title')).to_have_text('Gợi ý sản phẩm hiện không khả dụng.')
+      expect(single.locator('.degraded .article-product-unavailable-note')).to_have_text('Nội dung chính vẫn tiếp tục bên dưới.')
+      expect(single.locator('.degraded .article-product-unavailable-note')).to_be_visible()
+     else:
+      expect(single.locator('.degraded')).to_have_text('Gợi ý sản phẩm hiện không khả dụng.')
      expect(single.locator('.degraded')).to_be_visible()
      expect(single.locator('.catalog-card, button, a')).to_have_count(0)
      expect(group.locator('.catalog-card')).to_have_count(1)
@@ -920,6 +953,8 @@ with sync_playwright() as pw:
   stable_withdrawal()
   assert staff_json('GET',landing_staff_path)==landing_staff and guest_json(landing_public_path)==landing_live
   assert [r for r in withdrawal_discovery if r['id']==landing_live['id'] or r['slug']==landing_live['slug']]==[landing_live]
+  assert staff_json('GET',terminal_staff_path)==terminal_staff and guest_json(terminal_public_path)==terminal_live
+  assert [r for r in withdrawal_discovery if r['id']==terminal_live['id'] or r['slug']==terminal_live['slug']]==[terminal_live]
  original_gallery=staff_json('GET',model_path+'/gallery')
  assert original_gallery['media']==target_catalog['gallery'] and len(original_gallery['media'])==1
  original_photo=original_gallery['media'][0]
@@ -1190,10 +1225,94 @@ with sync_playwright() as pw:
  check_withdrawal(False)
  assert current_model()==archived
  stable_landing()
+ # Same genuine current reference failure, no claim of a following story when
+ # there is no later prose, and no changed layout/copy on non-Article or mobile.
+ for width in (390,1440):
+  for path,doc,body in ((terminal_public_path,terminal_live,terminal_doc['blocks'][0]['value']),(landing_public_path,landing_live,landing_body)):
+   guest_ctx=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
+   try:
+    page=guest_ctx.new_page();page.set_default_timeout(12000);errors,writes=capture_browser(guest_ctx,page)
+    with page.expect_response(is_discovery_response) as read:
+     page.goto(base+'/#'+path)
+    exact_discovery_response(read.value)
+    expect(page.get_by_role('heading',name=doc['title'],exact=True)).to_be_visible()
+    expect(page.get_by_text(body,exact=True)).to_be_visible()
+    warning=page.locator('.commerce-section .degraded')
+    expect(warning).to_be_visible();expect(warning).to_have_text('Gợi ý sản phẩm hiện không khả dụng.')
+    expect(page.locator('.article-product-unavailable-note')).to_have_count(0)
+    expect(page.locator('.commerce-section .catalog-card, .commerce-section button, .commerce-section a')).to_have_count(0)
+    if width==1440 and doc['kind']=='article':
+     expect(warning.locator('.article-product-unavailable-title')).to_have_text('Gợi ý sản phẩm hiện không khả dụng.')
+     assert warning.evaluate("e=>e.tagName==='DIV'&&e.childElementCount===1&&e.getBoundingClientRect().width===580&&!e.classList.contains('continues')")
+    else:
+     assert warning.evaluate("e=>e.tagName==='P'&&e.childElementCount===0&&!e.classList.contains('article-product-unavailable')")
+    assert not errors and not writes,(width,doc['kind'],errors,writes)
+   finally:guest_ctx.close()
+  stable_landing();catalog_members(False)
+ # A local deliberate transport outage, not a fabricated ready projection:
+ # hold actual Catalog GETs until the genuine pending status is exposed, then
+ # abort those reads and use the real retry against the archived catalog.
+ guest_ctx=browser.new_context(viewport={'width':1440,'height':964},device_scale_factor=1,timezone_id='Asia/Bangkok')
+ try:
+  page=guest_ctx.new_page();page.set_default_timeout(12000);errors,writes=capture_browser(guest_ctx,page)
+  hold=[];aborted=[];failed_catalog=[];release=[False];catalog_pattern='**/api/v1/catalog/products?*'
+  def is_catalog_read(request):
+   return request.method=='GET' and urlsplit(request.url).path=='/api/v1/catalog/products'
+  page.on('requestfailed',lambda request:failed_catalog.append(request) if is_catalog_read(request) else None)
+  def abort_catalog(route):
+   request=route.request
+   assert is_catalog_read(request) and request not in aborted
+   aborted.append(request)
+   with page.expect_event('requestfailed',predicate=lambda failed:failed==request):
+    route.abort()
+  def hold_catalog(route):
+   assert is_catalog_read(route.request)
+   if release[0]:abort_catalog(route)
+   else:hold.append(route)
+  page.route(catalog_pattern,hold_catalog)
+  with page.expect_response(is_discovery_response) as read:
+   page.goto(base+'/#'+public_path,wait_until='domcontentloaded')
+  exact_discovery_response(read.value)
+  expect(page.get_by_role('heading',name=content_title,exact=True)).to_be_visible()
+  first_section=page.locator('.commerce-section').nth(0)
+  pending=first_section.locator('.degraded[role=status]')
+  expect(pending).to_have_text('Đang tải gợi ý sản phẩm…')
+  expect(pending).to_be_visible();assert hold
+  expect(first_section.locator('.article-product-unavailable, .article-product-unavailable-note, .catalog-card')).to_have_count(0)
+  # Resolve each actual held route exactly once while interception is still
+  # installed. A matching GET arriving during release is also aborted once.
+  # Removing the handler first can auto-resolve outstanding browser routes.
+  assert len({route.request for route in hold})==len(hold) and not failed_catalog and not aborted
+  release[0]=True
+  for route in hold:abort_catalog(route)
+  failure=first_section.locator('.degraded[role=alert]')
+  expect(failure).to_have_text('Chưa tải được gợi ý sản phẩm.')
+  expect(failure).to_be_visible()
+  expect(first_section.locator('.article-product-unavailable, .article-product-unavailable-note, .catalog-card')).to_have_count(0)
+  retry=first_section.get_by_role('button',name='Thử lại sản phẩm',exact=True)
+  expect(retry).to_be_visible();expect(retry).to_be_enabled()
+  assert aborted and len(failed_catalog)==len(aborted) and set(failed_catalog)==set(aborted)
+  page.unroute(catalog_pattern,hold_catalog)
+  assert len(failed_catalog)==len(aborted) and set(failed_catalog)==set(aborted)
+  failure_count=len(failed_catalog)
+  with page.expect_response(lambda response:is_catalog_read(response.request) and parse_qs(urlsplit(response.url).query)=={'page':['1'],'limit':['12'],'sort':['relevant']}) as retry_read:
+   retry.click()
+  assert retry_read.value.status==200 and retry_read.value.request not in aborted
+  assert all(item['id']!=target_id for item in retry_read.value.json()['items'])
+  expect(first_section.locator('.article-product-unavailable-title')).to_have_text('Gợi ý sản phẩm hiện không khả dụng.')
+  expect(first_section.locator('.article-product-unavailable-note')).to_have_text('Nội dung chính vẫn tiếp tục bên dưới.')
+  expect(first_section.locator('.article-product-unavailable-note')).to_be_visible()
+  expect(first_section.locator('[role=status],[role=alert],button,a,.catalog-card')).to_have_count(0)
+  expect(page.get_by_text(separator,exact=True)).to_be_visible()
+  assert_card(page.locator('.commerce-section').nth(1).locator('.catalog-card'),control_catalog,control_price)
+  assert len(failed_catalog)==failure_count and len(aborted)==failure_count and not errors and not writes
+ finally:guest_ctx.close()
+ stable_landing();catalog_members(False)
+ print('PASS W38 CMS true desktop unavailable correction','desktop 580x96 truthful later narrative only; terminal Article and Landing controls, mobile unchanged; actual pending/failure/retry distinguish ready archived warning and surviving body/control; immutable authority/no browser mutations',flush=True)
  assert len(degraded_records)==2 and {r['node'] for r in degraded_records}=={'864:4012','864:4032'}
  for record in degraded_records:
   record['functional']='PASS_SCOPED'
-  record['assertions']={'real_catalog_terminal_archive':True,'public_single_product_warning_no_stale_card':True,'mixed_eligible_control_and_body_retained':True,'editorial_staff_public_discovery_unchanged':True,'no_browser_mutations':True}
+  record['assertions']={'real_catalog_terminal_archive':True,'public_single_product_warning_no_stale_card':True,'mixed_eligible_control_and_body_retained':True,'editorial_staff_public_discovery_unchanged':True,'no_browser_mutations':True,'desktop_bounded_truthful_reassurance_and_terminal_negative':True,'mobile_and_landing_original_single_leaf':True,'pending_failure_retry_distinct':True}
  Path('cms-degraded-product-native-evidence.json').write_text(json.dumps(degraded_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print('PASS W36 CMS degraded product warning','native 1440/390 true archived product reference, exact warning only; unchanged editorial and surviving control',flush=True)
  print('PASS CNT-CAT-004','390/1440 real Catalog archive; public single degradation and retained mixed control, exact live route and discovery collection/readable parent card before/after, exact editor blockers and private preview warnings, unchanged editorial live/draft, no browser writes',flush=True)
