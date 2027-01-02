@@ -32,7 +32,23 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{ran
  const now=(await call(staff,'GET',p+'/typed-variants')).variants;assert.equal(now.find(r=>r.variant_id===first.variant_id).pack,pack.name);assert.equal(now.length,2);assert.equal(now.filter(v=>v.active).length,1);
  // True saved summary stays visible across widths and does not mutate anything.
  const before=await product();
- await page.setViewportSize({width:1440,height:900});await page.waitForFunction(()=>document.querySelector('.catalog-scope')?.open===true);assert.ok(await scope.getByRole('heading',{name:'Phạm vi dữ liệu',exact:true}).isVisible());
+ await page.setViewportSize({width:1440,height:900});await page.waitForFunction(()=>document.querySelector('.catalog-scope')?.open===true);
+ // The responsive disclosure may already be open while its saved projection refreshes.
+ // Await the actual heading, not just the details open state; keep the visibility assertion.
+ const dataScopeHeading=scope.getByRole('heading',{name:'Phạm vi dữ liệu',exact:true});
+ try{
+  await dataScopeHeading.waitFor({state:'visible'});
+  assert.ok(await scope.getByRole('heading',{name:'Phạm vi dữ liệu',exact:true}).isVisible());
+  assert.equal(await page.evaluate(()=>matchMedia('(min-width:761px)').matches),true);
+  assert.equal(await scope.evaluate(e=>e.open),true);
+  assert.ok(await scope.getByRole('heading',{name:'Thông tin nhanh',exact:true}).isVisible());
+  assert.deepEqual(await counts(),{'Phiên bản':'2','Nhóm lựa chọn':'1','Ảnh thư viện':'1','Quy cách bán khác nhau':'1'});
+  assert.equal(await scope.getByRole('status').count(),0);assert.equal(await scope.getByRole('alert').count(),0);
+ }catch(e){
+  const readiness=await page.evaluate(()=>{const rail=document.querySelector('.catalog-scope');return {desktop:matchMedia('(min-width:761px)').matches,rail:!!rail,open:rail?.open===true,pending:!!rail?.querySelector('[role=status]'),alert:!!rail?.querySelector('[role=alert]'),counts:rail?.querySelectorAll('.scope-counts dt').length===4,headings:rail?.querySelectorAll('.scope-card h2').length===2};}).catch(()=>null);
+  if(readiness)console.log('R27 desktop scope readiness (failure only)',readiness);
+  throw e;
+ }
  for(const width of [390,1440]){await page.setViewportSize({width,height:900});if(width===390){await page.waitForFunction(()=>!document.querySelector('.catalog-scope')?.open);await summary.click();}await scope.getByRole('heading',{name:'Thông tin nhanh',exact:true}).waitFor();assert.equal((await counts())['Quy cách bán khác nhau'],'1');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);}
  assert.deepEqual(await product(),before);await call(guest,'GET','/catalog/products/'+id,undefined,404);assert.deepEqual(errors,[]);console.log('PASS R27 actual stored scope counts include inactive SKU, real fixed/dimensions/technical/default, Pack mutation refresh, keyboard mobile disclosure, desktop open, no overflow and unchanged private product 390/1440');
  }finally{await browser.close();}
