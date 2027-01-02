@@ -375,8 +375,68 @@ async function directErrorCapture(p,card,direct,notice,source,width,height,befor
  return {node:source.node,source_evidence:source,actual_png:actual,route_template:'/catalog',fixture:'isolated synthetic Mộc listing card single sale-ready natural variant, existing first actual resolver network abort, guest cart empty',state:'actual visible error status leaf after genuine failed first resolver, direct Add enabled and no cart link',viewport:[width,height],dpr:1,actual_helper:geo,actual_helper_text:errorMessage,actual_pixel_clip:clip,actual_edge_padding_css_px:padding,actual_viewport_scroll:scroll,scope:'complete generic status leaf only; source red generic add failure versus actual muted specific network failure, no product/options/Save/adjacent link or whole-frame/pixel parity',revision:process.env.GITHUB_SHA||'local'};
 }
 
+const DIRECT_SUCCESS_SOURCE={
+ 1440:{node:'952:1600',file:'State-Public-catalog-Browse-Product-tile-Direct-add-Success-Desktop-1440__952-1600.svg',blob:'8c20a9243ac00179a28391bf3482345c078eeb46',size:19323373,canvas:[1440,2360],crop:{x:304,y:1210,width:128,height:40}},
+ 390:{node:'952:1733',file:'State-Public-catalog-Browse-Product-tile-Direct-add-Success-Mobile-390__952-1733.svg',blob:'3f9d9f00a255842d9a2d788e4bf20290d2883f53',size:12971570,canvas:[390,2220],crop:{x:222,y:1022,width:128,height:40}},
+};
+async function directSuccessSourceCapture(browser,width){
+ const s=DIRECT_SUCCESS_SOURCE[width],filename=path.join(repo,'figma/04-module-catalog-public/public-browse-productmodel-and-resolve-variant',s.file),data=fs.readFileSync(filename);
+ assert.equal(data.length,s.size);assert.equal(crypto.createHash('sha1').update(Buffer.from('blob '+data.length+'\0')).update(data).digest('hex'),s.blob);
+ const ctx=await browser.newContext({viewport:{width:s.canvas[0],height:s.canvas[1]},deviceScaleFactor:1,offline:true});
+ try{
+  const p=await ctx.newPage();await p.goto(pathToFileURL(filename).href,{timeout:60000});const svg=p.locator('svg');
+  assert.deepEqual(await svg.boundingBox(),{x:0,y:0,width:s.canvas[0],height:s.canvas[1]});assert.equal(await p.evaluate(()=>devicePixelRatio),1);
+  const native=await svg.evaluate(e=>({canvas:[Number(e.getAttribute('width')),Number(e.getAttribute('height'))],viewBox:e.getAttribute('viewBox')}));
+  assert.deepEqual(native,{canvas:s.canvas,viewBox:'0 0 '+s.canvas.join(' ')});
+  const file='catalog-direct-success-'+width+'-source.png';await p.screenshot({path:file,clip:s.crop,animations:'disabled',omitBackground:true});
+  const png=pngEvidence(file);assert.deepEqual(png.dimensions,[128,40]);
+  return {node:s.node,source_file:s.file,source_blob:s.blob,source_svg_sha256:sha256(data),source_canvas:s.canvas,source_crop:s.crop,source_png:png,source_acknowledgement:'Đã thêm vào giỏ',source_foreground:'#2F6B50',source_control_scope:'green text-only success acknowledgement in former CTA slot, not a button'};
+ }finally{await ctx.close()}
+}
+const directSuccessGeo=loc=>loc.evaluate(e=>{const box=k=>{const r=k.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}},style=k=>{const s=getComputedStyle(k);return {color:s.color,font:s.fontSize,line:s.lineHeight,marginTop:s.marginTop}},a=e.querySelector('a');return {box:box(e),linkBox:box(a),style:style(e),linkStyle:style(a),focused:e===document.activeElement,focusVisible:e.matches(':focus-visible'),linkFocusVisible:a.matches(':focus-visible')}});
+async function assertDirectSuccess(p,card,direct,notice,link,preview,before){
+ assert.equal(p.url(),before.route);assert.equal(await card.count(),1);assert.equal(await notice.count(),1);assert.ok(await notice.isVisible());
+ assert.equal(await notice.evaluate(e=>e.tagName==='DIV'&&e.classList.contains('tile-notice')&&e.getAttribute('role')==='status'&&e.children.length===1&&e.children[0].tagName==='A'&&e.tabIndex===-1),true);
+ const text=await notice.evaluate(e=>({message:[...e.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim(),whole:e.innerText.replace(/\s+/g,' ').trim()}));
+ assert.deepEqual(text,{message:'Đã thêm vào giỏ hàng.',whole:'Đã thêm vào giỏ hàng. Xem giỏ hàng'});
+ assert.equal(await notice.locator('button,img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas').count(),0);
+ assert.equal(await link.count(),1);assert.ok(await link.isVisible());assert.equal(await link.innerText(),'Xem giỏ hàng');assert.equal(await link.getAttribute('href'),'#/cart');
+ assert.equal(await direct.count(),1);assert.ok(await direct.isEnabled());assert.equal(await direct.getAttribute('aria-busy'),'false');assert.equal(await direct.innerText(),'Thêm vào giỏ');
+ assert.equal(await preview.count(),1);assert.ok(await preview.isVisible());assert.equal(await preview.locator('.preview-line').count(),1);
+ assert.equal(await preview.locator('.preview-line').getAttribute('data-variant-id'),'natural');
+ assert.deepEqual(await stored(p),before.cart);assert.equal(await focusBadge(p),before.badge);
+}
+async function directSuccessCapture(p,card,direct,notice,link,preview,source,width,height,before){
+ await p.setViewportSize({width,height});assert.deepEqual(p.viewportSize(),{width,height});assert.equal(await p.evaluate(()=>devicePixelRatio),1);
+ await assertDirectSuccess(p,card,direct,notice,link,preview,before);await p.evaluate(()=>document.fonts.ready);await notice.scrollIntoViewIfNeeded();
+ const geo=await directSuccessGeo(notice),r=geo.box;
+ assert.ok(r.width>0&&r.width<=342&&r.height>0&&r.height<=72&&!geo.focused&&!geo.focusVisible&&!geo.linkFocusVisible);
+ assert.equal(geo.style.color,'rgb(111, 103, 94)');assert.equal(geo.style.font,'12px');assert.equal(geo.style.marginTop,'4px');assert.equal(geo.linkStyle.color,geo.style.color);
+ const lb=geo.linkBox;assert.ok(lb.width>0&&lb.height>0&&lb.x>=r.x&&lb.y>=r.y&&lb.x+lb.width<=r.x+r.width&&lb.y+lb.height<=r.y+r.height);
+ const x=Math.floor(r.x),y=Math.floor(r.y),right=Math.ceil(r.x+r.width),bottom=Math.ceil(r.y+r.height),clip={x,y,width:right-x,height:bottom-y},padding={left:r.x-x,top:r.y-y,right:right-r.x-r.width,bottom:bottom-r.y-r.height};
+ assert.ok(x>=0&&y>=0&&right<=width&&bottom<=height&&Object.values(padding).every(v=>v>=0&&v<1),clip);
+ // Keep the genuine cart preview open. The full real acknowledgement and its
+ // link must be geometrically disjoint from any overlay or unrelated content.
+ const bounds=await notice.evaluate((e,c)=>{const card=e.closest('.catalog-card'),copy=e.parentElement,a=e.querySelector('a'),b=e.getBoundingClientRect(),l=a.getBoundingClientRect();
+  const intersects=r=>r.width>0&&r.height>0&&c.x<r.right&&c.x+c.width>r.left&&c.y<r.bottom&&c.y+c.height>r.top;
+  const otherCard=[...document.querySelectorAll('.catalog-card')].some(k=>k!==card&&intersects(k.getBoundingClientRect()));
+  const neighbor=[...copy.children,...card.children].filter(k=>k!==e&&!k.contains(e)).some(k=>intersects(k.getBoundingClientRect()));
+  const previewOverlap=[...document.querySelectorAll('.preview[role=dialog]')].some(k=>intersects(k.getBoundingClientRect()));
+  const hits=[[b.x+b.width/2,b.y+b.height/2],[b.x+1,b.y+1],[b.right-1,b.y+1],[b.x+1,b.bottom-1],[b.right-1,b.bottom-1]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)));
+  // Check the real link interior, not a transparent rounded corner or overlay.
+  const linkHit=a.contains(document.elementFromPoint(l.x+l.width/2,l.y+l.height/2));
+  return {otherCard,neighbor,previewOverlap,hits,linkHit};
+ },clip);
+ assert.deepEqual(bounds,{otherCard:false,neighbor:false,previewOverlap:false,hits:true,linkHit:true},'Native complete success acknowledgement or link overlaps non-target content or is obstructed');
+ const scroll=await p.evaluate(()=>({x:scrollX,y:scrollY})),file='catalog-direct-success-'+width+'-actual.png';
+ await p.screenshot({path:file,clip,animations:'disabled'});const actual=pngEvidence(file);assert.deepEqual(actual.dimensions,[clip.width,clip.height]);
+ assert.deepEqual(await directSuccessGeo(notice),geo);assert.deepEqual(await p.evaluate(()=>({x:scrollX,y:scrollY})),scroll);
+ await assertDirectSuccess(p,card,direct,notice,link,preview,before);
+ return {node:source.node,source_evidence:source,actual_png:actual,route_template:'/catalog',fixture:'isolated synthetic Mộc listing card single sale-ready natural variant, original first actual resolver network abort then same genuine held retry released and one qty1 natural commit',state:'actual complete success status leaf and canonical cart link after successful retry, still-enabled Add and real live preview open without obstruction',viewport:[width,height],dpr:1,actual_acknowledgement:geo,actual_status_text:'Đã thêm vào giỏ hàng.',actual_link_text:'Xem giỏ hàng',actual_preview_open_unobstructed:true,actual_pixel_clip:clip,actual_edge_padding_css_px:padding,actual_viewport_scroll:scroll,scope:'complete generic success status leaf plus real Xem giỏ hàng link only; source green text-only former CTA-slot acknowledgement versus actual muted separate status below still-enabled Add; semantic successful feedback only, no product/options/Save/preview/full frame or button parity',revision:process.env.GITHUB_SHA||'local'};
+}
+
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
-try {const sources={390:await sourceCapture(browser,390),1440:await sourceCapture(browser,1440)},nativeEvidence=[],successSources={390:await successSourceCapture(browser,390),1440:await successSourceCapture(browser,1440)},successEvidence=[],focusSources={390:await directFocusSourceCapture(browser,390),1440:await directFocusSourceCapture(browser,1440)},focusEvidence=[],pendingSources={390:await directPendingSourceCapture(browser,390),1440:await directPendingSourceCapture(browser,1440)},pendingEvidence=[],directErrorSources={390:await directErrorSourceCapture(browser,390),1440:await directErrorSourceCapture(browser,1440)},directErrorEvidence=[];const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
+try {const sources={390:await sourceCapture(browser,390),1440:await sourceCapture(browser,1440)},nativeEvidence=[],successSources={390:await successSourceCapture(browser,390),1440:await successSourceCapture(browser,1440)},successEvidence=[],focusSources={390:await directFocusSourceCapture(browser,390),1440:await directFocusSourceCapture(browser,1440)},focusEvidence=[],pendingSources={390:await directPendingSourceCapture(browser,390),1440:await directPendingSourceCapture(browser,1440)},pendingEvidence=[],directErrorSources={390:await directErrorSourceCapture(browser,390),1440:await directErrorSourceCapture(browser,1440)},directErrorEvidence=[],directSuccessSources={390:await directSuccessSourceCapture(browser,390),1440:await directSuccessSourceCapture(browser,1440)},directSuccessEvidence=[];const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
 const focusResolves=[],focusEligibility=[],focusMutations=[];
 const observeFocus=request=>{const pathname=new URL(request.url()).pathname;if(pathname==='/api/v1/catalog/products/moc/resolve')focusResolves.push(true);else if(pathname==='/api/v1/cart/eligibility'&&request.method()==='POST'){const q=request.postDataJSON();if(q?.product_id==='moc'&&q?.variant_id==='natural'&&q?.requested_qty===1)focusEligibility.push(true);}else if(!['GET','HEAD','OPTIONS'].includes(request.method())&&['/cart','/orders','/engagement/lists'].some(seg=>pathname.includes(seg)))focusMutations.push(true);};
 p.on('request',observeFocus);
@@ -462,6 +522,21 @@ try{
  const tileCart=await stored(p);assert.equal(tileCart.length,1);assert.equal(tileCart[0].id,'moc');assert.equal(tileCart[0].variantId,'natural');assert.equal(tileCart[0].quantity,1);assert.equal(await focusBadge(p),'1');
  assert.equal(tileResolves.length,1);assert.equal(tileEligibilities.length,1);assert.deepEqual(tileMutations,[]);
  for(const row of pendingEvidence)Object.assign(row,{functional:'PASS_SCOPED',assertions:{actual_current_moc_single_natural_detail:true,actual_exact_held_resolver_post:true,disabled_aria_busy_trusted_hit_no_duplicate:true,actual_cart_unchanged_during_native_capture:true,no_extra_resolve_eligibility_or_mutation_during_hold:true,original_viewport_restored_finally_released:true,actual_one_successful_moc_natural_qty1_commit:true}});
+ // Existing real successful retry: the committed selection and the complete
+ // status/link stay authoritative while both native screenshots are captured.
+ const successBefore={route:p.url(),cart:tileCart,badge:await focusBadge(p)};
+ assert.equal(successBefore.route,tileBefore.route);assert.equal(successBefore.badge,'1');
+ const successNotice=a.locator('.tile-notice[role=status]'),successLink=successNotice.getByRole('link',{name:'Xem giỏ hàng',exact:true}),successPreview=p.locator('.preview[role=dialog]');
+ await successPreview.waitFor();
+ for(const [width,height] of [[1440,2360],[390,2220]]){
+  directSuccessEvidence.push(await directSuccessCapture(p,a,direct,successNotice,successLink,successPreview,directSuccessSources[width],width,height,successBefore));
+  assert.equal(tileResolves.length,1);assert.equal(tileResolves[0],heldRequest);assert.equal(tileEligibilities.length,1);assert.deepEqual(tileMutations,[]);
+ }
+ await p.setViewportSize({width:390,height:844});assert.deepEqual(p.viewportSize(),{width:390,height:844});
+ await assertDirectSuccess(p,a,direct,successNotice,successLink,successPreview,successBefore);
+ assert.equal(tileResolves.length,1);assert.equal(tileResolves[0],heldRequest);assert.equal(tileEligibilities.length,1);assert.deepEqual(tileMutations,[]);
+ for(const row of directSuccessEvidence)Object.assign(row,{functional:'PASS_SCOPED',assertions:{actual_one_resolved_eligible_qty1_commit:true,actual_full_success_status_and_canonical_cart_link:true,actual_live_preview_open_unobstructed:true,actual_cart_same_and_no_extra_resolve_or_mutation:true,original_viewport_and_route_restored_before_existing_navigation:true}});
+
 }finally{g.ok();p.off('request',observeTile);}
 await evidence(p,'.catalog-card','tile-direct-success-discount');assert.match(await a.locator('.copy strong').innerText(),/2.871.000/);assert.match(await a.locator('s').innerText(),/3.190.000/);assert.equal(await p.getByText('Flash Sale',{exact:true}).count(),0);
 await p.goto(base+'/#/products/noma');await p.getByRole('heading',{name:'Ghế băng Noma',level:1}).waitFor();await p.getByText('Gỗ tối',{exact:true}).click();
@@ -547,5 +622,6 @@ assert.equal(successEvidence.length,2);fs.writeFileSync('pdp-add-success-native-
 assert.equal(focusEvidence.length,2);fs.writeFileSync('catalog-direct-focus-native-evidence.json',JSON.stringify(focusEvidence,null,2)+'\n');
 assert.equal(pendingEvidence.length,2);fs.writeFileSync('catalog-direct-pending-native-evidence.json',JSON.stringify(pendingEvidence,null,2)+'\n');
 assert.equal(directErrorEvidence.length,2);fs.writeFileSync('catalog-direct-error-native-evidence.json',JSON.stringify(directErrorEvidence,null,2)+'\n');
+assert.equal(directSuccessEvidence.length,2);fs.writeFileSync('catalog-direct-success-native-evidence.json',JSON.stringify(directSuccessEvidence,null,2)+'\n');
 console.log('PASS live browser: real automatic projection; single-SKU direct add; real no-stock disabled; delivery/pickup lookup; semantic selection+quantity; saved cart; live search.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -68,7 +68,20 @@ def capture_role_options(browser,p,dialog,cancel):
         clip={'x':left,'y':top,'width':right-left,'height':bottom-top}
         assert 0<=left<right<=width and 0<=top<bottom<=height
         assert modal['x']<=left and modal['y']<=top and right<=modal['x']+modal['width'] and bottom<=modal['y']+modal['height']
-        assert a['height']>=64 and b['height']>=64 and b['y']>=a['y']+a['height']
+        # Desktop role layout follows the actual source choice row; the
+        # existing mobile stack must retain its original orientation and gap.
+        assert a['height']>=64 and b['height']>=64
+        if width==720:
+            assert abs(a['y']-b['y'])<=.5 and abs(a['height']-b['height'])<=.5
+            assert abs(b['x']-(a['x']+a['width'])-20)<=.5
+            assert abs(a['width']-300)<=.5 and abs(b['width']-320)<=.5 and abs(clip['width']-640)<=1
+            assert abs(modal['width']-688)<=.5 and modal['x']>=16
+            orientation='side-by-side';gap=b['x']-(a['x']+a['width'])
+        else:
+            assert b['y']>=a['y']+a['height']
+            assert abs(a['x']-b['x'])<=.5 and abs(b['y']-(a['y']+a['height'])-12)<=.5
+            assert abs(a['width']-318)<=.5 and abs(b['width']-318)<=.5
+            orientation='stacked';gap=b['y']-(a['y']+a['height'])
         assert dialog.evaluate("""(e,c)=>{
             const intersects=r=>r.left<c.x+c.width&&r.right>c.x&&r.top<c.y+c.height&&r.bottom>c.y;
             return Array.from(e.querySelectorAll('legend,.member-role-target,.member-role-impact,.member-confirm-note,.member-confirm-warning,h1,h2,button')).every(n=>!intersects(n.getBoundingClientRect()));
@@ -81,6 +94,26 @@ def capture_role_options(browser,p,dialog,cancel):
                 });
             });
         }""")
+        # Actual semantic text must fit inside each native card, including
+        # any natural wrapping. The bounded gap cannot expose another node.
+        assert options.evaluate("""e=>{
+            const cards=[...e.querySelectorAll('.member-role-choice')];
+            return cards.length===2&&cards.every(n=>{
+                const r=n.getBoundingClientRect();
+                return n.scrollWidth<=n.clientWidth+1&&[...n.querySelectorAll('strong,small')].every(t=>{
+                    const range=document.createRange();range.selectNodeContents(t);
+                    const boxes=[...range.getClientRects()];
+                    return boxes.length>0&&boxes.every(q=>q.left>=r.left-0.5&&q.right<=r.right+0.5&&q.top>=r.top-0.5&&q.bottom<=r.bottom+0.5);
+                });
+            });
+        }""")
+        assert options.evaluate("""(e,orientation)=>{
+            const [a,b]=[...e.querySelectorAll('.member-role-choice')].map(n=>n.getBoundingClientRect());
+            const point=orientation==='side-by-side'?[(a.right+b.left)/2,(a.top+a.bottom)/2]:
+                [(a.left+a.right)/2,(a.bottom+b.top)/2];
+            const hit=document.elementFromPoint(...point);
+            return !!hit&&e.contains(hit)&&!hit.closest('.member-role-choice');
+        }""",orientation)
         scroll=dialog.evaluate('(e)=>e.scrollTop');page_scroll=p.evaluate('window.scrollY')
         focus={'cancel_focused':cancel.evaluate('(e)=>e===document.activeElement'),
                'admin_focus_within':admin.evaluate("(e)=>e.matches(':focus-within')")}
@@ -99,12 +132,26 @@ def capture_role_options(browser,p,dialog,cancel):
         evidence={'node':node,'source_blob':sha,'viewport':native,'dpr':1,'route':'/#/account/membership',
                   'fixture':'synthetic owner changing an existing ordinary member role','state':'Admin selected, Member unselected before confirmation',
                   'commit':os.environ.get('GITHUB_SHA'),'source_crop':{'x':x,'y':y,'width':w,'height':h},'actual_crop':clip,
-                  'metrics':{'admin':a,'member':b,'dialog_scroll_y':scroll,'page_scroll_y':page_scroll,'focus':focus,
+                  'metrics':{'admin':a,'member':b,'orientation':orientation,'gap':gap,'dialog_scroll_y':scroll,'page_scroll_y':page_scroll,'focus':focus,
                              'selected_background':admin.evaluate('(e)=>getComputedStyle(e).backgroundColor'),'native_radio_opacity':'0'},
                   'screenshots':captures,'copy':{'selected':ROLE_ADMIN+' · Đang chọn','unselected':ROLE_MEMBER+' · Có thể chọn'},
-                  'scope':'generic role option labels only; desktop source side-by-side vs actual stacked, selected shade/geometry residual, no member target/legend/consequence/neighbor/whole frame'}
+                  'scope':'generic role option labels only; desktop same-row relative layout and mobile original stack, selected shade/type and modal placement residual, no member target/legend/consequence/neighbor/whole frame'}
         (Path.cwd()/(node.replace(':','-')+'-role-native.json')).write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print('MEMBER_ROLE_NATIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
+        # Real native keyboard travel at each capture viewport, with no
+        # write or artificial selection. Restore the original default state.
+        confirm=dialog.get_by_role('button',name='Xác nhận đổi vai trò',exact=True)
+        admin_radio=admin.get_by_role('radio');member_radio=member.get_by_role('radio')
+        expect(cancel).to_be_focused()
+        p.keyboard.press('Shift+Tab');expect(admin_radio).to_be_focused()
+        expect(admin).to_have_css('outline-style','solid')
+        p.keyboard.press('ArrowRight');expect(member_radio).to_be_focused();expect(member_radio).to_be_checked()
+        expect(admin_radio).not_to_be_checked();expect(confirm).to_be_disabled()
+        expect(member).to_have_css('outline-style','solid')
+        p.keyboard.press('ArrowLeft');expect(admin_radio).to_be_focused();expect(admin_radio).to_be_checked()
+        expect(member_radio).not_to_be_checked();expect(confirm).to_be_enabled()
+        p.keyboard.press('Tab');expect(cancel).to_be_focused()
+        print(f'PASS role native {width}: actual {orientation} visible complete labels, keyboard selection and confirmation guard restored without write',flush=True)
     finally:p.set_viewport_size(old)
 
 with sync_playwright() as pw:

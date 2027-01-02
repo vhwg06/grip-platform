@@ -134,6 +134,14 @@ assert current_variant['price_vnd']==150000 and current_variant['sku']==old_orde
 line_check(current_variant,'Bộ tên mới QA',6)
 assert call(customer,'GET',historical_path)==historical_order
 assert call(customer,'GET',historical_path+'/receipt')==receipt
+# ORD-ENG-002: the historical order is still pending while current Catalog
+# is published; an actual owner query must not infer review eligibility.
+def eligibility_read(actor,product,want=200):
+ try:return call(actor,'GET','/engagement/products/'+product+'/eligibility',want=want)
+ except Exception:raise AssertionError('fixture review eligibility read failed') from None
+no_review={'eligible':False,'already_submitted':False}
+assert historical_order['status']=='pending'
+assert eligibility_read(customer,historic_pid)==no_review
 # Published -> archived is the ordinary terminal lifecycle transition;
 # preserve variants and use a fresh revision of this exact synthetic model.
 fresh=next(p for p in call(staff,'GET','/admin/products') if p['id']==historic_pid)
@@ -153,3 +161,75 @@ assert call(customer,'GET',historical_path+'/receipt')==receipt
 assert historical_order['items'][0]['unit_price_vnd']==120000 and historical_order['items'][0]['name']!=new_title
 line_check(historical_order['items'][0],'Bộ 4 QA',4)
 print('PASS ORD-SNP-002: real Catalog renamed/repriced and terminal archived/public unavailable; own historical Order/list/fulfillment/receipt exactly unchanged, no additional Order',flush=True)
+
+# ORD-ENG-002: only progress this already-owned pickup group's real lifecycle
+# after all prior archive/immutable-purchase assertions. Catalog stays archived.
+# No new Order, quote, review, or handoff mutation is introduced.
+def owned_fixture_read(actor,route):
+ try:return call(actor,'GET',route)
+ except Exception:raise AssertionError('fixture historical read failed') from None
+def advance_pickup(group,status):
+ try:return call(staff,'POST','/admin'+historical_path+'/fulfillments/'+group['id']+'/transition',{'version':group['version'],'status':status})
+ except Exception:raise AssertionError('fixture pickup transition failed') from None
+
+before_owner=owned_fixture_read(customer,'/orders')
+assert before_owner==historical_list and len(before_owner)==2
+assert all(row['status']=='pending' for row in before_owner)
+assert {row['id'] for row in before_owner}=={old_order['id'],order['id']}
+other_order_path='/orders/'+order['id']
+other_before={suffix:owned_fixture_read(customer,other_order_path+suffix) for suffix in ('','/fulfillment','/receipt')}
+assert other_before['']==order
+guest_before=owned_fixture_read(guest,'/orders')
+assert len(guest_before)==len(models) and all(row['status']=='pending' for row in guest_before)
+assert owned_fixture_read(customer,historical_path)==historical_order
+assert owned_fixture_read(customer,historical_path+'/fulfillment')==historical_fulfillment
+assert owned_fixture_read(customer,historical_path+'/receipt')==receipt
+assert eligibility_read(customer,historic_pid)==no_review
+assert eligibility_read(customer,fixed[0])==no_review
+eligibility_read(guest,historic_pid,401)
+assert old_order['items'][0]['product_id']==historic_pid and order['items'][0]['product_id']==fixed[0] and historic_pid!=fixed[0]
+assert len(historical_fulfillment['groups'])==1
+original_group=historical_fulfillment['groups'][0]
+assert original_group['service_id']=='hcm-pickup' and original_group['method']=='pickup' and original_group['status']=='preparing'
+assert historical_order['can_cancel'] is True and historical_order['can_return'] is False
+
+def assert_pickup_step(prior,projection,status):
+ assert len(projection['groups'])==1
+ current=projection['groups'][0]
+ assert current['id']==prior['id'] and current['status']==status and current['version']==prior['version']+1
+ assert current['reschedule_slots']==[]
+ assert len(current['events'])==len(prior['events'])+1 and current['events'][:-1]==prior['events']
+ last=current['events'][-1]
+ assert set(last)=={'event','slot','created_at'} and last['event']==status and last['slot']==prior['slot']
+ assert isinstance(last['created_at'],str) and last['created_at']
+ mutable={'status','version','events','reschedule_slots'}
+ assert {k:v for k,v in current.items() if k not in mutable}=={k:v for k,v in prior.items() if k not in mutable}
+ return current
+
+ready=advance_pickup(original_group,'ready')
+assert ready==owned_fixture_read(customer,historical_path+'/fulfillment')
+ready_group=assert_pickup_step(original_group,ready,'ready')
+assert ready['history']==historical_fulfillment['history']
+assert owned_fixture_read(customer,historical_path)=={**historical_order,'can_cancel':False}
+assert eligibility_read(customer,historic_pid)==no_review
+
+completed=advance_pickup(ready_group,'completed')
+assert completed==owned_fixture_read(customer,historical_path+'/fulfillment')
+assert_pickup_step(ready_group,completed,'completed')
+assert completed['history'][:-1]==historical_fulfillment['history'] and len(completed['history'])==len(historical_fulfillment['history'])+1
+assert completed['history'][-1]['status']=='delivered'
+assert set(completed['history'][-1])=={'status','created_at'}
+delivered=owned_fixture_read(customer,historical_path)
+assert delivered=={**historical_order,'status':'delivered','can_cancel':False,'can_return':True}
+assert eligibility_read(customer,historic_pid)=={'eligible':True,'already_submitted':False}
+assert eligibility_read(customer,fixed[0])==no_review
+eligibility_read(guest,historic_pid,401)
+assert call(guest,'GET','/catalog/products/'+historic_slug,want=404)=={'error':'Không tìm thấy.'}
+assert all(p['id']!=historic_pid for p in call(guest,'GET','/catalog/products?'+catalog_query)['items'])
+assert next(p for p in call(staff,'GET','/admin/products') if p['id']==historic_pid)==archived
+assert owned_fixture_read(customer,historical_path+'/receipt')==receipt
+assert owned_fixture_read(customer,'/orders')==[delivered if row['id']==old_order['id'] else row for row in before_owner]
+assert {suffix:owned_fixture_read(customer,other_order_path+suffix) for suffix in ('','/fulfillment','/receipt')}==other_before
+assert owned_fixture_read(guest,'/orders')==guest_before
+assert eligibility_read(customer,historic_pid)=={'eligible':True,'already_submitted':False}
+print('PASS ORD-ENG-002 historical archived-product pickup pending/ready not eligible, actual completed historical line eligible, immutable purchase and other Orders unchanged, no new Order/review',flush=True)

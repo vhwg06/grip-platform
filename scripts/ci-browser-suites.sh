@@ -212,6 +212,9 @@ retain_wave16_evidence() {
                 cms-schedule-conflict-native-evidence.json
                 cms-cancel-schedule-720-source.png cms-cancel-schedule-720-actual.png
                 cms-cancel-schedule-native-evidence.json
+                cms-draft-failure-720-source.png cms-draft-failure-720-actual.png
+                cms-draft-failure-390-source.png cms-draft-failure-390-actual.png
+                cms-draft-failure-native-evidence.json
             ) ;;
         tests/storefront-pdp-geometry-r27.cjs)
             component=pdp-quantity
@@ -258,6 +261,9 @@ retain_wave16_evidence() {
                 catalog-direct-error-1440-source.png catalog-direct-error-1440-actual.png
                 catalog-direct-error-390-source.png catalog-direct-error-390-actual.png
                 catalog-direct-error-native-evidence.json
+                catalog-direct-success-1440-source.png catalog-direct-success-1440-actual.png
+                catalog-direct-success-390-source.png catalog-direct-success-390-actual.png
+                catalog-direct-success-native-evidence.json
             ) ;;
         tests/content-admin-editor-browser.py)
             component=cms-version-state
@@ -376,6 +382,12 @@ retain_wave16_evidence() {
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue
                 fi ;;
+            tests/content-admin-lifecycle-browser.py:cms-draft-failure-720-source.png|tests/content-admin-lifecycle-browser.py:cms-draft-failure-720-actual.png|tests/content-admin-lifecycle-browser.py:cms-draft-failure-390-source.png|tests/content-admin-lifecycle-browser.py:cms-draft-failure-390-actual.png|tests/content-admin-lifecycle-browser.py:cms-draft-failure-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/cms-draft-failure"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
             tests/content-admin-inventory-browser.py:cms-empty-inventory-720-source.png|tests/content-admin-inventory-browser.py:cms-empty-inventory-720-actual.png|tests/content-admin-inventory-browser.py:cms-empty-inventory-native-evidence.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/cms-empty-inventory"
                 if ! mkdir -p -- "$file_dest"; then
@@ -432,6 +444,12 @@ retain_wave16_evidence() {
                 fi ;;
             tests/storefront-live.cjs:catalog-direct-error-1440-source.png|tests/storefront-live.cjs:catalog-direct-error-1440-actual.png|tests/storefront-live.cjs:catalog-direct-error-390-source.png|tests/storefront-live.cjs:catalog-direct-error-390-actual.png|tests/storefront-live.cjs:catalog-direct-error-native-evidence.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/catalog-direct-error"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/storefront-live.cjs:catalog-direct-success-1440-source.png|tests/storefront-live.cjs:catalog-direct-success-1440-actual.png|tests/storefront-live.cjs:catalog-direct-success-390-source.png|tests/storefront-live.cjs:catalog-direct-success-390-actual.png|tests/storefront-live.cjs:catalog-direct-success-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/catalog-direct-success"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue

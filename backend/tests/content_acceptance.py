@@ -412,3 +412,43 @@ child_archived=relation_child_action(child_republished,'archive','archived',None
 assert req(staff,'POST',child_path+'/publish',{'revision':child_archived['revision']},409)=={'error':'Nội dung đã lưu trữ.'}
 relation_authority(child_archived,None)
 print('PASS CNT-REL-003 actual related child public eligibility: exact current revision unpublish/republish/archive, target detail404/collection absence only nonlive, restored independent child DTO on republish, parent persisted pointers and surviving sibling exact; no terminal republish.',flush=True)
+
+# CNT-PUB-LND-003: curation removal does not implicitly withdraw a
+# historical published landing. Reuse the independent owned semantic
+# landing from the earlier taxonomy proof; no campaign or new content.
+landing_pairs=[(row,live) for row,live in published_tax if live['kind']=='landing']
+assert len(landing_pairs)==1
+landing_initial,landing_public_initial=landing_pairs[0]
+landing_id=landing_initial['id'];landing_path='/admin/content/'+landing_id
+landing_detail='/content/'+landing_public_initial['slug']
+assert landing_initial['status']=='published' and landing_initial['has_draft_changes'] is False
+assert landing_initial['featured_rank'] is None and landing_public_initial['featured_rank'] is None
+assert landing_public_initial['kind']=='landing' and landing_public_initial['tags']==[tag]
+assert landing_public_initial['blocks'] and landing_public_initial['blocks'][0]['kind']=='paragraph'
+landing_staff_before=req(staff,'GET','/admin/content');landing_discovery_before=discovery_list()
+assert req(staff,'GET',landing_path)==landing_initial and req(public,'GET',landing_detail)==landing_public_initial
+assert [r for r in landing_staff_before if r['id']==landing_id or r['slug']==landing_public_initial['slug']]==[landing_initial]
+assert [r for r in landing_discovery_before if r['id']==landing_id or r['slug']==landing_public_initial['slug']]==[landing_public_initial]
+assert all(r['featured_rank']!=0 for r in landing_discovery_before)
+def landing_feature(previous,rank):
+ ack=req(staff,'PUT',landing_path+'/feature',{'revision':previous['revision'],'featured_rank':rank})
+ assert ack['id']==landing_id and ack['revision']==previous['revision']+1 and ack['featured_rank']==rank
+ assert ack['status']=='published' and ack['has_draft_changes'] is False and ack['live_order_at'] is not None
+ mutable={'featured_rank','revision','live_order_at','updated_at'}
+ assert {k:v for k,v in ack.items() if k not in mutable}=={k:v for k,v in previous.items() if k not in mutable}
+ expected_live={**landing_public_initial,'featured_rank':rank}
+ assert req(staff,'GET',landing_path)==ack and req(public,'GET',landing_detail)==expected_live
+ staff_rows=req(staff,'GET','/admin/content');discovery_rows=discovery_list()
+ assert [r for r in staff_rows if r['id']==landing_id or r['slug']==landing_public_initial['slug']]==[ack]
+ assert [r for r in discovery_rows if r['id']==landing_id or r['slug']==landing_public_initial['slug']]==[expected_live]
+ assert [r for r in staff_rows if r['id']!=landing_id]==[r for r in landing_staff_before if r['id']!=landing_id]
+ assert [r for r in discovery_rows if r['id']!=landing_id]==[r for r in landing_discovery_before if r['id']!=landing_id]
+ assert len(staff_rows)==len(landing_staff_before) and len(discovery_rows)==len(landing_discovery_before)
+ if rank is not None:assert discovery_rows[0]==expected_live
+ return ack
+landing_featured=landing_feature(landing_initial,0)
+landing_unfeatured=landing_feature(landing_featured,None)
+assert landing_unfeatured['status']=='published' and landing_unfeatured['featured_rank'] is None
+assert req(public,'GET',landing_detail)==landing_public_initial
+assert req(staff,'GET','/admin/content/taxonomy')==tax_before and req(public,'GET','/content-taxonomy')==tax_before
+print('PASS CNT-PUB-LND-003 actual published historical landing explicitly featured then removed from curation by exact revision; remains published with exact original public detail/discovery body/kind/tag/SEO, other records unchanged; no automatic withdrawal.',flush=True)
