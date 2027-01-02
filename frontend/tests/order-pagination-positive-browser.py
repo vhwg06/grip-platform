@@ -1,7 +1,9 @@
 """Positive bounded history and owner isolation over real disposable loopback API.
 Synthetic COD fixtures are created once; browser navigation and retry are read-only.
 """
-import os, re, shutil, uuid
+import os, re, shutil, uuid, json, hashlib
+from pathlib import Path
+from xml.etree import ElementTree as ET
 from datetime import datetime
 from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright, expect
@@ -155,7 +157,98 @@ def assert_no_prior_owner_projection(page,orders):
       return !prior.some(o=>text.includes(o.code))&&![...host.querySelectorAll('a[href]')].some(a=>links.has(a.getAttribute('href')));
     }""",[{'code':o['code'],'id':o['id']} for o in orders]),'Former owner code or detail navigation remained visible'
 
-def switch_same_browser(page,prior,foreign,oldest,reads,writes,errors):
+LOGOUT_NATIVE={
+    720:('838:1453','Screen-Login-&-Security-Default-Desktop-720__838-1453.svg','649a609ba121fcd2fa87efd7dd23daaa0b3cc173',40,300,640,72,'Bạn đang đăng nhập trên thiết bị này.'),
+    390:('840:2195','Screen-Login-&-Security-Default-Mobile-390__840-2195.svg','b4d16fe34eacd3c565022ada48fe1e5f8dfa418f',24,306,342,76,'Thiết bị này'),
+}
+LOGOUT_HELPER='Kết thúc phiên trên thiết bị này.'
+def logout_png(node,kind,data):
+    assert len(data)<=65536 and data.startswith(b'\x89PNG\r\n\x1a\n')
+    filename=node.replace(':','-')+'-'+kind+'.png'
+    (Path.cwd()/filename).write_bytes(data)
+    return {'kind':kind,'filename':filename,'sha256':hashlib.sha256(data).hexdigest(),
+            'dimensions':[int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')]}
+
+def capture_logout_panel(browser,page,panel):
+    old=page.viewport_size
+    assert old['width'] in (390,1440) and old['height']==900
+    width=720 if old['width']==1440 else 390
+    node,filename,sha,x,y,w,h,source_help=LOGOUT_NATIVE[width]
+    native={'width':width,'height':620}
+    scroll_before=page.evaluate('()=>({x:scrollX,y:scrollY})')
+    assert urlsplit(page.url).fragment=='/account/security'
+    try:
+        page.set_viewport_size(native)
+        assert page.viewport_size==native and page.evaluate('devicePixelRatio')==1
+        expect(panel).to_have_count(1);expect(panel).to_be_visible()
+        expect(panel.get_by_role('heading',name='Đăng xuất',level=3,exact=True)).to_be_visible()
+        expect(panel.locator('p')).to_have_text(LOGOUT_HELPER)
+        action=panel.get_by_role('button',name='Đăng xuất',exact=True)
+        expect(action).to_have_count(1);expect(action).to_be_enabled()
+        safe='Đăng xuất '+LOGOUT_HELPER+' Đăng xuất'
+        assert ' '.join(panel.inner_text().split())==safe
+        assert panel.evaluate("""e=>e.children.length===2 && e.children[0].tagName==='DIV' &&
+          e.children[0].children.length===2 && e.children[0].children[0].tagName==='H3' &&
+          e.children[0].children[1].tagName==='P' && e.children[1].tagName==='BUTTON' &&
+          !e.querySelector('input,textarea,select,a,img,svg,iframe,canvas,[contenteditable]')""")
+        panel.scroll_into_view_if_needed()
+        box=panel.bounding_box();button_box=action.bounding_box()
+        assert box and button_box and box['width']>0 and box['height']>0
+        assert 0<=box['x'] and 0<=box['y'] and box['x']+box['width']<=width and box['y']+box['height']<=620
+        assert box['x']<=button_box['x'] and box['y']<=button_box['y']
+        assert button_box['x']+button_box['width']<=box['x']+box['width'] and button_box['y']+button_box['height']<=box['y']+box['height']
+        assert panel.evaluate("""e=>{const r=e.getBoundingClientRect();return [...e.parentElement.children].every(n=>{
+            if(n===e)return true;const b=n.getBoundingClientRect();return !(b.width>0&&b.height>0&&b.left<r.right&&b.right>r.left&&b.top<r.bottom&&b.bottom>r.top);});}""")
+        # Strict rounded interior hit, not transparent clipped corners. All
+        # semantic text ranges lie within this generic panel and its leaves.
+        assert panel.evaluate("""e=>{
+          const r=e.getBoundingClientRect(),s=getComputedStyle(e),inset=Math.max(5,parseFloat(s.borderTopLeftRadius)+1);
+          const at=[[r.x+inset,r.y+inset],[r.x+r.width/2,r.y+r.height/2],[r.right-inset,r.bottom-inset]];
+          return inset*2<Math.min(r.width,r.height)&&at.every(([x,y])=>e.contains(document.elementFromPoint(x,y)))&&
+            [...e.querySelectorAll('h3,p,button')].every(n=>{const b=n.getBoundingClientRect(),t=document.createRange();t.selectNodeContents(n);
+              const rects=[...t.getClientRects()];return rects.length>0&&rects.every(q=>q.left>=b.left-0.5&&q.right<=b.right+0.5&&q.top>=b.top-0.5&&q.bottom<=b.bottom+0.5&&q.left>=r.left&&q.right<=r.right&&q.top>=r.top&&q.bottom<=r.bottom);});
+        }""")
+        assert action.evaluate("""e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e}""")
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        scroll=page.evaluate('window.scrollY')
+        source=Path(__file__).resolve().parents[2]/'figma/02-module-account/public-account-continuity'/filename
+        raw=source.read_bytes()
+        assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==sha
+        svg=ET.fromstring(raw)
+        assert (int(svg.attrib['width']),int(svg.attrib['height']))==(width,620)
+        assert any(r.attrib.get('x')==str(x) and r.attrib.get('y')==str(y) and r.attrib.get('width')==str(w) and
+                   r.attrib.get('height')==str(h) and r.attrib.get('rx')=='8' and r.attrib.get('fill')=='#F7F3ED'
+                   for r in svg.iter() if r.tag.rsplit('}',1)[-1]=='rect')
+        context=browser.new_context(viewport=native,device_scale_factor=1,offline=True)
+        try:
+            sp=context.new_page();sp.goto(source.as_uri())
+            assert sp.locator('svg').bounding_box()=={'x':0,'y':0,'width':width,'height':620}
+            source_png=sp.screenshot(clip={'x':x,'y':y,'width':w,'height':h},animations='disabled')
+        finally:context.close()
+        assert panel.bounding_box()==box and action.bounding_box()==button_box and page.evaluate('window.scrollY')==scroll
+        assert ' '.join(panel.inner_text().split())==safe
+        actual_png=panel.screenshot(animations='disabled')
+        assert panel.bounding_box()==box and page.evaluate('window.scrollY')==scroll
+        captures=[logout_png(node,'source-logout-panel',source_png),logout_png(node,'actual-logout-panel',actual_png)]
+        evidence={'node':node,'source_blob':sha,'viewport':native,'dpr':1,'route':'/#/account/security',
+                  'fixture':'existing signed-in synthetic owner immediately before genuine sign-out',
+                  'state':'current authenticated session, generic logout available',
+                  'commit':os.environ.get('GITHUB_SHA'),'source_crop':{'x':x,'y':y,'width':w,'height':h},
+                  'actual_crop':box,'actual_scroll_y':scroll,
+                  'metrics':{'button':button_box,'panel_background':panel.evaluate('e=>getComputedStyle(e).backgroundColor'),
+                             'button_background':action.evaluate('e=>getComputedStyle(e).backgroundColor'),
+                             'button_border':action.evaluate('e=>getComputedStyle(e).borderTopWidth'),
+                             'focus_visible':action.evaluate("e=>e.matches(':focus-visible')")},
+                  'screenshots':captures,'copy':{'source_title':'Phiên hiện tại','source_helper':source_help,
+                             'actual_title':'Đăng xuất','actual_helper':LOGOUT_HELPER,'action':'Đăng xuất'},
+                  'scope':'generic current authenticated logout panel only, source title/helper/text link versus actual secondary bordered button explicit residual; no password/credential/identity/neighbor/whole-frame parity'}
+        (Path.cwd()/(node.replace(':','-')+'-logout-native.json')).write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print('ACCOUNT_LOGOUT_NATIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
+    finally:
+        page.set_viewport_size(old)
+        page.evaluate('s=>window.scrollTo(s.x,s.y)',scroll_before)
+
+def switch_same_browser(browser,page,prior,foreign,oldest,reads,writes,errors):
     # Same browser context throughout. Allow normal authentication operations
     # but never order, review or other business mutations during the switch.
     context=page.context
@@ -170,6 +263,9 @@ def switch_same_browser(page,prior,foreign,oldest,reads,writes,errors):
     page.goto(web+'/#/account/security')
     expect(page.get_by_role('heading',name='Đăng nhập & bảo mật',level=1,exact=True)).to_be_visible()
     signout=page.locator('.panel').filter(has=page.get_by_role('heading',name='Đăng xuất',level=3,exact=True))
+    original_viewport=page.viewport_size
+    capture_logout_panel(browser,page,signout)
+    assert page.viewport_size==original_viewport and not session_writes and not writes and not errors
     with page.expect_response(auth_response('/api/v1/auth/session','DELETE')) as logout:
         signout.get_by_role('button',name='Đăng xuất',exact=True).click()
     assert logout.value.status==204
@@ -364,7 +460,7 @@ with sync_playwright() as pw:
         assert reads==wanted+[(PAGE_PATH,page_query())],reads
         assert not writes and not errors,(writes,errors)
         recent_projection_keyboard(page,expected[:2],recent['next_cursor'],reads,writes,errors)
-        switch_same_browser(page,expected,foreign,oldest,reads,writes,errors)
+        switch_same_browser(browser,page,expected,foreign,oldest,reads,writes,errors)
         page.close()
 
         # A different browser context/account must see only its own order;

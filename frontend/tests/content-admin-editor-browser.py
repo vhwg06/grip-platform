@@ -69,6 +69,73 @@ def guidance_capture(browser,page,width):
  finally:
   page.set_viewport_size(original);page.evaluate('s=>window.scrollTo(s.x,s.y)',initial_scroll)
 
+
+# W42: only the generic privacy notice of a genuinely saved private draft.
+# Source panel crops exclude the separate Back/Publish and all private body.
+PRIVATE_PREVIEW_SOURCES={
+ 1440:('864:6713','Screen-Content-Admin-Preview-Draft-Desktop-1440__864-6713.svg','51b4b68ec13c64a739f3275bcb92a9e284b06c8a',(1440,1500),(40,108,560,54)),
+ 390:('864:6714','Screen-Content-Admin-Preview-Draft-Mobile-390__864-6714.svg','092471bb6da0daaeab00321f74ff07752d46a84a',(390,1800),(32,128,326,54)),
+}
+private_preview_records=[]
+def private_preview_capture(browser,page,width,preview_route):
+ node,name,blob,canvas,coords=PRIVATE_PREVIEW_SOURCES[width]
+ relative=Path('figma/03-module-content/admin-preview-and-publication-lifecycle')/name
+ source_path=Path(__file__).resolve().parents[2]/relative;data=source_path.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ root=ET.fromstring(data)
+ assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ x,y,w,h=coords;source_crop={'x':x,'y':y,'width':w,'height':h}
+ source_ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ try:
+  q=source_ctx.new_page();q.goto(source_path.as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and q.evaluate('devicePixelRatio')==1
+  out=f'cms-private-preview-notice-{width}-source.png';q.screenshot(path=out,clip=source_crop,animations='disabled',omit_background=True)
+  sp=version_png(out);assert sp['dimensions']==[w,h]
+ finally:source_ctx.close()
+ original=page.viewport_size;initial_scroll=page.evaluate('()=>({x:scrollX,y:scrollY})')
+ capture_writes=[]
+ def observe_capture(r):
+  if urlsplit(r.url).path.startswith('/api/v1/') and r.method not in ('GET','HEAD','OPTIONS'):capture_writes.append(r.method)
+ page.on('request',observe_capture)
+ try:
+  page.set_viewport_size({'width':canvas[0],'height':canvas[1]})
+  assert page.evaluate('devicePixelRatio')==1 and page.url==base+'/#'+preview_route
+  notice=page.locator('.content-reading > p.mode')
+  expect(notice).to_have_count(1);expect(notice).to_be_visible()
+  copy='Bản xem trước riêng tư · Chưa thay đổi trang công khai'
+  expect(notice).to_have_text(copy)
+  assert notice.evaluate("""(e,copy)=>e.tagName==='P'&&e.parentElement.tagName==='ARTICLE'&&e.parentElement.classList.contains('content-reading')&&
+   e.parentElement.firstElementChild===e&&e.childElementCount===0&&e.childNodes.length===1&&e.firstChild.nodeType===Node.TEXT_NODE&&
+   e.innerText.trim()===copy&&e.textContent.trim()===copy""",copy)
+  expect(page.get_by_role('link',name='Quay lại bản nháp')).to_be_visible()
+  page.mouse.move(0,0);notice.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+  page.evaluate('document.fonts.ready')
+  box=notice.bounding_box();assert box
+  clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}
+  assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=canvas[0] and clip['y']+clip['height']<=canvas[1]
+  # Text range and actual valid rounded-box interiors must all hit the exact
+  # leaf; mathematical transparent corners may hit only its exact neutral article.
+  assert notice.evaluate("""(e,clip)=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e),parent=e.parentElement;
+   const x=r.x,y=r.y,R=r.right,B=r.bottom,mx=(x+R)/2,my=(y+B)/2,rad=12;
+   const overlap=n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.x<clip.x+clip.width&&b.right>clip.x&&b.y<clip.y+clip.height&&b.bottom>clip.y};
+   const range=document.createRange();range.selectNodeContents(e);const texts=[...range.getClientRects()];
+   const textOK=texts.length>0&&texts.every(t=>t.x>=clip.x&&t.y>=clip.y&&t.right<=clip.x+clip.width&&t.bottom<=clip.y+clip.height&&document.elementFromPoint(t.x+t.width/2,t.y+t.height/2)===e);
+   const inner=[[mx,my],[mx,y+2],[mx,B-2],[x+2,my],[R-2,my],[x+rad+1,y+2],[R-rad-1,B-2],[x+2,y+rad+1],[R-2,B-rad-1]];
+   const corners=[[x+2,y+2],[R-2,y+2],[x+2,B-2],[R-2,B-2]];
+   return [s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomLeftRadius,s.borderBottomRightRadius].every(v=>v==='12px')&&r.width>2*rad+4&&r.height>2*rad+4&&textOK&&
+    inner.every(([a,b])=>document.elementFromPoint(a,b)===e)&&corners.every(([a,b])=>[e,parent].includes(document.elementFromPoint(a,b)))&&
+    [...parent.children].filter(n=>n!==e).every(n=>!overlap(n))&&
+    [...document.querySelectorAll('a,button,input,textarea,select,img,video,iframe,svg')].every(n=>!overlap(n));
+  }""",clip)
+  metrics=notice.evaluate("""e=>{const s=getComputedStyle(e);return {bg:s.backgroundColor,fg:s.color,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,padding:s.padding}}""")
+  out=f'cms-private-preview-notice-{width}-actual.png';page.screenshot(path=out,clip=clip,animations='disabled');ap=version_png(out)
+  assert ap['dimensions']==[clip['width'],clip['height']] and notice.bounding_box()==box and capture_writes==[]
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':sp,'actual_png':ap,'viewport':list(canvas),'dpr':1,'route_template':'/admin/content/<synthetic-id>/preview','fixture':'authenticated staff genuine saved dirty draft of independently published synthetic article','state':'actual private draft preview generic privacy notice, old live unchanged','actual_css_box':box,'actual_pixel_clip':clip,'scroll':page.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,'scope':'complete generic privacy notice only, no draft title/body/media, separate Back/Publish/identity or full frame; source heading and separate short note vs actual one combined text leaf','revision':os.environ.get('GITHUB_SHA','local')}
+ finally:
+  page.set_viewport_size(original);page.evaluate('s=>window.scrollTo(s.x,s.y)',initial_scroll)
+  page.remove_listener('request',observe_capture)
+  assert capture_writes==[]
+
 VERSION_SOURCES={
  'synced':('864:7077','State-Content-Admin-Published-No-changes-Desktop-720__864-7077.svg','32d2532411c4fad351a108b9a8d217aa036cc812',(24,92,672,258),(48.5,196.5,623,153)),
  'dirty':('864:6124','State-Content-Admin-Published-+-draft-changes-Desktop-720__864-6124.svg','91492de4556db9f3ab84cf332c9242d728bc1acc',(24,92,672,354),(48.5,196.5,299,249)),
@@ -1433,6 +1500,36 @@ with sync_playwright() as pw:
   expect(p.get_by_text(changed_body,exact=True)).to_be_visible()
   expect(p.get_by_text(changed_summary,exact=True)).to_be_visible()
   old_live_unchanged();public_page(a_public,old_a);public_page(new_public)
+  # Actual same saved dirty draft, private preview route and complete generic
+  # privacy notice; the public identity and old live record are unchanged.
+  assert p.url==base+'/#'+a_path+'/preview'
+  private_staff=staff_json('GET','/admin/content');private_public=guest_json('/content')
+  assert staff_json('GET',a_path)==saved and writes==expected and not errors
+  record=private_preview_capture(browser,p,width,a_path+'/preview')
+  assert staff_json('GET','/admin/content')==private_staff and guest_json('/content')==private_public
+  old_live_unchanged();assert staff_json('GET',a_path)==saved and writes==expected and not errors
+  # Genuine keyboard traversal and Enter on the actual canonical Back link,
+  # without activating any other action. The separate old pointer flow remains.
+  back=p.get_by_role('link',name='Quay lại bản nháp')
+  expect(back).to_have_attribute('href','#'+a_path)
+  for _ in range(60):
+   if back.evaluate('e=>document.activeElement===e'):break
+   p.keyboard.press('Tab')
+  expect(back).to_be_focused();p.keyboard.press('Enter')
+  expect(title_field).to_have_value(changed_title);expect(slug_field).to_have_value(new_slug)
+  assert p.url==base+'/#'+a_path and staff_json('GET',a_path)==saved
+  assert staff_json('GET','/admin/content')==private_staff and guest_json('/content')==private_public
+  old_live_unchanged();assert writes==expected and not errors
+  p.get_by_role('link',name='Xem trước bản đã lưu').click()
+  expect(p.get_by_role('heading',name=changed_title,exact=True)).to_be_visible()
+  expect(p.get_by_text(changed_body,exact=True)).to_be_visible()
+  expect(p.locator('.content-reading > p.mode')).to_have_text('Bản xem trước riêng tư · Chưa thay đổi trang công khai')
+  assert p.url==base+'/#'+a_path+'/preview' and staff_json('GET',a_path)==saved
+  old_live_unchanged();assert writes==expected and not errors
+  record['functional']='PASS_SCOPED'
+  record['assertions']={'actual_saved_dirty_preview':True,'old_public_detail_and_discovery_unchanged':True,'new_private_slug_public404':True,'keyboard_canonical_back_no_write':True,'exact_staff_and_public_authority_unchanged':True}
+  private_preview_records.append(record)
+  print('PASS W42 private draft preview notice',width,'actual saved dirty staff preview, generic status only, canonical keyboard Back, exact stored and prior public authority unchanged, no extra write',flush=True)
   p.get_by_role('link',name='Quay lại bản nháp').click()
   expect(title_field).to_have_value(changed_title);expect(slug_field).to_have_value(new_slug)
   assert writes==expected
@@ -1459,3 +1556,5 @@ with sync_playwright() as pw:
  browser.close()
  assert len(version_records)==2 and {r['node'] for r in version_records}=={'864:7077','864:6124'}
  Path('cms-version-native-evidence.json').write_text(json.dumps(version_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ assert len(private_preview_records)==2 and {r['node'] for r in private_preview_records}=={'864:6713','864:6714'}
+ Path('cms-private-preview-notice-native-evidence.json').write_text(json.dumps(private_preview_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

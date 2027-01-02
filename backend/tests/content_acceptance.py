@@ -522,3 +522,100 @@ assert {k:v for k,v in block_set_published.items() if k not in block_publish_mut
 block_set_live={'id':block_set_id,**block_set_all,'featured_rank':None}
 block_set_authority(block_set_published,block_set_live)
 print('PASS CNT-BLK-001 actual nine supported semantic block kinds exact ordered staff draft/save and public detail/discovery, canonical existing references, unsupported kind422 immutable authority; no arbitrary presentation execution or distinct combined block assertion.',flush=True)
+
+# CNT-PUB-LND-001 / CNT-ADM-EDT-004: a separately owned semantic
+# landing is its authored narrative and ordered typed references, not a
+# special page template. The working document is edited through four
+# distinct real revision-protected saves while the original live DTO stays.
+landing_edit_key=uuid.uuid4().hex[:12]
+landing_story='Synthetic authored landing story '+landing_edit_key
+landing_story_revised='Synthetic revised landing story '+landing_edit_key
+landing_edit_blocks=[
+ {'kind':'heading','value':'Synthetic landing editorial heading '+landing_edit_key},
+ {'kind':'paragraph','value':landing_story},
+ {'kind':'media','value':'/assets/storefront/21a9cbcb40e42432.webp','alt':'Synthetic authored landing media'},
+ {'kind':'products','value':block_moc['model']['id']+','+block_noma['model']['id']},
+ {'kind':'category','value':block_category},
+ {'kind':'related','value':sibling_public['id']},
+]
+assert [b['kind'] for b in landing_edit_blocks]==['heading','paragraph','media','products','category','related']
+assert req(public,'GET','/catalog/products/moc')==block_moc and req(public,'GET','/catalog/products/noma')==block_noma
+assert req(public,'GET','/content/'+sibling_public['slug'])==sibling_public
+landing_edit_doc={'slug':'landing-composition-'+landing_edit_key,'kind':'landing',
+ 'title':'Synthetic editorial landing '+landing_edit_key,'summary':'Synthetic landing introduction '+landing_edit_key,
+ 'tags':[tag],'seo_title':'Synthetic landing SEO '+landing_edit_key,'seo_description':'Synthetic landing metadata',
+ 'blocks':landing_edit_blocks}
+landing_edit_staff_before=req(staff,'GET','/admin/content')
+landing_edit_live_before=discovery_list()
+landing_edit_created=req(staff,'POST','/admin/content',landing_edit_doc)
+landing_edit_id=landing_edit_created['id'];landing_edit_path='/admin/content/'+landing_edit_id
+landing_edit_public_path='/content/'+landing_edit_doc['slug']
+assert landing_edit_created['status']=='draft' and landing_edit_created['has_draft_changes'] is True
+assert all(landing_edit_created[k]==v for k,v in landing_edit_doc.items())
+def landing_edit_authority(expected_staff,expected_live):
+ actual_staff=req(staff,'GET',landing_edit_path)
+ staff_rows=req(staff,'GET','/admin/content');public_rows=discovery_list()
+ assert actual_staff==expected_staff
+ assert [r for r in staff_rows if r['id']==landing_edit_id or r['slug']==landing_edit_doc['slug']]==[expected_staff]
+ assert [r for r in staff_rows if r['id']!=landing_edit_id]==landing_edit_staff_before
+ assert [r for r in public_rows if r['id']!=landing_edit_id]==landing_edit_live_before
+ matches=[r for r in public_rows if r['id']==landing_edit_id or r['slug']==landing_edit_doc['slug']]
+ assert len(staff_rows)==len(landing_edit_staff_before)+1
+ if expected_live is None:
+  assert not matches and len(public_rows)==len(landing_edit_live_before)
+  req(public,'GET',landing_edit_public_path,expected=404)
+ else:
+  assert matches==[expected_live] and len(public_rows)==len(landing_edit_live_before)+1
+  assert req(public,'GET',landing_edit_public_path)==expected_live
+ assert req(public,'GET','/catalog/products/moc')==block_moc and req(public,'GET','/catalog/products/noma')==block_noma
+ assert req(public,'GET','/content/'+sibling_public['slug'])==sibling_public
+ assert req(staff,'GET','/admin/content/taxonomy')==tax_before and req(public,'GET','/content-taxonomy')==tax_before
+landing_edit_authority(landing_edit_created,None)
+landing_edit_initial=req(staff,'POST',landing_edit_path+'/publish',{'revision':landing_edit_created['revision']})
+assert landing_edit_initial['id']==landing_edit_id and landing_edit_initial['revision']==landing_edit_created['revision']+1
+assert landing_edit_initial['status']=='published' and landing_edit_initial['has_draft_changes'] is False
+assert all(landing_edit_initial[k]==v for k,v in landing_edit_doc.items())
+landing_edit_original_live={'id':landing_edit_id,**landing_edit_doc,'featured_rank':None}
+landing_edit_authority(landing_edit_initial,landing_edit_original_live)
+print('PASS CNT-PUB-LND-001 actual independently published Landing title/summary and ordered authored heading/story/media/curated product-set/category/related references, exact staff/public detail/discovery and canonical current referenced identities; no rendered layout or price assertion.',flush=True)
+
+# Exactly one operation per working-save revision. An add, one prose edit,
+# a real nontrivial reorder, then removal of the same newly added callout.
+def landing_edit_save(previous,expected_blocks):
+ desired={**landing_edit_doc,'blocks':expected_blocks}
+ ack=req(staff,'PUT',landing_edit_path,{**desired,'revision':previous['revision']})
+ assert ack['id']==landing_edit_id and ack['revision']==previous['revision']+1
+ assert ack['status']=='published' and ack['has_draft_changes'] is True
+ assert all(ack[k]==v for k,v in desired.items())
+ mutable={'revision','has_draft_changes','blocks','updated_at'}
+ assert {k:v for k,v in ack.items() if k not in mutable}=={k:v for k,v in previous.items() if k not in mutable}
+ landing_edit_authority(ack,landing_edit_original_live)
+ return ack
+added_callout={'kind':'callout','value':'Synthetic temporary called-out narrative '+landing_edit_key}
+added_blocks=[*landing_edit_blocks,added_callout]
+assert added_blocks[:-1]==landing_edit_initial['blocks'] and added_callout not in landing_edit_initial['blocks']
+landing_added=landing_edit_save(landing_edit_initial,added_blocks)
+edited_blocks=[{**b,'value':landing_story_revised} if i==1 else b for i,b in enumerate(added_blocks)]
+assert [i for i,(a,b) in enumerate(zip(added_blocks,edited_blocks)) if a!=b]==[1]
+assert edited_blocks[1]=={'kind':'paragraph','value':landing_story_revised}
+landing_edited=landing_edit_save(landing_added,edited_blocks)
+permutation=[1,0,2,4,3,6,5]
+assert sorted(permutation)==list(range(len(edited_blocks))) and permutation!=list(range(len(edited_blocks)))
+reordered_blocks=[edited_blocks[i] for i in permutation]
+assert sorted(json.dumps(b,sort_keys=True) for b in reordered_blocks)==sorted(json.dumps(b,sort_keys=True) for b in edited_blocks)
+assert reordered_blocks!=edited_blocks
+landing_reordered=landing_edit_save(landing_edited,reordered_blocks)
+assert reordered_blocks.count(added_callout)==1
+removed_blocks=[b for b in reordered_blocks if b!=added_callout]
+assert len(removed_blocks)==len(reordered_blocks)-1 and removed_blocks!=landing_edit_blocks
+assert removed_blocks==[edited_blocks[i] for i in permutation if i!=6]
+landing_removed=landing_edit_save(landing_reordered,removed_blocks)
+assert landing_removed['revision']==landing_edit_initial['revision']+4
+landing_edit_final=req(staff,'POST',landing_edit_path+'/publish',{'revision':landing_removed['revision']})
+assert landing_edit_final['id']==landing_edit_id and landing_edit_final['revision']==landing_removed['revision']+1
+assert landing_edit_final['status']=='published' and landing_edit_final['has_draft_changes'] is False
+assert all(landing_edit_final[k]==v for k,v in {**landing_edit_doc,'blocks':removed_blocks}.items())
+publish_mutable={'revision','has_draft_changes','updated_at','live_order_at'}
+assert {k:v for k,v in landing_edit_final.items() if k not in publish_mutable}=={k:v for k,v in landing_removed.items() if k not in publish_mutable}
+landing_edit_authority(landing_edit_final,{**landing_edit_original_live,'blocks':removed_blocks})
+print('PASS CNT-ADM-EDT-004 actual four separate ordered block add/edit/reorder/remove revision PUTs, exact intended working deltas with immutable old public detail/discovery and other authority, final explicit publication exact final blocks; constrained operation scope only.',flush=True)

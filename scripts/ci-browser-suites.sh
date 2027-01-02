@@ -280,6 +280,9 @@ retain_wave16_evidence() {
                 cms-article-commerce-guidance-1440-source.png cms-article-commerce-guidance-1440-actual.png
                 cms-article-commerce-guidance-390-source.png cms-article-commerce-guidance-390-actual.png
                 cms-article-commerce-guidance-native-evidence.json
+                cms-private-preview-notice-1440-source.png cms-private-preview-notice-1440-actual.png
+                cms-private-preview-notice-390-source.png cms-private-preview-notice-390-actual.png
+                cms-private-preview-notice-native-evidence.json
             ) ;;
         tests/release22_review_submission_browser.py)
             component=reviews-pending-empty
@@ -334,6 +337,19 @@ retain_wave16_evidence() {
                 845-2541-source-empty-delivery.png 845-2541-actual-empty-delivery.png 845-2541-delivery-native.json
                 838-1448-source-save-address.png 838-1448-actual-save-address.png 838-1448-address-add-native.json
                 840-2111-source-save-address.png 840-2111-actual-save-address.png 840-2111-address-add-native.json
+            ) ;;
+        tests/storefront-browse-r30.cjs)
+            component=catalog-requires-options
+            files=(
+                catalog-requires-options-1440-source.png catalog-requires-options-1440-actual.png
+                catalog-requires-options-390-source.png catalog-requires-options-390-actual.png
+                catalog-requires-options-native-evidence.json
+            ) ;;
+        tests/order-pagination-positive-browser.py)
+            component=security-logout-panel
+            files=(
+                838-1453-source-logout-panel.png 838-1453-actual-logout-panel.png 838-1453-logout-native.json
+                840-2195-source-logout-panel.png 840-2195-actual-logout-panel.png 840-2195-logout-native.json
             ) ;;
         tests/content-discovery-layout-browser.py)
             component=cms-continuation
@@ -449,6 +465,12 @@ retain_wave16_evidence() {
                 fi ;;
             tests/content-admin-editor-browser.py:cms-article-commerce-guidance-1440-source.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-1440-actual.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-390-source.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-390-actual.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-native-evidence.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/cms-article-commerce-guidance"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/content-admin-editor-browser.py:cms-private-preview-notice-1440-source.png|tests/content-admin-editor-browser.py:cms-private-preview-notice-1440-actual.png|tests/content-admin-editor-browser.py:cms-private-preview-notice-390-source.png|tests/content-admin-editor-browser.py:cms-private-preview-notice-390-actual.png|tests/content-admin-editor-browser.py:cms-private-preview-notice-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/cms-private-preview-notice"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue

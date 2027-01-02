@@ -239,5 +239,107 @@ with sync_playwright() as pw:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth') and not errors
             print(f'PASS ACC-CHK-005/006 {width} {scenario}: actual signed-in manual checkout, exact 200 quote + 201 COD, captured delivery and Pack/receipt/detail/history, no implicit save or address rewrite',flush=True)
         assert len(orders)==2 and writes.count(('POST','/api/v1/orders'))==2 and not any('/me/addresses' in path for _,path in writes)
+        # ACC-ORD-004: after the complete original no-implicit-save lane,
+        # update only the existing owner's reusable Account records through
+        # actual UI controls. Old purchases and all their snapshots stay exact.
+        baseline_writes=list(writes)
+        def same_owned_read(path):
+            try:
+                actual=get(owner,path)
+                assert get(page.request,path)==actual
+                return actual
+            except Exception:raise AssertionError('historical fixture owner read failed') from None
+        def historical_views():
+            full=same_owned_read('/orders')
+            assert len(full)==len(orders)==2 and {o['id'] for o in full}==set(orders)
+            assert same_owned_read('/orders/page?limit=10')=={'orders':full,'next_cursor':None}
+            detail={}
+            for historical_id,stored in orders.items():
+                prefix='/orders/'+historical_id
+                item=same_owned_read(prefix)
+                assert item==stored and item in full
+                receipt=same_owned_read(prefix+'/receipt')
+                assert receipt['items']==stored['items'] and receipt['snapshot']==stored['checkout_snapshot']
+                assert receipt['reference']==stored['code'] and receipt['total_vnd']==stored['total_vnd']
+                detail[historical_id]={'detail':item,'fulfillment':same_owned_read(prefix+'/fulfillment'),'receipt':receipt}
+            return {'full':full,'detail':detail}
+        historical=historical_views()
+        prior_profile=same_owned_read('/me/profile')
+        assert prior_profile['id']==principal['id'] and prior_profile['email']==principal['email']
+        assert same_owned_read('/me/addresses')==[entry]
+        new_name='Synthetic profile changed '+str(width)
+        new_phone='0900009876'
+        new_address='Synthetic saved address changed '+str(width)+'; do not ship'
+        assert new_name!=prior_profile['display_name'] and new_phone!=prior_profile['phone'] and new_address!=entry['address']
+        go('/account/personal')
+        expect(page.get_by_role('heading',name='Thông tin cá nhân',level=1,exact=True)).to_be_visible()
+        expect(page.locator('.personal-rows dd')).to_have_text([prior_profile['display_name'],prior_profile['email'],prior_profile['phone'] or 'Chưa có'])
+        expect(page.get_by_text('Các thay đổi chỉ áp dụng cho những lần mua sau. Đơn hàng đã tạo không thay đổi.',exact=True)).to_be_visible()
+        btn('Chỉnh sửa thông tin').click()
+        expect(page.get_by_label('Họ tên',exact=True)).to_have_value(prior_profile['display_name'])
+        expect(page.get_by_label('Số điện thoại',exact=True)).to_have_value(prior_profile['phone'])
+        expect(page.get_by_label('Email',exact=True)).to_have_count(0)
+        page.get_by_label('Họ tên',exact=True).fill(new_name)
+        page.get_by_label('Số điện thoại',exact=True).fill(new_phone)
+        with page.expect_response(lambda r:r.request.method=='PATCH' and urlsplit(r.url).path=='/api/v1/me/profile') as profile_edit:
+            btn('Lưu thay đổi').click()
+        expected_profile={**prior_profile,'display_name':new_name,'phone':new_phone}
+        assert profile_edit.value.status==200 and profile_edit.value.request.post_data_json=={'display_name':new_name,'phone':new_phone}
+        assert profile_edit.value.json()==expected_profile
+        expect(page.get_by_text('Đã lưu thay đổi.',exact=True)).to_be_visible()
+        expect(page.locator('.personal-rows dd')).to_have_text([new_name,prior_profile['email'],new_phone])
+        assert same_owned_read('/me/profile')==expected_profile
+        assert same_owned_read('/me')=={**principal,'display_name':new_name}
+        assert same_owned_read('/me/addresses')==[entry]
+        assert historical_views()==historical
+        assert writes==baseline_writes+[('PATCH','/api/v1/me/profile')]
+
+        go('/account/delivery')
+        row=page.locator('.panel').filter(has=page.get_by_role('heading',name=entry['label'],exact=True))
+        expect(row).to_have_count(1);expect(row.get_by_text(entry['address'],exact=True)).to_be_visible()
+        row.get_by_role('button',name='Chỉnh sửa',exact=True).click()
+        expect(page.get_by_role('heading',name='Chỉnh sửa địa chỉ',exact=True)).to_be_visible()
+        expect(page.get_by_label('Tên địa chỉ',exact=True)).to_have_value(entry['label'])
+        expect(page.get_by_label('Người nhận và liên hệ',exact=True)).to_have_value(entry['contact'])
+        address_field=page.get_by_label('Địa chỉ',exact=True)
+        expect(address_field).to_have_value(entry['address'])
+        expect(page.get_by_role('checkbox',name='Đặt làm mặc định')).to_be_checked()
+        address_field.fill(new_address)
+        address_path='/api/v1/me/addresses/'+entry['id']
+        with page.expect_response(lambda r:r.request.method=='PUT' and urlsplit(r.url).path==address_path) as address_edit:
+            btn('Lưu địa chỉ').click()
+        expected_address={**entry,'address':new_address}
+        expected_fields={k:expected_address[k] for k in ('label','contact','address','primary')}
+        assert address_edit.value.status==200 and address_edit.value.request.post_data_json==expected_fields
+        assert address_edit.value.json()==expected_address
+        expect(page.get_by_role('status').filter(has_text='Đã lưu địa chỉ.')).to_be_visible()
+        expect(row.get_by_text(new_address,exact=True)).to_be_visible()
+        expect(row.get_by_text(entry['address'],exact=True)).to_have_count(0)
+        assert same_owned_read('/me/addresses')==[expected_address]
+        assert same_owned_read('/me/profile')==expected_profile
+        assert historical_views()==historical
+        assert writes==baseline_writes+[('PATCH','/api/v1/me/profile'),('PUT',address_path)]
+
+        # Fresh canonical browser detail for each historical Order, not a
+        # locally retained previous page. Neither current Account edit leaks
+        # into the historic Order's displayed buyer/delivery information.
+        for historical_id,stored in orders.items():
+            detail_path='/api/v1/orders/'+historical_id
+            with page.expect_response(lambda r:r.request.method=='GET' and urlsplit(r.url).path==detail_path) as reread_detail:
+                go('/orders/'+historical_id)
+            assert reread_detail.value.status==200 and reread_detail.value.json()==stored
+            expect(page.get_by_role('heading',name=stored['code'],level=1,exact=True)).to_be_visible()
+            historic_delivery=page.locator('.panel').filter(has=page.get_by_role('heading',name='Thông tin giao hàng',exact=True))
+            expect(historic_delivery.get_by_text(stored['delivery_address'],exact=True)).to_be_visible()
+            expect(historic_delivery.get_by_text(stored['customer_name'],exact=True)).to_be_visible()
+            expect(historic_delivery.get_by_text(stored['phone'],exact=True)).to_be_visible()
+            expect(historic_delivery).to_contain_text(stored['note'])
+            for current_value in (new_name,new_phone,new_address):
+                expect(historic_delivery).not_to_contain_text(current_value)
+            expect(page.get_by_role('button',name='Tải xác nhận đơn hàng (.json)',exact=True)).to_be_enabled()
+        assert historical_views()==historical
+        assert writes==baseline_writes+[('PATCH','/api/v1/me/profile'),('PUT',address_path)]
+        assert not errors and page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        print(f'PASS ACC-ORD-004 {width}: actual profile and same saved delivery address updates, exact historical two Order detail/full/page/fulfillment/receipt and displayed old buyer/destination unchanged; only intended Account writes',flush=True)
         owner.dispose();page.close()
     browser.close();staff.dispose()
