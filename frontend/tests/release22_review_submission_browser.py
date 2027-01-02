@@ -29,6 +29,21 @@ def original(container,record):
  expected=t.evaluate('e=>new Intl.DateTimeFormat("vi-VN",{dateStyle:"medium",timeStyle:"medium",timeZone:"Asia/Ho_Chi_Minh"}).format(new Date(e.dateTime))+" (giờ Việt Nam)"')
  expect(t).to_have_text(expected);assert 'Không ghi nhận' not in line.inner_text()
  return expected
+def immutable_review_detail(detail,record,state):
+ # Only explicit policy decisions are available; authored content/rating is read-only.
+ labels={'pending':'Chờ duyệt','published':'Đã đăng','rejected':'Đã từ chối','hidden':'Đã ẩn'}
+ buttons={'pending':['Về danh sách','Phê duyệt','Từ chối'],'published':['Về danh sách','Ẩn đánh giá'],'rejected':['Về danh sách'],'hidden':['Về danh sách']}
+ expect(detail).to_be_visible()
+ expect(detail.get_by_role('heading',name=record['title'],exact=True)).to_have_count(1)
+ expect(detail.get_by_text(record['body'],exact=True)).to_have_count(1)
+ product_label=(record['product_name'] or '').strip() or record['product_id']
+ expect(detail.locator(':scope > p').first).to_have_text(f'{product_label} · {record["rating"]}/5 · {labels[state]}')
+ expect(detail.get_by_text('Đã xác minh đơn mua hàng.',exact=True)).to_be_visible()
+ original(detail,record)
+ assert detail.locator('input,textarea,select,[contenteditable],[role=textbox],[role=spinbutton],form').count()==0
+ expect(detail.get_by_role('button')).to_have_count(len(buttons[state]))
+ assert [v.strip() for v in detail.get_by_role('button').all_text_contents()]==buttons[state],'unexpected review detail action'
+ for label in buttons[state]:expect(detail.get_by_role('button',name=label,exact=True)).to_be_enabled()
 def fits(page):
  assert page.locator('body').evaluate('(b)=>b.scrollWidth<=innerWidth')
 def moderation_authority(staff,public,fixtures):
@@ -182,6 +197,9 @@ with sync_playwright() as pw:
     visible=detail.inner_text()
     assert all(value not in visible for value in (creds('CUSTOMER')['email'],'0900000000','Synthetic Review Fixture','Synthetic local test fixture','Mật khẩu','Số điện thoại','Địa chỉ giao hàng','Thanh toán','COD',r['owner_id'],r['order_id']))
     expect(detail.get_by_text('Chưa có lịch sử.',exact=True)).to_be_visible();fits(p)
+    assert r['published_at'] is None
+    immutable_review_detail(detail,r,'pending')
+    results.append({'case':'ENG-MOD-007 immutable authored detail','width':width,'state':'pending','exact_rendered_author_fields_and_rating':True,'no_authored_edit_affordance':True,'only_allowed_decision_actions':True})
     p.get_by_role('button',name='Về danh sách',exact=True).click()
     assert p.url==W+'/#/admin/reviews' and context_writes==[] and moderation_authority(staff,public,fixtures)==context_before
     results.append({'case':'pending queue & detail','width':width,'product':r['product_id'],'original_iso':r['submitted_at'],'localized':label,'verified_purchase':True})
@@ -306,7 +324,7 @@ with sync_playwright() as pw:
    path=urlsplit(request.url).path
    if request.method not in ('GET','HEAD','OPTIONS') and '/api/v1/admin/engagement/reviews' in path:
     reject_writes.append((request.method,path))
-  if rejecting:p.on('request',observe_reject_write)
+  p.on('request',observe_reject_write)
   try:
    if rejecting:
     before_reject=moderation_authority(staff,public,fixtures)
@@ -332,6 +350,8 @@ with sync_playwright() as pw:
     p.get_by_role('button',name='Xác nhận',exact=True).click()
    ack=moderated.value;assert ack.ok
    assert ack.json()['id']==r['id'] and ack.json()['state']==('published' if action=='Phê duyệt' else 'rejected')
+   assert ack.status==200 and ack.request.post_data_json==({'action':'reject','reason':'off_topic'} if rejecting else {'action':'approve','reason':None})
+   assert reject_writes==[('POST',moderation_path)] and all(ack.json()[key]==r[key] for key in ('product_id','title','body','rating'))
    expect(p.locator('article.queue-row').filter(has_text=r['title'])).to_have_count(0)
    if rejecting:
     assert ack.status==200 and ack.request.post_data_json=={'action':'reject','reason':'off_topic'}
@@ -345,7 +365,7 @@ with sync_playwright() as pw:
     event=events[0];assert event['action']=='reject' and event['reason']=='off_topic' and event['prior_state']=='pending' and event['new_state']=='rejected' and event['actor_id'] and dt(event['acted_at'])>dt(r['submitted_at'])
     results.append({'case':'ENG-MOD-004 exact supported reason rejection','viewport':p.viewport_size,'dpr':p.evaluate('devicePixelRatio'),'blank_reason_confirm_disabled':True,'trusted_pointer_no_write':True,'reason_selected':'off_topic','exact_single_reject_post_200':True,'pending_to_rejected_once':True,'rejected_public_empty_unchanged':True,'other_published_and_history_unchanged':True})
   finally:
-   if rejecting:p.remove_listener('request',observe_reject_write)
+   p.remove_listener('request',observe_reject_write)
   if action=='Phê duyệt':
    # ENG-ADM-003: test default queue priority while pending and published
    # reviews coexist, without adding another order, review or moderation write.
@@ -422,6 +442,12 @@ with sync_playwright() as pw:
     p.get_by_role('button',name=label,exact=True).click()
     current=next(v for v in query(staff,state,q=r['title']) if v['title']==r['title'])
     assert current['submitted_at']==r['submitted_at']
+    # Same staff projection: every authored field, purchase identity/reference
+    # and verified evidence must remain literally unchanged on moderation.
+    if state=='published':
+     assert isinstance(current['published_at'],str) and dt(current['published_at']).utcoffset()==timedelta(0) and dt(current['published_at'])>=dt(r['submitted_at'])
+    else:assert current['published_at'] is None
+    assert current=={**r,'state':state,'published_at':current['published_at']}
     row=matched_queue(p,r['title']);original(row,r)
     history_path='/api/v1/admin/engagement/reviews/'+r['id']+'/history'
     # ENG-MOD-008: observe the real browser history GET and compare to the
@@ -449,6 +475,8 @@ with sync_playwright() as pw:
     actiontime=detail.locator('.moderation-event time');expect(actiontime).to_have_attribute('datetime',events[0]['acted_at'])
     assert actiontime.get_attribute('datetime')!=detail.locator('.submitted-time time').get_attribute('datetime')
     assert actiontime.evaluate("""(e,t)=>e.textContent.trim()===new Intl.DateTimeFormat('vi-VN',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(t))+' (giờ Việt Nam)'""",event['acted_at'])
+    immutable_review_detail(detail,r,state)
+    results.append({'case':'ENG-MOD-007 immutable authored detail','width':width,'state':state,'exact_rendered_author_fields_and_rating':True,'same_staff_projection_authored_and_purchase_identity_unchanged':True,'no_authored_edit_affordance':True,'only_allowed_decision_actions':True})
     fits(p);p.get_by_role('button',name='Về danh sách',exact=True).click()
     results.append({'case':'moderated original vs action time','width':width,'product':r['product_id'],'state':state,'submitted_iso':r['submitted_at'],'moderated_iso':events[0]['acted_at'],'distinct':True})
     results.append({'case':'ENG-MOD-008 exact rendered audit','width':width,'state':state,'actual_history_get_200':True,'canonical_event_equal':True,'actual_action_and_reason_equal':True,'actual_moderator_equal':True,'actual_time_and_transition_equal':True})
@@ -534,6 +562,16 @@ with sync_playwright() as pw:
   response=hidden_read.value;assert response.status==200 and response.url.startswith(W+queue_path+'?')
   assert parse_qs(urlsplit(response.url).query)=={'state':['hidden'],'limit':['100'],'offset':['0']} and response.json()==hide_after['hidden']
   hidden_row=matched_queue(p,target['title']);expect(hidden_row.get_by_text('Đã ẩn',exact=True)).to_be_visible();original(hidden_row,target)
+  hidden_history_path=queue_path+'/'+target['id']+'/history'
+  with p.expect_response(lambda response:response.request.method=='GET' and response.url==W+hidden_history_path) as hidden_history:
+   hidden_row.get_by_role('button',name='Xem đánh giá',exact=True).click()
+  assert hidden_history.value.status==200 and hidden_history.value.json()==events
+  hidden_detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=target['title'],exact=True))
+  expect(hidden_detail.locator('.moderation-event')).to_have_count(2)
+  immutable_review_detail(hidden_detail,target,'hidden')
+  assert hide_after['hidden']==[{**canonical,'state':'hidden'}]
+  hidden_detail.get_by_role('button',name='Về danh sách',exact=True).click();matched_queue(p,target['title'])
+  results.append({'case':'ENG-MOD-007 immutable authored detail','width':p.viewport_size['width'],'state':'hidden','exact_rendered_author_fields_and_rating':True,'same_staff_projection_authored_and_purchase_identity_unchanged':True,'published_at_preserved':True,'no_authored_edit_affordance':True,'only_allowed_decision_actions':True})
   assert hide_writes==[('POST',hide_path)] and moderation_authority(staff,public,fixtures)==hide_after and not errs
   results.append({'case':'ENG-MOD-005 published review hide','blank_reason_disabled_trusted_pointer_no_write':True,'exact_supported_hide_post_200':True,'published_to_hidden_only_published_at_preserved':True,'prior_approve_and_second_audit_event_exact':True,'public_count_zero_average_null_empty_rows_revision_changed':True,'other_rejected_history_public_unchanged':True,'actual_hidden_queue_200':True,'exact_single_write':True})
  finally:p.remove_listener('request',observe_hide_write)

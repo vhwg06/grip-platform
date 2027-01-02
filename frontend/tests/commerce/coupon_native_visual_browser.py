@@ -1,5 +1,5 @@
 """Real native source coupon visual baseline/candidate, only isolated synthetic cart."""
-import os,sys,json,hashlib
+import os,sys,json,hashlib,math
 from xml.etree import ElementTree as ET
 from pathlib import Path
 from datetime import datetime,timedelta
@@ -107,6 +107,83 @@ def capture_coupon_native(browser,p,strip,q):
  (screens/(node.replace(':','-')+'-coupon-native.json')).write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print('COUPON_NATIVE_OBJECTIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
 
+INVALID_NATIVE={
+ 1440:('1031:571',1080,'State-Checkout-Manage-Shopping-Bag-Coupon-invalid-Desktop-1440__1031-571.svg','5483db15b096218603ff7f0576781ed0df212f1a',64,704,820,60,120),
+ 390:('1031:642',980,'State-Checkout-Manage-Shopping-Bag-Coupon-invalid-Mobile-390__1031-642.svg','9eb9dd28aa7b904c9ebd47791dabffb31a91ac14',24,688,342,76,140),
+}
+INVALID_TITLE='Mã khuyến mãi'
+INVALID_STATUS='Mã không hợp lệ. Kiểm tra lại mã rồi thử lại.'
+def capture_invalid_coupon_native(browser,p,q):
+ viewport=p.viewport_size;w=viewport['width']
+ node,h,filename,sha,x,y,source_w,source_h,panel_h=INVALID_NATIVE[w]
+ assert viewport=={'width':w,'height':h} and p.evaluate('devicePixelRatio')==1
+ assert urlsplit(p.url).fragment=='/cart'
+ src=Path(__file__).resolve().parents[3]/'figma/05-module-checkout/checkout-purchase-journey'/filename
+ data=src.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==sha
+ svg=ET.fromstring(data)
+ assert (int(svg.attrib['width']),int(svg.attrib['height']))==(w,h)
+ rects=[r.attrib for r in svg.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ same=lambda r:float(r.get('x',0))==x+.5 and float(r.get('y',0))==y+.5 and r.get('width')==str(source_w-1) and r.get('height')==str(panel_h-1) and r.get('rx')=='7.5'
+ assert any(same(r) and r.get('fill')=='#F4E2DE' for r in rects)
+ assert any(same(r) and r.get('stroke')=='#E9B5AA' for r in rects)
+ assert q['coupon_error']=='INVALID_CODE' and q['coupon'] is None and q['coupon_discount_vnd']==0
+ assert q['regular_merchandise_vnd']==q['total_vnd']==8150000 and q['automatic_discount_vnd']==0
+ panel=p.locator('details.coupon.coupon-error')
+ expect(panel).to_have_count(1);expect(panel).to_be_visible();expect(panel).to_have_attribute('open','')
+ title=panel.locator('summary');status=panel.get_by_role('status');form=panel.locator('form.inline-form')
+ expect(title).to_have_text(INVALID_TITLE);expect(status).to_have_text(INVALID_STATUS)
+ expect(title).to_be_visible();expect(status).to_be_visible();expect(form).to_be_visible()
+ assert panel.locator(':scope > summary').count()==1 and panel.locator(':scope > p[role=status]').count()==1 and panel.locator(':scope > form').count()==1
+ assert panel.evaluate("(e)=>e.children.length===3")
+ assert title.locator('a,button,input,textarea,select,img,svg,iframe,canvas').count()==0
+ assert status.locator('a,button,input,textarea,select,img,svg,iframe,canvas').count()==0
+ expect(panel).to_have_css('background-color','rgb(244, 226, 222)')
+ expect(panel).to_have_css('border-top-color','rgb(233, 181, 170)')
+ expect(panel).to_have_css('border-radius','8px')
+ assert p.evaluate('window.scrollY')==0 and p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ box=panel.bounding_box();title_box=title.bounding_box();status_box=status.bounding_box();form_box=form.bounding_box()
+ assert box and title_box and status_box and form_box
+ # Bound the screenshot strictly above the actual inline form. The form's
+ # synthetic typed code, input/Apply control and neighboring totals cannot
+ # enter this crop. Use native viewport and truthful actual status.
+ left=math.floor(box['x']);top=math.floor(box['y'])
+ right=math.ceil(box['x']+box['width']);bottom=math.floor(form_box['y'])
+ clip={'x':left,'y':top,'width':right-left,'height':bottom-top}
+ assert 0<=left<right<=w and 0<=top<bottom<=h and bottom<=form_box['y']
+ assert abs(box['x']-x)<=1 and abs(box['width']-source_w)<=1
+ for part in (title_box,status_box):
+  assert left<=part['x'] and top<=part['y'] and part['x']+part['width']<=right and part['y']+part['height']<=bottom
+ assert form.evaluate("""(e,c)=>{
+  return Array.from(e.querySelectorAll('input,button,textarea,select')).every(n=>n.getBoundingClientRect().top>=c.y+c.height);
+ }""",clip)
+ assert panel.evaluate("""(e)=>{
+  return Array.from(e.querySelectorAll(':scope > summary,:scope > p[role=status]')).every(n=>{
+   const r=n.getBoundingClientRect(), hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+   return !!hit&&(hit===n||n.contains(hit));
+  });
+ }""")
+ source_context=browser.new_context(viewport=viewport,device_scale_factor=1,offline=True)
+ try:
+  sp=source_context.new_page();sp.goto(src.as_uri())
+  assert sp.locator('svg').bounding_box()=={'x':0,'y':0,'width':w,'height':h}
+  source_png=sp.screenshot(clip={'x':x,'y':y,'width':source_w,'height':source_h},animations='disabled')
+ finally:source_context.close()
+ expect(title).to_have_text(INVALID_TITLE);expect(status).to_have_text(INVALID_STATUS)
+ assert panel.bounding_box()==box and form.bounding_box()==form_box and p.evaluate('window.scrollY')==0
+ actual_png=p.screenshot(clip=clip,animations='disabled')
+ screenshots=[safe_coupon_png(node,'source-invalid-coupon',source_png),safe_coupon_png(node,'actual-invalid-coupon',actual_png)]
+ evidence={'node':node,'source_blob':sha,'viewport':viewport,'dpr':1,'state':'invalid coupon, no discount',
+           'route':'/#/cart','fixture':'isolated synthetic cart, live invalid coupon quote','commit':os.environ.get('GITHUB_SHA'),
+           'screenshots':screenshots,'source_crop':{'x':x,'y':y,'width':source_w,'height':source_h},'actual_crop':clip,
+           'metrics':{'title':title_box,'status':status_box,'form_top':form_box['y'],'background':panel.evaluate('(e)=>getComputedStyle(e).backgroundColor'),
+                      'border':panel.evaluate('(e)=>getComputedStyle(e).borderTopColor')},
+           'copy':{'title':INVALID_TITLE,'status':INVALID_STATUS},
+           'authority':{'coupon_error':q['coupon_error'],'discount_vnd':0,'total_unchanged':True},
+           'scope':'invalid coupon heading/validation status above form only; no typed code, input, Apply, other totals or full frame'}
+ (screens/(node.replace(':','-')+'-invalid-native.json')).write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print('INVALID_COUPON_NATIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
+
 def button(p,name):return p.get_by_role("button",name=name,exact=True)
 def go(p,route):p.goto(url+"/#/"+route)
 def capture(p,w,stage):
@@ -158,6 +235,9 @@ with sync_playwright() as pw:
   expect(p.get_by_role("complementary").locator(".total dd" if w==1440 else ".compact-total")).to_contain_text("8.150.000")
   expect(p.locator(".coupon-resolved")).to_have_count(0)
   invalid=capture(p,w,"invalid")
+  if candidate:
+   capture_invalid_coupon_native(b,p,invalid_pricing)
+   assert p.viewport_size=={"width":w,"height":1080 if w==1440 else 980}
   with p.expect_response(quote_response("GRIP10",1)) as applied_quote:
    coupon.fill("GRIP10");button(p,"Áp dụng").click()
   applied_pricing=check_cart_quote(applied_quote.value,"GRIP10",1,8150000,407500,7742500)

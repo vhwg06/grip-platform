@@ -16,6 +16,52 @@ VERSION_SOURCES={
  'synced':('864:7077','State-Content-Admin-Published-No-changes-Desktop-720__864-7077.svg','32d2532411c4fad351a108b9a8d217aa036cc812',(24,92,672,258),(48.5,196.5,623,153)),
  'dirty':('864:6124','State-Content-Admin-Published-+-draft-changes-Desktop-720__864-6124.svg','91492de4556db9f3ab84cf332c9242d728bc1acc',(24,92,672,354),(48.5,196.5,299,249)),
 }
+# Same real typed-reference withdrawal state, not a category substitute or
+# a fabricated product failure. Export only the generic warning leaf.
+DEGRADED_SOURCES={
+ 1440:('864:4012','State-Content-Idea-Article-Product-reference-degraded-Desktop-1440__864-4012.svg','19100646922914c5cf2338619efc47adc1a83b63',(1440,964),(700,442,580,96)),
+ 390:('864:4032','State-Content-Idea-Article-Product-reference-degraded-Mobile-390__864-4032.svg','2cae4ec50b73f984590707215eb66ba3bba8258c',(390,1144),(24,576,342,90)),
+}
+degraded_records=[]
+def degraded_capture(browser,page,width):
+ node,name,blob,canvas,coords=DEGRADED_SOURCES[width]
+ relative=Path('figma/03-module-content/public-reading-and-shopping-guidance')/name
+ source_path=Path(__file__).resolve().parents[2]/relative
+ data=source_path.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ root=ET.fromstring(data)
+ assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ x,y,w,h=coords;source_crop={'x':x,'y':y,'width':w,'height':h}
+ source_ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ try:
+  q=source_ctx.new_page();q.goto(source_path.as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and q.evaluate('devicePixelRatio')==1
+  out=f'cms-degraded-product-{width}-source.png';q.screenshot(path=out,clip=source_crop,animations='disabled',omit_background=True)
+  sp=version_png(out);assert sp['dimensions']==[w,h]
+ finally:source_ctx.close()
+ original=page.viewport_size;initial_scroll=page.evaluate('()=>({x:scrollX,y:scrollY})')
+ try:
+  page.set_viewport_size({'width':canvas[0],'height':canvas[1]})
+  assert page.evaluate('devicePixelRatio')==1 and '/#/content/' in page.url
+  single=page.locator('.commerce-section').nth(0)
+  warning=single.locator('.degraded')
+  expect(warning).to_be_visible();expect(warning).to_have_text('Gợi ý sản phẩm hiện không khả dụng.')
+  assert warning.evaluate("""e=>e.tagName==='P'&&e.childElementCount===0&&!e.hasAttribute('role')&&e.innerText.trim()==='Gợi ý sản phẩm hiện không khả dụng.'&&e.textContent.trim()==='Gợi ý sản phẩm hiện không khả dụng.'""")
+  expect(single.locator('.catalog-card, button, a')).to_have_count(0)
+  page.mouse.move(0,0);warning.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+  page.evaluate('document.fonts.ready')
+  box=warning.bounding_box();assert box
+  clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}
+  assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=canvas[0] and clip['y']+clip['height']<=canvas[1],(box,clip)
+  assert warning.evaluate("""e=>{const r=e.getBoundingClientRect();return [[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,r.bottom-12],[r.right-12,r.bottom-12],[r.x+r.width/2,r.y+r.height/2]].every(([x,y])=>e===document.elementFromPoint(x,y))}""")
+  m=warning.evaluate("""e=>{const s=getComputedStyle(e);return {bg:s.backgroundColor,fg:s.color,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,padding:s.padding}}""")
+  out=f'cms-degraded-product-{width}-actual.png';page.screenshot(path=out,clip=clip,animations='disabled');ap=version_png(out)
+  assert ap['dimensions']==[clip['width'],clip['height']]
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':sp,'actual_png':ap,'viewport':list(canvas),'dpr':1,'route_template':'/content/<synthetic-article>','fixture':'isolated published synthetic article referencing own genuinely terminal archived Catalog product','state':'actual public unavailable single product reference, body and separate eligible mixed control retained','actual_css_box':box,'actual_pixel_clip':clip,'scroll':page.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':m,'scope':'generic warning leaf only, no hero/product cards/item/related content or surrounding frame; source illustrative copy/reassurance and dimensions/radius may differ','revision':os.environ.get('GITHUB_SHA','local')}
+ finally:
+  page.set_viewport_size(original);page.evaluate('s=>window.scrollTo(s.x,s.y)',initial_scroll)
+
+
 version_records=[]
 def version_png(file):
  data=Path(file).read_bytes()
@@ -682,6 +728,19 @@ with sync_playwright() as pw:
  assert working_snapshot['status']=='published' and working_snapshot['has_draft_changes'] is True
  assert working_snapshot['revision']==row['revision']+1 and working_snapshot['blocks']==blocks
  assert working_snapshot['title']==draft_doc['title'] and guest_json(public_path)==live_snapshot
+ # CNT-PUB-LND-002 / CNT-MED-002: one separate published landing refers
+ # to the exact same own Catalog model. No editorial write during Catalog drift.
+ landing_body='Synthetic local landing shopping guidance '+key
+ landing_doc={'title':'Synthetic typed Catalog landing '+key,'slug':'cnt-catalog-landing-'+key,
+  'kind':'landing','summary':'Synthetic published landing reference fixture','tags':[],
+  'blocks':[{'kind':'paragraph','value':landing_body},{'kind':'product','value':target_id}],'seo_title':'','seo_description':''}
+ landing_row=staff_json('POST','/admin/content',landing_doc)
+ landing_staff_path='/admin/content/'+landing_row['id'];landing_public_path='/content/'+landing_row['slug']
+ landing_staff=staff_json('POST',landing_staff_path+'/publish',{'revision':landing_row['revision']})
+ assert landing_staff['status']=='published' and landing_staff['revision']==landing_row['revision']+1
+ assert landing_staff['has_draft_changes'] is False and landing_staff['blocks']==landing_doc['blocks']
+ landing_live=guest_json(landing_public_path)
+ assert landing_live['id']==landing_staff['id'] and landing_live['kind']=='landing' and landing_live['blocks']==landing_doc['blocks']
  # The real public detail uses this same current discovery collection. Keep
  # the entire editorial projection and unique parent identity stable through
  # the independent Catalog archive, not just the direct detail JSON.
@@ -750,6 +809,8 @@ with sync_playwright() as pw:
       expect(sections.nth(i)).not_to_contain_text(target_id)
       expect(sections.nth(i)).not_to_contain_text(target_price)
      expect(sections.locator('.warning')).to_have_count(0)
+     degraded_records.append(degraded_capture(browser,page,width))
+     stable_landing();catalog_members(False)
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),width
     # A genuine public discovery query still exposes exactly this unchanged
     # published article after the Catalog reference becomes unavailable.
@@ -796,6 +857,115 @@ with sync_playwright() as pw:
    finally:editor_ctx.close()
   stable_withdrawal();catalog_members(eligible)
  check_withdrawal(True)
+ # Observe current product media, pricing and single-SKU advisory before and
+ # after genuine staff Catalog drift; the exact authored reference stays live.
+ def stable_landing():
+  stable_withdrawal()
+  assert staff_json('GET',landing_staff_path)==landing_staff and guest_json(landing_public_path)==landing_live
+  assert [r for r in withdrawal_discovery if r['id']==landing_live['id'] or r['slug']==landing_live['slug']]==[landing_live]
+ original_gallery=staff_json('GET',model_path+'/gallery')
+ assert original_gallery['media']==target_catalog['gallery'] and len(original_gallery['media'])==1
+ original_photo=original_gallery['media'][0]
+ assert original_photo['primary_image'] is True and original_photo['path']==target_catalog['model']['image']
+ assert target_catalog['model']['variant_count']==1 and [v['id'] for v in target_catalog['variants']]==[variant_id]
+ changed_photo={**original_photo,'path':'/assets/storefront/6039d518e979b1df.webp','alt':'Synthetic updated Catalog gallery alt'}
+ assert changed_photo['path']!=original_photo['path'] and changed_photo['alt']!=original_photo['alt']
+ assert (Path(__file__).resolve().parents[1]/'public'/changed_photo['path'].lstrip('/')).is_file()
+ pair={'product_id':target_id,'variant_id':variant_id}
+ advisory_body={**pair,'requested_qty':1}
+ def target_advisory(expected):
+  resp=anon.request.post(base+'/api/v1/cart/eligibility',data=advisory_body)
+  assert resp.status==200 and resp.json()==expected
+ def target_eligibility_response(response):
+  return response.request.method=='POST' and urlsplit(response.url).path=='/api/v1/cart/eligibility' and response.request.post_data_json==advisory_body
+ def current_offer_response(response):
+  if response.request.method!='POST' or urlsplit(response.url).path!='/api/v1/promotions/catalog-prices':return False
+  body=response.request.post_data_json
+  return isinstance(body,dict) and pair in body.get('items',[])
+ def price_display(card,doc,offer,price):
+  assert_card(card,doc,price)
+  regular=doc['model']['price_vnd']
+  if offer.get('automatic') and 0<=offer['effective_unit_vnd']<regular:
+   expect(card.locator('.offer')).to_have_text(price_vnd_text(regular)+' · Tiết kiệm '+price_vnd_text(regular-offer['effective_unit_vnd']))
+  else:expect(card.locator('.offer')).to_have_count(0)
+ def assert_loaded_image(img,path,alt):
+  expect(img).to_be_visible();expect(img).to_have_attribute('src',path);expect(img).to_have_attribute('alt',alt)
+  img.scroll_into_view_if_needed()
+  assert img.evaluate('e=>e.decode().then(()=>e.complete&&e.naturalWidth>0)')
+ def check_catalog_drift(doc,photo,offer,price,advisory):
+  stable_landing();target_advisory(advisory)
+  assert guest_json('/catalog/products/'+target_slug)==doc
+  assert current_quote(doc)==(offer,price)
+  assert guest_json('/catalog/products/noma')==control_catalog and current_quote(control_catalog)==(control_offer,control_price)
+  identity=doc['model']
+  assert (identity['id'],identity['slug'],identity['default_variant_id'],identity['variant_count'])==(target_id,target_slug,variant_id,1)
+  assert identity['image']==photo['path'] and doc['gallery']==[photo]
+  for width in (390,1440):
+   for path,content,body in ((public_path,live_snapshot,content_body),(landing_public_path,landing_live,landing_body)):
+    fresh=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
+    try:
+     page=fresh.new_page();page.set_default_timeout(12000);errors,writes=capture_browser(fresh,page)
+     with page.expect_response(is_discovery_response) as list_response, page.expect_response(target_eligibility_response) as card_advisory, page.expect_response(current_offer_response) as card_prices:
+      page.goto(base+'/#'+path)
+     exact_discovery_response(list_response.value)
+     assert card_advisory.value.status==200 and card_advisory.value.json()==advisory
+     assert card_prices.value.status==200 and [line for line in card_prices.value.json()['lines'] if line['product_id']==target_id and line['variant_id']==variant_id]==[offer]
+     expect(page.get_by_role('heading',name=content['title'],exact=True)).to_be_visible()
+     expect(page.get_by_text(body,exact=True)).to_be_visible()
+     single=page.locator('.commerce-section').nth(0)
+     expect(single.locator('.degraded')).to_have_count(0)
+     card=single.locator('.catalog-card');expect(card).to_have_count(1);price_display(card,doc,offer,price)
+     assert_loaded_image(card.locator('.photo img'),photo['path'],identity['name'])
+     direct=card.locator('button.direct');expect(direct).to_be_visible()
+     if advisory['eligible']:
+      expect(direct).to_be_enabled();expect(direct).to_have_text('Thêm vào giỏ')
+     else:
+      expect(direct).to_be_disabled();expect(direct).to_have_text('Tạm hết hàng.')
+      # Honest canonical PDP navigation, not a cart or saved-list mutation.
+      link=card.locator('h3 a');expect(link).to_be_visible();link.focus();expect(link).to_be_focused()
+      def detail_response(response):
+       return response.request.method=='GET' and urlsplit(response.url).path=='/api/v1/catalog/products/'+target_slug
+      with page.expect_response(detail_response) as current_detail:
+       page.keyboard.press('Enter')
+      assert current_detail.value.status==200 and current_detail.value.json()==doc
+      expect(page).to_have_url(base+'/#/products/'+target_slug)
+      expect(page.get_by_role('heading',name=identity['name'],exact=True)).to_be_visible()
+      assert_loaded_image(page.locator('.hero-photo img'),photo['path'],photo['alt'])
+     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),width
+     assert not errors and not writes,(width,errors,writes)
+    finally:fresh.close()
+  stable_landing()
+ healthy={'eligible':True,'reason':None};out_of_stock={'eligible':False,'reason':'out_of_stock'}
+ check_catalog_drift(target_catalog,original_photo,target_offer,target_price,healthy)
+ def change_own_catalog(photo,price,stock):
+  prior_gallery=staff_json('GET',model_path+'/gallery')
+  edited=staff_json('PUT',model_path+'/gallery',{'revision':prior_gallery['revision'],'media':[photo]})
+  assert edited['revision']==prior_gallery['revision']+1 and edited['media']==[photo]
+  staff_json('PUT',model_path+'/typed-variants/'+variant_id,{'revision':edited['schema_revision'],
+   'price_vnd':price,'stock':stock,'active':True,'default_variant_id':variant_id})
+  assert staff_json('GET',model_path+'/readiness')['ready'] is True
+  assert staff_json('GET',model_path+'/gallery')['media']==[photo]
+  assert current_model()['status']=='published'
+  dto=guest_json('/catalog/products/'+target_slug)
+  assert dto['model']=={**target_catalog['model'],'image':photo['path'],'price_vnd':price}
+  assert dto['gallery']==[photo]
+  assert len(dto['variants'])==1 and dto['variants'][0]['id']==variant_id and dto['variants'][0]['price_vnd']==price
+  assert dto['variants'][0]['image']==photo['path']
+  # Public Detail exposes no stock/revision field. Only the intended model
+  # price/image, exact same variant price/image and product gallery may differ.
+  expected_variant={**target_catalog['variants'][0],'price_vnd':price,'image':photo['path']}
+  assert dto['variants']==[expected_variant]
+  assert dto=={**target_catalog,'model':{**target_catalog['model'],'image':photo['path'],'price_vnd':price},'variants':[expected_variant],'gallery':[photo]}
+  stable_landing()
+  return dto
+ changed_catalog=change_own_catalog(changed_photo,1765432,0)
+ changed_offer,changed_price=current_quote(changed_catalog)
+ assert changed_price!=target_price
+ check_catalog_drift(changed_catalog,changed_photo,changed_offer,changed_price,out_of_stock)
+ restored_catalog=change_own_catalog(original_photo,1234567,2)
+ assert restored_catalog==target_catalog
+ target_advisory(healthy);catalog_members(True);stable_landing()
+ print('PASS CNT-PUB-LND-002/CNT-MED-002','390/1440 actual published article and landing re-read current typed Catalog identity/gallery image/alt, price and single-SKU eligibility after real revision-protected media/price/stock drift; canonical keyboard PDP image/alt, unchanged staff/public editorial and discovery, no guest writes; original Catalog restored before terminal archive',flush=True)
  # Normal revision-protected terminal Catalog archive; the reference remains
  # in editorial snapshots and is suppressed only by current eligibility.
  prior=current_model();assert prior['status']=='published'
@@ -806,6 +976,13 @@ with sync_playwright() as pw:
  assert current_model()==archived
  check_withdrawal(False)
  assert current_model()==archived
+ stable_landing()
+ assert len(degraded_records)==2 and {r['node'] for r in degraded_records}=={'864:4012','864:4032'}
+ for record in degraded_records:
+  record['functional']='PASS_SCOPED'
+  record['assertions']={'real_catalog_terminal_archive':True,'public_single_product_warning_no_stale_card':True,'mixed_eligible_control_and_body_retained':True,'editorial_staff_public_discovery_unchanged':True,'no_browser_mutations':True}
+ Path('cms-degraded-product-native-evidence.json').write_text(json.dumps(degraded_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print('PASS W36 CMS degraded product warning','native 1440/390 true archived product reference, exact warning only; unchanged editorial and surviving control',flush=True)
  print('PASS CNT-CAT-004','390/1440 real Catalog archive; public single degradation and retained mixed control, exact live route and discovery collection/readable parent card before/after, exact editor blockers and private preview warnings, unchanged editorial live/draft, no browser writes',flush=True)
  anon.close();ctx.close()
  # CNT-SEO-001 / CNT-ADM-EDT-006: an occupied public slug must reject

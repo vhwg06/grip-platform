@@ -176,26 +176,73 @@ def order(c,quote,key,ok):
     return req(c,"POST","/orders",{"items":items,"quote_id":quote["id"],"customer_name":"Test Shopper","phone":"0900000000","delivery_address":"Địa chỉ mô phỏng","payment_method":"cod"},ok,key)
 # A changed price between preview and commitment may not redeem or write an order.
 g1,g2=client(),client()
+# ORD-PLC-002: the stale quote may not create any visible Order for either
+# existing isolated owner, even before the later concurrent redemption.
+initial_histories=[get(g1,"/orders"),get(g2,"/orders")]
+assert initial_histories==[[],[]]
 stale=draft(g1,"hello")
 toggle(a,"deactivate")
 assert regular_catalog_snapshot()==regular_catalog_before,"deactivated automatic promotion rewrote regular Catalog price/identity"
 order(g1,stale,str(uuid.uuid4()),(409,));assert get(staff,promo+"/"+p)["usage_count"]==0
+assert [get(g1,"/orders"),get(g2,"/orders")]==initial_histories
 toggle(a,"activate")
 # The single remaining redemption belongs to exactly one order, even with two quotes.
 g=[g1,g2];quotes=[draft(c,"HELLO") for c in g];keys=[str(uuid.uuid4()) for c in g]
+race_before=[get(c,"/orders") for c in g];assert race_before==initial_histories
 with ThreadPoolExecutor(max_workers=2) as ex:
     outcomes=list(ex.map(lambda i:order(g[i],quotes[i],keys[i],(201,409)),(0,1)))
 assert sorted(s for s,_ in outcomes)==[201,409],outcomes
 w=next(i for i,x in enumerate(outcomes) if x[0]==201)
-created=outcomes[w][1];assert order(g[w],quotes[w],keys[w],(200,))[1]["id"]==created["id"]
+created=outcomes[w][1]
+race_after=[get(c,"/orders") for c in g]
+assert race_after[w]==[created] and race_after[1-w]==race_before[1-w]==[]
+replayed=order(g[w],quotes[w],keys[w],(200,))[1];assert replayed["id"]==created["id"]
+assert replayed==created and [get(c,"/orders") for c in g]==race_after
 assert get(staff,promo+"/"+p)["usage_count"]==1 and preview("HELLO")["coupon_error"]=="USAGE_LIMIT_REACHED"
 assert len(get(g[1-w],"/orders"))==0
+print("PASS ORD-PLC-002 actual stale409 and concurrent losing owner expose no partial Order; sole winner exactly one and replay no duplicate",flush=True)
+# ORD-SNP-003: reconcile the winning accepted HELLO quote with its actual
+# placed purchase-time commercial/payment projection, not today's price.
+accepted=quotes[w]["snapshot"]
+commercial=accepted["commercial"]
+assert accepted["total_vnd"]==commercial["total_vnd"]==5331000
+assert commercial["regular_merchandise_vnd"]==5670000 and commercial["automatic_discount_vnd"]==319000
+assert commercial["coupon_discount_vnd"]==100000 and commercial["shipping_vnd"]==80000 and commercial["shipping_discount_vnd"]==0
+assert commercial["coupon"]["id"]==p and commercial["coupon"]["code"]=="HELLO" and commercial["coupon_error"] is None
+assert accepted["fulfillment"]["id"]=="hcm-delivery" and accepted["fulfillment"]["method"]=="delivery" and accepted["fulfillment"]["fee_vnd"]==commercial["shipping_vnd"]
+assert accepted["assembly_vnd"]==0 and accepted["assembly_lines"]==[]
+expected_bases={("moc","natural"):3190000,("noma","natural"):2480000}
+lines=commercial["lines"];assert len(lines)==2
+seen=set();regular=auto_sum=coupon_sum=effective=0
+for line in lines:
+    pair=(line["product_id"],line["variant_id"]);assert pair in expected_bases and pair not in seen;seen.add(pair)
+    assert type(line["quantity"]) is int and line["quantity"]==1
+    assert all(type(line[k]) is int and line[k]>=0 for k in ("base_unit_vnd","effective_unit_vnd","automatic_vnd","coupon_vnd"))
+    assert line["base_unit_vnd"]==expected_bases[pair]
+    assert line["automatic_vnd"]==(line["base_unit_vnd"]-line["effective_unit_vnd"])*line["quantity"]
+    assert line["automatic_vnd"]==(319000 if pair[0]=="moc" else 0)
+    assert line["coupon_vnd"]<=line["effective_unit_vnd"]*line["quantity"]
+    regular+=line["base_unit_vnd"]*line["quantity"];auto_sum+=line["automatic_vnd"];effective+=line["effective_unit_vnd"]*line["quantity"];coupon_sum+=line["coupon_vnd"]
+assert seen==set(expected_bases)
+assert (regular,auto_sum,coupon_sum)==(commercial["regular_merchandise_vnd"],commercial["automatic_discount_vnd"],commercial["coupon_discount_vnd"])
+assert effective==regular-auto_sum
+assert effective-coupon_sum+commercial["shipping_vnd"]-commercial["shipping_discount_vnd"]==accepted["total_vnd"]
+payment={"method":"cod","status":"cash_on_delivery","attempt_id":None}
+assert created["checkout_snapshot"]=={**accepted,"payment":payment}
+assert created["total_vnd"]==accepted["total_vnd"] and created["payment_method"]=="cod"
 # Mutating today's price configuration cannot mutate a placed order's snapshot.
 historical=get(g[w],"/orders/"+created["id"])
+assert historical==created and get(g[w],"/orders")==[historical]
+receipt=get(g[w],"/orders/"+created["id"]+"/receipt")
+assert receipt["kind"]=="order_confirmation" and receipt["reference"]==created["code"] and receipt["currency"]=="VND"
+assert receipt["items"]==created["items"] and receipt["snapshot"]==created["checkout_snapshot"] and receipt["total_vnd"]==created["total_vnd"]
 toggle(a,"deactivate");req(staff,"PUT",promo+"/"+a,{**automatic,"value":25});toggle(a,"activate")
 assert regular_catalog_snapshot()==regular_catalog_before,"edited/reactivated automatic promotion rewrote regular Catalog price/identity"
 after=get(g[w],"/orders/"+created["id"]);assert historical["checkout_snapshot"]==after["checkout_snapshot"] and created["total_vnd"]==after["total_vnd"]
 assert after["checkout_snapshot"]["commercial"]["coupon"]["code"]=="HELLO"
+assert after==historical and get(g[w],"/orders")==[historical] and get(g[1-w],"/orders")==race_before[1-w]
+assert get(g[w],"/orders/"+created["id"]+"/receipt")==receipt
+print("PASS ORD-SNP-003 exact accepted HELLO line/discount/service/payable and COD payment snapshot, immutable owned detail/list/receipt after actual promo rule change",flush=True)
 assert_owned_promo(owned_promo_expected(a,{**automatic,"value":25},True))
 assert_owned_promo(owned_promo_expected(p,coupon,True,code="HELLO",minimum=1000,used=1))
 print("PASS authoritative checkout revalidation and failed rollback, two concurrent buyers/one redemption, idempotent replay, preserved historical line/coupon evidence")
