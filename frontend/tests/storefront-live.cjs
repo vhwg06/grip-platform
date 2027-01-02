@@ -321,8 +321,62 @@ async function directPendingCapture(p,card,pending,source,width,height,before){
  return {node:source.node,source_evidence:source,actual_png:actual,route_template:'/catalog',fixture:'isolated synthetic Mộc card single sale-ready natural variant, existing first direct resolve aborted then same real second resolver held before forwarding, guest cart empty',state:'actual disabled direct Add pending aria-busy true, genuine held resolver, visible neutral CTA',viewport:[width,height],dpr:1,actual_control:geo,actual_pixel_clip:clip,actual_edge_padding_css_px:padding,actual_viewport_scroll:scroll,scope:'bounded actual native disabled pending CTA only; source muted text-only Đang xử lý versus actual outlined disabled Đang thêm…, truthful semantic pending/geometry residual; adjacent product/options/Save excluded, no whole-frame or pixel parity',revision:process.env.GITHUB_SHA||'local'};
 }
 
+const DIRECT_ERROR_SOURCE={
+ 1440:{node:'952:2209',file:'State-Public-catalog-Browse-Product-tile-Error-Desktop-1440__952-2209.svg',blob:'e11865c7b65de0fe2c7fb2e9302bd8e05398e8d9',size:19215197,canvas:[1440,2360],crop:{x:312,y:1256,width:244,height:24}},
+ 390:{node:'952:2342',file:'State-Public-catalog-Browse-Product-tile-Error-Mobile-390__952-2342.svg',blob:'5c7df39343c44a02e28e398e67ec0f801b6c3a2a',size:12863174,canvas:[390,2220],crop:{x:40,y:1048,width:310,height:24}},
+};
+async function directErrorSourceCapture(browser,width){
+ const s=DIRECT_ERROR_SOURCE[width],filename=path.join(repo,'figma/04-module-catalog-public/public-browse-productmodel-and-resolve-variant',s.file),data=fs.readFileSync(filename);
+ assert.equal(data.length,s.size);assert.equal(crypto.createHash('sha1').update(Buffer.from('blob '+data.length+'\0')).update(data).digest('hex'),s.blob);
+ const ctx=await browser.newContext({viewport:{width:s.canvas[0],height:s.canvas[1]},deviceScaleFactor:1,offline:true});
+ try{
+  const p=await ctx.newPage();await p.goto(pathToFileURL(filename).href,{timeout:60000});const svg=p.locator('svg');
+  assert.deepEqual(await svg.boundingBox(),{x:0,y:0,width:s.canvas[0],height:s.canvas[1]});assert.equal(await p.evaluate(()=>devicePixelRatio),1);
+  const native=await svg.evaluate(e=>({canvas:[Number(e.getAttribute('width')),Number(e.getAttribute('height'))],viewBox:e.getAttribute('viewBox')}));
+  assert.deepEqual(native,{canvas:s.canvas,viewBox:'0 0 '+s.canvas.join(' ')});
+  const file='catalog-direct-error-'+width+'-source.png';await p.screenshot({path:file,clip:s.crop,animations:'disabled',omitBackground:true});
+  const png=pngEvidence(file);assert.deepEqual(png.dimensions,[s.crop.width,s.crop.height]);
+  return {node:s.node,source_file:s.file,source_blob:s.blob,source_svg_sha256:sha256(data),source_canvas:s.canvas,source_crop:s.crop,source_png:png,source_helper:'Không thể thêm vào giỏ. Thử lại.',source_foreground:'#A63D32'};
+ }finally{await ctx.close()}
+}
+const directErrorGeo=loc=>loc.evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {box:{x:r.x,y:r.y,width:r.width,height:r.height},style:{color:s.color,font:s.fontSize,line:s.lineHeight,marginTop:s.marginTop},focused:e===document.activeElement,focusVisible:e.matches(':focus-visible')}});
+async function assertDirectError(p,card,direct,notice,before){
+ assert.equal(p.url(),before.route);assert.equal(await card.count(),1);assert.equal(await notice.count(),1);assert.ok(await notice.isVisible());
+ assert.equal(await notice.evaluate(e=>e.tagName==='DIV'&&e.classList.contains('tile-notice')&&e.getAttribute('role')==='status'&&e.children.length===0&&e.tabIndex===-1),true);
+ assert.equal((await notice.innerText()).trim(),errorMessage);
+ assert.equal(await notice.locator('a,button,img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas').count(),0);
+ assert.equal(await card.getByRole('link',{name:'Xem giỏ hàng',exact:true}).count(),0);
+ assert.equal(await direct.count(),1);assert.ok(await direct.isEnabled());assert.equal(await direct.getAttribute('aria-busy'),'false');assert.equal(await direct.innerText(),'Thêm vào giỏ');
+ assert.deepEqual(await stored(p),before.cart);assert.equal(await focusBadge(p),before.badge);
+}
+async function directErrorCapture(p,card,direct,notice,source,width,height,before){
+ await p.setViewportSize({width,height});assert.deepEqual(p.viewportSize(),{width,height});assert.equal(await p.evaluate(()=>devicePixelRatio),1);
+ await assertDirectError(p,card,direct,notice,before);await p.evaluate(()=>document.fonts.ready);await notice.scrollIntoViewIfNeeded();
+ const geo=await directErrorGeo(notice),r=geo.box;
+ assert.ok(r.width>0&&r.width<=342&&r.height>0&&r.height<=72&&!geo.focused&&!geo.focusVisible);
+ assert.equal(geo.style.color,'rgb(111, 103, 94)');assert.equal(geo.style.font,'12px');assert.equal(geo.style.marginTop,'4px');
+ const x=Math.floor(r.x),y=Math.floor(r.y),right=Math.ceil(r.x+r.width),bottom=Math.ceil(r.y+r.height),clip={x,y,width:right-x,height:bottom-y},padding={left:r.x-x,top:r.y-y,right:right-r.x-r.width,bottom:bottom-r.y-r.height};
+ assert.ok(x>=0&&y>=0&&right<=width&&bottom<=height&&Object.values(padding).every(v=>v>=0&&v<1),clip);
+ // Include the entire actual generic leaf and only its subpixel enclosure;
+ // no sibling CTA, Save, option, image, product copy or different card.
+ const bounds=await notice.evaluate((e,c)=>{const card=e.closest('.catalog-card'),copy=e.parentElement;
+  const b=e.getBoundingClientRect(),intersects=r=>r.width>0&&r.height>0&&c.x<r.right&&c.x+c.width>r.left&&c.y<r.bottom&&c.y+c.height>r.top;
+  const otherCard=[...document.querySelectorAll('.catalog-card')].some(k=>k!==card&&intersects(k.getBoundingClientRect()));
+  const siblings=[...copy.children,...card.children].filter(k=>k!==e&&!k.contains(e));
+  const neighbor=siblings.some(k=>intersects(k.getBoundingClientRect()));
+  const hits=[[b.x+b.width/2,b.y+b.height/2],[b.x+1,b.y+1],[b.right-1,b.y+1],[b.x+1,b.bottom-1],[b.right-1,b.bottom-1]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)));
+  return {otherCard,neighbor,hits};
+ },clip);
+ assert.deepEqual(bounds,{otherCard:false,neighbor:false,hits:true},'Native error helper crop overlaps non-target content or is obstructed');
+ const scroll=await p.evaluate(()=>({x:scrollX,y:scrollY})),file='catalog-direct-error-'+width+'-actual.png';
+ await p.screenshot({path:file,clip,animations:'disabled'});const actual=pngEvidence(file);assert.deepEqual(actual.dimensions,[clip.width,clip.height]);
+ assert.deepEqual(await directErrorGeo(notice),geo);assert.deepEqual(await p.evaluate(()=>({x:scrollX,y:scrollY})),scroll);
+ await assertDirectError(p,card,direct,notice,before);
+ return {node:source.node,source_evidence:source,actual_png:actual,route_template:'/catalog',fixture:'isolated synthetic Mộc listing card single sale-ready natural variant, existing first actual resolver network abort, guest cart empty',state:'actual visible error status leaf after genuine failed first resolver, direct Add enabled and no cart link',viewport:[width,height],dpr:1,actual_helper:geo,actual_helper_text:errorMessage,actual_pixel_clip:clip,actual_edge_padding_css_px:padding,actual_viewport_scroll:scroll,scope:'complete generic status leaf only; source red generic add failure versus actual muted specific network failure, no product/options/Save/adjacent link or whole-frame/pixel parity',revision:process.env.GITHUB_SHA||'local'};
+}
+
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
-try {const sources={390:await sourceCapture(browser,390),1440:await sourceCapture(browser,1440)},nativeEvidence=[],successSources={390:await successSourceCapture(browser,390),1440:await successSourceCapture(browser,1440)},successEvidence=[],focusSources={390:await directFocusSourceCapture(browser,390),1440:await directFocusSourceCapture(browser,1440)},focusEvidence=[],pendingSources={390:await directPendingSourceCapture(browser,390),1440:await directPendingSourceCapture(browser,1440)},pendingEvidence=[];const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
+try {const sources={390:await sourceCapture(browser,390),1440:await sourceCapture(browser,1440)},nativeEvidence=[],successSources={390:await successSourceCapture(browser,390),1440:await successSourceCapture(browser,1440)},successEvidence=[],focusSources={390:await directFocusSourceCapture(browser,390),1440:await directFocusSourceCapture(browser,1440)},focusEvidence=[],pendingSources={390:await directPendingSourceCapture(browser,390),1440:await directPendingSourceCapture(browser,1440)},pendingEvidence=[],directErrorSources={390:await directErrorSourceCapture(browser,390),1440:await directErrorSourceCapture(browser,1440)},directErrorEvidence=[];const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
 const focusResolves=[],focusEligibility=[],focusMutations=[];
 const observeFocus=request=>{const pathname=new URL(request.url()).pathname;if(pathname==='/api/v1/catalog/products/moc/resolve')focusResolves.push(true);else if(pathname==='/api/v1/cart/eligibility'&&request.method()==='POST'){const q=request.postDataJSON();if(q?.product_id==='moc'&&q?.variant_id==='natural'&&q?.requested_qty===1)focusEligibility.push(true);}else if(!['GET','HEAD','OPTIONS'].includes(request.method())&&['/cart','/orders','/engagement/lists'].some(seg=>pathname.includes(seg)))focusMutations.push(true);};
 p.on('request',observeFocus);
@@ -343,7 +397,35 @@ try{
  assert.deepEqual(focusResolves,[]);assert.equal(focusEligibility.length,initialFocusEligibilityCount);assert.deepEqual(focusMutations,[]);
  for(const row of focusEvidence)Object.assign(row,{functional:'PASS_SCOPED',assertions:{actual_moc_model_single_natural_default:true,actual_moc_natural_qty1_eligible_200:true,real_title_tab_focus_visible:true,complete_actual_outline_and_offset_unobstructed:true,no_add_resolve_or_engagement_cart_order_mutations:true,actual_cart_unchanged_and_original_viewport_restored:true}});
 }finally{p.off('request',observeFocus);}
-await p.route('**/catalog/products/moc/resolve',r=>r.abort(),{times:1});await direct.click();await a.locator('.tile-notice').waitFor();assert.equal(await a.getByRole('link',{name:'Xem giỏ hàng'}).count(),0);await evidence(p,'.catalog-card','tile-direct-error');
+// Capture the original first genuine network-aborted direct Add before its
+// already-existing held retry. Observe exact network authority, no new request.
+const errorBefore={route:p.url(),cart:await stored(p),badge:await focusBadge(p)};
+assert.deepEqual(errorBefore,focusBefore);
+const errorResolves=[],errorEligibilities=[],errorMutations=[];
+const observeError=request=>{const pathname=new URL(request.url()).pathname;if(pathname==='/api/v1/catalog/products/moc/resolve')errorResolves.push(request);else if(pathname==='/api/v1/cart/eligibility'&&request.method()==='POST'){const d=request.postDataJSON();if(d?.product_id==='moc'&&d?.variant_id==='natural'&&d?.requested_qty===1)errorEligibilities.push(request);}else if(!['GET','HEAD','OPTIONS'].includes(request.method())&&['/cart','/orders','/engagement/lists'].some(seg=>pathname.includes(seg)))errorMutations.push(true);};
+p.on('request',observeError);
+try{
+ const detailResponsePromise=p.waitForResponse(res=>new URL(res.url()).pathname==='/api/v1/catalog/products/moc'&&res.request().method()==='GET');
+ const failedRequestPromise=p.waitForEvent('requestfailed',{predicate:req=>new URL(req.url()).pathname==='/api/v1/catalog/products/moc/resolve'&&req.method()==='POST'});
+ let abortedRequest;
+ await p.route('**/catalog/products/moc/resolve',r=>{abortedRequest=r.request();return r.abort()},{times:1});await direct.click();await a.locator('.tile-notice').waitFor();assert.equal(await a.getByRole('link',{name:'Xem giỏ hàng'}).count(),0);await evidence(p,'.catalog-card','tile-direct-error');
+ const detailResponse=await detailResponsePromise;assert.equal(detailResponse.status(),200);
+ const detail=await detailResponse.json();assert.equal(detail.model.id,'moc');assert.equal(detail.model.default_variant_id,'natural');assert.equal(detail.model.variant_count,1);assert.equal(detail.variants.length,1);
+ const selected=detail.variants[0];assert.equal(selected.id,'natural');assert.ok(selected.sku);
+ const dimensions=selected.typed_selection??Object.fromEntries(Object.entries({finish:selected.finish,size:selected.size,pack:selected.pack}).filter(([,value])=>value));
+ const failed=await failedRequestPromise;assert.equal(failed,abortedRequest);assert.equal(failed.method(),'POST');assert.equal(failed.url(),base+'/api/v1/catalog/products/moc/resolve');assert.deepEqual(failed.postDataJSON(),{dimensions});
+ assert.equal(failed.failure()?.errorText,'net::ERR_FAILED');
+ const notice=a.locator('.tile-notice[role=status]');
+ for(const [width,height] of [[1440,2360],[390,2220]]){
+  directErrorEvidence.push(await directErrorCapture(p,a,direct,notice,directErrorSources[width],width,height,errorBefore));
+  assert.equal(errorResolves.length,1);assert.equal(errorResolves[0],failed);assert.equal(errorEligibilities.length,0);assert.deepEqual(errorMutations,[]);
+ }
+ await p.setViewportSize({width:390,height:844});assert.deepEqual(p.viewportSize(),{width:390,height:844});
+ await assertDirectError(p,a,direct,notice,errorBefore);
+ assert.equal(errorResolves.length,1);assert.equal(errorResolves[0],failed);assert.equal(errorEligibilities.length,0);assert.deepEqual(errorMutations,[]);
+ for(const row of directErrorEvidence)Object.assign(row,{functional:'PASS_SCOPED',assertions:{actual_current_moc_single_natural_detail:true,actual_exact_resolver_post_and_network_abort:true,actual_specific_status_no_cart_link_and_retry_enabled:true,actual_cart_unchanged_no_extra_resolve_eligibility_or_mutation:true,native_original_viewport_restored_before_existing_retry:true}});
+}finally{p.off('request',observeError);}
+
 const tileBefore={route:p.url(),cart:await stored(p),badge:await focusBadge(p)};assert.equal(tileBefore.route,base+'/#/catalog');assert.deepEqual(tileBefore.cart,[]);
 const tileResolverPath='/api/v1/catalog/products/moc/resolve',tileDetailPath='/api/v1/catalog/products/moc',tileEligibilityPath='/api/v1/cart/eligibility';
 const tileResolves=[],tileEligibilities=[],tileMutations=[];
@@ -464,5 +546,6 @@ assert.equal(nativeEvidence.length,2);fs.writeFileSync('pdp-add-error-native-evi
 assert.equal(successEvidence.length,2);fs.writeFileSync('pdp-add-success-native-evidence.json',JSON.stringify(successEvidence,null,2)+'\n');
 assert.equal(focusEvidence.length,2);fs.writeFileSync('catalog-direct-focus-native-evidence.json',JSON.stringify(focusEvidence,null,2)+'\n');
 assert.equal(pendingEvidence.length,2);fs.writeFileSync('catalog-direct-pending-native-evidence.json',JSON.stringify(pendingEvidence,null,2)+'\n');
+assert.equal(directErrorEvidence.length,2);fs.writeFileSync('catalog-direct-error-native-evidence.json',JSON.stringify(directErrorEvidence,null,2)+'\n');
 console.log('PASS live browser: real automatic projection; single-SKU direct add; real no-stock disabled; delivery/pickup lookup; semantic selection+quantity; saved cart; live search.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

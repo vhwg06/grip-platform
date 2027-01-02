@@ -307,3 +307,108 @@ for row,expected in published_tax:
  assert req(public,'GET','/content/'+row['slug'])==expected
 assert req(staff,'GET','/admin/content/taxonomy')==tax_before and req(public,'GET','/content-taxonomy')==tax_before
 print('PASS CNT-TAX-003 actual article/guide/landing each retain same approved discovery tag and distinct semantic kind through exact staff/public detail/discovery; reciprocal invalid kind/tag422 immutable authority; no taxonomy mutation.',flush=True)
+
+# CNT-REL-002 / CNT-REL-003: a saved typed relation is a pointer, not
+# copied prose. Exercise one isolated parent and two independently published
+# children without changing the earlier related/lifecycle fixture.
+relation_key=uuid.uuid4().hex[:12]
+parent_marker='Synthetic parent own prose '+relation_key
+child_marker_old='Synthetic child ORIGINAL independent body '+relation_key
+child_marker_new='Synthetic child CHANGED independent body '+relation_key
+sibling_marker='Synthetic surviving sibling independent body '+relation_key
+assert len({parent_marker,child_marker_old,child_marker_new,sibling_marker})==4
+def relation_document(label,blocks):
+ return {'slug':'relation-'+relation_key+'-'+label,'kind':'article','title':'Synthetic linked '+label+' '+relation_key,
+  'summary':'Independent synthetic relation fixture.','tags':[tag],
+  'blocks':blocks,'seo_title':'','seo_description':''}
+def relation_published(d):
+ draft=req(staff,'POST','/admin/content',d)
+ path='/admin/content/'+draft['id']
+ assert draft['status']=='draft' and draft['has_draft_changes'] is True and all(draft[k]==v for k,v in d.items())
+ assert req(staff,'GET',path)==draft
+ req(public,'GET','/content/'+d['slug'],expected=404)
+ assert_discovery(draft['id'],d['slug'])
+ live=req(staff,'POST',path+'/publish',{'revision':draft['revision']})
+ assert live['id']==draft['id'] and live['revision']==draft['revision']+1 and live['status']=='published'
+ assert live['has_draft_changes'] is False and live['live_order_at'] is not None and all(live[k]==v for k,v in d.items())
+ expected={'id':live['id'],**d,'featured_rank':None}
+ assert req(staff,'GET',path)==live and req(public,'GET','/content/'+d['slug'])==expected
+ assert [r for r in req(staff,'GET','/admin/content') if r['id']==live['id'] or r['slug']==d['slug']]==[live]
+ assert [r for r in discovery_list() if r['id']==live['id'] or r['slug']==d['slug']]==[expected]
+ return live,expected
+
+relation_child_doc=relation_document('child',[{'kind':'paragraph','value':child_marker_old}])
+relation_sibling_doc=relation_document('sibling',[{'kind':'paragraph','value':sibling_marker}])
+child_initial,child_public_old=relation_published(relation_child_doc)
+sibling_staff,sibling_public=relation_published(relation_sibling_doc)
+relation_parent_doc=relation_document('parent',[{'kind':'paragraph','value':parent_marker},
+ {'kind':'related','value':child_initial['id']},{'kind':'related','value':sibling_staff['id']}])
+parent_staff,parent_public=relation_published(relation_parent_doc)
+assert len({child_initial['id'],sibling_staff['id'],parent_staff['id']})==3
+child_path='/admin/content/'+child_initial['id'];child_live_path='/content/'+relation_child_doc['slug']
+relation_staff_baseline=req(staff,'GET','/admin/content')
+relation_discovery_baseline=discovery_list()
+def relation_authority(child_staff,child_public):
+ # The collection's ordering may legitimately move this child on publication.
+ # Exact parent/sibling/all other DTOs and relative order must not change.
+ staff_rows=req(staff,'GET','/admin/content');live_rows=discovery_list()
+ assert [r for r in staff_rows if r['id']!=child_initial['id']]==[r for r in relation_staff_baseline if r['id']!=child_initial['id']]
+ assert [r for r in live_rows if r['id']!=child_initial['id']]==[r for r in relation_discovery_baseline if r['id']!=child_initial['id']]
+ assert [r for r in staff_rows if r['id']==child_initial['id'] or r['slug']==relation_child_doc['slug']]==[child_staff]
+ assert req(staff,'GET',child_path)==child_staff
+ child_matches=[r for r in live_rows if r['id']==child_initial['id'] or r['slug']==relation_child_doc['slug']]
+ if child_public is None:
+  assert child_matches==[]
+  req(public,'GET',child_live_path,expected=404)
+ else:
+  assert child_matches==[child_public] and req(public,'GET',child_live_path)==child_public
+ for expected_staff,expected_live in ((parent_staff,parent_public),(sibling_staff,sibling_public)):
+  actual_staff=req(staff,'GET','/admin/content/'+expected_staff['id'])
+  actual_public=req(public,'GET','/content/'+expected_live['slug'])
+  assert actual_staff==expected_staff and actual_public==expected_live
+  assert [r for r in staff_rows if r['id']==expected_staff['id'] or r['slug']==expected_staff['slug']]==[expected_staff]
+  assert [r for r in live_rows if r['id']==expected_live['id'] or r['slug']==expected_live['slug']]==[expected_live]
+  if expected_staff['id']==parent_staff['id']:
+   assert actual_staff['blocks']==actual_public['blocks']==relation_parent_doc['blocks']
+   parent_projections=json.dumps([actual_staff,actual_public,*[r for r in live_rows if r['id']==parent_staff['id']]],ensure_ascii=False)
+   assert parent_marker in parent_projections and all(m not in parent_projections for m in (child_marker_old,child_marker_new,sibling_marker))
+relation_authority(child_initial,child_public_old)
+
+# A child-only draft changes its private body but not either live document.
+# Explicit child publication exposes only the new independent child narrative.
+relation_child_updated={**relation_child_doc,'blocks':[{'kind':'paragraph','value':child_marker_new}]}
+child_saved=req(staff,'PUT',child_path,{**relation_child_updated,'revision':child_initial['revision']})
+assert child_saved['revision']==child_initial['revision']+1 and child_saved['status']=='published' and child_saved['has_draft_changes'] is True
+assert all(child_saved[k]==v for k,v in relation_child_updated.items())
+child_save_mutable={'revision','has_draft_changes','blocks','updated_at'}
+assert {k:v for k,v in child_saved.items() if k not in child_save_mutable}=={k:v for k,v in child_initial.items() if k not in child_save_mutable}
+relation_authority(child_saved,child_public_old)
+child_published=req(staff,'POST',child_path+'/publish',{'revision':child_saved['revision']})
+assert child_published['revision']==child_saved['revision']+1 and child_published['status']=='published' and child_published['has_draft_changes'] is False
+assert all(child_published[k]==v for k,v in relation_child_updated.items())
+child_publish_mutable={'revision','has_draft_changes','updated_at','live_order_at'}
+assert {k:v for k,v in child_published.items() if k not in child_publish_mutable}=={k:v for k,v in child_saved.items() if k not in child_publish_mutable}
+child_public_new={**child_public_old,'blocks':relation_child_updated['blocks']}
+assert child_marker_new in json.dumps(child_public_new) and child_marker_old not in json.dumps(child_public_new)
+relation_authority(child_published,child_public_new)
+print('PASS CNT-REL-002 independent related body: actual parent typed target/control pointers and own prose stay exact through child-only draft/publish, no child body transclusion on staff/public/detail/discovery.',flush=True)
+
+# Public eligibility is the live collection/detail intersection. Do not
+# assume deleting the parent's persisted pointers or copying a child's body.
+def relation_child_action(prev,action,status,expected_live):
+ ack=req(staff,'POST',child_path+'/'+action,{'revision':prev['revision']})
+ assert ack['id']==prev['id'] and ack['revision']==prev['revision']+1 and ack['status']==status
+ assert all(ack[k]==v for k,v in relation_child_updated.items())
+ assert ack['has_draft_changes'] is (status!='published')
+ assert (ack['live_order_at'] is not None)==(status=='published')
+ assert all(ack[k] is None for k in ('featured_rank','publish_at','unpublish_at','schedule_timezone','schedule_error'))
+ transition_mutable={'revision','status','has_draft_changes','live_order_at','updated_at'}
+ assert {k:v for k,v in ack.items() if k not in transition_mutable}=={k:v for k,v in prev.items() if k not in transition_mutable}
+ relation_authority(ack,expected_live)
+ return ack
+child_unpublished=relation_child_action(child_published,'unpublish','unpublished',None)
+child_republished=relation_child_action(child_unpublished,'publish','published',child_public_new)
+child_archived=relation_child_action(child_republished,'archive','archived',None)
+assert req(staff,'POST',child_path+'/publish',{'revision':child_archived['revision']},409)=={'error':'Nội dung đã lưu trữ.'}
+relation_authority(child_archived,None)
+print('PASS CNT-REL-003 actual related child public eligibility: exact current revision unpublish/republish/archive, target detail404/collection absence only nonlive, restored independent child DTO on republish, parent persisted pointers and surviving sibling exact; no terminal republish.',flush=True)

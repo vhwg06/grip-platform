@@ -255,6 +255,9 @@ retain_wave16_evidence() {
                 catalog-direct-pending-1440-source.png catalog-direct-pending-1440-actual.png
                 catalog-direct-pending-390-source.png catalog-direct-pending-390-actual.png
                 catalog-direct-pending-native-evidence.json
+                catalog-direct-error-1440-source.png catalog-direct-error-1440-actual.png
+                catalog-direct-error-390-source.png catalog-direct-error-390-actual.png
+                catalog-direct-error-native-evidence.json
             ) ;;
         tests/content-admin-editor-browser.py)
             component=cms-version-state
@@ -314,6 +317,19 @@ retain_wave16_evidence() {
             files=(
                 878-7784-source-phone-error.png 878-7784-actual-phone-error.png 878-7784-buyer-phone-native.json
                 878-7832-source-phone-error.png 878-7832-actual-phone-error.png 878-7832-buyer-phone-native.json
+            ) ;;
+        tests/account-guidance-browser.py)
+            component=empty-delivery
+            files=(
+                838-1447-source-empty-delivery.png 838-1447-actual-empty-delivery.png 838-1447-delivery-native.json
+                845-2541-source-empty-delivery.png 845-2541-actual-empty-delivery.png 845-2541-delivery-native.json
+            ) ;;
+        tests/content-discovery-layout-browser.py)
+            component=cms-continuation
+            files=(
+                cms-continuation-1440-source.png cms-continuation-1440-actual.png
+                cms-continuation-390-source.png cms-continuation-390-actual.png
+                cms-continuation-native-evidence.json
             ) ;;
         *) return 0 ;;
     esac
@@ -410,6 +426,12 @@ retain_wave16_evidence() {
                 fi ;;
             tests/storefront-live.cjs:catalog-direct-pending-1440-source.png|tests/storefront-live.cjs:catalog-direct-pending-1440-actual.png|tests/storefront-live.cjs:catalog-direct-pending-390-source.png|tests/storefront-live.cjs:catalog-direct-pending-390-actual.png|tests/storefront-live.cjs:catalog-direct-pending-native-evidence.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/catalog-direct-pending"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/storefront-live.cjs:catalog-direct-error-1440-source.png|tests/storefront-live.cjs:catalog-direct-error-1440-actual.png|tests/storefront-live.cjs:catalog-direct-error-390-source.png|tests/storefront-live.cjs:catalog-direct-error-390-actual.png|tests/storefront-live.cjs:catalog-direct-error-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/catalog-direct-error"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue
