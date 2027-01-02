@@ -1,7 +1,7 @@
 import type {Reporter, Suite, FullConfig, TestCase, TestResult, FullResult, TestError} from '@playwright/test/reporter';
 import {mkdirSync, writeFileSync, lstatSync, readFileSync, realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {diagnoseTestResult,diagnoseReportedError,mergeDiagnostics} from './pilot-diagnostics.mjs';
+import {diagnoseTestResult,diagnoseReportedError,mergeDiagnostics,isIdeasLoadedCase,projectIdeasImageReadinessReview} from './pilot-diagnostics.mjs';
 
 const safeTitle = (title: string) => title.replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 240);
 type Diagnostic = {category:string;phase:string;signal:string};
@@ -38,18 +38,19 @@ const axeRules=new Set([
 const record=(value:unknown):Record<string,unknown>=>value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{};
 const count=(n:unknown)=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0?Math.min(n,9999):null;
 const label=(value:unknown,allowed:Set<string>,fallback:string)=>typeof value==='string'&&allowed.has(value)?value:fallback;
-function safeIdeasSummary(value:unknown){
+function safeIdeasSummary(value:unknown,caseId:string){
   const e=record(value);
   // Reject stale, unrelated or unproven evidence instead of emitting its contents.
-  if(e.schema!==1||e.caseId!==ideasCase||
+  if(!isIdeasLoadedCase(caseId)||e.schema!==1||e.caseId!==caseId||
     !['PILOT_CANDIDATE_SHA','PILOT_CANDIDATE_TREE','PILOT_REF_TREE'].every(k=>/^[0-9a-f]{40}$/.test(process.env[k]??''))||
     e.candidateSha!==process.env.PILOT_CANDIDATE_SHA||e.candidateTree!==process.env.PILOT_CANDIDATE_TREE||e.referenceTree!==process.env.PILOT_REF_TREE||
     !Array.isArray(e.checks)||!Array.isArray(e.axe))return undefined;
   const statuses=new Set(['PASS_SCOPED','FAIL','UNTESTED','FIXTURE_BLOCKED','PARTIAL']);
   const impacts=new Set(['minor','moderate','serious','critical']);
   const network=record(e.network);
+  const imageReadinessReview=projectIdeasImageReadinessReview(e);
   return {
-    caseId:ideasCase,
+    caseId,
     functional:label(e.functional,statuses,'UNKNOWN'),accessibility:label(e.accessibility,statuses,'UNKNOWN'),visual:label(e.visual,statuses,'UNKNOWN'),
     blockReason:e.blockReason===null?null:label(e.blockReason,ideasReasons,'OTHER_BOUNDED_REASON'),
     network:{blockedExternal:count(network.blockedExternal),blockedMutation:count(network.blockedMutation)},
@@ -60,6 +61,7 @@ function safeIdeasSummary(value:unknown){
       observed:typeof c.name==='string'&&ideasChecks.has(c.name)?(typeof c.observed==='boolean'?c.observed:count(c.observed)):null,
       blockedExternal:count(c.blockedExternal),blockedMutation:count(c.blockedMutation),
     };}),
+    ...(imageReadinessReview?{imageReadinessReview}:{}),
     axeCount:count(e.axe.length),
     axe:e.axe.slice(0,24).map(value=>{const a=record(value);return {
       id:label(a.id,axeRules,'OTHER_AXE_RULE'),impact:a.impact===null?null:label(a.impact,impacts,'unknown'),nodeCount:count(a.nodeCount),
@@ -67,16 +69,20 @@ function safeIdeasSummary(value:unknown){
   };
 }
 function reportIdeasReview(entry:RunnerResult){
-  if(entry.title!==ideasCase||entry.status!=='failed'||!entry.diagnostics.some(d=>d.category==='HARNESS_EVIDENCE_REVIEW'))return;
+  if(!isIdeasLoadedCase(entry.title)||entry.status!=='failed'||!entry.diagnostics.some(d=>d.category==='HARNESS_EVIDENCE_REVIEW'))return;
+  const caseId=entry.title;
   try{
-    const directory=resolve('test-results/pilot'),file=resolve(directory,ideasCase+'.evidence.json');
+    const directory=resolve('test-results/pilot'),file=resolve(directory,caseId+'.evidence.json');
     const info=lstatSync(file);
     if(realpathSync(directory)!==directory||!info.isFile()||info.size>64*1024)throw Error('bounded evidence unavailable');
-    const summary=safeIdeasSummary(JSON.parse(readFileSync(file,'utf8')));
+    const summary=safeIdeasSummary(JSON.parse(readFileSync(file,'utf8')),caseId);
     if(!summary)throw Error('bounded evidence unavailable');
+    // Preserve the legacy desktop review; mobile only emits a review when
+    // the shared projector proved the independent image failure cohorts.
+    if(caseId!==ideasCase&&!Object.hasOwn(summary,'imageReadinessReview'))return;
     console.log('PILOT_IDEAS_EVIDENCE_REVIEW '+JSON.stringify(summary));
   }catch{
-    console.log('PILOT_IDEAS_EVIDENCE_REVIEW_UNAVAILABLE public-ideas-loaded-desktop');
+    if(caseId===ideasCase)console.log('PILOT_IDEAS_EVIDENCE_REVIEW_UNAVAILABLE public-ideas-loaded-desktop');
   }
 }
 

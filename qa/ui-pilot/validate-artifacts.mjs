@@ -3,7 +3,7 @@ import {existsSync, lstatSync, readdirSync, readFileSync, appendFileSync} from '
 import {join, resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {loadApproved} from './approved-scope.mjs';
-import {validDiagnostic} from './pilot-diagnostics.mjs';
+import {validDiagnostic,projectIdeasImageReadinessReview} from './pilot-diagnostics.mjs';
 
 // The public-repository artifact lane is fail-closed. Never include raw report,
 // tracing, logs, storage state, environment, or arbitrary files.
@@ -52,7 +52,7 @@ function identity(value) {
   ensure(hash40.test(value.candidateTree ?? '') && value.candidateTree === process.env.PILOT_CANDIDATE_TREE, 'Candidate tree mismatch');
 }
 function evidence(value, caseId) {
-  keys(value, ['schema','caseId','lane','candidateSha','candidateTree','referenceTree','nodeId','srs','fixture','functional','visual','accessibility','viewport','capture','reference','comparison','checks','axe','network','blockReason','browser']);
+  keys(value, ['schema','caseId','lane','candidateSha','candidateTree','referenceTree','nodeId','srs','fixture','functional','visual','accessibility','viewport','capture','reference','comparison','checks','axe','network','blockReason','browser','imageReadinessReview']);
   identity(value);
   const planned=approved.get(caseId);
   ensure(planned && value.caseId === caseId, 'Unapproved evidence case ID');
@@ -126,6 +126,7 @@ function evidence(value, caseId) {
       previous=check[key];
     }
   }
+  if (Object.hasOwn(value,'imageReadinessReview')) ensure(projectIdeasImageReadinessReview(value)!==undefined, 'Invalid bounded Ideas image-readiness failure review');
   const independentFailure=value.checks.some(check=>!check.passed && (check.scope==='direct-api' || (check.blockedExternal===0 && check.blockedMutation===0)));
   const guardAffected=value.network.blockedExternal>0 || value.network.blockedMutation>0;
   ensure((value.functional==='FAIL')===independentFailure, 'Independent functional failures cannot be suppressed or invented');

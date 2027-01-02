@@ -137,3 +137,53 @@ export function diagnoseTestResult(result) {
   }
   return {reportedErrorCount:errors.length,diagnostics};
 }
+
+// Failure-only image-readiness cohorts. This is a pure allowlisting projector:
+// reject malformed, unreconciled or guarded observations; never serialize a
+// URL, DOM identity, response body, error or arbitrary caller-provided key.
+const ideasLoadedCases = new Set(['public-ideas-loaded-desktop','public-ideas-loaded-mobile']);
+export const isIdeasLoadedCase = caseId=>ideasLoadedCases.has(caseId);
+const IMAGE_REVIEW_MAX = 9999;
+const boundedImageCount = n=>Number.isSafeInteger(n)&&n>=0&&n<=IMAGE_REVIEW_MAX;
+const imageRecord = value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+const exactImageKeys = (value,keys)=>imageRecord(value)&&Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
+function imageCounts(value,keys){
+  if(!exactImageKeys(value,keys)||!keys.every(k=>boundedImageCount(value[k])))return undefined;
+  return Object.fromEntries(keys.map(k=>[k,value[k]]));
+}
+const imageSnapshotKeys=['completeDecoded','completeZero','incomplete','connected','detached','lazy','eager','other'];
+const imageDecodeKeys=['fulfilled','rejected','pending'];
+const imageNetworkKeys=['started','status2xx','status3xx','status4xx','status5xx','statusOther','finished','failed'];
+function imageSnapshot(value,total){
+  const c=imageCounts(value,imageSnapshotKeys);
+  return c&&c.completeDecoded+c.completeZero+c.incomplete===total&&c.connected+c.detached===total&&
+    c.lazy+c.eager+c.other===total?c:undefined;
+}
+function imageNetworkCohort(value){
+  const c=imageCounts(value,imageNetworkKeys);
+  return c&&c.status2xx+c.status3xx+c.status4xx+c.status5xx+c.statusOther<=c.started&&
+    c.finished+c.failed<=c.started?c:undefined;
+}
+export function projectIdeasImageReadinessReview(evidence){
+  if(!imageRecord(evidence)||evidence.schema!==1||!isIdeasLoadedCase(evidence.caseId)||
+    evidence.functional!=='FAIL'||evidence.network?.blockedExternal!==0||evidence.network?.blockedMutation!==0||
+    !Array.isArray(evidence.checks)||evidence.checks.length>60)return undefined;
+  const checks=evidence.checks.filter(c=>imageRecord(c)&&c.name==='viewport-images-decoded');
+  if(checks.length!==1||checks[0].scope!=='ui'||checks[0].passed!==false||checks[0].observed!==null||
+    checks[0].blockedExternal!==0||checks[0].blockedMutation!==0)return undefined;
+  const r=evidence.imageReadinessReview;
+  const countKeys=['targetCount','currentViewportCount','newViewportCount','retainedViewportCount','visibleFallbackCount'];
+  if(!exactImageKeys(r,[...countKeys,'initial','final','decode','network'])||!countKeys.every(k=>boundedImageCount(r[k]))||
+    r.targetCount===0||r.newViewportCount+r.retainedViewportCount!==r.currentViewportCount||
+    r.retainedViewportCount>r.targetCount)return undefined;
+  const initial=imageSnapshot(r.initial,r.targetCount),final=imageSnapshot(r.final,r.targetCount);
+  const decode=imageCounts(r.decode,imageDecodeKeys);
+  if(!initial||!final||final.completeDecoded===r.targetCount||!decode||
+    decode.fulfilled+decode.rejected+decode.pending!==r.targetCount||!exactImageKeys(r.network,['all','fixtureAsset']))return undefined;
+  const all=imageNetworkCohort(r.network.all),fixtureAsset=imageNetworkCohort(r.network.fixtureAsset);
+  if(!all||!fixtureAsset||!imageNetworkKeys.every(k=>fixtureAsset[k]<=all[k]))return undefined;
+  // Copy fixed, checked numeric fields only; do not pass through the input.
+  return {targetCount:r.targetCount,initial,final,decode,currentViewportCount:r.currentViewportCount,
+    newViewportCount:r.newViewportCount,retainedViewportCount:r.retainedViewportCount,
+    visibleFallbackCount:r.visibleFallbackCount,network:{all,fixtureAsset}};
+}
