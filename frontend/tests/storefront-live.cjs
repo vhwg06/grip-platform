@@ -82,7 +82,7 @@ async function successSourceCapture(browser,width){
   assert.deepEqual(native,{canvas:s.canvas,viewBox:'0 0 '+s.canvas.join(' '),count:1});
   const file='pdp-add-success-'+width+'-source.png';await p.screenshot({path:file,clip:s.crop,animations:'disabled',omitBackground:true});
   const png=pngEvidence(file);assert.deepEqual(png.dimensions,[s.crop.width,s.crop.height]);
-  return {node:s.node,source_file:s.file,source_blob:s.blob,source_svg_sha256:sha256(data),source_canvas:s.canvas,source_crop:s.crop,source_png:png,source_label:'Đã thêm vào giỏ',source_helper:'Đã thêm 2 bộ · Than chì · Bộ 4 chiếc',source_cta_height:48,source_background:'#2F6B50',source_foreground:'#FFFDF9',source_radius:6};
+  return {node:s.node,source_file:s.file,source_blob:s.blob,source_svg_sha256:sha256(data),source_canvas:s.canvas,source_crop:s.crop,source_png:png,source_label:'Đã thêm vào giỏ',source_helper:'Đã thêm 2 bộ · Than · 3 chỗ · Bộ 4 chiếc',source_cta_height:48,source_background:'#2F6B50',source_foreground:'#FFFDF9',source_radius:6};
  }finally{await ctx.close()}
 }
 async function assertSuccessful(p,cta,notice,preview,before,cart,expectedHelper){
