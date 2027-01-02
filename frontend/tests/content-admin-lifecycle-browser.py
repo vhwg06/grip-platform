@@ -264,7 +264,7 @@ def draft_pending_capture(browser,p,width):
   expect(panel).to_have_text('Đang lưu bản nháp…')
   expect(panel).to_have_attribute('aria-live','polite')
   spinner=panel.locator(':scope > span.progress-dot');expect(spinner).to_have_count(1);expect(spinner).to_be_visible();expect(spinner).to_have_attribute('aria-hidden','true')
-  expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  expect(p.get_by_role('button',name='Đang lưu…',exact=True)).to_be_visible();expect(p.get_by_role('button',name='Đang lưu…',exact=True)).to_be_disabled();expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_have_count(0)
   expect(p.locator('.operation-error')).to_have_count(0)
   strict=panel.evaluate("""e=>{
    const norm=s=>s.replace(/\\s+/g,' ').trim(),children=[...e.children],n=children[0];
@@ -299,7 +299,7 @@ def draft_pending_capture(browser,p,width):
   metrics=panel.evaluate("""e=>{const info=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight}};return {panel:info(e),spinner:info(e.querySelector('.progress-dot'))}}""")
   actual_file=f'cms-draft-pending-{width}-actual.png';p.screenshot(path=actual_file,clip=clip,animations='disabled')
   actual_png=png_evidence(actual_file);assert actual_png['dimensions']==[clip['width'],clip['height']] and panel.bounding_box()==box
-  expect(panel).to_have_text('Đang lưu bản nháp…');expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  expect(panel).to_have_text('Đang lưu bản nháp…');expect(p.get_by_role('button',name='Đang lưu…',exact=True)).to_be_visible();expect(p.get_by_role('button',name='Đang lưu…',exact=True)).to_be_disabled();expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_have_count(0)
   return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':source_png,'actual_png':actual_png,
    'viewport':list(canvas),'dpr':1,'route_template':'/admin/content/:id','fixture':'owned synthetic draft with one real revision-protected save PUT held before forwarding, stored draft/public authority unchanged',
    'state':'actual pending draft-save status before any response or write acknowledgement','actual_pixel_clip':clip,'actual_edge_padding_css_px':padding,'scroll':p.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,
@@ -352,7 +352,7 @@ with sync_playwright() as pw:
   assert current()==pending_before and public().status==404 and pending_writes==[expected_pending_write]
   held_request=held[0].request
   assert held_request.method=='PUT' and urlsplit(held_request.url).path==pending_detail_path and held_request.post_data_json==pending_payload
-  expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  expect(p.get_by_role('button',name='Đang lưu…',exact=True)).to_be_visible();expect(p.get_by_role('button',name='Đang lưu…',exact=True)).to_be_disabled();expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_have_count(0)
   pending_native=draft_pending_capture(browser,p,width) if width in DRAFT_PENDING_SOURCES else None
   assert len(held)==1 and held[0].request==held_request and current()==pending_before and public().status==404
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' pending')
@@ -364,6 +364,8 @@ with sync_playwright() as pw:
    held.pop().continue_()
   assert not held and pending_ack.value.status==200 and pending_ack.value.request==held_request
   saved('Đã lưu bản nháp.');p.unroute(endpoint,hold)
+  expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_visible();expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_enabled()
+  expect(p.get_by_role('button',name='Đang lưu…',exact=True)).to_have_count(0);expect(p.locator('.operation-progress[role=status]')).to_have_count(0)
   assert current()['title']==title+' pending'
   pending_saved=pending_ack.value.json()
   assert pending_saved==current() and pending_saved['revision']==pending_before['revision']+1 and pending_saved['status']=='draft'
