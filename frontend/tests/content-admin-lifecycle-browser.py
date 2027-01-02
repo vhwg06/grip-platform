@@ -160,6 +160,79 @@ def cancel_capture(browser,p,first,second):
  finally:
   p.set_viewport_size(original)
 
+# Genuine draft-save transport failure, only the generic alert. The
+# neighboring pending-save status contains a slug and is never captured.
+DRAFT_FAILURE_SOURCES={
+ 720:('882:8452','State-Content-Admin-Draft-save-failure-Desktop-720__882-8452.svg','a11edc765a4814c4a47e5f60bf3900dae7d2061f',(720,600),(48,112,624,188)),
+ 390:('882:8468','State-Content-Admin-Draft-save-failure-Mobile-390__882-8468.svg','c74c5297bf6d92adf76ca50f07583524f204d258',(390,700),(32,134,326,234)),
+}
+draft_failure_records=[]
+def draft_failure_capture(browser,p,width):
+ node,name,blob,canvas,coords=DRAFT_FAILURE_SOURCES[width]
+ relative=pathlib.Path('figma/03-module-content/admin-structured-authoring')/name
+ source=REPO/relative;data=source.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ svg=ET.fromstring(data)
+ assert (int(svg.attrib['width']),int(svg.attrib['height']))==canvas and svg.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ x,y,w,h=coords;source_crop={'x':x,'y':y,'width':w,'height':h}
+ source_ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ try:
+  q=source_ctx.new_page();q.goto(source.as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and q.evaluate('devicePixelRatio')==1
+  source_file=f'cms-draft-failure-{width}-source.png';q.screenshot(path=source_file,clip=source_crop,animations='disabled',omit_background=True)
+  source_png=png_evidence(source_file);assert source_png['dimensions']==[w,h]
+ finally:source_ctx.close()
+ original=p.viewport_size;original_scroll=p.evaluate('()=>({x:scrollX,y:scrollY})');original_route=p.url
+ try:
+  p.set_viewport_size({'width':canvas[0],'height':canvas[1]})
+  assert p.viewport_size=={'width':canvas[0],'height':canvas[1]} and p.evaluate('devicePixelRatio')==1 and p.url==original_route
+  fragment=urlsplit(urlsplit(p.url).fragment);assert fragment.path.startswith('/admin/content/') and not fragment.query
+  alert=p.locator('.operation-error[role=alert]');expect(alert).to_have_count(1);expect(alert).to_be_visible()
+  status=p.locator('.operation-error[role=status]');expect(status).to_be_visible()
+  expect(status.get_by_role('button',name='Đọc lại kết quả lưu',exact=True)).to_be_enabled()
+  expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  expected=['Không thể lưu bản nháp','Không nhận được phản hồi từ máy chủ. Kiểm tra kết nối mạng rồi thử lại.',
+   'Bản đang nhập vẫn được giữ trong lúc xác nhận kết quả.','Chưa xác nhận được kết quả. Đọc lại trạng thái trước khi gửi lại thao tác.']
+  for i,label in enumerate(expected):
+   leaf=alert.locator(':scope > *').nth(i);expect(leaf).to_be_visible();expect(leaf).to_have_text(label)
+  exact=alert.evaluate("""(e,expected)=>{
+   const children=[...e.children],norm=s=>s.replace(/\\s+/g,' ').trim(),raw=n=>[...n.childNodes].every(x=>x.nodeType!==Node.TEXT_NODE||!x.textContent.trim());
+   return {shape:children.map(n=>n.tagName).join(',')==='H2,P,P,P,DIV',raw:raw(e),
+    leaves:children.slice(0,4).map((n,i)=>n.childElementCount===0&&norm(n.innerText)===expected[i]&&norm(n.textContent)===expected[i]),
+    emptyActions:children.length===5&&children[4].classList.contains('recovery-actions')&&children[4].childElementCount===0&&raw(children[4])&&norm(children[4].innerText)===''&&norm(children[4].textContent)===''};
+  }""",expected)
+  assert exact=={'shape':True,'raw':True,'leaves':[True]*4,'emptyActions':True},exact
+  assert alert.locator('a,button,img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas').count()==0
+  p.mouse.move(0,0);alert.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+  p.evaluate('document.fonts.ready');box=alert.bounding_box();assert box and box['width']>24 and box['height']>24
+  clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}
+  padding={'left':box['x']-clip['x'],'top':box['y']-clip['y'],'right':clip['x']+clip['width']-box['x']-box['width'],'bottom':clip['y']+clip['height']-box['y']-box['height']}
+  assert all(0<=v<1 for v in padding.values())
+  assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=canvas[0] and clip['y']+clip['height']<=canvas[1]
+  # Bounded alert only, no overlap with its private slug-bearing sibling or
+  # other editor controls. Rounded corners use actual interior samples.
+  proof=alert.evaluate("""(e,c)=>{
+   const r=e.getBoundingClientRect(),s=getComputedStyle(e),intersects=b=>b.width>0&&b.height>0&&c.x<b.right&&c.x+c.width>b.left&&c.y<b.bottom&&c.y+c.height>b.top;
+   const siblings=[...e.parentElement.children].filter(n=>n!==e);
+   const points=[[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,r.bottom-12],[r.right-12,r.bottom-12],[r.x+r.width/2,r.y+r.height/2]];
+   const leafHits=[...e.children].slice(0,4).map(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&n.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))});
+   return {radius10:s.borderRadius==='10px',foreignSibling:siblings.some(n=>intersects(n.getBoundingClientRect())),interior:points.map(point=>e.contains(document.elementFromPoint(...point))),leafHits,
+    neutralCorners:[[r.x+2,r.y+2],[r.right-2,r.bottom-2]].map(point=>{const n=document.elementFromPoint(...point);return e.contains(n)||n===e.parentElement})};
+  }""",clip)
+  assert proof=={'radius10':True,'foreignSibling':False,'interior':[True]*5,'leafHits':[True]*4,'neutralCorners':[True]*2},proof
+  # The integer clip includes at most fractional edges, still within the
+  # same editor surface; no dynamic slug or form is inside this rectangle.
+  metrics=alert.evaluate("""e=>{const info=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight}};return {panel:info(e),heading:info(e.querySelector('h2')),paragraphs:[...e.querySelectorAll('p')].map(info)}}""")
+  actual_file=f'cms-draft-failure-{width}-actual.png';p.screenshot(path=actual_file,clip=clip,animations='disabled')
+  actual_png=png_evidence(actual_file);assert actual_png['dimensions']==[clip['width'],clip['height']] and alert.bounding_box()==box
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':source_png,'actual_png':actual_png,
+   'viewport':list(canvas),'dpr':1,'route_template':'/admin/content/:id','fixture':'owned synthetic draft with actual first successful save and deliberate subsequent failed transport PUT; local unsaved title retained and real stored revision unchanged',
+   'state':'actual draft save failure alert before explicit authoritative readback, not a fabricated successful/failed server result','actual_pixel_clip':clip,'actual_edge_padding_css_px':padding,'scroll':p.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,
+   'scope':'only exact generic error heading/three paragraphs and empty recovery-actions wrapper, excluding separate slug-bearing pending status, editor inputs and action controls; source dedicated failure heading/subtitle and illustrative inset differs from truthful actual uncertain read-before-retry; no full frame',
+   'revision':os.environ.get('GITHUB_SHA','local')}
+ finally:
+  p.set_viewport_size(original);p.evaluate('s=>window.scrollTo(s.x,s.y)',original_scroll)
+
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ['GRIP_CHROMIUM'],args=['--no-sandbox'])
  for width in (390,720,1440):
@@ -204,20 +277,56 @@ with sync_playwright() as pw:
    expect(alert).to_contain_text('Không nhận được phản hồi từ máy chủ. Kiểm tra kết nối mạng rồi thử lại.')
    expect(alert).to_contain_text('Chưa xác nhận được kết quả.')
    expect(alert).not_to_contain_text('Failed to fetch')
+  failed_save_before=current()
+  assert failed_save_before['title']==title+' pending' and failed_save_before['status']=='draft' and public().status==404
+  detail_path=f'/api/v1/admin/content/{id}'
+  failed_staff_detail=ctx.request.get(base+detail_path);assert failed_staff_detail.status==200 and failed_staff_detail.json()==failed_save_before
+  failure_writes=[]
+  def observe_failed_save(request):
+   path=urlsplit(request.url).path
+   if path.startswith('/api/v1/') and request.method not in ('GET','HEAD','OPTIONS'):
+    failure_writes.append((request.method,path,request.post_data_json))
+  p.on('request',observe_failed_save)
+  expected_failed_payload={k:failed_save_before[k] for k in ('slug','title','summary','kind','tags','blocks','seo_title','seo_description','revision')}
+  expected_failed_payload['title']=title+' retained'
+  expected_failed_write=('PUT',detail_path,expected_failed_payload)
   p.route(endpoint,offline);p.get_by_label('Tiêu đề',exact=True).fill(title+' retained')
-  p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
+  with p.expect_event('requestfailed',predicate=lambda request:request.method=='PUT' and urlsplit(request.url).path==detail_path) as failed_request:
+   p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
+  assert failed_request.value.post_data_json==expected_failed_payload and failure_writes==[expected_failed_write]
   expect(p.get_by_role('heading',name='Không thể lưu bản nháp',exact=True)).to_be_visible()
   expect_transport_copy()
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' retained')
   before_readback=current();assert before_readback['title']==title+' pending'
+  assert before_readback==failed_save_before and public().status==404 and failure_writes==[expected_failed_write]
+  expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  failure_native=draft_failure_capture(browser,p,width) if width in DRAFT_FAILURE_SOURCES else None
+  assert current()==before_readback and public().status==404 and failure_writes==[expected_failed_write] and not errors
+  expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' retained')
+  expect_transport_copy()
   p.unroute(endpoint,offline)
   # A failed draft PUT has its own read-only recovery, not publication recovery.
-  p.get_by_role('status').get_by_role('button',name='Đọc lại kết quả lưu',exact=True).click()
+  with p.expect_response(lambda r:r.request.method=='GET' and urlsplit(r.url).path=='/api/v1/admin/content' and not urlsplit(r.url).query) as readback:
+   p.get_by_role('status').get_by_role('button',name='Đọc lại kết quả lưu',exact=True).click()
+  assert readback.value.status==200
+  assert [r for r in readback.value.json() if r['id']==id or r['slug']==slug]==[before_readback]
   saved('Đã đọc lại bản đã lưu; chưa thấy revision mới. Yêu cầu chưa được gửi lại.')
   after_readback=current();assert after_readback['revision']==before_readback['revision'] and after_readback['title']==before_readback['title']
+  assert after_readback==before_readback and failure_writes==[expected_failed_write] and public().status==404
   expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' retained')
-  p.get_by_role('button',name='Lưu bản nháp',exact=True).click();saved('Đã lưu bản nháp.')
+  with p.expect_response(lambda r:r.request.method=='PUT' and urlsplit(r.url).path==detail_path) as confirmed_save:
+   p.get_by_role('button',name='Lưu bản nháp',exact=True).click();saved('Đã lưu bản nháp.')
   assert current()['title']==title+' retained'
+  assert confirmed_save.value.status==200 and confirmed_save.value.request.post_data_json==expected_failed_payload
+  actual_saved=confirmed_save.value.json()
+  assert actual_saved==current() and actual_saved['revision']==before_readback['revision']+1 and actual_saved['status']=='draft'
+  assert all(actual_saved[k]==v for k,v in expected_failed_payload.items() if k!='revision')
+  assert failure_writes==[expected_failed_write,expected_failed_write] and public().status==404 and not errors
+  p.remove_listener('request',observe_failed_save)
+  if failure_native is not None:
+   failure_native['functional']='PASS_SCOPED';failure_native['assertions']={'actual_one_failed_draft_put_exact_payload':True,'actual_local_title_and_stored_revision_unchanged':True,'strict_generic_alert_without_private_slug_or_controls':True,'readback_get200_no_retry_write':True,'one_explicit_later_save200_next_revision_public404':True,'no_extra_browser_writes_or_page_errors':True}
+   draft_failure_records.append(failure_native)
+  print('PASS W40 CMS draft-save failure',width,'actual failed PUT then unchanged stored revision/local title, generic alert only, real readback GET200 no replay and one explicit later save200, public remains404',flush=True)
   # Actual optimistic revision conflict preserves local edits, explicit discard reload.
   external=current();update={k:external[k] for k in ['slug','title','summary','kind','tags','blocks','seo_title','seo_description','revision']}
   update['title']=title+' external saved'
@@ -598,3 +707,5 @@ with sync_playwright() as pw:
  pathlib.Path('cms-schedule-conflict-native-evidence.json').write_text(json.dumps(native_evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  assert len(cancel_native)==1 and cancel_native[0]['node']=='864:6722'
  pathlib.Path('cms-cancel-schedule-native-evidence.json').write_text(json.dumps(cancel_native,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ assert len(draft_failure_records)==2 and {r['node'] for r in draft_failure_records}=={'882:8452','882:8468'}
+ pathlib.Path('cms-draft-failure-native-evidence.json').write_text(json.dumps(draft_failure_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

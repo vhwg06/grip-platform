@@ -89,4 +89,12 @@
   dialog.address .description-compact{display:inline}
   dialog.address .confirm-body :global(p + p){margin-top:8px}
  }
+ /* Role choice native desktop reference: keep a true modal with viewport
+    margins, but allow both complete choice cards on one row. Mobile and
+    the address/member confirmation variants keep their existing layout. */
+ @media(min-width:640px){
+  dialog.account-confirm.role{width:min(688px,calc(100vw - 32px));max-width:688px;padding-inline:23px}
+  dialog.role :global(.member-role-options){grid-template-columns:minmax(0,15fr) minmax(0,16fr);gap:20px}
+  dialog.role :global(.member-role-choice){min-width:0}
+ }
 </style>
