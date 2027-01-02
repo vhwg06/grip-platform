@@ -65,16 +65,59 @@ with sync_playwright() as pw:
  results.append({'case':'exact API submitted timestamp boundary','inclusive_after':True,'exclusive_before':True,'records':len(fixtures),'role_denied':[401,401,403]})
  b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox'])
  pages=[]
+ context_before=moderation_authority(staff,public,fixtures)
+ assert context_before['pending']==fixtures and context_before['published']==[] and context_before['rejected']==[] and context_before['hidden']==[]
+ assert all(events==[] for events in context_before['history'].values())
  for width in (390,1440):
-  c=b.new_context(viewport={'width':width,'height':900});p=c.new_page();p.set_default_timeout(15000);errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+  c=b.new_context(viewport={'width':width,'height':900},device_scale_factor=1);p=c.new_page();p.set_default_timeout(15000);errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
   login(p,'STAFF');pages.append((width,c,p,errs))
-  for r in fixtures:
-   row=matched_queue(p,r['title']);label=original(row,r);fits(p)
-   row.get_by_role('button',name='Xem đánh giá',exact=True).click()
-   detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=r['title'],exact=True));expect(detail).to_be_visible();assert original(detail,r)==label
-   expect(detail.get_by_text('Chưa có lịch sử.',exact=True)).to_be_visible();fits(p)
-   p.get_by_role('button',name='Về danh sách',exact=True).click()
-   results.append({'case':'pending queue & detail','width':width,'product':r['product_id'],'original_iso':r['submitted_at'],'localized':label,'verified_purchase':True})
+  expect(p.locator('article.queue-row')).to_have_count(2)
+  # ENG-MOD-002: exact actual pending queue response and read-only
+  # decision-relevant detail. Do not follow account/order links or emit IDs.
+  context_writes=[]
+  def observe_context_write(request):
+   if request.method not in ('GET','HEAD','OPTIONS') and urlsplit(request.url).path.startswith('/api/v1/admin/'):
+    context_writes.append(request.method)
+  p.on('request',observe_context_write)
+  try:
+   queue_path='/api/v1/admin/engagement/reviews'
+   with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path==queue_path) as queue_read:
+    p.reload()
+   response=queue_read.value;assert response.status==200 and response.url.startswith(W+queue_path+'?')
+   assert parse_qs(urlsplit(response.url).query,keep_blank_values=True)=={'state':['pending'],'limit':['100'],'offset':['0']}
+   assert response.json()==context_before['pending']
+   expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá',exact=True)).to_be_visible()
+   assert p.url==W+'/#/admin/reviews' and p.viewport_size=={'width':width,'height':900} and p.evaluate('devicePixelRatio')==1
+   expect(p.locator('article.queue-row')).to_have_count(2)
+   for r in fixtures:
+    assert set(r)=={'id','product_id','product_name','rating','title','body','state','submitted_at','published_at','verified_purchase','owner_id','order_id'}
+    assert r['state']=='pending' and r['verified_purchase'] is True and isinstance(r['rating'],int) and r['owner_id'] and r['order_id']
+    row=matched_queue(p,r['title']);label=original(row,r);fits(p)
+    history_path='/api/v1/admin/engagement/reviews/'+r['id']+'/history'
+    with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path==history_path) as history_read:
+     row.get_by_role('button',name='Xem đánh giá',exact=True).click()
+    history_response=history_read.value;assert history_response.status==200 and history_response.url==W+history_path and history_response.json()==context_before['history'][r['id']]==[]
+    detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=r['title'],exact=True));expect(detail).to_be_visible();assert original(detail,r)==label
+    expect(detail.get_by_role('heading',name=r['title'],exact=True)).to_have_count(1)
+    product_label=(r['product_name'] or '').strip() or r['product_id']
+    expect(detail.locator(':scope > p').first).to_have_text(f'{product_label} · {r["rating"]}/5 · Chờ duyệt')
+    expect(detail.get_by_text(r['body'],exact=True)).to_have_count(1)
+    expect(detail.get_by_text('Đã xác minh đơn mua hàng.',exact=True)).to_be_visible()
+    refs=[('Mở sản phẩm','#/admin/products/'+r['product_id']),('Mở hồ sơ khách hàng','#/admin/customers/'+r['owner_id']),('Mở đơn hàng','#/admin/orders/'+r['order_id'])]
+    assert detail.get_by_role('link').count()==len(refs)
+    for name,href in refs:
+     link=detail.get_by_role('link',name=name,exact=True);expect(link).to_be_visible()
+     assert link.evaluate('(e,target)=>e.getAttribute("href")===target',href)
+    # Canonical staff event context exposes only the permitted references;
+    # no unrelated contact, delivery, payment or order contents in this detail.
+    visible=detail.inner_text()
+    assert all(value not in visible for value in (creds('CUSTOMER')['email'],'0900000000','Synthetic Review Fixture','Synthetic local test fixture','Mật khẩu','Số điện thoại','Địa chỉ giao hàng','Thanh toán','COD',r['owner_id'],r['order_id']))
+    expect(detail.get_by_text('Chưa có lịch sử.',exact=True)).to_be_visible();fits(p)
+    p.get_by_role('button',name='Về danh sách',exact=True).click()
+    assert p.url==W+'/#/admin/reviews' and context_writes==[] and moderation_authority(staff,public,fixtures)==context_before
+    results.append({'case':'pending queue & detail','width':width,'product':r['product_id'],'original_iso':r['submitted_at'],'localized':label,'verified_purchase':True})
+    results.append({'case':'ENG-MOD-002 exact decision-relevant detail','width':width,'actual_pending_queue_and_history_200':True,'rating_title_body_product_state_exact':True,'verified_purchase_and_submitted_time_exact':True,'appropriate_reference_hrefs_exact':True,'no_unrelated_contact_order_or_identity_content':True,'actual_no_write_or_navigation_authority_unchanged':True})
+  finally:p.remove_listener('request',observe_context_write)
   # ENG-ADM-004: a moderator follows the selected review's real Catalog
   # link, not a reconstructed name/search result or a duplicated product view.
   # Keep both distinct real products and their canonical records intact.

@@ -178,6 +178,8 @@ retain_wave16_evidence() {
                 968-5288-source-selected-date.png 968-5288-actual-selected-date.png 968-5288-reschedule-native.json
                 968-5281-source-delivered-hero.png 968-5281-actual-delivered-hero.png 968-5281-delivered-native.json
                 968-5282-source-delivered-hero.png 968-5282-actual-delivered-hero.png 968-5282-delivered-native.json
+                968-5285-source-cancel-actions.png 968-5285-actual-cancel-actions.png 968-5285-cancel-native.json
+                968-5286-source-cancel-actions.png 968-5286-actual-cancel-actions.png 968-5286-cancel-native.json
             ) ;;
         tests/commerce/coupon_native_visual_browser.py)
             component=applied-coupon
@@ -233,6 +235,20 @@ retain_wave16_evidence() {
                 cms-empty-inventory-720-source.png cms-empty-inventory-720-actual.png
                 cms-empty-inventory-native-evidence.json
             ) ;;
+        tests/storefront-live.cjs)
+            component=pdp-add-error
+            files=(
+                pdp-add-error-1440-source.png pdp-add-error-1440-actual.png
+                pdp-add-error-390-source.png pdp-add-error-390-actual.png
+                pdp-add-error-native-evidence.json
+            ) ;;
+        tests/content-admin-editor-browser.py)
+            component=cms-version-state
+            files=(
+                cms-version-synced-720-source.png cms-version-synced-720-actual.png
+                cms-version-dirty-720-source.png cms-version-dirty-720-actual.png
+                cms-version-native-evidence.json
+            ) ;;
         *) return 0 ;;
     esac
     # Local functional runs do not need an Actions artifact destination.
@@ -280,6 +296,12 @@ retain_wave16_evidence() {
                 fi ;;
             tests/content-admin-inventory-browser.py:cms-empty-inventory-720-source.png|tests/content-admin-inventory-browser.py:cms-empty-inventory-720-actual.png|tests/content-admin-inventory-browser.py:cms-empty-inventory-native-evidence.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/cms-empty-inventory"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/commerce/live_browser_flow.py:968-5285-source-cancel-actions.png|tests/commerce/live_browser_flow.py:968-5285-actual-cancel-actions.png|tests/commerce/live_browser_flow.py:968-5285-cancel-native.json|tests/commerce/live_browser_flow.py:968-5286-source-cancel-actions.png|tests/commerce/live_browser_flow.py:968-5286-actual-cancel-actions.png|tests/commerce/live_browser_flow.py:968-5286-cancel-native.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/order-cancel-actions"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue

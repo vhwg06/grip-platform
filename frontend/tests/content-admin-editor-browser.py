@@ -1,6 +1,7 @@
 """Real isolated Content authoring; no real data/action/outbound contact."""
-import os,uuid
-from urllib.parse import urlsplit
+import os,uuid,hashlib,json,math,struct
+from xml.etree import ElementTree as ET
+from urllib.parse import urlsplit,quote
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 base=os.environ['GRIP_TEST_WEB'].rstrip('/')
@@ -8,6 +9,93 @@ assert urlsplit(base).hostname=='127.0.0.1'
 key=uuid.uuid4().hex[:8]
 evidence=os.environ.get('GRIP_CONTENT_ADMIN_EVIDENCE_DIR')
 if evidence:Path(evidence).mkdir(parents=True,exist_ok=True)
+
+# Two real publication lifecycle states; only their bounded version status
+# panel is exported, never the surrounding editor, private fields or shell.
+VERSION_SOURCES={
+ 'synced':('864:7077','State-Content-Admin-Published-No-changes-Desktop-720__864-7077.svg','32d2532411c4fad351a108b9a8d217aa036cc812',(24,92,672,258),(48.5,196.5,623,153)),
+ 'dirty':('864:6124','State-Content-Admin-Published-+-draft-changes-Desktop-720__864-6124.svg','91492de4556db9f3ab84cf332c9242d728bc1acc',(24,92,672,354),(48.5,196.5,299,249)),
+}
+version_records=[]
+def version_png(file):
+ data=Path(file).read_bytes()
+ assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR' and 0<len(data)<=262144
+ return {'file':file,'sha256':hashlib.sha256(data).hexdigest(),'dimensions':list(struct.unpack('>II',data[16:24])),'bytes':len(data)}
+def version_capture(browser,p,state,old_title,new_title,summary):
+ node,name,blob,coords,card_rect=VERSION_SOURCES[state];canvas=(720,700)
+ relative=Path('figma/03-module-content/admin-structured-authoring')/name
+ data=(Path(__file__).resolve().parents[2]/relative).read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ root=ET.fromstring(data)
+ assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']=='0 0 720 700'
+ rects=[r.attrib for r in root.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ def match(r,coords,fill):
+  return (float(r.get('x','0')),float(r.get('y','0')),float(r['width']),float(r['height']),r.get('fill'))==(*coords,fill)
+ assert sum(match(r,(24.5,92.5,671,573),'#F7F3ED') for r in rects)==1
+ assert sum(match(r,card_rect,'#FFFDF9') for r in rects)==1
+ if state=='dirty':assert sum(match(r,(372.5,196.5,299,249),'#FFFDF9') for r in rects)==1
+ src=browser.new_context(viewport={'width':720,'height':700},device_scale_factor=1,offline=True)
+ try:
+  q=src.new_page();q.goto((Path(__file__).resolve().parents[2]/relative).as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':720,'height':700} and q.evaluate('devicePixelRatio')==1
+  x,y,w,h=coords;source_crop={'x':x,'y':y,'width':w,'height':h}
+  out=f'cms-version-{state}-720-source.png';q.screenshot(path=out,clip=source_crop,animations='disabled',omit_background=True)
+  sp=version_png(out);assert sp['dimensions']==[w,h]
+ finally:src.close()
+ original=p.viewport_size;before_scroll=p.evaluate('()=>({x:scrollX,y:scrollY})')
+ nonget=[]
+ def observe_capture(r):
+  if urlsplit(r.url).path.startswith('/api/v1/') and r.method not in ('GET','HEAD','OPTIONS'):nonget.append(r.method)
+ p.on('request',observe_capture)
+ try:
+  p.set_viewport_size({'width':720,'height':700})
+  assert p.evaluate('devicePixelRatio')==1 and p.url.startswith(base+'/#/admin/content/')
+  panel=p.locator('.version-state');expect(panel).to_be_visible()
+  heading='Đã xuất bản · Không có thay đổi' if state=='synced' else 'Bản nháp sau khi xuất bản'
+  intro='Bản đã lưu đang đồng bộ với bản công khai. Chỉnh sửa và lưu bản nháp không tự xuất bản thay đổi.' if state=='synced' else 'Bản đang live giữ nguyên cho đến khi xuất bản thay đổi.'
+  expect(panel.locator('h2')).to_have_text(heading);expect(panel.locator(':scope > p')).to_have_text(intro)
+  expect(panel.locator('h2')).to_be_visible();expect(panel.locator(':scope > p')).to_be_visible()
+  assert panel.locator('a,img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas,button,time').count()==0
+  if state=='dirty':
+   cards=panel.locator('.version-card');assert cards.count()==2
+   card_texts=[['Đang live',old_title,summary,'Bản đang công khai trên cửa hàng.'],['Bản nháp đã lưu',new_title,summary,'Chưa hiển thị công khai.']]
+   for i,values in enumerate(card_texts):
+    card=cards.nth(i);expect(card).to_be_visible()
+    assert card.evaluate('e=>Array.from(e.children,c=>c.tagName)')==['SPAN','H3','P','SMALL']
+    for j,value in enumerate(values):
+     leaf=card.locator(':scope > *').nth(j);expect(leaf).to_have_text(value);expect(leaf).to_be_visible()
+   expected=[heading,intro,*card_texts[0],*card_texts[1]]
+  else:
+   expect(panel.locator('.version-card')).to_have_count(0)
+   expected=[heading,intro]
+  # Full ordered leaf grammar, no unknown/hidden descendant or text. Avoid
+  # layout-dependent concatenation of inline children and omit raw values.
+  exact=panel.evaluate("""(e,arg)=>{
+   const top=[...e.children],dirty=arg.dirty,expected=arg.expected;
+   const topOK=top.map(n=>n.tagName).join(',')===(dirty?'H2,P,DIV':'H2,P');
+   const grid=dirty&&top[2]?[...top[2].children]:[];
+   const cardsOK=!dirty||(grid.length===2&&grid.every(n=>n.tagName==='DIV'&&n.classList.contains('version-card')&&[...n.children].map(c=>c.tagName).join(',')==='SPAN,H3,P,SMALL'));
+   const noRaw=n=>[...n.childNodes].every(c=>c.nodeType!==Node.TEXT_NODE||!c.textContent.trim());
+   const containersOK=topOK&&cardsOK&&noRaw(e)&&(!dirty||(noRaw(top[2])&&grid.every(noRaw)));
+   const leaves=top.slice(0,2).concat(grid.flatMap(n=>[...n.children]));
+   const norm=s=>s.replace(/\\s+/g,' ').trim();
+   return {topOK,cardsOK,containersOK,leafCount:leaves.length,leafExact:leaves.map((n,i)=>n.childElementCount===0&&norm(n.innerText)===expected[i]&&norm(n.textContent)===expected[i])};
+  }""",{'dirty':state=='dirty','expected':expected})
+  assert exact['topOK'] and exact['cardsOK'] and exact['containersOK'] and exact['leafCount']==len(expected) and exact['leafExact']==[True]*len(expected),exact
+  p.mouse.move(0,0);panel.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+  p.evaluate('document.fonts.ready');box=panel.bounding_box();assert box
+  clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}
+  assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=720 and clip['y']+clip['height']<=700,(box,clip)
+  assert panel.evaluate("""e=>{const r=e.getBoundingClientRect();return [[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,r.bottom-12],[r.right-12,r.bottom-12],[r.x+r.width/2,r.y+r.height/2]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)))}""")
+  metrics=panel.evaluate("""e=>{const info=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight}};return {panel:info(e),heading:info(e.querySelector('h2')),intro:info(e.querySelector(':scope > p')),cards:[...e.querySelectorAll('.version-card')].map(n=>({card:info(n),badge:info(n.querySelector('span')),title:info(n.querySelector('h3')),note:info(n.querySelector('small'))}))}}""")
+  out=f'cms-version-{state}-720-actual.png';p.screenshot(path=out,clip=clip,animations='disabled')
+  png=version_png(out);assert png['dimensions']==[clip['width'],clip['height']] and panel.bounding_box()==box
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':sp,'actual_png':png,'viewport':list(canvas),'dpr':1,'route_template':'/admin/content/:id','fixture':'isolated local synthetic editor guide, actual published original and explicit title-only draft save','state':'actual published saved dirty draft, prior live unchanged' if state=='dirty' else 'actual published/no saved changes','actual_panel':box,'actual_pixel_clip':clip,'scroll':p.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,'scope':'bounded version state only; source single live card absent from synced actual; dirty source two side-by-side cards and illustrative timestamp/labels vs actual stacked cards controlled synthetic title/summary with no timestamp; no lower actions/editor/whole-frame claim','revision':os.environ.get('GITHUB_SHA','local')}
+ finally:
+  p.set_viewport_size(original);p.evaluate('s=>window.scrollTo(s.x,s.y)',before_scroll)
+  p.remove_listener('request',observe_capture)
+  assert not nonget,{'capture_nonget_count':len(nonget)}
+
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ['GRIP_CHROMIUM'],args=['--no-sandbox'])
  for width in (390,720,1440):
@@ -67,6 +155,24 @@ with sync_playwright() as pw:
   live=anon.request.get(base+'/api/v1/content/'+slug);assert live.status==200
   assert live.json()['title']==title and [b['kind'] for b in live.json()['blocks']]==['heading','paragraph','media','product','category','business']
   expect(p.get_by_role('heading',name='Đã xuất bản · Không có thay đổi',exact=True)).to_be_visible()
+  version_records_this=[]
+  # Exact real no-change snapshot before the title edit, then exact saved
+  # dirty snapshot while the old public record and discovery stay unchanged.
+  editor_path=urlsplit(p.url).fragment
+  assert editor_path.startswith('/admin/content/') and editor_path.count('/')==3 and '?' not in editor_path
+  def current_staff_version():
+   r=ctx.request.get(base+'/api/v1'+editor_path);assert r.status==200;return r.json()
+  def current_public_version():
+   r=anon.request.get(base+'/api/v1/content/'+slug);assert r.status==200;return r.json()
+  def current_discovery_version():
+   r=anon.request.get(base+'/api/v1/content');assert r.status==200;return r.json()
+  sync_staff=current_staff_version();sync_public=current_public_version();sync_discovery=current_discovery_version()
+  assert sync_staff['status']=='published' and sync_staff['has_draft_changes'] is False and sync_staff['title']==title and sync_staff['summary']=='Synthetic local guide summary'
+  assert sync_public==live.json() and sync_staff['blocks']==sync_public['blocks']
+  assert [r for r in sync_discovery if r['id']==sync_public['id'] or r['slug']==slug]==[sync_public]
+  if width==720:
+   version_records_this.append(version_capture(browser,p,'synced',title,title,'Synthetic local guide summary'))
+   assert current_staff_version()==sync_staff and current_public_version()==sync_public and current_discovery_version()==sync_discovery
   p.get_by_label('Tiêu đề',exact=True).fill(title+' draft revised')
   expect(p.get_by_role('button',name='Xuất bản ngay',exact=True)).to_be_disabled()
   p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
@@ -74,6 +180,18 @@ with sync_playwright() as pw:
   expect(p.locator('.version-card').first).to_contain_text(title)
   expect(p.locator('.version-card').nth(1)).to_contain_text(title+' draft revised')
   assert anon.request.get(base+'/api/v1/content/'+slug).json()['title']==title
+  dirty_staff=current_staff_version()
+  assert dirty_staff['status']=='published' and dirty_staff['has_draft_changes'] is True and dirty_staff['revision']==sync_staff['revision']+1 and dirty_staff['title']==title+' draft revised'
+  assert all(dirty_staff[k]==sync_staff[k] for k in ('id','slug','summary','kind','tags','blocks','seo_title','seo_description','live_order_at','featured_rank'))
+  assert current_public_version()==sync_public and current_discovery_version()==sync_discovery
+  if width==720:
+   version_records_this.append(version_capture(browser,p,'dirty',title,title+' draft revised','Synthetic local guide summary'))
+   assert current_staff_version()==dirty_staff and current_public_version()==sync_public and current_discovery_version()==sync_discovery
+   for record in version_records_this:
+    record['functional']='PASS_SCOPED'
+    record['assertions']={'real_publish_no_changes':True,'real_saved_title_only_dirty_revision':True,'old_public_detail_and_discovery_unchanged':True,'exact_staff_snapshots_unchanged_during_capture':True,'no_capture_mutation':True}
+    version_records.append(record)
+  print('PASS W33 CMS version states',width,'real publish no-change, saved title-only dirty exact revision, old public detail/discovery immutable, capture no mutation',flush=True)
   p.get_by_role('button',name='Sửa khối 1',exact=True).click()
   expect(p.locator('.active-block textarea')).to_have_value('Authored second heading')
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -564,6 +682,20 @@ with sync_playwright() as pw:
  assert working_snapshot['status']=='published' and working_snapshot['has_draft_changes'] is True
  assert working_snapshot['revision']==row['revision']+1 and working_snapshot['blocks']==blocks
  assert working_snapshot['title']==draft_doc['title'] and guest_json(public_path)==live_snapshot
+ # The real public detail uses this same current discovery collection. Keep
+ # the entire editorial projection and unique parent identity stable through
+ # the independent Catalog archive, not just the direct detail JSON.
+ withdrawal_discovery=guest_json('/content')
+ assert [r for r in withdrawal_discovery if r['id']==live_snapshot['id'] or r['slug']==content_slug]==[live_snapshot]
+ assert len({r['id'] for r in withdrawal_discovery})==len(withdrawal_discovery) and len({r['slug'] for r in withdrawal_discovery})==len(withdrawal_discovery)
+ def exact_discovery_response(response):
+  assert response.status==200
+  rows=response.json()
+  assert rows==withdrawal_discovery and [r for r in rows if r['id']==live_snapshot['id'] or r['slug']==content_slug]==[live_snapshot]
+  assert len({r['id'] for r in rows})==len(rows) and len({r['slug'] for r in rows})==len(rows)
+ def is_discovery_response(response):
+  u=urlsplit(response.url)
+  return response.request.method=='GET' and u.path=='/api/v1/content' and not u.query
  readonly_posts={'/api/v1/promotions/catalog-prices','/api/v1/cart/eligibility'}
  def capture_browser(ctx,page):
   errors=[];writes=[]
@@ -576,6 +708,7 @@ with sync_playwright() as pw:
   return errors,writes
  def stable_withdrawal():
   assert staff_json('GET',admin_path)==working_snapshot and guest_json(public_path)==live_snapshot
+  assert guest_json('/content')==withdrawal_discovery
  def assert_card(card,doc,price):
   m=doc['model'];expect(card).to_be_visible()
   expect(card.locator('h3 a')).to_have_text(m['name'])
@@ -589,7 +722,9 @@ with sync_playwright() as pw:
    guest_ctx=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
    try:
     page=guest_ctx.new_page();page.set_default_timeout(12000);errors,writes=capture_browser(guest_ctx,page)
-    page.goto(base+'/#'+public_path)
+    with page.expect_response(is_discovery_response) as detail_collection:
+     page.goto(base+'/#'+public_path)
+    exact_discovery_response(detail_collection.value)
     expect(page.get_by_role('heading',name=content_title,exact=True)).to_be_visible()
     expect(page.get_by_text(content_body,exact=True)).to_be_visible()
     expect(page.get_by_text(separator,exact=True)).to_be_visible()
@@ -615,6 +750,18 @@ with sync_playwright() as pw:
       expect(sections.nth(i)).not_to_contain_text(target_id)
       expect(sections.nth(i)).not_to_contain_text(target_price)
      expect(sections.locator('.warning')).to_have_count(0)
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),width
+    # A genuine public discovery query still exposes exactly this unchanged
+    # published article after the Catalog reference becomes unavailable.
+    with page.expect_response(is_discovery_response) as hub_collection:
+     page.goto(base+'/#/content?q='+quote(content_title))
+    exact_discovery_response(hub_collection.value)
+    results=page.get_by_role('region',name='Danh sách nội dung')
+    link=results.get_by_role('link',name=content_title,exact=True)
+    expect(link).to_have_count(1);expect(link).to_be_visible()
+    expect(link).to_have_attribute('href','#'+public_path)
+    expect(results.get_by_role('link',name=draft_doc['title'],exact=True)).to_have_count(0)
+    expect(results.locator('.editorial-card')).to_have_count(1)
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'),width
     assert not errors and not writes,(width,eligible,errors,writes)
    finally:guest_ctx.close()
@@ -659,7 +806,7 @@ with sync_playwright() as pw:
  assert current_model()==archived
  check_withdrawal(False)
  assert current_model()==archived
- print('PASS CNT-CAT-004','390/1440 real Catalog archive; public single degradation and retained mixed control, exact editor blockers and private preview warnings, unchanged editorial live/draft, no browser writes',flush=True)
+ print('PASS CNT-CAT-004','390/1440 real Catalog archive; public single degradation and retained mixed control, exact live route and discovery collection/readable parent card before/after, exact editor blockers and private preview warnings, unchanged editorial live/draft, no browser writes',flush=True)
  anon.close();ctx.close()
  # CNT-SEO-001 / CNT-ADM-EDT-006: an occupied public slug must reject
  # save without losing unsaved edits, but correction to an unused slug
@@ -801,3 +948,5 @@ with sync_playwright() as pw:
   print('PASS CNT-SEO-001/CNT-ADM-EDT-006',width,'actual occupied slug409, same editor correction and explicit save, private preview and immutable old public until confirmed publish, new live old unavailable, occupied owner unchanged',flush=True)
   ctx.close();anon.close()
  browser.close()
+ assert len(version_records)==2 and {r['node'] for r in version_records}=={'864:7077','864:6124'}
+ Path('cms-version-native-evidence.json').write_text(json.dumps(version_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

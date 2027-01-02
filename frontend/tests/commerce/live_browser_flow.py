@@ -242,6 +242,83 @@ def capture_delivered_hero(browser,page,oid):
         print('DELIVERED_HERO_NATIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
     finally:page.set_viewport_size(old)
 
+CANCEL_NATIVE={
+    720:('968:5285','Screen-Cancel-order-Confirmation-Desktop-720__968-5285.svg','4dfb8625810e6008bd980468a99461e8d8bbe148',92,484,536,48),
+    390:('968:5286','Screen-Cancel-order-Confirmation-Mobile-390__968-5286.svg','e1bccd1489a04672cf3990568abb06fab21c639d',44,458,302,96),
+}
+def capture_cancel_actions(browser,page,oid):
+    old=page.viewport_size;width=720 if old['width']==1440 else 390
+    node,filename,sha,x,y,w,h=CANCEL_NATIVE[width]
+    assert old['width'] in (1440,390) and old['height']==900
+    native={'width':width,'height':720}
+    source=Path(__file__).resolve().parents[3]/'figma/06-module-order'/filename
+    raw=source.read_bytes()
+    assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==sha
+    svg=ET.fromstring(raw)
+    assert (int(svg.attrib['width']),int(svg.attrib['height']))==(width,720)
+    rects=[r.attrib for r in svg.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+    kw,kh=(168,48) if width==720 else (302,44)
+    cx,cy,cw,ch=(456,484,172,48) if width==720 else (44,510,302,44)
+    assert any(float(r.get('x',0))==x+.5 and float(r.get('y',0))==y+.5 and r.get('width')==str(kw-1) and r.get('height')==str(kh-1) and r.get('fill')=='#FFFDF9' for r in rects)
+    assert any(r.get('x')==str(cx) and r.get('y')==str(cy) and r.get('width')==str(cw) and r.get('height')==str(ch) and r.get('fill')=='#A63D32' for r in rects)
+    assert urlsplit(page.url).fragment=='/orders/'+oid+'/cancel'
+    try:
+        page.set_viewport_size(native)
+        assert page.evaluate('devicePixelRatio')==1
+        actions=page.locator('.cancel-card .cancel-actions')
+        expect(actions).to_have_count(1);expect(actions).to_be_visible()
+        keep=actions.get_by_role('button',name='Giữ đơn hàng',exact=True)
+        confirm=actions.get_by_role('button',name='Xác nhận hủy đơn',exact=True)
+        expect(keep).to_be_enabled();expect(confirm).to_be_enabled()
+        assert ' '.join(actions.inner_text().split())=='Giữ đơn hàng Xác nhận hủy đơn'
+        assert actions.locator('button').count()==2
+        assert actions.locator('a,input,textarea,select,img,svg,iframe,canvas,[role=alert]').count()==0
+        expect(confirm).to_have_css('background-color','rgb(168, 61, 51)')
+        expect(confirm).to_have_css('border-radius','8px')
+        actions.scroll_into_view_if_needed()
+        box=actions.bounding_box();k=keep.bounding_box();c=confirm.bounding_box()
+        assert box and k and c and box['x']>=0 and box['y']>=0 and box['x']+box['width']<=width and box['y']+box['height']<=720
+        assert all(b['x']>=box['x'] and b['y']>=box['y'] and b['x']+b['width']<=box['x']+box['width'] and b['y']+b['height']<=box['y']+box['height'] for b in (k,c))
+        if width==720:
+            assert k['x']+k['width']<=c['x'] and k['y']==c['y'] and k['height']>=48 and c['height']>=48
+        else:
+            assert k['y']+k['height']<=c['y'] and k['x']==c['x'] and abs(k['width']-c['width'])<=1 and k['height']>=44 and c['height']>=44
+        assert actions.evaluate("""(e)=>{
+            const buttons=Array.from(e.querySelectorAll('button'));
+            return buttons.every(b=>{const r=b.getBoundingClientRect();
+                return [[r.x+5,r.y+5],[r.x+r.width/2,r.y+r.height/2],[r.right-5,r.bottom-5]].every(([x,y])=>{
+                    const hit=document.elementFromPoint(x,y);return !!hit&&(hit===b||b.contains(hit));
+                });
+            });
+        }""")
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        scroll=page.evaluate('window.scrollY')
+        source_context=browser.new_context(viewport=native,device_scale_factor=1,offline=True)
+        try:
+            sp=source_context.new_page();sp.goto(source.as_uri())
+            assert sp.locator('svg').bounding_box()=={'x':0,'y':0,'width':width,'height':720}
+            source_png=sp.screenshot(clip={'x':x,'y':y,'width':w,'height':h},animations='disabled')
+        finally:source_context.close()
+        assert ' '.join(actions.inner_text().split())=='Giữ đơn hàng Xác nhận hủy đơn'
+        assert actions.bounding_box()==box and page.evaluate('window.scrollY')==scroll
+        actual_png=actions.screenshot(animations='disabled')
+        assert page.evaluate('window.scrollY')==scroll
+        screenshots=[reschedule_png(node,'source-cancel-actions',source_png),reschedule_png(node,'actual-cancel-actions',actual_png)]
+        evidence={'node':node,'source_blob':sha,'viewport':native,'dpr':1,'route':'/#/orders/:synthetic-order-id/cancel',
+                  'fixture':'real local synthetic pending COD eligible for cancellation','state':'eligible confirmation actions before cancel',
+                  'commit':os.environ.get('GITHUB_SHA'),'source_crop':{'x':x,'y':y,'width':w,'height':h},'actual_crop':box,
+                  'actual_scroll_y':scroll,'screenshots':screenshots,
+                  'metrics':{'keep':k,'confirm':c,'keep_focus_visible':keep.evaluate("(e)=>e.matches(':focus-visible')"),
+                             'confirm_focus_visible':confirm.evaluate("(e)=>e.matches(':focus-visible')"),
+                             'source_destructive':'#A63D32','actual_destructive':confirm.evaluate('(e)=>getComputedStyle(e).backgroundColor')},
+                  'copy':{'source':['Giữ đơn hàng','Xác nhận hủy'],'actual':['Giữ đơn hàng','Xác nhận hủy đơn']},
+                  'scope':'only two generic confirmation controls/gap; copy and shade/layout residual; no order reference, context or full-frame claim'}
+        capture=os.environ.get('RETURN_NATIVE_CAPTURE_DIR')
+        if capture:
+            (Path(capture)/(node.replace(':','-')+'-cancel-native.json')).write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print('CANCEL_ACTIONS_NATIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
+    finally:page.set_viewport_size(old)
+
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,headless=True,args=['--no-sandbox'])
     for width in [1440,390]:
@@ -443,8 +520,54 @@ with sync_playwright() as p:
         assert page.request.get(base+'/api/v1/orders/'+oid+'/fulfillment').json()==fulfillment_before
         page.remove_listener('request',observe_lookup)
         print(f'PASS ORD-PUB-ACC-003/004 {width}x900 real lookup: verified context only, mismatch and missing identical 404/retry, no stale projection or mutation, corrected retry restores safe result',flush=True)
+        cancel_detail='/api/v1/orders/'+oid
+        def read_cancel_state(path):
+            r=page.request.get(base+path);assert r.status==200;return r.json()
+        cancel_before=read_cancel_state(cancel_detail)
+        cancel_ful_before=read_cancel_state(cancel_detail+'/fulfillment')
+        cancel_receipt=read_cancel_state(cancel_detail+'/receipt')
+        assert cancel_before==order_before and cancel_ful_before==fulfillment_before
+        assert cancel_before['can_cancel'] and cancel_before['status']=='pending' and not cancel_before['can_return']
+        assert cancel_receipt['kind']=='order_confirmation' and cancel_receipt['items']==cancel_before['items']
+        assert cancel_receipt['snapshot']==cancel_before['checkout_snapshot'] and cancel_receipt['total_vnd']==cancel_before['total_vnd']
+        cancel_writes=[]
+        def observe_cancel(request):
+            path=urlsplit(request.url).path
+            if path.startswith('/api/v1/') and request.method not in ('GET','HEAD','OPTIONS'):
+                cancel_writes.append((request.method,path))
+        page.on('request',observe_cancel)
         page.goto(base+'/#/orders/'+oid+'/cancel')
         page.get_by_role('button',name='Xác nhận hủy đơn').wait_for()
+        card=page.locator('.cancel-card')
+        expect(card.get_by_text('Đơn hàng sẽ dừng xử lý. Thao tác này không thể hoàn tác.',exact=True)).to_be_visible()
+        expect(card.get_by_text('Hủy đơn không phải là xác nhận hoàn tiền.',exact=True)).to_be_visible()
+        expect(card.get_by_role('heading',name='Nhóm giao nhận của đơn hàng',exact=True)).to_be_visible()
+        expect(card.get_by_role('button',name='Xác nhận hủy đơn',exact=True)).to_be_enabled()
+        keep=card.get_by_role('button',name='Giữ đơn hàng',exact=True)
+        keep.focus();expect(keep).to_be_focused()
+        with page.expect_response(lambda r:urlsplit(r.url).path==cancel_detail+'/fulfillment' and r.request.method=='GET') as kept_fulfillment:
+            with page.expect_response(lambda r:urlsplit(r.url).path==cancel_detail and r.request.method=='GET') as kept:
+                page.keyboard.press('Enter')
+        assert kept.value.status==200 and kept.value.json()==cancel_before
+        assert kept_fulfillment.value.status==200 and kept_fulfillment.value.json()==cancel_ful_before
+        expect(page).to_have_url(base+'/#/orders/'+oid)
+        expect(page.get_by_role('heading',name=cancel_before['code'],level=1,exact=True)).to_be_visible()
+        # Keep remounts Fulfillment for the same Order; wait for the real
+        # combined readback and actual parent guard clearance before leaving.
+        expect(page.locator('.order-status-hero [role=status]')).to_have_count(0)
+        for prior in cancel_ful_before['groups']:
+            active_group=page.locator('article').filter(has=page.get_by_role('heading',name=prior['label'],exact=True))
+            expect(active_group.get_by_text('Đang chuẩn bị',exact=True)).to_be_visible()
+            expect(active_group.get_by_text('Lịch hiện tại: '+prior['slot'],exact=True)).to_be_visible()
+        cancel_link=page.get_by_role('link',name='Hủy đơn hàng',exact=True)
+        expect(cancel_link).to_be_visible();expect(cancel_link).to_have_attribute('href','#/orders/'+oid+'/cancel')
+        assert not cancel_writes and read_cancel_state(cancel_detail)==cancel_before
+        assert read_cancel_state(cancel_detail+'/fulfillment')==cancel_ful_before and read_cancel_state(cancel_detail+'/receipt')==cancel_receipt
+        cancel_link.click()
+        expect(page).to_have_url(base+'/#/orders/'+oid+'/cancel')
+        expect(card.get_by_role('button',name='Xác nhận hủy đơn',exact=True)).to_be_enabled()
+        capture_cancel_actions(browser,page,oid)
+        assert page.viewport_size=={'width':width,'height':900} and not cancel_writes
         # Real cancellation succeeds; emulate only the subsequent GET outage.
         detail_url='**/api/v1/orders/'+oid
         def unavailable(route):
@@ -457,8 +580,41 @@ with sync_playwright() as p:
         assert cancelled.value.ok and cancelled.value.json()['status']=='cancelled'
         expect(page.get_by_role('heading',name='Yêu cầu hủy đã thành công')).to_be_visible()
         page.unroute(detail_url,unavailable)
-        page.get_by_role('button',name='Thử lại').click()
+        with page.expect_response(lambda r:urlsplit(r.url).path==cancel_detail+'/fulfillment' and r.request.method=='GET') as refreshed_ful:
+            with page.expect_response(lambda r:urlsplit(r.url).path==cancel_detail and r.request.method=='GET') as refreshed_order:
+                page.get_by_role('button',name='Thử lại').click()
         expect(page.get_by_text('Đã hủy',exact=True).first).to_be_visible()
+        assert cancelled.value.status==200 and refreshed_order.value.status==200 and refreshed_ful.value.status==200
+        cancel_after=refreshed_order.value.json()
+        assert cancel_after==cancelled.value.json()==read_cancel_state(cancel_detail)
+        assert cancel_after=={**cancel_before,'status':'cancelled','can_cancel':False,'can_return':False}
+        cancel_ful_after=refreshed_ful.value.json()
+        assert cancel_ful_after==read_cancel_state(cancel_detail+'/fulfillment')
+        assert len(cancel_ful_after['groups'])==len(cancel_ful_before['groups'])
+        assert cancel_ful_after['history'][:-1]==cancel_ful_before['history'] and len(cancel_ful_after['history'])==len(cancel_ful_before['history'])+1
+        assert cancel_ful_after['history'][-1]['status']=='cancelled'
+        expect(page.locator('.order-status-hero .parent-status')).to_have_text('Đã hủy')
+        for prior,current in zip(cancel_ful_before['groups'],cancel_ful_after['groups']):
+            assert prior['status']=='preparing' and current['status']=='cancelled'
+            assert current['version']==prior['version']+1 and current['reschedule_slots']==[]
+            assert len(current['events'])==len(prior['events'])+1 and current['events'][:-1]==prior['events']
+            assert current['events'][-1]['event']=='cancelled' and current['events'][-1]['slot']==prior['slot']
+            assert current=={**prior,'status':'cancelled','version':prior['version']+1,'reschedule_slots':[],'events':current['events']}
+            group=page.locator('article').filter(has=page.get_by_role('heading',name=current['label'],exact=True))
+            expect(group).to_have_count(1)
+            expect(group.get_by_text('Đã hủy',exact=True)).to_be_visible()
+            group.get_by_text('Lịch sử nhóm',exact=True).click()
+            expect(group.get_by_text('Đã hủy · '+current['slot'],exact=False)).to_be_visible()
+        parent_history=page.locator('details').filter(has=page.get_by_text('Lịch sử đơn hàng',exact=True))
+        expect(parent_history).to_have_count(1)
+        parent_history.get_by_text('Lịch sử đơn hàng',exact=True).click()
+        expect(parent_history.locator('li').last).to_contain_text('Đã hủy')
+        expect(page.get_by_role('link',name='Hủy đơn hàng',exact=True)).to_have_count(0)
+        expect(page.get_by_role('button',name='Đổi lịch giao nhận',exact=True)).to_have_count(0)
+        assert read_cancel_state(cancel_detail+'/receipt')==cancel_receipt
+        assert cancel_writes==[('POST',cancel_detail+'/cancel')]
+        page.remove_listener('request',observe_cancel)
+        print(f'PASS ORD-CAN-004 {width}: real keyboard Keep no mutation, one cancel200 with read outage, exact authentic retry canonical Order/groups/history/actions and unchanged COD receipt',flush=True)
         # Second local synthetic purchase follows verified delivery and user-facing aftersales.
         fixture=page.evaluate("""async()=>{
           const r=await fetch('/api/v1/checkout/options?zone=HCM').then(r=>r.json());

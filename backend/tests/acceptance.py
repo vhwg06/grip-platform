@@ -182,7 +182,41 @@ assert_owned_return_snapshot(user,ret,order,before[0],"requested");assert not re
 request(staff,"PATCH","/admin/returns/"+ret["id"],{"status":"approved"})
 assert_owned_return_snapshot(user,ret,order,before[0],"approved")
 ok("owned return requested and approved readback preserves original line and immutable request facts")
-g=checkout(guest,[{"product_id":"noma","variant_id":"natural","quantity":1}]);assert request(guest,"POST","/orders/"+g["id"]+"/cancel")["status"]=="cancelled"
+g=checkout(guest,[{"product_id":"noma","variant_id":"natural","quantity":1}])
+# ORD-CAN-004 canonical post-cancellation refresh over the existing isolated
+# guest COD fixture. Receipt stays historical; this is not a refund claim.
+gpath="/orders/"+g["id"]
+g_before=request(guest,"GET",gpath)
+g_list_before=request(guest,"GET","/orders")
+g_ful_before=request(guest,"GET",gpath+"/fulfillment")
+g_receipt=request(guest,"GET",gpath+"/receipt")
+assert exact_snapshot_json(g_before,g) and exact_snapshot_json(g_list_before,[g])
+assert g_before["status"]=="pending" and g_before["can_cancel"] and not g_before["can_return"]
+assert g_receipt["kind"]=="order_confirmation" and exact_snapshot_json(g_receipt["items"],g["items"])
+assert exact_snapshot_json(g_receipt["snapshot"],g["checkout_snapshot"]) and g_receipt["total_vnd"]==g["total_vnd"]
+assert g_before["payment_method"]=="cod" and len(g_ful_before["groups"])==1
+g_cancelled=request(guest,"POST",gpath+"/cancel")
+assert g_cancelled["status"]=="cancelled"
+g_after=request(guest,"GET",gpath)
+assert exact_snapshot_json(g_cancelled,g_after)
+assert exact_snapshot_json(g_after,{**g_before,"status":"cancelled","can_cancel":False,"can_return":False})
+assert exact_snapshot_json(request(guest,"GET","/orders"),[g_after])
+g_ful_after=request(guest,"GET",gpath+"/fulfillment")
+assert len(g_ful_after["groups"])==len(g_ful_before["groups"])
+assert len(g_ful_after["history"])==len(g_ful_before["history"])+1
+assert exact_snapshot_json(g_ful_after["history"][:-1],g_ful_before["history"])
+assert g_ful_after["history"][-1]["status"]=="cancelled"
+for prior,current in zip(g_ful_before["groups"],g_ful_after["groups"]):
+    assert prior["status"]=="preparing" and current["status"]=="cancelled"
+    assert current["version"]==prior["version"]+1 and current["reschedule_slots"]==[]
+    assert len(current["events"])==len(prior["events"])+1
+    assert exact_snapshot_json(current["events"][:-1],prior["events"])
+    assert current["events"][-1]["event"]=="cancelled" and current["events"][-1]["slot"]==prior["slot"]
+    assert exact_snapshot_json(current,{**prior,"status":"cancelled","version":prior["version"]+1,"reschedule_slots":[],"events":current["events"]})
+assert exact_snapshot_json(request(guest,"GET",gpath+"/receipt"),g_receipt)
+assert exact_snapshot_json(request(guest,"GET",gpath+"/fulfillment"),g_ful_after)
+assert exact_snapshot_json(request(guest,"GET",gpath),g_after)
+ok("ORD-CAN-004 actual canonical canceled Order/list/groups/history, actions ineligible and immutable COD receipt")
 ok("variant-safe quote, inventory, idempotent placement, private immutable order, state gates, partial return scope")
 r=request(user,"GET",path)
 order2=checkout(user,[{"product_id":"moc","variant_id":"natural","quantity":1}],{"business_id":org["id"],"handoff_id":r["handoff"]["id"]})
