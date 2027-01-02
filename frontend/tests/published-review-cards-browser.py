@@ -65,12 +65,35 @@ def capture(p,tag,rows):
  p.screenshot(path=f'{tag}-page.png',full_page=True,animations='disabled')
  ROWS.append({'case':tag,'viewport':p.viewport_size,'dpr':p.evaluate('devicePixelRatio'),'route':urlsplit(p.url).fragment,'actual':metrics,'fit':p.locator('body').evaluate('(e)=>e.scrollWidth<=innerWidth')})
 def publish(staff,id):return req(staff,'POST','/admin/engagement/reviews/'+id+'/moderate',{'action':'approve','reason':None})
+def browser_review_get(r,pid,query):
+ u=urlsplit(r.url);origin=urlsplit(W)
+ return r.request.method=='GET' and (u.scheme,u.netloc)==(origin.scheme,origin.netloc) and u.path=='/api/v1/engagement/products/'+pid+'/reviews' and parse_qsl(u.query)==query
 def browser_full(p,pid,count,avg):
- p.goto(W+'/#/products/'+pid)
+ # Observe the genuine PDP request at its natural preview limit=3 and
+ # strict backend projection. A smaller forced limit would be invalid.
+ with p.expect_response(lambda r:browser_review_get(r,pid,[('limit','3')])) as pdp_response:
+  p.goto(W+'/#/products/'+pid)
+ response=pdp_response.value;assert response.status==200
+ preview=response.json()
+ assert preview['count']==count and preview['average']==avg and preview['revision'] and len(preview['reviews'])==count and preview['next_offset'] is None
  section=p.locator('section.review');expect(section).to_contain_text(f'{avg:.1f} / 5 · {count} đánh giá')
- section.get_by_role('link',name='Xem tất cả đánh giá',exact=False).click()
+ expect(section).to_contain_text(f'{preview["average"]:.1f} / 5 · {preview["count"]} đánh giá')
+ preview_cards=section.locator('.review-preview-list article.preview-card');expect(preview_cards).to_have_count(len(preview['reviews']))
+ for i,row in enumerate(preview['reviews']):
+  assert row['product_id']==pid and row['verified_purchase'] is True and row['author_display']=='Khách hàng GRIP' and set(row)=={'id','product_id','rating','title','body','published_at','author_display','verified_purchase'}
+  card=preview_cards.nth(i);expect(card.get_by_role('img',name=f'{row["rating"]} / 5 sao',exact=True)).to_be_visible()
+  expect(card.locator('p')).to_have_text(row['body'],use_inner_text=True)
+  if row['title']:expect(card.locator('strong')).to_have_text(row['title'],use_inner_text=True)
+  else:expect(card.locator('strong')).to_have_count(0)
+ with p.expect_response(lambda r:browser_review_get(r,pid,[])) as full_response:
+  section.get_by_role('link',name='Xem tất cả đánh giá',exact=False).click()
  expect(p).to_have_url(W+'/#/engagement/reviews?product='+pid)
+ full=full_response.value;assert full.status==200;assert full.json()==preview
  expect(p.get_by_role('heading',name=f'{avg:.1f} / 5 · {count} đánh giá',exact=True)).to_be_visible()
+ expect(p.get_by_role('heading',name=f'{preview["average"]:.1f} / 5 · {preview["count"]} đánh giá',exact=True)).to_be_visible()
+ # Full-page cards are matched to these same public fixtures by capture().
+ # PDP count=2 fits the preview, so this proves direct aggregate projection,
+ # not that the PDP could never derive the same value from all two rows.
 def genuine_small_page(page,observed):
  # Controlled pagination with authentic backend limit=1; no fake response, no changed product/offset or data.
  def smaller(route):
@@ -78,7 +101,7 @@ def genuine_small_page(page,observed):
   if parts.path!='/api/v1/engagement/products/moc/reviews' or route.request.method!='GET':return route.continue_()
   query=dict(parse_qsl(parts.query));assert 'limit' not in query
   query['limit']='1'; response=route.fetch(url=urlunsplit((parts.scheme,parts.netloc,parts.path,urlencode(query),parts.fragment)))
-  assert response.ok;data=response.json();observed.append({'offset':int(query.get('offset',0)),'count':data['count'],'revision':data['revision'],'next_offset':data['next_offset'],'ids':[r['id'] for r in data['reviews']]})
+  assert response.ok and response.status==200;data=response.json();observed.append({'offset':int(query.get('offset',0)),'count':data['count'],'revision':data['revision'],'next_offset':data['next_offset'],'average':data['average'],'ratings':[r['rating'] for r in data['reviews']],'ids':[r['id'] for r in data['reviews']]})
   route.fulfill(response=response)
  page.route('**/api/v1/engagement/products/moc/reviews*',smaller)
 with sync_playwright() as pw:
@@ -128,8 +151,17 @@ with sync_playwright() as pw:
  first=public_reviews(public,query='?limit=1');second=public_reviews(public,query='?limit=1&offset=1');assert first['next_offset']==1 and second['next_offset'] is None
  assert first['revision']==second['revision']==m['revision'];assert [first['reviews'][0]['id'],second['reviews'][0]['id']]==[r['id'] for r in short]
  c=b.new_context(viewport={'width':390,'height':1400},device_scale_factor=1);p=c.new_page();obs=[];genuine_small_page(p,obs)
- p.goto(W+'/#/engagement/reviews?product=moc');expect(card_loc(p)).to_have_count(1);more=p.get_by_role('button',name='Xem thêm đánh giá',exact=True);expect(more).to_be_visible();more.click();expect(card_loc(p)).to_have_count(2);expect(more).to_have_count(0)
+ p.goto(W+'/#/engagement/reviews?product=moc');expect(card_loc(p)).to_have_count(1)
+ # Genuine server limit=1 returns one actual integer rating, while the
+ # full-review UI must still render the authoritative aggregate of both.
+ assert len(obs)==1 and obs[0]['count']==2 and obs[0]['average']==4.5 and obs[0]['ratings']==[first['reviews'][0]['rating']]
+ assert obs[0]['ratings'][0] in (4,5) and obs[0]['ratings'][0]!=obs[0]['average']
+ expect(p.get_by_role('heading',name='4.5 / 5 · 2 đánh giá',exact=True)).to_be_visible()
+ expect(card_loc(p).get_by_role('img',name=f'{obs[0]["ratings"][0]} / 5 sao',exact=True)).to_be_visible()
+ more=p.get_by_role('button',name='Xem thêm đánh giá',exact=True);expect(more).to_be_visible();more.click();expect(card_loc(p)).to_have_count(2);expect(more).to_have_count(0)
+ expect(p.get_by_role('heading',name='4.5 / 5 · 2 đánh giá',exact=True)).to_be_visible()
  assert [(x['offset'],x['count']) for x in obs]==[(0,2),(1,2)],obs
+ assert [x['average'] for x in obs]==[4.5,4.5],obs
  p.reload();expect(card_loc(p)).to_have_count(1);expect(more).to_be_visible()
  hidden=short[0];active=short[1];result=req(staff,'POST','/admin/engagement/reviews/'+hidden['id']+'/moderate',{'action':'hide','reason':'off_topic'});assert result['state']=='hidden'
  after=public_reviews(public);assert after['count']==1 and after['average']==active['rating'] and after['revision']!=m['revision'] and [r['id'] for r in after['reviews']]==[active['id']]
@@ -137,6 +169,7 @@ with sync_playwright() as pw:
  expect(p.get_by_role('heading',name=f'{active["rating"]:.1f} / 5 · 1 đánh giá',exact=True)).to_be_visible()
  expect(card_loc(p)).to_have_count(1);expect(card_loc(p)).to_contain_text(active['title']);expect(card_loc(p)).not_to_contain_text(hidden['title']);expect(more).to_have_count(0)
  assert [(x['offset'],x['count']) for x in obs]==[(0,2),(1,2),(0,2),(1,1),(0,1)],obs
+ assert [x['average'] for x in obs]==[4.5,4.5,4.5,active['rating'],active['rating']],obs
  ROWS.append({'case':'genuine_backend_paging_hide','actual':obs,'hidden':True,'public_revision_changed':True})
  p.reload();expect(card_loc(p)).to_have_count(1);expect(card_loc(p)).not_to_contain_text(hidden['title']);c.close()
  Path('result.json').write_text(json.dumps(ROWS,ensure_ascii=False,indent=2)+'\n')

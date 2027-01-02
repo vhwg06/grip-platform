@@ -1,13 +1,93 @@
 """Real local CMS mutation/guard and deliberate scoped browser transport faults.
 Fault responses are explicit dev-only intercepts, state independently checked via actual API.
 """
-import os,uuid,datetime
+import os,uuid,datetime,pathlib,hashlib,struct,math,json
+from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
 base=os.environ['GRIP_TEST_WEB'].rstrip('/')
 assert urlsplit(base).hostname=='127.0.0.1'
 key=uuid.uuid4().hex[:8]
+
+# Native invalid schedule-order card only: source assets pinned to exact nodes,
+# actual content is bounded to the generic modal and local staged synthetic times.
+REPO=pathlib.Path(__file__).resolve().parents[2]
+SOURCES={
+ 720:('882:8568','State-Content-Admin-Schedule-conflict-Invalid-action-order-Desktop-720__882-8568.svg','4b1e55f72aa6c3d5ad7eb22005b5f63a04b9871f',(720,700),(24,92,672,574)),
+ 390:('882:8589','State-Content-Admin-Schedule-conflict-Invalid-action-order-Mobile-390__882-8589.svg','47a5bd66a194c65505fce502bf87bcdf931f72c0',(390,760),(16,112,358,632)),
+}
+native_evidence=[]
+def png_evidence(file):
+ data=pathlib.Path(file).read_bytes()
+ assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR' and 0<len(data)<=262144
+ return {'file':file,'sha256':hashlib.sha256(data).hexdigest(),'dimensions':list(struct.unpack('>II',data[16:24])),'bytes':len(data)}
+def source_capture(browser,width):
+ node,name,blob,canvas,crop_xy=SOURCES[width]
+ relative=pathlib.Path('figma/03-module-content/admin-preview-and-publication-lifecycle')/name
+ file=REPO/relative;data=file.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ svg=ET.fromstring(data)
+ assert (int(svg.attrib['width']),int(svg.attrib['height']))==canvas and svg.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ x,y,w,h=crop_xy
+ rects=[r.attrib for r in svg.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ def card_rect(r):
+  return (float(r.get('x','0')),float(r.get('y','0')),float(r['width']),float(r['height']),float(r.get('rx','0')))==(x+.5,y+.5,w-1,h-1,11.5)
+ assert sum(card_rect(r) and r.get('fill')=='#F7F3ED' for r in rects)==1
+ assert sum(card_rect(r) and r.get('stroke')=='#D9D0C5' for r in rects)==1
+ c=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ try:
+  q=c.new_page();q.goto(file.as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and q.evaluate('devicePixelRatio')==1
+  crop={'x':x,'y':y,'width':w,'height':h};out=f'cms-schedule-conflict-{width}-source.png'
+  q.screenshot(path=out,clip=crop,animations='disabled',omit_background=True)
+  png=png_evidence(out);assert png['dimensions']==[w,h]
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':crop,'source_png':png}
+ finally:c.close()
+def actual_capture(browser,p,dialog,width,first,second):
+ source=source_capture(browser,width);canvas=source['source_canvas'];original=p.viewport_size
+ heading=dialog.get_by_role('heading',name='Lịch hành động chưa hợp lệ',exact=True)
+ expect(heading).to_be_focused()
+ try:
+  p.set_viewport_size({'width':canvas[0],'height':canvas[1]})
+  expect(dialog).to_be_visible();expect(heading).to_be_focused()
+  assert p.evaluate('devicePixelRatio')==1 and dialog.get_attribute('data-design-reference')=='882:8589 882:8568'
+  card=dialog.locator('.conflict-card');expect(card).to_be_visible()
+  assert card.locator(':scope > *').count()==5
+  assert card.evaluate('e=>Array.from(e.children,c=>c.tagName)')==['H2','P','DIV','DL','DIV']
+  expect(card.locator('h2')).to_have_text('Lịch hành động chưa hợp lệ')
+  expect(card.locator('.conflict-intro')).to_have_text('Chỉnh lại thứ tự thời gian trước khi lưu.')
+  expect(card.get_by_role('alert').locator('strong')).to_have_text('Thời điểm gỡ phải sau thời điểm xuất bản.')
+  expect(card.get_by_role('alert').locator('p')).to_have_text('Hệ thống chưa lưu lịch này.')
+  assert card.locator('dt').all_inner_texts()==['Xuất bản','Gỡ' if width==390 else 'Gỡ khỏi storefront']
+  times=card.locator('time');assert times.count()==2
+  def safe_time(value):
+   d=datetime.datetime.fromisoformat(value);today=datetime.datetime.now(ZoneInfo('Asia/Bangkok'))
+   return d.strftime('%d/%m'+('/%Y' if d.year!=today.year else '')+' · %H:%M · Asia/Bangkok')
+  for i,value in enumerate((second,first)):
+   expect(times.nth(i)).to_have_attribute('datetime',value)
+   expect(times.nth(i)).to_have_text(safe_time(value));expect(times.nth(i)).to_be_visible()
+  assert card.get_by_role('button').all_inner_texts()==['Chỉnh lịch','Hủy']
+  for label in ('Chỉnh lịch','Hủy'):
+   control=card.get_by_role('button',name=label,exact=True);expect(control).to_be_visible();expect(control).to_be_enabled();expect(control).not_to_be_focused()
+  assert card.locator('a,img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas').count()==0
+  # All visible strings must be from the fixed warning/action vocabulary or
+  # the two controlled local future fixture times. No surrounding editor data.
+  allowed=' '.join(['Lịch hành động chưa hợp lệ','Chỉnh lại thứ tự thời gian trước khi lưu.','Thời điểm gỡ phải sau thời điểm xuất bản.','Hệ thống chưa lưu lịch này.','Xuất bản',safe_time(second),'Gỡ' if width==390 else 'Gỡ khỏi storefront',safe_time(first),'Chỉnh lịch','Hủy'])
+  assert ' '.join(card.inner_text().split())==allowed
+  p.evaluate('document.fonts.ready');box=card.bounding_box();dialog_box=dialog.bounding_box();assert box and dialog_box
+  assert dialog_box=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]}
+  clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}
+  assert clip['x']>=1 and clip['y']>=1 and clip['x']+clip['width']<canvas[0] and clip['y']+clip['height']<canvas[1],(box,clip)
+  metrics=card.evaluate("""e=>{const info=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,weight:s.fontWeight,font:s.fontSize,line:s.lineHeight,outline:s.outlineStyle,focusVisible:n.matches(':focus-visible')}};return {panel:info(e),heading:info(e.querySelector('h2')),alert:info(e.querySelector('[role=alert]')),rows:[...e.querySelectorAll('dl>div')].map(info),actions:[...e.querySelectorAll('button')].map(info)}}""")
+  out=f'cms-schedule-conflict-{width}-actual.png';p.screenshot(path=out,clip=clip,animations='disabled')
+  png=png_evidence(out);assert png['dimensions']==[clip['width'],clip['height']] and card.bounding_box()==box
+  expect(heading).to_be_focused()
+  return {'node':source['node'],'source_evidence':source,'actual_png':png,'viewport':canvas,'dpr':1,'route_template':'/admin/content/:id','fixture':'isolated synthetic published article, real invalid reversed future local schedule in Asia/Bangkok','state':'invalid local order, unchanged stored schedule, modal heading focused before keyboard action','actual_card':box,'actual_pixel_clip':clip,'metrics':metrics,'scope':'bounded generic invalid schedule card only; illustrative source dates vs synthetic actual dates, native heading focus and mobile control sizing may differ; no underlying editor, identity or whole-frame/pixel claim','revision':os.environ.get('GITHUB_SHA','local')}
+ finally:
+  p.set_viewport_size(original)
+  expect(heading).to_be_focused()
+
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ['GRIP_CHROMIUM'],args=['--no-sandbox'])
  for width in (390,720,1440):
@@ -130,6 +210,34 @@ with sync_playwright() as pw:
   p.unroute(projection,reject_projection);p.get_by_role('button',name='Đọc lại trạng thái công khai',exact=True).click()
   saved('Đã đọc lại trạng thái công khai.')
   # Invalid local action order cannot mutate the actual stored schedule.
+  schedule_mutations=[]
+  def observe_schedule_period(request):
+   route=urlsplit(request.url).path
+   if route.startswith('/api/v1/') and request.method not in ('GET','HEAD','OPTIONS'):schedule_mutations.append((request.method,route))
+  p.on('request',observe_schedule_period)
+  schedule_path=f'/api/v1/admin/content/{id}/schedule'
+  def staff_schedule_snapshot():
+   response=ctx.request.get(base+'/api/v1/admin/content/'+id);assert response.status==200
+   detail=response.json();assert current()==detail
+   return detail
+  def public_schedule_snapshot():
+   response=public();assert response.status==200
+   detail=response.json()
+   listing=anon.request.get(base+'/api/v1/content');assert listing.status==200
+   matches=[r for r in listing.json() if r['id']==id or r['slug']==slug]
+   assert matches==[detail]
+   return detail
+  def unchanged_schedule_fields(before,after):
+   mutable={'revision','updated_at','publish_at','unpublish_at','schedule_timezone','schedule_error'}
+   assert {k:v for k,v in before.items() if k not in mutable}=={k:v for k,v in after.items() if k not in mutable}
+   assert after['revision']==before['revision']+1 and after['schedule_error'] is None
+  def utc_value(value):
+   return datetime.datetime.fromisoformat(value).replace(tzinfo=ZoneInfo('Asia/Bangkok')).astimezone(datetime.timezone.utc)
+  def wire_utc(value):
+   return utc_value(value).isoformat(timespec='milliseconds').replace('+00:00','Z')
+  def decoded_instant(value):
+   return datetime.datetime.fromisoformat(value.replace('Z','+00:00'))
+  expected_live=public_schedule_snapshot()
   schedule_writes=[]
   def schedule_write(request):
    if request.method!='GET' and urlsplit(request.url).path==f'/api/v1/admin/content/{id}/schedule':schedule_writes.append(request.post_data_json)
@@ -158,7 +266,12 @@ with sync_playwright() as pw:
    box=dialog.bounding_box();assert box and box['x']>=0 and box['y']>=0 and box['x']+box['width']<=width+1 and box['y']+box['height']<=901,box
    assert current()==saved_row and len(schedule_writes)==write_count
   before_invalid=current();assert before_invalid['publish_at'] is None and before_invalid['unpublish_at'] is None
+  assert staff_schedule_snapshot()==before_invalid and public_schedule_snapshot()==expected_live
   invalid_order(before_invalid,0)
+  native=None
+  if width in SOURCES:
+   native=actual_capture(browser,p,dialog,width,first,second)
+   assert staff_schedule_snapshot()==before_invalid and public_schedule_snapshot()==expected_live and not schedule_mutations
   # Native keyboard confirmation state has an explicit safe draft discard action.
   p.keyboard.press('Tab');expect(dialog.get_by_role('button',name='Chỉnh lịch',exact=True)).to_be_focused()
   p.keyboard.press('Tab');expect(dialog.get_by_role('button',name='Hủy',exact=True)).to_be_focused()
@@ -174,18 +287,43 @@ with sync_playwright() as pw:
   expect(p.locator('#schedule-unpublish-error')).to_be_visible()
   assert current()==before_invalid and len(schedule_writes)==0
   publish_time.fill(first);unpublish_time.fill(second)
-  save_schedule.click();saved('Đã cập nhật lịch.')
+  assert staff_schedule_snapshot()==before_invalid and public_schedule_snapshot()==expected_live and not schedule_mutations
+  with p.expect_response(lambda r:r.request.method=='PUT' and urlsplit(r.url).path==schedule_path) as schedule_ack:
+   save_schedule.click();saved('Đã cập nhật lịch.')
+  assert schedule_ack.value.status==200
+  expected_put={'revision':before_invalid['revision'],'publish_at':wire_utc(first),'unpublish_at':wire_utc(second),'schedule_timezone':'Asia/Bangkok'}
+  assert schedule_ack.value.request.post_data_json==expected_put and schedule_writes==[expected_put]
+  assert schedule_mutations==[('PUT',schedule_path)]
   row=current();assert len(schedule_writes)==1
   assert row['publish_at'] and row['unpublish_at'] and row['status']=='published'
   assert datetime.datetime.fromisoformat(row['publish_at'].replace('Z','+00:00')).astimezone(ZoneInfo('Asia/Bangkok')).strftime('%Y-%m-%dT%H:%M')==first
+  assert row==schedule_ack.value.json()==staff_schedule_snapshot()
+  assert decoded_instant(row['publish_at'])==utc_value(first) and decoded_instant(row['unpublish_at'])==utc_value(second)
+  assert row['schedule_timezone']=='Asia/Bangkok' and row['status']=='published'
+  unchanged_schedule_fields(before_invalid,row);assert public_schedule_snapshot()==expected_live
   expect(p.locator('.schedule-state')).to_contain_text('Asia/Bangkok')
   # A later invalid proposed change must not cancel an existing authoritative schedule.
   invalid_order(row,1);dialog.get_by_role('button',name='Hủy',exact=True).click();expect(dialog).to_have_count(0);expect(p.locator('#schedule-summary')).to_be_focused()
   assert current()==row and len(schedule_writes)==1
   schedule_button.click();expect(publish_time).to_have_value(first);expect(unpublish_time).to_have_value(second)
+  scheduled_row=row
   p.get_by_role('button',name='Hủy lịch',exact=True).click()
-  p.get_by_role('button',name='Xác nhận hủy lịch',exact=True).click();saved('Đã hủy lịch.')
+  expect(p.locator('.schedule-state').get_by_text('Hủy lịch xuất bản và gỡ đang chờ?',exact=True)).to_be_visible()
+  expect(p.get_by_role('button',name='Giữ lịch',exact=True)).to_be_visible()
+  assert staff_schedule_snapshot()==scheduled_row and public_schedule_snapshot()==expected_live and schedule_writes==[expected_put] and schedule_mutations==[('PUT',schedule_path)]
+  with p.expect_response(lambda r:r.request.method=='PUT' and urlsplit(r.url).path==schedule_path) as cancel_ack:
+   p.get_by_role('button',name='Xác nhận hủy lịch',exact=True).click();saved('Đã hủy lịch.')
   row=current();assert len(schedule_writes)==2 and row['publish_at'] is None and row['unpublish_at'] is None and public().status==200
+  assert cancel_ack.value.status==200
+  expected_cancel={'revision':scheduled_row['revision'],'publish_at':None,'unpublish_at':None,'schedule_timezone':None}
+  assert cancel_ack.value.request.post_data_json==expected_cancel and schedule_writes==[expected_put,expected_cancel]
+  assert row==cancel_ack.value.json()==staff_schedule_snapshot();assert row['schedule_timezone'] is None and row['status']=='published'
+  unchanged_schedule_fields(scheduled_row,row);assert public_schedule_snapshot()==expected_live
+  assert schedule_mutations==[('PUT',schedule_path),('PUT',schedule_path)]
+  p.remove_listener('request',observe_schedule_period)
+  if native is not None:
+   native['functional']='PASS_SCOPED';native['assertions']={'original_invalid_order_no_write':True,'stored_schedule_and_live_unchanged_before_confirmation':True,'real_keyboard_modal_guard_and_correction':True,'exact_utc_zone_schedule_and_cancel':True,'public_detail_and_discovery_unchanged':True,'exact_two_schedule_puts_only':True};native_evidence.append(native)
+  print('PASS CNT-PUB-004/005/007',width,'exact real schedule and cancel PUT revisions, Asia/Bangkok wall clocks converted UTC, dirty/status/live_order unchanged, public detail/discovery unchanged, only two confirmed writes',flush=True)
   action('Ngừng xuất bản');saved('Đã cập nhật trạng thái xuất bản.')
   assert public().status==404 and current()['status']=='unpublished'
   action('Lưu trữ nội dung');saved('Đã cập nhật trạng thái xuất bản.')
@@ -367,3 +505,5 @@ with sync_playwright() as pw:
   print('PASS CNT-CUR-003/CNT-ADM-EDT-003',width,'actual editor draft guard, exact independent rank save with staged time/block and stored schedule preserved, public lead reorder and curation removal; live content unchanged, only explicit draft and rank writes',flush=True)
   ctx.close();anon.close()
  browser.close()
+ assert len(native_evidence)==2 and {r['node'] for r in native_evidence}=={'882:8568','882:8589'}
+ pathlib.Path('cms-schedule-conflict-native-evidence.json').write_text(json.dumps(native_evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

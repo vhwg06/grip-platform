@@ -86,6 +86,91 @@ def native_return_component(browser,page,item,warning,back,reason):
         (Path(capture_dir)/(node.replace(':','-')+'-return-native.json')).write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('RETURN_NATIVE_OBJECTIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
 
+# Native selected-date row only; the reference contains an illustrative
+# time interval while the actual authority offers DATE-only slots.
+RESCHEDULE_NATIVE={
+    720:('968:5287',860,'Screen-Reschedule-fulfillment-Selection-Desktop-720__968-5287.svg','023ad85809b045865a21635053c54054f1c705db',64,376,592),
+    390:('968:5288',920,'Screen-Reschedule-fulfillment-Selection-Mobile-390__968-5288.svg','2085d995e07d217de2a43ad755d585b81cbd478c',24,362,342),
+}
+def reschedule_png(node,kind,data):
+    assert len(data)<=65536 and data.startswith(b'\x89PNG\r\n\x1a\n')
+    filename=node.replace(':','-')+'-'+kind+'.png'
+    capture=os.environ.get('RETURN_NATIVE_CAPTURE_DIR')
+    if capture:
+        target=Path(capture);assert target.is_dir()
+        (target/filename).write_bytes(data)
+    return {'kind':kind,'filename':filename,'sha256':hashlib.sha256(data).hexdigest(),
+            'dimensions':[int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')]}
+
+def capture_selected_date(browser,page,oid,slot):
+    old=page.viewport_size;width=720 if old['width']==1440 else 390
+    node,height,filename,sha,x,y,w=RESCHEDULE_NATIVE[width]
+    assert old['height']==900 and old['width'] in (1440,390)
+    native={'width':width,'height':height}
+    source=Path(__file__).resolve().parents[3]/'figma/06-module-order'/filename
+    data=source.read_bytes()
+    assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==sha
+    svg=ET.fromstring(data)
+    assert (int(svg.attrib['width']),int(svg.attrib['height']))==(width,height)
+    rects=[r.attrib for r in svg.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+    same=lambda r:float(r.get('x',0))==x+.5 and float(r.get('y',0))==y+.5 and r.get('width')==str(w-1) and r.get('height')=='47' and r.get('rx')=='7.5'
+    assert any(same(r) and r.get('fill')=='#F1ECE4' for r in rects)
+    assert any(same(r) and r.get('stroke')=='#805F24' for r in rects)
+    assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',slot)
+    date_label='/'.join(reversed(slot.split('-')))
+    assert urlsplit(page.url).fragment=='/orders/'+oid
+    try:
+        page.set_viewport_size(native)
+        assert page.evaluate('devicePixelRatio')==1
+        schedule=page.get_by_role('region',name='Đổi lịch giao nhận',exact=True)
+        row=schedule.locator('.dates label.chosen');expect(row).to_have_count(1)
+        radio=row.get_by_role('radio');expect(radio).to_be_checked();expect(radio).to_have_value(slot)
+        expect(row.locator('strong')).to_have_text(date_label)
+        expect(row.locator('span')).to_have_text('Đã chọn')
+        assert ' '.join(row.inner_text().split())==date_label+' Đã chọn'
+        assert row.locator('input').count()==1 and row.locator('strong').count()==1 and row.locator('span').count()==1
+        assert row.locator('a,button,textarea,select,img,svg,iframe,canvas,[role=alert]').count()==0
+        expect(row).to_have_css('background-color','rgb(241, 236, 228)')
+        expect(row).to_have_css('border-top-color','rgb(128, 95, 36)')
+        expect(row).to_have_css('border-radius','8px')
+        expect(radio).to_have_css('opacity','0')
+        # Actual keyboard focus invokes the product's native date reveal logic.
+        radio.focus();page.keyboard.press('Space');expect(radio).to_be_checked()
+        row.scroll_into_view_if_needed()
+        box=row.bounding_box();assert box
+        assert abs(box['x']-x)<=1 and abs(box['width']-w)<=1 and box['height']>=48
+        assert box['x']>=0 and box['y']>=0 and box['x']+box['width']<=width and box['y']+box['height']<=height
+        # Actual native row is visible and not under the sticky action.
+        assert row.evaluate("""(e)=>{
+            const r=e.getBoundingClientRect(),within=(x,y)=>{const h=document.elementFromPoint(x,y);return !!h&&(h===e||e.contains(h))};
+            return [[r.x+5,r.y+5],[r.x+r.width/2,r.y+r.height/2],[r.right-5,r.bottom-5]].every(([x,y])=>within(x,y));
+        }""")
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        scroll=page.evaluate('window.scrollY')
+        source_context=browser.new_context(viewport=native,device_scale_factor=1,offline=True)
+        try:
+            sp=source_context.new_page();sp.goto(source.as_uri())
+            assert sp.locator('svg').bounding_box()=={'x':0,'y':0,'width':width,'height':height}
+            source_png=sp.screenshot(clip={'x':x,'y':y,'width':w,'height':48},animations='disabled')
+        finally:source_context.close()
+        expect(radio).to_be_checked();expect(radio).to_have_value(slot)
+        assert ' '.join(row.inner_text().split())==date_label+' Đã chọn' and row.bounding_box()==box
+        actual_png=row.screenshot(animations='disabled')
+        assert page.evaluate('window.scrollY')==scroll
+        screenshots=[reschedule_png(node,'source-selected-date',source_png),reschedule_png(node,'actual-selected-date',actual_png)]
+        evidence={'node':node,'source_blob':sha,'viewport':native,'dpr':1,
+                  'route':'/#/orders/:synthetic-order-id','fixture':'real local synthetic pending COD delivery, selected offered date',
+                  'state':'selected available delivery date','commit':os.environ.get('GITHUB_SHA'),
+                  'source_crop':{'x':x,'y':y,'width':w,'height':48},'actual_crop':box,'actual_scroll_y':scroll,
+                  'screenshots':screenshots,'metrics':{'checked':True,'input_opacity':'0','focus_within':row.evaluate("(e)=>e.matches(':focus-within')")},
+                  'copy':{'source_sample':'29/08/2026 · 09:00–13:00 · Đã chọn','actual_sample':date_label+' · Đã chọn'},
+                  'scope':'chosen offered date row only; actual DATE-only API has no time interval; dynamic date/focus/position differences; no frame parity'}
+        capture=os.environ.get('RETURN_NATIVE_CAPTURE_DIR')
+        if capture:
+            (Path(capture)/(node.replace(':','-')+'-reschedule-native.json')).write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print('RESCHEDULE_SELECTED_DATE_NATIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
+    finally:page.set_viewport_size(old)
+
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,headless=True,args=['--no-sandbox'])
     for width in [1440,390]:
@@ -116,13 +201,68 @@ with sync_playwright() as p:
         expect(order_link).to_have_attribute('href','#/orders/'+order['id'])
         order_link.click()
         expect(page.get_by_role('heading',name='Nhóm giao nhận')).to_be_visible()
+        # ORD-RSC-003: read canonical original purchase and fulfillment,
+        # then observe the genuine customer write and post-write readback.
+        detail_path='/api/v1/orders/'+order['id']
+        def read_order_json(path):
+            r=page.request.get(base+path);assert r.status==200;return r.json()
+        original_order=read_order_json(detail_path)
+        original_fulfillment=read_order_json(detail_path+'/fulfillment')
+        original_receipt=read_order_json(detail_path+'/receipt')
+        assert original_order==order and len(original_fulfillment['groups'])==1
+        assert original_receipt['kind']=='order_confirmation' and original_receipt['items']==order['items']
+        assert original_receipt['snapshot']==order['checkout_snapshot'] and original_receipt['total_vnd']==order['total_vnd']
+        target=original_fulfillment['groups'][0]
+        assert target['status']=='preparing' and target['reschedule_slots']
+        action_path=detail_path+'/fulfillments/'+target['id']+'/reschedule'
+        reschedule_writes=[]
+        def observe_reschedule(request):
+            path=urlsplit(request.url).path
+            if path.startswith('/api/v1/') and request.method not in ('GET','HEAD','OPTIONS'):
+                reschedule_writes.append((request.method,path))
+        page.on('request',observe_reschedule)
         page.get_by_role('button',name='Đổi lịch giao nhận').click()
         page.get_by_role('region',name='Đổi lịch giao nhận').get_by_role('radio').first.check()
-        page.get_by_role('button',name='Xác nhận đổi lịch').click()
+        schedule=page.get_by_role('region',name='Đổi lịch giao nhận',exact=True)
+        chosen=schedule.get_by_role('radio').first
+        slot=chosen.input_value()
+        assert slot==target['reschedule_slots'][0] and slot!=target['slot']
+        expect(chosen).to_be_checked()
+        capture_selected_date(browser,page,order['id'],slot)
+        expect(chosen).to_be_checked();expect(chosen).to_have_value(slot)
+        with page.expect_response(lambda r:urlsplit(r.url).path==detail_path and r.request.method=='GET') as reread_order:
+            with page.expect_response(lambda r:urlsplit(r.url).path==detail_path+'/fulfillment' and r.request.method=='GET') as reread_fulfillment:
+                with page.expect_response(lambda r:urlsplit(r.url).path==action_path and r.request.method=='POST') as changed:
+                    page.get_by_role('button',name='Xác nhận đổi lịch').click()
+        assert changed.value.status==200 and changed.value.request.post_data_json=={'slot':slot,'version':target['version']}
+        assert reread_order.value.status==200 and reread_order.value.json()==original_order
+        assert reread_fulfillment.value.status==200
+        current=reread_fulfillment.value.json()
+        assert changed.value.json()==current==read_order_json(detail_path+'/fulfillment')
+        assert len(current['groups'])==1 and current['history']==original_fulfillment['history']
+        new_group=current['groups'][0]
+        assert new_group['slot']==slot and new_group['version']==target['version']+1
+        assert new_group['events'][:-1]==target['events'] and len(new_group['events'])==len(target['events'])+1
+        assert new_group['events'][-1]['event']=='rescheduled' and new_group['events'][-1]['slot']==slot
+        mutable={'slot','version','events','reschedule_slots'}
+        assert {k:v for k,v in new_group.items() if k not in mutable}=={k:v for k,v in target.items() if k not in mutable}
+        assert new_group['allocations']==target['allocations'] and slot not in new_group['reschedule_slots']
         expect(page.get_by_text('Lịch giao nhận đã được cập nhật.')).to_be_visible()
+        group=page.locator('article').filter(has=page.get_by_role('heading',name=target['label'],exact=True))
+        expect(group).to_have_count(1)
+        expect(group.get_by_text('Lịch hiện tại: '+slot,exact=True)).to_be_visible()
+        expect(group.get_by_text('Đang chuẩn bị',exact=True)).to_be_visible()
+        group.get_by_text('Lịch sử nhóm',exact=True).click()
+        expect(group.get_by_text('Đã đổi lịch · '+slot,exact=False)).to_be_visible()
+        assert read_order_json(detail_path)==original_order
+        assert read_order_json(detail_path+'/receipt')==original_receipt
         with page.expect_download() as d:
             page.get_by_role('button',name='Tải xác nhận đơn hàng (.json)').click()
         assert d.value.suggested_filename.endswith('.json')
+        assert json.loads(d.value.path().read_text(encoding='utf-8'))==original_receipt
+        assert reschedule_writes==[('POST',action_path)]
+        page.remove_listener('request',observe_reschedule)
+        print(f'PASS ORD-RSC-003 {width}: exact actual reschedule200 and canonical reread, selected offered slot/version, one group event, unchanged Order and downloaded historical receipt, no other write',flush=True)
         code=page.get_by_role('heading',level=1).inner_text()
         oid=page.url.split('/')[-1]
         page.get_by_role('link',name='Hỗ trợ sau mua').click()
