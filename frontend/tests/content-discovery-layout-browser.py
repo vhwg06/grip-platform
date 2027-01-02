@@ -80,11 +80,22 @@ def continuation_capture(browser,p,width):
   padding={'left':left-clip['x'],'top':top-clip['y'],'right':clip['x']+clip['width']-right,'bottom':clip['y']+clip['height']-bottom}
   assert all(0<=v<1 for v in padding.values())
   assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=canvas[0] and clip['y']+clip['height']<=canvas[1] and clip['width']<=320 and clip['height']<=160
-  assert panel.evaluate("""(e,r)=>{
-   const p=e.querySelector('p'),b=e.querySelector('button');
-   const hits=(box,n)=>[[box.x+box.width/2,box.y+box.height/2],[box.x+2,box.y+2],[box.x+box.width-2,box.y+box.height-2]].every(([x,y])=>n.contains(document.elementFromPoint(x,y)));
-   return hits(r.text,p)&&hits(r.action,b)&&e.contains(document.elementFromPoint(r.action.x+2,(r.status.y+r.status.height+r.action.y)/2));
+  # Rounded CTA hit shape excludes the old diagonal 2px
+  # sample (sqrt(6^2+6^2)>8). Keep those samples strictly within this own
+  # panel/button and require actual button hits at all real interior edges.
+  hit_proof=panel.evaluate("""(e,r)=>{
+   const p=e.querySelector('p'),b=e.querySelector('button'),a=r.action;
+   const hit=(n,point)=>n.contains(document.elementFromPoint(...point));
+   const radius=getComputedStyle(b).borderRadius;
+   const points=box=>[[box.x+box.width/2,box.y+box.height/2],[box.x+2,box.y+2],[box.x+box.width-2,box.y+box.height-2]];
+   const cx=a.x+a.width/2,cy=a.y+a.height/2,right=a.x+a.width,bottom=a.y+a.height;
+   const inside=[[cx,cy],[cx,a.y+2],[cx,bottom-2],[a.x+2,cy],[right-2,cy],
+    [a.x+9,a.y+2],[right-9,a.y+2],[a.x+9,bottom-2],[right-9,bottom-2]];
+   const corners=points(a).slice(1).map(point=>{const top=document.elementFromPoint(...point);return b.contains(top)?'button':top===e?'own-panel':'foreign'});
+   return {radius8:radius==='8px',room:a.width>18&&a.height>18,text:points(r.text).map(point=>hit(p,point)),
+    interior:inside.map(point=>hit(b,point)),corners,gap:e.contains(document.elementFromPoint(a.x+2,(r.status.y+r.status.height+a.y)/2))};
   }""",geometry)
+  assert hit_proof['radius8'] and hit_proof['room'] and hit_proof['text']==[True]*3 and hit_proof['interior']==[True]*9 and len(hit_proof['corners'])==2 and all(v in ('button','own-panel') for v in hit_proof['corners']) and hit_proof['gap'],hit_proof
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   actual_file=f'cms-continuation-{width}-actual.png';p.screenshot(path=actual_file,clip=clip,animations='disabled')
   actual_png=continuation_png(actual_file);assert actual_png['dimensions']==[clip['width'],clip['height']]
