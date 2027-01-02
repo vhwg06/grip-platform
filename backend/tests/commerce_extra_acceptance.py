@@ -73,10 +73,35 @@ assert len(view["groups"])==2
 assert sum(a["quantity"] for g in view["groups"] for a in g["allocations"])==3
 assert sum(a["quantity"] for g in view["groups"] for a in g["allocations"] if a["line_id"]==line["line_id"])==2
 for g in view["groups"]:
+    # ORD-RSC-004: use the first existing split group to distinguish current
+    # ineligibility from the already-tested stale-version conflict. The date
+    # was actually offered while this exact group was preparing.
+    first_group=g["id"]==view["groups"][0]["id"]
+    if first_group:
+        preparing=req(guest,"GET",path+"/fulfillment")
+        available=next(h for h in preparing["groups"] if h["id"]==g["id"])
+        assert available["status"]=="preparing" and available["reschedule_slots"]
+        offered_slot=available["reschedule_slots"][0]
+        assert offered_slot!=available["slot"]
     p="/admin"+path+"/fulfillments/"+g["id"]+"/transition"
     v=req(staff,"POST",p,{"version":g["version"],"status":"in_transit"})
     assert not req(guest,"GET",path)["can_cancel"]
     x=next(h for h in v["groups"] if h["id"]==g["id"])
+    if first_group:
+        blocked_order=req(guest,"GET",path)
+        blocked_fulfillment=req(guest,"GET",path+"/fulfillment")
+        blocked=next(h for h in blocked_fulfillment["groups"] if h["id"]==g["id"])
+        assert blocked_order["status"] in ("pending","confirmed") and not blocked_order["can_cancel"]
+        assert blocked==x and blocked["status"]=="in_transit" and blocked["reschedule_slots"]==[]
+        assert blocked["version"]==available["version"]+1 and blocked["slot"]==available["slot"]
+        assert offered_slot!=blocked["slot"]
+        blocked_receipt=req(guest,"GET",path+"/receipt");assert blocked_receipt==receipt
+        rejected=req(guest,"POST",path+"/fulfillments/"+blocked["id"]+"/reschedule",{"slot":offered_slot,"version":blocked["version"]},409)
+        assert rejected=={"error":"Lịch giao nhận đã thay đổi hoặc không còn có thể đổi lịch."}
+        assert req(guest,"GET",path)==blocked_order
+        assert req(guest,"GET",path+"/fulfillment")==blocked_fulfillment
+        assert req(guest,"GET",path+"/receipt")==blocked_receipt
+        print("PASS ORD-RSC-004 actual current-version ineligible group rejects previously offered date, no mutation to Order/groups/history/receipt",flush=True)
     req(staff,"POST",p,{"version":x["version"],"status":"completed"})
 assert req(guest,"GET",path)["status"]=="delivered"
 r=req(guest,"POST",path+"/support",{**case,"intent":"damaged"},(200,201))

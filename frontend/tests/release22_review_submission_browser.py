@@ -1,6 +1,7 @@
 """Actual authorized review submission → staff queue/detail → moderation history.
 Only a disposable loopback GRIP test stack; no external payment/shipment/message."""
-import os,json,pathlib,time,uuid
+import os,json,pathlib,time,uuid,hashlib,math,re
+from xml.etree import ElementTree as ET
 from datetime import datetime,timedelta,timezone
 from urllib.parse import urlsplit,parse_qs,urlencode
 from playwright.sync_api import sync_playwright,expect
@@ -34,6 +35,73 @@ def moderation_authority(staff,public,fixtures):
  return {'pending':query(staff),'published':query(staff,'published'),'rejected':query(staff,'rejected'),'hidden':query(staff,'hidden'),
   'history':{r['id']:req(staff,'GET','/admin/engagement/reviews/'+r['id']+'/history') for r in fixtures},
   'public':{r['product_id']:req(public,'GET','/engagement/products/'+r['product_id']+'/reviews') for r in fixtures}}
+# Original pinned generic pending-empty designs; only neutral body crops.
+REPO=pathlib.Path(__file__).resolve().parents[2]
+EMPTY_SOURCE={
+ 720:('1003:10116','State-Engagement-Admin-Reviews-Pending-empty-Desktop-720__1003-10116.svg','0cd91c35234e91aa80183ec633755aa0e669ba34',(720,520),(0,92,720,220)),
+ 390:('1003:10117','State-Engagement-Admin-Reviews-Pending-empty-Mobile-390__1003-10117.svg','ff6787d86a1716044d9c88640046e663c0129949',(390,620),(0,128,390,204)),
+}
+def empty_png(path):
+ data=path.read_bytes()
+ assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR' and 0<len(data)<=65536
+ return {'file':path.name,'sha256':hashlib.sha256(data).hexdigest(),'dimensions':[int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')],'bytes':len(data)}
+def empty_source_capture(browser,width):
+ node,name,blob,canvas,body=EMPTY_SOURCE[width]
+ path=REPO/'figma/08-module-engagement/admin-review-moderation-decide-whether-feedback'/name
+ data=path.read_bytes();assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ root=ET.fromstring(data);assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ try:
+  page=ctx.new_page();page.goto(path.as_uri());svg=page.locator('svg')
+  assert svg.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and page.evaluate('devicePixelRatio')==1
+  crop=dict(zip(('x','y','width','height'),body));out=pathlib.Path(f'reviews-pending-empty-{width}-source.png')
+  page.screenshot(path=str(out),clip=crop,animations='disabled',omit_background=True)
+  rendered=empty_png(out);assert rendered['dimensions']==[crop['width'],crop['height']]
+  return {'node':node,'source_blob':blob,'source_file':str(path.relative_to(REPO)),'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':canvas,'source_crop':crop,'source_png':rendered}
+ finally:ctx.close()
+def pending_empty_capture(p,source,width,height,staff,public,fixtures,authority,writes):
+ assert p.viewport_size=={'width':width,'height':height} and p.evaluate('devicePixelRatio')==1 and p.url==W+'/#/admin/reviews'
+ assert authority['pending']==[] and len(authority['published'])==1 and len(authority['rejected'])==1 and authority['hidden']==[]
+ assert all(len(events)==1 for events in authority['history'].values())
+ panel=p.locator('.review-queue-empty');expect(panel).to_be_visible()
+ heading=panel.get_by_role('heading',name='Không có đánh giá nào đang chờ kiểm duyệt.',exact=True);expect(heading).to_be_visible()
+ count=panel.get_by_text('0 chờ',exact=True);expect(count).to_be_visible()
+ eyebrow=panel.get_by_text('ĐANG CHỜ',exact=True);expect(eyebrow).to_be_visible()
+ helper=panel.get_by_text('Hiện không có đánh giá nào cần xử lý.',exact=True);expect(helper).to_be_visible()
+ context=panel.locator('.review-filter-context');expect(context).to_have_text('Bộ lọc hiện tại: Chờ duyệt')
+ # Strict structural/text allowlist, not a fragile concatenated whitespace boundary.
+ assert panel.locator(':scope > *').count()==4 and panel.locator('.review-empty-top > *').count()==2
+ assert panel.locator('a,img,svg,input,button,textarea,select,video,audio,iframe,object,embed,canvas').count()==0
+ expect(p.get_by_role('button',name='Chờ duyệt',exact=True)).to_have_attribute('aria-pressed','true')
+ expect(p.locator('article.queue-row')).to_have_count(0)
+ expect(p.get_by_role('button',name='Trang trước',exact=True)).to_be_disabled();expect(p.get_by_role('button',name='Trang sau',exact=True)).to_be_disabled()
+ for label in ('Phê duyệt','Từ chối','Ẩn đánh giá','Xác nhận'):expect(p.get_by_role('button',name=label,exact=True)).to_have_count(0)
+ assert writes==[] and moderation_authority(staff,public,fixtures)==authority
+ p.evaluate('document.fonts.ready')
+ # Real browser scroll only: position the actual native panel clear of the
+ # application header; no DOM/style/fixture changes to manufacture the image.
+ panel.evaluate("(e)=>window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-80),behavior:'instant'})")
+ def measure(loc):
+  return loc.evaluate("""e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,font:s.fontSize,line:s.lineHeight,weight:s.fontWeight}}""")
+ panel_geo=measure(panel);box=panel_geo['rect'];context_geo=measure(context);end=context_geo['rect']['y']+context_geo['rect']['height']+16
+ assert end<=box['y']+box['height'] and end>box['y']
+ x,y=math.floor(box['x']),math.floor(box['y']);right,bottom=math.ceil(box['x']+box['width']),math.ceil(end)
+ clip={'x':x,'y':y,'width':right-x,'height':bottom-y}
+ padding={'left':box['x']-x,'top':box['y']-y,'right':right-box['x']-box['width'],'bottom':bottom-end}
+ assert x>=0 and y>=0 and right<=width and bottom<=height and all(0<=v<1 for v in padding.values()),clip
+ for loc in (eyebrow,count,heading,helper,context):
+  assert loc.evaluate("""e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}""")
+ assert panel.evaluate("e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+3))}")
+ assert not panel.evaluate('e=>e.contains(document.activeElement)||!!e.querySelector(":focus-visible")')
+ scroll=p.evaluate('()=>({x:scrollX,y:scrollY})')
+ metrics={'panel':panel_geo,'eyebrow':measure(eyebrow),'count':measure(count),'heading':measure(heading),'helper':measure(helper),'filter_context':context_geo}
+ out=pathlib.Path(f'reviews-pending-empty-{width}-actual.png')
+ p.screenshot(path=str(out),clip=clip,animations='disabled');actual=empty_png(out)
+ assert actual['dimensions']==[clip['width'],clip['height']]
+ assert measure(panel)==panel_geo and measure(context)==context_geo and p.evaluate('()=>({x:scrollX,y:scrollY})')==scroll
+ assert not panel.evaluate('e=>e.contains(document.activeElement)||!!e.querySelector(":focus-visible")')
+ assert writes==[] and moderation_authority(staff,public,fixtures)==authority
+ return {'node':source['node'],'source_evidence':source,'actual_png':actual,'route_template':'/admin/reviews','fixture':'isolated synthetic staff; actual Mộc approved and Noma rejected; all prior pending reviews decided','state':'canonical pending queue empty, unfiltered default, zero pending, generic neutral body','viewport':[width,height],'dpr':1,'actual_panel':box,'actual_pixel_clip':clip,'actual_edge_padding_css_px':padding,'scroll':scroll,'metrics':metrics,'scope':'bounded generic empty body only through filter context plus16px; source navigation/header and actual trailing minimum-height blank/underlying shell/private context excluded. Source helper/count/filter wording or placement may differ; no whole-frame or pixel parity','revision':os.environ.get('GITHUB_SHA','local'),'functional':'PASS_SCOPED','assertions':{'actual_pending_queue_get_200_empty':True,'all_prior_decisions_done':True,'published_rejected_history_public_unchanged':True,'no_moderation_actions_or_capture_writes':True}}
 with sync_playwright() as pw:
  customer=pw.request.new_context();staff=pw.request.new_context();public=pw.request.new_context();support=pw.request.new_context()
  req(customer,'POST','/auth/login',creds('CUSTOMER'));req(staff,'POST','/admin/session',creds('STAFF'),204);req(support,'POST','/admin/session',creds('SUPPORT'),204)
@@ -64,6 +132,7 @@ with sync_playwright() as pw:
   assert query(staff,submitted_before=stamp,**k)==[]
  results.append({'case':'exact API submitted timestamp boundary','inclusive_after':True,'exclusive_before':True,'records':len(fixtures),'role_denied':[401,401,403]})
  b=pw.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--no-sandbox'])
+ empty_sources={w:empty_source_capture(b,w) for w in (720,390)};empty_evidence=[]
  pages=[]
  context_before=moderation_authority(staff,public,fixtures)
  assert context_before['pending']==fixtures and context_before['published']==[] and context_before['rejected']==[] and context_before['hidden']==[]
@@ -288,7 +357,23 @@ with sync_playwright() as pw:
     audit_writes.append(request.method)
   p.on('request',observe_audit_write)
   try:
-   p.reload();expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá')).to_be_visible()
+   # Same actual post-decision pending queue at original standalone source
+   # native viewport; keep the existing audit reload and restore old viewport.
+   native_width=390 if width==390 else 720
+   native_height=620 if width==390 else 520
+   p.set_viewport_size({'width':native_width,'height':native_height})
+   queue_path='/api/v1/admin/engagement/reviews'
+   with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path==queue_path) as pending_empty_read:
+    p.reload()
+   response=pending_empty_read.value;assert response.status==200 and response.url.startswith(W+queue_path+'?')
+   assert parse_qs(urlsplit(response.url).query,keep_blank_values=True)=={'state':['pending'],'limit':['100'],'offset':['0']}
+   assert response.json()==audit_before['pending']==[]
+   expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá')).to_be_visible()
+   empty_evidence.append(pending_empty_capture(p,empty_sources[native_width],native_width,native_height,staff,public,fixtures,audit_before,audit_writes))
+   p.set_viewport_size({'width':width,'height':900})
+   assert p.viewport_size=={'width':width,'height':900}
+   expect(p.get_by_role('heading',name='Kiểm duyệt đánh giá')).to_be_visible()
+   assert audit_writes==[] and moderation_authority(staff,public,fixtures)==audit_before
    for r in fixtures:
     state='published' if r['product_id']=='moc' else 'rejected'
     label='Đã đăng' if state=='published' else 'Đã từ chối'
@@ -327,13 +412,93 @@ with sync_playwright() as pw:
     results.append({'case':'ENG-MOD-008 exact rendered audit','width':width,'state':state,'actual_history_get_200':True,'canonical_event_equal':True,'actual_action_and_reason_equal':True,'actual_moderator_equal':True,'actual_time_and_transition_equal':True})
    assert audit_writes==[] and moderation_authority(staff,public,fixtures)==audit_before
   finally:p.remove_listener('request',observe_audit_write)
-  assert not errs,errs;c.close()
- b.close()
+  assert not errs,errs
+ # Preserve all original post-approve/reject public authority and privacy
+ # assertions BEFORE exercising the additional genuine staff Hide action.
  pub=req(public,'GET','/engagement/products/moc/reviews');assert pub['count']==1 and pub['average']==4 and len(pub['reviews'])==1
  row=pub['reviews'][0];assert row['verified_purchase'] and row['author_display']=='Khách hàng GRIP'
  assert not set(row).intersection({'submitted_at','owner_id','order_id','email','phone','delivery_address','acted_at','actor_id'})
  assert req(public,'GET','/engagement/products/noma/reviews')['count']==0
  results.append({'case':'public aggregate privacy unchanged','published_count':1,'average':4,'rejected_count':0,'staff_time_private':True})
+ # ENG-MOD-005: existing real published Mộc, no new order/review/fixture.
+ # Reuse the existing authenticated staff page after both-width audit.
+ _,_,p,errs=pages[-1]
+ hide_before=moderation_authority(staff,public,fixtures)
+ assert hide_before==audit_before and hide_before['pending']==[] and hide_before['hidden']==[] and len(hide_before['published'])==1 and len(hide_before['rejected'])==1
+ target=next(r for r in fixtures if r['product_id']=='moc');other=next(r for r in fixtures if r['product_id']=='noma')
+ canonical=hide_before['published'][0];assert canonical['id']==target['id'] and canonical['state']=='published' and canonical['published_at']
+ assert hide_before['rejected'][0]['id']==other['id'] and hide_before['public']['moc']==pub
+ prior_events=hide_before['history'][target['id']];assert len(prior_events)==1 and prior_events[0]['action']=='approve' and prior_events[0]['reason'] is None
+ assert prior_events[0]['prior_state']=='pending' and prior_events[0]['new_state']=='published'
+ hide_writes=[]
+ def observe_hide_write(request):
+  path=urlsplit(request.url).path
+  if request.method not in ('GET','HEAD','OPTIONS') and path.startswith('/api/v1/admin/'):hide_writes.append((request.method,path))
+ p.on('request',observe_hide_write)
+ try:
+  queue_path='/api/v1/admin/engagement/reviews'
+  with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path==queue_path and parse_qs(urlsplit(response.url).query).get('state')==['published']) as published_read:
+   p.get_by_role('button',name='Đã đăng',exact=True).click()
+  response=published_read.value;assert response.status==200 and response.url.startswith(W+queue_path+'?')
+  assert parse_qs(urlsplit(response.url).query)=={'state':['published'],'limit':['100'],'offset':['0']} and response.json()==hide_before['published']
+  item=matched_queue(p,target['title']);original(item,target)
+  item.get_by_role('button',name='Xem đánh giá',exact=True).click()
+  detail=p.locator('section.panel').filter(has=p.get_by_role('heading',name=target['title'],exact=True));expect(detail).to_be_visible()
+  detail.get_by_role('button',name='Ẩn đánh giá',exact=True).click()
+  reason=p.get_by_label('Lý do');confirm=p.get_by_role('button',name='Xác nhận',exact=True)
+  expect(reason).to_have_value('');expect(confirm).to_be_disabled();assert confirm.evaluate('e=>e.tagName==="BUTTON"&&e.disabled===true')
+  assert reason.locator('option').evaluate_all('(options)=>options.filter(o=>o.value==="off_topic").length')==1
+  confirm.scroll_into_view_if_needed();box=confirm.bounding_box();assert box
+  point={'x':box['x']+box['width']/2,'y':box['y']+box['height']/2}
+  assert confirm.evaluate('(e,pt)=>e.contains(document.elementFromPoint(pt.x,pt.y))',point)
+  p.mouse.click(point['x'],point['y']);expect(confirm).to_be_disabled();expect(reason).to_have_value('')
+  assert hide_writes==[] and moderation_authority(staff,public,fixtures)==hide_before
+  expect(detail).to_be_visible();reason.select_option('off_topic');expect(reason).to_have_value('off_topic');expect(confirm).to_be_enabled()
+  assert hide_writes==[] and moderation_authority(staff,public,fixtures)==hide_before
+  hide_path='/api/v1/admin/engagement/reviews/'+target['id']+'/moderate'
+  with p.expect_response(lambda response:response.request.method=='POST' and response.url==W+hide_path) as hide_ack:
+   confirm.click()
+  ack=hide_ack.value;assert ack.status==200 and ack.request.post_data_json=={'action':'hide','reason':'off_topic'}
+  reply=ack.json()
+  assert reply['id']==target['id'],'Hide acknowledgement review identity mismatch'
+  assert reply['state']=='hidden','Hide acknowledgement state mismatch'
+  for key in ('product_id','rating','title','body'):assert reply[key]==canonical[key],'Hide acknowledgement authored field mismatch: '+key
+  # Chrono UTC and PostgreSQL JSON timestamps can differ textually (Z / +00:00).
+  # Require exact UTC instants, without any tolerance; later staff queue equality
+  # still requires literal preservation in the original canonical projection.
+  for key in ('published_at','submitted_at'):
+   expected=canonical[key];actual=reply[key]
+   for value in (expected,actual):
+    assert isinstance(value,str) and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|\+00:00)',value) is not None,'Hide acknowledgement invalid UTC timestamp syntax: '+key
+   try:expected_instant,actual_instant=dt(expected),dt(actual)
+   except ValueError:raise AssertionError('Hide acknowledgement invalid UTC timestamp: '+key) from None
+   assert expected_instant.utcoffset()==actual_instant.utcoffset()==timedelta(0),'Hide acknowledgement non-UTC timestamp: '+key
+   assert actual_instant==expected_instant,'Hide acknowledgement changed timestamp instant: '+key
+  expect(p.locator('article.queue-row').filter(has_text=target['title'])).to_have_count(0)
+  expect(p.get_by_text('Đã cập nhật trạng thái kiểm duyệt.',exact=True)).to_be_visible()
+  hide_after=moderation_authority(staff,public,fixtures)
+  assert hide_after['pending']==[] and hide_after['published']==[] and hide_after['rejected']==hide_before['rejected']
+  assert hide_after['hidden']==[{**canonical,'state':'hidden'}]
+  events=hide_after['history'][target['id']];assert len(events)==2 and events[:1]==prior_events
+  event=events[1];assert event['action']=='hide' and event['reason']=='off_topic' and event['prior_state']=='published' and event['new_state']=='hidden' and event['actor_id'] and dt(event['acted_at'])>dt(prior_events[0]['acted_at'])
+  assert hide_after['history'][other['id']]==hide_before['history'][other['id']]
+  assert hide_after['public']['noma']==hide_before['public']['noma']
+  hidden_public=hide_after['public']['moc']
+  assert hidden_public['count']==0 and hidden_public['average'] is None and hidden_public['reviews']==[] and hidden_public['next_offset'] is None and hidden_public['revision']!=hide_before['public']['moc']['revision']
+  assert hide_writes==[('POST',hide_path)]
+  # Real hidden queue read confirms the user-visible canonical transition.
+  with p.expect_response(lambda response:response.request.method=='GET' and urlsplit(response.url).path==queue_path and parse_qs(urlsplit(response.url).query).get('state')==['hidden']) as hidden_read:
+   p.get_by_role('button',name='Đã ẩn',exact=True).click()
+  response=hidden_read.value;assert response.status==200 and response.url.startswith(W+queue_path+'?')
+  assert parse_qs(urlsplit(response.url).query)=={'state':['hidden'],'limit':['100'],'offset':['0']} and response.json()==hide_after['hidden']
+  hidden_row=matched_queue(p,target['title']);expect(hidden_row.get_by_text('Đã ẩn',exact=True)).to_be_visible();original(hidden_row,target)
+  assert hide_writes==[('POST',hide_path)] and moderation_authority(staff,public,fixtures)==hide_after and not errs
+  results.append({'case':'ENG-MOD-005 published review hide','blank_reason_disabled_trusted_pointer_no_write':True,'exact_supported_hide_post_200':True,'published_to_hidden_only_published_at_preserved':True,'prior_approve_and_second_audit_event_exact':True,'public_count_zero_average_null_empty_rows_revision_changed':True,'other_rejected_history_public_unchanged':True,'actual_hidden_queue_200':True,'exact_single_write':True})
+ finally:p.remove_listener('request',observe_hide_write)
+ assert len(empty_evidence)==2 and {x['node'] for x in empty_evidence}=={'1003:10116','1003:10117'}
+ pathlib.Path('reviews-pending-empty-native-evidence.json').write_text(json.dumps(empty_evidence,ensure_ascii=False,indent=2)+'\n')
+ for _,c,_,errors in pages:assert not errors,errors;c.close()
+ b.close()
  for ctx in (customer,staff,public,support):ctx.dispose()
 print(json.dumps(results,ensure_ascii=False,indent=2))
 pathlib.Path('r22-review-submission-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
