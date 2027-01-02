@@ -27,10 +27,45 @@ headers={'Idempotency-Key':str(uuid.uuid4())}
 req(user,'POST','/orders',{**body,'payment_attempt_id':declined['id']},409,headers)
 assert not req(user,'GET','/orders')
 a=attempt(user,q['id'],'approve');assert a['amount_vnd']==q['snapshot']['total_vnd'] and a['status']=='authorized'
+# ORD-PAY-001: explicitly test-only tender, no gateway or actual money state.
+assert set(a)=={'id','status','expires_at','amount_vnd','quote_id'}
+assert a['quote_id']==q['id'] and declined['quote_id']==q['id']
+assert type(a['amount_vnd']) is int and a['amount_vnd']>0
+assert str(uuid.UUID(a['id']))==a['id'] and a['id']!=declined['id']
 req(user,'POST','/orders',body,409,headers)
 b={**body,'payment_attempt_id':a['id']}
 created=req(user,'POST','/orders',b,201,headers);assert created['checkout_snapshot']['payment']['status']=='sandbox_authorized'
+payment={'method':'sandbox','status':'sandbox_authorized','attempt_id':a['id']}
+assert created['payment_method']=='sandbox' and created['total_vnd']==a['amount_vnd']
+assert created['checkout_snapshot']=={**q['snapshot'],'payment':payment}
+order_path='/orders/'+created['id']
+assert str(uuid.UUID(created['id']))==created['id']
+def fixture_read(actor,path,want=200):
+    assert actor in (user,other) and path in ('/orders','/orders/page?limit=1',order_path,order_path+'/receipt',order_path+'/fulfillment')
+    try:return req(actor,'GET',path,want=want)
+    except Exception:raise AssertionError('sandbox fixture projection read failed') from None
+def sandbox_views():
+    detail=fixture_read(user,order_path)
+    assert detail==created and detail['checkout_snapshot']['payment']==payment
+    full=fixture_read(user,'/orders')
+    page=fixture_read(user,'/orders/page?limit=1')
+    assert full==[detail] and page=={'orders':[detail],'next_cursor':None}
+    receipt=fixture_read(user,order_path+'/receipt')
+    assert receipt['kind']=='order_confirmation' and receipt['reference']==created['code'] and receipt['currency']=='VND'
+    assert receipt['items']==created['items'] and receipt['snapshot']==created['checkout_snapshot']
+    assert receipt['total_vnd']==a['amount_vnd'] and receipt['snapshot']['payment']==payment
+    return {'detail':detail,'full':full,'page':page,'receipt':receipt,'fulfillment':fixture_read(user,order_path+'/fulfillment')}
+def assert_foreign_no_payment():
+    assert fixture_read(other,'/orders')==[] and fixture_read(other,'/orders/page?limit=1')=={'orders':[],'next_cursor':None}
+    for suffix in ('','/receipt','/fulfillment'):
+        assert fixture_read(other,order_path+suffix,404)=={'error':'Không tìm thấy.'}
+before=sandbox_views()
+assert_foreign_no_payment()
 assert req(user,'POST','/orders',b,200,headers)['id']==created['id']
+assert sandbox_views()==before
 req(user,'POST','/orders',b,409,{'Idempotency-Key':str(uuid.uuid4())})
 assert len(req(user,'GET','/orders'))==1
+assert sandbox_views()==before
+assert_foreign_no_payment()
+print('PASS ORD-PAY-001 explicit local sandbox authorized snapshot and amount exact owner detail/full/page/receipt through replay/conflict; isolated foreign reads, no real paid/refund claim',flush=True)
 print('PASS sandbox disabled-by-default methods, declined token does not place/consume, cross-owner denial, authorized atomic order, idempotent replay')
