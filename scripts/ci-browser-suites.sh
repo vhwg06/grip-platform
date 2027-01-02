@@ -93,6 +93,26 @@ retain_wave16_evidence() {
                 named-empty-390-source.png named-empty-390-actual.png
                 named-empty-native-evidence.json
             ) ;;
+        tests/storefront-qa-repair.cjs)
+            component=pdp-out-of-stock
+            files=(
+                pdp-out-of-stock-390-source.png pdp-out-of-stock-390-actual.png
+                pdp-out-of-stock-1440-source.png pdp-out-of-stock-1440-actual.png
+                pdp-out-of-stock-native-evidence.json
+            ) ;;
+        tests/business-admin-visual-r17.cjs)
+            component=business-saved-draft-actions
+            files=(
+                1106-795-source-draft-actions.png 1106-795-actual-draft-actions.png 1106-795-draft-native.json
+                1106-815-source-draft-actions.png 1106-815-actual-draft-actions.png 1106-815-draft-native.json
+            ) ;;
+        tests/catalog-admin-visual-r17.cjs)
+            component=catalog-archived-reference
+            files=(
+                catalog-archived-reference-390-source.png catalog-archived-reference-390-actual.png
+                catalog-archived-reference-1440-source.png catalog-archived-reference-1440-actual.png
+                catalog-archived-reference-native-evidence.json
+            ) ;;
         tests/release17_contextual_save_browser.py)
             component=pdp-guest-save-auth
             files=(
