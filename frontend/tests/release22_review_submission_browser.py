@@ -1,6 +1,6 @@
 """Actual authorized review submission → staff queue/detail → moderation history.
 Only a disposable loopback GRIP test stack; no external payment/shipment/message."""
-import os,json,pathlib,time,uuid,hashlib,math
+import os,json,pathlib,time,uuid,hashlib,math,re
 from xml.etree import ElementTree as ET
 from datetime import datetime,timedelta,timezone
 from urllib.parse import urlsplit,parse_qs,urlencode
@@ -459,8 +459,21 @@ with sync_playwright() as pw:
   with p.expect_response(lambda response:response.request.method=='POST' and response.url==W+hide_path) as hide_ack:
    confirm.click()
   ack=hide_ack.value;assert ack.status==200 and ack.request.post_data_json=={'action':'hide','reason':'off_topic'}
-  reply=ack.json();assert reply['id']==target['id'] and reply['state']=='hidden' and reply['published_at']==canonical['published_at']
-  for key in ('product_id','rating','title','body','submitted_at'):assert reply[key]==canonical[key]
+  reply=ack.json()
+  assert reply['id']==target['id'],'Hide acknowledgement review identity mismatch'
+  assert reply['state']=='hidden','Hide acknowledgement state mismatch'
+  for key in ('product_id','rating','title','body'):assert reply[key]==canonical[key],'Hide acknowledgement authored field mismatch: '+key
+  # Chrono UTC and PostgreSQL JSON timestamps can differ textually (Z / +00:00).
+  # Require exact UTC instants, without any tolerance; later staff queue equality
+  # still requires literal preservation in the original canonical projection.
+  for key in ('published_at','submitted_at'):
+   expected=canonical[key];actual=reply[key]
+   for value in (expected,actual):
+    assert isinstance(value,str) and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|\+00:00)',value) is not None,'Hide acknowledgement invalid UTC timestamp syntax: '+key
+   try:expected_instant,actual_instant=dt(expected),dt(actual)
+   except ValueError:raise AssertionError('Hide acknowledgement invalid UTC timestamp: '+key) from None
+   assert expected_instant.utcoffset()==actual_instant.utcoffset()==timedelta(0),'Hide acknowledgement non-UTC timestamp: '+key
+   assert actual_instant==expected_instant,'Hide acknowledgement changed timestamp instant: '+key
   expect(p.locator('article.queue-row').filter(has_text=target['title'])).to_have_count(0)
   expect(p.get_by_text('Đã cập nhật trạng thái kiểm duyệt.',exact=True)).to_be_visible()
   hide_after=moderation_authority(staff,public,fixtures)
