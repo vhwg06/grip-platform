@@ -215,6 +215,9 @@ retain_wave16_evidence() {
                 cms-draft-failure-720-source.png cms-draft-failure-720-actual.png
                 cms-draft-failure-390-source.png cms-draft-failure-390-actual.png
                 cms-draft-failure-native-evidence.json
+                cms-draft-pending-720-source.png cms-draft-pending-720-actual.png
+                cms-draft-pending-390-source.png cms-draft-pending-390-actual.png
+                cms-draft-pending-native-evidence.json
             ) ;;
         tests/storefront-pdp-geometry-r27.cjs)
             component=pdp-quantity
@@ -329,6 +332,8 @@ retain_wave16_evidence() {
             files=(
                 838-1447-source-empty-delivery.png 838-1447-actual-empty-delivery.png 838-1447-delivery-native.json
                 845-2541-source-empty-delivery.png 845-2541-actual-empty-delivery.png 845-2541-delivery-native.json
+                838-1448-source-save-address.png 838-1448-actual-save-address.png 838-1448-address-add-native.json
+                840-2111-source-save-address.png 840-2111-actual-save-address.png 840-2111-address-add-native.json
             ) ;;
         tests/content-discovery-layout-browser.py)
             component=cms-continuation
@@ -384,6 +389,18 @@ retain_wave16_evidence() {
                 fi ;;
             tests/content-admin-lifecycle-browser.py:cms-draft-failure-720-source.png|tests/content-admin-lifecycle-browser.py:cms-draft-failure-720-actual.png|tests/content-admin-lifecycle-browser.py:cms-draft-failure-390-source.png|tests/content-admin-lifecycle-browser.py:cms-draft-failure-390-actual.png|tests/content-admin-lifecycle-browser.py:cms-draft-failure-native-evidence.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/cms-draft-failure"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/content-admin-lifecycle-browser.py:cms-draft-pending-720-source.png|tests/content-admin-lifecycle-browser.py:cms-draft-pending-720-actual.png|tests/content-admin-lifecycle-browser.py:cms-draft-pending-390-source.png|tests/content-admin-lifecycle-browser.py:cms-draft-pending-390-actual.png|tests/content-admin-lifecycle-browser.py:cms-draft-pending-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/cms-draft-pending"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/account-guidance-browser.py:838-1448-source-save-address.png|tests/account-guidance-browser.py:838-1448-actual-save-address.png|tests/account-guidance-browser.py:838-1448-address-add-native.json|tests/account-guidance-browser.py:840-2111-source-save-address.png|tests/account-guidance-browser.py:840-2111-actual-save-address.png|tests/account-guidance-browser.py:840-2111-address-add-native.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/address-add-save"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue

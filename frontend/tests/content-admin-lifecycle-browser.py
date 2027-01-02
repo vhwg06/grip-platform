@@ -233,6 +233,81 @@ def draft_failure_capture(browser,p,width):
  finally:
   p.set_viewport_size(original);p.evaluate('s=>window.scrollTo(s.x,s.y)',original_scroll)
 
+# True pending draft-save spinner/status while the original real PUT is
+# still held. Only the generic operation-progress panel is captured.
+DRAFT_PENDING_SOURCES={
+ 720:('882:8516','State-Content-Admin-Draft-save-loading-Desktop-720__882-8516.svg','4b6864c09a13246345ea72d0021741d81cdb12ef',(720,550),(48,112,624,146)),
+ 390:('882:8529','State-Content-Admin-Draft-save-loading-Mobile-390__882-8529.svg','ba5d60cf69f98dc18b12d8ee44008f25cebbf51e',(390,600),(32,134,326,169)),
+}
+draft_pending_records=[]
+def draft_pending_capture(browser,p,width):
+ node,name,blob,canvas,coords=DRAFT_PENDING_SOURCES[width]
+ relative=pathlib.Path('figma/03-module-content/admin-structured-authoring')/name
+ source=REPO/relative;data=source.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ svg=ET.fromstring(data)
+ assert (int(svg.attrib['width']),int(svg.attrib['height']))==canvas and svg.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ x,y,w,h=coords;source_crop={'x':x,'y':y,'width':w,'height':h}
+ source_ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ try:
+  q=source_ctx.new_page();q.goto(source.as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and q.evaluate('devicePixelRatio')==1
+  source_file=f'cms-draft-pending-{width}-source.png';q.screenshot(path=source_file,clip=source_crop,animations='disabled',omit_background=True)
+  source_png=png_evidence(source_file);assert source_png['dimensions']==[w,h]
+ finally:source_ctx.close()
+ original=p.viewport_size;original_scroll=p.evaluate('()=>({x:scrollX,y:scrollY})');original_route=p.url
+ try:
+  p.set_viewport_size({'width':canvas[0],'height':canvas[1]})
+  assert p.viewport_size=={'width':canvas[0],'height':canvas[1]} and p.evaluate('devicePixelRatio')==1 and p.url==original_route
+  fragment=urlsplit(urlsplit(p.url).fragment);assert fragment.path.startswith('/admin/content/') and not fragment.query
+  panel=p.locator('.operation-progress[role=status]');expect(panel).to_have_count(1);expect(panel).to_be_visible()
+  expect(panel).to_have_text('Đang lưu bản nháp…')
+  expect(panel).to_have_attribute('aria-live','polite')
+  spinner=panel.locator(':scope > span.progress-dot');expect(spinner).to_have_count(1);expect(spinner).to_be_visible();expect(spinner).to_have_attribute('aria-hidden','true')
+  expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  expect(p.locator('.operation-error')).to_have_count(0)
+  strict=panel.evaluate("""e=>{
+   const norm=s=>s.replace(/\\s+/g,' ').trim(),children=[...e.children],n=children[0];
+   const text=[...e.childNodes].filter(x=>x.nodeType===Node.TEXT_NODE).map(x=>x.textContent).join('');
+   return {oneSpinner:children.length===1&&n.tagName==='SPAN'&&n.classList.contains('progress-dot')&&n.getAttribute('aria-hidden')==='true'&&n.childElementCount===0&&norm(n.textContent)==='',
+    exactText:norm(text)==='Đang lưu bản nháp…'&&norm(e.innerText)==='Đang lưu bản nháp…'&&norm(e.textContent)==='Đang lưu bản nháp…'};
+  }""")
+  assert strict=={'oneSpinner':True,'exactText':True},strict
+  assert panel.locator('a,button,img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas').count()==0
+  p.mouse.move(0,0);panel.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+  p.evaluate('document.fonts.ready');box=panel.bounding_box();assert box and box['width']>24 and box['height']>24
+  clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(box['y']+box['height'])-math.floor(box['y'])}
+  padding={'left':box['x']-clip['x'],'top':box['y']-clip['y'],'right':clip['x']+clip['width']-box['x']-box['width'],'bottom':clip['y']+clip['height']-box['y']-box['height']}
+  assert all(0<=v<1 for v in padding.values())
+  assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=canvas[0] and clip['y']+clip['height']<=canvas[1]
+  proof=panel.evaluate("""(e,c)=>{
+   const r=e.getBoundingClientRect(),s=getComputedStyle(e),spin=e.querySelector('.progress-dot'),sr=spin.getBoundingClientRect(),range=document.createRange();
+   const textNodes=[...e.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+   if(!textNodes.length)return {safeTextNode:false};
+   const first=textNodes[0],last=textNodes[textNodes.length-1];
+   range.setStart(first,0);range.setEnd(last,last.length);const tr=range.getBoundingClientRect();
+   const inside=b=>b.width>0&&b.height>0&&b.x>=r.x&&b.y>=r.y&&b.right<=r.right&&b.bottom<=r.bottom;
+   const intersects=b=>b.width>0&&b.height>0&&c.x<b.right&&c.x+c.width>b.left&&c.y<b.bottom&&c.y+c.height>b.top;
+   const points=[[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,r.bottom-12],[r.right-12,r.bottom-12],[r.x+r.width/2,r.y+r.height/2]];
+   return {safeTextNode:true,radius10:s.borderRadius==='10px',foreignSibling:[...e.parentElement.children].filter(n=>n!==e).some(n=>intersects(n.getBoundingClientRect())),
+    interior:points.map(point=>e.contains(document.elementFromPoint(...point))),
+    spinnerVisible:inside(sr)&&spin.contains(document.elementFromPoint(sr.x+sr.width/2,sr.y+sr.height/2)),
+    textVisible:inside(tr)&&e.contains(document.elementFromPoint(tr.x+tr.width/2,tr.y+tr.height/2)),
+    neutralCorners:[[r.x+2,r.y+2],[r.right-2,r.bottom-2]].map(point=>{const n=document.elementFromPoint(...point);return e.contains(n)||n===e.parentElement})};
+  }""",clip)
+  assert proof=={'safeTextNode':True,'radius10':True,'foreignSibling':False,'interior':[True]*5,'spinnerVisible':True,'textVisible':True,'neutralCorners':[True]*2},proof
+  metrics=panel.evaluate("""e=>{const info=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight}};return {panel:info(e),spinner:info(e.querySelector('.progress-dot'))}}""")
+  actual_file=f'cms-draft-pending-{width}-actual.png';p.screenshot(path=actual_file,clip=clip,animations='disabled')
+  actual_png=png_evidence(actual_file);assert actual_png['dimensions']==[clip['width'],clip['height']] and panel.bounding_box()==box
+  expect(panel).to_have_text('Đang lưu bản nháp…');expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':source_png,'actual_png':actual_png,
+   'viewport':list(canvas),'dpr':1,'route_template':'/admin/content/:id','fixture':'owned synthetic draft with one real revision-protected save PUT held before forwarding, stored draft/public authority unchanged',
+   'state':'actual pending draft-save status before any response or write acknowledgement','actual_pixel_clip':clip,'actual_edge_padding_css_px':padding,'scroll':p.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,
+   'scope':'only generic progress role=status text and native aria-hidden spinner, source heading/note/progress bar/guidance versus actual indeterminate status; no percent, disabled action, private/editor content or whole frame',
+   'revision':os.environ.get('GITHUB_SHA','local')}
+ finally:
+  p.set_viewport_size(original);p.evaluate('s=>window.scrollTo(s.x,s.y)',original_scroll)
+
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ['GRIP_CHROMIUM'],args=['--no-sandbox'])
  for width in (390,720,1440):
@@ -258,12 +333,47 @@ with sync_playwright() as pw:
   def hold(route):
    if route.request.method=='PUT':held.append(route)
    else:route.continue_()
+  pending_before=current();assert pending_before==created and public().status==404
+  pending_detail_path=f'/api/v1/admin/content/{id}'
+  detail_check=ctx.request.get(base+pending_detail_path);assert detail_check.status==200 and detail_check.json()==pending_before
+  pending_writes=[]
+  def observe_pending_save(request):
+   path=urlsplit(request.url).path
+   if path.startswith('/api/v1/') and request.method not in ('GET','HEAD','OPTIONS'):
+    pending_writes.append((request.method,path,request.post_data_json))
+  p.on('request',observe_pending_save)
+  pending_payload={k:pending_before[k] for k in ('slug','title','summary','kind','tags','blocks','seo_title','seo_description','revision')}
+  pending_payload['title']=title+' pending'
+  expected_pending_write=('PUT',pending_detail_path,pending_payload)
   p.route(endpoint,hold);p.get_by_label('Tiêu đề',exact=True).fill(title+' pending')
   p.get_by_role('button',name='Lưu bản nháp',exact=True).click()
   saved('Đang lưu bản nháp');assert len(held)==1
   assert current()['title']==title
-  held.pop().continue_();saved('Đã lưu bản nháp.');p.unroute(endpoint,hold)
+  assert current()==pending_before and public().status==404 and pending_writes==[expected_pending_write]
+  held_request=held[0].request
+  assert held_request.method=='PUT' and urlsplit(held_request.url).path==pending_detail_path and held_request.post_data_json==pending_payload
+  expect(p.get_by_role('button',name='Lưu bản nháp',exact=True)).to_be_disabled()
+  pending_native=draft_pending_capture(browser,p,width) if width in DRAFT_PENDING_SOURCES else None
+  assert len(held)==1 and held[0].request==held_request and current()==pending_before and public().status==404
+  expect(p.get_by_label('Tiêu đề',exact=True)).to_have_value(title+' pending')
+  saved('Đang lưu bản nháp')
+  assert pending_writes==[expected_pending_write] and not errors
+  # Resolve the same original request once while interception is active;
+  # wait for the real response/ACK before removing interception.
+  with p.expect_response(lambda response:response.request==held_request) as pending_ack:
+   held.pop().continue_()
+  assert not held and pending_ack.value.status==200 and pending_ack.value.request==held_request
+  saved('Đã lưu bản nháp.');p.unroute(endpoint,hold)
   assert current()['title']==title+' pending'
+  pending_saved=pending_ack.value.json()
+  assert pending_saved==current() and pending_saved['revision']==pending_before['revision']+1 and pending_saved['status']=='draft'
+  assert all(pending_saved[k]==v for k,v in pending_payload.items() if k!='revision')
+  assert pending_writes==[expected_pending_write] and public().status==404 and not errors
+  p.remove_listener('request',observe_pending_save)
+  if pending_native is not None:
+   pending_native['functional']='PASS_SCOPED';pending_native['assertions']={'actual_one_real_held_draft_put_exact_payload':True,'native_loading_status_no_private_data':True,'unchanged_stored_draft_public404_before_ack':True,'same_original_put_resolved_once_real_ack200_next_revision':True,'no_extra_browser_writes_or_page_errors':True}
+   draft_pending_records.append(pending_native)
+  print('PASS W41 CMS draft-save pending',width,'actual one held revision PUT, native generic status while prior stored draft/public404 unchanged, same request exactly once real ACK200 next revision, no extra writes',flush=True)
   # Genuine browser-level failed fetch (no HTTP response). State unchanged
   # in this controlled interception; UI cannot infer the mutation result.
   def offline(route):
@@ -709,3 +819,5 @@ with sync_playwright() as pw:
  pathlib.Path('cms-cancel-schedule-native-evidence.json').write_text(json.dumps(cancel_native,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  assert len(draft_failure_records)==2 and {r['node'] for r in draft_failure_records}=={'882:8452','882:8468'}
  pathlib.Path('cms-draft-failure-native-evidence.json').write_text(json.dumps(draft_failure_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ assert len(draft_pending_records)==2 and {r['node'] for r in draft_pending_records}=={'882:8516','882:8529'}
+ pathlib.Path('cms-draft-pending-native-evidence.json').write_text(json.dumps(draft_pending_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
