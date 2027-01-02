@@ -1,7 +1,7 @@
 """Real isolated Content authoring; no real data/action/outbound contact."""
 import os,uuid,hashlib,json,math,struct
 from xml.etree import ElementTree as ET
-from urllib.parse import urlsplit,quote
+from urllib.parse import urlsplit,quote,parse_qs
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 base=os.environ['GRIP_TEST_WEB'].rstrip('/')
@@ -12,6 +12,63 @@ if evidence:Path(evidence).mkdir(parents=True,exist_ok=True)
 
 # Two real publication lifecycle states; only their bounded version status
 # panel is exported, never the surrounding editor, private fields or shell.
+
+# Healthy public article commerce guidance only: two generic leaves, not the
+# sample product cards or the customer Save/Cart interaction below.
+GUIDANCE_SOURCES={
+ 1440:('864:3949','State-Content-Idea-Article-With-product-references-Desktop-1440__864-3949.svg','eddd83ff75d856060f73288f528385d7a6e16f12',(1440,1314),(64,500,700,80)),
+ 390:('864:3986','State-Content-Idea-Article-With-product-references-Mobile-390__864-3986.svg','e6269fab36e8e8c2d5723ef1e075bb737bdad5a8',(390,1764),(24,574,342,76)),
+}
+guidance_records=[]
+def guidance_capture(browser,page,width):
+ node,name,blob,canvas,coords=GUIDANCE_SOURCES[width]
+ relative=Path('figma/03-module-content/public-reading-and-shopping-guidance')/name
+ source_path=Path(__file__).resolve().parents[2]/relative;data=source_path.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ root=ET.fromstring(data)
+ assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']==f'0 0 {canvas[0]} {canvas[1]}'
+ x,y,w,h=coords;source_crop={'x':x,'y':y,'width':w,'height':h}
+ source_ctx=browser.new_context(viewport={'width':canvas[0],'height':canvas[1]},device_scale_factor=1,offline=True)
+ try:
+  q=source_ctx.new_page();q.goto(source_path.as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':canvas[0],'height':canvas[1]} and q.evaluate('devicePixelRatio')==1
+  out=f'cms-article-commerce-guidance-{width}-source.png';q.screenshot(path=out,clip=source_crop,animations='disabled',omit_background=True)
+  sp=version_png(out);assert sp['dimensions']==[w,h]
+ finally:source_ctx.close()
+ original=page.viewport_size;initial_scroll=page.evaluate('()=>({x:scrollX,y:scrollY})')
+ try:
+  page.set_viewport_size({'width':canvas[0],'height':canvas[1]})
+  assert page.evaluate('devicePixelRatio')==1 and '/#/content/' in page.url
+  section=page.locator('.commerce-section').nth(0)
+  heading=section.locator(':scope > h2');note=section.locator(':scope > p.commerce-note')
+  expect(heading).to_be_visible();expect(heading).to_have_text('Sản phẩm trong câu chuyện')
+  expect(note).to_be_visible();expect(note).to_have_text('Giá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.')
+  expect(section.locator('.catalog-card')).to_have_count(1)
+  assert section.evaluate("""e=>{const children=[...e.children],norm=s=>s.replace(/\\s+/g,' ').trim();
+   return children.map(n=>n.tagName).join(',')==='H2,P,DIV'&&children[2].classList.contains('commerce-layout')&&
+   [...e.childNodes].every(n=>n.nodeType!==Node.TEXT_NODE||!n.textContent.trim())&&
+   children.slice(0,2).every((n,i)=>n.childElementCount===0&&norm(n.innerText)===['Sản phẩm trong câu chuyện','Giá và tình trạng hiện tại từ Catalog; ưu đãi hiển thị khi khả dụng.'][i]&&norm(n.textContent)===norm(n.innerText))}""")
+  page.mouse.move(0,0);heading.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+  page.evaluate('document.fonts.ready')
+  hb=heading.bounding_box();nb=note.bounding_box();sb=section.bounding_box();card=section.locator('.ref-card').bounding_box();assert hb and nb and sb and card
+  left=math.floor(sb['x']);top=math.floor(hb['y']);right=math.ceil(sb['x']+min(w,sb['width']));bottom=math.ceil(nb['y']+nb['height']+16)
+  clip={'x':left,'y':top,'width':right-left,'height':bottom-top}
+  assert left>=0 and top>=0 and right<=canvas[0] and bottom<=canvas[1] and bottom<=card['y'],(clip,card)
+  # Ensure the full rendered text ranges fit, not merely their full-width
+  # parent boxes; no media, neighboring product or clipped helper enters crop.
+  assert section.evaluate("""(e,clip)=>{const r=clip.x+clip.width,b=clip.y+clip.height;
+   const exact=[...e.children].slice(0,2).every(n=>{const range=document.createRange();range.selectNodeContents(n);
+     return [...range.getClientRects()].every(t=>t.x>=clip.x&&t.y>=clip.y&&t.right<=r&&t.bottom<=b)});
+   return exact&&[[clip.x+2,clip.y+2],[r-2,clip.y+2],[clip.x+2,b-2],[r-2,b-2],[(clip.x+r)/2,(clip.y+b)/2]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)));
+  }""",clip)
+  metrics=section.evaluate("""e=>{const measure=n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:b.x,y:b.y,width:b.width,height:b.height},font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,fg:s.color}};return {heading:measure(e.children[0]),note:measure(e.children[1])}}""")
+  out=f'cms-article-commerce-guidance-{width}-actual.png';page.screenshot(path=out,clip=clip,animations='disabled');ap=version_png(out)
+  assert ap['dimensions']==[clip['width'],clip['height']]
+  assert heading.bounding_box()==hb and note.bounding_box()==nb and section.locator('.ref-card').bounding_box()==card
+  return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':sp,'actual_png':ap,'viewport':list(canvas),'dpr':1,'route_template':'/content/<synthetic-article>','fixture':'anonymous actual healthy published article referencing own available single SKU','state':'healthy article canonical commerce heading and current Catalog guidance','actual_pixel_clip':clip,'scroll':page.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,'scope':'generic complete heading and explanatory note only, crop before first product card, no product card/action/customer/outer frame; source wording and actual note wrap may differ','revision':os.environ.get('GITHUB_SHA','local')}
+ finally:
+  page.set_viewport_size(original);page.evaluate('s=>window.scrollTo(s.x,s.y)',initial_scroll)
+
 VERSION_SOURCES={
  'synced':('864:7077','State-Content-Admin-Published-No-changes-Desktop-720__864-7077.svg','32d2532411c4fad351a108b9a8d217aa036cc812',(24,92,672,258),(48.5,196.5,623,153)),
  'dirty':('864:6124','State-Content-Admin-Published-+-draft-changes-Desktop-720__864-6124.svg','91492de4556db9f3ab84cf332c9242d728bc1acc',(24,92,672,354),(48.5,196.5,299,249)),
@@ -966,6 +1023,162 @@ with sync_playwright() as pw:
  assert restored_catalog==target_catalog
  target_advisory(healthy);catalog_members(True);stable_landing()
  print('PASS CNT-PUB-LND-002/CNT-MED-002','390/1440 actual published article and landing re-read current typed Catalog identity/gallery image/alt, price and single-SKU eligibility after real revision-protected media/price/stock drift; canonical keyboard PDP image/alt, unchanged staff/public editorial and discovery, no guest writes; original Catalog restored before terminal archive',flush=True)
+ # CNT-PUB-ART-003: the genuine reading card uses canonical Catalog,
+ # Engagement and Cart owners, not a new editorial purchase workflow.
+ # Native evidence is anonymous and strictly generic; never capture customer UI.
+ def current_article(page):
+  with page.expect_response(is_discovery_response) as observed:
+   page.goto(base+'/#'+public_path)
+  exact_discovery_response(observed.value)
+  expect(page.get_by_role('heading',name=content_title,exact=True)).to_be_visible()
+  expect(page.get_by_text(content_body,exact=True)).to_be_visible()
+  single=page.locator('.commerce-section').nth(0)
+  card=single.locator('.catalog-card');expect(card).to_have_count(1)
+  price_display(card,target_catalog,target_offer,target_price)
+  return card
+ for width in (390,1440):
+  guest_ctx=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
+  try:
+   page=guest_ctx.new_page();page.set_default_timeout(12000);errors,writes=capture_browser(guest_ctx,page)
+   with page.expect_response(target_eligibility_response) as initial_advisory:card=current_article(page)
+   assert initial_advisory.value.status==200 and initial_advisory.value.json()==healthy
+   expect(card.locator('.direct')).to_be_enabled()
+   guidance_records.append(guidance_capture(browser,page,width))
+   assert not errors and not writes
+   stable_landing();catalog_members(True)
+  finally:guest_ctx.close()
+  customer=browser.new_context(viewport={'width':width,'height':900},device_scale_factor=1,timezone_id='Asia/Bangkok')
+  try:
+   page=customer.new_page();page.set_default_timeout(12000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+   # Actual CI-provisioned local owner. Do not observe, log or capture credentials.
+   page.goto(base+'/#/account/sign-in')
+   page.locator('input[type=email]').fill(os.environ['QA_CUSTOMER_EMAIL'])
+   page.locator('input[type=password]').fill(os.environ['QA_CUSTOMER_PASSWORD'])
+   with page.expect_response(lambda r:r.request.method=='POST' and urlsplit(r.url).path=='/api/v1/auth/login') as logged_in:
+    page.get_by_role('button',name='Đăng nhập',exact=True).click()
+   assert logged_in.value.status==200
+   page.wait_for_url(base+'/#/account')
+   owner=logged_in.value.json();assert owner['id'] and owner['email']==os.environ['QA_CUSTOMER_EMAIL']
+   def customer_get(path):
+    resp=customer.request.get(base+'/api/v1'+path);assert resp.status==200
+    return resp.json()
+   assert customer_get('/me')==owner
+   lists_before=customer_get('/engagement/lists');orders_before=customer_get('/orders')
+   def cart_state():
+    return page.evaluate("()=>JSON.parse(localStorage.getItem('grip.commerce.v1')||'{\"cart\":[],\"orders\":[],\"requests\":[]}')")
+   before_cart=cart_state();assert before_cart['cart']==[]
+   default=next(r for r in lists_before if r['id']=='default')
+   assert target_id not in default['items'] and not any(r['product_id']==target_id for r in default['selections'])
+   expected_lists=[{**r,'items':sorted([*r['items'],target_id]),'selections':sorted([*r['selections'],pair],key=lambda p:(p['product_id'],p['variant_id']))} if r['id']=='default' else r for r in lists_before]
+   own_path='/api/v1/engagement/lists/default/items/'+target_id
+   resolve_path='/api/v1/catalog/products/'+target_slug+'/resolve'
+   detail_path='/api/v1/catalog/products/'+target_slug
+   typed_dimensions=target_catalog['variants'][0]['typed_selection'] or {}
+   quote_body={'items':[{**pair,'quantity':1}],'coupon_code':None}
+   changes=[];unexpected=[];reads=[]
+   def exact_saved(method):
+    return lambda r:r.request.method==method and urlsplit(r.url).path==own_path and parse_qs(urlsplit(r.url).query)=={'variant_id':[variant_id]}
+   def exact_resolve(r):
+    return r.request.method=='POST' and urlsplit(r.url).path==resolve_path and r.request.post_data_json=={'dimensions':typed_dimensions}
+   def exact_detail(r):
+    return r.request.method=='GET' and urlsplit(r.url).path==detail_path and not urlsplit(r.url).query
+   def exact_cart_quote(r):
+    return r.request.method=='POST' and urlsplit(r.url).path=='/api/v1/promotions/quote' and r.request.post_data_json==quote_body
+   def observe_owner(req):
+    u=urlsplit(req.url);p=u.path
+    if not p.startswith('/api/v1/') or req.method in ('GET','HEAD','OPTIONS'):return
+    if req.method in ('PUT','DELETE') and p==own_path and parse_qs(u.query)=={'variant_id':[variant_id]}:
+     changes.append(req.method);return
+    if req.method=='POST':
+     body=req.post_data_json
+     if p=='/api/v1/promotions/catalog-prices' and isinstance(body,dict) and set(body)=={'items'} and isinstance(body['items'],list) and all(isinstance(item,dict) and set(item)=={'product_id','variant_id'} and all(isinstance(v,str) and v for v in item.values()) for item in body['items']):
+      reads.append('catalog-prices');return
+     if p=='/api/v1/cart/eligibility' and isinstance(body,dict) and set(body)=={'product_id','variant_id','requested_qty'} and ((body['product_id']==target_id and body['variant_id']==variant_id and body['requested_qty'] in (1,2)) or (body['product_id']==control_catalog['model']['id'] and body['variant_id']==control_catalog['model']['default_variant_id'] and body['requested_qty']==1)):
+      reads.append('eligibility');return
+     if p==resolve_path and body=={'dimensions':typed_dimensions}:reads.append('resolve');return
+     if p=='/api/v1/promotions/quote' and body==quote_body:reads.append('quote');return
+    unexpected.append((req.method,p))
+   customer.on('request',observe_owner)
+   with page.expect_response(target_eligibility_response) as available:card=current_article(page)
+   assert available.value.status==200 and available.value.json()==healthy
+   expect(card.locator('.direct')).to_be_enabled()
+   assert customer_get('/engagement/lists')==lists_before and cart_state()==before_cart and not changes and not unexpected
+   trigger=card.locator('.contextual-save .trigger');expect(trigger).to_have_attribute('aria-pressed','false')
+   expect(trigger).to_be_visible();expect(trigger).to_be_enabled();trigger.focus();expect(trigger).to_be_focused()
+   with page.expect_response(exact_saved('PUT')) as saved:page.keyboard.press('Enter')
+   assert saved.value.status==204
+   expect(trigger).to_have_attribute('aria-pressed','true')
+   assert customer_get('/engagement/lists')==expected_lists and changes==['PUT'] and not unexpected
+   assert cart_state()==before_cart and customer_get('/orders')==orders_before
+   assert page.url==base+'/#'+public_path;stable_landing();catalog_members(True)
+   # Actual direct Add goes through live Catalog detail/resolve and current
+   # qty1 advisory, then commits one Cart-owned local line without Order.
+   direct=card.locator('.direct');direct.focus();expect(direct).to_be_focused()
+   with page.expect_response(exact_detail) as resolved_detail, page.expect_response(exact_resolve) as resolved, page.expect_response(target_eligibility_response) as add_advisory, page.expect_response(exact_cart_quote) as preview_quote:
+    page.keyboard.press('Enter')
+   assert resolved_detail.value.status==200 and resolved_detail.value.json()==target_catalog
+   assert resolved.value.status==200 and resolved.value.json()['variant']==target_catalog['variants'][0]
+   assert add_advisory.value.status==200 and add_advisory.value.json()==healthy
+   assert preview_quote.value.status==200
+   def exact_pricing(response):
+    q=response.json();assert response.status==200 and len(q['lines'])==1
+    line=q['lines'][0]
+    assert all(line[k]==pair[k] for k in pair) and line['quantity']==1 and line['base_unit_vnd']==target_catalog['model']['price_vnd']
+    assert q['coupon'] is None and q['coupon_discount_vnd']==0 and q['regular_merchandise_vnd']==target_catalog['model']['price_vnd']
+    assert q['total_vnd']==q['regular_merchandise_vnd']-q['automatic_discount_vnd']
+    return q
+   pricing=exact_pricing(preview_quote.value)
+   preview=page.get_by_role('dialog',name='Giỏ hàng',exact=True);expect(preview).to_be_visible()
+   expect(preview.locator('.preview-line')).to_have_count(1)
+   pr=preview.locator('.preview-line');expect(pr).to_have_attribute('data-variant-id',variant_id)
+   expect(pr.get_by_role('heading',name=target_name,exact=True)).to_be_visible();expect(pr.locator('output')).to_have_text('1')
+   expect(preview.locator('.count')).to_have_text('1 sản phẩm')
+   actual=cart_state();assert len(actual['cart'])==1
+   line=actual['cart'][0];assert all(line[k]==v for k,v in {'id':target_id,'variantId':variant_id,'name':target_name,'quantity':1,'price':target_catalog['model']['price_vnd'],'image':original_photo['path']}.items())
+   variant=target_catalog['variants'][0]
+   assert line['variant']==variant['label'] and line['configuration']==variant['label'] and line.get('pack')==(variant['pack'] or None) and line.get('packDetails')==variant['pack_details']
+   assert actual['orders']==before_cart['orders'] and actual['requests']==before_cart['requests']
+   expect(page.get_by_role('link',name='Giỏ hàng, 1 sản phẩm',exact=True)).to_be_visible()
+   assert customer_get('/engagement/lists')==expected_lists and customer_get('/orders')==orders_before
+   quote_total=page.evaluate("v=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(v)",pricing['total_vnd'])
+   expect(pr.locator('.price').last).to_have_text(quote_total)
+   open_cart=preview.get_by_role('link',name='Xem giỏ hàng',exact=True);expect(open_cart).to_have_attribute('href','#/cart')
+   open_cart.focus();expect(open_cart).to_be_focused()
+   with page.expect_response(exact_cart_quote) as cart_quote:page.keyboard.press('Enter')
+   cart_pricing=exact_pricing(cart_quote.value);assert cart_pricing==pricing
+   expect(page).to_have_url(base+'/#/cart')
+   expect(page.locator('.cartline')).to_have_count(1)
+   cartline=page.locator('.cartline');expect(cartline.locator('.line-copy strong')).to_have_text(target_name)
+   expect(cartline.locator('.qty output')).to_have_text('1')
+   expect(cartline.locator('.line-total strong')).to_have_text(quote_total)
+   assert cart_state()==actual and customer_get('/orders')==orders_before and changes==['PUT'] and not unexpected
+   # Cleanup via the normal Cart owner, not manually editing local storage.
+   remove=cartline.get_by_role('button',name='Xóa '+target_name,exact=True);remove.focus();expect(remove).to_be_focused();page.keyboard.press('Enter')
+   expect(page.get_by_role('heading',name='Giỏ hàng đang trống',exact=True)).to_be_visible()
+   assert cart_state()==before_cart and customer_get('/orders')==orders_before
+   card=current_article(page);link=card.locator('h3 a');expect(link).to_have_attribute('href','#/products/'+target_slug)
+   link.focus();expect(link).to_be_focused()
+   with page.expect_response(exact_detail) as navigated:page.keyboard.press('Enter')
+   assert navigated.value.status==200 and navigated.value.json()==target_catalog
+   expect(page).to_have_url(base+'/#/products/'+target_slug)
+   expect(page.get_by_role('heading',name=target_name,exact=True)).to_be_visible()
+   assert_loaded_image(page.locator('.hero-photo img'),original_photo['path'],original_photo['alt'])
+   card=current_article(page);trigger=card.locator('.contextual-save .trigger')
+   expect(trigger).to_have_attribute('aria-pressed','true')
+   trigger.focus();expect(trigger).to_be_focused()
+   with page.expect_response(exact_saved('DELETE')) as unsaved:page.keyboard.press('Enter')
+   assert unsaved.value.status==204;expect(trigger).to_have_attribute('aria-pressed','false')
+   assert customer_get('/engagement/lists')==lists_before and customer_get('/orders')==orders_before and cart_state()==before_cart
+   assert customer_get('/me')==owner and changes==['PUT','DELETE'] and not unexpected and not errors
+   assert reads.count('resolve')==1 and reads.count('quote')>=2
+   stable_landing();catalog_members(True);target_advisory(healthy)
+   print('PASS CNT-PUB-ART-003',width,'actual signed-in Article card canonical Catalog detail/resolve/current price/qty1 availability; Engagement exact own Save/unsave, Cart-owned one line/preview/actual Cart/remove and keyboard PDP; immutable editorial/Catalog/orders/non-target owner state, no checkout/order/payment',flush=True)
+  finally:customer.close()
+ assert len(guidance_records)==2 and {r['node'] for r in guidance_records}=={'864:3949','864:3986'}
+ for record in guidance_records:
+  record['functional']='PASS_SCOPED'
+  record['assertions']={'actual_available_article_reference':True,'generic_heading_and_catalog_guidance_only':True,'no_guest_capture_mutation':True,'actual_signed_in_canonical_owner_actions_separately_verified':True}
+ Path('cms-article-commerce-guidance-native-evidence.json').write_text(json.dumps(guidance_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  # Normal revision-protected terminal Catalog archive; the reference remains
  # in editorial snapshots and is suppressed only by current eligibility.
  prior=current_model();assert prior['status']=='published'
