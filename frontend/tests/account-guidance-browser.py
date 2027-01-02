@@ -1,5 +1,6 @@
 """Read-only synthetic account: empty delivery and personal read-first states."""
-import os,json,shutil
+import os,json,shutil,hashlib
+from xml.etree import ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
@@ -16,9 +17,92 @@ def measure(p,name,selectors):
     print('MEASURE',name,json.dumps(result,ensure_ascii=False),flush=True)
     if evidence:p.screenshot(path=str(Path(evidence)/(name+'.png')),full_page=True)
     return result
+
+EMPTY_DELIVERY_NATIVE={
+    720:("838:1447","State-Saved-Delivery-Information-Empty-Desktop-720__838-1447.svg","ce2da481099d5e03208e97207b538d583a709c6b",48,156,624,300),
+    390:("845:2541","State-Saved-Delivery-Information-Empty-Mobile-390__845-2541.svg","d1fe92d85058b17da45c46e950bb3206584695b6",24,190,342,306),
+}
+EMPTY_TITLE="Bạn chưa lưu thông tin giao hàng."
+EMPTY_HELPER="Thêm thông tin để lần sau không phải nhập lại."
+def empty_delivery_png(node,kind,data):
+    assert len(data)<=65536 and data.startswith(b'\x89PNG\r\n\x1a\n')
+    filename=node.replace(':','-')+'-'+kind+'.png'
+    (Path.cwd()/filename).write_bytes(data)
+    return {"kind":kind,"filename":filename,"sha256":hashlib.sha256(data).hexdigest(),
+            "dimensions":[int.from_bytes(data[16:20],"big"),int.from_bytes(data[20:24],"big")]}
+
+def capture_empty_delivery(browser,page,width,add):
+    node,name,sha,x,y,w,h=EMPTY_DELIVERY_NATIVE[width]
+    native={"width":width,"height":620}
+    assert page.viewport_size==native and page.evaluate("devicePixelRatio")==1
+    assert urlsplit(page.url).fragment=="/account/delivery"
+    group=page.locator(".delivery-empty-group")
+    expect(group).to_have_count(1);expect(group).to_be_visible()
+    copy=group.locator(".delivery-empty-copy")
+    expect(copy).to_have_count(1)
+    expect(copy.get_by_role("heading",name=EMPTY_TITLE,exact=True)).to_be_visible()
+    expect(copy.locator("p")).to_have_text(EMPTY_HELPER)
+    expect(group.get_by_role("button",name="Thêm địa chỉ",exact=True)).to_be_enabled()
+    assert " ".join(group.inner_text().split())==EMPTY_TITLE+" "+EMPTY_HELPER+" Thêm địa chỉ"
+    assert group.evaluate("""e=>e.children.length===2 && e.children[0].classList.contains('delivery-empty-copy') &&
+      e.children[0].children.length===2 && e.children[0].children[0].tagName==='H2' &&
+      e.children[0].children[1].tagName==='P' && e.children[1].tagName==='BUTTON' &&
+      !e.querySelector('input,select,textarea,a,img,svg,iframe,canvas,[contenteditable]')""")
+    group.scroll_into_view_if_needed()
+    box=group.bounding_box();copy_box=copy.bounding_box();button_box=add.bounding_box()
+    assert box and copy_box and button_box
+    assert abs(box["width"]-w)<=1 and abs(box["height"]-h)<=1
+    assert box["x"]>=0 and box["y"]>=0 and box["x"]+box["width"]<=width and box["y"]+box["height"]<=620
+    for child in (copy_box,button_box):
+        assert child["x"]>=box["x"] and child["y"]>=box["y"]
+        assert child["x"]+child["width"]<=box["x"]+box["width"] and child["y"]+child["height"]<=box["y"]+box["height"]
+    note=page.locator(".delivery-empty .account-future-note").bounding_box()
+    assert note and note["y"]>=box["y"]+box["height"]
+    if width==720:
+        assert button_box["height"]==44 and button_box["width"]==220 and button_box["y"]+button_box["height"]<box["y"]+box["height"]
+    else:
+        assert copy_box["height"]==230 and button_box["width"]==342 and button_box["height"]==48
+        assert button_box["y"]-(copy_box["y"]+copy_box["height"])==28
+    assert group.evaluate("""e=>{
+        const r=e.getBoundingClientRect();
+        return [[r.x+12,r.y+12],[r.x+r.width/2,r.y+r.height/2],[r.right-12,r.bottom-12]]
+          .every(([x,y])=>{const hit=document.elementFromPoint(x,y);return !!hit&&(hit===e||e.contains(hit))});
+    }""")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    scroll=page.evaluate("window.scrollY")
+    source=Path(__file__).resolve().parents[2]/"figma/02-module-account/public-account-continuity"/name
+    raw=source.read_bytes()
+    assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==sha
+    svg=ET.fromstring(raw)
+    assert (int(svg.attrib["width"]),int(svg.attrib["height"]))==(width,620)
+    context=browser.new_context(viewport=native,device_scale_factor=1,offline=True)
+    try:
+        sp=context.new_page();sp.goto(source.as_uri())
+        assert sp.locator("svg").bounding_box()=={"x":0,"y":0,"width":width,"height":620}
+        source_png=sp.screenshot(clip={"x":x,"y":y,"width":w,"height":h},animations="disabled")
+    finally:context.close()
+    assert group.bounding_box()==box and copy.bounding_box()==copy_box and add.bounding_box()==button_box
+    assert page.evaluate("window.scrollY")==scroll
+    assert " ".join(group.inner_text().split())==EMPTY_TITLE+" "+EMPTY_HELPER+" Thêm địa chỉ"
+    actual_png=group.screenshot(animations="disabled")
+    assert group.bounding_box()==box and page.evaluate("window.scrollY")==scroll
+    captures=[empty_delivery_png(node,"source-empty-delivery",source_png),empty_delivery_png(node,"actual-empty-delivery",actual_png)]
+    data={"node":node,"source_blob":sha,"viewport":native,"dpr":1,"route":"/#/account/delivery",
+          "fixture":"existing authenticated synthetic owner with no saved delivery addresses",
+          "state":"fresh actual empty delivery projection, before genuine Add then Cancel",
+          "commit":os.environ.get("GITHUB_SHA"),"source_crop":{"x":x,"y":y,"width":w,"height":h},
+          "actual_crop":box,"actual_scroll_y":scroll,"metrics":{"copy":copy_box,"add":button_box,
+          "panel_background":(group if width==720 else copy).evaluate("e=>getComputedStyle(e).backgroundColor"),
+          "button_background":add.evaluate("e=>getComputedStyle(e).backgroundColor"),
+          "add_focused":add.evaluate("e=>e===document.activeElement"),"focus_visible":add.evaluate("e=>e.matches(':focus-visible')")},
+          "screenshots":captures,"copy":{"title":EMPTY_TITLE,"helper":EMPTY_HELPER,"source_cta":"Thêm thông tin","actual_cta":"Thêm địa chỉ"},
+          "scope":"generic empty-delivery panel and Add CTA only, desktop internal/mobile external button; synonymous CTA copy and surrounding placement residual, exclude owner identity/sidebar/footer/note/form/whole frame"}
+    (Path.cwd()/(node.replace(':','-')+"-delivery-native.json")).write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("EMPTY_DELIVERY_NATIVE "+json.dumps(data,separators=(",",":")),flush=True)
+
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path=os.environ.get('BROWSER_PATH') or os.environ.get('GRIP_CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox'])
-    p=br.new_page(viewport={'width':1440,'height':1000});p.set_default_timeout(15000)
+    p=br.new_page(viewport={'width':1440,'height':1000},device_scale_factor=1);p.set_default_timeout(15000)
     errors=[];writes=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('request',lambda r:writes.append((r.method,r.url)) if r.method not in ('GET','HEAD','OPTIONS') else None)
@@ -49,6 +133,10 @@ with sync_playwright() as pw:
             assert g[2]==624 and g[3]>=300 and b[2]==220 and b[3]==44 and b[1]+b[3]<g[1]+g[3],result
         else:
             assert c[3]>=230 and b[2]==c[2] and b[3]==48 and b[1]>=c[1]+c[3]+24,result
+        if w in EMPTY_DELIVERY_NATIVE:
+            assert get('/me/addresses')==[] and not writes and not errors
+            capture_empty_delivery(br,p,w,add)
+            expect(add).to_be_enabled()
         add.click()
         expect(p.get_by_role('heading',name='Thêm địa chỉ',exact=True)).to_be_visible()
         for field in ('Tên địa chỉ','Người nhận và liên hệ','Địa chỉ'):

@@ -1,5 +1,6 @@
 """Run with the temporary local PostgreSQL/Redis fixture; synthetic orders only."""
 import http.cookiejar, json, os, urllib.request, urllib.error, urllib.parse, uuid
+from datetime import date, datetime
 base=os.environ["GRIP_TEST_API"].rstrip("/")
 assert base.startswith(("http://127.0.0.1:","http://localhost:"))
 def client():return urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -27,6 +28,49 @@ req(other,"GET",path+"/receipt",want=404)
 # ORD-PUB-ACC-003/004: a separate synthetic guest may obtain only the
 # verified public projection, and failure must not disclose order existence.
 private_order_before=req(guest,"GET",path)
+# ORD-ACT-001: establish the current positive authority, before any action.
+assert private_order_before==created and private_order_before["status"]=="pending"
+assert private_order_before["can_cancel"] is True and private_order_before["can_return"] is False
+assert len(view["groups"])==1 and group["status"]=="preparing"
+assert group["reschedule_slots"] and group["slot"] not in group["reschedule_slots"]
+assert req(guest,"GET","/orders")==[private_order_before]
+
+# ORD-HIS-003: exact public timeline projection from the already owned
+# real Order. No actor/operator/audit values may be exposed by either kind
+# of event. Validate the dates without printing any raw event or identity.
+def owner_fulfillment_read():
+    try: return req(guest,"GET",path+"/fulfillment")
+    except Exception: raise AssertionError("owned fixture timeline read failed") from None
+
+def valid_timestamp(value):
+    if not isinstance(value,str) or not value:return False
+    try:
+        stamp=datetime.fromisoformat(value.replace("Z","+00:00"))
+        return stamp.tzinfo is not None and stamp.utcoffset() is not None
+    except (ValueError,OverflowError):return False
+
+def valid_slot(value):
+    if not isinstance(value,str):return False
+    try:return date.fromisoformat(value).isoformat()==value
+    except ValueError:return False
+
+def assert_public_timeline(projection):
+    assert isinstance(projection,dict) and set(projection)=={"groups","history"}
+    history=projection["history"];groups=projection["groups"]
+    assert isinstance(history,list) and history
+    assert isinstance(groups,list) and groups
+    for event in history:
+        assert isinstance(event,dict) and set(event)=={"status","created_at"},"unexpected customer order-history fields"
+        assert isinstance(event["status"],str) and event["status"] and valid_timestamp(event["created_at"])
+    for row in groups:
+        assert isinstance(row["events"],list)
+        for event in row["events"]:
+            assert isinstance(event,dict) and set(event)=={"event","slot","created_at"},"unexpected customer fulfillment-history fields"
+            assert isinstance(event["event"],str) and event["event"] and valid_slot(event["slot"]) and valid_timestamp(event["created_at"])
+
+assert_public_timeline(view)
+base_history=view["history"]
+assert [event["status"] for event in base_history]==["pending"]
 req(other,"GET",path,want=404)
 r=req(other,"POST","/orders/lookup",{"reference":created["code"],"phone":body["phone"]})
 assert r["code"]==created["code"] and "phone" not in r and "delivery_address" not in r and "id" not in r
@@ -53,6 +97,11 @@ gpath=path+"/fulfillments/"+group["id"]
 new_slot=group["reschedule_slots"][0]
 view=req(guest,"POST",gpath+"/reschedule",{"slot":new_slot,"version":group["version"]})
 updated=view["groups"][0];assert updated["slot"]==new_slot and updated["version"]>group["version"]
+assert_public_timeline(view)
+assert view["history"]==base_history
+assert len(updated["events"])==len(group["events"])+1 and updated["events"][:-1]==group["events"]
+assert updated["events"][-1]["event"]=="rescheduled" and updated["events"][-1]["slot"]==new_slot
+staff_events_before=updated["events"]
 req(guest,"POST",gpath+"/reschedule",{"slot":opt["slots"][0],"version":group["version"]},409)
 assert req(guest,"GET",path+"/receipt")==receipt
 staff_slot=updated["reschedule_slots"][0]
@@ -61,6 +110,14 @@ staff_view=req(staff,"POST","/admin"+gpath+"/reschedule",{"slot":staff_slot,"ver
 req(staff,"POST","/admin"+gpath+"/reschedule",{"slot":new_slot,"version":updated["version"]},409)
 updated=staff_view["groups"][0]
 assert req(guest,"GET",path+"/fulfillment")["groups"][0]["slot"]==staff_slot
+# Genuine staff reschedule appended exactly one event to the public owner
+# timeline, with the actual accepted date but no operator identity/metadata.
+owner_staff_view=owner_fulfillment_read()
+assert owner_staff_view==staff_view
+assert_public_timeline(owner_staff_view)
+assert owner_staff_view["history"]==base_history
+assert len(updated["events"])==len(staff_events_before)+1 and updated["events"][:-1]==staff_events_before
+assert updated["events"][-1]["event"]=="rescheduled" and updated["events"][-1]["slot"]==staff_slot
 assert req(guest,"GET",path+"/receipt")==receipt
 print("PASS staff reschedule, optimistic stale guard, customer projection and immutable receipts",flush=True)
 line=next(l for l in created["items"] if l["variant_id"]=="natural")
@@ -72,6 +129,15 @@ view=req(staff,"POST","/admin"+gpath+"/split",{"version":updated["version"],"ite
 assert len(view["groups"])==2
 assert sum(a["quantity"] for g in view["groups"] for a in g["allocations"])==3
 assert sum(a["quantity"] for g in view["groups"] for a in g["allocations"] if a["line_id"]==line["line_id"])==2
+split_owner=owner_fulfillment_read()
+assert split_owner==view
+assert_public_timeline(split_owner)
+assert split_owner["history"]==base_history
+original_group=next(g for g in split_owner["groups"] if g["id"]==updated["id"])
+new_group=next(g for g in split_owner["groups"] if g["id"]!=updated["id"])
+assert original_group["events"][:-1]==updated["events"] and len(original_group["events"])==len(updated["events"])+1
+assert original_group["events"][-1]["event"]=="split" and original_group["events"][-1]["slot"]==staff_slot
+assert len(new_group["events"])==1 and new_group["events"][0]["event"]=="created" and new_group["events"][0]["slot"]==staff_slot
 for g in view["groups"]:
     # ORD-RSC-004: use the first existing split group to distinguish current
     # ineligibility from the already-tested stale-version conflict. The date
@@ -81,12 +147,19 @@ for g in view["groups"]:
         preparing=req(guest,"GET",path+"/fulfillment")
         available=next(h for h in preparing["groups"] if h["id"]==g["id"])
         assert available["status"]=="preparing" and available["reschedule_slots"]
+        assert req(guest,"GET",path)["can_cancel"] is True
         offered_slot=available["reschedule_slots"][0]
         assert offered_slot!=available["slot"]
     p="/admin"+path+"/fulfillments/"+g["id"]+"/transition"
     v=req(staff,"POST",p,{"version":g["version"],"status":"in_transit"})
     assert not req(guest,"GET",path)["can_cancel"]
     x=next(h for h in v["groups"] if h["id"]==g["id"])
+    transit_owner=owner_fulfillment_read()
+    assert transit_owner==v
+    assert_public_timeline(transit_owner)
+    assert transit_owner["history"]==base_history
+    assert x["events"][:-1]==g["events"] and len(x["events"])==len(g["events"])+1
+    assert x["events"][-1]["event"]=="in_transit" and x["events"][-1]["slot"]==g["slot"]
     if first_group:
         blocked_order=req(guest,"GET",path)
         blocked_fulfillment=req(guest,"GET",path+"/fulfillment")
@@ -102,8 +175,26 @@ for g in view["groups"]:
         assert req(guest,"GET",path+"/fulfillment")==blocked_fulfillment
         assert req(guest,"GET",path+"/receipt")==blocked_receipt
         print("PASS ORD-RSC-004 actual current-version ineligible group rejects previously offered date, no mutation to Order/groups/history/receipt",flush=True)
+        print("PASS ORD-ACT-001 initial actual cancel/reschedule authority, current staff-transition authority revoked, existing current-version ineligible replay rejected without mutation",flush=True)
     req(staff,"POST",p,{"version":x["version"],"status":"completed"})
+    completed_owner=owner_fulfillment_read()
+    assert_public_timeline(completed_owner)
+    completed=next(h for h in completed_owner["groups"] if h["id"]==g["id"])
+    assert completed["status"]=="completed"
+    assert completed["events"][:-1]==x["events"] and len(completed["events"])==len(x["events"])+1
+    assert completed["events"][-1]["event"]=="completed" and completed["events"][-1]["slot"]==g["slot"]
+    if first_group: assert completed_owner["history"]==base_history
 assert req(guest,"GET",path)["status"]=="delivered"
+delivered_owner=owner_fulfillment_read()
+assert_public_timeline(delivered_owner)
+assert delivered_owner==completed_owner
+assert [g["status"] for g in delivered_owner["groups"]]==["completed","completed"]
+assert delivered_owner["history"][:-1]==base_history and len(delivered_owner["history"])==len(base_history)+1
+assert delivered_owner["history"][-1]["status"]=="delivered"
+delivered_order=req(guest,"GET",path)
+assert delivered_order["can_cancel"] is False and delivered_order["can_return"] is True
+assert req(guest,"GET","/orders")==[delivered_order] and req(guest,"GET",path+"/receipt")==receipt
+print("PASS ORD-HIS-003 exact owner timeline allowlists and nonempty actual staff reschedule/split/transit/completion events, prior parent history preserved, no operator/audit metadata",flush=True)
 r=req(guest,"POST",path+"/support",{**case,"intent":"damaged"},(200,201))
 # Observe only the established order owner's ordinary case collection.
 # Submitted and in-review are already exercised by the existing fixture.
