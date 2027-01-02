@@ -171,6 +171,77 @@ def capture_selected_date(browser,page,oid,slot):
         print('RESCHEDULE_SELECTED_DATE_NATIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
     finally:page.set_viewport_size(old)
 
+DELIVERED_NATIVE={
+    1440:('968:5281',1160,'Screen-Order-Detail-Completed-Desktop-1440__968-5281.svg','d536371668497596651b887fd3bac716258af9c9',64,214,1312,170),
+    390:('968:5282',1260,'Screen-Order-Detail-Completed-Mobile-390__968-5282.svg','5f89b5e16a1c41a64f51f841fe7fc7a4bdefbf72',24,202,342,220),
+}
+def capture_delivered_hero(browser,page,oid):
+    old=page.viewport_size;width=old['width']
+    node,height,filename,sha,x,y,w,h=DELIVERED_NATIVE[width]
+    assert old=={'width':width,'height':900}
+    native={'width':width,'height':height}
+    source=Path(__file__).resolve().parents[3]/'figma/06-module-order/public-order-detail-understand-and-act'/filename
+    raw=source.read_bytes()
+    assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==sha
+    svg=ET.fromstring(raw)
+    assert (int(svg.attrib['width']),int(svg.attrib['height']))==(width,height)
+    rects=[r.attrib for r in svg.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+    assert any(r.get('x')==str(x) and r.get('y')==str(y) and r.get('width')==str(w) and r.get('height')==str(h) and r.get('rx')=='14' and r.get('fill')=='#E6EFE7' for r in rects)
+    assert urlsplit(page.url).fragment=='/orders/'+oid
+    try:
+        page.set_viewport_size(native)
+        assert page.evaluate('devicePixelRatio')==1
+        hero=page.locator('.panel.order-status-hero.completed-hero')
+        expect(hero).to_have_count(1);expect(hero).to_be_visible()
+        title=hero.locator('h2')
+        status=hero.locator('.parent-status.completed-status')
+        expect(title).to_be_visible();expect(title).to_have_text('Trạng thái đơn hàng');expect(status).to_have_text('Đã giao')
+        expect(hero.locator('[role=status]')).to_have_count(0)
+        assert ' '.join(hero.inner_text().split()).casefold()=='Trạng thái đơn hàng Đã giao'.casefold()
+        assert hero.locator('h2').count()==1 and hero.locator('span').count()==1 and hero.locator('p,a,button,input,textarea,select,img,svg,iframe,canvas,[role=alert]').count()==0
+        receipt=page.get_by_role('button',name='Tải xác nhận đơn hàng (.json)',exact=True)
+        expect(receipt).to_be_enabled()
+        assert hero.get_by_role('button',name='Tải xác nhận đơn hàng (.json)',exact=True).count()==0
+        expect(hero).to_have_css('background-color','rgb(230, 239, 231)')
+        expect(hero).to_have_css('border-radius','14px')
+        hero.scroll_into_view_if_needed()
+        box=hero.bounding_box();assert box
+        assert box['x']>=0 and box['y']>=0 and box['width']>0 and box['height']>0 and box['x']+box['width']<=width and box['y']+box['height']<=height
+        assert hero.evaluate("""(e)=>{
+            const r=e.getBoundingClientRect();
+            return [[r.x+6,r.y+6],[r.x+r.width/2,r.y+r.height/2],[r.right-6,r.bottom-6]].every(([x,y])=>{
+                const hit=document.elementFromPoint(x,y);return !!hit&&(hit===e||e.contains(hit))
+            });
+        }""")
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        scroll=page.evaluate('window.scrollY')
+        source_context=browser.new_context(viewport=native,device_scale_factor=1,offline=True)
+        try:
+            sp=source_context.new_page();sp.goto(source.as_uri())
+            assert sp.locator('svg').bounding_box()=={'x':0,'y':0,'width':width,'height':height}
+            source_png=sp.screenshot(clip={'x':x,'y':y,'width':w,'height':h},animations='disabled')
+        finally:source_context.close()
+        assert ' '.join(hero.inner_text().split()).casefold()=='Trạng thái đơn hàng Đã giao'.casefold()
+        assert hero.bounding_box()==box and page.evaluate('window.scrollY')==scroll
+        actual_png=hero.screenshot(animations='disabled')
+        assert page.evaluate('window.scrollY')==scroll
+        # Same existing bounded PNG writer and fixture directory as the
+        # reschedule pair; no neighboring order content is exported.
+        screenshots=[reschedule_png(node,'source-delivered-hero',source_png),reschedule_png(node,'actual-delivered-hero',actual_png)]
+        evidence={'node':node,'source_blob':sha,'viewport':native,'dpr':1,'route':'/#/orders/:synthetic-order-id',
+                  'fixture':'real local synthetic delivered COD; purchased two, first unit requested for return',
+                  'state':'canonical delivered parent status after partial return','commit':os.environ.get('GITHUB_SHA'),
+                  'source_crop':{'x':x,'y':y,'width':w,'height':h},'actual_crop':box,'actual_scroll_y':scroll,
+                  'metrics':{'heading':title.bounding_box(),'status':status.bounding_box(),'background':hero.evaluate('(e)=>getComputedStyle(e).backgroundColor'),
+                             'status_color':status.evaluate('(e)=>getComputedStyle(e).color'),'separate_receipt_available':True},
+                  'screenshots':screenshots,'copy':{'shared_heading':'Trạng thái đơn hàng','shared_status':'Đã giao'},
+                  'scope':'delivered status hero only; source sample date and embedded receipt action absent from actual generic hero; actual receipt available separately; no full-frame claim'}
+        capture=os.environ.get('RETURN_NATIVE_CAPTURE_DIR')
+        if capture:
+            (Path(capture)/(node.replace(':','-')+'-delivered-native.json')).write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print('DELIVERED_HERO_NATIVE '+json.dumps(evidence,separators=(',',':')),flush=True)
+    finally:page.set_viewport_size(old)
+
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,headless=True,args=['--no-sandbox'])
     for width in [1440,390]:
@@ -479,6 +550,16 @@ with sync_playwright() as p:
                 unit=((purchased.get('pack_details') or {}).get('selling_unit') or '').strip() or 'bộ'
                 quantity_label=f'2 {unit} × {pack}' if pack else 'Số lượng: 2'
                 expect(history.locator('small').filter(has_text=re.compile(r'^'+re.escape(quantity_label)+r' · '))).to_be_visible()
+                # Native delivered hero is backed by the same current Order;
+                # receipt stays separately accessible and historically exact.
+                expect(page.get_by_role('button',name='Tải xác nhận đơn hàng (.json)',exact=True)).to_be_enabled()
+                delivered_receipt=page.request.get(base+'/api/v1/orders/'+fixture_id+'/receipt')
+                assert delivered_receipt.status==200
+                delivered_receipt=delivered_receipt.json()
+                assert delivered_receipt['kind']=='order_confirmation' and delivered_receipt['snapshot']==midpoint['checkout_snapshot']
+                assert delivered_receipt['items']==midpoint['items'] and delivered_receipt['total_vnd']==midpoint['total_vnd']
+                capture_delivered_hero(browser,page,fixture_id)
+                assert page.viewport_size=={'width':width,'height':900}
                 assert page.request.get(base+'/api/v1/orders/'+fixture_id).json()==midpoint
                 assert page.request.get(base+'/api/v1/returns').json()==midpoint_returns
                 assert len(case_writes)==2 and not midpoint_writes

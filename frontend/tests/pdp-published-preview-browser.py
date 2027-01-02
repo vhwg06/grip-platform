@@ -115,7 +115,37 @@ with sync_playwright() as pw:
   p.goto(W+'/#/products/moc');assert_review_url(p,'moc');p.locator('.price-proof a').click();expect(p).to_have_url(W+'/#/engagement/reviews?product=moc')
   ctx.close()
  moderate(staff,records[('FOURTH','moc')]);assert pub(public)['count']==4
- ctx=b.new_context(viewport={'width':1440,'height':900},device_scale_factor=1);p=ctx.new_page();p.goto(W+'/#/products/moc');inspect(p,public,'moc','bounded-4',False);assert_review_url(p,'moc').click();expect(p.locator('main article.published-review-card')).to_have_count(4)
+ ctx=b.new_context(viewport={'width':1440,'height':900},device_scale_factor=1);p=ctx.new_page()
+ # ENG-CAT-001: genuine bounded PDP preview of four independently
+ # delivered/approved reviews, not the arithmetic of three visible cards.
+ def real_moc_review_get(response,query):
+  url=urlsplit(response.url);origin=urlsplit(W)
+  return response.request.method=='GET' and (url.scheme,url.netloc)==(origin.scheme,origin.netloc) and url.path=='/api/v1/engagement/products/moc/reviews' and parse_qs(url.query,keep_blank_values=True)==query
+ with p.expect_response(lambda response:real_moc_review_get(response,{'limit':['3']})) as preview_read:
+  p.goto(W+'/#/products/moc')
+ response=preview_read.value;assert response.status==200
+ actual_preview=response.json();authority=inspect(p,public,'moc','bounded-4',False)
+ assert actual_preview==authority and authority['count']==4 and authority['average']==4.25 and authority['revision'] and authority['next_offset']==3 and len(authority['reviews'])==3
+ full_authority=pub(public,'moc');assert full_authority['count']==4 and full_authority['average']==4.25 and full_authority['revision']==authority['revision'] and full_authority['next_offset'] is None
+ assert sorted(r['rating'] for r in full_authority['reviews'])==[3,4,5,5] and full_authority['reviews'][:3]==authority['reviews']
+ expect(cards(p)).to_have_count(3)
+ rendered_ratings=cards(p).locator('.published-review-rating').evaluate_all("""es=>es.map(e=>({rating:Number(e.getAttribute('aria-label').split(' ')[0]),filled:e.querySelectorAll('svg path[data-filled="true"]').length}))""")
+ assert rendered_ratings==[{'rating':r['rating'],'filled':r['rating']} for r in authority['reviews']]
+ visible_average=sum(r['rating'] for r in rendered_ratings)/len(rendered_ratings)
+ provider_display=p.evaluate('(v)=>v.toFixed(1)',authority['average']);visible_display=p.evaluate('(v)=>v.toFixed(1)',visible_average)
+ assert provider_display=='4.3' and visible_average!=authority['average'] and visible_display!=provider_display
+ expect(p.locator('section.review p').first).to_contain_text(f'{provider_display} / 5 · 4 đánh giá')
+ expect(p.locator('section.review p').first).not_to_contain_text(f'{visible_display} / 5')
+ expect(p.locator('.price-proof a')).to_contain_text(f'{provider_display} · 4 đánh giá')
+ with p.expect_response(lambda response:real_moc_review_get(response,{})) as full_read:
+  assert_review_url(p,'moc').click()
+ actual_full=full_read.value;assert actual_full.status==200 and actual_full.json()==full_authority
+ expect(p).to_have_url(W+'/#/engagement/reviews?product=moc')
+ expect(p.get_by_role('heading',name=f'{provider_display} / 5 · 4 đánh giá',exact=True)).to_be_visible()
+ expect(p.locator('main article.published-review-card')).to_have_count(4)
+ for i,row in enumerate(full_authority['reviews']):
+  card=p.locator('main article.published-review-card').nth(i);expect(card.get_by_role('img',name=f'{row["rating"]} / 5 sao',exact=True)).to_be_visible();expect(card.locator('p')).to_have_text(row['body'],use_inner_text=True)
+ ROWS.append({'tag':'ENG-CAT-001 actual bounded provider aggregate','count':authority['count'],'average':authority['average'],'actual_preview_rows':len(rendered_ratings),'provider_display':provider_display,'visible_subset_average':visible_average,'visible_subset_display':visible_display,'full_route_authority_matches':True,'actual_provider_aggregate_differs_from_visible_subset':True})
  hidden=records[('FOURTH','moc')];moderate(staff,hidden,'hide','off_topic');assert pub(public)['count']==3
  p.goto(W+'/#/products/moc');inspect(p,public,'moc','after-hide',False);expect(p.locator('section.review')).not_to_contain_text('Đánh giá chờ');ctx.close()
  for w in (320,390,1440):

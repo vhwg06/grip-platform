@@ -86,6 +86,64 @@ def chooser_actual_capture(browser,p,width):
   p.set_viewport_size(original)
   expect(p.get_by_role('heading',name='Chọn loại nội dung',exact=True)).to_be_visible()
 
+
+# Actual initial empty staff inventory. Only the generic panel through its
+# note is retained, omitting the artificial minimum-height trailing blank.
+EMPTY_SOURCE=('864:4359','State-Content-Admin-Content-inventory-Empty-Desktop-720__864-4359.svg','4285d313b711e51b64c3c1ab133825491980e2ab',(720,560),(0,0,720,448))
+def empty_capture(browser,p):
+ node,name,blob,canvas,coords=EMPTY_SOURCE
+ relative=Path('figma/03-module-content/admin-content-inventory-and-curation')/name
+ file=Path(__file__).resolve().parents[2]/relative;data=file.read_bytes()
+ assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==blob
+ root=ET.fromstring(data)
+ assert (int(root.attrib['width']),int(root.attrib['height']))==canvas and root.attrib['viewBox']=='0 0 720 560'
+ rects=[r.attrib for r in root.iter() if r.tag.rsplit('}',1)[-1]=='rect']
+ def match(r,x,y,w,h,radius,fill):
+  return (float(r.get('x','0')),float(r.get('y','0')),float(r['width']),float(r['height']),float(r.get('rx','0')),r.get('fill'))==(x,y,w,h,radius,fill)
+ assert sum(match(r,32,146,656,148,12,'#F2EAE0') for r in rects)==1
+ assert sum(match(r,32,344,160,40,8,'#24211D') for r in rects)==1
+ ctx=browser.new_context(viewport={'width':720,'height':560},device_scale_factor=1,offline=True)
+ try:
+  q=ctx.new_page();q.goto(file.as_uri())
+  assert q.locator('svg').first.bounding_box()=={'x':0,'y':0,'width':720,'height':560} and q.evaluate('devicePixelRatio')==1
+  x,y,w,h=coords;source_crop={'x':x,'y':y,'width':w,'height':h}
+  out='cms-empty-inventory-720-source.png'
+  q.screenshot(path=str(Path(evidence or '.')/out),clip=source_crop,animations='disabled',omit_background=True)
+  src_png=chooser_png(out);assert src_png['dimensions']==[w,h]
+ finally:ctx.close()
+ assert p.url==base+'/#/admin/content' and p.viewport_size=={'width':720,'height':560} and p.evaluate('devicePixelRatio')==1
+ panel=p.locator('.inventory-empty.inventory-initial');expect(panel).to_be_visible()
+ assert panel.evaluate('e=>Array.from(e.children,c=>c.tagName)')==['H2','P','DIV','A','SMALL']
+ expect(panel.locator('h2')).to_have_text('Chưa có nội dung nào')
+ expect(panel.locator(':scope > p')).to_have_text('Bài viết ý tưởng · Hướng dẫn · Trang biên tập')
+ expect(panel.locator('.inventory-empty-message strong')).to_have_text('Bắt đầu từ một nhu cầu của khách hàng')
+ expect(panel.locator('.inventory-empty-message p')).to_have_text('Sau đó thêm cấu trúc, media và tham chiếu Catalog khi cần.')
+ cta=panel.get_by_role('link',name='Tạo nội dung từ kho trống',exact=True)
+ expect(cta).to_have_text('Tạo nội dung');expect(cta).to_have_attribute('href','#/admin/content/new')
+ expect(cta).to_be_visible();expect(cta).not_to_be_focused()
+ note=panel.locator(':scope > small');expect(note).to_have_text('Không tạo nội dung bằng template kỹ thuật.')
+ assert panel.get_by_role('link').count()==1 and panel.locator('img,svg,input,textarea,select,video,audio,iframe,object,embed,canvas,button').count()==0
+ allowed=' '.join(['Chưa có nội dung nào','Bài viết ý tưởng · Hướng dẫn · Trang biên tập','Bắt đầu từ một nhu cầu của khách hàng','Sau đó thêm cấu trúc, media và tham chiếu Catalog khi cần.','Tạo nội dung','Không tạo nội dung bằng template kỹ thuật.'])
+ assert ' '.join(panel.inner_text().split())==allowed
+ p.mouse.move(0,0)
+ panel.evaluate("e=>e.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'})")
+ panel.evaluate("e=>window.scrollBy({top:e.getBoundingClientRect().top-72,behavior:'instant'})")
+ p.evaluate('document.fonts.ready')
+ box=panel.bounding_box();nb=note.bounding_box();assert box and nb
+ clip={'x':math.floor(box['x']),'y':math.floor(box['y']),'width':math.ceil(box['x']+box['width'])-math.floor(box['x']),'height':math.ceil(nb['y']+nb['height']+16)-math.floor(box['y'])}
+ assert clip['x']>=0 and clip['y']>=0 and clip['x']+clip['width']<=720 and clip['y']+clip['height']<=560 and clip['y']+clip['height']<=math.ceil(box['y']+box['height']),(box,clip)
+ assert panel.evaluate("""(e,c)=>{const r=e.getBoundingClientRect();const bottom=c.y+c.height;return [[r.x+12,r.y+12],[r.right-12,r.y+12],[r.x+12,bottom-12],[r.right-12,bottom-12],[r.x+r.width/2,r.y+(bottom-r.y)/2]].every(([x,y])=>e.contains(document.elementFromPoint(x,y)))}""",clip)
+ assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ metrics=panel.evaluate("""e=>{const info=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},bg:s.backgroundColor,fg:s.color,border:s.borderColor,radius:s.borderRadius,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,focusVisible:n.matches(':focus-visible')}};return {panel:info(e),heading:info(e.querySelector('h2')),intro:info(e.querySelector(':scope > p')),guidance:info(e.querySelector('.inventory-empty-message')),action:info(e.querySelector('a')),note:info(e.querySelector('small'))}}""")
+ out='cms-empty-inventory-720-actual.png';p.screenshot(path=str(Path(evidence or '.')/out),clip=clip,animations='disabled')
+ png=chooser_png(out);assert png['dimensions']==[clip['width'],clip['height']] and panel.bounding_box()==box and note.bounding_box()==nb
+ return {'node':node,'source_file':str(relative),'source_blob':blob,'source_svg_sha256':hashlib.sha256(data).hexdigest(),'source_canvas':list(canvas),'source_crop':source_crop,'source_png':src_png,'actual_png':png,'viewport':list(canvas),'dpr':1,'route_template':'/admin/content','fixture':'isolated local staff session with actual empty inventory before fixture creation','state':'initial empty inventory, no filter/search, generic CTA and note','actual_panel':box,'actual_pixel_clip':clip,'scroll':p.evaluate('()=>({x:scrollX,y:scrollY})'),'metrics':metrics,'scope':'generic initial empty panel from top through note plus 16px, trailing minimum-height blank deliberately excluded; no staff shell, inventory data or whole-frame claim','revision':os.environ.get('GITHUB_SHA','local')}
+def tab_to(page,locator):
+ for _ in range(60):
+  if locator.evaluate('e=>document.activeElement===e'):break
+  page.keyboard.press('Tab')
+ expect(locator).to_be_focused()
+
 source_path='figma/03-module-content/admin-content-inventory-and-curation/State-Content-Admin-Content-inventory-Search-no-result-Mobile-390__864-4368.svg'
 source_blob='dac83e9dfff5a92f557c0c9a514aa92d8ac6028a'
 if evidence:
@@ -131,9 +189,31 @@ with sync_playwright() as pw:
  assert staff.request.post(base+'/api/v1/admin/session',data={'token':os.environ['ADMIN_TOKEN']}).status in (200,204)
  # Initial inventory is a separate real empty state, not search no-result.
  empty_api=staff.request.get(base+'/api/v1/admin/content');assert empty_api.status==200 and empty_api.json()==[]
- empty_page=staff.new_page();empty_page.goto(base+'/#/admin/content')
+ empty_page=staff.new_page();empty_page.set_viewport_size({'width':720,'height':560})
+ empty_writes=[];empty_errors=[]
+ empty_page.on('request',lambda r:empty_writes.append((r.method,urlsplit(r.url).path)) if urlsplit(r.url).path.startswith('/api/v1/') and r.method not in ('GET','HEAD','OPTIONS') else None)
+ empty_page.on('pageerror',lambda e:empty_errors.append(str(e)))
+ empty_page.goto(base+'/#/admin/content')
  expect(empty_page.locator('.inventory-initial').get_by_role('heading',name='Chưa có nội dung nào',exact=True)).to_be_visible()
- expect(empty_page.locator('.inventory-search-query')).to_have_count(0);empty_page.close()
+ expect(empty_page.locator('.inventory-search-query')).to_have_count(0)
+ empty_record=empty_capture(browser,empty_page)
+ empty_cta=empty_page.locator('.inventory-initial').get_by_role('link',name='Tạo nội dung từ kho trống',exact=True)
+ tab_to(empty_page,empty_cta);empty_page.keyboard.press('Enter')
+ expect(empty_page).to_have_url(base+'/#/admin/content/new')
+ expect(empty_page.get_by_role('heading',name='Chọn loại nội dung',exact=True)).to_be_visible()
+ assert empty_page.locator('.type-card').count()==3
+ back=empty_page.get_by_role('link',name='Hủy',exact=True)
+ tab_to(empty_page,back);empty_page.keyboard.press('Enter')
+ expect(empty_page).to_have_url(base+'/#/admin/content')
+ expect(empty_page.locator('.inventory-initial').get_by_role('heading',name='Chưa có nội dung nào',exact=True)).to_be_visible()
+ expect(empty_page.locator('.inventory-search-query')).to_have_count(0)
+ empty_again=staff.request.get(base+'/api/v1/admin/content');assert empty_again.status==200 and empty_again.json()==[]
+ assert not empty_writes and not empty_errors,(empty_writes,empty_errors)
+ empty_record['functional']='PASS_SCOPED'
+ empty_record['assertions']={'real_staff_inventory_empty_before_and_after':True,'real_keyboard_create_chooser_and_back':True,'no_draft_creation_or_write':True,'no_page_errors':True}
+ (Path(evidence or '.')/'cms-empty-inventory-native-evidence.json').write_text(json.dumps([empty_record],ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print('PASS W32 CMS initial empty inventory 720 actual real staff empty before and after keyboard CTA to chooser and Back, no draft or writes',flush=True)
+ empty_page.close()
  def draft(name,kind):
   doc={'slug':'inv-'+name+'-'+key,'title':'Synthetic '+name+' '+key,'summary':'Local inventory verification','kind':kind,'tags':['Không gian nhỏ'],'blocks':[{'kind':'paragraph','value':'Synthetic content'}],'seo_title':'','seo_description':''}
   r=staff.request.post(base+'/api/v1/admin/content',data=doc);assert r.status==200,('draft',r.status)

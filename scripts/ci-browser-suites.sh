@@ -125,6 +125,9 @@ retain_wave16_evidence() {
                 pdp-auth-1440-source.png pdp-auth-1440-actual.png
                 pdp-auth-390-source.png pdp-auth-390-actual.png
                 pdp-auth-native-evidence.json
+                listing-auth-1440-source.png listing-auth-1440-actual.png
+                listing-auth-390-source.png listing-auth-390-actual.png
+                listing-auth-native-evidence.json
             ) ;;
         tests/storefront-filter-native-browser.py)
             component=catalog-selected-facet
@@ -173,6 +176,8 @@ retain_wave16_evidence() {
                 987-8657-source-warning-action.png 987-8657-actual-warning-action.png 987-8657-return-native.json
                 968-5287-source-selected-date.png 968-5287-actual-selected-date.png 968-5287-reschedule-native.json
                 968-5288-source-selected-date.png 968-5288-actual-selected-date.png 968-5288-reschedule-native.json
+                968-5281-source-delivered-hero.png 968-5281-actual-delivered-hero.png 968-5281-delivered-native.json
+                968-5282-source-delivered-hero.png 968-5282-actual-delivered-hero.png 968-5282-delivered-native.json
             ) ;;
         tests/commerce/coupon_native_visual_browser.py)
             component=applied-coupon
@@ -201,6 +206,8 @@ retain_wave16_evidence() {
                 cms-schedule-conflict-390-source.png cms-schedule-conflict-390-actual.png
                 cms-schedule-conflict-720-source.png cms-schedule-conflict-720-actual.png
                 cms-schedule-conflict-native-evidence.json
+                cms-cancel-schedule-720-source.png cms-cancel-schedule-720-actual.png
+                cms-cancel-schedule-native-evidence.json
             ) ;;
         tests/storefront-pdp-geometry-r27.cjs)
             component=pdp-quantity
@@ -223,6 +230,8 @@ retain_wave16_evidence() {
                 cms-type-chooser-720-source.png cms-type-chooser-720-actual.png
                 cms-type-chooser-390-source.png cms-type-chooser-390-actual.png
                 cms-type-chooser-native-evidence.json
+                cms-empty-inventory-720-source.png cms-empty-inventory-720-actual.png
+                cms-empty-inventory-native-evidence.json
             ) ;;
         *) return 0 ;;
     esac
@@ -247,6 +256,30 @@ retain_wave16_evidence() {
                 fi ;;
             tests/content-admin-inventory-browser.py:cms-type-chooser-720-source.png|tests/content-admin-inventory-browser.py:cms-type-chooser-720-actual.png|tests/content-admin-inventory-browser.py:cms-type-chooser-390-source.png|tests/content-admin-inventory-browser.py:cms-type-chooser-390-actual.png|tests/content-admin-inventory-browser.py:cms-type-chooser-native-evidence.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/cms-type-chooser"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/release17_contextual_save_browser.py:listing-auth-1440-source.png|tests/release17_contextual_save_browser.py:listing-auth-1440-actual.png|tests/release17_contextual_save_browser.py:listing-auth-390-source.png|tests/release17_contextual_save_browser.py:listing-auth-390-actual.png|tests/release17_contextual_save_browser.py:listing-auth-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/listing-save-auth"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/commerce/live_browser_flow.py:968-5281-source-delivered-hero.png|tests/commerce/live_browser_flow.py:968-5281-actual-delivered-hero.png|tests/commerce/live_browser_flow.py:968-5281-delivered-native.json|tests/commerce/live_browser_flow.py:968-5282-source-delivered-hero.png|tests/commerce/live_browser_flow.py:968-5282-actual-delivered-hero.png|tests/commerce/live_browser_flow.py:968-5282-delivered-native.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/delivered-order-hero"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/content-admin-lifecycle-browser.py:cms-cancel-schedule-720-source.png|tests/content-admin-lifecycle-browser.py:cms-cancel-schedule-720-actual.png|tests/content-admin-lifecycle-browser.py:cms-cancel-schedule-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/cms-cancel-schedule"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/content-admin-inventory-browser.py:cms-empty-inventory-720-source.png|tests/content-admin-inventory-browser.py:cms-empty-inventory-720-actual.png|tests/content-admin-inventory-browser.py:cms-empty-inventory-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/cms-empty-inventory"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue
