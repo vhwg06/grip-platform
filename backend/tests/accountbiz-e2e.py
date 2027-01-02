@@ -182,6 +182,26 @@ ls=req(owner,'POST',ep,{'name':'Office chairs'},201); l=ep+'/'+ls['id']
 req(owner,'PUT',l+'/items/moc?variant_id=natural',want=204)
 req(owner,'PUT',l+'/items/moc?variant_id=natural',want=204)
 req(owner,'PUT',l+'/items/moc?variant_id=dark',want=204)
+# ENG-CART-003: saved references describe selections, not frozen purchase terms.
+saved_before=req(owner,'GET',ep)
+assert isinstance(saved_before,list) and len(saved_before)==2
+assert all(isinstance(v,dict) and set(v)=={'id','name','is_default','share_ref','items','selections'} for v in saved_before)
+saved=next(x for x in saved_before if x['id']==ls['id'])
+assert saved['name']==ls['name'] and saved['share_ref'] is None and saved['is_default'] is False
+assert saved['items']==['moc'] and len(saved['selections'])==2
+assert all(set(x)=={'product_id','variant_id'} for x in saved['selections'])
+assert {(x['product_id'],x['variant_id']) for x in saved['selections']}=={('moc','natural'),('moc','dark')}
+default_saved=next(x for x in saved_before if x['id']=='default')
+assert default_saved['is_default'] is True and default_saved['share_ref'] is None
+assert default_saved['items']==[] and default_saved['selections']==[]
+current=req(public,'GET','/catalog/products/moc')
+assert current['model']['id']=='moc' and current['model']['default_variant_id']=='natural'
+chosen=next(v for v in current['variants'] if v['id']=='natural')
+assert type(chosen['price_vnd']) is int and chosen['price_vnd']>0 and chosen['sku']
+assert req(owner,'POST','/cart/eligibility',{'product_id':'moc','variant_id':'natural','requested_qty':1})=={'eligible':True,'reason':None}
+assert req(owner,'POST','/cart/eligibility',{'product_id':'moc','variant_id':'natural','requested_qty':100})=={'eligible':False,'reason':'quantity_limit'}
+assert req(owner,'GET',ep)==saved_before
+passed('ENG-CART-003 saved selection-only DTO, current Catalog and valid/overlimit cart eligibility, exact saved lists unchanged')
 req(member,'PATCH',l,{'name':'Wrong owner'},404)
 token=req(owner,'PUT',l+'/share',{'enabled':True})['share_ref']
 s='/engagement/shared/'+token
@@ -347,6 +367,57 @@ def assert_owned_history_singleton(owner,placed):
 
 assert_owned_history_singleton(owner,order)
 passed('E2 owned canonical order-history singleton page, delivered projection, terminal no-next-cursor')
+# ORD-PRV-001: two genuinely authenticated accounts must remain isolated.
+# Use this existing delivered Order, not any inferred or external identity.
+order_id=order['id']
+assert isinstance(order_id,str) and str(uuid.UUID(order_id))==order_id
+assert owner_acc['id']!=member_acc['id']
+assert req(owner,'GET','/me')['id']==owner_acc['id']
+assert req(member,'GET','/me')['id']==member_acc['id']
+order_path='/orders/'+order_id
+def read_fixture_order(actor,path,want=200):
+    allowed={'/orders','/orders/page?limit=1',order_path,order_path+'/fulfillment',order_path+'/receipt'}
+    assert actor in (owner,member) and path in allowed and want in (200,404),'unexpected ownership probe'
+    processors=[h for h in actor.handlers if isinstance(h,urllib.request.HTTPCookieProcessor)]
+    assert len(processors)==1,'missing existing authenticated session processor'
+    reader=urllib.request.build_opener(urllib.request.ProxyHandler({}),
+        urllib.request.HTTPCookieProcessor(processors[0].cookiejar),OwnedHistoryNoRedirect())
+    target=base+path
+    request=urllib.request.Request(target,method='GET',headers={'Accept':'application/json'})
+    try:
+        try: response=reader.open(request,timeout=10)
+        except urllib.error.HTTPError as exc: response=exc
+        with response:
+            status=response.status
+            same_target=response.geturl()==target
+            data=response.read(65537)
+    except Exception:
+        raise AssertionError('fixture ownership read failed') from None
+    assert status==want and same_target,'fixture ownership read unexpected HTTP status '+str(status)
+    assert len(data)<=65536,'fixture ownership response exceeds bound'
+    try: return json.loads(data)
+    except (ValueError,RecursionError):
+        raise AssertionError('fixture ownership read invalid JSON') from None
+
+def order_owner_views():
+    return {path:read_fixture_order(owner,path) for path in
+            ('/orders','/orders/page?limit=1',order_path,order_path+'/fulfillment',order_path+'/receipt')}
+def order_member_views():
+    return [read_fixture_order(member,'/orders'),read_fixture_order(member,'/orders/page?limit=1')]
+owner_views_before=order_owner_views()
+detail_before=owner_views_before[order_path]
+assert detail_before['id']==order_id and detail_before['status']=='delivered'
+assert exact_history_json(owner_views_before['/orders'],[detail_before])
+assert exact_history_json(owner_views_before['/orders/page?limit=1'],{'orders':[detail_before],'next_cursor':None})
+assert owner_views_before[order_path+'/fulfillment']['groups']
+assert owner_views_before[order_path+'/receipt']['reference']==order['code']
+member_views_before=order_member_views()
+assert exact_history_json(member_views_before,[[],{'orders':[],'next_cursor':None}])
+for suffix in ('','/fulfillment','/receipt'):
+    assert read_fixture_order(member,order_path+suffix,404)=={'error':'Không tìm thấy.'}
+assert exact_history_json(order_member_views(),member_views_before)
+assert exact_history_json(order_owner_views(),owner_views_before)
+passed('ORD-PRV-001 distinct authenticated owner and member, isolated full/paged history and foreign detail/fulfillment/receipt, exact unchanged views')
 
 assert req(owner,'GET',rp+'/eligibility')['eligible']
 r=req(owner,'POST',rp+'/reviews',review,201)
@@ -358,6 +429,37 @@ assert len(queue)==1 and queue[0]['order_id']==order['id'] and queue[0]['owner_i
 assert not req(staff,'GET','/admin/engagement/reviews?state=pending&rating=1')
 req(owner,'GET','/admin/engagement/reviews',want=401)
 ad='/admin/engagement/reviews/'+r['id']
+# ENG-ADM-004: the pending verified review's product reference resolves
+# through canonical Catalog authority and public storefront projection.
+pid=queue[0]['product_id']
+assert pid=='moc'
+canonical=next(v for v in req(staff,'GET','/admin/products') if v['id']==pid)
+assert canonical['name']==queue[0]['product_name'] and canonical['status']=='published'
+preview_path='/admin/products/'+pid+'/storefront-preview'
+preview=req(staff,'GET',preview_path)
+model=preview['model']
+assert all(model[k]==canonical[k] for k in ('id','slug','name','status','default_variant_id'))
+public_model=req(public,'GET','/catalog/products/'+model['slug'])
+assert all(public_model['model'][k]==model[k] for k in ('id','slug','name','default_variant_id'))
+d=preview['default_variant']
+vv=next(v for v in public_model['variants'] if v['id']==model['default_variant_id'])
+assert d['id']==vv['id']==model['default_variant_id'] and d['sku']==vv['sku'] and d['sku']
+assert d['price_vnd']==vv['price_vnd'] and d['price_vnd']>0
+def fixture_review_history():
+    try: return req(staff,'GET',ad+'/history')
+    except Exception: raise AssertionError('fixture review history read failed') from None
+review_history_before=fixture_review_history()
+assert review_history_before==[]
+req(owner,'GET',preview_path,want=401)
+req(public,'GET',preview_path,want=401)
+assert exact_history_json(req(staff,'GET','/admin/engagement/reviews?state=pending&rating=4&q=Solid&product_id=moc'),queue)
+assert exact_history_json(fixture_review_history(),review_history_before)
+same_pending_revision,_=assert_public_review_page(0,0)
+assert same_pending_revision==pending_revision
+assert exact_history_json(order_owner_views(),owner_views_before)
+assert exact_history_json(order_member_views(),member_views_before)
+assert_owned_history_singleton(owner,order)
+passed('ENG-ADM-004 pending verified review resolves canonical staff/public Catalog identity and default SKU; unauthorized preview denied, review/purchase unchanged')
 req(staff,'POST',ad+'/moderate',{'action':'approve'})
 pub=req(public,'GET',rp+'/reviews'); assert pub['count']==1 and pub['average']==4 and pub['reviews'][0]['body']==review['body']
 assert pub['reviews'][0]['verified_purchase'] and pub['reviews'][0]['author_display']

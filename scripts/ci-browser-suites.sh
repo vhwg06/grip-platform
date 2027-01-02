@@ -252,6 +252,9 @@ retain_wave16_evidence() {
                 catalog-direct-focus-1440-source.png catalog-direct-focus-1440-actual.png
                 catalog-direct-focus-390-source.png catalog-direct-focus-390-actual.png
                 catalog-direct-focus-native-evidence.json
+                catalog-direct-pending-1440-source.png catalog-direct-pending-1440-actual.png
+                catalog-direct-pending-390-source.png catalog-direct-pending-390-actual.png
+                catalog-direct-pending-native-evidence.json
             ) ;;
         tests/content-admin-editor-browser.py)
             component=cms-version-state
@@ -305,6 +308,12 @@ retain_wave16_evidence() {
             files=(
                 1080-21184-source-role-options.png 1080-21184-actual-role-options.png 1080-21184-role-native.json
                 1080-21183-source-role-options.png 1080-21183-actual-role-options.png 1080-21183-role-native.json
+            ) ;;
+        tests/commerce/buyer_invalid_visual_browser.py)
+            component=buyer-phone-error
+            files=(
+                878-7784-source-phone-error.png 878-7784-actual-phone-error.png 878-7784-buyer-phone-native.json
+                878-7832-source-phone-error.png 878-7832-actual-phone-error.png 878-7832-buyer-phone-native.json
             ) ;;
         *) return 0 ;;
     esac
@@ -395,6 +404,12 @@ retain_wave16_evidence() {
                 fi ;;
             tests/content-admin-editor-browser.py:cms-article-commerce-guidance-1440-source.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-1440-actual.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-390-source.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-390-actual.png|tests/content-admin-editor-browser.py:cms-article-commerce-guidance-native-evidence.json)
                 file_dest="$RUNNER_TEMP/wave16-evidence/cms-article-commerce-guidance"
+                if ! mkdir -p -- "$file_dest"; then
+                    echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
+                    continue
+                fi ;;
+            tests/storefront-live.cjs:catalog-direct-pending-1440-source.png|tests/storefront-live.cjs:catalog-direct-pending-1440-actual.png|tests/storefront-live.cjs:catalog-direct-pending-390-source.png|tests/storefront-live.cjs:catalog-direct-pending-390-actual.png|tests/storefront-live.cjs:catalog-direct-pending-native-evidence.json)
+                file_dest="$RUNNER_TEMP/wave16-evidence/catalog-direct-pending"
                 if ! mkdir -p -- "$file_dest"; then
                     echo "::warning::Wave16 visual evidence gap ($scenario): cannot create artifact directory for $file"
                     continue
